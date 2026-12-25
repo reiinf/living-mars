@@ -3,11 +3,12 @@ import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,observation} from './observation.js';
+import {estimateTemperature,solarTimeText,coordinateText,sunlight} from './solar.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
 const places=[...document.querySelectorAll('.place')];
-const defaultHelp='Тяните планету для осмотра, приближайте колесом, кнопками или двумя пальцами.';
+const defaultHelp='Наведите или коснитесь точки. Тяните планету для вращения, приближайте колесом или двумя пальцами.';
 function installFullscreen(){
  const box=$('planet-observer'),btn=$('fullscreen'),path=btn.querySelector('path');let fallback=false,expanded=false,returnFocus=null;
  function sync(){
@@ -43,6 +44,44 @@ function installFullscreen(){
 }
 let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='';
+let heightMapState='new',detailState='global',lastPinnedAnnouncement='';
+function detailLabel(){
+ const tag=$('map-detail');
+ if(layer==='elevation'){tag.textContent=heightMapState==='ready'?'MOLA / ВЫСОТЫ':heightMapState==='error'?'MOLA / НЕДОСТУПНО':'MOLA / ЗАГРУЗКА';}
+ else tag.textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[detailState];
+ tag.dataset.state=detailState;tag.dataset.height=heightMapState;
+}
+function updateSun(sun,centerTime){
+ const label='СОЛ '+two(sun.sol)+' · '+solarTimeText(centerTime);
+ if($('sun-clock').textContent!==label)$('sun-clock').textContent=label;
+ $('sun-clock').title='Условное местное солнечное время центра диска. Подсолнечная точка: '+coordinateText(sun.lat,sun.lon)+'. Сол длится 24 ч 39 мин 35 с.';
+}
+function renderProbe(point){
+ const box=$('probe-info'),target=$('probe-target');
+ if(!point||!lastView){if(!box.hidden){box.hidden=true;target.hidden=true;}lastPinnedAnnouncement='';return;}
+ const s=lastView.s,t=estimateTemperature(s,point.lat,point.lon,point.sun);
+ box.hidden=false;box.dataset.pinned=String(point.pinned);box.dataset.phase=t.phase;
+ box.dataset.lat=String(point.lat);box.dataset.lon=String(point.lon);box.dataset.instant=String(point.instant);
+ $('probe-coord').textContent=coordinateText(point.lat,point.lon)+(point.visible?'':' · вне кадра');
+ $('probe-clear').hidden=!point.pinned;$('probe-temp').textContent='≈ '+fmt(Math.round(t.temperature),0)+' °C';
+ $('probe-day').textContent={day:'Дневная сторона',night:'Ночная сторона',twilight:'Сумерки'}[t.phase];
+ $('probe-local').textContent='Местное время сола '+solarTimeText(t.localTime);
+ $('probe-height').textContent=Number.isFinite(point.height)?'Высота MOLA ≈ '+(point.height>0?'+':'')+fmt(point.height/1000,1)+' км':point.heightStatus==='error'?'Высота недоступна':'Загрузка высот MOLA…';
+ $('probe-basis').textContent='Средняя '+fmt(s.temp,1)+'°; широта '+signed(t.latitudePart,1)+'°; свет '+signed(t.lightPart,1)+'°.';
+ let nearest=-1,dist=2.5;
+ for(let i=0;i<SITES.length;i++){const a=Math.acos(sunlight(point.lat,point.lon,SITES[i]))*180/Math.PI;if(a<dist){dist=a;nearest=i;}}
+ if(nearest>=0){const r=observation(s,nearest);$('probe-near').textContent='Рядом точка «'+r.name+'»: T шага '+r.temperatureText+', вода '+r.waterText+', жизнь '+r.lifeText+'.';}
+ else $('probe-near').textContent='Вне расчётных точек: вода и жизнь не определены.';
+ const scope=$('scope'),w=scope.clientWidth,h=scope.clientHeight,pw=box.offsetWidth,ph=box.offsetHeight,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+ const left=point.visible?clamp(point.x+15+pw>w-6?point.x-pw-15:point.x+15,5,Math.max(5,w-pw-5)):6;
+ const top=point.visible?clamp(point.y+13+ph>h-6?point.y-ph-13:point.y+13,32,Math.max(5,h-ph-5)):32;
+ box.style.left=left+'px';box.style.top=top+'px';
+ target.hidden=!point.visible;target.classList.toggle('pinned',point.pinned);target.style.left=point.x+'px';target.style.top=point.y+'px';
+ const announcement=point.pinned?coordinateText(point.lat,point.lon):'';
+ if(announcement&&announcement!==lastPinnedAnnouncement)$('probe-announcement').textContent='Закреплена точка '+announcement+', температура около '+Math.round(t.temperature)+' градусов. '+$('probe-local').textContent;
+ lastPinnedAnnouncement=announcement;
+}
+
 const modelPoints=[...document.querySelectorAll('.model-point')],layerButtons=[...document.querySelectorAll('#layer-switch button')];
 function renderLegend(){
  if(lastLegend===environmentField)return;lastLegend=environmentField;
@@ -81,11 +120,11 @@ function selectSite(i,scroll=false){
  if(scroll)$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function selectLayer(next){
- if(!['world','relief','environment'].includes(next)||!globe)return;layer=next;
+ if(!['world','elevation','environment'].includes(next)||!globe)return;layer=next;
  for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.layer===layer));
- $('relief-tools').hidden=layer!=='relief';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ $('height-tools').hidden=layer!=='elevation';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
  if(layer==='environment'&&activeSite>=0)inspectRegion=activeSite;
- globe.setLayer(layer);if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
+ globe.setLayer(layer);detailLabel();if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
 }
 function installObservation(){
  for(const button of layerButtons){button.disabled=false;button.onclick=()=>selectLayer(button.dataset.layer);}
@@ -96,7 +135,7 @@ function installObservation(){
   const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
    activeSite=-1;places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
    clearPole();poleFocus=key;b.setAttribute('aria-pressed','true');$('pole-note').hidden=false;
-   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Изображение инея/льда статично; динамика не входит в эту версию.';
+   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Высота статична; запасы и таяние льда в этой версии не рассчитываются.';
    $('globe-help').textContent=defaultHelp;globe.focusAt(POLAR_TARGETS[key],1.7);
   };
  }
@@ -131,7 +170,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites);
- causeView(s,causeRegion);renderObservation(s,v);
+ causeView(s,causeRegion);renderObservation(s,v);globe?.setInstant(v.ms);
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){
@@ -167,14 +206,15 @@ async function main(){
  },100);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(Date.now(),performance.now());else showState();});
  try{
-   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,
+   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,epoch:world.epoch,instant:lastView.v.ms,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
     onZoom:z=>{$('zoom').textContent=Math.round(z*100)+'%';$('minus').disabled=z<=MIN_ZOOM+.001;$('plus').disabled=z>=MAX_ZOOM-.001;},
-    onDetail:state=>{$('map-detail').textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[state];$('map-detail').dataset.state=state;},onPoints:placeModelPoints});
+    onDetail:state=>{detailState=state;detailLabel();},onPoints:placeModelPoints,onSun:updateSun,onProbe:renderProbe,
+    onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();}});
    const clear=()=>{activeSite=-1;clearPole();places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
    places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>selectSite(i,true);});
-   installObservation();
+   installObservation();$('probe-clear').onclick=()=>globe.clearProbe();
    $('minus').onclick=()=>globe.zoom(-1);$('plus').onclick=()=>globe.zoom(1);$('rotate').disabled=false;$('rotate').onclick=()=>globe.spin();
    $('reset').disabled=false;$('reset').onclick=()=>{clear();globe.reset();};installFullscreen();document.documentElement.dataset.ready='true';
  }catch(e){fallback('Глобус не удалось отрисовать. Телеметрия и журнал доступны.');document.documentElement.dataset.ready='limited';}

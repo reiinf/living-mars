@@ -1,5 +1,7 @@
 // Dependency-free orthographic sphere renderer. UV origin is north, 180° west.
 import {clamp,SITES} from './world.js';
+import {solarAt,unproject,localSolarTime} from './solar.js';
+import {fetchHeight,heightAt,heightColor,HEIGHT_ZERO,HEIGHT_STEP} from './elevation.js';
 const R=Math.PI/180,T=Math.PI*2,wrap=v=>((v+Math.PI)%T+T)%T-Math.PI;
 export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
 export const DETAIL_TILE=1536, DETAIL_W=DETAIL_TILE*4, DETAIL_H=DETAIL_TILE*2;
@@ -25,7 +27,7 @@ export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{}}){
+export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{}}){
  const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
@@ -45,7 +47,39 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
    }
  });}
  let geoKey='',geom,buffer,lastOverlay='';const pointer=new Map(),rm=matchMedia('(prefers-reduced-motion: reduce)');
- let mode='world',yaw=-78*R,tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
+ let solarInstant=instant,sun=solarAt(epoch,instant),mode='world',yaw=wrap((sun.lon+38)*R),tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
+ let heightGrid=null,heightTex=null,heightStatus='new',hover=null,probe=null;
+ function setInstant(ms){if(!Number.isFinite(ms)||ms===solarInstant)return;solarInstant=ms;sun=solarAt(epoch,ms);dirty=true;request();}
+ function ensureHeight(){
+  if(heightStatus!=='new')return;heightStatus='loading';onHeight(heightStatus);
+  fetchHeight().then(grid=>{
+   heightGrid=grid;heightTex=new Uint8ClampedArray(base.length);
+   const palette=Array.from({length:1021},(_,i)=>heightColor(HEIGHT_ZERO+i*HEIGHT_STEP/4));
+   for(let y=0;y<mh;y++){const lat=90-(y+.5)*180/mh;for(let x=0;x<mw;x++){
+    const lon=(x+.5)*360/mw-180,h=heightAt(grid,lat,lon),c=palette[clamp(Math.round((h-HEIGHT_ZERO)/(HEIGHT_STEP/4)),0,palette.length-1)],k=(y*mw+x)*4;
+    heightTex[k]=c[0];heightTex[k+1]=c[1];heightTex[k+2]=c[2];
+   }}
+   heightStatus='ready';onHeight(heightStatus);dirty=true;request();notifyProbe();
+  }).catch(()=>{heightStatus='error';onHeight(heightStatus);dirty=true;request();notifyProbe();});
+ }
+ function pointAt(clientX,clientY){
+  const rect=canvas.getBoundingClientRect(),r=Math.min(rect.width*.447,rect.height*.45)*zoom;if(r<=0)return null;
+  const x=clientX-rect.left,y=clientY-rect.top;if(x<0||x>rect.width||y<0||y>rect.height)return null;
+  const p=unproject((x-rect.width/2)/r,(rect.height/2-y)/r,tilt,yaw);
+  return p?{...p,x,y,visible:true}:null;
+ }
+ function notifyProbe(){
+  let p=probe;
+  if(probe){const rect=canvas.getBoundingClientRect(),r=Math.min(rect.width*.447,rect.height*.45)*zoom,[x,y,z]=project(probe.lat,probe.lon,tilt,yaw),px=rect.width/2+x*r,py=rect.height/2-y*r;
+   p={...probe,x:px,y:py,visible:z>0&&px>=0&&px<=rect.width&&py>=0&&py<=rect.height};
+  }else if(hover)p=pointAt(hover.x,hover.y);
+  if(!p){onProbe(null);return;}
+  ensureHeight();onProbe({...p,pinned:!!probe,height:heightAt(heightGrid,p.lat,p.lon),heightStatus,sun,instant:solarInstant});
+ }
+ function clearProbe(){probe=null;hover=null;notifyProbe();}
+ function pinAt(clientX,clientY){const p=pointAt(clientX,clientY);probe=p?{lat:p.lat,lon:p.lon}:null;hover=null;notifyProbe();}
+ function pinCenter(){if(probe){clearProbe();return;}const r=canvas.getBoundingClientRect();setSpin(false);pinAt(r.left+r.width/2,r.top+r.height/2);}
+
  // Load local relief tiles only when close enough to benefit. One byte per pixel
  // in the retained cache; decode canvases are released immediately.
  const relief=Array.from({length:8},()=>({status:'new',data:null}));let detailStatus='';
@@ -63,17 +97,16 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  function siteState(sites){const k=sites.map(s=>[Math.round(s.water*240),Math.round(s.life*240),+s.settled].join(',')).join('/');
  if(k!==lastOverlay){paintRegions(sites);lastOverlay=k;dirty=true;request();}}
  function geometry(w,h,r,b){const key=[w,h,r,b].join(',');if(key===geoKey)return;geoKey=key;buffer=ctx.createImageData(w,h);
- const n=w*h,idx=new Int32Array(n),rows=new Int32Array(n),us=new Float32Array(n),vs=new Float32Array(n),light=new Float32Array(n),rim=new Float32Array(n);
+ const n=w*h,idx=new Int32Array(n),rows=new Int32Array(n),us=new Float32Array(n),vs=new Float32Array(n),nx=new Float32Array(n),ny=new Float32Array(n),nz=new Float32Array(n),rim=new Float32Array(n);
  const ct=Math.cos(b),st=Math.sin(b);let count=0;
  for(let yy=Math.max(0,Math.floor(h/2-r));yy<Math.min(h,Math.ceil(h/2+r));yy++){
  const y=(h/2-yy-.5)/r;if(Math.abs(y)>=1)continue;const half=r*Math.sqrt(1-y*y);
  for(let xx=Math.max(0,Math.floor(w/2-half));xx<Math.min(w,Math.ceil(w/2+half));xx++){
    const x=(xx+.5-w/2)/r,rr=x*x+y*y;if(rr>=1)continue;const z=Math.sqrt(1-rr),lat=Math.asin(clamp(y*ct+z*st,-1,1));
-   const illum=Math.max(0,(-.69*x+.40*y+.48*z)/.9319);
    idx[count]=(yy*w+xx)*4;vs[count]=.5-lat/Math.PI;rows[count]=clamp(Math.floor(vs[count]*mh),0,mh-1)*mw;us[count]=(.5+Math.atan2(x,z*ct-y*st)/T)*mw;
-   light[count]=.10+.97*Math.sqrt(illum);rim[count]=Math.pow(1-z,3.8)*(.10+.58*illum);
+   nx[count]=x;ny[count]=y;nz[count]=z;rim[count]=Math.pow(1-z,3.8);
    buffer.data[idx[count]+3]=clamp((1-Math.sqrt(rr))*r*255,0,255);count++;
- }}geom={idx,rows,us,vs,light,rim,count};}
+ }}geom={idx,rows,us,vs,nx,ny,nz,rim,count};}
  function canDraw(){
  if(document.hidden)return false;
  if(document.fullscreenElement?.contains(canvas)||canvas.closest('.is-expanded'))return true;
@@ -87,30 +120,35 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  if(width&&height){const cap=pointer.size||goal?(width>700?690:520):zoom>1.5?1600:1000,res=Math.min(devicePixelRatio||1.0,cap/Math.max(width,height)),w=Math.max(1,Math.round(width*res)),h=Math.max(1,Math.round(height*res));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  const screenR=Math.min(width*.447,height*.45)*zoom,r=screenR*(w/width);
- geometry(w,h,r,tilt);const {idx,rows,us,vs,light,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
- const bare=mode==='relief',detailWeight=bare?clamp((zoom-.85)/.62,0,1):clamp((zoom-1.42)/.55,0,1),
-   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=bare?base:tex;
+ geometry(w,h,r,tilt);const {idx,rows,us,vs,nx,ny,nz,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
+ const heights=mode==='elevation'&&!!heightTex,detailWeight=clamp((zoom-1.42)/.55,0,1),
+   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:tex;
+ const [sx,sy,sz]=project(sun.lat,sun.lon,tilt,yaw);
  for(let i=0;i<count;i++){
   const u=(us[i]+offset)%mw,x=u|0,f=u-x,k=(rows[i]+x)*4,k2=x===mw-1?k-(mw-1)*4:k+4,
     v=clamp(vs[i]*mh,0,mh-1),fy=v-Math.floor(v),rowOffset=rows[i]<(mh-1)*mw?mw*4:0,
-    k3=k+rowOffset,k4=k2+rowOffset,p=idx[i],l=light[i],haze=rim[i];
+    k3=k+rowOffset,k4=k2+rowOffset,p=idx[i];
+  const incidence=nx[i]*sx+ny[i]*sy+nz[i]*sz,illum=Math.sqrt(Math.max(0,incidence)),
+    twilight=clamp((incidence+.10)/.10,0,1),l=heights?.67+.35*illum:.14+.08*twilight+.84*illum,
+    haze=rim[i]*(heights?.015:.06+.42*Math.max(0,incidence));
   const r1=source[k]+(source[k2]-source[k])*f,g1=source[k+1]+(source[k2+1]-source[k+1])*f,b1=source[k+2]+(source[k2+2]-source[k+2])*f;
   let red=r1+(source[k3]+(source[k4]-source[k3])*f-r1)*fy,
     green=g1+(source[k3+1]+(source[k4+1]-source[k3+1])*f-g1)*fy,
     blue=b1+(source[k3+2]+(source[k4+2]-source[k3+2])*f-b1)*fy;
-  if(bare){const lum=.31*red+.56*green+.13*blue;red=.42*red+.58*lum*1.07;green=.42*green+.58*lum;blue=.42*blue+.58*lum*.92;}
   let bump=0;
-  if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(bare?1.6:1.25);
+  if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(heights?.55:1.25);
   dest[p]=(red+bump)*l+183*haze;dest[p+1]=(green+bump)*l+82*haze;dest[p+2]=(blue+bump)*l+38*haze;
  }
  let pending=false,missing=false,ready=0;
  if(detailWeight>0){for(let j=0;j<8;j++){if(!needed[j])continue;loadRelief(j);if(relief[j].status==='loading')pending=true;else if(relief[j].status==='error')missing=true;else if(relief[j].status==='ready')ready++;}
  announceDetail(pending?'loading':missing?'partial':'ready');}else announceDetail('global');
  canvas.dataset.detailTiles=String(ready);canvas.dataset.layer=mode;
+ canvas.dataset.sunLon=String(sun.lon);canvas.dataset.sunLat=String(sun.lat);canvas.dataset.solarInstant=String(solarInstant);
+ canvas.dataset.centerIncidence=String(sz);onSun(sun,localSolarTime(yaw/R,sun));
  ctx.putImageData(buffer,0,0);coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
  if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
  if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
- painted=now;dirty=false;}}
+ notifyProbe();painted=now;dirty=false;}}
  if(spin||goal||dirty)request();}
  function request(){if(!raf&&canDraw())raf=requestAnimationFrame(draw);}
  function radius(){return Math.max(70,Math.min(canvas.clientWidth*.447,canvas.clientHeight*.45)*zoom);}
@@ -126,17 +164,28 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  requestAnimationFrame(()=>request());
  }
  function focus(i){if(SITES[i])focusAt(SITES[i]);}
- function setLayer(next){if(!['world','relief','environment'].includes(next)||mode===next)return;mode=next;dirty=true;request();}
- function reset(){selected=null;goal={yaw:-78*R,tilt:9*R};setZoom(1);setSpin(!rm.matches);dirty=true;request();}
+ function setLayer(next){if(!['world','elevation','environment'].includes(next)||mode===next)return;mode=next;if(mode==='elevation')ensureHeight();dirty=true;request();}
+ function reset(){selected=null;clearProbe();goal={yaw:wrap((sun.lon+38)*R),tilt:9*R};setZoom(1);setSpin(!rm.matches);dirty=true;request();}
  function clear(){selected=null;goal=null;dirty=true;canvas.dispatchEvent(new CustomEvent('atlas-drag'));}
- canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);pinch=null;setSpin(false);});
- canvas.addEventListener('pointermove',e=>{const p=pointer.get(e.pointerId);if(!p)return;pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;hover=null;
+ pointer.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,multi:false});
+ if(pointer.size>1)for(const p of pointer.values())p.multi=true;
+ canvas.setPointerCapture(e.pointerId);pinch=null;setSpin(false);
+ });
+ canvas.addEventListener('pointermove',e=>{const p=pointer.get(e.pointerId);
+ if(!p){if(e.pointerType==='mouse'||e.pointerType==='pen'){hover={x:e.clientX,y:e.clientY};notifyProbe();}return;}
+ const next={...p,x:e.clientX,y:e.clientY,moved:p.moved||Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>4};
+ pointer.set(e.pointerId,next);
  if(pointer.size===2){const [a,b]=pointer.values(),dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&dist)setZoom(zoom*dist/pinch);pinch=dist;return;}
  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(!dx&&!dy)return;rotateBy(dx,dy);});
- const end=e=>{pointer.delete(e.pointerId);pinch=null;dirty=true;request();};
+ const end=e=>{const p=pointer.get(e.pointerId);if(!p)return;
+ if(e.type==='pointerup'&&!p.moved&&!p.multi&&pointer.size===1)pinAt(e.clientX,e.clientY);
+ pointer.delete(e.pointerId);pinch=null;dirty=true;request();};
+ canvas.addEventListener('pointerleave',()=>{hover=null;notifyProbe();});
  ['pointerup','pointercancel','lostpointercapture'].forEach(k=>canvas.addEventListener(k,end));
- canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home',' '].includes(e.key))return;e.preventDefault();
- if(e.key==='Home'){clear();reset();}else if(e.key===' ')setSpin(!spin);else if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?-1:1);
+ canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home',' ','Enter','Escape'].includes(e.key))return;if(e.key==='Escape'&&(document.fullscreenElement||canvas.closest('.is-expanded')))return;e.preventDefault();
+ if(e.key==='Enter'){pinCenter();}else if(e.key==='Escape'){clearProbe();}else if(e.key==='Home'){clear();reset();}else if(e.key===' ')setSpin(!spin);else if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?-1:1);
  else{rotateBy(e.key==='ArrowRight'?-40:e.key==='ArrowLeft'?40:0,e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0);}});
  const resize=()=>{dirty=true;request();};new ResizeObserver(resize).observe(canvas.parentElement);
  new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;prev=0;if(visible)resize();}).observe(canvas);
@@ -145,5 +194,5 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  document.addEventListener('fullscreenchange',resize);
  window.addEventListener('scroll',()=>{if(dirty||spin||goal)request();},{passive:true});
  onRotation(spin);onZoom(zoom);siteState(initialSites);request();
- return {focus,focusAt,setLayer,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize};
+ return {focus,focusAt,setLayer,setInstant,clearProbe,pinCenter,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize};
 }

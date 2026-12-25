@@ -3,14 +3,14 @@
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const files=new Set(['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','data/world.json','assets/mars-viking.jpg','assets/orbit.svg',...Array.from({length:8},(_,i)=>'assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp')]);
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp'};
+const files=new Set(['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg',...Array.from({length:8},(_,i)=>'assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp')]);
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
-   const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[],outside=[];
+   const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];
    await p.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();outside.push(route.request().url());return route.abort();});
    p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
    if(w<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
@@ -25,6 +25,28 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    if(w>=500){assert.match(await p.locator('#rate-oxygen-source').innerText(),/^\+/);assert(presentNotes>1);assert.equal(await p.locator('#rule-tag').innerText(),'Модель II · циклы среды');}
    else assert.equal(await p.locator('#rate-oxygen-source').innerText(),'—');
    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'causal-initial-'+w+'.png'),fullPage:true});
+   await p.locator('#origin').click();await p.locator('#reset').click();await p.locator('#globe').scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T17:18:24.945Z'));
+   const archivedSun=await p.locator('#globe').getAttribute('data-sun-lon'),incidence=Number(await p.locator('#globe').getAttribute('data-center-incidence'));
+   assert(Math.abs(Number(archivedSun)+118)<1e-6);
+   let pb=await p.locator('#globe').boundingBox();await p.mouse.move(pb.x+pb.width/2,pb.y+pb.height/2);
+   await p.waitForFunction(()=>!document.querySelector('#probe-info').hidden&&document.querySelector('#probe-height').textContent.includes('Высота MOLA ≈'));
+   assert.match(await p.locator('#probe-temp').innerText(),/^≈/);assert.match(await p.locator('#probe-local').innerText(),/Местное время сола/);assert.match(await p.locator('#probe-near').innerText(),/Вне расчётных точек/);
+   if(w<500){await p.touchscreen.tap(pb.x+pb.width/2,pb.y+pb.height/2);}else{await p.mouse.click(pb.x+pb.width/2,pb.y+pb.height/2);}
+   await p.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');
+   const pointBefore=await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]),tempBefore=await p.locator('#probe-temp').innerText(),clockBefore=await p.locator('#probe-local').innerText();
+   await p.locator('#globe').focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(old=>Math.abs(Number(document.querySelector('#globe').dataset.centerIncidence)-old)>.005,incidence);
+   assert.equal(await p.locator('#globe').getAttribute('data-sun-lon'),archivedSun);
+   assert.deepEqual(await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]),pointBefore);assert.equal(await p.locator('#probe-temp').innerText(),tempBefore);assert.equal(await p.locator('#probe-local').innerText(),clockBefore);
+   const archiveSeconds=await p.locator('#archive-range').evaluate(e=>Math.min(44387,Math.max(1,Math.floor(Number(e.max)/2))));
+   await p.locator('#archive-range').evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},archiveSeconds);
+   await p.waitForFunction(v=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T17:18:24.945Z')+1000*v,archiveSeconds);
+   assert.notEqual(await p.locator('#globe').getAttribute('data-sun-lon'),archivedSun);assert.notEqual(await p.locator('#probe-local').innerText(),clockBefore);
+   assert.deepEqual(await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]),pointBefore);
+   if(process.env.MARS_QA_DIR)await p.locator('#planet-observer').screenshot({path:path.join(process.env.MARS_QA_DIR,'solar-probe-'+w+'.png')});
+   await p.locator('#probe-clear').click();assert.equal(await p.locator('#probe-info').isVisible(),false);
+   await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').isVisible(),false);
+   await p.locator('#live').click();await p.locator('#reset').click();
    await p.getByRole('button',{name:'Среда',exact:true}).click();
    await p.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='environment');
    assert.equal(await p.locator('#environment-tools').isVisible(),true);assert.equal(await p.locator('#layer-legend .legend-item').count(),3);
@@ -44,11 +66,14 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    if(w<500)assert(await p.locator('#planet-observer').evaluate(el=>el.classList.contains('is-expanded')));
    const expanded=await p.locator('#planet-observer').boundingBox();assert(expanded.width>=w-2&&expanded.height>=h-2,'expanded planet spans the whole viewport');
    assert.equal(await p.locator('#environment-tools').isVisible(),true);assert.equal(await p.locator('#inspect-region').isVisible(),true);
+   await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');await p.keyboard.press('Enter');
    const envBounds=await p.locator('#environment-tools').boundingBox();assert(envBounds.y+envBounds.height<=expanded.height+1);
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
-   await p.getByRole('button',{name:'Рельеф',exact:true}).click();
+   await p.getByRole('button',{name:'Высоты',exact:true}).click();
+   await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.height==='ready');
+   assert.match(await p.locator('#map-detail').innerText(),/MOLA/);assert.equal(await p.locator('.height-scale').isVisible(),true);
    await p.locator('#pole-north').click();await p.waitForFunction(()=>!document.querySelector('#marker').hidden&&document.querySelector('#marker-name').textContent.includes('Северная'));
-   assert.match(await p.locator('#coord').innerText(),/76.0° С/);assert.match(await p.locator('#pole-note').innerText(),/статично/);
+   assert.match(await p.locator('#coord').innerText(),/76.0° С/);assert.match(await p.locator('#pole-note').innerText(),/статична/);
    await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready',{},{timeout:20000});
    if(process.env.MARS_QA_DIR)await p.locator('#planet-observer').screenshot({path:path.join(process.env.MARS_QA_DIR,'polar-'+w+'.png')});
    await p.locator('#pole-south').click();await p.waitForFunction(()=>document.querySelector('#coord').textContent.includes('76.0° Ю'));assert.match(await p.locator('#marker-name').innerText(),/Южная/);
@@ -86,7 +111,7 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    await p.locator('#live').click();assert.equal(await p.locator('#mode-label').innerText(),'СЕЙЧАС');
    await p.locator('#rotate').click();assert.equal(await p.locator('#rotate').getAttribute('aria-pressed'),'true');await p.locator('#rotate').click();
    await p.locator('#about summary').click();assert.equal(await p.locator('#about').evaluate(d=>d.open),true);
-   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'body-fixed Sun, historical hover/pin, real MOLA, three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
  }
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

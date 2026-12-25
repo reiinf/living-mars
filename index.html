@@ -16,26 +16,32 @@
 <p class="lead">Одна планета. Одна история.<br> Она идёт, даже когда здесь никого нет.</p>
 <div class="chapter"><span class="chapter-index" id="chapter-index">I</span><div><small id="epoch-label">ТЕКУЩАЯ ЭПОХА</small><strong id="stage-title">Минеральная эпоха</strong><p id="stage-description">На поверхности нет жизни. Первой меняется атмосфера.</p></div></div>
 <a class="down" href="#environment"><span aria-hidden="true">↓</span> К наблюдениям</a></div>
-<div class="instruments" id="planet-observer"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">| | |</span> ОБЪЕКТ 004 </div>
+<div class="instruments" id="planet-observer"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">☉</span> <span id="sun-clock" title="Местное солнечное время центра видимого диска">СОЛ 01</span> </div>
 <div class="scope" id="scope"><div class="orbit o1"></div><div class="orbit o2"></div><div class="ret-h"></div><div class="ret-v"></div>
-<canvas id="globe" width="560" height="500" tabindex="0" role="img" aria-label="Вращаемый глобус Марса. Стрелки поворачивают планету, плюс и минус меняют масштаб, пробел приостанавливает вращение, Home сбрасывает вид."></canvas>
-<div id="marker" hidden><span></span><b id="marker-name"></b></div><div class="model-points" id="model-points" hidden aria-label="Расчётные районы на планете">
+<canvas id="globe" width="560" height="500" tabindex="0" role="img" aria-label="Вращаемый глобус Марса. Стрелки поворачивают планету, плюс и минус меняют масштаб, пробел приостанавливает вращение, Home сбрасывает вид. Наведение показывает наблюдательную оценку; нажатие или Enter закрепляет точку."></canvas>
+<div id="marker" hidden><span></span><b id="marker-name"></b></div><div class="probe-target" id="probe-target" hidden aria-hidden="true"></div>
+<div class="probe-info" id="probe-info" hidden role="region" aria-label="Наблюдательная точка">
+<div class="probe-head"><span id="probe-coord"></span><button id="probe-clear" title="Открепить точку" aria-label="Открепить точку" type="button" hidden>×</button></div>
+<div class="probe-primary"><strong id="probe-temp">—</strong><span id="probe-day">—</span></div>
+<div id="probe-local">—</div><div id="probe-height">—</div>
+<p id="probe-basis"></p><p id="probe-near"></p><p class="probe-disclaimer">Условная температура, не измерение.</p>
+</div><span class="sr-only" id="probe-announcement" aria-live="polite"></span><div class="model-points" id="model-points" hidden aria-label="Расчётные районы на планете">
 <button class="model-point" data-region="0" type="button" hidden disabled><span class="point-num">01</span><span class="point-val"></span></button>
 <button class="model-point" data-region="1" type="button" hidden disabled><span class="point-num">02</span><span class="point-val"></span></button>
 <button class="model-point" data-region="2" type="button" hidden disabled><span class="point-num">03</span><span class="point-val"></span></button>
 </div></div>
 <div class="layer-switch" id="layer-switch" role="group" aria-label="Слой глобуса">
 <button data-layer="world" aria-pressed="true" disabled>Мир</button>
-<button data-layer="relief" aria-pressed="false" disabled>Рельеф</button>
+<button data-layer="elevation" aria-pressed="false" disabled>Высоты</button>
 <button data-layer="environment" aria-pressed="false" disabled>Среда</button>
 </div><div class="compass" aria-hidden="true">С<b>✦</b>Ю</div>
 <div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag" id="map-detail">VIKING / ОБЗОР</span></div></div>
 <div class="controls"><div><button id="rotate" class="rot" aria-label="Автовращение" aria-pressed="false" disabled><span id="rotate-icon" aria-hidden="true">Ⅱ</span> <span id="rotate-text">Вращение</span></button>
 <button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button><button id="fullscreen" class="fullscreen-button" title="На весь экран" aria-label="На весь экран" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
-<p class="help" id="globe-help">Тяните планету для осмотра, приближайте колесом, кнопками или двумя пальцами.</p><div class="layer-tools" id="relief-tools" hidden><div class="layer-head"><span class="layer-kicker">ПОВЕРХНОСТЬ БЕЗ МОДЕЛЬНЫХ ИЗМЕНЕНИЙ</span><div class="pole-actions" role="group" aria-label="Осмотреть полярную область">
+<p class="help" id="globe-help">Наведите или коснитесь точки. Тяните планету для вращения, приближайте колесом или двумя пальцами.</p><div class="layer-tools" id="height-tools" hidden><div class="layer-head"><span class="layer-kicker" id="height-status">MOLA · ВЫСОТЫ</span><div class="pole-actions" role="group" aria-label="Осмотреть полярную область">
 <button id="pole-north" type="button" disabled aria-pressed="false">Северная шапка</button>
 <button id="pole-south" type="button" disabled aria-pressed="false">Южная шапка</button></div></div>
-<p class="layer-note">Светотень существующей карты. Лёд виден на базовой мозаике, но отдельные запасы и таяние пока не рассчитываются.</p>
+<div class="height-scale" aria-label="Шкала высоты над ареоидом, километры"><div></div><span>−8</span><span>−4</span><span>0</span><span>+4</span><span>+8</span><span>+16</span><span>+21 км</span></div><p class="layer-note">Реальная высота MOLA относительно ареоида, грубая сетка 0,5°. Полярные шапки можно осмотреть, но таяние отдельно пока не рассчитывается.</p>
 <p id="pole-note" class="layer-note" hidden></p></div>
 <div class="layer-tools environment-tools" id="environment-tools" hidden>
 <div class="layer-head"><span class="layer-kicker" id="layer-moment">ТРИ МОДЕЛЬНЫХ РАЙОНА</span><div class="layer-selectors">
@@ -95,7 +101,7 @@
 <div class="about-grid"><div><h3>Общие часы</h3><p>Возраст считается от одной даты UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Архив и таймлапс показывают прошедшее время. Они не меняют общие часы или прогресс.</p></div>
 <div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. При приближении подгружаются местные фрагменты рельефа MDIM 2.1; свет, цвет и модельные изменения переданы художественно. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>
 <div><h3>Что будет дальше</h3><p>В эксперименте действует вымышленный приток тепла и летучих веществ. Из них рассчитываются изменения давления, воды и условий для нечеловеческой жизни. Ускоренная эволюция и цветные области будущего не являются научным прогнозом.</p></div>
-<div><h3>Источники</h3><p><a href="https://maps.jpl.nasa.gov/tmaps/mars.html">Карта Viking ↗</a><br><a href="https://ntrs.nasa.gov/api/citations/20220019141/downloads/NASA-TP-20220019141.pdf">Справочные данные NASA ↗</a><br><a href="https://planetarynames.wr.usgs.gov/">Газеттир МАС / USGS ↗</a></p></div></div></details>
+<div><h3>Источники</h3><p><a href="https://maps.jpl.nasa.gov/tmaps/mars.html">Карта Viking ↗</a><br><a href="https://ntrs.nasa.gov/api/citations/20220019141/downloads/NASA-TP-20220019141.pdf">Справочные данные NASA ↗</a><br><a href="https://planetarynames.wr.usgs.gov/">Газеттир МАС / USGS ↗</a><br><a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Высоты MGS MOLA / NASA PDS ↗</a></p></div></div></details>
 </div></div></main>
 <footer><div class="shell"><span>Living Mars <b> / </b> Орбитальная обсерватория</span><span>Изображение: NASA/JPL-Caltech/USGS</span></div></footer>
 <noscript><p class="notice">Для вращения планеты и расчёта её возраста включите JavaScript. <a href="./assets/mars-viking.jpg">Открыть карту поверхности</a>.</p></noscript>
