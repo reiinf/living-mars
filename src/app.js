@@ -1,5 +1,7 @@
 import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
+import {createTimeline} from './timeline.js';
+import {causeView,signed} from './causes.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -33,21 +35,42 @@ function installFullscreen(){
  document.addEventListener('keydown',e=>{
   if(!expanded)return;
   if(e.key==='Escape'){e.preventDefault();exit();}
-  if(e.key==='Tab'&&fallback){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex]')];if(!els.length)return;
+  if(e.key==='Tab'&&fallback){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex],input:not(:disabled),select:not(:disabled)')];if(!els.length)return;
    if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus();}
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
-let world,globe,historyMode=false,activeSite=-1,lastJournal='';
-function timestamp(ms){return new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).format(ms)+' UTC';}
-function showState(){
- const now=historyMode?world.epoch:Date.now(),s=world.sample(now),stage=STAGES[s.stage];
+let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
+const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+function timestamp(ms){return stampFormat.format(ms)+' UTC';}
+function clock(age){const sec=Math.min(86399,Math.max(0,Math.floor((age-Math.floor(age))*86400)));
+ return two(Math.floor(sec/3600))+':'+two(Math.floor(sec/60)%60)+':'+two(sec%60);}
+function timelineView(v){
+ const archive=v.mode!=='live',range=$('archive-range'),maxSec=Math.max(0,Math.floor(v.total/1000));
+ range.max=String(maxSec);range.value=String(Math.min(maxSec,Math.floor(v.age/1000)));range.setAttribute('aria-valuetext','День '+two(v.day+1)+' · '+timestamp(v.ms));
+ range.disabled=maxSec===0;
+ $('archive-time').textContent='ДЕНЬ '+two(v.day+1)+' · '+timestamp(v.ms);
+ $('archive-age').textContent=v.total>=DAY?'ДЕНЬ '+two(v.lastDay+1):'СЕЙЧАС';
+ const input=$('archive-day');input.max=String(v.lastDay+1);if(document.activeElement!==input)input.value=String(v.day+1);
+ $('archive-prev').disabled=v.age<=0;$('archive-next').disabled=v.age>=v.total-1;
+ $('archive-now').disabled=!archive;$('archive-play').disabled=v.total<=1;
+ $('archive-play-text').textContent=v.playing?'Ⅱ Пауза':'▶ История';
+ $('archive-play').setAttribute('aria-label',v.playing?'Пауза таймлапса':'Воспроизвести историю');
+ $('archive-dot').classList.toggle('archive',archive);$('timeline').dataset.archive=String(archive);
+ $('mode-label').dataset.archive=String(archive);
+ $('origin').setAttribute('aria-pressed',String(archive&&v.age===0));$('live').setAttribute('aria-pressed',String(!archive));
+}
+function showState(v=timeline.view(Date.now(),performance.now())){
+ timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
  $('stage-title').textContent=stage.name;$('stage-description').textContent=stage.subtitle;$('chapter-index').textContent=stage.code;
- $('temperature').textContent=fmt(s.temp,1);$('pressure').textContent=fmt(s.pressure,2);$('water').textContent=fmt(100*s.wet,1);$('life').textContent=fmt(100*s.living,1);
- $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=historyMode?'АРХИВ':'СЕЙЧАС';
- const sec=Math.floor((s.age-s.day)*86400);
- $('clock').textContent=two(Math.floor(sec/3600))+':'+two(Math.floor(sec/60)%60)+':'+two(sec%60);
- $('origin').setAttribute('aria-pressed',String(historyMode));$('live').setAttribute('aria-pressed',String(!historyMode));globe?.update(s.sites);
+ $('epoch-label').textContent=archive?'ЭПОХА НА СНИМКЕ':'ТЕКУЩАЯ ЭПОХА';
+ $('temperature').textContent=fmt(s.temp,2);$('pressure').textContent=fmt(s.pressure,3);$('water').textContent=fmt(100*s.wet,2);$('life').textContent=fmt(100*s.living,2);$('oxygen').textContent=fmt(s.oxygenPct,4);
+ $('temperature-delta').textContent=signed(s.daily.temperature)+' °C/сут';$('pressure-delta').textContent=signed(s.daily.pressure)+' мбар/сут';
+ $('water-delta').textContent=signed(s.daily.waterPp)+' п.п./сут';$('life-delta').textContent=signed(s.daily.lifePp)+' п.п./сут';$('oxygen-delta').textContent=signed(s.daily.oxygenPct,6)+' п.п./сут';
+ $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
+ $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
+ $('clock').textContent=clock(s.age);globe?.update(s.sites);
+ causeView(s,causeRegion);
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){
@@ -56,15 +79,32 @@ function showState(){
      title.textContent=e.title;p.textContent=e.text;li.append(date,title,p);fragment.append(li);
    }$('entries').replaceChildren(fragment);lastJournal=key;
  }
- if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Местная вода: '+fmt(100*v.water,1)+'%. Живой покров: '+fmt(100*v.life,1)+'%.';}
+ if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Местная вода: '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  return s;
+}
+function installTimeline(){
+ const update=action=>{action(Date.now(),performance.now());showState();};
+ for(const id of ['origin','live','archive-play','archive-speed','archive-day','cause-region'])$(id).disabled=false;
+ $('origin').onclick=()=>update(now=>timeline.seek(world.epoch,now));
+ $('live').onclick=$('archive-now').onclick=()=>update(now=>timeline.live(now));
+ $('archive-range').oninput=e=>update(now=>timeline.seek(world.epoch+Number(e.target.value)*1000,now));
+ $('archive-prev').onclick=()=>update((now,p)=>timeline.stepDay(-1,now,p));
+ $('archive-next').onclick=()=>update((now,p)=>timeline.stepDay(1,now,p));
+ $('archive-play').onclick=()=>update((now,p)=>{if(timeline.view(now,p).playing)timeline.pause(now,p);else timeline.play(now,p);});
+ $('archive-speed').onchange=e=>update((now,p)=>timeline.setSpeed(Number(e.target.value),now,p));
+ const input=$('archive-day');
+ const jump=()=>{const n=Number(input.value);if(!Number.isFinite(n)||n<1){input.value=String(timeline.view(Date.now(),performance.now()).day+1);return;}update(now=>timeline.jumpDay(n-1,now));input.value=String(timeline.view(Date.now(),performance.now()).day+1);};
+ input.onchange=jump;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};
+ $('cause-region').onchange=e=>{causeRegion=Number(e.target.value);showState();};
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- world=createWorld(await r.json());$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- const s=showState();for(const id of ['origin','live']){$(id).disabled=false;$(id).onclick=()=>{historyMode=id==='origin';showState();};}
- window.setInterval(()=>{if(!document.hidden&&!historyMode)showState();},1000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)showState();});
+ world=createWorld(await r.json());timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ installTimeline();const s=showState();let wasPlaying=false;
+ window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
+  if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
+ },100);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(Date.now(),performance.now());else showState();});
  try{
    globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
@@ -73,7 +113,7 @@ async function main(){
    const clear=()=>{activeSite=-1;places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
    places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>{
-     activeSite=i;places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
+     activeSite=i;causeRegion=i;$('cause-region').value=String(i);places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
      $('globe-help').textContent=SITES[i].description;globe.focus(i);
      $('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
    };});

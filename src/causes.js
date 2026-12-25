@@ -1,0 +1,42 @@
+// Presentation of the exact current step returned by world.sample(). No simulation here.
+const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
+export function signed(value,digits=4){
+ if(!Number.isFinite(value))return '—';
+ if(Object.is(value,-0)||value===0)return '0';
+ const abs=Math.abs(value);
+ digits=Math.min(8,Math.max(digits,Math.ceil(-Math.log10(abs))+1));
+ const small=10**(-digits);
+ if(abs<small)return (value<0?'−':'+')+'<'+fmt(small,digits);
+ return (value<0?'−':'+')+fmt(abs,digits);
+}
+export function causeView(s,region,root=document){
+ const $=id=>root.getElementById(id),set=(id,text)=>{$(id).textContent=text;};
+ const rate=(id,x,digits=4)=>{
+   set(id,signed(x,digits));$(id).dataset.sign=x>0?'pos':x<0?'neg':'zero';
+ };
+ const gate=(id,pass)=>{$(id).dataset.pass=String(pass);$(id).setAttribute('aria-label',(pass?'Условие выполнено: ':'Условие не выполнено: ')+$(id).textContent);};
+ const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1';
+ set('rule-tag',legacy?'Модель I · начальная':'Модель II · циклы среды');
+ rate('rate-pressure',d.pressure); rate('rate-volatiles',d.volatiles);rate('rate-pressure-loss',-d.pressureLoss);
+ rate('rate-temp',d.temperature);rate('rate-heat',d.heat);rate('rate-greenhouse',d.greenhouse);rate('rate-cooling',d.cooling);
+ rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',d.oxygenSource,7);rate('rate-oxygen-sink',-d.oxygenSink,7);rate('rate-oxygen-share',d.oxygenPct,6);
+ if(legacy){set('rate-oxygen-source','—');set('rate-oxygen-sink','—');}
+ set('pressure-reason',legacy?'Давление растёт от условного внешнего притока газа. Этот ранний режим не включает газовые реакции грунта.':'Приток газа повышает давление; окисление грунта удаляет часть газа из атмосферы. Приток ослабевает с приближением к условному пределу 198 мбар.');
+ set('oxygen-reason',legacy?'В ранней главе цикл кислорода ещё не рассчитывается. Парциальное давление зафиксировано на исходном уровне, поэтому доля O₂ меняется только из-за общего давления.':
+ (d.oxygenSource>0?'Жизнь в увлажнённых районах преобразует часть других газов в O₂. Вклад зависит от площади живого покрова × доступной воды. Грунт поглощает часть кислорода.':'Пока нет активных влажных живых сообществ, биологический источник равен нулю. Грунт связывает часть имеющегося кислорода.'));
+ set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля: '+fmt(s.oxygenPct,5)+'% (O₂ / давление атмосферы).');
+ set('oxygen-formula-text',legacy?'В этом сохранённом раннем шаге биологический источник ещё не входит в уравнение.':
+ '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
+
+ $('flow-water').dataset.active=String(s.wet>0||d.waterPp>0);$('flow-life').dataset.active=String(s.living>0||d.lifePp>0);$('flow-oxygen').dataset.active=String(d.oxygenSource>0);
+ set('regional-condition','На расчётном шаге: '+fmt(d.pressureAfter,2)+' мбар · '+fmt(r.localTemp,1)+' °C в районе.');
+ gate('gate-pressure',d.pressureAfter>12);gate('gate-warmth',r.localTemp>-26);gate('gate-wet',r.waterAfter>.08);gate('gate-life-temp',r.localTemp>-13);
+ rate('rate-water',r.waterPp);rate('rate-water-gain',r.waterGainPp);rate('rate-water-loss',-r.waterLossPp);
+ rate('rate-life',r.lifePp);rate('rate-seed',r.seedPp);rate('rate-population',r.growthPp);rate('rate-life-loss',-r.lossPp);
+ const waterBlocks=[];if(d.pressureAfter<=12)waterBlocks.push('атмосфера слишком разрежена');if(r.localTemp<=-26)waterBlocks.push('район слишком холодный');
+ set('water-reason',waterBlocks.length?'Новое накопление равно нулю: '+waterBlocks.join(', ')+'.':
+ 'Условная вместимость района '+fmt(100*r.waterCap,2)+'%. Вода приближается к ней; при ухудшении условий испаряется.');
+ const lifeBlocks=[];if(r.waterAfter<=.08)lifeBlocks.push('воды недостаточно ('+fmt(100*r.waterAfter,2)+'%)');if(r.localTemp<=-13)lifeBlocks.push('слишком холодно');
+ set('life-reason',lifeBlocks.length?'Рост равен нулю: '+lifeBlocks.join(', ')+'.':
+ 'Оба порога пройдены. Есть вклад первичного возникновения и роста существующих сообществ; сухость уменьшает выживший покров.');
+}
