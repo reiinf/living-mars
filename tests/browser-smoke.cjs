@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const files=new Set(['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg',...Array.from({length:8},(_,i)=>'assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp')]);
+const files=new Set(['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','src/geology.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg',...Array.from({length:8},(_,i)=>'assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp')]);
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
@@ -22,10 +22,23 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,'horizontal overflow at '+w);
    const presentPressure=await p.locator('#pressure').innerText(),presentNotes=await p.locator('#entries li').count();
    assert.match(await p.locator('#rate-volatiles').innerText(),/^\+/);
-   if(w>=500){assert.match(await p.locator('#rate-oxygen-source').innerText(),/^\+/);assert(presentNotes>1);assert.equal(await p.locator('#rule-tag').innerText(),'Модель II · циклы среды');}
+   if(w>=500){assert.match(await p.locator('#rate-oxygen-source').innerText(),/^\+/);assert(presentNotes>1);assert.equal(await p.locator('#rule-tag').innerText(),'Модель III · недра');}
    else assert.equal(await p.locator('#rate-oxygen-source').innerText(),'—');
+   assert.equal(await p.locator('#origin-card').isVisible(),true);assert.match(await p.locator('#origin-card').innerText(),/Удар, разбудивший недра/);
+   const stock=async key=>p.locator('#'+key+'-bar').evaluate(el=>({value:el.value,max:el.max}));
+   const currentGas=await stock('gas'),currentHeat=await stock('heat');
+   assert(currentGas.value<currentGas.max&&currentHeat.value<currentHeat.max,'stock spent since genesis');
+   assert.equal(await p.locator('#pressure-escape-row').isVisible(),w>=500);
+   assert.equal(await p.locator('#oxygen-escape-row').isVisible(),w>=500);
+   assert.match(await p.locator('#geology-status').innerText(),w>=500?/Извлечение ограничено остатком/:/Ранняя запись/);
+   if(w>=500){assert.match(await p.locator('#rate-pressure-escape').innerText(),/^−/);assert.match(await p.locator('#rate-oxygen-escape').innerText(),/^−/);}
+   if(process.env.MARS_QA_DIR)await p.locator('#origin-card').screenshot({path:path.join(process.env.MARS_QA_DIR,'origin-'+w+'.png')});
    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'causal-initial-'+w+'.png'),fullPage:true});
-   await p.locator('#origin').click();await p.locator('#reset').click();await p.locator('#globe').scrollIntoViewIfNeeded();
+   await p.locator('#origin').click();
+   assert.deepEqual(await stock('gas'),{max:260,value:260});assert.deepEqual(await stock('heat'),{max:600,value:600});
+   assert.equal(await p.locator('#pressure-escape-row').isVisible(),false);assert.equal(await p.locator('#oxygen-escape-row').isVisible(),false);
+   assert.match(await p.locator('#geology-status').innerText(),/Ранняя запись/);
+   await p.locator('#reset').click();await p.locator('#globe').scrollIntoViewIfNeeded();
    await p.waitForFunction(()=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T17:18:24.945Z'));
    const archivedSun=await p.locator('#globe').getAttribute('data-sun-lon'),incidence=Number(await p.locator('#globe').getAttribute('data-center-incidence'));
    assert(Math.abs(Number(archivedSun)+118)<1e-6);
@@ -131,9 +144,19 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    await p.locator('#archive-speed').selectOption('4');await p.locator('#archive-play').click();await p.waitForFunction(()=>document.querySelector('#mode-label').textContent==='СЕЙЧАС',{},{timeout:20000});assert.equal(await p.locator('#archive-now').isDisabled(),true);
    assert(await p.locator('#entries li').count()>=presentNotes);
    await p.locator('#live').click();assert.equal(await p.locator('#mode-label').innerText(),'СЕЙЧАС');
+   assert((await stock('gas')).value<=currentGas.value);assert((await stock('heat')).value<=currentHeat.value);
    await p.locator('#rotate').click();assert.equal(await p.locator('#rotate').getAttribute('aria-pressed'),'true');await p.locator('#rotate').click();
    await p.locator('#about summary').click();assert.equal(await p.locator('#about').evaluate(d=>d.open),true);
-   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'body-fixed Sun, transient mouse hover/click/drag, intentional touch/keyboard pin, historical probes, real MOLA, three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'body-fixed Sun, transient mouse hover/click/drag, intentional touch/keyboard pin, historical probes, real MOLA, three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances and genesis/remaining stocks, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
  }
+ const exhausted=await b.newContext({viewport:{width:1280,height:850},reducedMotion:'reduce'}),pe=await exhausted.newPage();
+ await exhausted.addInitScript(()=>{Date.now=()=>Date.parse('2026-12-25T17:18:24.945Z')+6000*86400000;});
+ await pe.goto(url);await pe.waitForSelector('html[data-ready=true]');
+ for(const key of ['gas','heat']){assert.equal(await pe.locator('#'+key+'-bar').evaluate(el=>el.value),0);}
+ assert.match(await pe.locator('#geology-status').innerText(),/Оба запаса иссякли/);assert.equal(await pe.locator('#rate-volatiles').innerText(),'0');assert.equal(await pe.locator('#rate-heat').innerText(),'0');
+ assert.match(await pe.locator('#entries').innerText(),/Глубинное тепло иссякло/);assert.match(await pe.locator('#entries').innerText(),/Дегазация прекратилась/);
+ await pe.locator('#origin').click();assert.equal(await pe.locator('#gas-bar').evaluate(el=>el.value),260);
+ assert.equal(await pe.locator('#entries li').count(),1);await exhausted.close();
+ console.log('PASS depleted reserves and journal rewind (virtual future)');
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

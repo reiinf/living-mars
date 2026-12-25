@@ -15,15 +15,35 @@ export function causeView(s,region,root=document){
    set(id,signed(x,digits));$(id).dataset.sign=x>0?'pos':x<0?'neg':'zero';
  };
  const gate=(id,pass)=>{$(id).dataset.pass=String(pass);$(id).setAttribute('aria-label',(pass?'Условие выполнено: ':'Условие не выполнено: ')+$(id).textContent);};
- const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1';
- set('rule-tag',legacy?'Модель I · начальная':'Модель II · циклы среды');
- rate('rate-pressure',d.pressure); rate('rate-volatiles',d.volatiles);rate('rate-pressure-loss',-d.pressureLoss);
+ const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',deep=d.engine==='climate-v3';
+ set('rule-tag',legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
+ const origin=$('origin-card');origin.hidden=!s.geology;
+ if(s.geology){
+   const g=s.geology;
+   const stock=(key,value,max,flow,unit,activity)=>{
+     const f=max>0?value/max:0,bar=$(key+'-bar');
+     bar.max=max||1;bar.value=value;bar.setAttribute('aria-valuetext',fmt(100*f,2)+'% осталось');
+     set(key+'-reserve',(value>0&&value<.01?'<0,01':fmt(value,2))+' / '+fmt(max,0)+' '+unit);
+     set(key+'-ledger','За сутки: '+signed(-flow,3)+' '+unit+' · осталось '+fmt(100*f,2)+'%'+(deep?' · активность '+fmt(100*activity,1)+'%':''));
+     bar.parentElement.dataset.empty=String(value===0);
+   };
+   stock('gas',g.gas,g.initialGas,d.volatiles,'мбар-экв.',d.gasActivity);
+   stock('heat',g.heat,g.initialHeat,d.heat,'°C-экв.',d.heatActivity);
+   set('geology-status',!deep?'Ранняя запись: расход восстановлен по сохранённым суточным потокам; остатки тогда ещё не ограничивали формулу.':
+    g.gas===0&&g.heat===0?'Оба запаса иссякли. Дальнейшие условия определяют оставшаяся атмосфера, охлаждение и потери газа.':
+    'Извлечение ограничено остатком. При остатке 25% доступность источника снижается до 50%. Давление также тормозит выход газа. Запасы не пополняются.');
+ }
+ rate('rate-pressure',d.pressure); rate('rate-volatiles',d.volatiles);rate('rate-pressure-loss',-(d.pressureLoss-(d.pressureEscape??0)));
+ $('pressure-escape-row').hidden=!deep;rate('rate-pressure-escape',-(d.pressureEscape??0));
  rate('rate-temp',d.temperature);rate('rate-heat',d.heat);rate('rate-greenhouse',d.greenhouse);rate('rate-cooling',d.cooling);
- rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',d.oxygenSource,7);rate('rate-oxygen-sink',-d.oxygenSink,7);rate('rate-oxygen-share',d.oxygenPct,6);
+ rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',d.oxygenSource,7);rate('rate-oxygen-sink',-(d.oxygenSink-(d.oxygenEscape??0)),7);
+ $('oxygen-escape-row').hidden=!deep;rate('rate-oxygen-escape',-(d.oxygenEscape??0),7);rate('rate-oxygen-share',d.oxygenPct,6);
  if(legacy){set('rate-oxygen-source','—');set('rate-oxygen-sink','—');}
- set('pressure-reason',legacy?'Давление растёт от условного внешнего притока газа. Этот ранний режим не включает газовые реакции грунта.':'Приток газа повышает давление; окисление грунта удаляет часть газа из атмосферы. Приток ослабевает с приближением к условному пределу 198 мбар.');
+ set('pressure-reason',legacy?'Ранний расчёт: выход газа из очага, без газовых реакций грунта.':
+ deep?(s.geology.gas===0?'Очаг исчерпан: выход газа равен нулю.':'Выход газа зависит от остатка в недрах и ослабевает при приближении к 198 мбар.')+' Грунт связывает O₂; в космос уходит 0,045% атмосферы за сутки.':
+ 'Выход газа повышает давление; окисление грунта удаляет часть газа из атмосферы. В ранней модели приток ослабевает с приближением к 198 мбар.');
  set('oxygen-reason',legacy?'В ранней главе цикл кислорода ещё не рассчитывается. Парциальное давление зафиксировано на исходном уровне, поэтому доля O₂ меняется только из-за общего давления.':
- (d.oxygenSource>0?'Жизнь в увлажнённых районах преобразует часть других газов в O₂. Вклад зависит от площади живого покрова × доступной воды. Грунт поглощает часть кислорода.':'Пока нет активных влажных живых сообществ, биологический источник равен нулю. Грунт связывает часть имеющегося кислорода.'));
+ (d.oxygenSource>0?'Жизнь в увлажнённых районах преобразует часть других газов в O₂. Вклад зависит от площади живого покрова × доступной воды. Грунт поглощает часть кислорода.':'Пока нет активных влажных живых сообществ, биологический источник равен нулю. Грунт связывает часть имеющегося кислорода.')+(deep?' Часть O₂ также уходит вместе с атмосферой.':''));
  set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля: '+fmt(s.oxygenPct,5)+'% (O₂ / давление атмосферы).');
  set('oxygen-formula-text',legacy?'В этом сохранённом раннем шаге биологический источник ещё не входит в уравнение.':
  '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
@@ -35,8 +55,8 @@ export function causeView(s,region,root=document){
  rate('rate-life',r.lifePp);rate('rate-seed',r.seedPp);rate('rate-population',r.growthPp);rate('rate-life-loss',-r.lossPp);
  const waterBlocks=[];if(d.pressureAfter<=12)waterBlocks.push('атмосфера слишком разрежена');if(r.localTemp<=-26)waterBlocks.push('район слишком холодный');
  set('water-reason',waterBlocks.length?'Новое накопление равно нулю: '+waterBlocks.join(', ')+'.':
- 'Условная вместимость района '+fmt(100*r.waterCap,2)+'%. Вода приближается к ней; при ухудшении условий испаряется.');
+ 'Условная вместимость района '+fmt(100*r.waterCap,2)+'%. Вода приближается к ней; при ухудшении условий жидкий покров сокращается; отдельный запас льда пока не рассчитан.');
  const lifeBlocks=[];if(r.waterAfter<=.08)lifeBlocks.push('воды недостаточно ('+fmt(100*r.waterAfter,2)+'%)');if(r.localTemp<=-13)lifeBlocks.push('слишком холодно');
- set('life-reason',lifeBlocks.length?'Рост равен нулю: '+lifeBlocks.join(', ')+'.':
- 'Оба порога пройдены. Есть вклад первичного возникновения и роста существующих сообществ; сухость уменьшает выживший покров.');
+ set('life-reason',lifeBlocks.length?'Рост равен нулю: '+lifeBlocks.join(', ')+'.'+(deep?' Холод и сухость могут сокращать живой покров и устойчивость поселений.':''):
+ 'Оба порога пройдены. Есть вклад первичного возникновения и роста существующих сообществ; сухость уменьшает выживший покров.'+(deep?' При охлаждении и высыхании возможны утрата покрова и поселений.':''));
 }

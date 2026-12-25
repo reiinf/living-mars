@@ -1,5 +1,6 @@
 // One public world; no per-visitor state and no server ticks. Read README before extending.
 import {atmosphere,localStep,oxygenAt,mean} from './climate.js';
+import {volcanicAtmosphere,volcanicLocalStep,spendGeology} from './geology.js';
 export const DAY = 86_400_000;
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const mix = (a,b,f) => a+(b-a)*f;
@@ -20,38 +21,50 @@ function check(w) {
   if(w?.schema!==1 || typeof w.worldId!=='string' || !Number.isInteger(w.seed) || !Number.isFinite(Date.parse(w.epoch)) ||
     !w.epoch.endsWith('Z') || !Number.isFinite(w.genesis?.temperatureC) || !Number.isFinite(w.genesis.pressureMbar) || w.genesis.pressureMbar<=0 ||
     !Array.isArray(w.chapters) || w.chapters[0]?.fromDay!==0) throw Error('Некорректная запись мира');
-  let last=-1, modern=false; const ids=new Set();
-  for(const c of w.chapters){if(!c.id||ids.has(c.id)||!['climate-v1','climate-v2'].includes(c.engine)||(modern&&c.engine==='climate-v1')||!Number.isInteger(c.fromDay)||c.fromDay<=last ||
-    ![c.heat,c.volatiles].every(k=>Number.isFinite(k)&&k>=0&&k<=3))throw Error('Некорректная глава');ids.add(c.id);last=c.fromDay;modern ||= c.engine==='climate-v2';}
+  const engines=['climate-v1','climate-v2','climate-v3'];
+  let last=-1, revision=0; const ids=new Set();
+  if(w.geology&&![w.geology.gasMbarEq,w.geology.heatDegreeEq].every(x=>Number.isFinite(x)&&x>=0))throw Error('Некорректный запас недр');
+  for(const c of w.chapters){const v=engines.indexOf(c.engine);if(!c.id||ids.has(c.id)||v<revision||(v===2&&!w.geology)||!Number.isInteger(c.fromDay)||c.fromDay<=last ||
+    ![c.heat,c.volatiles].every(k=>Number.isFinite(k)&&k>=0&&k<=3))throw Error('Некорректная глава');ids.add(c.id);last=c.fromDay;revision=v;}
 }
 export function createWorld(spec){
   check(spec);
   const w=JSON.parse(JSON.stringify(spec)), epoch=Date.parse(w.epoch);
   const start={day:0,temp:w.genesis.temperatureC,pressure:w.genesis.pressureMbar,oxygenMbar:w.genesis.pressureMbar*.0013,sites:SITES.map(()=>({water:0,life:0,complexity:0,settled:false})),stage:0};
+  if(w.geology)start.geology={gas:w.geology.gasMbarEq,heat:w.geology.heatDegreeEq};
   const frames=[start],notes=[GENESIS_ENTRY],seen=new Set(['genesis']);
   function record(day,key,title,text){if(!seen.has(key)){notes.push({day,key,title,text});seen.add(key);}}
   const chapter=day=>w.chapters.filter(c=>c.fromDay<=day).at(-1);
   const dailyWeather=d=>.88+.16*noise(w.seed,d,4)+.04*Math.sin(d*.27);
+  const isDeep=c=>c.engine==='climate-v3';
+  const airStep=(s,c,weather)=>isDeep(c)?volcanicAtmosphere(s,c,weather,w.geology):atmosphere(s,c,weather);
+  const habitatStep=c=>isDeep(c)?volcanicLocalStep:localStep;
   function tick(s){
     const c=chapter(s.day), d=s.day+1, weather=dailyWeather(d);
-    const air=atmosphere(s,c,weather),{pressure,temp,oxygenMbar}=air;
+    const air=airStep(s,c,weather),{pressure,temp,oxygenMbar}=air,geology=spendGeology(s.geology,air);
     const sites=s.sites.map((old,i)=>{
-      const geo=SITES[i],{water,life,complexity,settled}=localStep(old,geo,d,temp,pressure);
+      const geo=SITES[i],{water,life,complexity,settled}=habitatStep(c)(old,geo,d,temp,pressure);
       if(water>=.025&&old.water<.025)record(d,'wet-'+i,'Вода: '+geo.name,'В модели вода впервые удержалась в заметной части этой области.');
       if(life>=.01&&old.life<.01)record(d,'life-'+i,'Первая колония: '+geo.name,'Влажная ниша поддерживает самостоятельное нечеловеческое сообщество.');
       if(settled&&!old.settled)record(d,'city-'+i,'Поселение: '+geo.name,'Длительное соседство сообществ привело к появлению устойчивой сети построек.');
+      if(isDeep(c)&&old.settled&&!settled)record(d,'city-lost-'+i,'Поселение оставлено: '+geo.name,'Вода, тепло или устойчивость сообщества упали ниже условий обитаемости.');
+      if(isDeep(c)&&old.life>=.01&&life<.01)record(d,'life-faded-'+i,'Живой покров сокращён: '+geo.name,'В этой области заметный покров утрачен; это не доказывает гибель каждого организма.');
       return {water,life,complexity,settled};
     });
     if(air.phototrophy>0)record(d,'oxygen-bio','Кислород от жизни','Влажные живые сообщества начали моделируемое выделение кислорода. Часть его поглощает грунт.');
     if(s.pressure<7 && pressure>=7)record(d,'pressure7','Воздух становится плотнее','Давление в эксперименте впервые пересекло 7 мбар.');
     if(s.temp<-60 && temp>=-60)record(d,'warm60','Линия −60 °C','Средняя модельная температура поднялась выше первого теплового рубежа.');
+    if(isDeep(c)&&geology){
+      if(s.geology.heat>0&&geology.heat===0)record(d,'deep-heat-empty','Глубинное тепло иссякло','Запас теплового импульса израсходован. Нового глубинного нагрева нет; дальше климат определяется атмосферой и охлаждением.');
+      if(s.geology.gas>0&&geology.gas===0)record(d,'deep-gas-empty','Дегазация прекратилась','Доступный запас глубинных газов израсходован. Атмосфера продолжает терять газ.');
+    }
     const stage=sites.some(x=>x.settled)?3:sites.some(x=>x.life>=.01)?2:sites.some(x=>x.water>=.025)?1:0;
-    return {day:d,temp,pressure,oxygenMbar,sites,stage:Math.max(s.stage,stage)};
+    return {day:d,temp,pressure,oxygenMbar,sites,stage:isDeep(c)?stage:Math.max(s.stage,stage),...(geology?{geology}:{})};
   }
   function explain(a,b){
-    const c=chapter(a.day),weather=dailyWeather(a.day+1),air=atmosphere(a,c,weather);
+    const c=chapter(a.day),weather=dailyWeather(a.day+1),air=airStep(a,c,weather);
     const local=a.sites.map((old,i)=>{
-      const x=localStep(old,SITES[i],a.day+1,b.temp,b.pressure);
+      const x=habitatStep(c)(old,SITES[i],a.day+1,b.temp,b.pressure);
       return {localTemp:x.local,thermalFactor:x.thermal,pressureFactor:x.gas,waterCap:x.waterCap,
         waterAfter:x.water,waterGainPp:100*x.waterGain,waterLossPp:100*x.waterLoss,waterPp:100*(b.sites[i].water-old.water),
         seedPp:100*x.seed,growthPp:100*x.livingGrowth,lossPp:100*x.loss,lifePp:100*(b.sites[i].life-old.life),
@@ -59,10 +72,11 @@ export function createWorld(spec){
     });
     const oxygenPct=s=>100*oxygenAt(s)/s.pressure;
     return {engine:c.engine,chapterId:c.id,day:a.day,weather,heat:air.heatSupply,greenhouse:air.greenhouse,cooling:air.cooling,
-      temperature:b.temp-a.temp,volatiles:air.volatiles,pressureLoss:air.oxidation,pressure:b.pressure-a.pressure,
-      oxygenSource:air.phototrophy,oxygenSink:air.oxidation,oxygenMbar:b.oxygenMbar-a.oxygenMbar,
+      temperature:b.temp-a.temp,volatiles:air.volatiles,pressureLoss:air.oxidation+(air.escape??0),pressure:b.pressure-a.pressure,
+      oxygenSource:air.phototrophy,oxygenSink:air.oxidation+(air.oxygenEscape??0),oxygenMbar:b.oxygenMbar-a.oxygenMbar,
       oxygenPct:oxygenPct(b)-oxygenPct(a),oxygenMode:air.oxygenMode,wetLife:air.wetLife,
-      pressureAfter:b.pressure,tempAfter:b.temp,waterPp:mean(local.map(x=>x.waterPp)),lifePp:mean(local.map(x=>x.lifePp)),regions:local};
+      pressureAfter:b.pressure,tempAfter:b.temp,waterPp:mean(local.map(x=>x.waterPp)),lifePp:mean(local.map(x=>x.lifePp)),regions:local,
+      ...(isDeep(c)?{pressureEscape:air.escape,oxygenEscape:air.oxygenEscape,gasActivity:air.gasActivity,heatActivity:air.heatActivity}:{})};
   }
   return { epoch, sample(ms=Date.now()){
     if(!Number.isFinite(ms))throw Error('Некорректное время');
@@ -74,6 +88,7 @@ export function createWorld(spec){
     const pressure=mix(a.pressure,b.pressure,f),oxygenMbar=mix(oxygenAt(a),oxygenAt(b),f);
     return { day, age, temp:mix(a.temp,b.temp,f), pressure,sites,stage:a.stage,
       oxygenMbar,oxygenPct:100*oxygenMbar/pressure,daily:explain(a,b),
+      ...(a.geology?{geology:{gas:mix(a.geology.gas,b.geology.gas,f),heat:mix(a.geology.heat,b.geology.heat,f),initialGas:w.geology.gasMbarEq,initialHeat:w.geology.heatDegreeEq}}:{}),
       // Relative coverage of monitored terrain, **not** global ocean or biomass percentages.
       wet:sites.reduce((s,x)=>s+x.water,0)/sites.length,
       living:sites.reduce((s,x)=>s+x.life,0)/sites.length,

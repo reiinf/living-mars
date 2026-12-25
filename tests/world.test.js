@@ -6,7 +6,7 @@ import {project,detailLocation,DETAIL_TILE,MAX_ZOOM} from '../src/globe.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
 const legacy=JSON.parse(fs.readFileSync(new URL('./legacy-snapshots.json',import.meta.url)));
-const core=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['daily','oxygenMbar','oxygenPct'].includes(k)));
+const core=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['daily','oxygenMbar','oxygenPct','geology'].includes(k)));
 const noRates=s=>Object.fromEntries(Object.entries(s).filter(([k])=>k!=='daily'));
 const close=(a,b)=>assert(Math.abs(a-b)<1e-10,'balance '+a+' != '+b);
 test('the published world identity, seed and genesis clock never reset',()=>{
@@ -24,7 +24,7 @@ test('first-week climate history is a pinned baseline for future releases',()=>{
  const s=at(createWorld(legacy.source),7);assert.equal(s.temp.toFixed(5),'-57.75013');assert.equal(s.pressure.toFixed(5),'15.44076');assert.deepEqual(s.notes.map(n=>[n.key,n.day]),[['genesis',0],['pressure7',1],['warm60',4]]);
 });
 test('a later chapter starts at its own boundary and cannot rewrite any prior snapshot',()=>{
- const changed=structuredClone(source);changed.chapters.push({id:'test-only',fromDay:120,engine:'climate-v2',heat:.2,volatiles:0});
+ const changed=structuredClone(source);changed.chapters.push({id:'test-only',fromDay:120,engine:'climate-v3',heat:.2,volatiles:0});
  const a=createWorld(source),b=createWorld(changed);for(const t of [0,1.31,7,119,119.999,120])assert.deepEqual(noRates(at(a,t)),noRates(at(b,t)));
  assert.notEqual(at(a,120.1).pressure,at(b,120.1).pressure);
 });
@@ -45,7 +45,7 @@ test('atlas features project to the front centre at their own longitude and lati
  for(const p of SITES){const [x,y,z]=project(p.lat,p.lon,p.lat*Math.PI/180,p.lon*Math.PI/180);assert(Math.abs(x)<1e-10&&Math.abs(y)<1e-10&&Math.abs(z-1)<1e-10);}
 });
 test('application assets resolve under a project subpath with no remote runtime dependencies',()=>{
- const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
+ const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','src/geology.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
  const html=fs.readFileSync(new URL('index.html',base),'utf8');assert(!/<(?:img|script|link)\b[^>]*(?:src|href)=["'](?:https?:|\/)/i.test(html));
  const jpg=fs.readFileSync(new URL('assets/mars-viking.jpg',base));assert.equal(jpg.subarray(0,3).toString('hex'),'ffd8ff');
 });

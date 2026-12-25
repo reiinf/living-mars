@@ -157,3 +157,14 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 #probe-near{font-size:10px;color:#e1c49d}
 .probe-disclaimer{font-size:9px;color:#c1c6b5;border-top:1px solid #5b6657;padding-top:4px}
 @media(max-width:670px){.height-scale{font-size:8px}.height-scale span:nth-child(7){left:80%}.probe-info{width:min(216px,calc(100% - 10px));padding:6px 8px;font-size:10px}.probe-primary strong{font-size:21px}.probe-head{font-size:9px}.probe-info p{font-size:10px}#probe-local,#probe-height{font-size:10px}.probe-disclaimer{font-size:9px}#sun-clock{font-size:8px;letter-spacing:0}}
+
+/* 0.5.0 — compact genesis card and actual remaining geological budgets. */
+.origin-card[hidden],.balance-rows>div[hidden]{display:none}
+.origin-card{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(16px,3vw,40px);padding:clamp(18px,2.4vw,30px);margin:0 0 18px;background:#282722;color:#ece9d9;border:1px solid #605347;border-radius:2px;box-shadow:inset 3px 0 #ca8967}
+.origin-story small{font:600 10px/1.35 var(--mono);letter-spacing:.11em;color:#e3a985}.origin-story h3{margin:8px 0 12px;font:400 clamp(25px,2.5vw,36px)/1.07 var(--serif);color:#f4ead8}.origin-story p{font-size:14px;line-height:1.52;color:#e2dccc;margin:0 0 10px}
+.origin-card .origin-caption{font-size:11px;line-height:1.5;color:#bcbaac;margin:7px 0 0}
+.origin-reserves{display:grid;gap:11px;align-content:start;min-width:0}.reserve-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.reserve-title h4{font-size:13px;font-weight:600;margin:0;color:#e2d0b9}.reserve-title strong{font:600 12px/1.35 var(--mono);color:#edcdb5}
+.reserve progress{width:100%;height:8px;background:#171815;border:0;display:block;margin:7px 0 5px;border-radius:0;overflow:hidden;accent-color:#c99573}.reserve progress::-webkit-progress-bar{background:#171815}.reserve progress::-webkit-progress-value{background:#c99573}.reserve progress::-moz-progress-bar{background:#c99573}.reserve[data-stock=heat] progress::-webkit-progress-value{background:#dc8357}.reserve[data-stock=heat] progress::-moz-progress-bar{background:#dc8357}
+.reserve p,.origin-status{font-size:11px;line-height:1.45;color:#d0ccbd;margin:0}.origin-status{border-top:1px solid #5b5146;padding-top:9px;color:#edcbb2}
+.journal a{color:inherit;text-underline-offset:2px}
+@media(max-width:670px){.origin-card{grid-template-columns:1fr;padding:16px;gap:14px}.origin-story p{font-size:13px}.reserve-title strong{font-size:11px}}
