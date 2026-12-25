@@ -14,9 +14,9 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    await p.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();outside.push(route.request().url());return route.abort();});
    p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
    if(w<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
-   // A later date is simulated only in the desktop test browser, to exercise
-   // daily historical snapshots and biogenic O2; production uses Date.now().
-   if(w>=500)await ctx.addInitScript(()=>{const wall=Date.now(),now=Date.now.bind(Date);Date.now=()=>Date.parse('2026-12-25T17:18:24.945Z')+90.4*86400000+(now()-wall);});
+   // Test both early and distant history reproducibly, independent of the
+   // real date the suite is run. Production still uses real Date.now().
+   await ctx.addInitScript(day=>{const wall=Date.now(),now=Date.now.bind(Date);Date.now=()=>Date.parse('2026-12-25T17:18:24.945Z')+day*86400000+(now()-wall);},w>=500?90.4:.25);
    await p.goto(url);await p.waitForSelector('html[data-ready=true]');await p.waitForFunction(()=>document.querySelector('#globe').width>100);
    const texture=await p.locator('#globe').evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let colored=0;for(let i=0;i<a.length;i+=4)if(a[i+3]&&a[i]>a[i+2]+4)colored++;return colored;});assert(texture>8000,'visible textured planet');
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,'horizontal overflow at '+w);
@@ -32,8 +32,20 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    let pb=await p.locator('#globe').boundingBox();await p.mouse.move(pb.x+pb.width/2,pb.y+pb.height/2);
    await p.waitForFunction(()=>!document.querySelector('#probe-info').hidden&&document.querySelector('#probe-height').textContent.includes('Высота MOLA ≈'));
    assert.match(await p.locator('#probe-temp').innerText(),/^≈/);assert.match(await p.locator('#probe-local').innerText(),/Местное время сола/);assert.match(await p.locator('#probe-near').innerText(),/Вне расчётных точек/);
-   if(w<500){await p.touchscreen.tap(pb.x+pb.width/2,pb.y+pb.height/2);}else{await p.mouse.click(pb.x+pb.width/2,pb.y+pb.height/2);}
-   await p.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');
+   // Mouse hover is transient, INCLUDING after a click. A click at one
+   // coordinate must never prevent observations at other coordinates.
+   const cx=pb.x+pb.width/2,cy=pb.y+pb.height/2,hoverPoint=await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]);
+   assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'false');
+   await p.mouse.click(cx,cy);assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'false');
+   await p.mouse.move(cx+28,cy-16);await p.waitForFunction(old=>{const e=document.querySelector('#probe-info');return !e.hidden&&e.dataset.pinned==='false'&&(e.dataset.lat!==old[0]||e.dataset.lon!==old[1]);},hoverPoint);
+   await p.mouse.move(pb.x+3,pb.y+3);assert.equal(await p.locator('#probe-info').isVisible(),false,'outside disc hides hover');
+   await p.mouse.move(cx,cy);assert.equal(await p.locator('#probe-info').isVisible(),true);
+   await p.locator('#reset').hover();assert.equal(await p.locator('#probe-info').isVisible(),false,'mouseleave after click hides hover');
+   await p.mouse.move(cx,cy);await p.locator('#reset').focus();await p.keyboard.press('Escape');
+   assert.equal(await p.locator('#probe-info').isVisible(),false,'Escape clears hover even outside canvas focus');
+   // Touch and keyboard retain deliberately selected observations.
+   if(w<500){await p.touchscreen.tap(cx,cy);}else{await p.locator('#globe').focus();await p.keyboard.press('Enter');}
+   await p.waitForFunction(()=>!document.querySelector('#probe-info').hidden&&document.querySelector('#probe-info').dataset.pinned==='true');
    const pointBefore=await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]),tempBefore=await p.locator('#probe-temp').innerText(),clockBefore=await p.locator('#probe-local').innerText();
    await p.locator('#globe').focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(old=>Math.abs(Number(document.querySelector('#globe').dataset.centerIncidence)-old)>.005,incidence);
    assert.equal(await p.locator('#globe').getAttribute('data-sun-lon'),archivedSun);
@@ -44,7 +56,8 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    assert.notEqual(await p.locator('#globe').getAttribute('data-sun-lon'),archivedSun);assert.notEqual(await p.locator('#probe-local').innerText(),clockBefore);
    assert.deepEqual(await p.locator('#probe-info').evaluate(e=>[e.dataset.lat,e.dataset.lon]),pointBefore);
    if(process.env.MARS_QA_DIR)await p.locator('#planet-observer').screenshot({path:path.join(process.env.MARS_QA_DIR,'solar-probe-'+w+'.png')});
-   await p.locator('#probe-clear').click();assert.equal(await p.locator('#probe-info').isVisible(),false);
+   if(w<500)await p.locator('#probe-clear').tap();else await p.locator('#probe-clear').click();
+   assert.equal(await p.locator('#probe-info').isVisible(),false);
    await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').isVisible(),false);
    await p.locator('#live').click();await p.locator('#reset').click();
    await p.getByRole('button',{name:'Среда',exact:true}).click();
@@ -66,9 +79,10 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    if(w<500)assert(await p.locator('#planet-observer').evaluate(el=>el.classList.contains('is-expanded')));
    const expanded=await p.locator('#planet-observer').boundingBox();assert(expanded.width>=w-2&&expanded.height>=h-2,'expanded planet spans the whole viewport');
    assert.equal(await p.locator('#environment-tools').isVisible(),true);assert.equal(await p.locator('#inspect-region').isVisible(),true);
-   await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');await p.keyboard.press('Enter');
+   await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');
    const envBounds=await p.locator('#environment-tools').boundingBox();assert(envBounds.y+envBounds.height<=expanded.height+1);
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   assert.equal(await p.locator('#probe-info').isVisible(),false,'fullscreen Escape dismisses observation');
    await p.getByRole('button',{name:'Высоты',exact:true}).click();
    await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.height==='ready');
    assert.match(await p.locator('#map-detail').innerText(),/MOLA/);assert.equal(await p.locator('.height-scale').isVisible(),true);
@@ -89,8 +103,16 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    for(let j=0;j<5;j++)await p.mouse.wheel(0,-510);await p.waitForFunction(()=>document.querySelector('#zoom').innerText==='640%');
    try{await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready',{},{timeout:20000});}catch(e){console.error('DETAIL DEBUG',await p.evaluate(()=>({state:document.querySelector('#map-detail').dataset.state,zoom:document.querySelector('#zoom').innerText,tiles:document.querySelector('#globe').dataset.detailTiles,hidden:document.hidden,fs:document.fullscreenElement?.id,canvas:document.querySelector('#globe').getBoundingClientRect().toJSON(),detailRequests:performance.getEntriesByType('resource').filter(r=>r.name.includes('/detail/')).map(r=>[r.name,r.transferSize])})),errors);throw e;}
    assert(Number(await p.locator('#globe').getAttribute('data-detail-tiles'))>0,'fine relief tiles decoded and rendered');
-   const coarseCoord=await p.locator('#coord').innerText();await p.mouse.down();await p.mouse.move(globe.x+globe.width/2+57,globe.y+globe.height/2+23,{steps:5});await p.mouse.up();
+   const coarseCoord=await p.locator('#coord').innerText();await p.mouse.down();
+   assert.equal(await p.locator('#probe-info').isVisible(),false,'drag starts by hiding the hover');
+   await p.mouse.move(globe.x+globe.width/2+57,globe.y+globe.height/2+23,{steps:5});
+   assert.equal(await p.locator('#probe-info').isVisible(),false,'no hover obstructs panning');
+   await p.mouse.up();
    await p.waitForFunction(old=>document.querySelector('#coord').innerText!==old,coarseCoord);
+   await p.waitForFunction(()=>!document.querySelector('#probe-info').hidden&&document.querySelector('#probe-info').dataset.pinned==='false');
+   await p.mouse.click(globe.x+globe.width/2,globe.y+globe.height/2);
+   assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'false','fullscreen deep zoom mouse click never pins');
+   await p.locator('#plus').hover();assert.equal(await p.locator('#probe-info').isVisible(),false,'fullscreen mouseleave after click hides hover');
    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'zoom-'+w+'.png')});
    assert.equal(await p.locator('#zoom').innerText(),'640%');await p.getByRole('button',{name:'Выйти из полноэкранного режима'}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
    await p.locator('#reset').click();assert.equal(await p.locator('#zoom').innerText(),'100%');
@@ -111,7 +133,7 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    await p.locator('#live').click();assert.equal(await p.locator('#mode-label').innerText(),'СЕЙЧАС');
    await p.locator('#rotate').click();assert.equal(await p.locator('#rotate').getAttribute('aria-pressed'),'true');await p.locator('#rotate').click();
    await p.locator('#about summary').click();assert.equal(await p.locator('#about').evaluate(d=>d.open),true);
-   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'body-fixed Sun, historical hover/pin, real MOLA, three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS',w+'×'+h,'body-fixed Sun, transient mouse hover/click/drag, intentional touch/keyboard pin, historical probes, real MOLA, three layers, historical region markers, both poles, fullscreen, Esc, deep zoom, actual relief, panning, atlas, causal balances, timeline scrub/day/pause/speed/live, no overflow/external network');await ctx.close();
  }
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

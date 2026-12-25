@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
 const places=[...document.querySelectorAll('.place')];
-const defaultHelp='Наведите или коснитесь точки. Тяните планету для вращения, приближайте колесом или двумя пальцами.';
+const defaultHelp='Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.';
 function installFullscreen(){
  const box=$('planet-observer'),btn=$('fullscreen'),path=btn.querySelector('path');let fallback=false,expanded=false,returnFocus=null;
  function sync(){
@@ -19,7 +19,7 @@ function installFullscreen(){
   else{box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-modal');}
   btn.setAttribute('aria-pressed',String(now));btn.setAttribute('aria-label',now?'Выйти из полноэкранного режима':'На весь экран');btn.title=now?'Выйти из полноэкранного режима (Esc)':'На весь экран';
   path.setAttribute('d',now?'M10 4v6H4m16 0h-6V4m0 16v-6h6m-16 0h6v6':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
-  if(now)$('globe').focus({preventScroll:true});else{(returnFocus||btn).focus({preventScroll:true});returnFocus=null;}globe?.refresh();
+  if(now)$('globe').focus({preventScroll:true});else{(returnFocus||btn).focus({preventScroll:true});returnFocus=null;}globe?.clearProbe();globe?.refresh();
  }
  async function exit(){
   if(fallback){fallback=false;sync();}
@@ -58,7 +58,7 @@ function updateSun(sun,centerTime){
 }
 function renderProbe(point){
  const box=$('probe-info'),target=$('probe-target');
- if(!point||!lastView){if(!box.hidden){box.hidden=true;target.hidden=true;}lastPinnedAnnouncement='';return;}
+ if(!point||!lastView){if(!box.hidden){box.hidden=true;box.dataset.pinned='false';target.hidden=true;}if(lastPinnedAnnouncement)$('probe-announcement').textContent='';lastPinnedAnnouncement='';return;}
  const s=lastView.s,t=estimateTemperature(s,point.lat,point.lon,point.sun);
  box.hidden=false;box.dataset.pinned=String(point.pinned);box.dataset.phase=t.phase;
  box.dataset.lat=String(point.lat);box.dataset.lon=String(point.lon);box.dataset.instant=String(point.instant);

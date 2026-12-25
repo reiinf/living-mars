@@ -77,6 +77,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
   ensureHeight();onProbe({...p,pinned:!!probe,height:heightAt(heightGrid,p.lat,p.lon),heightStatus,sun,instant:solarInstant});
  }
  function clearProbe(){probe=null;hover=null;notifyProbe();}
+ function hoverAt(clientX,clientY){probe=null;hover={x:clientX,y:clientY};notifyProbe();}
  function pinAt(clientX,clientY){const p=pointAt(clientX,clientY);probe=p?{lat:p.lat,lon:p.lon}:null;hover=null;notifyProbe();}
  function pinCenter(){if(probe){clearProbe();return;}const r=canvas.getBoundingClientRect();setSpin(false);pinAt(r.left+r.width/2,r.top+r.height/2);}
 
@@ -168,24 +169,34 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  function reset(){selected=null;clearProbe();goal={yaw:wrap((sun.lon+38)*R),tilt:9*R};setZoom(1);setSpin(!rm.matches);dirty=true;request();}
  function clear(){selected=null;goal=null;dirty=true;canvas.dispatchEvent(new CustomEvent('atlas-drag'));}
  canvas.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse'&&e.button!==0)return;hover=null;
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ // Beginning a gesture dismisses the previous observation. A mouse click
+ // never pins; only a deliberate touch tap or Enter can do that.
+ clearProbe();
  pointer.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,multi:false});
  if(pointer.size>1)for(const p of pointer.values())p.multi=true;
  canvas.setPointerCapture(e.pointerId);pinch=null;setSpin(false);
  });
  canvas.addEventListener('pointermove',e=>{const p=pointer.get(e.pointerId);
- if(!p){if(e.pointerType==='mouse'||e.pointerType==='pen'){hover={x:e.clientX,y:e.clientY};notifyProbe();}return;}
+ if(!p){if(!pointer.size&&(e.pointerType==='mouse'||e.pointerType==='pen'))hoverAt(e.clientX,e.clientY);return;}
  const next={...p,x:e.clientX,y:e.clientY,moved:p.moved||Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>4};
  pointer.set(e.pointerId,next);
  if(pointer.size===2){const [a,b]=pointer.values(),dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&dist)setZoom(zoom*dist/pinch);pinch=dist;return;}
  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(!dx&&!dy)return;rotateBy(dx,dy);});
  const end=e=>{const p=pointer.get(e.pointerId);if(!p)return;
- if(e.type==='pointerup'&&!p.moved&&!p.multi&&pointer.size===1)pinAt(e.clientX,e.clientY);
- pointer.delete(e.pointerId);pinch=null;dirty=true;request();};
+ pointer.delete(e.pointerId);pinch=null;
+ if(e.type==='pointerup'&&!pointer.size){
+  if(e.pointerType==='touch'){if(!p.moved&&!p.multi)pinAt(e.clientX,e.clientY);}
+  else if(document.elementFromPoint(e.clientX,e.clientY)===canvas)hoverAt(e.clientX,e.clientY);
+ }
+ dirty=true;request();};
  canvas.addEventListener('pointerleave',()=>{hover=null;notifyProbe();});
  ['pointerup','pointercancel','lostpointercapture'].forEach(k=>canvas.addEventListener(k,end));
- canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home',' ','Enter','Escape'].includes(e.key))return;if(e.key==='Escape'&&(document.fullscreenElement||canvas.closest('.is-expanded')))return;e.preventDefault();
- if(e.key==='Enter'){pinCenter();}else if(e.key==='Escape'){clearProbe();}else if(e.key==='Home'){clear();reset();}else if(e.key===' ')setSpin(!spin);else if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?-1:1);
+ // Escape also works if hovering without keyboard focus. The fullscreen
+ // controller separately handles exiting fullscreen without a second press.
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')clearProbe();});
+ canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home',' ','Enter'].includes(e.key))return;e.preventDefault();
+ if(e.key==='Enter'){pinCenter();}else if(e.key==='Home'){clear();reset();}else if(e.key===' ')setSpin(!spin);else if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?-1:1);
  else{rotateBy(e.key==='ArrowRight'?-40:e.key==='ArrowLeft'?40:0,e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0);}});
  const resize=()=>{dirty=true;request();};new ResizeObserver(resize).observe(canvas.parentElement);
  new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;prev=0;if(visible)resize();}).observe(canvas);
