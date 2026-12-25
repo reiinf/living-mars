@@ -45,7 +45,7 @@ test('atlas features project to the front centre at their own longitude and lati
  for(const p of SITES){const [x,y,z]=project(p.lat,p.lon,p.lat*Math.PI/180,p.lon*Math.PI/180);assert(Math.abs(x)<1e-10&&Math.abs(y)<1e-10&&Math.abs(z-1)<1e-10);}
 });
 test('application assets resolve under a project subpath with no remote runtime dependencies',()=>{
- const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
+ const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
  const html=fs.readFileSync(new URL('index.html',base),'utf8');assert(!/<(?:img|script|link)\b[^>]*(?:src|href)=["'](?:https?:|\/)/i.test(html));
  const jpg=fs.readFileSync(new URL('assets/mars-viking.jpg',base));assert.equal(jpg.subarray(0,3).toString('hex'),'ffd8ff');
 });

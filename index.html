@@ -16,15 +16,36 @@
 <p class="lead">Одна планета. Одна история.<br> Она идёт, даже когда здесь никого нет.</p>
 <div class="chapter"><span class="chapter-index" id="chapter-index">I</span><div><small id="epoch-label">ТЕКУЩАЯ ЭПОХА</small><strong id="stage-title">Минеральная эпоха</strong><p id="stage-description">На поверхности нет жизни. Первой меняется атмосфера.</p></div></div>
 <a class="down" href="#environment"><span aria-hidden="true">↓</span> К наблюдениям</a></div>
-<div class="instruments" id="planet-observer"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">| | |</span> ОБЪЕКТ 004 <span class="plus">+</span></div>
+<div class="instruments" id="planet-observer"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">| | |</span> ОБЪЕКТ 004 </div>
 <div class="scope" id="scope"><div class="orbit o1"></div><div class="orbit o2"></div><div class="ret-h"></div><div class="ret-v"></div>
 <canvas id="globe" width="560" height="500" tabindex="0" role="img" aria-label="Вращаемый глобус Марса. Стрелки поворачивают планету, плюс и минус меняют масштаб, пробел приостанавливает вращение, Home сбрасывает вид."></canvas>
-<div id="marker" hidden><span></span><b id="marker-name"></b></div></div>
-<div class="compass" aria-hidden="true">С<b>✦</b>Ю</div>
+<div id="marker" hidden><span></span><b id="marker-name"></b></div><div class="model-points" id="model-points" hidden aria-label="Расчётные районы на планете">
+<button class="model-point" data-region="0" type="button" hidden disabled><span class="point-num">01</span><span class="point-val"></span></button>
+<button class="model-point" data-region="1" type="button" hidden disabled><span class="point-num">02</span><span class="point-val"></span></button>
+<button class="model-point" data-region="2" type="button" hidden disabled><span class="point-num">03</span><span class="point-val"></span></button>
+</div></div>
+<div class="layer-switch" id="layer-switch" role="group" aria-label="Слой глобуса">
+<button data-layer="world" aria-pressed="true" disabled>Мир</button>
+<button data-layer="relief" aria-pressed="false" disabled>Рельеф</button>
+<button data-layer="environment" aria-pressed="false" disabled>Среда</button>
+</div><div class="compass" aria-hidden="true">С<b>✦</b>Ю</div>
 <div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag" id="map-detail">VIKING / ОБЗОР</span></div></div>
 <div class="controls"><div><button id="rotate" class="rot" aria-label="Автовращение" aria-pressed="false" disabled><span id="rotate-icon" aria-hidden="true">Ⅱ</span> <span id="rotate-text">Вращение</span></button>
 <button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button><button id="fullscreen" class="fullscreen-button" title="На весь экран" aria-label="На весь экран" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
-<p class="help" id="globe-help">Тяните планету для осмотра, приближайте колесом, кнопками или двумя пальцами.</p><div class="timeline" id="timeline" aria-label="История планеты">
+<p class="help" id="globe-help">Тяните планету для осмотра, приближайте колесом, кнопками или двумя пальцами.</p><div class="layer-tools" id="relief-tools" hidden><div class="layer-head"><span class="layer-kicker">ПОВЕРХНОСТЬ БЕЗ МОДЕЛЬНЫХ ИЗМЕНЕНИЙ</span><div class="pole-actions" role="group" aria-label="Осмотреть полярную область">
+<button id="pole-north" type="button" disabled aria-pressed="false">Северная шапка</button>
+<button id="pole-south" type="button" disabled aria-pressed="false">Южная шапка</button></div></div>
+<p class="layer-note">Светотень существующей карты. Лёд виден на базовой мозаике, но отдельные запасы и таяние пока не рассчитываются.</p>
+<p id="pole-note" class="layer-note" hidden></p></div>
+<div class="layer-tools environment-tools" id="environment-tools" hidden>
+<div class="layer-head"><span class="layer-kicker" id="layer-moment">ТРИ МОДЕЛЬНЫХ РАЙОНА</span><div class="layer-selectors">
+<label class="sr-only" for="environment-field">Показатель слоя среды</label><select id="environment-field" disabled><option value="temperature">Температура</option><option value="water">Вода</option><option value="life">Живой покров</option></select>
+<label class="sr-only" for="inspect-region">Район на глобусе</label><select id="inspect-region" disabled><option value="0">Маринер</option><option value="1" selected>Эллада</option><option value="2">Олимп</option></select>
+</div></div>
+<div class="layer-legend" id="layer-legend"></div>
+<div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-temp">—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
+<p class="layer-note" id="inspect-cause"></p><p class="layer-note" id="layer-description">Цветные метки относятся только к трём расчётным районам, не к остальной планете.</p>
+</div><div class="timeline" id="timeline" aria-label="История планеты">
 <div class="timeline-head"><div class="timeline-title"><span class="time-dot" id="archive-dot"></span><b>АРХИВ МИРА</b></div><time id="archive-time">День 01</time></div>
 <input id="archive-range" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Момент истории планеты">
 <div class="timeline-foot"><span>НАЧАЛО</span><span id="archive-age">СЕЙЧАС</span></div>
@@ -63,7 +84,7 @@
 <div class="gates"><span id="gate-wet">Вода &gt; 8%</span><span id="gate-life-temp">Температура &gt; −13 °C</span></div>
 <dl class="balance-rows"><div><dt>Возникновение и распространение</dt><dd id="rate-seed">0</dd></div><div><dt>Рост существующих сообществ</dt><dd id="rate-population">0</dd></div><div><dt>Утрата живого покрова</dt><dd id="rate-life-loss">0</dd></div></dl><p id="life-reason" class="balance-note"></p></div></article>
 </div><p class="causal-disclaimer"><b>О модели:</b> это ускоренная фантастическая экология. Пороги и коэффициенты условны; они дают воспроизводимую логику, а не научный прогноз. Скорость относится к текущим земным суткам мира; п.п. — процентные пункты. Условия районов проверяются в рамках расчётного шага, после изменения давления и температуры.</p></section>
-<section class="section atlas" id="atlas"><div class="kicker"><span>03</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе.</p></div></div>
+<section class="section atlas" id="atlas"><div class="kicker"><span>03</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
 <div class="atlas-grid" id="sites">
 <button class="place" type="button" disabled><small>РАЙОН / 01</small><strong>Долины Маринер</strong><span>Система каньонов</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 02</small><strong>Равнина Эллада</strong><span>Ударная впадина</span></button>

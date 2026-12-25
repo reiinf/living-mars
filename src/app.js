@@ -2,6 +2,7 @@ import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
 import {causeView,signed} from './causes.js';
+import {OBSERVATION_FIELDS,POLAR_TARGETS,observation} from './observation.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -35,12 +36,72 @@ function installFullscreen(){
  document.addEventListener('keydown',e=>{
   if(!expanded)return;
   if(e.key==='Escape'){e.preventDefault();exit();}
-  if(e.key==='Tab'&&fallback){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex],input:not(:disabled),select:not(:disabled)')];if(!els.length)return;
+  if(e.key==='Tab'&&fallback){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex],input:not(:disabled),select:not(:disabled)')].filter(el=>el.getClientRects().length>0);if(!els.length)return;
    if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus();}
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
 let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
+let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='';
+const modelPoints=[...document.querySelectorAll('.model-point')],layerButtons=[...document.querySelectorAll('#layer-switch button')];
+function renderLegend(){
+ if(lastLegend===environmentField)return;lastLegend=environmentField;
+ const frag=document.createDocumentFragment(),definition=OBSERVATION_FIELDS[environmentField];
+ for(const item of definition.legend){const span=document.createElement('span'),dot=document.createElement('i');span.className='legend-item';span.dataset.tone=item.tone;dot.setAttribute('aria-hidden','true');span.append(dot,document.createTextNode(item.label));frag.append(span);}
+ $('layer-legend').replaceChildren(frag);
+ $('layer-description').textContent=definition.note+' Только три точки наблюдения, не глобальная карта.';
+}
+function renderObservation(s,v){
+ lastView={s,v};if(layer!=='environment')return;
+ renderLegend();$('layer-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ')+' · 3 РАЙОНА';
+ for(const [i,point] of modelPoints.entries()){
+  const info=observation(s,i,environmentField);point.dataset.tone=info.tone;point.querySelector('.point-val').textContent=info.valueText;
+  const label=info.name+': '+OBSERVATION_FIELDS[environmentField].label+' '+info.valueText;
+  point.setAttribute('aria-label',label);point.title=label;point.setAttribute('aria-pressed',String(i===inspectRegion));
+ }
+ const info=observation(s,inspectRegion,environmentField);
+ $('inspect-region').value=String(inspectRegion);$('inspect-name').textContent=info.name;
+ $('inspect-temp').textContent='T '+info.temperatureText;$('inspect-water').textContent='Вода '+info.waterText;$('inspect-life').textContent='Жизнь '+info.lifeText;
+ $('inspect-cause').textContent=environmentField==='temperature'?'Расчётный шаг: '+info.temperatureText+'; '+info.waterCause:
+  environmentField==='water'?'Вода '+signed(info.waterRate)+' п.п./сут. '+info.waterCause:
+  'Живой покров '+signed(info.lifeRate)+' п.п./сут. '+info.lifeCause;
+}
+function placeModelPoints(points){
+ if(layer!=='environment')return;const w=$('scope').clientWidth;
+ points.forEach((p,i)=>{const el=modelPoints[i];el.hidden=!p.visible;el.style.left=p.x+'px';el.style.top=p.y+'px';el.dataset.align=p.x>w*.67?'left':'right';});
+}
+function clearPole(){
+ poleFocus=null;for(const id of ['pole-north','pole-south'])$(id).setAttribute('aria-pressed','false');
+ $('pole-note').hidden=true;
+}
+function selectSite(i,scroll=false){
+ if(!SITES[i])return;activeSite=i;causeRegion=inspectRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
+ clearPole();places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
+ $('globe-help').textContent=SITES[i].description;globe.focus(i);
+ if(scroll)$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function selectLayer(next){
+ if(!['world','relief','environment'].includes(next)||!globe)return;layer=next;
+ for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.layer===layer));
+ $('relief-tools').hidden=layer!=='relief';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ if(layer==='environment'&&activeSite>=0)inspectRegion=activeSite;
+ globe.setLayer(layer);if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
+}
+function installObservation(){
+ for(const button of layerButtons){button.disabled=false;button.onclick=()=>selectLayer(button.dataset.layer);}
+ $('environment-field').disabled=false;$('environment-field').onchange=e=>{environmentField=e.target.value;if(lastView)renderObservation(lastView.s,lastView.v);};
+ $('inspect-region').disabled=false;$('inspect-region').value=String(inspectRegion);$('inspect-region').onchange=e=>selectSite(Number(e.target.value));
+ modelPoints.forEach((b,i)=>{b.disabled=false;b.onclick=()=>selectSite(i);});
+ for(const key of ['north','south']){
+  const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
+   activeSite=-1;places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
+   clearPole();poleFocus=key;b.setAttribute('aria-pressed','true');$('pole-note').hidden=false;
+   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Изображение инея/льда статично; динамика не входит в эту версию.';
+   $('globe-help').textContent=defaultHelp;globe.focusAt(POLAR_TARGETS[key],1.7);
+  };
+ }
+}
+
 const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
 function timestamp(ms){return stampFormat.format(ms)+' UTC';}
 function clock(age){const sec=Math.min(86399,Math.max(0,Math.floor((age-Math.floor(age))*86400)));
@@ -70,7 +131,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites);
- causeView(s,causeRegion);
+ causeView(s,causeRegion);renderObservation(s,v);
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){
@@ -109,14 +170,11 @@ async function main(){
    globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
     onZoom:z=>{$('zoom').textContent=Math.round(z*100)+'%';$('minus').disabled=z<=MIN_ZOOM+.001;$('plus').disabled=z>=MAX_ZOOM-.001;},
-    onDetail:state=>{$('map-detail').textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[state];$('map-detail').dataset.state=state;}});
-   const clear=()=>{activeSite=-1;places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
+    onDetail:state=>{$('map-detail').textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[state];$('map-detail').dataset.state=state;},onPoints:placeModelPoints});
+   const clear=()=>{activeSite=-1;clearPole();places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
-   places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>{
-     activeSite=i;causeRegion=i;$('cause-region').value=String(i);places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
-     $('globe-help').textContent=SITES[i].description;globe.focus(i);
-     $('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-   };});
+   places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>selectSite(i,true);});
+   installObservation();
    $('minus').onclick=()=>globe.zoom(-1);$('plus').onclick=()=>globe.zoom(1);$('rotate').disabled=false;$('rotate').onclick=()=>globe.spin();
    $('reset').disabled=false;$('reset').onclick=()=>{clear();globe.reset();};installFullscreen();document.documentElement.dataset.ready='true';
  }catch(e){fallback('Глобус не удалось отрисовать. Телеметрия и журнал доступны.');document.documentElement.dataset.ready='limited';}

@@ -5,11 +5,27 @@ export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
 export const DETAIL_TILE=1536, DETAIL_W=DETAIL_TILE*4, DETAIL_H=DETAIL_TILE*2;
 // The high-frequency layer shares the same geographic origin as the original mosaic.
 export function detailLocation(u,v){const x=(((u%1+1)%1)*DETAIL_W)|0,y=clamp(Math.floor(v*DETAIL_H),0,DETAIL_H-1);return {tile:(y>=DETAIL_TILE?4:0)+Math.floor(x/DETAIL_TILE),index:(y%DETAIL_TILE)*DETAIL_TILE+x%DETAIL_TILE};}
+// Smooth sampling of the actual relief, including across tile edges and the
+// 180-degree seam. Missing tiles contribute neutral residual until decoded.
+export function sampleRelief(tiles,needed,u,v,tileSize=DETAIL_TILE){
+ const W=tileSize*4,H=tileSize*2,fx0=((u%1+1)%1)*W,fy0=clamp(v*H,0,H-1);
+ const x0=Math.floor(fx0),x1=(x0+1)%W,y0=Math.floor(fy0),y1=Math.min(H-1,y0+1),fx=fx0-x0,fy=fy0-y0;
+ const col0=Math.floor(x0/tileSize),col1=Math.floor(x1/tileSize),row0=Math.floor(y0/tileSize),row1=Math.floor(y1/tileSize);
+ const tile0=row0*4+col0;needed[tile0]=1;
+ if(col0===col1&&row0===row1){
+  const d=tiles[tile0];if(!d)return 128;
+  const k=(y0%tileSize)*tileSize+x0%tileSize,kNext=k+(y1-y0)*tileSize;
+  return (d[k]+(d[k+1]-d[k])*fx)*(1-fy)+(d[kNext]+(d[kNext+1]-d[kNext])*fx)*fy;
+ }
+ const get=(x,y,row,col)=>{const i=row*4+col;needed[i]=1;const d=tiles[i];return d?d[(y%tileSize)*tileSize+x%tileSize]:128;};
+ const a=get(x0,y0,row0,col0),b=get(x1,y0,row0,col1),c=get(x0,y1,row1,col0),d=get(x1,y1,row1,col1);
+ return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
+}
 export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotation,onZoom,onDetail=()=>{}}){
+export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{}}){
  const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
@@ -29,7 +45,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
    }
  });}
  let geoKey='',geom,buffer,lastOverlay='';const pointer=new Map(),rm=matchMedia('(prefers-reduced-motion: reduce)');
- let yaw=-78*R,tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
+ let mode='world',yaw=-78*R,tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
  // Load local relief tiles only when close enough to benefit. One byte per pixel
  // in the retained cache; decode canvases are released immediately.
  const relief=Array.from({length:8},()=>({status:'new',data:null}));let detailStatus='';
@@ -68,24 +84,32 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  if(goal){const f=rm.matches?1:1-Math.exp(-dt*10);yaw=wrap(yaw+wrap(goal.yaw-yaw)*f);tilt+=(goal.tilt-tilt)*f;dirty=true;if(Math.abs(wrap(goal.yaw-yaw))+Math.abs(goal.tilt-tilt)<.001){yaw=goal.yaw;tilt=goal.tilt;goal=null;}}
  else if(spin&&!pointer.size){yaw=wrap(yaw+dt*.038);dirty=true;}
  if(dirty&&(!painted||now-painted>=45||(!spin&&!goal&&!pointer.size))){const rect=canvas.parentElement.getBoundingClientRect(),width=rect.width,height=rect.height;
- if(width&&height){const cap=pointer.size||goal?500:zoom>1.5?1200:950,res=Math.min(devicePixelRatio||1.0,cap/Math.max(width,height)),w=Math.max(1,Math.round(width*res)),h=Math.max(1,Math.round(height*res));
+ if(width&&height){const cap=pointer.size||goal?(width>700?690:520):zoom>1.5?1600:1000,res=Math.min(devicePixelRatio||1.0,cap/Math.max(width,height)),w=Math.max(1,Math.round(width*res)),h=Math.max(1,Math.round(height*res));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  const screenR=Math.min(width*.447,height*.45)*zoom,r=screenR*(w/width);
  geometry(w,h,r,tilt);const {idx,rows,us,vs,light,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
- const detailWeight=clamp((zoom-1.42)/.55,0,1),needed=new Uint8Array(8),detailData=relief.map(t=>t.data);
- for(let i=0;i<count;i++){const u=(us[i]+offset)%mw,x=u|0,f=u-x,k=(rows[i]+x)*4,k2=x===mw-1?k-(mw-1)*4:k+4,p=idx[i],l=light[i],haze=rim[i];
- let bump=0;
- if(detailWeight>0){const hx=Math.min(DETAIL_W-1,(u/mw*DETAIL_W)|0),hy=clamp((vs[i]*DETAIL_H)|0,0,DETAIL_H-1),
-   tile=(hy>=DETAIL_TILE?4:0)+Math.floor(hx/DETAIL_TILE);needed[tile]=1;
-   const d=detailData[tile];if(d)bump=(d[(hy%DETAIL_TILE)*DETAIL_TILE+(hx%DETAIL_TILE)]-128)*detailWeight*1.25;
+ const bare=mode==='relief',detailWeight=bare?clamp((zoom-.85)/.62,0,1):clamp((zoom-1.42)/.55,0,1),
+   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=bare?base:tex;
+ for(let i=0;i<count;i++){
+  const u=(us[i]+offset)%mw,x=u|0,f=u-x,k=(rows[i]+x)*4,k2=x===mw-1?k-(mw-1)*4:k+4,
+    v=clamp(vs[i]*mh,0,mh-1),fy=v-Math.floor(v),rowOffset=rows[i]<(mh-1)*mw?mw*4:0,
+    k3=k+rowOffset,k4=k2+rowOffset,p=idx[i],l=light[i],haze=rim[i];
+  const r1=source[k]+(source[k2]-source[k])*f,g1=source[k+1]+(source[k2+1]-source[k+1])*f,b1=source[k+2]+(source[k2+2]-source[k+2])*f;
+  let red=r1+(source[k3]+(source[k4]-source[k3])*f-r1)*fy,
+    green=g1+(source[k3+1]+(source[k4+1]-source[k3+1])*f-g1)*fy,
+    blue=b1+(source[k3+2]+(source[k4+2]-source[k3+2])*f-b1)*fy;
+  if(bare){const lum=.31*red+.56*green+.13*blue;red=.42*red+.58*lum*1.07;green=.42*green+.58*lum;blue=.42*blue+.58*lum*.92;}
+  let bump=0;
+  if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(bare?1.6:1.25);
+  dest[p]=(red+bump)*l+183*haze;dest[p+1]=(green+bump)*l+82*haze;dest[p+2]=(blue+bump)*l+38*haze;
  }
- dest[p]=(tex[k]+(tex[k2]-tex[k])*f+bump)*l+183*haze;dest[p+1]=(tex[k+1]+(tex[k2+1]-tex[k+1])*f+bump)*l+82*haze;dest[p+2]=(tex[k+2]+(tex[k2+2]-tex[k+2])*f+bump)*l+38*haze;}
  let pending=false,missing=false,ready=0;
  if(detailWeight>0){for(let j=0;j<8;j++){if(!needed[j])continue;loadRelief(j);if(relief[j].status==='loading')pending=true;else if(relief[j].status==='error')missing=true;else if(relief[j].status==='ready')ready++;}
  announceDetail(pending?'loading':missing?'partial':'ready');}else announceDetail('global');
- canvas.dataset.detailTiles=String(ready);
+ canvas.dataset.detailTiles=String(ready);canvas.dataset.layer=mode;
  ctx.putImageData(buffer,0,0);coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
- if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
+ if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
+ if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
  painted=now;dirty=false;}}
  if(spin||goal||dirty)request();}
  function request(){if(!raf&&canDraw())raf=requestAnimationFrame(draw);}
@@ -93,14 +117,16 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  function rotateBy(dx,dy){clear();setSpin(false);yaw=wrap(yaw-dx/radius());tilt=clamp(tilt+dy/radius(),-1.56,1.56);request();}
  function zoomBy(step){setSpin(false);setZoom(zoom*Math.pow(ZOOM_STEP,step));}
  canvas.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();setSpin(false);setZoom(zoom*Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?450:1),-520,520)*.00165));},{passive:false});
- function focus(i){
- selected=SITES[i];const target={yaw:selected.lon*R,tilt:selected.lat*R};setSpin(false);
+ function focusAt(targetPoint,zoomTo){
+ selected=targetPoint;if(Number.isFinite(zoomTo))setZoom(zoomTo);const target={yaw:selected.lon*R,tilt:selected.lat*R};setSpin(false);
  if(rm.matches){yaw=target.yaw;tilt=target.tilt;goal=null;}else goal=target;
  dirty=true;request();
  // The atlas link scrolls the viewport after focus(). Retry on the next paint
  // even if the cached IntersectionObserver state was from the old viewport.
  requestAnimationFrame(()=>request());
  }
+ function focus(i){if(SITES[i])focusAt(SITES[i]);}
+ function setLayer(next){if(!['world','relief','environment'].includes(next)||mode===next)return;mode=next;dirty=true;request();}
  function reset(){selected=null;goal={yaw:-78*R,tilt:9*R};setZoom(1);setSpin(!rm.matches);dirty=true;request();}
  function clear(){selected=null;goal=null;dirty=true;canvas.dispatchEvent(new CustomEvent('atlas-drag'));}
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointer.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);pinch=null;setSpin(false);});
@@ -119,5 +145,5 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,onRotatio
  document.addEventListener('fullscreenchange',resize);
  window.addEventListener('scroll',()=>{if(dirty||spin||goal)request();},{passive:true});
  onRotation(spin);onZoom(zoom);siteState(initialSites);request();
- return {focus,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize};
+ return {focus,focusAt,setLayer,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize};
 }
