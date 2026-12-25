@@ -16,15 +16,15 @@
 <p class="lead">Одна планета. Одна история.<br> Она идёт, даже когда здесь никого нет.</p>
 <div class="chapter"><span class="chapter-index" id="chapter-index">I</span><div><small>ТЕКУЩАЯ ЭПОХА</small><strong id="stage-title">Минеральная эпоха</strong><p id="stage-description">На поверхности нет жизни. Первой меняется атмосфера.</p></div></div>
 <a class="down" href="#environment"><span aria-hidden="true">↓</span> К наблюдениям</a></div>
-<div class="instruments"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">| | |</span> ОБЪЕКТ 004 <span class="plus">+</span></div>
+<div class="instruments" id="planet-observer"><div class="viewport" id="viewport"><div class="vtop"><span class="ticks" aria-hidden="true">| | |</span> ОБЪЕКТ 004 <span class="plus">+</span></div>
 <div class="scope" id="scope"><div class="orbit o1"></div><div class="orbit o2"></div><div class="ret-h"></div><div class="ret-v"></div>
 <canvas id="globe" width="560" height="500" tabindex="0" role="img" aria-label="Вращаемый глобус Марса. Стрелки поворачивают планету, плюс и минус меняют масштаб, пробел приостанавливает вращение, Home сбрасывает вид."></canvas>
 <div id="marker" hidden><span></span><b id="marker-name"></b></div></div>
 <div class="compass" aria-hidden="true">С<b>✦</b>Ю</div>
-<div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag">VIKING / USGS</span></div></div>
+<div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag" id="map-detail">VIKING / ОБЗОР</span></div></div>
 <div class="controls"><div><button id="rotate" class="rot" aria-label="Автовращение" aria-pressed="false" disabled><span id="rotate-icon" aria-hidden="true">Ⅱ</span> <span id="rotate-text">Вращение</span></button>
-<button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
-<p class="help" id="globe-help">Поверните планету указателем или выберите район ниже.</p></div>
+<button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button><button id="fullscreen" class="fullscreen-button" title="На весь экран" aria-label="На весь экран" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
+<p class="help" id="globe-help">Тяните планету для осмотра, приближайте колесом, кнопками или двумя пальцами.</p></div>
 </div><div class="shell ticker"><span class="live"><i></i><b id="mode-label">СЕЙЧАС</b></span><span id="day-label">ДЕНЬ 01</span><span id="clock">00:00:00</span><span class="tline"></span><span class="unique">МИР 01 <b> / </b> ОБЩИЙ ДЛЯ ВСЕХ</span></div></section>
 <div class="paper"><div class="shell">
 <section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p>Показания модели, а не телеметрия реального Марса.</p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
@@ -42,7 +42,7 @@
 <section id="journal" class="section journal"><div><div class="kicker"><span>03</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Запись появляется, когда меняются условия, а не когда кто-то открывает страницу.</p></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
 <details id="about"><summary>Как устроен этот мир <span aria-hidden="true">+</span></summary>
 <div class="about-grid"><div><h3>Общие часы</h3><p>Возраст считается от одной даты UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Вид «При старте» меняет только ваш ракурс истории.</p></div>
-<div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. Свет и цвет переданы художественно. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>
+<div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. При приближении подгружаются местные фрагменты рельефа MDIM 2.1; свет, цвет и модельные изменения переданы художественно. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>
 <div><h3>Что будет дальше</h3><p>В эксперименте действует вымышленный приток тепла и летучих веществ. Из них рассчитываются изменения давления, воды и условий для нечеловеческой жизни. Ускоренная эволюция и цветные области будущего не являются научным прогнозом.</p></div>
 <div><h3>Источники</h3><p><a href="https://maps.jpl.nasa.gov/tmaps/mars.html">Карта Viking ↗</a><br><a href="https://ntrs.nasa.gov/api/citations/20220019141/downloads/NASA-TP-20220019141.pdf">Справочные данные NASA ↗</a><br><a href="https://planetarynames.wr.usgs.gov/">Газеттир МАС / USGS ↗</a></p></div></div></details>
 </div></div></main>

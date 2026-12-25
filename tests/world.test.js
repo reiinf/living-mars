@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DAY,createWorld,SITES} from '../src/world.js';
-import {project} from '../src/globe.js';
+import {project,detailLocation,DETAIL_TILE,MAX_ZOOM} from '../src/globe.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
 test('the published world identity, seed and genesis clock never reset',()=>{
@@ -46,3 +46,9 @@ test('application assets resolve under a project subpath with no remote runtime 
  const jpg=fs.readFileSync(new URL('assets/mars-viking.jpg',base));assert.equal(jpg.subarray(0,3).toString('hex'),'ffd8ff');
 });
 
+
+test('detailed local tiles retain latitude order, 180° seam and valid zoom',()=>{
+ assert(MAX_ZOOM>=6);
+ assert.deepEqual(detailLocation(0,0),{tile:0,index:0});assert.deepEqual(detailLocation(1,0),{tile:0,index:0});assert.deepEqual(detailLocation(.25,0),{tile:1,index:0});assert.deepEqual(detailLocation(.99,.5).tile,7);assert.equal(detailLocation(.5,1).index,DETAIL_TILE*(DETAIL_TILE-1));
+ for(let n=0;n<8;n++){const path=new URL('../assets/detail/'+Math.floor(n/4)+'-'+n%4+'.webp',import.meta.url),f=fs.readFileSync(path);assert.equal(f.subarray(0,4).toString(),'RIFF');assert.equal(f.subarray(8,12).toString(),'WEBP');assert(f.length>50000&&f.length<400000);}
+});

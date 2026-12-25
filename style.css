@@ -11,3 +11,15 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 @media(max-width:670px){.controls button{height:42px;min-width:42px}}
+
+/* The observatory itself expands, together with all camera controls. */
+.fullscreen-button{display:grid;place-items:center}
+#map-detail[data-state=ready]{color:#e6c6a9}#map-detail[data-state=loading]{color:#d8b27f}
+.instruments:fullscreen,.instruments.is-expanded{background:#131512;color:#e9e7dd;display:flex;flex-direction:column;justify-content:center;gap:0;box-sizing:border-box;padding:clamp(10px,2vw,24px);width:100%;height:100%;margin:0;overflow:hidden}
+.instruments.is-expanded{position:fixed;inset:0;z-index:10000;width:100vw;height:100vh;height:100dvh}
+body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
+.instruments:fullscreen .viewport,.instruments.is-expanded .viewport{flex:1;min-height:0;height:auto}
+.instruments:fullscreen .controls,.instruments.is-expanded .controls{flex:none;padding-top:10px}
+.instruments:fullscreen .help,.instruments.is-expanded .help{margin-bottom:2px;flex:none}
+.instruments:fullscreen .fullscreen-button,.instruments.is-expanded .fullscreen-button{border-color:#d6a27d;color:#f1d0ad}
+@media(max-width:670px){.controls>div{gap:4px}.controls .rot{padding:0 6px}.controls button{min-width:40px;height:40px}.controls{gap:4px}.help{min-height:1.4em}.instruments:fullscreen,.instruments.is-expanded{padding:max(9px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}}
