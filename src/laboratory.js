@@ -1,6 +1,16 @@
 // Read-only instruments. The selected frame is their only state source; a missing
 // reservoir is an unknown quantity, never a zero reconstructed from later chapters.
 import {SITES} from './world.js';
+import {openAtmosphere,diagnoseAtmosphere} from './atmosphere.js';
+import {HYDROLOGY_SITES} from './hydrology.js';
+// An explicit scenario card applies only to the actual live opening day.
+// The archive is a different product: it describes records the old engine
+// really computed, so even these read-only starting assumptions are absent there.
+export function scenarioPreview(s,v){
+ if(v.mode!=='live'||s.day!==0||s.daily.engine!=='climate-v1'||!s.geology||s.atmosphere||s.hydrology)return null;
+ const {species,meanMolarMass}=diagnoseAtmosphere(openAtmosphere(s.pressure,s.oxygenMbar,s.geology.gas));
+ return {species,meanMolarMass,columns:HYDROLOGY_SITES};
+}
 const $=id=>document.getElementById(id);
 const put=(id,t)=>set($(id),t);
 const set=(el,text)=>{if(el.textContent!==text)el.textContent=text;};
@@ -38,7 +48,7 @@ function dl(id,pairs){const el=$(id),key=pairs.map(p=>p[0]).join('|');let model=
 function clear(ids){for(const id of ids){const el=$(id);if(el.childNodes.length)el.replaceChildren();structures.delete(el);}}
 function mix(rows){const el=$('air-mix'),key=rows.map(r=>r.id).join('|');let m=structures.get(el);
  if(m?.key!==key){m={key,parts:rows.map(r=>{const seg=elem('i');seg.style.background=GASES[r.id][2];return seg;})};el.replaceChildren(...m.parts);structures.set(el,m);}
- rows.forEach((r,i)=>{const seg=m.parts[i];seg.style.width=Math.max(0,Math.min(100,r.share))+'%';seg.title=r.name+' · '+pct(r.share);});
+ rows.forEach((r,i)=>{const seg=m.parts[i];seg.style.width=Math.max(0,Math.min(100,r.share))+'%';seg.title=r.name+' · '+(r.estimate?'≈':'')+pct(r.share);});
 }
 function budget(pairs){const el=$('air-budget'),key=pairs.map(p=>p[0]).join('|');let m=structures.get(el);
  if(m?.key!==key){m={key,rows:pairs.map(([label])=>{const row=elem('div',null,'air-budget-row'),bar=elem('span',null,'air-budget-bar'),fill=elem('i'),text=elem('strong');bar.setAttribute('aria-hidden','true');bar.append(fill);row.append(elem('span',label),bar,text);return {row,fill,text};})};el.replaceChildren(...m.rows.map(r=>r.row));structures.set(el,m);}
@@ -55,14 +65,15 @@ function reasonForOxygen(d){
  return 'Парциальное давление O₂ увеличивается. Это не само по себе свидетельство возникновения живых организмов.';
 }
 export function renderAtmosphere(s,v){
- const atm=s.atmosphere,d=s.daily,a=atm?.diagnostics?.species;
- const panel=$('atmosphere');panel.dataset.record=a?'species':'partial';put('air-time',moment(v));
- put('air-total',fixed.format(s.pressure));put('air-mode',a?'Состав газовой смеси':'Что известно в этой главе');
- const rows=a?species.filter(k=>k!=='other'||a[k]?.partialMbar>0).map(id=>({id,name:GASES[id][0]+' · '+GASES[id][1],partial:a[id].partialMbar,share:100*a[id].moleFraction})): [
+ const atm=s.atmosphere,d=s.daily,a=atm?.diagnostics?.species,preview=scenarioPreview(s,v),mixSpecies=a||preview?.species;
+ const panel=$('atmosphere');panel.dataset.record=a?'species':preview?'estimate':'partial';put('air-time',moment(v));
+ put('air-total',fixed.format(s.pressure));put('air-mode',a?'Состав газовой смеси':preview?'Начальная оценка состава':'Что известно в этой главе');
+ $('air-preview').hidden=!preview;
+ const rows=mixSpecies?species.filter(k=>k!=='other'||mixSpecies[k]?.partialMbar>0).map(id=>({id,name:GASES[id][0]+' · '+GASES[id][1],partial:id==='o2'?s.oxygenMbar:mixSpecies[id].partialMbar,share:id==='o2'?s.oxygenPct:100*mixSpecies[id].moleFraction,estimate:Boolean(preview&&id!=='o2')})): [
   {id:'o2',name:'O₂ · Кислород',partial:s.oxygenMbar,share:s.oxygenPct},
   {id:'unknown',name:GASES.unknown[1],partial:Math.max(0,s.pressure-s.oxygenMbar),share:Math.max(0,100-s.oxygenPct)}];
- mix(rows);table('air-composition',['Газ','мбар','Молярная доля'],rows.map(r=>({...r,cells:[num(r.partial),pct(r.share)]})),'gas');
- put('air-note',a?'Разбиение смеси — расчётное приближение, основанное на исследованных газах Марса. Неучтённые следовые газы не восстановлены. Средняя молярная масса: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':'Здесь O₂ учитывается отдельно. Остаток нельзя разложить на CO₂, N₂ и другие газы задним числом: их запасы эта глава не различала. Остальные газы — известный общий вклад, а не известный состав.');
+ mix(rows);table('air-composition',['Газ','мбар','Молярная доля'],rows.map(r=>({...r,cells:[(r.estimate?'≈':'')+num(r.partial),(r.estimate?'≈':'')+pct(r.share)]})),'gas');
+ put('air-note',a?'Разбиение смеси — расчётное приближение, основанное на исследованных газах Марса. Неучтённые следовые газы не восстановлены. Средняя молярная масса: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':preview?'Общее давление и парциальное давление O₂ взяты из текущего снимка. Знак ≈ означает начальное допущение: остальные газы разложены пропорционально относительным долям исследованных газов сегодняшнего Марса с сохранением общего давления. Это оценка смеси сейчас, а не запись будущего и не новые потоки.':'Здесь O₂ учитывается отдельно. Остаток нельзя разложить на CO₂, N₂ и другие газы задним числом: их запасы эта глава не различала. Остальные газы — известный общий вклад, а не известный состав.');
  put('air-o2-partial',num(s.oxygenMbar));put('air-o2-percent',num(s.oxygenPct));
  put('air-o2-delta',signed(d.oxygenMbar)+' мбар/сут');put('air-o2-percent-delta',signed(d.oxygenPct)+' п.п./сут · '+signed(d.oxygenPct*10000)+' ppm/сут');
  put('air-oxygen-reason',reasonForOxygen(d)+(a?' Изменение парциального давления в этой модели включает изменение молярной массы всей смеси; это не прямое измерение массы O₂.':''));
@@ -71,7 +82,7 @@ export function renderAtmosphere(s,v){
   ['Выход из недр',sum(atm.flows.degassed)],['Связывание грунтом',-sum(atm.flows.bound)],['Уход в космос',-sum(atm.flows.escaped)]
  ]:[['Выход из недр',d.volatiles],['Поглощение грунтом',-(d.pressureLoss-escape)],...(d.pressureEscape===undefined?[]:[['Уход в космос',-escape]])];
  budget(pairs);put('air-net',signed(d.pressure)+' мбар/сут');
- put('air-ledger-note',a?'Строки: изменение массы столба газа в мбар-экв. за сутки. Сумма равна изменению общего давления. Для отдельного газа мбар-экв. массы не равен парциальному давлению.':'Показаны потоки в старых уравнениях давления за полные сутки. Неизвестный состав не позволяет разделить их по газам.');
+ put('air-ledger-note',a?'Строки: изменение массы столба газа в мбар-экв. за сутки. Сумма равна изменению общего давления. Для отдельного газа мбар-экв. массы не равен парциальному давлению.':preview?'Показаны действующие потоки давления за полные сутки. Оценка состава выше пока не разделяет эти суточные потоки по газам.':'Показаны потоки в уравнениях этой главы за полные сутки. Неизвестный состав не позволяет разделить их по газам.');
  $('air-fluxes').hidden=$('air-reservoirs').hidden=$('air-retention').hidden=!a;
  if(!a){clear(['air-flow-table','air-reservoirs','air-warming-table','air-warming-note']);return;}
  dl('air-reservoirs',[[ 'Остаток в недрах',unit(atm.diagnostics.totals.deep,'мбар-экв.')],['Связано в грунте',unit(atm.diagnostics.totals.bound,'мбар-экв.')],['Ушло в космос',unit(atm.diagnostics.totals.escaped,'мбар-экв.')],['Остаток способности связывать O₂',unit(atm.diagnostics.oxygenBindingRemainingMbarEq,'мбар-экв.')]]);
@@ -90,7 +101,7 @@ export function renderChemistry(s,v,i){
  const dry=h&&h.liquid===0;
  put('chem-intro',c?'Диагностика состава и физических ограничений в выбранной точке. Количества веществ в газах и жидкости не дают автоматической оценки, доступны ли они живому организму.':'Для жизни недостаточно нагреть грунт и найти воду. Нужны доступные вещества, источник свободной энергии и переход к самовоспроизведению.');
  factors([
-  !h?['unknown','Не оценена','Для старого снимка не определена масса растворителя.']:dry?['absent','Нет жидкой H₂O','Вода может сохраняться в виде льда или пара, но раствора сейчас нет.']:['present',r?.waterPresent?'Обнаружена в модели':'Следовая жидкая фаза',unit(h.liquid,'кг/м²')+' жидкой воды; пригодность раствора не следует из его массы.'],
+  !h?['unknown','Не оценена','В расчёте этой главы не определена масса жидкого растворителя.']:dry?['absent','Нет жидкой H₂O','Вода может сохраняться в виде льда или пара, но раствора сейчас нет.']:['present',r?.waterPresent?'Обнаружена в модели':'Следовая жидкая фаза',unit(h.liquid,'кг/м²')+' жидкой воды; пригодность раствора не следует из его массы.'],
   ['unknown','Не оценены',c?'Углерод, азот, фосфор, сера и другие элементы не считаются доступными без модели химического обмена.':null],
   ['unknown','Не оценена',c?'Прямой падающий солнечный поток вычислен, но его поглощение, доступный химический градиент и полезная работа ещё не рассчитаны.':null],
   ['unknown','Нет подтверждения',s.living>0&&!c?'В ранней модели записан живой покров, но механизм наследования и воспроизведения не моделировался.':'Модель этой области не подтверждает зарождение или воспроизведение линии. Жидкая вода сама по себе этого не доказывает.']

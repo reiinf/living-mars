@@ -7,7 +7,8 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createWorld,DAY} from '../src/world.js';
 import {HYDROLOGY_SITES} from '../src/hydrology.js';
-const spec=JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url)));
+const active=JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
 // Pin the fourth rule, not arbitrary future chapters the project may later decide to add.
 const candidate={...spec,chapters:spec.chapters.slice(0,4)};
 const epoch=Date.parse('2026-12-25T17:18:24.945Z');
@@ -40,6 +41,43 @@ const goldenWaterChapter=[
  [345513600,'dc3af1cb12a52438751b3ad50bb3760e91f9e60e5bbf1924513cda6f3ad4ac71'],
  [345599999,'7561a83913db695e99eb5f91da8e662369210aa3381c2c953f35b8c2fc7d84b0']
 ];
+// After the observer requested that already implemented mechanisms stop waiting until
+// day 4, only the as-yet-unlived forecast was superseded. These independently frozen
+// complete 0.7.0 observations audit every part of the one preserved earth day.
+const livedDayZero=[
+ ...golden.filter(([ms])=>ms<DAY),
+ [6000,'90988e9b67f342d4ee2f3ac9ad57ebbe252d20b6eb21a3df7d8993cd0cee637a'],
+ [4320000,'b20f58d87a3d1ad362f178ab2135ef860b4b6cfbd1843504592f7d22b1e7811d'],
+ [8640000,'e7ae5471b5253d08ef2f98f1fe9105785cea73af5cbb9dc2674495d04fd00164'],
+ [17280000,'390142e172a11133e11225777cfc87883f6916bdcc6d14ed38a0d2b3f12d0ded'],
+ [34560000,'2b5e96e3b345775265744a32f624d5ce7b49fa7b766ebeed9b4178fbc73353e7'],
+ [43200000,'905a807e5bd0b493ffc58198b04bde183c13e37a5f3fff18e42b81ce3e97a4c6'],
+ [51840000,'c27038236f7cb317967f831e1e9f7702d1e10b287fd2eebb9624633895c62216'],
+ [69120000,'b4e810c7d9e8b34236de67f1ff17b09256ebd4ba1628eca6f0e13dd5b9565a11'],
+ [85536000,'219627d2cdb093e433cbf3b8d68fe9e51c3718149dbd96691a914e96d2f707b7']
+];
+test('the first lived day remains bit-identical; resolved models start together without any new impulse',()=>{
+ assert.equal(active.epoch,spec.epoch);assert.equal(active.seed,spec.seed);assert.equal(active.worldId,spec.worldId);
+ assert.deepEqual(active.chapters.map(({fromDay,engine})=>[fromDay,engine]),[[0,'climate-v1'],[1,'climate-v5']]);
+ const w=createWorld(active),old=createWorld(spec);at(w,1000);
+ for(const [ms,hash] of livedDayZero){const s=w.sample(epoch+ms);
+  assert.equal(digest(s),hash,`already lived day0 changed at ${ms} ms`);
+  for(const key of ['hydrology','atmosphere','geochemistry'])assert(!(key in s),'an archive observation must not inherit newer instruments');
+ }
+ // Additionally compare a dense subday sweep against the entire independent old engine fixture.
+ for(let mins=0;mins<24*60;mins+=13)assert.deepEqual(w.sample(epoch+mins*60000),old.sample(epoch+mins*60000));
+ const s=at(w,1),previous=at(old,1),{daily,hydrology,atmosphere,geochemistry,...point}=s;
+ assert.equal(daily.engine,'climate-v5');assert.equal(hydrology.fromDay,1);assert.equal(atmosphere.fromDay,1);
+ const {daily:oldDaily,...oldPoint}=previous;
+ assert.deepEqual(point,oldPoint,'first elapsed day leaves exactly its former temperature, oxygen, pressure, remaining reserves and journal');
+ near(s.temp,-62.28519576349711,1e-12);near(s.pressure,7.579582902242991,1e-12);near(s.oxygenMbar,.008268,1e-12);
+ near(s.geology.gas,258.780417097757,1e-12);near(s.geology.heat,599.2854219510072,1e-12);
+ near(atmosphere.diagnostics.totals.air,s.pressure,1e-12);near(atmosphere.diagnostics.totals.deep,s.geology.gas,1e-12);
+ near(atmosphere.diagnostics.totals.air+atmosphere.diagnostics.totals.deep,266.36,1e-12);
+ assert.equal(atmosphere.diagnostics.totals.bound,0);assert.equal(atmosphere.diagnostics.totals.escaped,0);
+ [8,24,2].forEach((ice,i)=>{const h=hydrology.sites[i];near(h.ice,ice,1e-12);assert.equal(h.liquid,0);assert.equal(h.vapor,0);assert.equal(h.readiness.ready,null);assert.equal(geochemistry.sites[i].ready,null);});
+ assert.equal(s.living,0);assert.equal(s.wet,0);
+});
 test('adding atmospheric species does not change any earlier water-column sample',()=>{
  const next={...spec,chapters:spec.chapters.slice(0,5)}, w=createWorld(next);
  // This assertion prevents the test accidentally exercising a pre-v5 fixture forever.

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {DAY,SITES,createWorld} from '../src/world.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from '../src/observation.js';
 import {sampleRelief,project} from '../src/globe.js';
-const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const source=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const previousSource=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 test('frozen climate-v3 atlas preserves the former wetness and biology rules without inventing phase inventories',()=>{
  const w=createWorld(previousSource),start=w.sample(w.epoch),late=w.sample(w.epoch+90.4*DAY),copy=structuredClone(late);

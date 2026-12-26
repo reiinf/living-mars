@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {DAY,createWorld,SITES} from '../src/world.js';
 import {project,detailLocation,DETAIL_TILE,MAX_ZOOM} from '../src/globe.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const staged=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const v3Spec=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
 const legacy=JSON.parse(fs.readFileSync(new URL('./legacy-snapshots.json',import.meta.url)));
@@ -59,7 +60,7 @@ test('detailed local tiles retain latitude order, 180° seam and valid zoom',()=
 });
 
 test('all frozen legacy snapshots are bit-for-bit unchanged, and published past is exactly the same',()=>{
- const old=createWorld(legacy.source),now=createWorld(source);
+ const old=createWorld(legacy.source),now=createWorld(staged);
  for(const {t,ms,state} of legacy.samples){assert.deepEqual(core(old.sample(ms)),state);if(t<=1)assert.deepEqual(core(now.sample(ms)),state);}
  assert.equal(at(now,.999).daily.engine,'climate-v1');assert.equal(at(now,1).daily.engine,'climate-v2');
  assert.equal(at(now,0).oxygenMbar,at(now,1).oxygenMbar);close(at(now,0).oxygenPct,.13);

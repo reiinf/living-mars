@@ -6,7 +6,8 @@ import {createWorld,DAY,SITES} from '../src/world.js';
 import {ATMOSPHERE_SPECIES,ATMOSPHERE_PARAMETERS} from '../src/atmosphere.js';
 import {solarAt} from '../src/solar.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
-const spec={...source,chapters:source.chapters.slice(0,5)};
+const archived=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
+const current={...source,chapters:source.chapters.slice(0,2)};
 const keys=Object.keys(ATMOSPHERE_SPECIES),reservoirs=['air','deep','bound','escaped'];
 const sum=xs=>xs.reduce((a,b)=>a+b,0),total=(r)=>sum(Object.values(r));
 const near=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`expected ${a} ≈ ${b} ±${tol}`);
@@ -14,10 +15,14 @@ const at=(w,day)=>w.sample(w.epoch+day*DAY);
 const everyStore=(s,fn)=>reservoirs.forEach(r=>keys.forEach(k=>fn(r,k,s.atmosphere.state[r][k])));
 const speciesMass=(s,k)=>sum(reservoirs.map(r=>s.atmosphere.state[r][k]));
 
-test('dry atmospheric mass, mole fractions and pressure stay mutually consistent, including archive fractions',()=>{
- const w=createWorld(spec),start=at(w,4),chronological=createWorld(spec),baseline=keys.map(k=>speciesMass(start,k));
- assert.equal(start.atmosphere.fromDay,4);
- const order=[36525,4,4.01,5000.24,14.125,7.99,365.5,105.3,4,6000,36525];
+// Test both rollout schedules. The latter is a frozen previous-version forecast, NOT
+// historical observations the public timeline is allowed to expose before they occur.
+for(const [spec,startDay,name] of [[current,1,'unified day1'],[archived,4,'frozen staggered']]){
+test(name+': dry atmospheric mass, mole fractions and pressure stay mutually consistent, including archive fractions',()=>{
+ const w=createWorld(spec),start=at(w,startDay),chronological=createWorld(spec),baseline=keys.map(k=>speciesMass(start,k));
+ assert.equal(start.atmosphere.fromDay,startDay);
+ assert.equal(start.hydrology.fromDay,startDay===1?1:3);
+ const order=[36525,startDay,startDay+.01,5000.24,14.125,7.99,365.5,105.3,startDay,6000,36525];
  const byDay=new Map([...new Set(order)].sort((a,b)=>a-b).map(d=>[d,at(chronological,d)]));
  for(const day of order){const s=at(w,day),a=s.atmosphere,d=a.diagnostics;
   assert.deepEqual(s,byDay.get(day),'sampling order changed the observable world');
@@ -38,10 +43,10 @@ test('dry atmospheric mass, mole fractions and pressure stay mutually consistent
  }
 });
 
-test('every atmospheric daily transfer closes its own stocks; no direct abiotic oxygen source or phantom H₂O',()=>{
- const w=createWorld(spec);let a=at(w,4),escaping=0,degassing=0,binding=0;
+test(name+': every atmospheric daily transfer closes its own stocks; no direct abiotic oxygen source or phantom H₂O',()=>{
+ const w=createWorld(spec);let a=at(w,startDay),escaping=0,degassing=0,binding=0;
  const waterMass0=a.hydrology.sites.map(h=>h.ice+h.liquid+h.vapor);
- for(let day=4;day<1500;day++){
+ for(let day=startDay;day<1500;day++){
   let b=at(w,day+1),mid=at(w,day+.37);const {state,flows}=a.atmosphere,closing=b.atmosphere.state;
   for(const k of keys){const released=flows.degassed[k],lost=flows.escaped[k],bound=flows.bound[k];
    assert([released,lost,bound].every(x=>Number.isFinite(x)&&x>=0));assert(released<=state.deep[k]+1e-10);
@@ -65,9 +70,9 @@ test('every atmospheric daily transfer closes its own stocks; no direct abiotic 
  assert(escaping>0&&degassing>0&&binding>0,'active transfer paths must actually be exercised');
 });
 
-test('local chemical diagnosis uses the same water and dry-gas stocks and does not invent life or usable energy',()=>{
+test(name+': local chemical diagnosis uses the same water and dry-gas stocks and does not invent life or usable energy',()=>{
  const w=createWorld(spec);let dry=0,wet=0,lit=0,dark=0;
- for(let day=4;day<=200;day++)for(const f of [0,.001,.27,.68,.999]){
+ for(let day=startDay;day<=200;day++)for(const f of [0,.001,.27,.68,.999]){
   const s=at(w,day+f),sun=solarAt(w.epoch,w.epoch+(day+f)*DAY);
   s.geochemistry.sites.forEach((g,i)=>{const h=s.hydrology.sites[i],x=h.diagnostics;
    assert.equal(g.siteId,SITES[i].id);near(g.liquidKgM2,h.liquid);near(g.dissolvedSaltKgM2,x.saltDissolved);
@@ -93,3 +98,4 @@ test('local chemical diagnosis uses the same water and dry-gas stocks and does n
  }
  assert(dry>0&&wet>0&&lit>0&&dark>0,'dry, wet, daylit and dark local chemistry must all be exercised');
 });
+}

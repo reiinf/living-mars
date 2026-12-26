@@ -4,7 +4,8 @@ import {createTimeline} from './timeline.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight} from './solar.js';
-import {renderAtmosphere,renderChemistry} from './laboratory.js';
+import {renderAtmosphere,renderChemistry,scenarioPreview} from './laboratory.js';
+import {COLUMN_HEIGHT_M,nearSurfacePressure} from './hydroclimate.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -205,6 +206,10 @@ function renderTerrain(){
 }
 function renderHydrology(s,v){
  const i=hydroRegion,site=SITES[i],h=s.hydrology?.sites?.[i],area=observation(s,i,'water');
+ const scenario=scenarioPreview(s,v),preview=scenario?.columns[site.id];$('hydro-preview').hidden=!preview;
+ put('preview-ice',preview?withUnit(preview.iceKgM2,'кг/м²'):'—');
+ put('preview-salt',preview?withUnit(preview.saltKgM2,'кг/м²'):'—');
+ put('preview-local-pressure',preview?'Оценка давления у поверхности сейчас: '+withUnit(nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],scenario.meanMolarMass),'мбар')+'. Учтены общепланетарное давление, оценка состава газов, температура и высота этой точки MOLA.':'');
  renderChemistry(s,v,i);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];

@@ -84,6 +84,7 @@
   <div class="hydro-caption"><span>АТМОСФЕРНАЯ ПРОБА</span><span id="air-time"></span></div>
   <h3 id="air-mode">Состав на выбранном снимке</h3>
   <div class="air-total"><strong id="air-total">—</strong><span>мбар<br>общее давление</span></div>
+  <p class="scenario-marker air-estimate" id="air-preview" hidden>≈ СЦЕНАРНАЯ ОЦЕНКА · НЕ АРХИВНОЕ ПОКАЗАНИЕ</p>
   <div class="air-mix" id="air-mix" aria-hidden="true"></div>
   <div class="air-composition" id="air-composition" role="table" aria-label="Состав атмосферы на выбранном снимке"></div>
   <p class="air-limit" id="air-note">Парциальные давления газов рассчитываются только в соответствующей главе модели.</p>
@@ -129,6 +130,12 @@
     <div class="hydro-caption"><span>КОЛОНКА · 1 м²</span><span id="hydro-time"></span></div>
     <h3 id="hydro-mode">Паспорт района</h3>
     <div id="hydro-profile"><p id="hydro-early-summary"></p><p class="hydro-limit">Масса льда, жидкости и пара в этой главе не рассчитывалась. Отсутствие значения не означает нулевой запас.</p>
+      <div id="hydro-preview" class="hydro-preview" hidden>
+        <p class="scenario-marker">ИСХОДНОЕ ДОПУЩЕНИЕ · КОЛОНКА 1 М²</p>
+        <dl><div><dt>Запас льда</dt><dd id="preview-ice">—</dd></div><div><dt>Запас соли</dt><dd id="preview-salt">—</dd></div></dl>
+        <p>Такие запасы заложены для отдельной колонки перед началом расчёта фаз. Это не измерения подземных залежей, не прогноз и не дополнительный приток воды.</p>
+        <p id="preview-local-pressure"></p>
+      </div>
       <p class="hydro-example"><b>Почему это важно.</b> Даже при 0% влажной поверхности в грунте может оставаться лёд. Процент площади нельзя перевести в килограммы без сведений о глубине и фазе воды.</p>
     </div>
     <div id="hydro-observed" hidden>

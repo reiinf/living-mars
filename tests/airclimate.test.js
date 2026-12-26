@@ -5,7 +5,7 @@ import {DAY,SITES,createWorld} from '../src/world.js';
 import {CO2_REFERENCE_PARTIAL_MBAR} from '../src/airclimate.js';
 import {COLUMN_HEIGHT_M,nearSurfacePressure} from '../src/hydroclimate.js';
 import {ATMOSPHERE_SPECIES} from '../src/atmosphere.js';
-const source=JSON.parse(fs(new URL('../data/world.json',import.meta.url)));
+const source=JSON.parse(fs(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const old=JSON.parse(fs(new URL('./pre-atmosphere-world.json',import.meta.url)));
 const at=(w,t)=>w.sample(w.epoch+t*DAY);
 const close=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`balance ${a} != ${b}`);
