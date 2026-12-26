@@ -341,7 +341,7 @@ async function testImpact(b,origin,url){
    if(process.env.MARS_QA_DIR&&actual)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'impact-actual-plan-1366.png')});
    await page.locator('#impact-detail [data-impact-light="solar"]').click();assert.equal(await page.locator('#impact-detail [data-impact-light="solar"]').getAttribute('aria-pressed'),'true');
    await tick();const solar=await digestMap();assert.equal(await map.getAttribute('data-light'),'solar');assert.notEqual(solar.hash,relief.hash,'the selected physical solar illumination is not just a label');
-   await page.locator('#impact-plan-open').click();await page.waitForFunction(()=>document.querySelector('#impact-dialog').open&&document.querySelector('#ctx-map').dataset.state==='ready');assert(await dialog.isVisible());assert.equal(await page.locator('#ctx-scenario-toggle').getAttribute('aria-pressed'),'false');
+   await page.locator('#impact-plan-open').click();await page.waitForFunction(()=>document.querySelector('#impact-dialog').open&&document.querySelector('#ctx-view').dataset.ctxScenarioRendered==='true');assert(await dialog.isVisible());assert.equal(await page.locator('#ctx-scenario-toggle').getAttribute('aria-pressed'),'true');
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#impact-dialog').open);
    if(actual){assert(Math.abs(wall-Date.now())<60000);if(process.env.MARS_QA_DIR)await page.locator('#planet-observer').screenshot({path:path.join(process.env.MARS_QA_DIR,'impact-actual-globe-1366.png')});}
    else{
@@ -640,7 +640,7 @@ async function testFineDetail(b,origin,url){
  }
 }
 
-// A single real CTX camera with an explicitly opt-in artistic crater. The
+// A single real CTX camera with a switchable artistic crater on open. The
 // observed mosaic is never fabricated or replaced by another panel.
 async function testContextMap(b,origin,url){
  // Independently computed from the 48m TIFF's edge affine and 24km footprint.
@@ -661,13 +661,23 @@ async function testContextMap(b,origin,url){
    const saveBaseline=()=>view.evaluate(c=>{window.qaObservedPixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;});
    const pixelDiff=()=>view.evaluate((c,bounds)=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data,old=window.qaObservedPixels,d=c.dataset,z=+d.ctxZoom,cx=+d.ctxCameraX,cy=+d.ctxCameraY;let changed=0,outside=0,color=0;const ratioX=c.width/c.clientWidth,ratioY=c.height/c.clientHeight,fit=Math.min(c.clientWidth,c.clientHeight),ox=(c.clientWidth-fit)/2,oy=(c.clientHeight-fit)/2;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=4*(y*c.width+x);if(a[i]===old[i]&&a[i+1]===old[i+1]&&a[i+2]===old[i+2]&&a[i+3]===old[i+3])continue;changed++;const mx=cx+((x+.5)/ratioX-ox-fit/2)/(fit*z),my=cy+((y+.5)/ratioY-oy-fit/2)/(fit*z),eps=2/(fit*z*Math.min(ratioX,ratioY));if(mx<bounds[0]-eps||mx>bounds[2]+eps||my<bounds[1]-eps||my>bounds[3]+eps)outside++;if(a[i]!==a[i+1]||a[i]!==a[i+2])color++;}return {changed,outside,color,width:c.width,height:c.height};},bounds);
    const settled=async fixed=>p.waitForFunction(fixed=>{const d=document.querySelector('#ctx-view').dataset;return d.ctxRendered==='true'&&d.ctxStatus!=='loading'&&+d.ctxInflight===0&&(!fixed||Math.abs(+d.ctxCameraX-fixed[0])<1e-8&&Math.abs(+d.ctxCameraY-fixed[1])<1e-8);},fixed,{timeout:15000});
-   await p.locator('#impact-plan-open').click();await p.waitForFunction(missing=>document.querySelector('#impact-dialog').open&&document.querySelector('#ctx-map').dataset.state===(missing==='base'?'error':'ready'),missing,{timeout:15000});
-   assert.equal(await toggle.getAttribute('aria-pressed'),'false');assert.equal(requests.length,1);assert(!requests.some(r=>r.includes('/scenario/')),'art never downloaded in default observational view');
+   const openPlan=()=>width<500?p.locator('#impact-plan-open').tap():p.locator('#impact-plan-open').click();
+   const flip=()=>width<500?toggle.tap():toggle.click();
+   const artRequests=()=>requests.filter(r=>r.includes('/scenario/')).length;
+   await openPlan();await p.waitForFunction(missing=>document.querySelector('#impact-dialog').open&&document.querySelector('#ctx-map').dataset.state===(missing==='base'?'error':'ready'),missing,{timeout:15000});
    assert.equal(await p.locator('#impact-tab-model').count(),0,'no alternative synthetic modal');assert.equal(await p.locator('#impact-tab-observed').count(),0);assert(await view.isVisible());assert.match(await p.locator('#impact-dialog-title').innerText(),/Элизий/i);
    if(missing==='base'){
-    assert.match(await p.locator('#ctx-load-status').innerText(),/не удалось (?:загрузить|отрисовать)/i);assert(await toggle.isDisabled());assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);
+    await state('off',false,false);assert.equal(artRequests(),0,'no artwork requested without a real map');assert.match(await p.locator('#ctx-load-status').innerText(),/не удалось (?:загрузить|отрисовать)/i);assert(await toggle.isDisabled());assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);assert.equal(await p.locator('#ctx-art-badge').isVisible(),false);
    }else{
+    await state(missing==='art'?'error':'ready',true,missing==='none');assert.equal(await toggle.getAttribute('aria-pressed'),'true','model shown on first open, without touching its switch');assert.equal(artRequests(),1);assert.equal(requests.length,2,'only the base and model at the first overview');
+    const firstPixels=await pixels(),firstCamera=await camera();
+    assert.equal(await p.locator('#ctx-art-badge').isVisible(),missing==='none');
+    if(missing==='art')assert.match(await p.locator('#ctx-scenario-status').innerText(),/не удалось|недоступ|ошиб/i);
+    await flip();
     await state('off',false,false);await settled();const real=await pixels(),overview=await camera();await saveBaseline();assert.equal(overview.z,1);
+    assert.deepEqual(overview,firstCamera,'off preserves exact camera and source');
+    if(missing==='art')assert.equal(firstPixels,real,'failed initial artwork cannot alter observation');
+    else assert.notEqual(firstPixels,real,'artwork actually painted on first open');
     const image=await p.locator('#ctx-image').evaluate(e=>({nw:e.naturalWidth,nh:e.naturalHeight,rect:e.getBoundingClientRect().toJSON()}));assert.equal(image.nw,1024);assert.equal(image.nh,1024);assert(Math.abs(image.rect.width-image.rect.height)<=1);
     const scale=await p.locator('.ctx-scale i').boundingBox();assert(Math.abs(scale.width/image.rect.width-10000/(48*1024))<=.012,'explicit 10km local projected scale');
     const bbox=await dialog.boundingBox();assert(bbox.x>=-1&&bbox.y>=-1&&bbox.x+bbox.width<=width+1&&bbox.y+bbox.height<=height+1);
@@ -675,17 +685,18 @@ async function testContextMap(b,origin,url){
     assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false,'unmodified real view has no misleading model location label');assert.equal(await p.locator('#ctx-observed-trace').isVisible(),false);assert.equal(await p.locator('#ctx-observed-fissure').isVisible(),false);
     if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-real-overlay-off-'+width+'.png')});
     await toggle.focus();await p.keyboard.press('Space');await state(missing==='art'?'error':'ready',true,missing==='art'?false:true);assert.deepEqual(await camera(),overview,'toggle preserves exact camera and source');
-    assert.equal(await toggle.getAttribute('aria-pressed'),'true');assert.equal(requests.filter(r=>r.includes('/scenario/')).length,1);
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');assert.equal(artRequests(),missing==='art'?2:1,'cached bitmap reused when turned back on; failure can retry');
     if(missing==='art'){
      assert.equal(await pixels(),real,'failed artwork cannot alter observation');assert.match(await p.locator('#ctx-scenario-status').innerText(),/не удалось|недоступ|ошиб/i);
     }else{
-     const diff=await pixelDiff();assert(diff.changed>1000,'crater must visibly alter real map when opted in');assert.equal(diff.outside,0,'no pixels changed outside independent 24km geographic support');// Color is an artistic choice; exact neutral observation is checked off.
+     assert.equal(await pixels(),firstPixels,'default and subsequently enabled art are identical');
+     const diff=await pixelDiff();assert(diff.changed>1000,'crater must visibly alter real map when enabled');assert.equal(diff.outside,0,'no pixels changed outside independent 24km geographic support');// Color is an artistic choice; exact neutral observation is checked off.
      for(const [key,[x,y]] of Object.entries(edge)){const m=await p.locator('#ctx-'+key+'-marker i').boundingBox();assert(m);assert(Math.abs(m.x+m.width/2-(image.rect.x+x/1024*image.rect.width))<=1.5);assert(Math.abs(m.y+m.height/2-(image.rect.y+y/1024*image.rect.height))<=1.5);}
      assert.match(await p.locator('#ctx-fracture-marker').innerText(),/условн|сценар/i);assert.doesNotMatch(await p.locator('#ctx-fracture-marker').innerText(),/Модельные разломы/);for(const name of ['#ctx-impact-marker','#ctx-fracture-marker','#ctx-observed-fissure']){const label=await p.locator(name+' b').boundingBox();assert(label&&label.x>=image.rect.x-2&&label.x+label.width<=image.rect.x+image.rect.width+2,`visible annotation stays inside map at ${width}: ${name}`);}assert(await p.locator('#ctx-art-badge').isVisible());assert.match(await p.locator('#ctx-art-badge').innerText(),/AI.*СЦЕНАРН/i);
      const trace=await p.locator('#ctx-observed-trace-path').getAttribute('d'),coords=[...trace.matchAll(/[ML](-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]]),manual=[[325,628],[350,637],[375,645],[400,656],[425,668],[450,682],[475,696],[500,709],[525,727],[550,744],[575,759],[600,772],[625,781],[650,787],[675,790],[700,791],[715,794],[730,797],[745,801],[760,805],[775,810],[790,816],[805,823],[820,829],[835,835],[850,841],[875,852],[900,863],[925,873],[950,882],[975,888]];assert.equal(coords.length,manual.length);for(let i=0;i<manual.length;i++)for(let j=0;j<2;j++)assert(Math.abs(coords[i][j]-manual[i][j]/1024*image.rect.width)<1.5,'approximate real visible trace uses fixed CTX affine');
      if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-real-overlay-on-'+width+'.png')});
     }
-    await toggle.click();await state('off',false,false);assert.equal(await pixels(),real,'all observed RGBA restored pixel-exact');assert.deepEqual(await camera(),overview);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);assert.equal(await p.locator('#ctx-observed-trace').isVisible(),false);assert.equal(await p.locator('#ctx-art-badge').isVisible(),false);
+    await flip();await state('off',false,false);assert.equal(await pixels(),real,'all observed RGBA restored pixel-exact');assert.deepEqual(await camera(),overview);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);assert.equal(await p.locator('#ctx-observed-trace').isVisible(),false);assert.equal(await p.locator('#ctx-art-badge').isVisible(),false);
     if(missing==='none'){
      // Zoom/pan selected view, then toggle again. CTX source resolution/tiles
      // and geographic center are undisturbed. No art at the separate fracture.
@@ -697,13 +708,22 @@ async function testContextMap(b,origin,url){
      await p.locator('#ctx-focus-impact').click();await settled(ip);assert.equal(await pixels(),deepReal,'same view, source geometry and sampling unchanged');
      await p.locator('#ctx-focus-fracture').click();await settled(fp);const fractureReal=await pixels(),beforeFracture=await camera();await toggle.click();await state('ready',true,false);assert.equal(await pixels(),fractureReal,'model cannot be pasted over a different, actual lineament');assert.deepEqual(await camera(),beforeFracture);assert.match(await p.locator('#ctx-observed-fissure').innerText(),/борозда/i);const observedBox=await p.locator('#ctx-observed-fissure i').boundingBox(),canvasBox=await view.boundingBox();assert(observedBox&&Math.abs(observedBox.x+observedBox.width/2-(canvasBox.x+canvasBox.width/2))<2&&Math.abs(observedBox.y+observedBox.height/2-(canvasBox.y+canvasBox.height/2))<2,'actual focus centered on independently traced visible axis');assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false,'original model point remains geographically outside this view');
      if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-real-fracture-'+width+'.png')});
+     await flip();await state('off',false,false);
     }
    }
    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await p.locator('#fullscreen').getAttribute('aria-pressed'),'true');
-   await p.locator('#impact-plan-open').click();await p.waitForFunction(missing=>document.querySelector('#ctx-map').dataset.state===(missing==='base'?'error':'ready'),missing,{timeout:15000});assert.equal(await toggle.getAttribute('aria-pressed'),'false','reopening restores pure observation');assert.equal(await view.getAttribute('data-ctx-scenario-rendered'),'false');
+   await openPlan();await p.waitForFunction(missing=>document.querySelector('#ctx-map').dataset.state===(missing==='base'?'error':'ready'),missing,{timeout:15000});
+   await state(missing==='base'?'off':missing==='art'?'error':'ready',missing!=='base',false);
+   assert.equal(await toggle.getAttribute('aria-pressed'),String(missing!=='base'),'reopening restores the default model selection');
+   if(missing==='none'){
+    const observedFocus=[732.9751293/1024,797.7933678/1024];await settled(observedFocus);
+    assert.equal((await camera()).z,8,'reopening also preserves local camera and zoom');
+    await p.locator('#ctx-reset').click();await state('ready',true,true);
+    assert(await p.locator('#ctx-art-badge').isVisible());
+   }
    await p.keyboard.press('Escape');await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
    assert.deepEqual(await snapshot(),before);assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
-   console.log(`PASS CTX unified map ${width}×${height} DPR${dpr} ${missing}: initial real-only, geographic overlay & full-pixel restore, source/failure, archive unchanged`);
+   console.log(`PASS CTX unified map ${width}×${height} DPR${dpr} ${missing}: default model on open/reopen, geographic overlay & full-pixel restore, source/failure, archive unchanged`);
   }finally{await ctx.close();}
  }
 }
@@ -881,8 +901,8 @@ async function testScienceContext(b,origin,url){
 }
 
 // Real V01 local CTX viewer: one bounded geographic map, native 6m source
-// only inside two windows, lower measured levels elsewhere. No simulated
-// crater pixels, no world time changes, no full-atlas downloads.
+// only inside two windows, lower measured levels elsewhere. No world time
+// changes or full-atlas downloads; the separate scenario art stays switchable.
 async function testContextDetail(b,origin,url){
  const native=['2-1','2-2','3-1','3-2','4-5','4-6','5-5','5-6'],spanKm=49.152;
  for(const [width,height,dpr,missing] of [[1919,1079,1,false],[390,844,2,false],[1440,900,1,true]]){
@@ -898,7 +918,9 @@ async function testContextDetail(b,origin,url){
    const t=performance.now();await p.locator('#impact-plan-open').click();
    const read=()=>view.evaluate(c=>{const d=c.dataset;return {x:+d.ctxCameraX,y:+d.ctxCameraY,zoom:+d.ctxZoom,tier:d.ctxTier,status:d.ctxStatus,target:+d.ctxRequestedMetres,source:+d.ctxSourceMetres,finest:+d.ctxFinestMetres,coverage:+d.ctxCoverage,available:+d.ctxAvailableCoverage,loaded:+d.ctxLoadedTiles,needed:+d.ctxNeededTiles,cache:+d.ctxCacheTiles,bytes:+d.ctxCacheBytes,inflight:+d.ctxInflight,km:+d.ctxKmPerCssPixel,span:+d.ctxViewportKm,w:c.width,h:c.height,reason:d.ctxReason,rendered:d.ctxRendered,rect:c.getBoundingClientRect().toJSON()};});
    const awaitTile=async({z,tier,status,target,coverage,available}={})=>{try{await p.waitForFunction(o=>{const d=document.querySelector('#ctx-view').dataset;return d.ctxRendered==='true'&&(o.z===undefined||Math.abs(+d.ctxZoom-o.z)<1e-8)&&(!o.tier||d.ctxTier===o.tier)&&(!o.status||d.ctxStatus===o.status)&&(o.target===undefined||+d.ctxRequestedMetres===o.target)&&(o.coverage===undefined||Math.abs(+d.ctxCoverage-o.coverage)<1e-8)&&(o.available===undefined||Math.abs(+d.ctxAvailableCoverage-o.available)<1e-8)&&+d.ctxInflight===0;},{z,tier,status,target,coverage,available},{timeout:12000});}catch(e){console.error('CTX DETAIL DEBUG',width,{z,tier,status,target,coverage,available},await read(),requested);throw e;}const r=await read();assert(r.cache<=12&&r.inflight<=2);assert.equal(r.bytes,r.cache*1028**2*4);assert(Math.abs(r.span-spanKm/r.zoom)<1e-9);assert(Math.abs(r.km-spanKm/(Math.min(r.rect.width,r.rect.height)*r.zoom))<1e-6);return r;};
-   const overview=await awaitTile({z:1,tier:'48m',status:'ready',target:48,coverage:1});const overviewMs=performance.now()-t;assert.deepEqual(requested,['elysium-ctx-48m.webp'],'only original observation at first overview, no manifest or fine tile prefetch');
+   const overview=await awaitTile({z:1,tier:'48m',status:'ready',target:48,coverage:1});const overviewMs=performance.now()-t;
+   await p.waitForFunction(()=>document.querySelector('#ctx-view').dataset.ctxScenarioRendered==='true');assert.deepEqual(requested,['elysium-ctx-48m.webp','scenario/impact-art-v1.webp'],'observational overview and separate artwork only, no manifest or fine tile prefetch');
+   await p.locator('#ctx-scenario-toggle').click();await p.waitForFunction(()=>document.querySelector('#ctx-view').dataset.ctxScenarioStatus==='off');
    const scale=async r=>{const v=await p.locator('#ctx-scale').evaluate(e=>({distance:+e.dataset.km,line:e.querySelector('i').getBoundingClientRect().width}));assert(Math.abs(v.line*r.km-v.distance)<Math.max(.03,r.km*1.6));};await scale(overview);
    const markCenter=async(name,r)=>{const target=name==='impact'?[265.728549059364/1024,327.16688659496504/1024]:[732.9751293/1024,797.7933678/1024];assert(Math.abs(r.x-target[0])<1e-8&&Math.abs(r.y-target[1])<1e-8,'scene coordinate remains precisely centered when focused');};
    await p.locator('#ctx-focus-impact').click();let focused=await awaitTile({z:8,tier:missing?'12m':'6m',status:missing?'partial':'ready',target:6,coverage:missing?0:1,available:1});await markCenter('impact',focused);await scale(focused);

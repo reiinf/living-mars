@@ -281,8 +281,8 @@ function installContextMap(){
   put('ctx-viewport-km',Number.isFinite(m.viewportKm)?'Ширина вида ≈ '+fmt(m.viewportKm,m.viewportKm<10?2:1)+' км.':'');
   wanted=Boolean(m.scenarioEnabled);map.dataset.scenario=String(wanted);map.dataset.scenarioState=m.scenarioStatus||'off';map.dataset.scenarioRendered=String(Boolean(m.scenarioRendered));toggle.setAttribute('aria-pressed',String(wanted));
   $('ctx-art-badge').hidden=!m.scenarioRendered;
-  put('ctx-scenario-status',!wanted?'Выключена · только реальные снимки':m.scenarioStatus==='loading'?'Загрузка художественного слоя…':m.scenarioStatus==='error'?'Слой недоступен · сохранены снимки':m.scenarioRendered?'Включена · AI-сценарий':'Включена · кратер вне кадра');
-  const width=canvas.clientWidth,height=canvas.clientHeight,showScenario=wanted&&m.scenarioStatus!=='error';
+  put('ctx-scenario-status',!wanted?(m.reason==='base-error'?'Модель недоступна без реальной карты':'Выключена · только реальные снимки'):m.scenarioStatus==='loading'?'Загрузка художественного слоя…':m.scenarioStatus==='error'?'Слой недоступен · сохранены снимки':m.scenarioRendered?'Включена · AI-сценарий':'Включена · кратер вне кадра');
+  const width=canvas.clientWidth,height=canvas.clientHeight,showScenario=wanted&&m.scenarioStatus==='ready';
   for(const [id,p] of [['ctx-impact-marker',m.impact],['ctx-fracture-marker',m.fracture],['ctx-observed-fissure',m.observedFissure]]){
    const el=$(id);el.hidden=!ready||!showScenario||!p?.visible||width<=0||height<=0;
    if(!el.hidden){
@@ -295,13 +295,13 @@ function installContextMap(){
   if(!traceHidden){trace.setAttribute('viewBox','0 0 '+width+' '+height);$('ctx-observed-trace-path').setAttribute('d',m.observedTrace.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' '));}
   if(ready&&m.kmPerCssPixel>0){const bar=m.zoom<=1.001?{label:'10 км',pixels:10/m.kmPerCssPixel,distanceKm:10}:scaleBarFor(m.kmPerCssPixel,Math.min(84,width*.25));if(bar){$('ctx-scale').style.width=(bar.pixels+14)+'px';put('ctx-scale-text',bar.label);$('ctx-scale').setAttribute('aria-label',bar.label+' в проекции');$('ctx-scale').dataset.km=String(bar.distanceKm);}}
  };
- const viewer=makeContextViewer({canvas,baseImage:img,onView});
+ const viewer=makeContextViewer({canvas,baseImage:img,scenarioOnOpen:true,onView});
  $('ctx-zoom-out').onclick=()=>viewer.zoom(-1);$('ctx-zoom-in').onclick=()=>viewer.zoom(1);$('ctx-reset').onclick=()=>viewer.reset();
  $('ctx-focus-impact').onclick=()=>viewer.focus(IMPACT_SITE);$('ctx-focus-fracture').onclick=()=>viewer.focus(OBSERVED_FISSURE_SITE);
  toggle.onclick=()=>{const next=!wanted;if(viewer.setScenario(next)){wanted=next;toggle.setAttribute('aria-pressed',String(next));}};
- function resetScenarioUi(){wanted=false;toggle.setAttribute('aria-pressed','false');map.dataset.scenario='false';map.dataset.scenarioState='off';map.dataset.scenarioRendered='false';for(const id of ['ctx-art-badge','ctx-impact-marker','ctx-fracture-marker','ctx-observed-fissure','ctx-observed-trace'])$(id).setAttribute('hidden','');put('ctx-scenario-status','Выключена · только реальные снимки');}
+ function resetScenarioUi(on=false){wanted=on;toggle.disabled=true;toggle.setAttribute('aria-pressed',String(on));map.dataset.scenario=String(on);map.dataset.scenarioState=on?'loading':'off';map.dataset.scenarioRendered='false';for(const id of ['ctx-art-badge','ctx-impact-marker','ctx-fracture-marker','ctx-observed-fissure','ctx-observed-trace'])$(id).setAttribute('hidden','');put('ctx-scenario-status',on?'Загрузка художественного слоя…':'Выключена · только реальные снимки');}
  $('impact-dialog').addEventListener('close',()=>{viewer.close();resetScenarioUi();});
- return ()=>{resetScenarioUi();map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if($('impact-dialog').open)viewer.open();});};
+ return ()=>{resetScenarioUi(true);map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if($('impact-dialog').open)viewer.open();});};
 }
 function installImpact(){
  const ids=['impact-focus-top','impact-focus','world-impact-focus','atlas-impact','impact-point','fracture-point','impact-plan-open'];

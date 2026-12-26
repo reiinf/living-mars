@@ -146,7 +146,7 @@ export function contextCoverage(view,target,ready=()=>false){
 }
 function bitmapClose(bitmap){try{bitmap?.close?.();}catch{}}
 function abortError(){const e=Error('Операция отменена');e.name='AbortError';return e;}
-/** One opt-in artwork bitmap, independently of the bounded real-tile store.
+/** One switchable artwork bitmap, independently of the bounded real-tile store.
  * Off never requests the image; canceling during decode cannot publish a stale
  * layer. Keep a completed bitmap only until this modal closes. */
 export function createContextScenarioLayer({load,onChange=()=>{}}){
@@ -276,9 +276,9 @@ function drawTile(ctx,bitmap,tile,view){
  ctx.save();ctx.beginPath();ctx.rect(x,y,w,w);ctx.clip();
  ctx.drawImage(bitmap,x-g,y-g,w+2*g,w+2*g);ctx.restore();
 }
-export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
+export function makeContextViewer({canvas,baseImage,scenarioOnOpen=false,onView=()=>{}}){
  const base=baseImage||new Image(),ctx=canvas?.getContext('2d',{alpha:true});
- let camera=clampCamera({zoom:1,x:.5,y:.5}),opened=false,baseReady=false,baseError=false,basePromise=null,raf=0;
+ let camera=clampCamera({zoom:1,x:.5,y:.5}),opened=false,baseReady=false,baseError=false,basePromise=null,raf=0,scenarioPending=false;
  const pointers=new Map(),store=createContextTileStore({load:loadBitmap,onChange:()=>request()}),scenario=createContextScenarioLayer({load:loadScenarioBitmap,onChange:()=>request()});
  function viewport(){const box=canvas.getBoundingClientRect();return contextViewport(camera,box.width,box.height);}
  function request(){if(opened&&!raf)raf=requestAnimationFrame(draw);}
@@ -297,7 +297,7 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
    impact:contextScreenPoint(IMPACT_SITE,view),fracture:contextScreenPoint(FRACTURE_SITE,view),
    observedFissure:contextScreenPoint(OBSERVED_FISSURE_SITE,view),observedTrace:OBSERVED_FISSURE_TRACE.map(p=>contextScreenPoint(p,view)),
    loadedTiles:summary.ready,neededTiles:summary.needed,cacheTiles:summary.cached,cacheBytes:summary.bytes,inflight:summary.inflight,
-   scenarioEnabled:art.enabled,scenarioStatus:art.status,scenarioRendered};
+   scenarioEnabled:scenarioPending||art.enabled,scenarioStatus:scenarioPending?'loading':art.status,scenarioRendered};
   canvas.dataset.ctxZoom=String(meta.zoom);canvas.dataset.ctxTier=meta.tier;canvas.dataset.ctxStatus=meta.status;
   canvas.dataset.ctxRendered=String(rendered);canvas.dataset.ctxRequestedMetres=String(target);
   canvas.dataset.ctxSourceMetres=String(meta.sourcePixelMetres);canvas.dataset.ctxFinestMetres=String(meta.finestPixelMetres);
@@ -312,8 +312,10 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
  }
  function draw(){
   raf=0;if(!opened)return;const view=viewport();if(!view)return;
-  if(!baseReady){diagnostics(view,{status:baseError?'error':'loading',reason:baseError?'base-error':'base-loading'});return;}
+  if(!baseReady){if(baseError)scenarioPending=false;diagnostics(view,{status:baseError?'error':'loading',reason:baseError?'base-error':'base-loading'});return;}
   if(!ctx){diagnostics(view,{status:'partial',reason:'canvas-unavailable'});return;}
+  // Only request the artwork after the open modal has a usable real map.
+  if(scenarioPending){scenarioPending=false;scenario.setEnabled(true);}
   const res=Math.min(globalThis.devicePixelRatio||1,1600/Math.max(view.width,view.height)),
    w=Math.max(1,Math.round(view.width*res)),h=Math.max(1,Math.round(view.height*res));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -390,8 +392,8 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePointers();else request();});
  if(typeof ResizeObserver==='function')new ResizeObserver(()=>request()).observe(canvas);
  return {
-  open(){if(opened){request();return;}opened=true;loadBase();request();},
-  close(){opened=false;if(raf){cancelAnimationFrame(raf);raf=0;}releasePointers();store.close();scenario.close();if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);}canvas.dataset.ctxScenarioEnabled='false';canvas.dataset.ctxScenarioStatus='off';canvas.dataset.ctxScenarioRendered='false';},
+  open(){if(opened){request();return;}opened=true;scenarioPending=!!ctx&&scenarioOnOpen;loadBase();request();},
+  close(){opened=false;scenarioPending=false;if(raf){cancelAnimationFrame(raf);raf=0;}releasePointers();store.close();scenario.close();if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);}canvas.dataset.ctxScenarioEnabled='false';canvas.dataset.ctxScenarioStatus='off';canvas.dataset.ctxScenarioRendered='false';},
   resize(){request();},
   setScenario(on){return opened&&!!ctx&&baseReady?scenario.setEnabled(on):false;},
   zoom(step){return zoom(Math.pow(1.35,step));},
