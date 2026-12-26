@@ -6,6 +6,21 @@ import {THERMAL_LUT,thermalIndex,isothermInk,isothermLabels} from './thermal-map
 import {IMPACT_SITE,FRACTURE_SITE,IMPACT_RIM_SIN,IMPACT_SUPPORT_ANGLE,impactFrame,impactPatch,sampleImpact,impactIncidence,impactAt,rimPoint} from './impact.js';
 const R=Math.PI/180,T=Math.PI*2,wrap=v=>((v+Math.PI)%T+T)%T-Math.PI;
 export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
+// Camera motion and the settled atlas use separate display-pixel budgets.
+// Neither budget changes geographic scale, sources or the simulation. Keep
+// normal globe spin crisp at 100%; large interactive views need fewer pixels.
+export const MOTION_SETTLE_MS=180, MOTION_FRAME_MS=32;
+export const SETTLED_EDGE=Object.freeze({overview:1000,detail:1600});
+export const MOVING_EDGE=Object.freeze({wide:600,small:520});
+export function renderExtent(width,height,dpr,zoom,preview=false){
+ const cap=zoom>1.5?SETTLED_EDGE.detail:SETTLED_EDGE.overview,
+  edge=preview?Math.min(cap,width>700?MOVING_EDGE.wide:MOVING_EDGE.small):cap,
+  res=Math.min(dpr||1,edge/Math.max(width,height));
+ return {w:Math.max(1,Math.round(width*res)),h:Math.max(1,Math.round(height*res))};
+}
+export function cameraPreview({spin=false,goal=false,pointers=0,now,motionUntil,zoom}){
+ return !!goal||pointers>0||now<motionUntil||(spin&&zoom>1.5);
+}
 export const DETAIL_TILE=1536, DETAIL_W=DETAIL_TILE*4, DETAIL_H=DETAIL_TILE*2;
 // The high-frequency layer shares the same geographic origin as the original mosaic.
 export function detailLocation(u,v){const x=(((u%1+1)%1)*DETAIL_W)|0,y=clamp(Math.floor(v*DETAIL_H),0,DETAIL_H-1);return {tile:(y>=DETAIL_TILE?4:0)+Math.floor(x/DETAIL_TILE),index:(y%DETAIL_TILE)*DETAIL_TILE+x%DETAIL_TILE};}
@@ -58,6 +73,21 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  });}
  let geoKey='',geom,buffer,lastOverlay='';const pointer=new Map(),rm=matchMedia('(prefers-reduced-motion: reduce)');
  let solarInstant=instant,sun=solarAt(epoch,instant),mode='world',yaw=wrap((sun.lon+38)*R),tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
+ let motionUntil=0,settleTimer=0,lastQuality='',renderSerial=0,lastInstantInput=-Infinity;
+ function previewAt(now){return cameraPreview({spin,goal:!!goal,pointers:pointer.size,now,motionUntil,zoom});}
+ function scheduleSettled(){
+  if(settleTimer)clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{
+   settleTimer=0;const now=performance.now();
+   if(now<motionUntil){scheduleSettled();return;}
+   // A stationary pointer or an easing camera owns its preview until it
+   // ends. A normal wide globe can continue auto-spinning at overview quality.
+   if(!previewAt(now)&&lastQuality==='interactive'){dirty=true;request();}
+  },Math.max(0,motionUntil-performance.now())+2);
+ }
+ function holdMotion(now=performance.now(),duration=MOTION_SETTLE_MS){
+  motionUntil=Math.max(motionUntil,now+duration);scheduleSettled();
+ }
  let heightGrid=null,heightTex=null,heightStatus='new',hover=null,probe=null;
  let meanTemp=null,pressure=null,thermalAmplitude=0;
  // Null means "not observed": never manufacture a default snapshot for the map.
@@ -67,7 +97,13 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
   meanTemp=t;pressure=p;thermalAmplitude=valid?surfaceAmplitude(p):0;
   if(mode==='thermal'){dirty=true;request();}
  }
- function setInstant(ms){if(!Number.isFinite(ms)||ms===solarInstant)return;solarInstant=ms;sun=solarAt(epoch,ms);dirty=true;request();}
+ function setInstant(ms){
+  if(!Number.isFinite(ms)||ms===solarInstant)return;
+  // Playback or scrubbing may supply many clock frames in succession; ordinary
+  // once-per-second live updates stay at their settled visual quality.
+  const now=performance.now();if(now-lastInstantInput<135)holdMotion(now);lastInstantInput=now;
+  solarInstant=ms;sun=solarAt(epoch,ms);dirty=true;request();
+ }
  function ensureHeight(){
   if(heightStatus!=='new')return;heightStatus='loading';onHeight(heightStatus);
   fetchHeight().then(grid=>{
@@ -111,16 +147,35 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
    for(let j=0;j<gr.length;j++)gr[j]=full[4*j];c.width=c.height=1;t.data=gr;t.status='ready';dirty=true;request();
   }).catch(()=>{t.status='error';dirty=true;request();});
  }
- function setSpin(next){spin=next;onRotation(spin);request();}
- function setZoom(v){zoom=clamp(v,MIN_ZOOM,MAX_ZOOM);dirty=true;onZoom(zoom);request();}
+ function setSpin(next){
+  if(spin===next)return;spin=next;onRotation(spin);
+  if(!spin&&lastQuality==='interactive')holdMotion(performance.now(),110);
+  dirty=true;request();
+ }
+ function setZoom(v,moving=false){
+  const next=clamp(v,MIN_ZOOM,MAX_ZOOM);if(next===zoom)return false;
+  zoom=next;if(moving)holdMotion();dirty=true;onZoom(zoom);request();return true;
+ }
  function siteState(sites,{drawRegionalPatches:patches=true}={}){
  // In v4 a site's stock belongs to a 1 m² test column: it is not evidence
  // for a lake, ice sheet or living landscape surrounding that location.
  const k=patches?sites.map(s=>[Math.round(s.water*240),Math.round(s.life*240),+s.settled].join(',')).join('/'):'columns-only';
  if(k!==lastOverlay){if(patches)paintRegions(sites);else tex.set(base);lastOverlay=k;dirty=true;request();}
  }
- function geometry(w,h,r,b){const key=[w,h,r,b].join(',');if(key===geoKey)return;geoKey=key;buffer=ctx.createImageData(w,h);
- const n=w*h,idx=new Int32Array(n),rows=new Int32Array(n),us=new Float32Array(n),vs=new Float32Array(n),nx=new Float32Array(n),ny=new Float32Array(n),nz=new Float32Array(n),rim=new Float32Array(n);
+ function geometry(w,h,r,b,preview){
+ const key=[w,h,r,b].join(',');if(key===geoKey)return;geoKey=key;
+ const n=w*h;
+ // Dragging or zooming changes the camera geometry on every moving frame.
+ // Retain the typed-array storage across camera changes instead of repeatedly
+ // allocating up to eight large arrays and an RGBA buffer. Shrink only when
+ // a genuinely smaller stationary viewport (e.g. fullscreen exit) settles.
+ if(!geom||geom.capacity<n||(!preview&&n<geom.capacity/3.5)){
+  geom={capacity:n,idx:new Int32Array(n),rows:new Int32Array(n),us:new Float32Array(n),vs:new Float32Array(n),
+    nx:new Float32Array(n),ny:new Float32Array(n),nz:new Float32Array(n),rim:new Float32Array(n),count:0};
+ }
+ if(!buffer||buffer.width!==w||buffer.height!==h)buffer=ctx.createImageData(w,h);
+ else buffer.data.fill(0); // every pixel outside the newly projected disk stays transparent
+ const {idx,rows,us,vs,nx,ny,nz,rim}=geom;
  const ct=Math.cos(b),st=Math.sin(b);let count=0;
  for(let yy=Math.max(0,Math.floor(h/2-r));yy<Math.min(h,Math.ceil(h/2+r));yy++){
  const y=(h/2-yy-.5)/r;if(Math.abs(y)>=1)continue;const half=r*Math.sqrt(1-y*y);
@@ -129,7 +184,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
    idx[count]=(yy*w+xx)*4;vs[count]=.5-lat/Math.PI;rows[count]=clamp(Math.floor(vs[count]*mh),0,mh-1)*mw;us[count]=(.5+Math.atan2(x,z*ct-y*st)/T)*mw;
    nx[count]=x;ny[count]=y;nz[count]=z;rim[count]=Math.pow(1-z,3.8);
    buffer.data[idx[count]+3]=clamp((1-Math.sqrt(rr))*r*255,0,255);count++;
- }}geom={idx,rows,us,vs,nx,ny,nz,rim,count};}
+ }}geom.count=count;}
  function canDraw(){
  if(document.hidden)return false;
  if(document.fullscreenElement?.contains(canvas)||canvas.closest('.is-expanded'))return true;
@@ -137,13 +192,17 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  }
  function draw(now){raf=0;if(!canDraw()){prev=0;return;}
  const dt=prev?Math.min(.075,(now-prev)/1000):0;prev=now;
- if(goal){const f=rm.matches?1:1-Math.exp(-dt*10);yaw=wrap(yaw+wrap(goal.yaw-yaw)*f);tilt+=(goal.tilt-tilt)*f;dirty=true;if(Math.abs(wrap(goal.yaw-yaw))+Math.abs(goal.tilt-tilt)<.001){yaw=goal.yaw;tilt=goal.tilt;goal=null;}}
+ if(goal){const f=rm.matches?1:1-Math.exp(-dt*10);yaw=wrap(yaw+wrap(goal.yaw-yaw)*f);tilt+=(goal.tilt-tilt)*f;dirty=true;if(Math.abs(wrap(goal.yaw-yaw))+Math.abs(goal.tilt-tilt)<.001){yaw=goal.yaw;tilt=goal.tilt;goal=null;holdMotion(now);}}
  else if(spin&&!pointer.size){yaw=wrap(yaw+dt*.038);dirty=true;}
- if(dirty&&(!painted||now-painted>=45||(!spin&&!goal&&!pointer.size))){const rect=canvas.parentElement.getBoundingClientRect(),width=rect.width,height=rect.height;
- if(width&&height){const cap=pointer.size||goal?(width>700?690:520):zoom>1.5?1600:1000,res=Math.min(devicePixelRatio||1.0,cap/Math.max(width,height)),w=Math.max(1,Math.round(width*res)),h=Math.max(1,Math.round(height*res));
+ const preview=previewAt(now),moving=preview||spin,quality=preview?'interactive':'settled';
+ if(quality!==lastQuality)dirty=true;
+ if(dirty&&(!painted||!moving||now-painted>=(preview?MOTION_FRAME_MS:45))){
+ const rect=canvas.parentElement.getBoundingClientRect(),width=rect.width,height=rect.height;
+ if(width&&height){
+ const began=performance.now(),{w,h}=renderExtent(width,height,devicePixelRatio||1,zoom,preview);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  const screenR=Math.min(width*.447,height*.45)*zoom,r=screenR*(w/width);
- geometry(w,h,r,tilt);const {idx,rows,us,vs,nx,ny,nz,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
+ geometry(w,h,r,tilt,preview);const {idx,rows,us,vs,nx,ny,nz,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
  const heights=mode==='elevation'&&!!heightTex,thermal=mode==='thermal',detailWeight=clamp((zoom-1.42)/.55,0,1),
    needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:thermal?base:tex;
  const [sx,sy,sz]=project(sun.lat,sun.lon,tilt,yaw);
@@ -239,7 +298,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
   ctx.strokeStyle='rgba(25,27,30,.8)';ctx.lineWidth=2;ctx.stroke();
   ctx.strokeStyle='#e8ca98';ctx.lineWidth=1;ctx.setLineDash([2,2]);ctx.stroke();ctx.restore();
  }
- if(thermal&&meanTemp!==null&&!pointer.size&&!goal){
+ if(thermal&&meanTemp!==null&&!pointer.size&&!goal&&now>=motionUntil){
   const labels=isothermLabels({mean:meanTemp,amplitude:thermalAmplitude,sun,tilt,yaw,width,height,radius:screenR,project});
   ctx.save();ctx.setTransform(w/width,0,0,h/height,0,0);ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font='600 11px ui-monospace, monospace';ctx.lineJoin='round';ctx.lineWidth=3.5;
@@ -253,13 +312,15 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
  if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=selected.id===IMPACT_SITE.id||selected.id===FRACTURE_SITE.id||(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
  if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
- notifyProbe();painted=now;dirty=false;}}
+ notifyProbe();painted=now;dirty=false;lastQuality=quality;
+ canvas.dataset.renderMode=quality;canvas.dataset.renderWidth=String(w);canvas.dataset.renderHeight=String(h);
+ canvas.dataset.renderSerial=String(++renderSerial);canvas.dataset.renderMs=(performance.now()-began).toFixed(2);}}
  if(spin||goal||dirty)request();}
  function request(){if(!raf&&canDraw())raf=requestAnimationFrame(draw);}
  function radius(){return Math.max(70,Math.min(canvas.clientWidth*.447,canvas.clientHeight*.45)*zoom);}
- function rotateBy(dx,dy){clear();setSpin(false);yaw=wrap(yaw-dx/radius());tilt=clamp(tilt+dy/radius(),-1.56,1.56);request();}
- function zoomBy(step){setSpin(false);setZoom(zoom*Math.pow(ZOOM_STEP,step));}
- canvas.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();setSpin(false);setZoom(zoom*Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?450:1),-520,520)*.00165));},{passive:false});
+ function rotateBy(dx,dy){clear();setSpin(false);holdMotion();yaw=wrap(yaw-dx/radius());tilt=clamp(tilt+dy/radius(),-1.56,1.56);request();}
+ function zoomBy(step){setSpin(false);setZoom(zoom*Math.pow(ZOOM_STEP,step),true);}
+ canvas.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();setSpin(false);setZoom(zoom*Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?450:1),-520,520)*.00165),true);},{passive:false});
  function focusAt(targetPoint,zoomTo){
  selected=targetPoint;if(Number.isFinite(zoomTo))setZoom(zoomTo);const target={yaw:selected.lon*R,tilt:selected.lat*R};setSpin(false);
  if(rm.matches){yaw=target.yaw;tilt=target.tilt;goal=null;}else goal=target;
@@ -285,10 +346,11 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  if(!p){if(!pointer.size&&(e.pointerType==='mouse'||e.pointerType==='pen'))hoverAt(e.clientX,e.clientY);return;}
  const next={...p,x:e.clientX,y:e.clientY,moved:p.moved||Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>4};
  pointer.set(e.pointerId,next);
- if(pointer.size===2){const [a,b]=pointer.values(),dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&dist)setZoom(zoom*dist/pinch);pinch=dist;return;}
+ if(pointer.size===2){const [a,b]=pointer.values(),dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&dist)setZoom(zoom*dist/pinch,true);pinch=dist;return;}
  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(!dx&&!dy)return;rotateBy(dx,dy);});
  const end=e=>{const p=pointer.get(e.pointerId);if(!p)return;
  pointer.delete(e.pointerId);pinch=null;
+ if(!pointer.size&&(p.moved||p.multi||lastQuality==='interactive'))holdMotion();
  if(e.type==='pointerup'&&!pointer.size){
   if(e.pointerType==='touch'){if(!p.moved&&!p.multi)pinAt(e.clientX,e.clientY);}
   else if(document.elementFromPoint(e.clientX,e.clientY)===canvas)hoverAt(e.clientX,e.clientY);

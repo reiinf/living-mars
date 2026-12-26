@@ -436,14 +436,58 @@ async function testImmersive(b,origin,url){
  }
 }
 
+// Render-budget regression. Timing results belong to a separate controlled
+// benchmark; this checks deterministic quality transitions, not a flaky FPS bar.
+async function testMotionBudget(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),now=epoch+4*3600000;
+ for(const [width,height] of [[1919,1079],[390,844]]){
+  const ctx=await b.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const page=await ctx.newPage(),errors=[],outside=[];await ctx.addInitScript(ms=>{Date.now=()=>ms;},now);if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await page.goto(url);await page.waitForSelector('html[data-ready=true]');await page.locator('#fullscreen').click();await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
+   const globe=page.locator('#globe'),box=await globe.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};assert.equal(box.width,width);assert.equal(box.height,height);
+   // Capture each finished paint in-page before gestures begin. Polling only
+   // the live mode from the driver can miss a legitimate short preview.
+   await globe.evaluate(c=>{window.motionFrames=[];window.motionEvents=[];document.addEventListener('wheel',e=>window.motionEvents.push({target:e.target.id,delta:e.deltaY}),true);new MutationObserver(()=>{window.motionFrames.push({mode:c.dataset.renderMode,serial:Number(c.dataset.renderSerial),w:c.width,h:c.height,cssW:c.clientWidth,cssH:c.clientHeight});}).observe(c,{attributes:true,attributeFilter:['data-render-serial']});});
+   const reading=()=>globe.evaluate(c=>({mode:c.dataset.renderMode,serial:Number(c.dataset.renderSerial),w:c.width,h:c.height,cssW:c.clientWidth,cssH:c.clientHeight,pixW:Number(c.dataset.renderWidth),pixH:Number(c.dataset.renderHeight),detail:Number(c.dataset.detailTiles),x:Number(c.dataset.impactX),y:Number(c.dataset.impactY),temp:Number(c.dataset.centerThermalC),instant:Number(c.dataset.solarInstant)}));
+   const settle=async zoom=>{await page.waitForFunction(zoom=>{const c=document.querySelector('#globe'),z=document.querySelector('#zoom').textContent;return c.dataset.renderMode==='settled'&&(zoom===null||z===zoom);},zoom,{timeout:15000});const r=await reading(),z=Number((await page.locator('#zoom').textContent()).replace('%',''))/100,edge=Math.min(Math.max(width,height),z>1.5?1600:1000);assert.equal(Math.max(r.w,r.h),edge,'same old settled raster budget');assert.equal(r.w,r.pixW);assert.equal(r.h,r.pixH);assert.equal(r.cssW,width);assert.equal(r.cssH,height);return r;};
+   const moving=async old=>{try{await page.waitForFunction(s=>window.motionFrames.some(x=>x.mode==='interactive'&&x.serial>s),old,{timeout:5000});}catch(e){console.error('Motion debug',width,old,await reading(),await page.evaluate(()=>({frames:window.motionFrames.slice(-15),events:window.motionEvents,zoom:document.querySelector('#zoom').textContent})));throw e;}const r=await page.evaluate(s=>window.motionFrames.find(x=>x.mode==='interactive'&&x.serial>s),old);assert.equal(Math.max(r.w,r.h),width>700?600:520);assert.equal(r.cssW,width);assert.equal(r.cssH,height);return r;};
+   const livePressure=await page.locator('#pressure').textContent(),liveNotes=await page.locator('#entries').textContent();let r=await settle('100%');
+   if(width<500){
+    const cdp=await ctx.newCDPSession(page);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:mid.x-55,y:mid.y,id:1},{x:mid.x+55,y:mid.y,id:2}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:mid.x-80,y:mid.y,id:1},{x:mid.x+80,y:mid.y,id:2}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:mid.x-125,y:mid.y,id:1},{x:mid.x+125,y:mid.y,id:2}]});
+    await moving(r.serial);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();r=await settle(null);assert(Number((await page.locator('#zoom').textContent()).replace('%',''))>130,'real two-finger pinch changes CSS camera scale');
+    await globe.focus();await page.keyboard.press('Home');r=await settle('100%');
+   }
+   await page.mouse.move(mid.x,mid.y);await page.waitForFunction(()=>document.querySelector('#probe-height').textContent.includes('Высота MOLA'));
+   // A real wheel burst makes transient preview observation deterministic even
+   // when the first event arrives during the cold MOLA/texture callback.
+   for(let i=0;i<4;i++){await page.mouse.wheel(0,-141);await page.waitForTimeout(24);}await moving(r.serial);for(let i=0;i<8;i++){await page.mouse.wheel(0,-141);await page.waitForTimeout(24);}
+   await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready');r=await settle('640%');assert(r.detail>0,'fine real imagery restored after the fast preview');
+   const stopped=r.serial;for(let i=0;i<8;i++){await page.mouse.wheel(0,-110);await page.waitForTimeout(20);}await page.waitForTimeout(350);r=await reading();assert.equal(r.serial,stopped,'repeated wheel at clamped max never repaints');assert.equal(r.mode,'settled');
+   await page.mouse.move(mid.x,mid.y);await page.mouse.down();await page.mouse.move(mid.x+50,mid.y+20,{steps:2});await moving(stopped);await page.mouse.up();r=await settle('640%');assert(r.serial>stopped);
+   await page.locator('#impact-focus-top').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='true'&&/165\.4° В/.test(document.querySelector('#coord').textContent));await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready');r=await settle('640%');assert(Math.abs(r.x-width/2)<2&&Math.abs(r.y-height/2)<2,'precise scenario marker survives adaptive resolution');
+   await showFullscreenTools(page);await page.locator('#layer-switch button[data-layer="thermal"]').click();await page.locator('#fullscreen-menu-close').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='thermal');r=await settle('640%');assert(Number.isFinite(r.temp));
+   await globe.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');const label=await page.locator('#probe-temp').innerText();const measured=Number((label.replaceAll('−','-').match(/-?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));assert(Math.abs(measured-r.temp)<=.51,'thermal probe agrees with the settled scientific color field');
+   const range=page.locator('#archive-range');await range.evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}));});await page.waitForFunction(()=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T19:18:24.945Z'));const past=await settle('640%');assert(Math.abs(past.x-r.x)<1&&Math.abs(past.y-r.y)<1);
+   await page.locator('#archive-now').click();await page.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,now);await settle('640%');assert.equal(await page.locator('#pressure').textContent(),livePressure);assert.equal(await page.locator('#entries').textContent(),liveNotes);
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log(`PASS render budget ${width}×${height}: live wheel/pinch/drag preview -> full detailed settled raster; clamp no repaint, coordinate/thermal/clock invariants`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ await testMotionBudget(b,origin,url);
+ if(process.env.MARS_PERF_ONLY==='1')return;
  await testImmersive(b,origin,url);
  if(process.env.MARS_IMMERSIVE_ONLY==='1')return;
  await testImpact(b,origin,url);
  if(process.env.MARS_IMPACT_ONLY==='1')return;
- await testDock(b,origin,url);
- await testDockActual(b,origin,url);
+ if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);}
  if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];
@@ -597,7 +641,7 @@ async function testImmersive(b,origin,url){
  assert.equal(await pe.locator('#entries li').count(),1);await exhausted.close();
  console.log('PASS depleted reserves and journal rewind (legacy v3 scenario)');
  }
- if(process.env.MARS_DOCK_ONLY!=='1'){
+ if(process.env.MARS_DOCK_ONLY!=='1'&&process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){
   if(process.env.MARS_V5_ONLY!=='1')await testV4(b,origin,url);
   if(process.env.MARS_UNIFIED_ONLY!=='1')await testV5(b,origin,url);
   await testV5(b,origin,url,true);
