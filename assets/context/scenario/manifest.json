@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "impact-art-v1",
+  "kind": "fictional-ai-art-overlay",
+  "image": {
+    "file": "impact-art-v1.webp",
+    "width": 1254,
+    "height": 1254,
+    "format": "WebP RGBA lossless",
+    "bytes": 1162788,
+    "sha256": "f3ad5e69941b5d85ebf28ea3e3a6ce5402b4556fe0fe57c9746720c410ea30a4",
+    "projectedArtPixelMetres": 19.138755980861244
+  },
+  "placement": {
+    "center": {
+      "lat": 8.3,
+      "lon": 165.4
+    },
+    "nominalDiameterKm": 12,
+    "pixelRimDiameterApprox": 627.0,
+    "projectedWidthKm": 24.0,
+    "normalizedCenter": {
+      "x": 0.25950053619077856,
+      "y": 0.3194989126903961
+    },
+    "normalizedBounds": {
+      "left": 0.015359911190778563,
+      "top": 0.0753582876903961,
+      "right": 0.5036411611907785,
+      "bottom": 0.5636395376903961
+    },
+    "geographicBounds": {
+      "west": 165.19755274170262,
+      "east": 165.6024472582974,
+      "north": 8.502447258297384,
+      "south": 8.097552741702618
+    },
+    "projection": "same as ELYSIUM_CTX, simple cylindrical north-up"
+  },
+  "alpha": {
+    "opaqueRadiusKm": 6.5520000000000005,
+    "maxRadiusKm": 9.959999999999999,
+    "nonzeroPixels": 747803,
+    "opaquePixels": 376512,
+    "maxActualNonzeroRadiusKm": 9.778209386927015,
+    "outsideAlpha": 0,
+    "feather": "smoothstep with bounded angular variation"
+  },
+  "provenance": {
+    "generator": "OpenAI built-in ImageGen, reference image edit",
+    "generatedPngSha256": "09b134aa4d25f5f4cf00d3781267ca49b13091ddf450e4a3e4648491353681a8",
+    "generatedPngBytes": 3833546,
+    "referenceOneSha256": "e62dd6129085a810ad20578a47fc06a139b512d85b620a542bf1dde9224a5599",
+    "referenceOne": "Exact 24 km square at model point, CTX MC15 real 12 m crop resampled to 1024², existing display stretch DN -23766..-22151",
+    "referenceTwoSha256": "8abd648e34878b68d1978b05117df49b2e1f2746032f99cd82c5c4878bee3f58",
+    "referenceTwo": "Existing procedural 12 km visual model (0.7.x), 24 km center crop resized to 1024², morphology only",
+    "originalCtxSource": "https://astrogeology.usgs.gov/search/map/mars_ctx_controlled_equatorial_mosaics",
+    "originalCtxDoi": "https://doi.org/10.1029/2022EA002443",
+    "realRasterLicense": "Public domain (USGS source)",
+    "prompt": "Use case: compositing, a fictional photorealistic Mars orbiter image layer for a browser planet simulation. FIRST input is the real north-up black-and-white CTX map of a 24 x 24 km study region on Mars; edit this image in-place with one entirely invented fresh-ish impact crater. SECOND image is only the existing fictional crater morphology and exact location reference: make this crater realistically detailed in the first image rather than using second image's colors or smoothness. The crater's exact center is the square image center (50% x,50% y); its circular raised outer rim must occupy exactly HALF of the frame width and height: rim from roughly 25% to 75% x, 25% to 75% y. Only this one new feature. Complex 12km crater with naturally irregular circular raised rim, layered/terraced collapsed slopes, slightly textured subdued flat bed, small realistic central uplift, mottled ejecta and restrained ragged rays blending into the plains. Not an enormous dark pit, not a volcanic cone. Close-up realistic NASA MRO CTX grayscale aerial orthorectified photograph, directly overhead looking straight down in true map projection, not an oblique angle. Match existing terrain's contrast, subtle roughness, tiny impact marks and illumination from west-northwest, east-southeast cast shadows. Preserve first reference map alignment and original terrain landmarks beyond a radius of 35% frame width especially large hills at top right, bottom right; the only altered land is an organically blended crater and proximal ejecta. Keep square format and original crop; absolutely NO text, colored elements, border, vignette, labels, pin, frame, scale, clouds, atmosphere, geology cross section. This is purely fictional visualization, not an observed new crater: photographic integration, realistic morphology, not stylized render. Render highly detailed at the highest native generation resolution available."
+  },
+  "limitations": [
+    "Art is not observed CTX, height, composition, or a new impact event.",
+    "Center and nominal scale are registered; crater rim shape and illumination are artistically generated, not measured.",
+    "Art pixel spacing is not a scientific image resolution.",
+    "There is no generated fracture or change to simulation, real tiles or existing archival source."
+  ]
+}

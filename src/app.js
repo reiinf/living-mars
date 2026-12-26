@@ -11,6 +11,7 @@ import {scaleBarFor} from './view-scale.js';
 import {energyDiagnostic} from './energy.js';
 import {energyConstraintsDiagnostic,auditWaterHeat} from './energy-constraints.js';
 import {makeContextViewer} from './context-viewer.js';
+import {OBSERVED_FISSURE_SITE} from './context-map.js';
 import {installComparison} from './comparison.js';
 import {loadIceContext,iceContextAt} from './ice-context.js';
 const $=id=>document.getElementById(id);
@@ -253,55 +254,49 @@ function selectImpact(target=IMPACT_SITE,scroll=false){
 }
 function renderImpactPlans(){
  if(!impactReady||!lastView)return;const sun=solarAt(world.epoch,lastView.v.ms);
- for(const id of ['impact-detail-map','impact-modal-map']){
+ for(const id of ['impact-detail-map']){
   const c=$(id);if(!c.getClientRects().length||c.clientWidth<=0)continue;
   const r=c.getBoundingClientRect();if(id==='impact-detail-map'&&c.dataset.scenario&&(r.bottom<=0||r.top>=innerHeight))continue;
   drawImpactInset(c,sun,{light:impactLight});
  }
 }
 function installContextMap(){
- const tabs=[ $('impact-tab-model'),$('impact-tab-observed') ],
-   panelModel=$('impact-panel-model'),panelObserved=$('impact-panel-observed'),img=$('ctx-image'),map=$('ctx-map'),status=$('ctx-load-status'),canvas=$('ctx-view');
- const buttons=['ctx-zoom-out','ctx-zoom-in','ctx-reset','ctx-focus-impact','ctx-focus-fracture'];
+ const img=$('ctx-image'),map=$('ctx-map'),status=$('ctx-load-status'),canvas=$('ctx-view'),toggle=$('ctx-scenario-toggle');
+ const buttons=['ctx-zoom-out','ctx-zoom-in','ctx-reset','ctx-focus-impact','ctx-focus-fracture','ctx-scenario-toggle'];let wanted=false;
  const onView=m=>{
   const ready=Boolean(m.rendered)||(m.reason==='canvas-unavailable'&&img.complete&&img.naturalWidth>0);
   map.dataset.state=ready?'ready':m.status==='error'?'error':'loading';map.dataset.detailState=m.status;map.dataset.tier=m.tier||'48m';
-  status.hidden=ready;status.textContent=m.status==='error'?'Не удалось отрисовать наблюдаемую карту. Модельный план остаётся доступен.':'Загружаем реальную карту…';
+  status.hidden=ready;status.textContent=m.status==='error'?'Не удалось загрузить реальную карту. Схема рельефа остаётся в разделе первопричины.':'Загружаем реальную карту…';
   put('ctx-zoom',Math.round((m.zoom||1)*100)+'%');for(const id of buttons)$(id).disabled=!ready||!m.interactive;
   $('ctx-zoom-out').disabled=!ready||!m.interactive||m.zoom<=1.001;$('ctx-zoom-in').disabled=!ready||!m.interactive||m.zoom>=m.maxZoom-.001;
   const base=m.sourcePixelMetres||48,fine=m.finestPixelMetres||base;
-  put('ctx-resolution',fine!==base?fine+'–'+base+' м/пиксель · смешано':base+' м/пиксель в карте');
+  put('ctx-resolution',fine!==base?fine+'–'+base+' м/пиксель CTX':base+' м/пиксель CTX');
   const coverage=Number.isFinite(m.coverage)?Math.round(100*m.coverage):null;
   put('ctx-detail-status',!ready?(m.status==='error'?'Карта недоступна.':'Загрузка обзорной карты.'):'CTX · '+(m.reason==='canvas-unavailable'?'Интерактивная отрисовка недоступна; сохранён реальный обзор 48 м/пиксель.':m.status==='loading'?'Подгружается детализация; пока показан доступный слой.':m.status==='partial'?'Часть кадра на более грубом уровне; детализация ограничена покрытием или загрузкой.':m.status==='error'?'Новый слой недоступен; сохранён обзор.':'Фактически показанный уровень: '+(fine!==base?fine+'–'+base:base)+' м/пиксель.')+(m.requestedPixelMetres<48&&coverage!==null?' Целевой уровень '+m.requestedPixelMetres+' м: '+coverage+'% кадра.':''));
   put('ctx-viewport-km',Number.isFinite(m.viewportKm)?'Ширина вида ≈ '+fmt(m.viewportKm,m.viewportKm<10?2:1)+' км.':'');
-  const width=canvas.clientWidth,height=canvas.clientHeight;
-  for(const [id,p] of [['ctx-impact-marker',m.impact],['ctx-fracture-marker',m.fracture]]){
-   const el=$(id);el.hidden=!ready||!p?.visible||width<=0||height<=0;
-   if(!el.hidden){el.style.left=(100*p.x/width)+'%';el.style.top=(100*p.y/height)+'%';el.dataset.labelSide=p.x>width*.57?'left':'right';}
+  wanted=Boolean(m.scenarioEnabled);map.dataset.scenario=String(wanted);map.dataset.scenarioState=m.scenarioStatus||'off';map.dataset.scenarioRendered=String(Boolean(m.scenarioRendered));toggle.setAttribute('aria-pressed',String(wanted));
+  $('ctx-art-badge').hidden=!m.scenarioRendered;
+  put('ctx-scenario-status',!wanted?'Выключена · только реальные снимки':m.scenarioStatus==='loading'?'Загрузка художественного слоя…':m.scenarioStatus==='error'?'Слой недоступен · сохранены снимки':m.scenarioRendered?'Включена · AI-сценарий':'Включена · кратер вне кадра');
+  const width=canvas.clientWidth,height=canvas.clientHeight,showScenario=wanted&&m.scenarioStatus!=='error';
+  for(const [id,p] of [['ctx-impact-marker',m.impact],['ctx-fracture-marker',m.fracture],['ctx-observed-fissure',m.observedFissure]]){
+   const el=$(id);el.hidden=!ready||!showScenario||!p?.visible||width<=0||height<=0;
+   if(!el.hidden){
+    el.style.left=(100*p.x/width)+'%';el.style.top=(100*p.y/height)+'%';
+    const preferred=id==='ctx-observed-fissure'?(p.x>width*.73?'left':'right'):(p.x>width*.42?'left':'right'),labelWidth=el.querySelector('b').offsetWidth+13;
+    const leftRoom=p.x,rightRoom=width-p.x;el.dataset.labelSide=preferred==='right'&&rightRoom<labelWidth&&leftRoom>rightRoom?'left':preferred==='left'&&leftRoom<labelWidth&&rightRoom>leftRoom?'right':preferred;
+   }
   }
+  const trace=$('ctx-observed-trace'),traceHidden=!ready||!showScenario||!m.observedTrace?.length||width<=0||height<=0;trace.toggleAttribute('hidden',traceHidden);
+  if(!traceHidden){trace.setAttribute('viewBox','0 0 '+width+' '+height);$('ctx-observed-trace-path').setAttribute('d',m.observedTrace.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' '));}
   if(ready&&m.kmPerCssPixel>0){const bar=m.zoom<=1.001?{label:'10 км',pixels:10/m.kmPerCssPixel,distanceKm:10}:scaleBarFor(m.kmPerCssPixel,Math.min(84,width*.25));if(bar){$('ctx-scale').style.width=(bar.pixels+14)+'px';put('ctx-scale-text',bar.label);$('ctx-scale').setAttribute('aria-label',bar.label+' в проекции');$('ctx-scale').dataset.km=String(bar.distanceKm);}}
  };
  const viewer=makeContextViewer({canvas,baseImage:img,onView});
  $('ctx-zoom-out').onclick=()=>viewer.zoom(-1);$('ctx-zoom-in').onclick=()=>viewer.zoom(1);$('ctx-reset').onclick=()=>viewer.reset();
- $('ctx-focus-impact').onclick=()=>viewer.focus(IMPACT_SITE);$('ctx-focus-fracture').onclick=()=>viewer.focus(FRACTURE_SITE);
- $('impact-dialog').addEventListener('close',()=>viewer.close());
- const choose=(mode,focus=false)=>{
-  const observed=mode==='observed';
-  panelModel.hidden=observed;panelObserved.hidden=!observed;
-  for(const [i,t] of tabs.entries()){const selected=observed===(i===1);t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;if(selected&&focus)t.focus({preventScroll:true});}
-  $('impact-dialog-kicker').textContent=observed?'РЕАЛЬНАЯ КАРТА · АРХИВНАЯ МОЗАИКА CTX':'ЛОКАЛЬНЫЙ ПЛАН · СЦЕНАРНАЯ РЕКОНСТРУКЦИЯ';
-  $('impact-dialog-title').textContent=observed?'Равнина Элизий: реальные снимки':'Кратер первичного удара';
-  if(observed){map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if(!panelObserved.hidden&&$('impact-dialog').open)viewer.open();});}
-  else{viewer.close();requestAnimationFrame(renderImpactPlans);}
- };
- tabs.forEach((tab,i)=>{
-  tab.onclick=()=>choose(i?'observed':'model');
-  tab.onkeydown=e=>{
-   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
-   const next=e.key==='Home'?0:e.key==='End'?1:1-i;choose(next?'observed':'model',true);
-  };
- });
- return choose;
+ $('ctx-focus-impact').onclick=()=>viewer.focus(IMPACT_SITE);$('ctx-focus-fracture').onclick=()=>viewer.focus(OBSERVED_FISSURE_SITE);
+ toggle.onclick=()=>{const next=!wanted;if(viewer.setScenario(next)){wanted=next;toggle.setAttribute('aria-pressed',String(next));}};
+ function resetScenarioUi(){wanted=false;toggle.setAttribute('aria-pressed','false');map.dataset.scenario='false';map.dataset.scenarioState='off';map.dataset.scenarioRendered='false';for(const id of ['ctx-art-badge','ctx-impact-marker','ctx-fracture-marker','ctx-observed-fissure','ctx-observed-trace'])$(id).setAttribute('hidden','');put('ctx-scenario-status','Выключена · только реальные снимки');}
+ $('impact-dialog').addEventListener('close',()=>{viewer.close();resetScenarioUi();});
+ return ()=>{resetScenarioUi();map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if($('impact-dialog').open)viewer.open();});};
 }
 function installImpact(){
  const ids=['impact-focus-top','impact-focus','world-impact-focus','atlas-impact','impact-point','fracture-point','impact-plan-open'];
@@ -312,11 +307,14 @@ function installImpact(){
  setImpactSelection(null);
  const buttons=[...document.querySelectorAll('[data-impact-light]')];
  for(const b of buttons)b.onclick=()=>{impactLight=b.dataset.impactLight;for(const x of buttons)x.setAttribute('aria-pressed',String(x.dataset.impactLight===impactLight));renderImpactPlans();};
- const dialog=$('impact-dialog'),open=$('impact-plan-open'),chooseImpactView=installContextMap();
- open.onclick=()=>{if(!dialog.open){chooseImpactView('model');dialog.showModal();requestAnimationFrame(renderImpactPlans);}};
+ const dialog=$('impact-dialog'),open=$('impact-plan-open'),openContextMap=installContextMap();
+ open.onclick=()=>{if(!dialog.open){dialog.showModal();openContextMap();}};
  $('impact-dialog-close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
  impactReady=true;
- if('ResizeObserver' in window){const ro=new ResizeObserver(()=>renderImpactPlans());ro.observe($('impact-detail-map'));ro.observe($('impact-modal-map'));}
+ const diagram=$('impact-detail');diagram.addEventListener('toggle',()=>{if(diagram.open)requestAnimationFrame(renderImpactPlans);});
+ for(const link of document.querySelectorAll('a[href="#impact-detail"]'))link.addEventListener('click',()=>{diagram.open=true;requestAnimationFrame(renderImpactPlans);});
+ if(location.hash==='#impact-detail'){diagram.open=true;requestAnimationFrame(renderImpactPlans);}
+ if('ResizeObserver' in window){const ro=new ResizeObserver(()=>renderImpactPlans());ro.observe($('impact-detail-map'));}
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))renderImpactPlans();});io.observe($('impact-detail-map'));}
  renderImpactPlans();
 }

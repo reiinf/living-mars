@@ -1,9 +1,15 @@
 // V-01: an independent north-up view of the bounded, REAL USGS CTX crop.
-// No planet clock, fictional crater renderer, heights or model state enter this module.
-import {ELYSIUM_CTX,contextPosition} from './context-map.js';
+// No planet clock, heights or model state enter this module. The opt-in artistic
+// crater is a separate, bounded alpha layer; it never replaces the observed tiles.
+import {ELYSIUM_CTX,contextPosition,OBSERVED_FISSURE_SITE,OBSERVED_FISSURE_TRACE} from './context-map.js';
 import {IMPACT_SITE,FRACTURE_SITE} from './impact.js';
 
 export const CONTEXT_WIDTH_KM=49.152; // in the source cylindrical projection
+const artCenter=contextPosition(IMPACT_SITE),artSpan=24/CONTEXT_WIDTH_KM;
+export const CONTEXT_SCENARIO_ART=Object.freeze({
+ src:'./assets/context/scenario/impact-art-v1.webp',spanKm:24,
+ left:artCenter.x-artSpan/2,top:artCenter.y-artSpan/2,right:artCenter.x+artSpan/2,bottom:artCenter.y+artSpan/2
+});
 export const CONTEXT_TILE_SIZE=1024,CONTEXT_GUTTER=2,CONTEXT_MAX_ZOOM=12.8;
 export const CONTEXT_CACHE_LIMIT=12,CONTEXT_INFLIGHT_LIMIT=2;
 export const CONTEXT_LEVELS=Object.freeze([
@@ -45,6 +51,15 @@ export function contextScreenPoint(point,view){
 export function contextMapPoint(view,x,y){
  if(!view||!Number.isFinite(x)||!Number.isFinite(y))return null;
  return {x:view.left+(x-view.offsetX)/view.fit*view.span,y:view.top+(y-view.offsetY)/view.fit*view.span};
+}
+// Project the original fixed footprint through exactly the same camera as the
+// real CTX mosaic, including partial views and high zoom. Never stretch art to
+// the viewport or use it as an alternative source of observational resolution.
+export function scenarioOverlayRect(view,art=CONTEXT_SCENARIO_ART){
+ if(!view||!intersection(view,art.left,art.top,art.right,art.bottom))return null;
+ const scale=view.fit/view.span;
+ return {x:view.offsetX+(art.left-view.left)*scale,y:view.offsetY+(art.top-view.top)*scale,
+  width:(art.right-art.left)*scale,height:(art.bottom-art.top)*scale};
 }
 /** Anchor the same map point through a wheel/pinch zoom and moving midpoint.
  * Clamping only changes the anchor where the actual crop boundary stops panning. */
@@ -131,6 +146,41 @@ export function contextCoverage(view,target,ready=()=>false){
 }
 function bitmapClose(bitmap){try{bitmap?.close?.();}catch{}}
 function abortError(){const e=Error('Операция отменена');e.name='AbortError';return e;}
+/** One opt-in artwork bitmap, independently of the bounded real-tile store.
+ * Off never requests the image; canceling during decode cannot publish a stale
+ * layer. Keep a completed bitmap only until this modal closes. */
+export function createContextScenarioLayer({load,onChange=()=>{}}){
+ if(typeof load!=='function')throw Error('Нужен загрузчик сценарного слоя');
+ let enabled=false,status='off',bitmap=null,pending=null;
+ function cancel(){const p=pending;pending=null;p?.abort();}
+ function setEnabled(on){
+  const next=Boolean(on);if(next===enabled)return false;enabled=next;
+  if(!enabled){cancel();status='off';onChange();return true;}
+  if(bitmap){status='ready';onChange();return true;}
+  status='loading';const controller=new AbortController();pending=controller;onChange();
+  Promise.resolve().then(()=>{if(controller.signal.aborted)throw abortError();return load(controller.signal);}).then(image=>{
+   if(pending!==controller||!enabled||controller.signal.aborted){bitmapClose(image);return;}
+   bitmap=image;status='ready';pending=null;onChange();
+  }).catch(()=>{
+   if(pending!==controller)return;
+   pending=null;status=enabled?'error':'off';onChange();
+  });return true;
+ }
+ return {setEnabled,get(){return {enabled,status,bitmap:enabled&&status==='ready'?bitmap:null};},close(){enabled=false;cancel();bitmapClose(bitmap);bitmap=null;status='off';onChange();}};
+}
+async function loadScenarioBitmap(signal){
+ const response=await fetch(CONTEXT_SCENARIO_ART.src,{signal});if(!response.ok)throw Error('Сценарный слой: '+response.status);
+ const blob=await response.blob();if(signal.aborted)throw abortError();
+ let bitmap;
+ if(typeof createImageBitmap==='function'){
+  try{bitmap=await createImageBitmap(blob);}catch{if(signal.aborted)throw abortError();}
+ }
+ if(!bitmap){const url=URL.createObjectURL(blob);try{const img=new Image();img.src=url;await img.decode();bitmap=img;}finally{URL.revokeObjectURL(url);}}
+ if(signal.aborted){bitmapClose(bitmap);throw abortError();}
+ const w=bitmap.width||bitmap.naturalWidth,h=bitmap.height||bitmap.naturalHeight;
+ if(w!==h||w<512||w>2048){bitmapClose(bitmap);throw Error('Размер художественной карты');}
+ return bitmap;
+}
 /** Local bounded tile store; only visible requests. No dependency on DOM,
  * and no stale asynchronous completion can replace a new view or leak a bitmap. */
 export function createContextTileStore({load,onChange=()=>{},limit=CONTEXT_CACHE_LIMIT,concurrency=CONTEXT_INFLIGHT_LIMIT}){
@@ -229,7 +279,7 @@ function drawTile(ctx,bitmap,tile,view){
 export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
  const base=baseImage||new Image(),ctx=canvas?.getContext('2d',{alpha:true});
  let camera=clampCamera({zoom:1,x:.5,y:.5}),opened=false,baseReady=false,baseError=false,basePromise=null,raf=0;
- const pointers=new Map(),store=createContextTileStore({load:loadBitmap,onChange:()=>request()});
+ const pointers=new Map(),store=createContextTileStore({load:loadBitmap,onChange:()=>request()}),scenario=createContextScenarioLayer({load:loadScenarioBitmap,onChange:()=>request()});
  function viewport(){const box=canvas.getBoundingClientRect();return contextViewport(camera,box.width,box.height);}
  function request(){if(opened&&!raf)raf=requestAnimationFrame(draw);}
  function loadBase(){
@@ -241,11 +291,13 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
    baseReady=true;
   }).catch(()=>{baseError=true;}).finally(()=>{basePromise=null;request();});
  }
- function diagnostics(view,{target=48,cov=contextCoverage(view,48),plan=[],status='loading',rendered=false,reason='base'}={}){
-  const summary=store.summary(plan),meta={zoom:camera.zoom,maxZoom:CONTEXT_MAX_ZOOM,interactive:!!ctx&&baseReady,rendered,status,
+ function diagnostics(view,{target=48,cov=contextCoverage(view,48),plan=[],status='loading',rendered=false,reason='base',scenarioRendered=false}={}){
+  const summary=store.summary(plan),art=scenario.get(),meta={zoom:camera.zoom,maxZoom:CONTEXT_MAX_ZOOM,camera:{...camera},interactive:!!ctx&&baseReady,rendered,status,
    ...cov,requestedPixelMetres:target,reason,viewportKm:view.viewportKm,kmPerCssPixel:view.kmPerCssPixel,
    impact:contextScreenPoint(IMPACT_SITE,view),fracture:contextScreenPoint(FRACTURE_SITE,view),
-   loadedTiles:summary.ready,neededTiles:summary.needed,cacheTiles:summary.cached,cacheBytes:summary.bytes,inflight:summary.inflight};
+   observedFissure:contextScreenPoint(OBSERVED_FISSURE_SITE,view),observedTrace:OBSERVED_FISSURE_TRACE.map(p=>contextScreenPoint(p,view)),
+   loadedTiles:summary.ready,neededTiles:summary.needed,cacheTiles:summary.cached,cacheBytes:summary.bytes,inflight:summary.inflight,
+   scenarioEnabled:art.enabled,scenarioStatus:art.status,scenarioRendered};
   canvas.dataset.ctxZoom=String(meta.zoom);canvas.dataset.ctxTier=meta.tier;canvas.dataset.ctxStatus=meta.status;
   canvas.dataset.ctxRendered=String(rendered);canvas.dataset.ctxRequestedMetres=String(target);
   canvas.dataset.ctxSourceMetres=String(meta.sourcePixelMetres);canvas.dataset.ctxFinestMetres=String(meta.finestPixelMetres);
@@ -254,6 +306,8 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
   canvas.dataset.ctxCacheTiles=String(meta.cacheTiles);canvas.dataset.ctxCacheBytes=String(meta.cacheBytes);
   canvas.dataset.ctxInflight=String(meta.inflight);canvas.dataset.ctxKmPerCssPixel=String(meta.kmPerCssPixel);
   canvas.dataset.ctxViewportKm=String(meta.viewportKm);canvas.dataset.ctxReason=reason;
+  canvas.dataset.ctxCameraX=String(camera.x);canvas.dataset.ctxCameraY=String(camera.y);
+  canvas.dataset.ctxScenarioEnabled=String(meta.scenarioEnabled);canvas.dataset.ctxScenarioStatus=meta.scenarioStatus;canvas.dataset.ctxScenarioRendered=String(meta.scenarioRendered);
   onView(meta);
  }
  function draw(){
@@ -278,11 +332,13 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
     const bitmap=store.bitmap(t.key);if(bitmap)drawTile(ctx,bitmap,t,view);
    }
   }
+  const art=scenario.get(),rect=art.bitmap?scenarioOverlayRect(view):null;
+  if(rect)ctx.drawImage(art.bitmap,rect.x,rect.y,rect.width,rect.height);
   ctx.restore();
   const cov=contextCoverage(view,target,key=>!!store.bitmap(key)),summary=store.summary(plan);
   const status=cov.coverage>=1-EPS?'ready':summary.loading>0?'loading':'partial',
    reason=status==='ready'?'ready':cov.availableCoverage<1-EPS?'coverage-limit':summary.failed>0?'tile-error':status==='loading'?'tiles-loading':'fallback';
-  diagnostics(view,{target,cov,plan,status,rendered:true,reason});
+  diagnostics(view,{target,cov,plan,status,rendered:true,reason,scenarioRendered:Boolean(rect)});
  }
  function change(next){
   const c=clampCamera(next);
@@ -335,8 +391,9 @@ export function makeContextViewer({canvas,baseImage,onView=()=>{}}){
  if(typeof ResizeObserver==='function')new ResizeObserver(()=>request()).observe(canvas);
  return {
   open(){if(opened){request();return;}opened=true;loadBase();request();},
-  close(){opened=false;if(raf){cancelAnimationFrame(raf);raf=0;}releasePointers();store.close();},
+  close(){opened=false;if(raf){cancelAnimationFrame(raf);raf=0;}releasePointers();store.close();scenario.close();if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);}canvas.dataset.ctxScenarioEnabled='false';canvas.dataset.ctxScenarioStatus='off';canvas.dataset.ctxScenarioRendered='false';},
   resize(){request();},
+  setScenario(on){return opened&&!!ctx&&baseReady?scenario.setEnabled(on):false;},
   zoom(step){return zoom(Math.pow(1.35,step));},
   reset(){return change({zoom:1,x:.5,y:.5});},
   focus(point){const p=contextPosition(point);return !!p&&change({zoom:Math.max(camera.zoom,8),x:p.x,y:p.y});}
