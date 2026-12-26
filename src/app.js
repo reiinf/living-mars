@@ -1,6 +1,7 @@
 import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
+import {journalForSnapshot} from './journal-navigation.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from './solar.js';
@@ -36,6 +37,10 @@ function installFullscreen(){
  }
  tools.onclick=()=>reveal(menu.hidden,true);$('fullscreen-menu-close').onclick=()=>reveal(false,true);
  $('fullscreen-exit').onclick=()=>exit();
+ $('fullscreen-journal').onchange=e=>{
+  const option=e.target.selectedOptions[0];if(!option?.value)return;
+  openJournalSnapshot(Number(option.dataset.ms),option.value);e.target.value='';reveal(false);$('globe').focus({preventScroll:true});
+ };
  $('fullscreen-site').onchange=e=>{
   const choice=e.target.value;if(!choice)return;
   if(choice==='impact'||choice==='fracture')selectImpact(choice==='impact'?IMPACT_SITE:FRACTURE_SITE);
@@ -82,7 +87,7 @@ function installFullscreen(){
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
-let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
+let world,globe,timeline,activeSite=-1,lastJournal='',selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
@@ -468,6 +473,45 @@ function renderHydrology(s,v){
   (r.energyAssessed?' Источник энергии для обмена веществ оценён.':' Источник энергии для обмена веществ не оценён.')+
   (r.replicatorObserved?' Модель зарегистрировала самовоспроизведение.':' Самовоспроизведение не подтверждено.'));
 }
+function installPolarLab(){
+ const panel=$('polar-lab'),select=$('polar-scenario'),loading=$('polar-loading');
+ const signedValue=(x,n)=>(x>0?'+':'')+fmt(x,n);
+ const explanations={
+  opposed:'Одному полюсу заданы условия для сублимации, другому для осаждения. На давление влияет разность двух потоков, а не только потеря льда первым полюсом.',
+  'stock-limited':'На прогреваемом полюсе мало льда. Одного тепла недостаточно: когда условный запас кончается, сублимировать больше нечему.',
+  'no-energy':'Тепло для фазовых переходов не подводится и не отводится. Даже если температура допускает переход, в этом опыте CO₂ не перемещается.'
+ };
+ let model=null;
+ function render(){
+  const q=model.polarExchangeScenario(select.value),trillion=n=>fmt(n/1e12,4)+' трлн кг',heat=n=>signedValue(n/1e18,4)+' ЭДж';
+  put('polar-explanation',explanations[q.id]||'Условия заданы отдельно для каждого полюса.');
+  for(const [id,p] of [['north',q.north],['south',q.south]]){
+   const f=p.netToAirKg;put('polar-'+id,Math.abs(f)===0?'Нет переноса':trillion(Math.abs(f))+(f>0?' в воздух':' из воздуха в лёд'));
+  }
+  put('polar-delta',signedValue(q.deltaPressureMbar,6)+' мбар');
+  put('polar-total',fmt(q.openingPressureMbar,6)+' → '+fmt(q.closingPressureMbar,6)+' мбар');
+  const rows=document.createDocumentFragment(),row=(term,value)=>{
+   const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+   dt.textContent=term;dd.textContent=value;div.append(dt,dd);rows.append(div);
+  };
+  for(const [place,p] of [['Север',q.north],['Юг',q.south]]){
+   row(place+': сухой лёд до и после шага',fmt(p.openingIceKg/1e12,4)+' → '+trillion(p.closingIceKg));
+   row(place+': заданный поток тепла',signedValue(p.netFluxWm2,2)+' Вт/м²');
+   row(place+': скрытая теплота / остаток бюджета',heat(p.latentUsedJ)+' / '+heat(p.unusedHeatJ));
+  }
+  row('Парциальное давление CO₂ в смеси',fmt(q.openingCo2PartialMbar,6)+' → '+fmt(q.closingCo2PartialMbar,6)+' мбар');
+  $('polar-audit-rows').replaceChildren(rows);
+ }
+ panel.addEventListener('toggle',async()=>{
+  if(!panel.open||['loading','ready'].includes(panel.dataset.state))return;
+  panel.dataset.state='loading';
+  try{
+   model=await import('./polar-exchange.js');
+   select.replaceChildren(...model.POLAR_SCENARIOS.map(x=>new Option(x.title,x.id)));select.value='opposed';
+   select.onchange=render;render();loading.hidden=true;$('polar-experiment').hidden=false;panel.dataset.state='ready';
+  }catch{panel.dataset.state='error';loading.hidden=false;loading.textContent='Не удалось загрузить пример. Закройте и снова откройте его, чтобы повторить.';}
+ });
+}
 function installHydrology(){
  $('ice-context').addEventListener('toggle',()=>{if($('ice-context').open)requestIceContext();});
  setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
@@ -551,6 +595,45 @@ function retainDockAnchor(anchor){
  const desired=rect.height<old.height-1?Math.max(old.top,anchor.edge+25-rect.height):old.top,delta=rect.top-desired;
  if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
 }
+function seekSnapshot(ms){
+ timeline.seek(ms,Date.now());showState();
+}
+function renderJournal(s,v){
+ const entries=journalForSnapshot(s,world.epoch,v.ms);
+ const key=entries.map(e=>e.key+':'+e.when).join('|'),list=$('entries'),menu=$('fullscreen-journal');
+ if(lastJournal!==key){
+  const activeKey=list.contains(document.activeElement)?document.activeElement?.dataset.journalKey:null;
+  const rows=document.createDocumentFragment(),options=document.createDocumentFragment();
+  for(const entry of entries){
+   const li=document.createElement('li'),date=document.createElement('time'),kind=document.createElement('span'),
+    meta=document.createElement('div'),title=document.createElement('h3'),p=document.createElement('p'),jump=document.createElement('button');
+   li.dataset.journalKey=entry.key;li.dataset.kind=entry.kind;meta.className='journal-meta';
+   kind.className='journal-kind';kind.textContent=entry.kind==='method'?'Метод расчёта':entry.key==='genesis'?'Исходный снимок':'Состояние мира';
+   date.dateTime=new Date(entry.when).toISOString();date.title=date.dateTime;date.textContent='ДЕНЬ '+two(entry.day+1)+' · '+timestamp(entry.when);
+   meta.append(date,kind);title.textContent=entry.title;p.textContent=entry.text;
+   jump.type='button';jump.className='journal-jump';jump.dataset.journalKey=entry.key;jump.dataset.ms=String(entry.when);
+   jump.textContent='Открыть снимок';jump.setAttribute('aria-label','Открыть снимок: '+entry.title);
+   li.append(meta,title,p,jump);rows.append(li);
+   const op=new Option(kind.textContent+' · '+entry.title,entry.key);op.dataset.ms=String(entry.when);options.append(op);
+  }
+  list.replaceChildren(rows);menu.replaceChildren(new Option('Выбрать запись',''),options);menu.disabled=entries.length===0;
+  if(activeKey){[...list.querySelectorAll('button')].find(el=>el.dataset.journalKey===activeKey)?.focus({preventScroll:true});}
+  lastJournal=key;
+ }
+ const atTime=v.mode==='archive'&&!v.playing?entries.filter(e=>e.when===v.ms):[];
+ const currentKey=(atTime.find(e=>e.key===selectedJournalKey)||atTime[0])?.key;
+ for(const btn of list.querySelectorAll('button[data-ms]')){
+  const current=btn.dataset.journalKey===currentKey;
+  if(btn.getAttribute('aria-current')!==(current?'time':'false')){
+   btn.setAttribute('aria-current',current?'time':'false');btn.textContent=current?'Снимок открыт':'Открыть снимок';
+  }
+ }
+}
+function openJournalSnapshot(ms,key){
+ if(!Number.isFinite(ms))return;
+ selectedJournalKey=key;seekSnapshot(ms);
+ $('journal-announcement').textContent='Открыт архивный снимок: '+timestamp(ms)+'. Показания на странице относятся к этому моменту.';
+}
 function showState(v=timeline.view(Date.now(),performance.now())){
  const anchor=dockAnchor();
  timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
@@ -566,20 +649,17 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
  causeView(s,causeRegion);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
- const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
-   const fragment=document.createDocumentFragment();
-   for(const e of [...s.notes].reverse()){
-     const li=document.createElement('li'),date=document.createElement('time'),title=document.createElement('h3'),p=document.createElement('p');
-     const when=world.epoch+e.day*DAY;date.dateTime=new Date(when).toISOString();date.textContent='ДЕНЬ '+two(e.day+1)+'   /   '+timestamp(when);
-     title.textContent=e.title;p.textContent=e.text;li.append(date,title,p);fragment.append(li);
-   }$('entries').replaceChildren(fragment);lastJournal=key;
- }
+ renderJournal(s,v);
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
  const update=action=>{action(Date.now(),performance.now());showState();};
  for(const id of ['origin','live','cause-region'])$(id).disabled=false;
+ $('entries').addEventListener('click',e=>{
+  const btn=e.target.closest('button.journal-jump');if(!btn)return;
+  openJournalSnapshot(Number(btn.dataset.ms),btn.dataset.journalKey);
+ });
  $('origin').onclick=()=>update(now=>timeline.seek(world.epoch,now));
  $('live').onclick=()=>update(now=>timeline.live(now));
  for(const prefix of ['archive','dock']){
@@ -600,7 +680,7 @@ function installTimeline(){
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
  world=createWorld(await r.json());timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();const s=showState();comparison=installComparison({world,getSelected:()=>lastView?.v.ms??world.epoch,seek:ms=>{timeline.seek(ms,Date.now());showState();}});let wasPlaying=false;
+ installTimeline();installHydrology();installPolarLab();const s=showState();comparison=installComparison({world,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
