@@ -344,3 +344,54 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .polar-pressure strong{font:500 clamp(19px,2.2vw,26px)/1.25 var(--serif);margin:3px 0}.polar-pressure span{font:11px/1.4 var(--mono)}
 .polar-audit>summary{cursor:pointer;font:600 12px/1.4 Arial,sans-serif;padding:5px 0}
 @media(max-width:670px){.polar-results{grid-template-columns:1fr}.polar-lab>summary{padding:10px}.polar-lab-body{padding:4px 10px 10px}.polar-lab dd{font-size:10px}.polar-lab-body p{font-size:12px}.polar-lab .polar-foot,.polar-lab .polar-reality{font-size:11px}}
+
+/* Archive instruments keep their place. A coverage badge describes the record
+   at the cursor, rather than changing the structure of the instrument. */
+.hydro-mode-label{color:#51634e;margin:4px 0!important}
+#hydro-early-summary{font-variant-numeric:tabular-nums;margin:5px 0!important}
+#subsurface:not([data-record="balance"]) .phase-bar{background:repeating-linear-gradient(135deg,#d9dfd4,#d9dfd4 5px,#e6e9df 5px,#e6e9df 9px)}
+#hydro-stock-intro{min-block-size:3.1em}
+#hydro-reason,#hydro-gates,.air-oxygen-reason,.air-balance-note{min-block-size:3em}
+#air-reserve-note{margin-top:5px}
+#chem-carriers dd{max-width:70%;font:12px/1.45 Arial,sans-serif}
+.chem-carrier-fold>summary,.journal-older>summary{cursor:pointer;font:600 12px/1.4 Arial,sans-serif;padding:9px 0}
+.gates span::before{display:inline-block;min-width:1em;font-weight:700}
+.gates [data-pass="unknown"]::before{content:'?'}
+.gates [data-pass="true"]::before{content:'✓'}
+.gates [data-pass="false"]::before{content:'−'}
+.gates [data-pass="unknown"]{border-style:dashed}
+.air-budget-row[data-sign="unknown"] .air-budget-bar{background:repeating-linear-gradient(135deg,transparent,transparent 3px,#bab7a5 3px,#bab7a5 4px)}
+.journal-history{min-width:0}
+.journal-actions{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.journal-position{font:600 10px/1.4 var(--mono);color:#556246;min-block-size:1.4em}
+.journal-history li[data-position="selected"] .journal-position{color:#32582d}
+.journal-history li[data-position="later"] .journal-position{color:#6e6356}
+.journal-older{padding-top:6px;border-top:1px solid #b8bdac}
+.journal-older>summary{min-height:44px;color:#44543b}
+.journal-older ol{margin-top:9px}.journal-fold-note{margin-left:7px;font:10px/1.4 var(--mono);color:#666c5f}
+@media(max-width:670px){.hydro-start .hydro-rows dd{flex-shrink:0}.journal-position{max-width:100%}}
+.air-reservoirs>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.reserve p{white-space:pre-line}
+.hydro-fold summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.hydro-fold summary::-webkit-details-marker{display:none}
+.hydro-fold summary::after{content:'+';font:600 16px/1 var(--mono);color:#72745f;flex:none}
+.hydro-fold[open] summary::after{content:'−'}
+.phase-list dd{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:720px){
+ #air-oxygen-reason{min-block-size:3lh}
+ #air-reserve-note{min-block-size:3lh}
+ #hydro-reason{min-block-size:calc(18px + 2lh)}
+ #hydro-gates{min-block-size:4lh}
+ #water-reason,#life-reason{min-block-size:4lh}
+}
+@media(max-width:380px){
+ #hydro-reason{min-block-size:calc(18px + 3lh)}#hydro-gates{min-block-size:5lh}
+ .origin-status{min-block-size:calc(10px + 4lh)}
+ #water-reason,#life-reason{min-block-size:5lh}
+ #air-reserve-note{min-block-size:4lh}
+ .air-reservoirs>div{grid-template-columns:minmax(0,1fr) minmax(20ch,.95fr)}
+ .air-reservoirs dd{white-space:nowrap}
+}
+@media(max-width:670px){#regional-condition{min-block-size:2lh}}
+@media(max-width:430px){#air-note{min-block-size:calc(20px + 3lh)}}
+@media(max-width:380px){#air-note{min-block-size:calc(20px + 4lh)}}

@@ -1,11 +1,12 @@
 import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
-import {journalForSnapshot} from './journal-navigation.js';
+import {createJournalRenderer} from './journal-navigation.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from './solar.js';
 import {renderAtmosphere,renderChemistry,scenarioPreview} from './laboratory.js';
+import {HYDROLOGY_SITES} from './hydrology.js';
 import {COLUMN_HEIGHT_M,nearSurfacePressure} from './hydroclimate.js';
 import {IMPACT_SITE,FRACTURE_SITE,drawImpactInset} from './impact.js';
 import {scaleBarFor} from './view-scale.js';
@@ -87,7 +88,7 @@ function installFullscreen(){
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
-let world,globe,timeline,activeSite=-1,lastJournal='',selectedJournalKey=null,causeRegion=1,lastRefresh=0;
+let world,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
@@ -145,7 +146,7 @@ function renderEnergy(s,v){
  put('energy-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
  for(const [id,value] of [['energy-incoming',sw.globalMeanIncomingWm2],['energy-reflected',sw.globalMeanReflectedWm2],['energy-absorbed',sw.globalMeanAbsorbedWm2]])put(id,fmt(value,2)+' Вт/м²');
  put('energy-emitted-reference',fmt(r.annualEmittedWm2,1)+' ± '+fmt(r.annualEmittedUncertaintyWm2,1)+' Вт/м²');
- put('energy-greenhouse-basis',m.greenhouseBasis==='co2-partial-pressure'?'Парниковый вклад по давлению CO₂ (модель)':'Атмосферный вклад по общему давлению (модель)');
+ put('energy-greenhouse-basis',m.greenhouseBasis==='co2-partial-pressure'?'Атмосферный вклад · давление CO₂':'Атмосферный вклад · общее давление');
  for(const [id,value] of [['energy-model-direct',m.directKPerEarthDay],['energy-model-greenhouse',m.greenhouseProxyKPerEarthDay],['energy-model-cooling',m.coolingKPerEarthDay],['energy-model-total',m.totalKPerEarthDay]])put(id,signed(value,6)+' К/сут');
  put('energy-remaining',Number.isFinite(m.remainingHeatDegreeEq)?'Остаток внутреннего теплового запаса: '+fmt(m.remainingHeatDegreeEq,2)+' °C-экв. — условная сумма вкладов нагрева, не физический запас в джоулях.':'Для этой записи запас внутреннего тепла отдельно не рассчитан.');
  if(!energyConstraintsRendered){
@@ -352,7 +353,7 @@ const waterEvidence=[
  {text:'На восточной окраине Эллады радар SHARAD обнаружил под слоем обломков структуры, согласующиеся с залежами водяного льда. Это не измерение запаса на дне впадины в нашей точке.',label:'Радарное исследование / Science',url:'https://pubmed.ncbi.nlm.nih.gov/19023078/'},
  {text:'Орбитальные камеры и спектрометр зафиксировали утренний водяной иней в кальдере Олимпа. Тонкий слой на поверхности не сообщает, сколько льда скрыто под грунтом.',label:'Наблюдения кальдеры / Nature Geoscience',url:'https://www.nature.com/articles/s41561-024-01457-7'}
 ];
-let hydroRegion=1,profileSelection='',evidenceSelection=-1,previousHydro=null;
+let hydroRegion=1,profileSelection='',evidenceSelection=-1;
 const hydroButtons=[...document.querySelectorAll('#hydro-sites button')];
 const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
 const flowRows=[
@@ -405,7 +406,7 @@ function values(id,entries={}){
 }
 const quantityFormat=new Intl.NumberFormat('ru-RU',{maximumSignificantDigits:4});
 // Small, nonzero masses never round down to a displayed zero.
-const numberText=x=>!Number.isFinite(x)?'—':x===0?'0':Math.abs(x)<.000001?x.toExponential(1).replace('.',',').replace('e-',' × 10^−'):quantityFormat.format(x).replace('-','−');
+const numberText=x=>!Number.isFinite(x)?'—':x===0?'0':Math.abs(x)<.000001?x.toExponential(1).replace('.',',').replace(/e([+-]?\d+)$/,(_,e)=>'×10'+String(Number(e)).replace(/[0-9-]/g,v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(v)])):quantityFormat.format(x).replace('-','−');
 const withUnit=(x,unit)=>Number.isFinite(x)?numberText(x)+' '+unit:'—';
 function renderTerrain(){
  const site=SITES[hydroRegion],key=site.id+':'+heightMapState;
@@ -428,10 +429,13 @@ function renderTerrain(){
 }
 function renderHydrology(s,v){
  const i=hydroRegion,site=SITES[i],h=s.hydrology?.sites?.[i],area=observation(s,i,'water');
- const scenario=scenarioPreview(s,v),preview=scenario?.columns[site.id];$('hydro-preview').hidden=!preview;
- put('preview-ice',preview?withUnit(preview.iceKgM2,'кг/м²'):'—');
- put('preview-salt',preview?withUnit(preview.saltKgM2,'кг/м²'):'—');
- put('preview-local-pressure',preview?'Оценка давления у поверхности в выбранный момент: '+withUnit(nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],scenario.meanMolarMass),'мбар')+'. Учтены общепланетарное давление, оценка состава газов, температура и высота этой точки MOLA.':'');
+ const scenario=scenarioPreview(s,v),preview=scenario?.columns[site.id],initial=h?HYDROLOGY_SITES[site.id]:preview;
+ const localEstimate=preview?nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],scenario.meanMolarMass):null;
+ $('subsurface').dataset.record=h?'balance':preview?'estimate':'profile';
+ put('hydro-preview',h?'РАЗДЕЛЬНЫЙ УЧЁТ ФАЗ':preview?'≈ ИСХОДНОЕ ДОПУЩЕНИЕ':'ФАЗЫ НЕ РАЗДЕЛЯЛИСЬ');
+ put('preview-ice',initial?withUnit(initial.iceKgM2,'кг/м²'):'—');
+ put('preview-salt',initial?withUnit(initial.saltKgM2,'кг/м²'):'—');
+ put('preview-local-pressure',preview?'Оценка давления у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Использованы атмосферная смесь, температура и высота точки MOLA.':'');
  renderChemistry(s,v,i);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
@@ -440,25 +444,23 @@ function renderHydrology(s,v){
   for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();renderIceContext();
  }
  put('hydro-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
- $('hydro-profile').hidden=Boolean(h);$('hydro-observed').hidden=!h;$('subsurface').dataset.record=h?'balance':'profile';
- put('hydro-mode',h?'Баланс воды':'Паспорт района');
+ put('hydro-early-summary',(h?'Влажная площадь колонки: ':'Влажная площадь района: ')+area.waterText+' · воздух района: '+area.temperatureText+'.');
  if(!h){
-  put('hydro-early-summary','В модели этого снимка влажная площадь составляет '+area.waterText+'. Температура района на расчётном шаге: '+area.temperatureText+'.');
-  put('hydro-gates','По температуре и влажной площади нельзя определить, пригодна ли вода для жизни. Состав раствора и доступная энергия в этой главе не установлены.');
-  if(previousHydro===true){
-   for(const id of ['hydro-ice','hydro-liquid','hydro-vapor','hydro-reason','hydro-stock-intro'])put(id,'—');
-   for(const el of document.querySelectorAll('.phase-bar [data-phase]'))el.style.width='0%';
-   values('hydro-flows');values('hydro-energy');values('hydro-physics');
-  }
-  previousHydro=false;return;
+  put('hydro-stock-intro','Фазы H₂O в кг/м². Процент влажной площади района нельзя пересчитать в массу воды.');
+  put('hydro-ice',preview?'≈ '+numberText(preview.iceKgM2):'—');put('hydro-liquid','—');put('hydro-vapor','—');
+  put('hydro-reason',preview?'≈ Исходная оценка льда. Жидкость, пар и переходы между фазами здесь не рассчитаны.':'Запасы и переходы между фазами здесь не рассчитывались. Прочерк не означает ноль.');
+  for(const el of document.querySelectorAll('.phase-bar [data-phase]'))el.style.width='0%';
+  values('hydro-flows');values('hydro-energy');values('hydro-physics',{forcing:area.temperatureText,pressure:preview?'≈ '+withUnit(localEstimate,'мбар'):'—',salt:preview?'≈ '+withUnit(preview.saltKgM2,'кг/м²')+' · исходное':'—'});
+  put('hydro-gates','Влажная площадь не подтверждает наличие жидкого раствора. Доступность веществ и энергии не оценена; воспроизводящаяся линия не подтверждена.');
+  return;
  }
- previousHydro=true;const d=h.diagnostics||{},f=h.flows||{},energy=h.energy||{},r=h.readiness||{},total=h.ice+h.liquid+h.vapor;
- put('hydro-stock-intro','Всего '+withUnit(total,'кг/м²')+' H₂O. В начале главы модель задала этот запас в виде льда. Вода не поступает извне, только меняет фазу. Ниже — её распределение в выбранный момент, в кг/м².');
+ const d=h.diagnostics||{},f=h.flows||{},energy=h.energy||{},r=h.readiness||{},total=h.ice+h.liquid+h.vapor;
+ put('hydro-stock-intro','Фазы H₂O в кг/м². Всего '+numberText(total)+' кг/м²; этот местный запас меняет фазу, но не пополняется извне.');
  for(const phase of ['ice','liquid','vapor']){
   put('hydro-'+phase,numberText(h[phase]));const bar=document.querySelector('.phase-bar [data-phase="'+phase+'"]');
   const pct=Number.isFinite(total)&&total>0?Math.max(0,Math.min(100,h[phase]/total*100)):0;bar.style.width=pct+'%';
  }
- put('hydro-reason','В выбранный момент: '+(d.reason||'Перенос ограничен запасом вещества и тепла.'));
+ put('hydro-reason',d.reason||'Перенос ограничен запасом вещества и тепла.');
  values('hydro-flows',Object.fromEntries(flowRows.map(([key])=>[key,numberText(f[key])])));
  values('hydro-physics',{
   ground:withUnit(h.groundTempC,'°C'),forcing:withUnit(d.localTempC,'°C'),pressure:withUnit(d.localPressureMbar,'мбар'),vaporP:withUnit(d.vaporPartialMbar,'мбар'),
@@ -468,10 +470,10 @@ function renderHydrology(s,v){
  const audit=auditWaterHeat(h,site.id);
  values('hydro-energy',{exchange:withUnit(energy.boundaryHeatMJ,'МДж/м²'),
   latent:withUnit(energy.latentHeatMJ,'МДж/м²'),sensible:withUnit(energy.sensibleHeatMJ,'МДж/м²'),phaseAbsorbed:withUnit(audit.phaseAbsorbedJm2,'Дж/м²'),phaseReleased:withUnit(audit.phaseReleasedJm2,'Дж/м²'),closure:Math.abs(audit.closureJm2)<1e-6?'≈ 0 Дж/м²':withUnit(audit.closureJm2,'Дж/м²')});
- put('hydro-gates',(r.waterPresent?'Есть различимая жидкая фаза.':'Различимой жидкой фазы сейчас нет.')+
-  (r.chemistryAssessed?' Состав питательной среды оценён.':' Химическая доступность веществ для питания не оценена.')+
-  (r.energyAssessed?' Источник энергии для обмена веществ оценён.':' Источник энергии для обмена веществ не оценён.')+
-  (r.replicatorObserved?' Модель зарегистрировала самовоспроизведение.':' Самовоспроизведение не подтверждено.'));
+ put('hydro-gates',(r.waterPresent?'Есть жидкая фаза.':'Заметной жидкой фазы нет.')+
+  (r.chemistryAssessed?' Химическая среда оценена.':' Доступность питательных веществ не установлена.')+
+  (r.energyAssessed?' Источник энергии оценён.':' Полезная энергия не оценена.')+
+  (r.replicatorObserved?' Подтверждено самовоспроизведение.':' Свидетельств самовоспроизведения нет.'));
 }
 function installPolarLab(){
  const panel=$('polar-lab'),select=$('polar-scenario'),loading=$('polar-loading');
@@ -598,37 +600,6 @@ function retainDockAnchor(anchor){
 function seekSnapshot(ms){
  timeline.seek(ms,Date.now());showState();
 }
-function renderJournal(s,v){
- const entries=journalForSnapshot(s,world.epoch,v.ms);
- const key=entries.map(e=>e.key+':'+e.when).join('|'),list=$('entries'),menu=$('fullscreen-journal');
- if(lastJournal!==key){
-  const activeKey=list.contains(document.activeElement)?document.activeElement?.dataset.journalKey:null;
-  const rows=document.createDocumentFragment(),options=document.createDocumentFragment();
-  for(const entry of entries){
-   const li=document.createElement('li'),date=document.createElement('time'),kind=document.createElement('span'),
-    meta=document.createElement('div'),title=document.createElement('h3'),p=document.createElement('p'),jump=document.createElement('button');
-   li.dataset.journalKey=entry.key;li.dataset.kind=entry.kind;meta.className='journal-meta';
-   kind.className='journal-kind';kind.textContent=entry.kind==='method'?'Метод расчёта':entry.key==='genesis'?'Исходный снимок':'Состояние мира';
-   date.dateTime=new Date(entry.when).toISOString();date.title=date.dateTime;date.textContent='ДЕНЬ '+two(entry.day+1)+' · '+timestamp(entry.when);
-   meta.append(date,kind);title.textContent=entry.title;p.textContent=entry.text;
-   jump.type='button';jump.className='journal-jump';jump.dataset.journalKey=entry.key;jump.dataset.ms=String(entry.when);
-   jump.textContent='Открыть снимок';jump.setAttribute('aria-label','Открыть снимок: '+entry.title);
-   li.append(meta,title,p,jump);rows.append(li);
-   const op=new Option(kind.textContent+' · '+entry.title,entry.key);op.dataset.ms=String(entry.when);options.append(op);
-  }
-  list.replaceChildren(rows);menu.replaceChildren(new Option('Выбрать запись',''),options);menu.disabled=entries.length===0;
-  if(activeKey){[...list.querySelectorAll('button')].find(el=>el.dataset.journalKey===activeKey)?.focus({preventScroll:true});}
-  lastJournal=key;
- }
- const atTime=v.mode==='archive'&&!v.playing?entries.filter(e=>e.when===v.ms):[];
- const currentKey=(atTime.find(e=>e.key===selectedJournalKey)||atTime[0])?.key;
- for(const btn of list.querySelectorAll('button[data-ms]')){
-  const current=btn.dataset.journalKey===currentKey;
-  if(btn.getAttribute('aria-current')!==(current?'time':'false')){
-   btn.setAttribute('aria-current',current?'time':'false');btn.textContent=current?'Снимок открыт':'Открыть снимок';
-  }
- }
-}
 function openJournalSnapshot(ms,key){
  if(!Number.isFinite(ms))return;
  selectedJournalKey=key;seekSnapshot(ms);
@@ -639,8 +610,8 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
  if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
- put('water-label',s.hydrology?'Влажная площадь':'Жидкая вода');
- put('metrics-note',s.hydrology?'Показания модели, а не телеметрия реального Марса. Влажная площадь — средняя доля в трёх колонках по 1 м², не доля всей планеты и не масса воды.':'Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.');
+ put('water-label','Влажная площадь');
+ put('metrics-note','Это показания модели. Влажная площадь и живой покров относятся к трём районам, а после перехода к фазовому учёту — к трём колонкам по 1 м². Это не доли всей планеты.');
  $('epoch-label').textContent=archive?'ЭПОХА НА СНИМКЕ':'ТЕКУЩАЯ ЭПОХА';
  $('temperature').textContent=fmt(s.temp,2);$('pressure').textContent=fmt(s.pressure,3);$('water').textContent=fmt(100*s.wet,2);$('life').textContent=fmt(100*s.living,2);$('oxygen').textContent=fmt(s.oxygenPct,4);
  $('temperature-delta').textContent=signed(s.daily.temperature)+' °C/сут';$('pressure-delta').textContent=signed(s.daily.pressure)+' мбар/сут';
@@ -649,7 +620,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
  causeView(s,causeRegion);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
- renderJournal(s,v);
+ (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp})).update(world,v,s,selectedJournalKey);
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }

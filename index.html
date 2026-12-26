@@ -88,11 +88,11 @@
  <figure class="ctx-figure"><div class="ctx-observation-map" id="ctx-map" data-state="new" data-scenario="false" data-scenario-state="off"><img id="ctx-image" width="1024" height="1024" decoding="async" alt="Реальная панхроматическая мозаика снимков Элизия с аппарата NASA MRO/CTX"><canvas id="ctx-view" width="1024" height="1024" tabindex="0" role="img" aria-label="Интерактивная карта Элизия с отключаемой художественной моделью кратера. Перетаскивание и стрелки перемещают вид, плюс и минус меняют масштаб, Home возвращает обзор."></canvas><svg id="ctx-observed-trace" class="ctx-observed-trace" aria-hidden="true" hidden><path id="ctx-observed-trace-path"></path></svg><span class="ctx-marker ctx-impact" id="ctx-impact-marker" aria-hidden="true" hidden><i></i><b>Условный удар</b></span><span class="ctx-marker ctx-fracture" id="ctx-fracture-marker" aria-hidden="true" hidden><i></i><b>Условная зона раскрытия недр</b></span><span class="ctx-marker ctx-observed-fissure" id="ctx-observed-fissure" aria-hidden="true" hidden><i></i><b>Видимая борозда</b></span><span class="ctx-north" aria-hidden="true">↑ С</span><span id="ctx-art-badge" class="ctx-art-badge" hidden>AI · СЦЕНАРНЫЙ СЛОЙ</span><div class="ctx-scale" id="ctx-scale" aria-label="10 километров в проекции"><b id="ctx-scale-text">10 км</b><i id="ctx-scale-bar"></i></div><p id="ctx-load-status" class="ctx-load-status">Готовим реальную карту…</p></div><figcaption><span id="ctx-detail-status">Реальная карта загружается.</span> <span id="ctx-viewport-km"></span> Север сверху. Архивная мозаика, не текущая съёмка нашей планеты. Колесо и жест приближают, перетаскивание перемещает карту.</figcaption></figure><p class="ctx-note"><b>Модель кратера — художественный AI-слой, не обнаруженный кратер.</b> Выключите его, чтобы увидеть исходные реальные пиксели без вымышленных меток. <span id="ctx-fissure-note">Условная зона раскрытия недр находится примерно в 5 км от видимой оси борозды. Линия на карте — приближённая ручная трассировка снимков CTX (погрешность — сотни метров), не карта подземной трещины.</span> Разрешение CTX относится к наблюдаемой подложке, не к художественному слою.</p><p class="ctx-sources">NASA MRO/CTX · <a href="https://astrogeology.usgs.gov/search/map/mars_ctx_controlled_equatorial_mosaics">Мозаика USGS Astrogeology ↗</a> · <a href="https://doi.org/10.1029/2022EA002443">Описание продукта Robbins et al. ↗</a> · public domain.</p></div></dialog></div>
 </div><div class="shell ticker"><span class="live"><i></i><b id="mode-label">СЕЙЧАС</b></span><span id="day-label">ДЕНЬ 01</span><span id="clock">00:00:00</span><span class="tline"></span><span class="unique">МИР 01 <b> / </b> ОБЩИЙ ДЛЯ ВСЕХ</span></div></section>
 <div class="paper"><div class="shell">
-<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</span> <a href="#atmosphere">Состав атмосферы ↓</a> · <a href="#subsurface">Водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
+<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания трёх районов модели, не телеметрия Марса.</span> <a href="#atmosphere">Состав атмосферы ↓</a> · <a href="#subsurface">Водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
 <div class="metrics">
 <article><label>Средняя температура</label><strong><span id="temperature">−63,0</span> <small>°C</small></strong><div class="under"><i class="warm"></i><span id="temperature-delta">На старте: −63 °C</span></div></article>
 <article><label>Давление</label><strong><span id="pressure">6,36</span> <small>мбар</small></strong><div class="under"><i class="air"></i><span id="pressure-delta">На старте: 6,36 мбар</span></div></article>
-<article><label id="water-label">Жидкая вода</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
+<article><label id="water-label">Влажная площадь</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
 <article><label>Живой покров</label><strong><span id="life">0,0</span> <small>%</small></strong><div class="under"><i class="life"></i><span id="life-delta">В наблюдаемых районах</span></div></article><article class="oxygen-metric"><label>Кислород O₂</label><strong><span id="oxygen">0,1300</span> <small>%</small></strong><div class="under"><i class="oxy"></i><span id="oxygen-delta">Начальная доля</span></div></article></div>
 <details id="comparison" class="comparison">
  <summary><span class="compare-title"><span class="compare-symbol" aria-hidden="true">A↔B</span><span><strong>Сравнить два момента</strong><small>Зафиксируйте две даты и посмотрите, что изменилось</small></span></span><span class="compare-plus" aria-hidden="true">+</span></summary>
@@ -117,9 +117,9 @@
 <div class="air-desk">
  <article class="air-sample" aria-labelledby="air-mode">
   <div class="hydro-caption"><span>АТМОСФЕРНАЯ ПРОБА</span><span id="air-time"></span></div>
-  <h3 id="air-mode">Состав на выбранном снимке</h3>
+  <h3 id="air-mode">Состав газовой смеси</h3>
   <div class="air-total"><strong id="air-total">—</strong><span>мбар<br>общее давление</span></div>
-  <p class="scenario-marker air-estimate" id="air-preview" hidden>≈ СЦЕНАРНАЯ ОЦЕНКА · НЕ РАЗДЕЛЬНЫЙ УЧЁТ</p>
+  <p class="scenario-marker air-estimate" id="air-preview">РЕЖИМ УЧЁТА</p>
   <div class="air-mix" id="air-mix" aria-hidden="true"></div>
   <div class="air-composition" id="air-composition" role="table" aria-label="Состав атмосферы на выбранном снимке"></div>
   <p class="air-limit" id="air-note">Парциальные давления газов рассчитываются только в соответствующей главе модели.</p>
@@ -135,9 +135,10 @@
   <div class="air-step-title"><h4>Приток и потери атмосферы</h4><strong id="air-net">—</strong></div>
   <div class="air-budget" id="air-budget"></div>
   <p class="air-balance-note" id="air-ledger-note"></p>
-  <dl class="air-reservoirs" id="air-reservoirs" hidden aria-label="Запасы и накопленные потери, в миллибарах эквивалента массы"></dl>
-  <details class="air-fluxes" id="air-fluxes" hidden><summary>Баланс каждого газа</summary><p>Массовые потоки в мбар-экв. за полный расчётный шаг (земные сутки). Это не прирост с начала дня и не изменение парциального давления отдельного газа.</p><div id="air-flow-table" role="table" aria-label="Суточные потоки газов"></div></details>
-  <details class="air-fluxes" id="air-retention" hidden><summary>Какие газы влияют на удержание тепла</summary><dl id="air-warming-table"></dl><p id="air-warming-note"></p></details>
+  <dl class="air-reservoirs" id="air-reservoirs" aria-label="Запасы и накопленные потери, в миллибарах эквивалента массы"></dl>
+  <p class="air-balance-note" id="air-reserve-note"></p>
+  <details class="air-fluxes" id="air-fluxes"><summary>Баланс каждого газа</summary><p id="air-flow-note">Массовые потоки в мбар-экв. за полный расчётный шаг (земные сутки). Это не прирост с начала дня и не изменение парциального давления отдельного газа.</p><div id="air-flow-table" role="table" aria-label="Суточные потоки газов"></div></details>
+  <details class="air-fluxes" id="air-retention"><summary>Какие газы влияют на удержание тепла</summary><dl id="air-warming-table"></dl><p id="air-warming-note"></p></details>
  </article>
 </div><p class="hydro-foot">Это состав модельной атмосферы над ареоидом — условным нулевым уровнем высоты. Отдельный учёт местной H₂O не входит в эту планетарную таблицу. Данные не означают, что в отдельных точках Марса измерены те же значения.</p>
 <details class="polar-lab" id="polar-lab" data-state="idle">
@@ -178,35 +179,28 @@
   </article>
   <article class="hydro-record" aria-labelledby="hydro-mode">
     <div class="hydro-caption"><span>КОЛОНКА · 1 м²</span><span id="hydro-time"></span></div>
-    <h3 id="hydro-mode">Паспорт района</h3>
-    <div id="hydro-profile"><p id="hydro-early-summary"></p><p class="hydro-limit">Масса льда, жидкости и пара в этой главе не рассчитывалась. Отсутствие значения не означает нулевой запас.</p>
-      <div id="hydro-preview" class="hydro-preview" hidden>
-        <p class="scenario-marker">ИСХОДНОЕ ДОПУЩЕНИЕ · КОЛОНКА 1 М²</p>
-        <dl><div><dt>Запас льда</dt><dd id="preview-ice">—</dd></div><div><dt>Запас соли</dt><dd id="preview-salt">—</dd></div></dl>
-        <p>Такие запасы заложены для отдельной колонки перед началом расчёта фаз. Это не измерения подземных залежей, не прогноз и не дополнительный приток воды.</p>
-        <p id="preview-local-pressure"></p>
-      </div>
-      <p class="hydro-example"><b>Почему это важно.</b> Даже при 0% влажной поверхности в грунте может оставаться лёд. Процент площади нельзя перевести в килограммы без сведений о глубине и фазе воды.</p>
-    </div>
-    <div id="hydro-observed" hidden>
+    <h3 id="hydro-mode">Баланс воды</h3>
+    <div id="hydro-profile"><p class="scenario-marker hydro-mode-label" id="hydro-preview">РЕЖИМ УЧЁТА</p><p id="hydro-early-summary"></p></div>
+    <div id="hydro-observed">
       <p id="hydro-stock-intro"></p>
       <div class="phase-bar" aria-hidden="true"><i data-phase="ice"></i><i data-phase="liquid"></i><i data-phase="vapor"></i></div>
-      <dl class="phase-list" aria-label="Запасы воды по фазам, килограммы на квадратный метр">
+      <dl class="phase-list" aria-label="Запасы по фазам, килограммы на квадратный метр">
         <div data-phase="ice"><dt>Лёд</dt><dd id="hydro-ice">—</dd></div><div data-phase="liquid"><dt>Жидкость</dt><dd id="hydro-liquid">—</dd></div><div data-phase="vapor"><dt>Пар</dt><dd id="hydro-vapor">—</dd></div>
       </dl>
       <p id="hydro-reason" class="hydro-limit"></p>
       <details class="hydro-fold"><summary>Фазовые переходы и тепло за сутки</summary><p>Сколько воды переходит между фазами за полный шаг модели (земные сутки), кг/м². Это не прирост с начала дня и не поступление воды извне.</p><dl class="hydro-rows" id="hydro-flows"></dl><p><b>Куда уходит тепло за тот же шаг?</b> Часть меняет температуру грунта, часть расходуется или выделяется при смене фаз.</p><dl class="hydro-rows" id="hydro-energy"></dl><p>Поглощение и выделение фазами показаны отдельно в Дж/м². Невязка — проверка учёта за полные сутки, не самостоятельный источник тепла. Какая доля теплообмена действительно пришла из недр планеты, не рассчитано.</p></details>
       <details class="hydro-fold"><summary>Температура, давление и соль в выбранный момент</summary><dl class="hydro-rows" id="hydro-physics"></dl><p>Вклад водяного пара не равен давлению всей атмосферы. Активность воды показывает влияние соли на жидкую воду: для чистой воды значение близко к 1. Без раствора этот показатель не определён.</p></details>
     </div>
+    <details class="hydro-fold hydro-start"><summary>Исходные допущения колонки</summary><dl class="hydro-rows"><div><dt>Лёд на старте расчёта фаз</dt><dd id="preview-ice">—</dd></div><div><dt>Соль на старте расчёта фаз</dt><dd id="preview-salt">—</dd></div></dl><p>Это сценарные начальные запасы, не измерения. Прочерк означает, что исходная оценка для этого снимка ещё не была задана.</p><p id="preview-local-pressure"></p></details>
     <p class="hydro-caption hydro-bio-label">ОБИТАЕМОСТЬ</p><p id="hydro-gates" class="hydro-gates"></p>
   </article>
 </div>
 <article class="chemistry-desk" id="chemistry" aria-labelledby="chem-title">
  <div class="chemistry-head"><div><div class="hydro-caption"><span>ХИМИЧЕСКАЯ СРЕДА · <span id="chem-region">Эллада</span></span><span id="chem-time"></span></div><h3 id="chem-title">Что должно быть раньше жизни?</h3><p id="chem-intro">Для жизни недостаточно нагреть грунт и найти воду. Нужны доступные вещества, источник свободной энергии и переход к самовоспроизведению.</p></div></div>
  <div class="chem-factors" id="chem-factors" aria-label="Факторы обитаемости"></div>
- <div id="chem-active" hidden>
+ <div id="chem-active">
   <div class="chemistry-grid">
-   <div><h4>Биодоступные вещества</h4><p id="chem-stock-note"></p><div id="chem-stocks" role="table" aria-label="Доступность веществ"></div></div>
+   <div><h4>Биодоступные вещества</h4><p id="chem-stock-note"></p><div id="chem-stocks" role="table" aria-label="Доступность веществ"></div><details class="chem-carrier-fold"><summary>Носители элементов в колонке</summary><dl class="hydro-rows" id="chem-carriers"></dl></details></div>
    <div><h4>Энергетика среды</h4><p id="chem-energy-note"></p><dl class="hydro-rows" id="chem-energy"></dl></div>
   </div>
   <details class="chemistry-fold"><summary>Раствор и газы у поверхности</summary><p id="chem-flows-note"></p><dl class="hydro-rows" id="chem-flows"></dl></details>
@@ -217,7 +211,7 @@
 <p class="hydro-foot">Рельеф взят из <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">данных MOLA</a>. Запасы и процессы в колонках задаёт симуляция, а не орбитальные измерения. Карты <a href="https://swim.psi.edu/">SWIM</a> объединяют косвенные признаки подземного льда. Это ориентир для постановки вопроса, не измерение запасов в этих трёх точках.</p>
 </section>
 <section id="causality" class="section causality"><div class="kicker"><span>04</span> МЕХАНИКА МИРА</div>
-<div class="sectionhead"><div><h2>Что меняет планету</h2><p>Скорости и условия текущего расчётного шага. Видно, что даёт прирост, что его тормозит и почему некоторые процессы пока стоят.</p></div><span class="rule-tag" id="rule-tag">Модель I</span></div>
+<div class="sectionhead"><div><h2>Что меняет планету</h2><p>Скорости и условия выбранных суток. Прочерк: в этой главе величина не рассчитывалась. Ноль: модель её учитывала, но изменения не было.</p></div><span class="rule-tag" id="rule-tag">Модель I</span></div>
 <article class="origin-card" id="origin-card" aria-label="Первопричина изменений и запасы недр" hidden>
 <div class="origin-story"><small>ДО НАЧАЛА ОТСЧЁТА · ИСТОРИЯ ЭТОГО МИРА</small><h3>Удар, разбудивший недра</h3>
 <p>В нашей истории незадолго до начала наблюдений астероид потряс кору Марса на равнине Элизий. Удар не создал новый источник тепла и газов: он открыл путь из прежде изолированного глубинного очага вблизи борозд Цербера.</p>
@@ -244,7 +238,7 @@
 <span>Дегазация и тепло недр</span><b aria-hidden="true">→</b><span>Давление и температура</span><b aria-hidden="true">→</b><span id="flow-water">Жидкая вода</span><b aria-hidden="true">→</b><span id="flow-life">Живой покров</span><b aria-hidden="true">→</b><span id="flow-oxygen">Кислород</span></div>
 <div class="causal-grid">
 <article class="balance-card"><div class="balance-title"><div><small>01 / АТМОСФЕРА</small><h3>Давление</h3></div><strong id="rate-pressure">0</strong></div><p class="balance-unit">мбар за сутки</p><dl class="balance-rows">
-<div><dt>Выход газа из недр</dt><dd id="rate-volatiles">0</dd></div><div><dt>Поглощение газа грунтом</dt><dd id="rate-pressure-loss">0</dd></div><div id="pressure-escape-row" hidden><dt>Уход газа в космос</dt><dd id="rate-pressure-escape">0</dd></div></dl><p id="pressure-reason" class="balance-note">Глубинный очаг даёт ограниченный запас летучих веществ.</p></article>
+<div><dt>Выход газа из недр</dt><dd id="rate-volatiles">0</dd></div><div><dt>Поглощение газа грунтом</dt><dd id="rate-pressure-loss">—</dd></div><div id="pressure-escape-row"><dt>Уход газа в космос</dt><dd id="rate-pressure-escape">—</dd></div></dl><p id="pressure-reason" class="balance-note">Глубинный очаг даёт ограниченный запас летучих веществ.</p></article>
 <article class="balance-card"><div class="balance-title"><div><small>02 / КЛИМАТ</small><h3>Температура</h3></div><strong id="rate-temp">0</strong></div><p class="balance-unit">°C за сутки</p><dl class="balance-rows">
 <div><dt>Глубинный нагрев</dt><dd id="rate-heat">0</dd></div><div><dt id="greenhouse-label">Вклад плотной атмосферы</dt><dd id="rate-greenhouse">0</dd></div><div><dt>Потеря тепла</dt><dd id="rate-cooling">0</dd></div></dl><p class="balance-note" id="temperature-note">Тепловой вклад атмосферы зависит от правил главы. По мере нагрева растут тепловые потери.</p>
 <details class="energy-fold" id="energy-budget"><summary>Энергетический контекст <span aria-hidden="true">+</span></summary>
@@ -260,14 +254,14 @@
  <details class="energy-constraints" id="energy-constraints"><summary>Проверка масштаба тепла <span aria-hidden="true">+</span></summary><p class="scenario-marker">УСЛОВНЫЕ ЭКСПЕРИМЕНТЫ · НЕ ПРОГНОЗ</p><p>Если бы весь объём, сопоставимый с реальными вулканогенными отложениями Цербера, был горячим материалом, запас его чувствительного тепла составил бы:</p><dl class="energy-rows"><div><dt>Тепло гипотетического аналога</dt><dd id="energy-analogue-j">—</dd></div><div><dt>Условная смета передачи тепла грунту при ступени +1 К на поверхности всей сферы за сутки</dt><dd id="energy-step-j">—</dd></div><div><dt>Доля этой сметы (при передаче 100%)</dt><dd id="energy-analogue-share">—</dd></div></dl><p>Это сравнение двух допущений, не расчёт энергии нашего очага. Его объём, площадь, глубина и тепловой поток неизвестны.</p><p><b>Другой контроль:</b> равномерная поверхность 0 °C, один серый слой атмосферы и условное альбедо 0,23–0,26.</p><dl class="energy-rows"><div><dt>Условное излучение в космос</dt><dd id="energy-constraint-olr">—</dd></div><div><dt>Выше исторического ИК-ориентира</dt><dd id="energy-constraint-relative-olr">—</dd></div><div><dt>Условный чистый поток для этого опыта</dt><dd id="energy-constraint-net">—</dd></div></dl><p>Разность с историческим ИК-ориентиром сравнивает два разных условия. Ни один диапазон не является текущим балансом или будущей температурой планеты. <a href="https://github.com/reiinf/living-mars/blob/main/docs/research/Q-02-energy-budget.md">Подробности Q-02 ↗</a></p></details>
 </details></article>
 <article class="balance-card oxygen-card"><div class="balance-title"><div><small>03 / ГАЗОВЫЙ СОСТАВ</small><h3>Кислород O₂</h3></div><strong id="rate-oxygen">0</strong></div><p class="balance-unit">мбар O₂ за сутки</p>
-<dl class="balance-rows"><div><dt>Фототрофные сообщества</dt><dd id="rate-oxygen-source">0</dd></div><div><dt>Окисление грунта</dt><dd id="rate-oxygen-sink">0</dd></div><div id="oxygen-escape-row" hidden><dt>Уход O₂ в космос</dt><dd id="rate-oxygen-escape">0</dd></div><div id="oxygen-mixing-row" hidden><dt>Изменение состава смеси</dt><dd id="rate-oxygen-mixing">0</dd></div><div><dt>Доля O₂, п.п./сут</dt><dd id="rate-oxygen-share">0</dd></div></dl><p id="oxygen-reason" class="balance-note"></p><p class="balance-note" id="oxygen-stock"></p><div class="formula-note" id="oxygen-formula"><small>БИОЛОГИЧЕСКИЙ ИСТОЧНИК</small><p id="oxygen-formula-text"></p></div></article>
+<dl class="balance-rows"><div><dt>Фототрофные сообщества</dt><dd id="rate-oxygen-source">—</dd></div><div><dt>Окисление грунта</dt><dd id="rate-oxygen-sink">—</dd></div><div id="oxygen-escape-row"><dt>Уход O₂ в космос</dt><dd id="rate-oxygen-escape">—</dd></div><div id="oxygen-mixing-row"><dt>Изменение состава смеси</dt><dd id="rate-oxygen-mixing">—</dd></div><div><dt>Доля O₂, п.п./сут</dt><dd id="rate-oxygen-share">0</dd></div></dl><p id="oxygen-reason" class="balance-note"></p><p class="balance-note" id="oxygen-stock"></p><div class="formula-note" id="oxygen-formula"><small>КАК ЧИТАТЬ БАЛАНС</small><p id="oxygen-formula-text"></p></div></article>
 <article class="balance-card bio-card"><div class="balance-title"><div><small>04 / СРЕДА ОБИТАНИЯ</small><h3>Вода и жизнь</h3></div><div class="region-choice"><label class="sr-only" for="cause-region">Район наблюдения</label><select id="cause-region" disabled><option value="1">Эллада</option><option value="0">Маринер</option><option value="2">Олимп</option></select></div></div>
 <p class="balance-unit" id="regional-condition">Условия района на расчётном шаге</p>
 <div class="process"><h4>Удержание воды <strong id="rate-water">0</strong><small>п.п./сут</small></h4>
-<div class="gates"><span id="gate-pressure">Давление &gt; 12 мбар</span><span id="gate-warmth">Температура &gt; −26 °C</span></div>
+<div class="gates"><span id="gate-pressure">Запас H₂O</span><span id="gate-warmth">Жидкая фаза</span></div>
 <dl class="balance-rows"><div><dt>Накопление</dt><dd id="rate-water-gain">0</dd></div><div><dt>Утрата воды</dt><dd id="rate-water-loss">0</dd></div></dl><p id="water-reason" class="balance-note"></p></div>
 <div class="process"><h4>Рост живого покрова <strong id="rate-life">0</strong><small>п.п./сут</small></h4>
-<div class="gates"><span id="gate-wet">Вода &gt; 8%</span><span id="gate-life-temp">Температура &gt; −13 °C</span></div>
+<div class="gates"><span id="gate-wet">Жидкая среда</span><span id="gate-life-temp">Воспроизводящаяся линия</span></div>
 <dl class="balance-rows"><div><dt>Возникновение и распространение</dt><dd id="rate-seed">0</dd></div><div><dt>Рост существующих сообществ</dt><dd id="rate-population">0</dd></div><div><dt>Утрата живого покрова</dt><dd id="rate-life-loss">0</dd></div></dl><p id="life-reason" class="balance-note"></p></div></article>
 </div><p class="causal-disclaimer"><b>О модели:</b> это ускоренная фантастическая экология. Пороги и коэффициенты условны; они дают воспроизводимую логику, а не научный прогноз. Скорость относится к текущим земным суткам мира; п.п. — процентные пункты. Условия районов проверяются в рамках расчётного шага, после изменения давления и температуры.</p></section>
 <section class="section atlas" id="atlas"><div class="kicker"><span>05</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
@@ -276,7 +270,7 @@
 <button class="place" type="button" disabled><small>РАЙОН / 02</small><strong>Равнина Эллада</strong><span>Ударная впадина</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 03</small><strong>Гора Олимп</strong><span>Щитовой вулкан</span></button></div>
 <div id="region-detail" aria-live="polite" hidden></div><div class="atlas-impact"><div><small>ОТДЕЛЬНЫЙ ОРИЕНТИР · НЕ РАЙОН НАБЛЮДЕНИЯ</small><strong>Начальный удар · равнина Элизий</strong><p>Место вымышленного события до начала отсчёта. <a href="#impact-detail">Локальная схема ↓</a></p></div><button id="atlas-impact" type="button" disabled><span class="impact-icon" aria-hidden="true"></span> На глобусе ↗</button></div></section>
-<section id="journal" class="section journal"><div><div class="kicker"><span>06</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Здесь видны записи по выбранный момент. Нажмите «Открыть снимок», чтобы увидеть тогдашние показания. Изменения способа расчёта отмечены отдельно. <a href="#origin-card">С чего всё началось ↗</a></p><span id="journal-announcement" class="sr-only" role="status"></span></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
+<section id="journal" class="section journal"><div><div class="kicker"><span>06</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Здесь вся история до сегодняшнего дня. Ползунок меняет показания на странице, а журнал остаётся целым. По записи можно открыть точный снимок. <a href="#origin-card">С чего всё началось ↗</a></p><span id="journal-announcement" class="sr-only" role="status"></span></div><div class="journal-history" id="entries"><ol class="journal-recent" aria-label="Последние записи"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></div></section>
 <details id="about"><summary>Как устроен этот мир <span aria-hidden="true">+</span></summary>
 <div class="about-grid"><div><h3>Общие часы</h3><p>Возраст считается от одной даты UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Архив и таймлапс показывают прошедшее время. Они не меняют общие часы или прогресс.</p></div>
 <div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. При приближении подгружаются местные фрагменты рельефа MDIM 2.1; свет, цвет и модельные изменения переданы художественно. Кратер первичного удара — сценарная реконструкция поверх реальной карты, не новое наблюдение NASA. Высоты MOLA не переписаны. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>
