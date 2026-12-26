@@ -12,6 +12,27 @@ const waitForMs=(p,ms)=>p.waitForFunction(t=>Date.parse(document.querySelector('
 const keys=p=>p.locator('#entries li').evaluateAll(nodes=>nodes.map(el=>el.dataset.journalKey));
 const twoDays=['pressure7','method-species-ledger','genesis'];
 const positions=p=>p.locator('#entries li').evaluateAll(nodes=>nodes.map(el=>el.dataset.position));
+const transform=locator=>locator.evaluate(el=>getComputedStyle(el).transform);
+async function checkDisclosure(p,selector,iconSelector,open){
+ const section=p.locator(selector),summary=section.locator(':scope > summary');
+ const icon=summary.locator(':scope > '+iconSelector);
+ assert.equal(await section.evaluate(el=>el.open),open,selector+' open state');
+ const style=await transform(icon);
+ if(open){
+  const [cos,sin]=style.match(/^matrix\(([^,]+),\s*([^,]+)/)?.slice(1).map(Number)??[];
+  assert(Math.abs(cos-Math.SQRT1_2)<1e-5&&Math.abs(sin-Math.SQRT1_2)<1e-5,selector+' icon alone should rotate by 45°: '+style);
+ }else assert.equal(style,'none',selector+' closed icon must stay upright');
+ assert.deepEqual(await summary.evaluate((el,iconSelector)=>[el,...el.querySelectorAll('*')].filter(n=>!n.matches(iconSelector)).map(n=>getComputedStyle(n).transform),iconSelector),
+  await summary.evaluate((el,iconSelector)=>Array([el,...el.querySelectorAll('*')].filter(n=>!n.matches(iconSelector)).length).fill('none'),iconSelector),selector+' text and badge must stay upright');
+}
+async function checkCompareHeader(p){
+ const summary=p.locator('#comparison > summary');
+ assert(await summary.evaluate(el=>{
+  const own=el.getBoundingClientRect();return ['.compare-title','.compare-symbol','strong','small'].every(selector=>{
+   const r=el.querySelector(selector).getBoundingClientRect();return r.left>=own.left&&r.right<=own.right&&r.top>=own.top&&r.bottom<=own.bottom;
+  });
+ }),'A/B header and badge must fit inside the disclosure header');
+}
 async function run(b,origin,width){
  const ctx=await b.newContext({viewport:{width,height:width<500?844:900},hasTouch:width<500,deviceScaleFactor:1,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[],outside=[];
  try{
@@ -22,7 +43,12 @@ async function run(b,origin,width){
   assert.deepEqual(await keys(p),['genesis']);assert.equal(await stamp(p,'#dock-time'),cut-1);
   assert.equal(await p.locator('#fullscreen-journal option').count(),2); // placeholder + an actual recorded event
   assert(Number((await p.locator('#pressure').innerText()).replace(',','.'))>7);
-  const compare=p.locator('#comparison');await compare.locator('summary').first().click();await p.locator('#compare-a-capture').click();
+  const compare=p.locator('#comparison');
+  await checkDisclosure(p,'#comparison','.compare-plus',false);await checkCompareHeader(p);
+  await compare.locator(':scope > summary').click();
+  await checkDisclosure(p,'#comparison','.compare-plus',true);await checkCompareHeader(p);
+  await checkDisclosure(p,'#compare-gas-details','span',false);await checkDisclosure(p,'#compare-water-details','span',false);
+  await p.locator('#compare-a-capture').click();
   assert.equal(await stamp(p,'#compare-a-time'),cut-1);
   // A new real day must appear even if the visitor stayed on a paused old snapshot.
   await p.locator('#origin').click();await waitForMs(p,epoch);
@@ -34,7 +60,14 @@ async function run(b,origin,width){
   assert.equal(await event.locator('time').getAttribute('datetime'),new Date(cut).toISOString());
   await p.evaluate(ms=>window.testNow=ms,cut+1);await waitForMs(p,cut+1);await p.locator('#compare-b-capture').click();
   assert.equal(await stamp(p,'#compare-b-time'),cut+1);
+  for(const id of ['compare-gas-details','compare-water-details']){
+   const fold=p.locator('#'+id+' > summary');await fold.click();
+   await checkDisclosure(p,'#'+id,'span',true);await checkDisclosure(p,'#comparison','.compare-plus',true);await checkCompareHeader(p);
+   await fold.click();await checkDisclosure(p,'#'+id,'span',false);
+  }
   const pinned=async()=>[await stamp(p,'#compare-a-time'),await stamp(p,'#compare-b-time')],pins=[cut-1,cut+1];
+  await compare.locator(':scope > summary').click();await checkDisclosure(p,'#comparison','.compare-plus',false);
+  await compare.locator(':scope > summary').press('Enter');await checkDisclosure(p,'#comparison','.compare-plus',true);assert.deepEqual(await pinned(),pins);
   await p.locator('#compare-a-open').click();await waitForMs(p,cut-1);assert.deepEqual(await keys(p),twoDays);
   assert.deepEqual(await positions(p),['later','later','past']);assert.match(await event.innerText(),/Позже выбранного снимка/);
   assert.equal(await p.locator('#entries [aria-current=time]').count(),0);assert.deepEqual(await pinned(),pins);
@@ -67,6 +100,7 @@ async function run(b,origin,width){
   const before=await state();
   await p.locator('#polar-lab>summary').click();await p.waitForSelector('#polar-lab[data-state=ready]');
   assert.equal(await p.locator('#polar-lab>summary>span').evaluate(s=>getComputedStyle(s).transform),'none','the expanded heading must remain upright');
+  assert.equal(await p.locator('#polar-lab > summary > i').evaluate(el=>getComputedStyle(el,'::after').content),'"−"');
   const choices=p.locator('#polar-scenario');assert.deepEqual(await choices.locator('option').evaluateAll(opts=>opts.map(o=>o.value)),['opposed','stock-limited','no-energy']);
   async function check(id){
    await choices.selectOption(id);
@@ -79,6 +113,12 @@ async function run(b,origin,width){
   for(const id of ['opposed','stock-limited','no-energy'])await check(id);
   await p.locator('.polar-audit>summary').click();assert.match(await p.locator('#polar-audit-rows').innerText(),/скрытая теплота/);
   assert(await p.locator('#polar-audit-rows').isVisible());
+  await checkDisclosure(p,'#energy-budget','span',false);
+  await p.locator('#energy-budget > summary').click();await checkDisclosure(p,'#energy-budget','span',true);
+  await checkDisclosure(p,'#energy-constraints','span',false);
+  await p.locator('#energy-constraints > summary').click();await checkDisclosure(p,'#energy-constraints','span',true);
+  await p.locator('#energy-constraints > summary').click();await checkDisclosure(p,'#energy-constraints','span',false);
+  await checkDisclosure(p,'#energy-budget','span',true);
   if(process.env.MARS_QA_DIR){await choices.selectOption('opposed');await p.locator('.polar-audit>summary').click();await p.locator('#polar-lab').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await p.locator('#polar-lab').screenshot({path:path.join(process.env.MARS_QA_DIR,'polar-lab-'+width+'.png')});await p.locator('#journal').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await p.locator('#journal').screenshot({path:path.join(process.env.MARS_QA_DIR,'journal-field-'+width+'.png')});}
   // More than three real events: long history stays readable. A rewind must
   // not rebuild the list, reset the disclosure, mutate A/B, or leak unobserved chapters.
@@ -87,6 +127,7 @@ async function run(b,origin,width){
   const allKeys=await keys(p);assert(allKeys.length>3);const archive=p.locator('#entries .journal-older');
   assert.equal(await p.locator('#entries>.journal-recent>li').count(),3);assert.equal(await archive.evaluate(e=>e.open),false);
   await archive.locator('summary').focus();await p.keyboard.press('Enter');
+  assert.equal(await transform(archive.locator('summary > .journal-fold-note')),'none','archive position note must remain upright');
   const first=archive.locator('li[data-journal-key=genesis] .journal-jump');await first.click();await waitForMs(p,epoch);
   assert.deepEqual(await keys(p),allKeys);assert.equal(await archive.evaluate(e=>e.open),true);assert.equal(await first.getAttribute('aria-current'),'time');
   assert.equal(await first.evaluate(e=>e===document.activeElement),true);assert.equal(await p.locator('#entries li[data-position=later]').count(),allKeys.length-1);
@@ -102,5 +143,5 @@ async function run(b,origin,width){
 }
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
- for(const width of [1440,390,320])await run(b,origin,width);
+ for(const width of [1366,390,320])await run(b,origin,width);
 }finally{await b?.close();server.close();}})().catch(err=>{console.error(err);process.exitCode=1;});
