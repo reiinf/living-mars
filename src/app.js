@@ -7,6 +7,9 @@ import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from 
 import {renderAtmosphere,renderChemistry,scenarioPreview} from './laboratory.js';
 import {COLUMN_HEIGHT_M,nearSurfacePressure} from './hydroclimate.js';
 import {IMPACT_SITE,FRACTURE_SITE,drawImpactInset} from './impact.js';
+import {scaleBarFor} from './view-scale.js';
+import {energyDiagnostic} from './energy.js';
+import {ELYSIUM_CTX,contextPosition} from './context-map.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -78,13 +81,63 @@ function installFullscreen(){
 let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='';
 let impactSelection=null,impactLight='relief',impactReady=false;
-let heightMapState='new',detailState='global',lastPinnedAnnouncement='';
+let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
+const detailShortNames={overview:'VIKING', 'mdim-6k':'MDIM 2.1 · 6K','mdim-12k':'MDIM 2.1 · 12K',mixed:'РАЗНЫЕ УРОВНИ'};
+function detailSourceText(){
+ if(detailMeta.tier)return detailShortNames[detailMeta.tier]||detailMeta.source||'КАРТА';
+ return detailState==='global'?'VIKING':'MDIM 2.1';
+}
+function detailLongText(){
+ const tier=detailMeta.tier,requested=detailMeta.requestedTier,source=detailSourceText();
+ const resolution=Number.isFinite(detailMeta.sourcePixelKm)&&detailMeta.sourcePixelKm>0?' · шаг растрового слоя по экватору ≈ '+(detailMeta.sourcePixelKm>=1?fmt(detailMeta.sourcePixelKm,2)+' км/пикс.':fmt(1000*detailMeta.sourcePixelKm,0)+' м/пикс.'):''; 
+ if(!tier)return detailState==='global'?'Глобальная мозаика Viking. При приближении подгружаются доступные подробные данные; масштаб не создаёт новые наблюдения.':detailState==='loading'?'Подробные данные загружаются: сейчас виден предыдущий уровень.':detailState==='partial'?'Часть подробных данных недоступна, используются и более грубые участки.':'Доступна более подробная поверхность MDIM 2.1; это исходные данные, а не новый рисунок.';
+ const actual=tier==='mixed'?'В кадре данные нескольких уровней'+(resolution?' · для более грубых участков'+resolution.replace(' ·',''):'')+'.':('В кадре: '+source+resolution+'.');
+ const target=requested?detailShortNames[requested]||requested:'подробный слой';
+ const readyFraction=Number.isFinite(detailMeta.fineCoverage)&&detailMeta.fineNeeded>0?Math.max(0,Math.min(1,detailMeta.fineCoverage)):null;
+ const coverage=readyFraction!==null?' Подробный слой доступен для '+(readyFraction===1?'100%':readyFraction>0&&readyFraction<.01?'<1%':Math.floor(100*readyFraction)+'%')+' запрошенной части кадра.':'';
+ if(detailState==='loading')return actual+' Загружается '+target+'; пока виден предыдущий уровень.'+coverage;
+ if(detailState==='partial')return actual+' Недостающие участки остаются более грубыми.'+coverage;
+ if(tier==='mdim-12k')return actual+' Глобальное покрытие: все широты и долготы. Увеличение не дорисовывает новый рельеф.';
+ return actual+' При приближении может подгружаться более подробный исходный слой.';
+}
+function renderViewScale(){
+ const box=$('map-scale'),label=$('map-scale-value'),line=$('map-scale-line'),source=$('map-scale-source');
+ const q=scaleBarFor(centralScale,innerWidth<=670?64:86);
+ box.hidden=!q||currentZoom<1.6;
+ if(box.hidden)return;
+ label.textContent=q.label+' · центр';line.style.width=q.pixels+'px';
+ box.dataset.km=String(q.distanceKm);box.dataset.kmPerPixel=String(centralScale);
+ box.setAttribute('aria-label','Приблизительно '+q.label+' в центре кадра');
+ const full=document.fullscreenElement===$('planet-observer')||$('planet-observer').classList.contains('is-expanded');
+ source.hidden=!full||!['world','environment'].includes(layer);
+ source.textContent=source.hidden?'':detailSourceText()+(detailState==='loading'?' · загрузка':detailState==='partial'?' · частично':'');
+}
+function updateZoomDisplay(z=currentZoom){
+ currentZoom=z;$('zoom').textContent=Math.round(z*100)+'%';
+ $('zoom').title='Приближение относительно глобального обзора; доступно до '+Math.round(currentZoomCap*100)+'%.';
+ $('minus').disabled=z<=MIN_ZOOM+.001;$('plus').disabled=z>=currentZoomCap-.001;
+ $('plus').title=$('plus').disabled?'Достигнут максимальный доступный масштаб '+Math.round(currentZoomCap*100)+'%':'Приблизить';
+ renderViewScale();
+}
 function detailLabel(){
  const tag=$('map-detail');
  if(layer==='thermal'){tag.textContent='ТЕМПЕРАТУРА / МОДЕЛЬ';}
  else if(layer==='elevation'){tag.textContent=heightMapState==='ready'?'MOLA / ВЫСОТЫ':heightMapState==='error'?'MOLA / НЕДОСТУПНО':'MOLA / ЗАГРУЗКА';}
- else tag.textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[detailState];
+ else tag.textContent=detailMeta.tier?detailSourceText()+(detailState==='loading'?' / ЗАГРУЗКА':detailState==='partial'?' / ЧАСТИЧНО':''):{global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[detailState];
  tag.dataset.state=detailState;tag.dataset.height=heightMapState;
+ tag.dataset.tier=detailMeta.tier||'overview';tag.title=layer==='thermal'?'Расчётная температура, не тепловой снимок':layer==='elevation'?'Реальная высотная сетка MOLA, шаг 0,5°':detailLongText();
+ $('world-tools').dataset.detailState=detailState;$('world-detail-heading').textContent='ПОВЕРХНОСТЬ МАРСА · '+detailSourceText();
+ $('world-detail-status').textContent=detailLongText();renderViewScale();
+}
+function renderEnergy(s,v){
+ const q=energyDiagnostic(s),m=q.model,r=q.reference,sw=q.shortwave;
+ $('energy-budget').dataset.basis=m.greenhouseBasis;
+ put('energy-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
+ for(const [id,value] of [['energy-incoming',sw.globalMeanIncomingWm2],['energy-reflected',sw.globalMeanReflectedWm2],['energy-absorbed',sw.globalMeanAbsorbedWm2]])put(id,fmt(value,2)+' Вт/м²');
+ put('energy-emitted-reference',fmt(r.annualEmittedWm2,1)+' ± '+fmt(r.annualEmittedUncertaintyWm2,1)+' Вт/м²');
+ put('energy-greenhouse-basis',m.greenhouseBasis==='co2-partial-pressure'?'Парниковый вклад по давлению CO₂ (модель)':'Атмосферный вклад по общему давлению (модель)');
+ for(const [id,value] of [['energy-model-direct',m.directKPerEarthDay],['energy-model-greenhouse',m.greenhouseProxyKPerEarthDay],['energy-model-cooling',m.coolingKPerEarthDay],['energy-model-total',m.totalKPerEarthDay]])put(id,signed(value,6)+' К/сут');
+ put('energy-remaining',Number.isFinite(m.remainingHeatDegreeEq)?'Остаток внутреннего теплового запаса: '+fmt(m.remainingHeatDegreeEq,2)+' °C-экв. — условная сумма вкладов нагрева, не физический запас в джоулях.':'Для этой записи запас внутреннего тепла отдельно не рассчитан.');
 }
 function updateSun(sun,centerTime){
  const label='СОЛ '+two(sun.sol)+' · '+solarTimeText(centerTime);
@@ -194,6 +247,35 @@ function renderImpactPlans(){
   drawImpactInset(c,sun,{light:impactLight});
  }
 }
+function installContextMap(){
+ const tabs=[ $('impact-tab-model'),$('impact-tab-observed') ],
+   panelModel=$('impact-panel-model'),panelObserved=$('impact-panel-observed'),img=$('ctx-image'),map=$('ctx-map'),status=$('ctx-load-status');
+ for(const [el,site] of [[$('ctx-impact-marker'),IMPACT_SITE],[$('ctx-fracture-marker'),FRACTURE_SITE]]){
+  const p=contextPosition(site);if(p){el.style.left=(p.x*100)+'%';el.style.top=(p.y*100)+'%';}
+  else el.hidden=true;
+ }
+ img.onload=()=>{map.dataset.state='ready';status.hidden=true;};
+ img.onerror=()=>{map.dataset.state='error';status.hidden=false;status.textContent='Не удалось загрузить наблюдаемую карту. Модельный план остаётся доступен.';};
+ const choose=(mode,focus=false)=>{
+  const observed=mode==='observed';
+  panelModel.hidden=observed;panelObserved.hidden=!observed;
+  for(const [i,t] of tabs.entries()){const selected=observed===(i===1);t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;if(selected&&focus)t.focus({preventScroll:true});}
+  $('impact-dialog-kicker').textContent=observed?'РЕАЛЬНАЯ КАРТА · АРХИВНАЯ МОЗАИКА CTX':'ЛОКАЛЬНЫЙ ПЛАН · СЦЕНАРНАЯ РЕКОНСТРУКЦИЯ';
+  $('impact-dialog-title').textContent=observed?'Равнина Элизий: реальные снимки':'Кратер первичного удара';
+  if(observed&&!img.getAttribute('src')){
+   map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';img.src=ELYSIUM_CTX.src;
+  }
+  if(!observed)requestAnimationFrame(renderImpactPlans);
+ };
+ tabs.forEach((tab,i)=>{
+  tab.onclick=()=>choose(i?'observed':'model');
+  tab.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+   const next=e.key==='Home'?0:e.key==='End'?1:1-i;choose(next?'observed':'model',true);
+  };
+ });
+ return choose;
+}
 function installImpact(){
  const ids=['impact-focus-top','impact-focus','world-impact-focus','atlas-impact','impact-point','fracture-point','impact-plan-open'];
  for(const id of ids)$(id).disabled=false;
@@ -203,8 +285,8 @@ function installImpact(){
  setImpactSelection(null);
  const buttons=[...document.querySelectorAll('[data-impact-light]')];
  for(const b of buttons)b.onclick=()=>{impactLight=b.dataset.impactLight;for(const x of buttons)x.setAttribute('aria-pressed',String(x.dataset.impactLight===impactLight));renderImpactPlans();};
- const dialog=$('impact-dialog'),open=$('impact-plan-open');
- open.onclick=()=>{if(!dialog.open){dialog.showModal();requestAnimationFrame(renderImpactPlans);}};
+ const dialog=$('impact-dialog'),open=$('impact-plan-open'),chooseImpactView=installContextMap();
+ open.onclick=()=>{if(!dialog.open){chooseImpactView('model');dialog.showModal();requestAnimationFrame(renderImpactPlans);}};
  $('impact-dialog-close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
  impactReady=true;
  if('ResizeObserver' in window){const ro=new ResizeObserver(()=>renderImpactPlans());ro.observe($('impact-detail-map'));ro.observe($('impact-modal-map'));}
@@ -432,7 +514,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
- causeView(s,causeRegion);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
+ causeView(s,causeRegion);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){
@@ -475,8 +557,8 @@ async function main(){
  try{
    globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,initialClimate:{temp:s.temp,pressure:s.pressure},drawRegionalPatches:!s.hydrology,epoch:world.epoch,instant:lastView.v.ms,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
-    onZoom:z=>{$('zoom').textContent=Math.round(z*100)+'%';$('minus').disabled=z<=MIN_ZOOM+.001;$('plus').disabled=z>=MAX_ZOOM-.001;},
-    onDetail:state=>{detailState=state;detailLabel();},onPoints:placeModelPoints,onImpact:placeImpact,onSun:updateSun,onProbe:renderProbe,
+    onZoom:updateZoomDisplay,
+    onDetail:(state,meta={})=>{detailState=state;detailMeta=meta||{};detailLabel();},onViewScale:meta=>{if(Number.isFinite(meta?.maxZoom))currentZoomCap=meta.maxZoom;centralScale=meta?.kmPerCssPixel;updateZoomDisplay(meta?.zoom??currentZoom);},onPoints:placeModelPoints,onImpact:placeImpact,onSun:updateSun,onProbe:renderProbe,
     onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();renderTerrain();}});
    const clear=()=>{activeSite=-1;clearPole();setImpactSelection(null);places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);

@@ -4,8 +4,9 @@ import {solarAt,unproject,localSolarTime,surfaceAmplitude,surfaceLatitudePart,su
 import {fetchHeight,heightAt,heightColor,HEIGHT_ZERO,HEIGHT_STEP} from './elevation.js';
 import {THERMAL_LUT,thermalIndex,isothermInk,isothermLabels} from './thermal-map.js';
 import {IMPACT_SITE,FRACTURE_SITE,IMPACT_RIM_SIN,IMPACT_SUPPORT_ANGLE,impactFrame,impactPatch,sampleImpact,impactIncidence,impactAt,rimPoint} from './impact.js';
+import {MAP_RADIUS_KM,FINE_LEVEL,fineBlend,sampleDetailLevel,blendRelief,sourcePixelKm,createDetailCache,createFineLoader} from './detail-lod.js';
 const R=Math.PI/180,T=Math.PI*2,wrap=v=>((v+Math.PI)%T+T)%T-Math.PI;
-export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
+export const MIN_ZOOM=.78, MAX_ZOOM=12.8, ZOOM_STEP=1.13;
 // Camera motion and the settled atlas use separate display-pixel budgets.
 // Neither budget changes geographic scale, sources or the simulation. Keep
 // normal globe spin crisp at 100%; large interactive views need fewer pixels.
@@ -44,7 +45,7 @@ export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{},onImpact=()=>{}}){
+export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{},onImpact=()=>{},onViewScale=()=>{}}){
  const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
@@ -149,8 +150,20 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
 
  // Load local relief tiles only when close enough to benefit. One byte per pixel
  // in the retained cache; decode canvases are released immediately.
- const relief=Array.from({length:8},()=>({status:'new',data:null}));let detailStatus='';
- function announceDetail(status){if(status===detailStatus)return;detailStatus=status;onDetail(status);}
+ const relief=Array.from({length:8},()=>({status:'new',data:null}));let detailStatus='',lastScale='';
+ // The next true source level is created from the same georeferenced original,
+ // not from enlarging relief[]. Its worker starts only for the first needed
+ // fine tile; no initial network request or whole-atlas decode.
+ const fineLoader=createFineLoader(),fineCache=createDetailCache({load:fineLoader.load,onChange:()=>{dirty=true;request();}});
+ function announceDetail(status,meta){
+  const key=[status,meta.requestedTier,meta.tier,meta.fineTiles,meta.fineNeeded,
+   Math.round(meta.fineCoverage*100),meta.fineCache,meta.worker,Math.round(meta.fineWeight*100)].join(':');
+  if(key===detailStatus)return;detailStatus=key;onDetail(status,meta);
+ }
+ function announceScale(width,height,screenR){
+  const key=[width,height,zoom].join(':');if(key===lastScale)return;lastScale=key;
+  onViewScale({kmPerCssPixel:MAP_RADIUS_KM/screenR,maxZoom:MAX_ZOOM,zoom});
+ }
  function loadRelief(i){const t=relief[i];if(t.status!=='new')return;t.status='loading';const image=new Image();
   image.src='./assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp';
   image.decode().then(()=>{if(image.naturalWidth!==DETAIL_TILE||image.naturalHeight!==DETAIL_TILE)throw Error('Relief dimensions');
@@ -218,7 +231,9 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  const screenR=Math.min(width*.447,height*.45)*zoom,r=screenR*(w/width);
  geometry(w,h,r,tilt,preview);const {idx,rows,us,vs,nx,ny,nz,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
  const heights=mode==='elevation'&&!!heightTex,thermal=mode==='thermal',detailWeight=clamp((zoom-1.42)/.55,0,1),
-   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:thermal?base:tex;
+   fineWeight=detailWeight>0?fineBlend(r):0,needed=new Uint8Array(8),fineNeeded=new Uint32Array(FINE_LEVEL.columns*FINE_LEVEL.rows),
+   detailData=relief.map(t=>t.data),fineData=fineCache.tiles,source=heights?heightTex:thermal?base:tex;
+ let finePixels=0,fineRequestedPixels=0;
  const [sx,sy,sz]=project(sun.lat,sun.lon,tilt,yaw);
  const cosTilt=Math.cos(tilt),sinTilt=Math.sin(tilt);
  // Geographically locked scenario scar. Only the photographic world/environment
@@ -245,7 +260,19 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
     green=g1+(source[k3+1]+(source[k4+1]-source[k3+1])*f-g1)*fy,
     blue=b1+(source[k3+2]+(source[k4+2]-source[k3+2])*f-b1)*fy;
   let bump=0;
-  if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(heights?.55:1.25);
+  if(detailWeight>0){
+   const lu=u/mw,lv=vs[i];let residual;
+   if(fineWeight>0){
+    fineRequestedPixels++;
+    const fine=sampleDetailLevel(fineData,fineNeeded,lu,lv);
+    if(fine!==null){
+     finePixels++;
+     // At full fine level, avoid redundantly sampling the lower raster.
+     residual=fineWeight>=1?fine:blendRelief(sampleRelief(detailData,needed,lu,lv),fine,fineWeight);
+    }else residual=sampleRelief(detailData,needed,lu,lv);
+   }else residual=sampleRelief(detailData,needed,lu,lv);
+   bump=(residual-128)*detailWeight*(heights?.55:1.25);
+  }
   if(scar&&Math.abs(nx[i]-ix)<=scarSupport&&Math.abs(ny[i]-iy)<=scarSupport&&Math.abs(nz[i]-iz)<=scarSupport){
    const ex=(nx[i]*iex+ny[i]*iey+nz[i]*iez)/IMPACT_RIM_SIN,north=(nx[i]*inx+ny[i]*iny+nz[i]*inz)/IMPACT_RIM_SIN;
    sampleImpact(scar,ex,north,scarScratch);
@@ -279,9 +306,27 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
   }
  }
  let pending=false,missing=false,ready=0;
- if(detailWeight>0){for(let j=0;j<8;j++){if(!needed[j])continue;loadRelief(j);if(relief[j].status==='loading')pending=true;else if(relief[j].status==='error')missing=true;else if(relief[j].status==='ready')ready++;}
- announceDetail(pending?'loading':missing?'partial':'ready');}else announceDetail('global');
- canvas.dataset.detailTiles=String(ready);canvas.dataset.layer=mode;
+ if(detailWeight>0)for(let j=0;j<8;j++){
+  if(!needed[j])continue;loadRelief(j);
+  if(relief[j].status==='loading')pending=true;else if(relief[j].status==='error')missing=true;else if(relief[j].status==='ready')ready++;
+ }
+ const fineStats=fineCache.update(fineNeeded),fineCoverage=fineRequestedPixels?finePixels/fineRequestedPixels:0,
+   requestedTier=fineWeight>0?'mdim-12k':detailWeight>0?'mdim-6k':'overview',
+   tier=finePixels>0?(finePixels===fineRequestedPixels?'mdim-12k':'mixed'):(ready>0?'mdim-6k':'overview'),
+   status=detailWeight<=0?'global':pending||fineStats.loading>0?'loading':
+     missing||fineStats.failed>0||fineStats.limited>0||(fineWeight>0&&fineCoverage<1)?'partial':'ready',
+   sourceName=tier==='mdim-12k'?'MDIM 2.1 / 12K':tier==='mixed'?'MDIM 2.1 / 6K + 12K':tier==='mdim-6k'?'MDIM 2.1 / 6K':'Viking';
+ announceDetail(status,{requestedTier,tier,source:sourceName,sourcePixelKm:sourcePixelKm(tier),
+   fineCoverage,fineWeight,fineTiles:fineStats.ready,fineNeeded:fineStats.requested,fineCache:fineStats.cached,
+   fineCacheBytes:fineStats.bytes,fineInflight:fineStats.inflight,worker:fineLoader.mode});
+ announceScale(width,height,screenR);
+ canvas.dataset.detailTiles=String(ready+fineStats.ready);canvas.dataset.layer=mode;
+ canvas.dataset.detailLevel=tier;canvas.dataset.detailRequested=requestedTier;canvas.dataset.detailStatus=status;
+ canvas.dataset.detailFineTiles=String(fineStats.ready);canvas.dataset.detailFineNeeded=String(fineStats.requested);
+ canvas.dataset.detailFineCoverage=String(fineCoverage);canvas.dataset.detailFineWeight=String(fineWeight);
+ canvas.dataset.detailFineCache=String(fineStats.cached);canvas.dataset.detailFineBytes=String(fineStats.bytes);
+ canvas.dataset.detailFineInflight=String(fineStats.inflight);canvas.dataset.detailWorker=fineLoader.mode;
+ canvas.dataset.kmPerCssPixel=String(MAP_RADIUS_KM/screenR);canvas.dataset.sourcePixelKm=String(sourcePixelKm(tier));
  canvas.dataset.sunLon=String(sun.lon);canvas.dataset.sunLat=String(sun.lat);canvas.dataset.solarInstant=String(solarInstant);
  canvas.dataset.centerIncidence=String(sz);onSun(sun,localSolarTime(yaw/R,sun));
  canvas.dataset.impactOverlay=scarMode?'relief':'outline';canvas.dataset.impactVisible=String(impactVisible);

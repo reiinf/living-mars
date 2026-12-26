@@ -11,14 +11,14 @@ function oldSettled(width,height,dpr,zoom){
 }
 test('settled extent unchanged at desktop, fullscreen and mobile DPRs',()=>{
  assert.deepEqual(SETTLED_EDGE,{overview:1000,detail:1600});
- assert.equal(MIN_ZOOM,.78);assert.equal(MAX_ZOOM,6.4);
+ assert.equal(MIN_ZOOM,.78);assert.equal(MAX_ZOOM,12.8);
  for(const [w,h] of [[1919,1079],[1440,900],[703,488],[356,314],[412,892],[2560,1440],[768,1024]])
-  for(const zoom of [.78,1,1.5,1.5001,2.4,6.4])
+  for(const zoom of [.78,1,1.5,1.5001,2.4,6.4,12.8])
    for(const dpr of [.75,1,1.25,2,3])assert.deepEqual(renderExtent(w,h,dpr,zoom),oldSettled(w,h,dpr,zoom));
 });
 test('interactive fullscreen zoom reduces the number of pixels sharply and only during motion',()=>{
  assert.deepEqual(MOVING_EDGE,{wide:600,small:520});
- const full=renderExtent(1919,1079,1,6.4),moving=renderExtent(1919,1079,1,6.4,true);
+ const full=renderExtent(1919,1079,1,12.8),moving=renderExtent(1919,1079,1,12.8,true);
  assert.deepEqual(full,{w:1600,h:900});assert.deepEqual(moving,{w:600,h:337});
  assert(moving.w*moving.h<full.w*full.h*.15);
  for(const [w,h,dpr] of [[390,844,3],[320,760,2],[800,430,1],[1440,900,2],[2560,1440,1.5]]){

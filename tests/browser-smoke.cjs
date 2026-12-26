@@ -465,14 +465,14 @@ async function testMotionBudget(b,origin,url){
    // A real wheel burst makes transient preview observation deterministic even
    // when the first event arrives during the cold MOLA/texture callback.
    for(let i=0;i<4;i++){await page.mouse.wheel(0,-141);await page.waitForTimeout(24);}await moving(r.serial);for(let i=0;i<8;i++){await page.mouse.wheel(0,-141);await page.waitForTimeout(24);}
-   await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready');r=await settle('640%');assert(r.detail>0,'fine real imagery restored after the fast preview');
+   await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready',null,{timeout:20000});r=await settle('1280%');assert(r.detail>0,'fine real imagery restored after the fast preview');
    const stopped=r.serial;for(let i=0;i<8;i++){await page.mouse.wheel(0,-110);await page.waitForTimeout(20);}await page.waitForTimeout(350);r=await reading();assert.equal(r.serial,stopped,'repeated wheel at clamped max never repaints');assert.equal(r.mode,'settled');
-   await page.mouse.move(mid.x,mid.y);await page.mouse.down();await page.mouse.move(mid.x+50,mid.y+20,{steps:2});await moving(stopped);await page.mouse.up();r=await settle('640%');assert(r.serial>stopped);
-   await page.locator('#impact-focus-top').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='true'&&/165\.4° В/.test(document.querySelector('#coord').textContent));await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready');r=await settle('640%');assert(Math.abs(r.x-width/2)<2&&Math.abs(r.y-height/2)<2,'precise scenario marker survives adaptive resolution');
-   await showFullscreenTools(page);await page.locator('#layer-switch button[data-layer="thermal"]').click();await page.locator('#fullscreen-menu-close').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='thermal');r=await settle('640%');assert(Number.isFinite(r.temp));
+   await page.mouse.move(mid.x,mid.y);await page.mouse.down();await page.mouse.move(mid.x+50,mid.y+20,{steps:2});await moving(stopped);await page.mouse.up();r=await settle('1280%');assert(r.serial>stopped);
+   await page.locator('#impact-focus-top').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='true'&&/165\.4° В/.test(document.querySelector('#coord').textContent));await page.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready',null,{timeout:20000});r=await settle('1280%');assert(Math.abs(r.x-width/2)<2&&Math.abs(r.y-height/2)<2,'precise scenario marker survives adaptive resolution');
+   await showFullscreenTools(page);await page.locator('#layer-switch button[data-layer="thermal"]').click();await page.locator('#fullscreen-menu-close').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='thermal');r=await settle('1280%');assert(Number.isFinite(r.temp));
    await globe.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');const label=await page.locator('#probe-temp').innerText();const measured=Number((label.replaceAll('−','-').match(/-?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));assert(Math.abs(measured-r.temp)<=.51,'thermal probe agrees with the settled scientific color field');
-   const range=page.locator('#archive-range');await range.evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}));});await page.waitForFunction(()=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T19:18:24.945Z'));const past=await settle('640%');assert(Math.abs(past.x-r.x)<1&&Math.abs(past.y-r.y)<1);
-   await page.locator('#archive-now').click();await page.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,now);await settle('640%');assert.equal(await page.locator('#pressure').textContent(),livePressure);assert.equal(await page.locator('#entries').textContent(),liveNotes);
+   const range=page.locator('#archive-range');await range.evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}));});await page.waitForFunction(()=>Number(document.querySelector('#globe').dataset.solarInstant)===Date.parse('2026-12-25T19:18:24.945Z'));const past=await settle('1280%');assert(Math.abs(past.x-r.x)<1&&Math.abs(past.y-r.y)<1);
+   await page.locator('#archive-now').click();await page.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,now);await settle('1280%');assert.equal(await page.locator('#pressure').textContent(),livePressure);assert.equal(await page.locator('#entries').textContent(),liveNotes);
    await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log(`PASS render budget ${width}×${height}: live wheel/pinch/drag preview -> full detailed settled raster; clamp no repaint, coordinate/thermal/clock invariants`);
   }finally{await ctx.close();}
@@ -512,7 +512,7 @@ async function testSettlingRace(b,origin,url){
    const current=await p.evaluate(()=>Date.now());assert(Math.abs(current-Date.now())<10000);
    await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');const c=p.locator('#globe'),box=await c.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};assert.equal(box.width,width);assert.equal(box.height,height);
    await p.locator('#impact-focus-top').click();
-   const stable=async ms=>p.waitForFunction(ms=>{const c=document.querySelector('#globe');return c.dataset.renderMode==='settled'&&document.querySelector('#zoom').textContent==='640%'&&document.querySelector('#rotate').getAttribute('aria-pressed')==='false'&&document.querySelector('#map-detail').dataset.state==='ready'&&Number(c.dataset.detailTiles)>0&&/8\.3° С.*165\.4° В/.test(document.querySelector('#coord').textContent)&&(ms==null||Number(c.dataset.solarInstant)===ms);},ms,{timeout:15000});
+   const stable=async ms=>p.waitForFunction(ms=>{const c=document.querySelector('#globe');return c.dataset.renderMode==='settled'&&document.querySelector('#zoom').textContent==='1280%'&&document.querySelector('#rotate').getAttribute('aria-pressed')==='false'&&document.querySelector('#map-detail').dataset.state==='ready'&&Number(c.dataset.detailTiles)>0&&/8\.3° С.*165\.4° В/.test(document.querySelector('#coord').textContent)&&(ms==null||Number(c.dataset.solarInstant)===ms);},ms,{timeout:15000});
    await stable(null);await p.waitForTimeout(1200);await stable(null);
    await p.locator('#archive-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});await stable(epoch);
    assert.equal(await p.locator('#mode-label').textContent(),'АРХИВ');
@@ -542,17 +542,151 @@ async function testSettlingRace(b,origin,url){
  }
 }
 
+// Q-02 adds an explanatory context, not a global energy solver or a new
+// chapter. Verify the displayed values against the existing selected snapshot,
+// including the boundary between the total-pressure and species-ledger proxies.
+async function testEnergyDiagnostic(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),daySec=86400;
+ for(const [width,height,age] of [[1440,900,null],[390,844,1.3]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   if(age!==null)await ctx.addInitScript(ms=>{Date.now=()=>ms;},epoch+age*daySec*1000);
+   const p=await ctx.newPage(),errors=[],outside=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');const now=await p.evaluate(()=>Date.now());if(age===null)assert(Math.abs(now-Date.now())<10000);
+   const box=p.locator('#energy-budget');await box.locator('summary').click();assert.equal(await box.evaluate(e=>e.open),true);
+   const txt=id=>p.locator(id).innerText(),num=s=>Number((s.replaceAll('−','-').replaceAll(/[\u00a0\u202f]/g,'').match(/[+-]?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));
+   const sameSnapshot=async(ms,mode)=>{
+    const expected=await p.evaluate(async({ms,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(ms);return {day:s.day,d:s.daily,heat:s.geology.heat,pressure:s.pressure,living:s.living};},{ms,base:origin+'/living-mars'});
+    assert.equal(await box.getAttribute('data-basis'),expected.d.engine==='climate-v5'?'co2-partial-pressure':'total-pressure');
+    const label=await txt('#energy-time');assert(label.includes(String(expected.day+1).padStart(2,'0'))&&label.includes(mode==='live'?'СЕЙЧАС':'АРХИВ'));
+    for(const [id,key] of [['energy-model-direct','heat'],['energy-model-greenhouse','greenhouse'],['energy-model-cooling','cooling'],['energy-model-total','temperature']])assert(Math.abs(num(await txt('#'+id))-expected.d[key])<=.000001,`${id} matches selected daily proxy, not a physical watt flux`);
+    assert(Math.abs(num(await txt('#energy-remaining'))-expected.heat)<=.02);
+    for(const id of ['#energy-geological-flux','#energy-net-flux','#energy-reservoir-j'])assert.match(await txt(id),/не рассчитан/);
+    const solar=[num(await txt('#energy-incoming')),num(await txt('#energy-reflected')),num(await txt('#energy-absorbed'))];
+    assert(Math.abs(solar[0]-586.2/4)<=.0051);assert(Math.abs(solar[1]+solar[2]-solar[0])<=.011);
+    assert.match(await txt('#energy-emitted-reference'),/111,7\s*±\s*2,4/);
+    assert.equal(expected.living,0);assert(Math.abs(num(await txt('#pressure'))-expected.pressure)<.002);assert.doesNotMatch(await box.innerText(),/\b(?:NaN|undefined|Infinity)\b/);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   };
+   await sameSnapshot(now,'live');
+   if(age===null&&process.env.MARS_QA_DIR)await box.screenshot({path:path.join(process.env.MARS_QA_DIR,'q02-energy-actual-1440.png')});
+   await box.scrollIntoViewIfNeeded();await p.waitForFunction(()=>!document.querySelector('#archive-dock').hidden);
+   const scrub=async seconds=>{await p.locator('#dock-range').evaluate((e,seconds)=>{e.value=String(seconds);e.dispatchEvent(new Event('input',{bubbles:true}));},seconds);await sameSnapshot(epoch+seconds*1000,'archive');assert.equal(await p.locator('#archive-range').inputValue(),String(seconds));};
+   const max=Number(await p.locator('#dock-range').getAttribute('max'));
+   if(max>daySec+30)await scrub(daySec+30);await scrub(0);assert.equal(await box.getAttribute('data-basis'),'total-pressure');
+   await p.locator('#dock-now').click();await sameSnapshot(age===null?await p.evaluate(()=>Date.now()):now,'live');
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log(`PASS Q-02 energy ${width}×${height}: live and archive diagnostics match old world, honest unknowns, no energy/state mutation or external loads`);
+  }finally{await ctx.close();}
+ }
+}
+
+// Real 12k source level. Assert transport/visible coverage, not just a label.
+// A missing fine image must leave an honestly labeled, usable 6k fallback.
+async function testFineDetail(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),sourceKm=2*Math.PI*3389.5/12288;
+ for(const [width,height,dpr,missing] of [[1919,1079,1,false],[390,844,2,false],[1440,900,1,true]]){
+  const ctx=await b.newContext({viewport:{width,height},deviceScaleFactor:dpr,reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;window.Worker=undefined;});
+   const p=await ctx.newPage(),errors=[],outside=[],fineRequests=[],blocked=[];
+   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   const fine=/\/assets\/detail-fine\/\d+-\d+\.webp(?:\?|$)/;
+   await ctx.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(origin+'/')){outside.push(u);return r.abort();}if(fine.test(u)){fineRequests.push(u.split('/').at(-1));if(missing){blocked.push(u);return r.abort();}}return r.continue();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+   await p.waitForFunction(()=>document.querySelector('#globe').dataset.renderMode==='settled');
+   assert.equal(fineRequests.length,0,'no fine atlas downloads at overview/initial paint');
+   assert.equal(await p.locator('#map-scale').isVisible(),false);assert.equal(await p.locator('#globe').getAttribute('data-detail-level'),'overview');
+   await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');const c=p.locator('#globe'),box=await c.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};assert.equal(box.width,width);assert.equal(box.height,height);
+   await p.locator('#archive-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   const state=()=>p.evaluate(()=>{const c=document.querySelector('#globe'),d=c.dataset;return {mode:d.renderMode,serial:+d.renderSerial,zoom:document.querySelector('#zoom').textContent,coord:document.querySelector('#coord').textContent,tier:d.detailLevel,requested:d.detailRequested,status:d.detailStatus,coverage:+d.detailFineCoverage,fine:+d.detailFineTiles,needed:+d.detailFineNeeded,cache:+d.detailFineCache,bytes:+d.detailFineBytes,inflight:+d.detailFineInflight,weight:+d.detailFineWeight,worker:d.detailWorker,source:+d.sourcePixelKm,kmPerPixel:+d.kmPerCssPixel,x:+d.impactX,y:+d.impactY,instant:+d.solarInstant,w:c.width,h:c.height};});
+   const waitLOD=async()=>{await p.waitForFunction(missing=>{const d=document.querySelector('#globe').dataset;return d.renderMode==='settled'&&d.detailRequested==='mdim-12k'&&d.detailStatus===(missing?'partial':'ready')&&+d.detailFineInflight===0;},missing,{timeout:25000});const r=await state();assert.equal(r.zoom,'1280%');assert(r.cache<=16&&r.inflight<=2);assert.equal(r.bytes,r.cache*1536**2);assert.equal(r.instant,epoch);return r;};
+   const pressure=await p.locator('#pressure').textContent(),notes=await p.locator('#entries').textContent();
+   await p.locator('#impact-focus-top').click();await p.waitForFunction(()=>/8\.3° С.*165\.4° В/.test(document.querySelector('#coord').textContent));const first=await waitLOD();
+   assert(Math.abs(first.x-width/2)<2&&Math.abs(first.y-height/2)<2,'correct body-locked crater coordinates at new max');
+   assert(first.needed>0&&first.needed<=8);assert(fineRequests.length>0&&new Set(fineRequests).size<=8,'only visible fine tiles requested; never the full 32-tile atlas');
+   assert.equal(Math.max(first.w,first.h),Math.min(1600,Math.max(width,height)*dpr));
+   const scale=await p.locator('#map-scale').evaluate(e=>({km:+e.dataset.km,kmPerPixel:+e.dataset.kmPerPixel,line:e.querySelector('#map-scale-line').getBoundingClientRect().width,visible:!e.hidden}));
+   const expectedScale=3389.5/(Math.min(width*.447,height*.45)*12.8);
+   assert(scale.visible&&Math.abs(scale.kmPerPixel-expectedScale)<1e-10);assert(Math.abs(first.kmPerPixel-expectedScale)<1e-10);assert(Math.abs(scale.line*expectedScale-scale.km)<expectedScale,'central scale bar correctly measures its CSS pixels');
+   const sourceText=await p.locator('#map-scale-source').innerText();
+   if(missing){
+    assert(blocked.length>0);assert.equal(first.coverage,0);assert.equal(first.fine,0);assert.equal(first.tier,'mdim-6k');assert.match(sourceText,/6K/i);assert.doesNotMatch(sourceText,/12K/i);assert.match(sourceText,/частично/i);
+    assert(Math.abs(first.source-sourceKm*2)<1e-9);assert.equal(await p.locator('#map-detail').getAttribute('data-state'),'partial');
+   }else{
+    assert.equal(first.coverage,1);assert.equal(first.fine,first.needed);assert.equal(first.tier,'mdim-12k');assert.match(sourceText,/12K/i);assert(Math.abs(first.source-sourceKm)<1e-9);
+    assert.equal(first.worker,width<500?'fallback':'worker');
+    await p.mouse.move(mid.x-110,mid.y+90);await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.height==='ready'&&document.querySelector('#probe-height').textContent.includes('Высота MOLA'));await p.waitForTimeout(420);const beforeRequests=[...fineRequests],serial=(await waitLOD()).serial;for(let i=0;i<8;i++){await p.mouse.wheel(0,-120);await p.waitForTimeout(20);}await p.waitForTimeout(350);assert.equal((await state()).serial,serial,'clamped wheel cannot redraw the loaded 12k frame');assert.deepEqual(fineRequests,beforeRequests);
+    // Rotate across the ±180° seam with actual pointer capture. The fine
+    // source cache should serve both adjacent longitude columns smoothly.
+    for(let i=0;i<2;i++){await p.mouse.move(width*.88,mid.y);await p.mouse.down();await p.mouse.move(width*.12,mid.y,{steps:5});await p.mouse.up();await p.waitForTimeout(260);}
+    await p.waitForFunction(()=>document.querySelector('#coord').textContent.includes('° З'));const seam=await waitLOD();assert.equal(seam.coverage,1);assert.equal(seam.tier,'mdim-12k');assert(fineRequests.some(x=>x.endsWith('-0.webp'))&&fineRequests.some(x=>x.endsWith('-7.webp')),'actual wrapped longitude texture neighbors loaded');
+    const beforeReturn=[...fineRequests];await p.locator('#impact-focus-top').click();await p.waitForFunction(()=>/8\.3° С.*165\.4° В/.test(document.querySelector('#coord').textContent));const back=await waitLOD();assert.equal(back.coverage,1);assert.deepEqual(fineRequests,beforeReturn,'returning to a cached site does not re-download fine pixels');
+    await showFullscreenTools(p);await p.locator('#layer-switch button[data-layer="thermal"]').click();await p.locator('#fullscreen-menu-close').click();await p.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='thermal'&&document.querySelector('#globe').dataset.renderMode==='settled');
+    const t=Number(await c.getAttribute('data-center-thermal-c'));await c.focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');const measured=Number(((await p.locator('#probe-temp').innerText()).replaceAll('−','-').match(/-?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));assert(Math.abs(measured-t)<=.51);
+    await p.waitForFunction(()=>document.querySelector('#probe-height').textContent.includes('Высота MOLA'));
+    await showFullscreenTools(p);await p.locator('#layer-switch button[data-layer="elevation"]').click();await p.locator('#fullscreen-menu-close').click();await p.waitForFunction(()=>document.querySelector('#globe').dataset.layer==='elevation'&&document.querySelector('#globe').dataset.renderMode==='settled'&&document.querySelector('#map-detail').dataset.height==='ready');
+    assert.equal(await p.locator('#map-scale-source').isVisible(),false,'scientific layer must not advertise optical image resolution as temperature/height precision');
+    assert.match(await p.locator('#map-detail').innerText(),/MOLA/);assert.equal(await c.getAttribute('data-impact-overlay'),'outline');
+   }
+   assert.equal(await p.locator('#archive-range').inputValue(),'0');assert.equal(await p.locator('#pressure').textContent(),pressure);assert.equal(await p.locator('#entries').textContent(),notes);
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS fine detail ${width}×${height} DPR${dpr} ${missing?'missing fine source, truthful fallback':first.worker}: ${first.needed} needed, ${first.coverage*100}% fine coverage, correct scale and geographic seam/cache/thermal/MOLA/clock`);
+  }finally{await ctx.close();}
+ }
+}
+
+// A real 48m/pixel local CTX crop is intentionally separate from the fictional
+// 12km crater reconstruction. Its markers are edge-coordinate annotations, not
+// topographic changes or actual evidence of the invented geological event.
+async function testContextMap(b,origin,url){
+ const edge={impact:[265.728549059364,327.16688659496504],fracture:[759.6843617535924,697.6337461156303]};
+ for(const [width,height,missing] of [[1919,1079,false],[390,844,false],[320,760,false],[1440,900,true]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
+   const p=await ctx.newPage(),errors=[],outside=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await ctx.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(origin+'/')){outside.push(u);return r.abort();}if(u.includes('/assets/context/')){requests.push(u);if(missing)return r.abort();}return r.continue();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');assert.equal(requests.length,0);
+   await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');await p.locator('#archive-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   const snapshot=async()=>({cursor:await p.locator('#archive-range').inputValue(),P:await p.locator('#pressure').textContent(),events:await p.locator('#entries').textContent()});const before=await snapshot(),model=p.locator('#impact-tab-model'),observed=p.locator('#impact-tab-observed'),dialog=p.locator('#impact-dialog');
+   await p.locator('#impact-plan-open').click();await p.waitForFunction(()=>document.querySelector('#impact-dialog').open);assert.equal(await model.getAttribute('aria-selected'),'true');assert.equal(await p.locator('#impact-modal-map').isVisible(),true);assert.equal(await p.locator('#impact-panel-observed').isVisible(),false);assert.equal(requests.length,0,'opening the scenario view alone does not fetch CTX');
+   await model.focus();await p.keyboard.press('End');await p.waitForFunction(missing=>document.querySelector('#ctx-map').dataset.state===(missing?'error':'ready'),missing,{timeout:15000});assert.equal(await observed.getAttribute('aria-selected'),'true');assert.equal(await model.getAttribute('aria-selected'),'false');assert.equal(await observed.getAttribute('tabindex'),'0');assert.equal(await model.getAttribute('tabindex'),'-1');
+   assert.equal(await p.locator('#impact-modal-map').isVisible(),false);assert.equal(await p.locator('#impact-panel-observed').isVisible(),true);assert.match(await p.locator('#impact-dialog-title').innerText(),/реальные снимки/);assert.match(await p.locator('.ctx-note').innerText(),/Вымышленного кратера на этом изображении нет/);assert.equal(requests.length,1);
+   if(missing){assert.match(await p.locator('#ctx-load-status').innerText(),/не удалось загрузить/i);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);}
+   else{
+    const image=await p.locator('#ctx-image').evaluate(e=>({nw:e.naturalWidth,nh:e.naturalHeight,rect:e.getBoundingClientRect().toJSON()}));assert.equal(image.nw,1024);assert.equal(image.nh,1024);assert(Math.abs(image.rect.width-image.rect.height)<=1);
+    for(const [key,[x,y]] of Object.entries(edge)){const m=await p.locator('#ctx-'+key+'-marker i').boundingBox();assert(Math.abs(m.x+m.width/2-(image.rect.x+x/1024*image.rect.width))<=1.5);assert(Math.abs(m.y+m.height/2-(image.rect.y+y/1024*image.rect.height))<=1.5);}
+    const scale=await p.locator('.ctx-scale i').boundingBox();assert(Math.abs(scale.width/image.rect.width-10000/(48*1024))<=.012,'explicit 10km local projected scale');
+    const bounds=await dialog.boundingBox();assert(bounds.x>=-1&&bounds.y>=-1&&bounds.x+bounds.width<=width+1&&bounds.y+bounds.height<=height+1);
+    assert.equal(await p.evaluate(()=>{const d=document.querySelector('#impact-dialog');return d.scrollWidth>d.clientWidth+1;}),false,'observational dialog has no horizontal scroll');
+    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-observed-archive-origin-'+width+'.png')});
+   }
+   await observed.focus();await p.keyboard.press('Home');assert.equal(await model.getAttribute('aria-selected'),'true');assert.equal(await p.locator('#impact-modal-map').isVisible(),true);
+   await observed.click();assert.equal(requests.length,1,'switching tabs reuses the already requested observational image');await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await p.locator('#fullscreen').getAttribute('aria-pressed'),'true');
+   await p.locator('#impact-plan-open').click();assert.equal(await model.getAttribute('aria-selected'),'true','each opening defaults to explicitly fictional model');await p.keyboard.press('Escape');await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   assert.deepEqual(await snapshot(),before);assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS CTX map ${width}×${height} ${missing?'unavailable, no false image/markers':'48m real pixels; marker/scale alignment'}: lazy source, separate scenario, keyboard/modal, archive unchanged`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ if(process.env.MARS_ENERGY_ONLY==='1'){await testEnergyDiagnostic(b,origin,url);return;}
+ if(process.env.MARS_FINE_ONLY==='1'){await testFineDetail(b,origin,url);return;}
+ if(process.env.MARS_CTX_ONLY==='1'){await testContextMap(b,origin,url);return;}
  if(process.env.MARS_QUALITY_ONLY==='1'){await testSettlingRace(b,origin,url);return;}
  await testMotionBudget(b,origin,url);
  await testSettlingRace(b,origin,url);
  if(process.env.MARS_PERF_ONLY==='1')return;
+ await testFineDetail(b,origin,url);
+ await testContextMap(b,origin,url);
  await testImmersive(b,origin,url);
  if(process.env.MARS_IMMERSIVE_ONLY==='1')return;
  await testImpact(b,origin,url);
  if(process.env.MARS_IMPACT_ONLY==='1')return;
- if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);}
+ if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);}
  if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];
@@ -660,7 +794,7 @@ async function testSettlingRace(b,origin,url){
    await p.locator('#reset').click();assert.equal(await p.locator('#zoom').innerText(),'100%');
    await p.getByRole('button',{name:'На весь экран',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
    let globe=await p.locator('#globe').boundingBox();await p.mouse.move(globe.x+globe.width/2,globe.y+globe.height/2);
-   for(let j=0;j<5;j++)await p.mouse.wheel(0,-510);await p.waitForFunction(()=>document.querySelector('#zoom').innerText==='640%');
+   for(let j=0;j<5;j++)await p.mouse.wheel(0,-510);await p.waitForFunction(()=>document.querySelector('#zoom').innerText==='1280%');
    try{await p.waitForFunction(()=>document.querySelector('#map-detail').dataset.state==='ready',{},{timeout:20000});}catch(e){console.error('DETAIL DEBUG',await p.evaluate(()=>({state:document.querySelector('#map-detail').dataset.state,zoom:document.querySelector('#zoom').innerText,tiles:document.querySelector('#globe').dataset.detailTiles,hidden:document.hidden,fs:document.fullscreenElement?.id,canvas:document.querySelector('#globe').getBoundingClientRect().toJSON(),detailRequests:performance.getEntriesByType('resource').filter(r=>r.name.includes('/detail/')).map(r=>[r.name,r.transferSize])})),errors);throw e;}
    assert(Number(await p.locator('#globe').getAttribute('data-detail-tiles'))>0,'fine relief tiles decoded and rendered');
    const coarseCoord=await p.locator('#coord').innerText();await p.mouse.down();
@@ -674,7 +808,7 @@ async function testSettlingRace(b,origin,url){
    assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'false','fullscreen deep zoom mouse click never pins');
    await showFullscreenTools(p);await p.locator('#plus').hover();assert.equal(await p.locator('#probe-info').isVisible(),false,'fullscreen mouseleave after click hides hover');
    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'zoom-'+w+'.png')});
-   assert.equal(await p.locator('#zoom').innerText(),'640%');await p.getByRole('button',{name:'Выйти из полноэкранного режима'}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   assert.equal(await p.locator('#zoom').innerText(),'1280%');await p.getByRole('button',{name:'Выйти из полноэкранного режима'}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
    await p.locator('#reset').click();assert.equal(await p.locator('#zoom').innerText(),'100%');
    await p.locator('#origin').click();assert.equal(await p.locator('#temperature').innerText(),'−63,00');assert.equal(await p.locator('#clock').innerText(),'00:00:00');
    assert.equal(await p.locator('#pressure').innerText(),'6,360');assert.equal(await p.locator('#entries li').count(),1);assert.equal(await p.locator('#gate-pressure').getAttribute('data-pass'),'false');assert.equal(await p.locator('#gate-wet').getAttribute('data-pass'),'false');
