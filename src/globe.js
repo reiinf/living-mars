@@ -3,6 +3,7 @@ import {clamp,SITES} from './world.js';
 import {solarAt,unproject,localSolarTime,surfaceAmplitude,surfaceLatitudePart,surfaceTemperature} from './solar.js';
 import {fetchHeight,heightAt,heightColor,HEIGHT_ZERO,HEIGHT_STEP} from './elevation.js';
 import {THERMAL_LUT,thermalIndex,isothermInk,isothermLabels} from './thermal-map.js';
+import {IMPACT_SITE,FRACTURE_SITE,IMPACT_RIM_SIN,IMPACT_SUPPORT_ANGLE,impactFrame,impactPatch,sampleImpact,impactIncidence,impactAt,rimPoint} from './impact.js';
 const R=Math.PI/180,T=Math.PI*2,wrap=v=>((v+Math.PI)%T+T)%T-Math.PI;
 export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
 export const DETAIL_TILE=1536, DETAIL_W=DETAIL_TILE*4, DETAIL_H=DETAIL_TILE*2;
@@ -28,7 +29,7 @@ export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{}}){
+export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{},onImpact=()=>{}}){
  const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
@@ -36,6 +37,14 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  const map=tc.getImageData(0,0,mw,mh).data;off.width=off.height=1;
  const base=new Uint8ClampedArray(map.length),tex=new Uint8ClampedArray(map.length);
  for(let i=0;i<map.length;i+=4){const lum=.31*map[i]+.56*map[i+1]+.13*map[i+2];base[i]=((.75*map[i]+.25*lum-74)*1.1+74)*1.18;base[i+1]=((.75*map[i+1]+.25*lum-74)*1.1+74)*.98;base[i+2]=((.75*map[i+2]+.25*lum-74)*1.1+74)*.92;}
+ // Reference tint sampled from the unchanged map around the scenario point.
+ // The local reconstruction changes display pixels only, never any NASA grid.
+ const impactTint=[0,0,0],scarX=Math.floor((IMPACT_SITE.lon+180)/360*mw),scarY=Math.floor((90-IMPACT_SITE.lat)/180*mh);
+ for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+  const k=((scarY+y)*mw+(scarX+x+mw)%mw)*4;
+  for(let c=0;c<3;c++)impactTint[c]+=base[k+c]/25;
+ }
+ const scarScratch=new Float64Array(5),scarSupport=Math.sin(IMPACT_SUPPORT_ANGLE)*1.01;
  function paintRegions(sites){tex.set(base);sites.forEach((s,i)=>{
    if(s.water<.001&&!s.settled)return;
    const g=SITES[i],cx=Math.round((g.lon+180)/360*mw),cy=Math.round((90-g.lat)/180*mh),xs=Math.max(.35,Math.cos(g.lat*R));
@@ -83,7 +92,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
    p={...probe,x:px,y:py,visible:z>0&&px>=0&&px<=rect.width&&py>=0&&py<=rect.height};
   }else if(hover)p=pointAt(hover.x,hover.y);
   if(!p){onProbe(null);return;}
-  ensureHeight();onProbe({...p,pinned:!!probe,height:heightAt(heightGrid,p.lat,p.lon),heightStatus,sun,instant:solarInstant});
+  ensureHeight();onProbe({...p,pinned:!!probe,height:heightAt(heightGrid,p.lat,p.lon),heightStatus,sun,instant:solarInstant,impact:impactAt(p.lat,p.lon)});
  }
  function clearProbe(){probe=null;hover=null;notifyProbe();}
  function hoverAt(clientX,clientY){probe=null;hover={x:clientX,y:clientY};notifyProbe();}
@@ -139,19 +148,46 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
    needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:thermal?base:tex;
  const [sx,sy,sz]=project(sun.lat,sun.lon,tilt,yaw);
  const cosTilt=Math.cos(tilt),sinTilt=Math.sin(tilt);
+ // Geographically locked scenario scar. Only the photographic world/environment
+ // modes paint the artistic relief. Scientific colour scales keep their original
+ // meaning; those modes receive a separate schematic contour after rasterization.
+ const frame=impactFrame(project,tilt,yaw),[ix,iy,iz]=frame.center,[iex,iey,iez]=frame.east,[inx,iny,inz]=frame.north;
+ const pxImpact=width/2+ix*screenR,pyImpact=height/2-iy*screenR,diameterPx=2*screenR*IMPACT_RIM_SIN,
+   envelope=scarSupport*screenR,impactVisible=iz>.14&&pxImpact>=7&&pxImpact<=width-7&&pyImpact>=7&&pyImpact<=height-7,
+   scarMode=mode==='world'||mode==='environment',
+   scarLayer=scarMode&&iz>-scarSupport&&pxImpact+envelope>=0&&pxImpact-envelope<=width&&pyImpact+envelope>=0&&pyImpact-envelope<=height,
+   scar=scarLayer?impactPatch():null,
+   sunEast=sx*iex+sy*iey+sz*iez,sunNorth=sx*inx+sy*iny+sz*inz,centerImpactIncidence=sx*ix+sy*iy+sz*iz;
+ let scarPixels=0;
  for(let i=0;i<count;i++){
   const u=(us[i]+offset)%mw,x=u|0,f=u-x,k=(rows[i]+x)*4,k2=x===mw-1?k-(mw-1)*4:k+4,
     v=clamp(vs[i]*mh,0,mh-1),fy=v-Math.floor(v),rowOffset=rows[i]<(mh-1)*mw?mw*4:0,
     k3=k+rowOffset,k4=k2+rowOffset,p=idx[i];
   const incidence=nx[i]*sx+ny[i]*sy+nz[i]*sz,illum=Math.sqrt(Math.max(0,incidence)),
-    twilight=clamp((incidence+.10)/.10,0,1),l=heights?.67+.35*illum:.14+.08*twilight+.84*illum,
+    twilight=clamp((incidence+.10)/.10,0,1),
     haze=rim[i]*(heights?.015:.06+.42*Math.max(0,incidence));
+  let l=heights?.67+.35*illum:.14+.08*twilight+.84*illum;
   const r1=source[k]+(source[k2]-source[k])*f,g1=source[k+1]+(source[k2+1]-source[k+1])*f,b1=source[k+2]+(source[k2+2]-source[k+2])*f;
   let red=r1+(source[k3]+(source[k4]-source[k3])*f-r1)*fy,
     green=g1+(source[k3+1]+(source[k4+1]-source[k3+1])*f-g1)*fy,
     blue=b1+(source[k3+2]+(source[k4+2]-source[k3+2])*f-b1)*fy;
   let bump=0;
   if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(heights?.55:1.25);
+  if(scar&&Math.abs(nx[i]-ix)<=scarSupport&&Math.abs(ny[i]-iy)<=scarSupport&&Math.abs(nz[i]-iz)<=scarSupport){
+   const ex=(nx[i]*iex+ny[i]*iey+nz[i]*iez)/IMPACT_RIM_SIN,north=(nx[i]*inx+ny[i]*iny+nz[i]*inz)/IMPACT_RIM_SIN;
+   sampleImpact(scar,ex,north,scarScratch);
+   const a=scarScratch[0],tone=scarScratch[1],replace=scarScratch[4];
+   if(a>0){
+    // Retain original regional hue and blend roughness back outside the rim.
+    red+=( (red+(impactTint[0]-red)*replace)*tone-red)*a;
+    green+=((green+(impactTint[1]-green)*replace)*tone-green)*a;
+    blue+=((blue+(impactTint[2]-blue)*replace)*tone-blue)*a;
+    bump*=1-a*replace*.9;
+    const sunRelief=impactIncidence(incidence,scarScratch[2],scarScratch[3],sunEast,sunNorth),
+     shaded=.14+.08*clamp((sunRelief+.10)/.10,0,1)+.84*Math.sqrt(Math.max(0,sunRelief));
+    l+=(shaded-l)*a;scarPixels++;
+   }
+  }
   if(thermal){
    if(meanTemp===null){dest[p]=dest[p+1]=dest[p+2]=72+(red+green+blue)/12;continue;}
    const sinLat=clamp(ny[i]*cosTilt+nz[i]*sinTilt,-1,1);
@@ -175,6 +211,12 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  canvas.dataset.detailTiles=String(ready);canvas.dataset.layer=mode;
  canvas.dataset.sunLon=String(sun.lon);canvas.dataset.sunLat=String(sun.lat);canvas.dataset.solarInstant=String(solarInstant);
  canvas.dataset.centerIncidence=String(sz);onSun(sun,localSolarTime(yaw/R,sun));
+ canvas.dataset.impactOverlay=scarMode?'relief':'outline';canvas.dataset.impactVisible=String(impactVisible);
+ canvas.dataset.impactDiameterPx=String(diameterPx);canvas.dataset.impactX=String(pxImpact);canvas.dataset.impactY=String(pyImpact);
+ canvas.dataset.impactIncidence=String(centerImpactIncidence);canvas.dataset.impactPixels=String(scarPixels);
+ const [fx,fy,fz]=project(FRACTURE_SITE.lat,FRACTURE_SITE.lon,tilt,yaw),fxp=width/2+fx*screenR,fyp=height/2-fy*screenR;
+ onImpact({impact:{x:pxImpact,y:pyImpact,visible:impactVisible,diameterPx},
+   fracture:{x:fxp,y:fyp,visible:fz>.14&&fxp>=7&&fxp<=width-7&&fyp>=7&&fyp<=height-7}});
  if(thermal){
   canvas.dataset.thermalKernel=meanTemp===null?'no-data':'surface-v1';
   canvas.dataset.thermalUnits='C';
@@ -183,6 +225,20 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
   delete canvas.dataset.thermalKernel;delete canvas.dataset.thermalUnits;delete canvas.dataset.centerThermalC;
  }
  ctx.putImageData(buffer,0,0);
+ // At smaller scales the separate locator is all that stays legible. Where the
+ // physical rim can be resolved, a dashed cartographic outline indicates the
+ // scenario overlay without painting a fictitious elevation/temperature value.
+ if(!scarMode&&iz>0&&diameterPx>=1.8&&pxImpact+diameterPx>=0&&pxImpact-diameterPx<=width&&pyImpact+diameterPx>=0&&pyImpact-diameterPx<=height){
+  ctx.save();ctx.setTransform(w/width,0,0,h/height,0,0);ctx.beginPath();let drawing=false;
+  for(let j=0;j<=60;j++){
+   const p=rimPoint(j*T/60),[x,y,z]=project(p.lat,p.lon,tilt,yaw);
+   if(z<=0){drawing=false;continue;}
+   const px=width/2+x*screenR,py=height/2-y*screenR;
+   if(drawing)ctx.lineTo(px,py);else ctx.moveTo(px,py);drawing=true;
+  }
+  ctx.strokeStyle='rgba(25,27,30,.8)';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='#e8ca98';ctx.lineWidth=1;ctx.setLineDash([2,2]);ctx.stroke();ctx.restore();
+ }
  if(thermal&&meanTemp!==null&&!pointer.size&&!goal){
   const labels=isothermLabels({mean:meanTemp,amplitude:thermalAmplitude,sun,tilt,yaw,width,height,radius:screenR,project});
   ctx.save();ctx.setTransform(w/width,0,0,h/height,0,0);ctx.textAlign='center';ctx.textBaseline='middle';
@@ -195,7 +251,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
   }ctx.restore();
  }
  coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
- if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
+ if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=selected.id===IMPACT_SITE.id||selected.id===FRACTURE_SITE.id||(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
  if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
  notifyProbe();painted=now;dirty=false;}}
  if(spin||goal||dirty)request();}

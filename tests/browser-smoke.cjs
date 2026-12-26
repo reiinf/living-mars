@@ -264,8 +264,105 @@ async function testDock(b,origin,url){
  }
 }
 
+// The crater is pre-epoch fictional geography. It must not be a new journal event,
+// climate forcing, mineral inventory, or edit of actual Viking/MOLA measurements.
+async function testImpact(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),hour=3600000,center={lat:8.3,lon:165.4};
+ for(const [width,height,actual] of [[1440,900,false],[390,844,false],[320,760,false],[1366,900,true]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const page=await ctx.newPage(),errors=[],outside=[],now=epoch+22*hour;
+   if(!actual)await ctx.addInitScript(ms=>{Date.now=()=>ms;},now);
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await page.goto(url);await page.waitForSelector('html[data-ready=true]');
+   const wall=await page.evaluate(()=>Date.now());if(actual)assert(Math.abs(wall-Date.now())<10000);
+   const globe=page.locator('#globe'),dialog=page.locator('#impact-dialog'),map=page.locator('#impact-modal-map');
+   const attr=k=>globe.getAttribute('data-'+k),text=id=>page.locator(id).innerText();
+   const snapshot=async()=>({time:await page.locator('#archive-range').inputValue(),mode:await text('#mode-label'),P:await text('#pressure'),T:await text('#temperature'),gas:await text('#gas-reserve'),heat:await text('#heat-reserve'),journal:await page.locator('#entries').innerText()});
+   const point=async()=>({x:Number(await attr('impact-x')),y:Number(await attr('impact-y')),diam:Number(await attr('impact-diameter-px'))});
+   const tick=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const centered=async()=>{await page.waitForFunction(()=>{const c=document.querySelector('#globe'),t=document.querySelector('#coord').textContent;return c.dataset.impactVisible==='true'&&c.dataset.layer==='world'&&/8\.3° С/.test(t)&&/165\.4° В/.test(t);});
+    const p=await point(),size=await globe.evaluate(c=>({w:c.parentElement.clientWidth,h:c.parentElement.clientHeight}));
+    assert(Math.abs(p.x-size.w/2)<2&&Math.abs(p.y-size.h/2)<2,'crater center projects to center of focused globe');
+    const zoom=Number((await text('#zoom')).replace('%',''))/100,r=Math.max(70,Math.min(size.w*.447,size.h*.45)*zoom),trueDiam=2*r*Math.sin(6/3389.5);
+    assert(Math.abs(p.diam-trueDiam)<.30&&p.diam>0&&p.diam<12,'12 km feature remains physically scaled on globe');return p;};
+   const chooseArchive=async h=>{await page.locator('#archive-range').evaluate((e,sec)=>{e.value=String(sec);e.dispatchEvent(new Event('input',{bubbles:true}));},h*3600);await page.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,epoch+h*hour);await tick();};
+   const baseOrigin=await text('#origin-card');assert.match(baseOrigin,/вымышлен|сценар/i);assert.match(baseOrigin,/до начала отсч[её]та/i);
+   assert.match(await text('#impact-location'),/8,3[^\d]+165,4/);assert.match(baseOrigin,/12\s*км/);
+   assert.match(await text('#fracture-location'),/8,0[^\d]+165,8/);
+   if(!actual)await chooseArchive(4);
+   await page.locator('#impact-detail-map').scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>document.querySelector('#impact-detail-map').dataset.scenario==='fictional-crater');
+   if(process.env.MARS_QA_DIR&&actual)await page.locator('#origin-card').screenshot({path:path.join(process.env.MARS_QA_DIR,'impact-actual-source-1366.png')});
+   const before=await snapshot();await page.locator('#impact-focus').click();const daylight=await centered();
+   const after=await snapshot();if(actual){assert.equal(before.mode,after.mode);assert.equal(before.journal,after.journal);}else assert.deepEqual(after,before,'camera focus must be a read-only observation, not a new event');
+   assert.equal(await attr('impact-overlay'),'relief');assert.equal(await page.locator('#impact-point').isVisible(),true);
+   assert(Number(await attr('impact-pixels'))>0,'actual body-fixed relief pixels exist at deep focus');
+   if(!actual){
+    assert(Number(await attr('impact-incidence'))>.9,'fixture clock illuminates the real crater location at day');
+    // Independent spherical projection after a physical keyboard rotation. Coordinate
+    // text is rounded to tenths, so compare to within 3 CSS pixels at deep zoom.
+    await globe.focus();await page.keyboard.press('ArrowRight');await page.waitForFunction(old=>Math.abs(Number(document.querySelector('#globe').dataset.impactX)-old)>10,daylight.x);
+    const moved=await point(),coord=(await text('#coord')).match(/(\d+(?:\.\d+)?)°\s*([СЮ])\s*\/\s*(\d+(?:\.\d+)?)°\s*([ВЗ])/);assert(coord);
+    const rad=x=>Math.PI*x/180,tilt=rad(Number(coord[1])*(coord[2]==='С'?1:-1)),yaw=rad(Number(coord[3])*(coord[4]==='В'?1:-1));
+    const la=rad(center.lat),dl=rad(center.lon)-yaw;
+    const geom=await globe.evaluate(c=>({w:c.parentElement.clientWidth,h:c.parentElement.clientHeight}));const zoom=Number((await text('#zoom')).replace('%',''))/100,r=Math.max(70,Math.min(geom.w*.447,geom.h*.45)*zoom);
+    const ex=geom.w/2+Math.cos(la)*Math.sin(dl)*r,ey=geom.h/2-(Math.sin(la)*Math.cos(tilt)-Math.cos(la)*Math.cos(dl)*Math.sin(tilt))*r;
+    assert(Math.abs(moved.x-ex)<3&&Math.abs(moved.y-ey)<3,'scar moves with spherical latitude/longitude, not screen coordinates');
+    await page.locator('#impact-point').focus();await page.keyboard.press('Enter');await centered();
+    // A real height and a fictional scar are explicitly separate observations.
+    await globe.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');
+    assert(await page.locator('#probe-impact').isVisible());assert.match(await text('#probe-impact'),/сценар|вымышл/i);assert.match(await text('#probe-height'),/MOLA/);
+    await page.keyboard.press('Escape');
+    for(const layer of ['elevation','thermal','environment']){
+     await page.locator('#layer-switch button[data-layer='+layer+']').click();await page.waitForFunction(l=>document.querySelector('#globe').dataset.layer===l,layer);
+     const q=await point();assert(Math.abs(q.x-daylight.x)<2&&Math.abs(q.y-daylight.y)<2,'same geographic point on all layers');
+     if(layer==='thermal'||layer==='elevation')assert.equal(await attr('impact-overlay'),'outline','instrument colors are not fictional relief');
+    }
+    await page.locator('#impact-focus-top').click();await centered();assert.equal(await attr('impact-overlay'),'relief');
+    assert.deepEqual(await snapshot(),before,'switching maps changes neither science nor the observer clock');
+    if(await page.locator('#fracture-point').isVisible()){
+     await page.locator('#fracture-point').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>/8\.0° С/.test(document.querySelector('#coord').textContent)&&/165\.8° В/.test(document.querySelector('#coord').textContent));
+     await page.locator('#impact-focus-top').click();await centered();assert.deepEqual(await snapshot(),before);
+    }
+   }
+   await page.locator('#impact-plan-open').click();await page.waitForFunction(()=>document.querySelector('#impact-dialog').open&&document.querySelector('#impact-modal-map').dataset.scenario==='fictional-crater');assert(await dialog.isVisible());assert(await map.isVisible());
+   assert.match(await dialog.innerText(),/сценарная реконструкция/i);assert.match(await dialog.innerText(),/40\s*км/);
+   const digestMap=()=>map.evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let hash=2166136261,lo=255,hi=0;for(let i=0;i<a.length;i+=4){hash=Math.imul(hash^a[i],16777619)>>>0;lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i]);}return{hash,contrast:hi-lo};});
+   const relief=await digestMap();assert(relief.contrast>20,'the enlarged local plan paints a readable relief, not a blank frame');
+   assert.equal(await map.getAttribute('data-scenario'),'fictional-crater');assert.equal(await map.getAttribute('data-span-km'),'40');assert.equal(await map.getAttribute('data-crater-diameter-km'),'12');assert.equal(await map.getAttribute('data-light'),'relief');
+   if(process.env.MARS_QA_DIR&&actual)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'impact-actual-plan-1366.png')});
+   await dialog.locator('[data-impact-light="solar"]').click();assert.equal(await dialog.locator('[data-impact-light="solar"]').getAttribute('aria-pressed'),'true');
+   await tick();const solar=await digestMap();assert.equal(await map.getAttribute('data-light'),'solar');assert.notEqual(solar.hash,relief.hash,'the selected physical solar illumination is not just a label');
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#impact-dialog').open);
+   if(actual){assert(Math.abs(wall-Date.now())<60000);if(process.env.MARS_QA_DIR)await page.locator('#planet-observer').screenshot({path:path.join(process.env.MARS_QA_DIR,'impact-actual-globe-1366.png')});}
+   else{
+    await chooseArchive(18);await centered();const night=await point();assert(Math.abs(night.x-daylight.x)<2&&Math.abs(night.y-daylight.y)<2&&Math.abs(night.diam-daylight.diam)<.25,'day/night does not move the pre-epoch crater');
+    assert(Number(await attr('impact-incidence'))<-.9,'selected historic Sun correctly makes the location night');
+    // At a distant real geographical feature the invented point must not remain at center.
+    await page.getByRole('button',{name:/Долины Маринер/}).click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='false');
+    assert.equal(await page.locator('#impact-point').isVisible(),false);await globe.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');assert.equal(await page.locator('#probe-impact').isVisible(),false);
+    await page.keyboard.press('Escape');await page.locator('#atlas-impact').click();await centered();
+    await page.locator('#world-impact-focus').click();await centered();
+    // The scenario plan remains keyboard operable from full-screen globe.
+    await page.locator('#fullscreen').click();await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
+    await page.locator('#impact-plan-open').click();await page.waitForFunction(()=>document.querySelector('#impact-dialog').open);assert(await map.isVisible());
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#impact-dialog').open);
+    assert.equal(await page.locator('#fullscreen').getAttribute('aria-pressed'),'true','Escape closes the plan first, not fullscreen beneath it');
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   }
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS crater ${width}×${height} ${actual?'actual '+new Date(wall).toISOString():'synthetic day/night'}: labelled pre-epoch geometry, focus, archive unchanged, local plan, no false scientific record or UI errors`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ await testImpact(b,origin,url);
+ if(process.env.MARS_IMPACT_ONLY==='1')return;
  await testDock(b,origin,url);
  await testDockActual(b,origin,url);
  if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
