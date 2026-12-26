@@ -357,7 +357,7 @@ async function testImpact(b,origin,url){
     await chooseArchive(18);await centered();const night=await point();assert(Math.abs(night.x-daylight.x)<2&&Math.abs(night.y-daylight.y)<2&&Math.abs(night.diam-daylight.diam)<.25,'day/night does not move the pre-epoch crater');
     assert(Number(await attr('impact-incidence'))<-.9,'selected historic Sun correctly makes the location night');
     // At a distant real geographical feature the invented point must not remain at center.
-    await page.getByRole('button',{name:/Долины Маринер/}).click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='false');
+    await page.locator('#sites').getByRole('button',{name:/Долины Маринер/}).click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='false');
     assert.equal(await page.locator('#impact-point').isVisible(),false);await globe.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');assert.equal(await page.locator('#probe-impact').isVisible(),false);
     await page.keyboard.press('Escape');await page.locator('#atlas-impact').click();await centered();
     await page.locator('#world-impact-focus').click();await centered();
@@ -1092,7 +1092,7 @@ async function testContextDetail(b,origin,url){
 
    await p.getByRole('button',{name:'Приблизить',exact:true}).click();assert.equal(await p.locator('#zoom').innerText(),'113%');
    await p.locator('#minus').click();assert.equal(await p.locator('#zoom').innerText(),'100%');
-   await p.getByRole('button',{name:/Равнина Эллада/}).click();await p.waitForFunction(()=>!document.querySelector('#marker').hidden);assert.match(await p.locator('#marker-name').innerText(),/Эллада/);
+   await p.locator('#sites').getByRole('button',{name:/Равнина Эллада/}).click();await p.waitForFunction(()=>!document.querySelector('#marker').hidden);assert.match(await p.locator('#marker-name').innerText(),/Эллада/);
    await p.locator('#globe').focus();await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#sites button[aria-pressed=true]').count(),0);
    await p.locator('#reset').click();assert.equal(await p.locator('#zoom').innerText(),'100%');
    await p.getByRole('button',{name:'На весь экран',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
