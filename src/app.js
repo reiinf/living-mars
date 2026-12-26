@@ -4,6 +4,7 @@ import {createTimeline} from './timeline.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight} from './solar.js';
+import {renderAtmosphere,renderChemistry} from './laboratory.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -204,6 +205,7 @@ function renderTerrain(){
 }
 function renderHydrology(s,v){
  const i=hydroRegion,site=SITES[i],h=s.hydrology?.sites?.[i],area=observation(s,i,'water');
+ renderChemistry(s,v,i);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
   put('hydro-kind',site.kind);put('hydro-coord',coordinateText(site.lat,site.lon));put('hydro-name',site.name);
@@ -288,7 +290,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
- causeView(s,causeRegion);renderObservation(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);
+ causeView(s,causeRegion);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){

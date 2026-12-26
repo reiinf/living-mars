@@ -15,8 +15,8 @@ export function causeView(s,region,root=document){
    set(id,signed(x,digits));$(id).dataset.sign=x>0?'pos':x<0?'neg':'zero';
  };
  const gate=(id,pass)=>{$(id).dataset.pass=String(pass);$(id).setAttribute('aria-label',(pass?'Условие выполнено: ':'Условие не выполнено: ')+$(id).textContent);};
- const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',waterModel=d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
- set('rule-tag',waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
+ const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',resolved=d.engine==='climate-v5',waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
+ set('rule-tag',resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
  const origin=$('origin-card');origin.hidden=!s.geology;
  if(s.geology){
    const g=s.geology;
@@ -35,18 +35,22 @@ export function causeView(s,region,root=document){
  }
  rate('rate-pressure',d.pressure); rate('rate-volatiles',d.volatiles);rate('rate-pressure-loss',-(d.pressureLoss-(d.pressureEscape??0)));
  $('pressure-escape-row').hidden=!deep;rate('rate-pressure-escape',-(d.pressureEscape??0));
+ $('greenhouse-label').textContent=resolved?'Условный вклад CO₂':'Вклад плотной атмосферы';
  rate('rate-temp',d.temperature);rate('rate-heat',d.heat);rate('rate-greenhouse',d.greenhouse);rate('rate-cooling',d.cooling);
  rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',d.oxygenSource,7);rate('rate-oxygen-sink',-(d.oxygenSink-(d.oxygenEscape??0)),7);
  $('oxygen-escape-row').hidden=!deep;rate('rate-oxygen-escape',-(d.oxygenEscape??0),7);rate('rate-oxygen-share',d.oxygenPct,6);
+ $('oxygen-mixing-row').hidden=!resolved;rate('rate-oxygen-mixing',d.oxygenMixingDelta??0,7);
  if(legacy){set('rate-oxygen-source','—');set('rate-oxygen-sink','—');}
  set('pressure-reason',legacy?'Ранний расчёт: выход газа из очага, без газовых реакций грунта.':
  deep?(s.geology.gas===0?'Очаг исчерпан: выход газа равен нулю.':'Выход газа зависит от остатка в недрах и ослабевает при приближении к 198 мбар.')+' Грунт связывает O₂; в космос уходит 0,045% атмосферы за сутки.':
  'Выход газа повышает давление; окисление грунта удаляет часть газа из атмосферы. В ранней модели приток ослабевает с приближением к 198 мбар.');
  set('oxygen-reason',legacy?'В ранней главе цикл кислорода ещё не рассчитывается. Парциальное давление зафиксировано на исходном уровне, поэтому доля O₂ меняется только из-за общего давления.':
  (d.oxygenSource>0?'Жизнь в увлажнённых районах преобразует часть других газов в O₂. Вклад зависит от площади живого покрова × доступной воды. Грунт поглощает часть кислорода.':'Пока нет активных влажных живых сообществ, биологический источник равен нулю. Грунт связывает часть имеющегося кислорода.')+(deep?' Часть O₂ также уходит вместе с атмосферой.':''));
+ if(resolved)set('pressure-reason','Вес всей газовой смеси меняется только от переноса массы из конечных недр, связывания O₂ в грунте и выхода в космос. Уравнение теплового вклада теперь зависит от парциального давления CO₂, а не всего газа.');
  if(waterModel)set('oxygen-reason','Без подтверждённой биологии нет источника O₂. Грунт связывает следовой кислород, часть уходит вместе с атмосферой. Водяной пар местной колонки сюда не суммируется.');
- set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля: '+fmt(s.oxygenPct,5)+'% (O₂ / давление атмосферы).');
- set('oxygen-formula-text',waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':legacy?'В этом сохранённом раннем шаге биологический источник ещё не входит в уравнение.':
+ if(resolved)set('oxygen-reason','Биологического источника нет. O₂ связывается в конечном минеральном запасе и уходит в модельный внешний накопитель; при изменении молярной массы смеси меняется и его парциальное давление. Это три разных процесса.');
+ set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля: '+fmt(s.oxygenPct,5)+(resolved?'% (мольная доля сухой смеси).':'% (O₂ / давление атмосферы).'));
+ set('oxygen-formula-text',resolved?'Учёт O₂ различает вес газа в столбе и парциальное давление. Слагаемые в этой карточке — изменения парциального давления за полный шаг; масса связанного и ушедшего газа видна отдельно в составе атмосферы.':waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':legacy?'В этом сохранённом раннем шаге биологический источник ещё не входит в уравнение.':
  '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
 
  $('flow-water').dataset.active=String(s.wet>0||d.waterPp>0);$('flow-life').dataset.active=String(s.living>0||d.lifePp>0);$('flow-oxygen').dataset.active=String(d.oxygenSource>0);

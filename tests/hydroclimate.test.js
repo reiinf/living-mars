@@ -5,7 +5,7 @@ import {DAY,createWorld,SITES} from '../src/world.js';
 import {heightAt} from '../src/elevation.js';
 import {COLUMN_HEIGHT_M,nearSurfacePressure,localWaterStep,LIQUID_REPORT_FLOOR} from '../src/hydroclimate.js';
 import {HYDROLOGY_SITES} from '../src/hydrology.js';
-const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(fs.readFileSync(new URL('./pre-atmosphere-world.json',import.meta.url)));
 const old=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 const load=()=>createWorld(spec),at=(w,d)=>w.sample(w.epoch+d*DAY);
 const close=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<tol,'balance '+a+' != '+b);

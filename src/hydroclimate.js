@@ -6,14 +6,17 @@ import {initialHydrology, stepHydrology, diagnoseHydrology} from './hydrology.js
 // MOLA grid, rounded to the centimetre for exact replay. See integration tests.
 export const COLUMN_HEIGHT_M=Object.freeze({valles:-4181.25,hellas:-6237.50,olympus:19443.75});
 export const LIQUID_REPORT_FLOOR=1e-6; // kg/m²; a display/event threshold, not a biological one
-const G_MARS=3.71, R_CO2=188.9;
-export function nearSurfacePressure(pMbar,meanTemperatureC,altitudeM){
+const G_MARS=3.71, R_CO2=188.9, UNIVERSAL_R=8314.462618; // J/(kmol K)
+export function nearSurfacePressure(pMbar,meanTemperatureC,altitudeM,meanMolarMass){
   const tk=meanTemperatureC+273.15;
   if(!(tk>0)||!Number.isFinite(tk)||!Number.isFinite(pMbar)||pMbar<0||!Number.isFinite(altitudeM))
     throw Error('Некорректные параметры барометрической колонки');
-  // Isothermal, approximately CO₂-dominated column referenced to the areoid.
+  // V4 uses its pinned CO₂ approximation; V5 uses the resolved mixture.
+  // Isothermal, ideally mixed column referenced to the areoid.
   // P in mbar throughout, z in m, R in J kg^-1 K^-1, T in kelvins.
-  return pMbar*Math.exp(-G_MARS*altitudeM/(R_CO2*tk));
+  const R=meanMolarMass===undefined?R_CO2:UNIVERSAL_R/meanMolarMass;
+  if(!(R>0&&Number.isFinite(R)))throw Error("Некорректная молярная масса атмосферы");
+  return pMbar*Math.exp(-G_MARS*altitudeM/(R*tk));
 }
 const localT=(t,geo,day)=>t+geo.warmth+3*Math.sin(day*.14+geo.lat*.024);
 function openingColumn(old,geo,day,meanTemperatureC){
@@ -24,9 +27,9 @@ function openingColumn(old,geo,day,meanTemperatureC){
     throw Error('Нужен отдельный переход масс: предыдущая область уже не сухая и безжизненная');
   return {...initialHydrology(geo.id,undefined,localT(meanTemperatureC,geo,day)),liquidEndpoints:0};
 }
-export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter){
+export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter,meanMolarMass){
   const opening=openingColumn(old,geo,day,meanTemperatureBefore),local=localT(meanTemperatureAfter,geo,day+1);
-  const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(pAfter,meanTemperatureAfter,altitudeM);
+  const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(pAfter,meanTemperatureAfter,altitudeM,meanMolarMass);
   const x=stepHydrology(opening,{siteId:geo.id,localTempC:local,pressureMbar:localPressureMbar});
   const water=x.coverage,liquidEndpoints=x.state.liquid>=LIQUID_REPORT_FLOOR?opening.liquidEndpoints+1:0;
   return {opening,column:{...x.state,liquidEndpoints},local,localPressureMbar,
@@ -40,10 +43,10 @@ export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperature
 // A stock and intensive property must be sampled at the *same* instant.
 // The step ledger is explicitly separate: never report the solution that may
 // form at day's end as a solution measured while the selected frame is dry.
-export function observeWater(x,geo,f,day,meanTemperatureC,referencePressureMbar){
+export function observeWater(x,geo,f,day,meanTemperatureC,referencePressureMbar,meanMolarMass){
   const mix=(key)=>x.opening[key]+(x.column[key]-x.opening[key])*f;
   const stock={ice:mix('ice'),liquid:mix('liquid'),vapor:mix('vapor'),groundTempC:mix('groundTempC')};
-  const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(referencePressureMbar,meanTemperatureC,altitudeM);
+  const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(referencePressureMbar,meanTemperatureC,altitudeM,meanMolarMass);
   const localTempC=localT(meanTemperatureC,geo,day+f);
   const instant=diagnoseHydrology(stock,{siteId:geo.id,localTempC,pressureMbar:localPressureMbar});
   const {sensibleHeatMJ,latentHeatMJ,boundaryHeatMJ}=x.diagnostics;

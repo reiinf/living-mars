@@ -70,14 +70,43 @@
 </div></div>
 </div><div class="shell ticker"><span class="live"><i></i><b id="mode-label">СЕЙЧАС</b></span><span id="day-label">ДЕНЬ 01</span><span id="clock">00:00:00</span><span class="tline"></span><span class="unique">МИР 01 <b> / </b> ОБЩИЙ ДЛЯ ВСЕХ</span></div></section>
 <div class="paper"><div class="shell">
-<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</span> <a href="#subsurface">Разобрать водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
+<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</span> <a href="#atmosphere">Состав атмосферы ↓</a> · <a href="#subsurface">Водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
 <div class="metrics">
 <article><label>Средняя температура</label><strong><span id="temperature">−63,0</span> <small>°C</small></strong><div class="under"><i class="warm"></i><span id="temperature-delta">На старте: −63 °C</span></div></article>
 <article><label>Давление</label><strong><span id="pressure">6,36</span> <small>мбар</small></strong><div class="under"><i class="air"></i><span id="pressure-delta">На старте: 6,36 мбар</span></div></article>
 <article><label id="water-label">Жидкая вода</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
 <article><label>Живой покров</label><strong><span id="life">0,0</span> <small>%</small></strong><div class="under"><i class="life"></i><span id="life-delta">В наблюдаемых районах</span></div></article><article class="oxygen-metric"><label>Кислород O₂</label><strong><span id="oxygen">0,1300</span> <small>%</small></strong><div class="under"><i class="oxy"></i><span id="oxygen-delta">Начальная доля</span></div></article></div></section>
+<section class="section air-section" id="atmosphere" aria-labelledby="air-title">
+<div class="kicker"><span>02</span> ПЛАНЕТАРНАЯ ЛАБОРАТОРИЯ</div>
+<div class="sectionhead"><div><h2 id="air-title">Из чего состоит атмосфера</h2><p>Общее давление описывает всю смесь. Парциальное давление показывает вклад отдельного газа, а его процент — только долю смеси. Эти показатели не обязаны расти или падать вместе.</p></div></div>
+<div class="air-desk">
+ <article class="air-sample" aria-labelledby="air-mode">
+  <div class="hydro-caption"><span>АТМОСФЕРНАЯ ПРОБА</span><span id="air-time"></span></div>
+  <h3 id="air-mode">Состав на выбранном снимке</h3>
+  <div class="air-total"><strong id="air-total">—</strong><span>мбар<br>общее давление</span></div>
+  <div class="air-mix" id="air-mix" aria-hidden="true"></div>
+  <div class="air-composition" id="air-composition" role="table" aria-label="Состав атмосферы на выбранном снимке"></div>
+  <p class="air-limit" id="air-note">Парциальные давления газов рассчитываются только в соответствующей главе модели.</p>
+ </article>
+ <article class="air-ledger" aria-labelledby="air-oxygen-title">
+  <div class="hydro-caption"><span>БАЛАНС И УДЕРЖАНИЕ</span><span>ЗЕМНЫЕ СУТКИ</span></div>
+  <h3 id="air-oxygen-title">Почему меняется доля O₂</h3>
+  <div class="oxygen-pair">
+    <div><small>ПАРЦИАЛЬНОЕ ДАВЛЕНИЕ O₂</small><strong id="air-o2-partial">—</strong><span>мбар</span><p id="air-o2-delta"></p></div>
+    <div><small>ДОЛЯ O₂ В СМЕСИ</small><strong id="air-o2-percent">—</strong><span>%</span><p id="air-o2-percent-delta"></p></div>
+  </div>
+  <p id="air-oxygen-reason" class="air-oxygen-reason"></p>
+  <div class="air-step-title"><h4>Приток и потери атмосферы</h4><strong id="air-net">—</strong></div>
+  <div class="air-budget" id="air-budget"></div>
+  <p class="air-balance-note" id="air-ledger-note"></p>
+  <dl class="air-reservoirs" id="air-reservoirs" hidden aria-label="Запасы и накопленные потери, в миллибарах эквивалента массы"></dl>
+  <details class="air-fluxes" id="air-fluxes" hidden><summary>Баланс каждого газа</summary><p>Массовые потоки в мбар-экв. за полный расчётный шаг (земные сутки). Это не прирост с начала дня и не изменение парциального давления отдельного газа.</p><div id="air-flow-table" role="table" aria-label="Суточные потоки газов"></div></details>
+  <details class="air-fluxes" id="air-retention" hidden><summary>Какие газы влияют на удержание тепла</summary><dl id="air-warming-table"></dl><p id="air-warming-note"></p></details>
+ </article>
+</div><p class="hydro-foot">Это состав модельной атмосферы над ареоидом — условным нулевым уровнем высоты. Отдельный учёт местной H₂O не входит в эту планетарную таблицу. Данные не означают, что в отдельных точках Марса измерены те же значения.</p>
+</section>
 <section class="section hydro-section" id="subsurface" aria-labelledby="hydro-title">
-<div class="kicker"><span>02</span> ЛАБОРАТОРИЯ СРЕДЫ</div>
+<div class="kicker"><span>03</span> ЛАБОРАТОРИЯ СРЕДЫ</div>
 <div class="sectionhead"><div><h2 id="hydro-title">Вода под поверхностью</h2><p>На карте видна площадь влажной поверхности, но под сухим грунтом тоже может быть лёд. Переключите район, чтобы сравнить рельеф, показания выбранного снимка и данные о настоящем Марсе. Для учёта массы воды в каждом районе выделена модельная колонка площадью 1 м².</p></div></div>
 <div class="hydro-sites" id="hydro-sites" role="group" aria-label="Выбрать район для водного баланса">
   <button type="button" data-region="0" aria-pressed="false" disabled><span>01</span> Маринер</button><button type="button" data-region="1" aria-pressed="true" disabled><span>02</span> Эллада</button><button type="button" data-region="2" aria-pressed="false" disabled><span>03</span> Олимп</button>
@@ -114,9 +143,22 @@
     </div>
     <p class="hydro-caption hydro-bio-label">ОБИТАЕМОСТЬ</p><p id="hydro-gates" class="hydro-gates"></p>
   </article>
-</div><p class="hydro-foot">Рельеф взят из <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">данных MOLA</a>. Запасы и процессы в колонках задаёт симуляция, а не орбитальные измерения. Карты <a href="https://swim.psi.edu/">SWIM</a> объединяют косвенные признаки подземного льда. Это ориентир для постановки вопроса, не измерение запасов в этих трёх точках.</p>
+</div>
+<article class="chemistry-desk" id="chemistry" aria-labelledby="chem-title">
+ <div class="chemistry-head"><div><div class="hydro-caption"><span>ХИМИЧЕСКАЯ СРЕДА · <span id="chem-region">Эллада</span></span><span id="chem-time"></span></div><h3 id="chem-title">Что должно быть раньше жизни?</h3><p id="chem-intro">Для жизни недостаточно нагреть грунт и найти воду. Нужны доступные вещества, источник свободной энергии и переход к самовоспроизведению.</p></div></div>
+ <div class="chem-factors" id="chem-factors" aria-label="Факторы обитаемости"></div>
+ <div id="chem-active" hidden>
+  <div class="chemistry-grid">
+   <div><h4>Биодоступные вещества</h4><p id="chem-stock-note"></p><div id="chem-stocks" role="table" aria-label="Доступность веществ"></div></div>
+   <div><h4>Энергетика среды</h4><p id="chem-energy-note"></p><dl class="hydro-rows" id="chem-energy"></dl></div>
+  </div>
+  <details class="chemistry-fold"><summary>Раствор и газы у поверхности</summary><p id="chem-flows-note"></p><dl class="hydro-rows" id="chem-flows"></dl></details>
+ </div>
+ <p class="chem-verdict" id="chem-verdict">Условия для воспроизводящейся линии пока не оценены. В этих записях нет наблюдения возникновения жизни.</p>
+</article>
+<p class="hydro-foot">Рельеф взят из <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">данных MOLA</a>. Запасы и процессы в колонках задаёт симуляция, а не орбитальные измерения. Карты <a href="https://swim.psi.edu/">SWIM</a> объединяют косвенные признаки подземного льда. Это ориентир для постановки вопроса, не измерение запасов в этих трёх точках.</p>
 </section>
-<section id="causality" class="section causality"><div class="kicker"><span>03</span> МЕХАНИКА МИРА</div>
+<section id="causality" class="section causality"><div class="kicker"><span>04</span> МЕХАНИКА МИРА</div>
 <div class="sectionhead"><div><h2>Что меняет планету</h2><p>Скорости и условия текущего расчётного шага. Видно, что даёт прирост, что его тормозит и почему некоторые процессы пока стоят.</p></div><span class="rule-tag" id="rule-tag">Модель I</span></div>
 <article class="origin-card" id="origin-card" aria-label="Первопричина изменений и запасы недр" hidden>
 <div class="origin-story"><small>НУЛЕВОЙ МОМЕНТ · ИСТОРИЯ ЭТОГО МИРА</small><h3>Удар, разбудивший недра</h3>
@@ -132,9 +174,9 @@
 <article class="balance-card"><div class="balance-title"><div><small>01 / АТМОСФЕРА</small><h3>Давление</h3></div><strong id="rate-pressure">0</strong></div><p class="balance-unit">мбар за сутки</p><dl class="balance-rows">
 <div><dt>Выход газа из недр</dt><dd id="rate-volatiles">0</dd></div><div><dt>Поглощение газа грунтом</dt><dd id="rate-pressure-loss">0</dd></div><div id="pressure-escape-row" hidden><dt>Уход газа в космос</dt><dd id="rate-pressure-escape">0</dd></div></dl><p id="pressure-reason" class="balance-note">Глубинный очаг даёт ограниченный запас летучих веществ.</p></article>
 <article class="balance-card"><div class="balance-title"><div><small>02 / КЛИМАТ</small><h3>Температура</h3></div><strong id="rate-temp">0</strong></div><p class="balance-unit">°C за сутки</p><dl class="balance-rows">
-<div><dt>Глубинный нагрев</dt><dd id="rate-heat">0</dd></div><div><dt>Вклад плотной атмосферы</dt><dd id="rate-greenhouse">0</dd></div><div><dt>Потеря тепла</dt><dd id="rate-cooling">0</dd></div></dl><p class="balance-note">В модели более плотная атмосфера удерживает тепло. По мере нагрева растут тепловые потери.</p></article>
+<div><dt>Глубинный нагрев</dt><dd id="rate-heat">0</dd></div><div><dt id="greenhouse-label">Вклад плотной атмосферы</dt><dd id="rate-greenhouse">0</dd></div><div><dt>Потеря тепла</dt><dd id="rate-cooling">0</dd></div></dl><p class="balance-note" id="temperature-note">Тепловой вклад атмосферы зависит от правил главы. По мере нагрева растут тепловые потери.</p></article>
 <article class="balance-card oxygen-card"><div class="balance-title"><div><small>03 / ГАЗОВЫЙ СОСТАВ</small><h3>Кислород O₂</h3></div><strong id="rate-oxygen">0</strong></div><p class="balance-unit">мбар O₂ за сутки</p>
-<dl class="balance-rows"><div><dt>Фототрофные сообщества</dt><dd id="rate-oxygen-source">0</dd></div><div><dt>Окисление грунта</dt><dd id="rate-oxygen-sink">0</dd></div><div id="oxygen-escape-row" hidden><dt>Уход O₂ в космос</dt><dd id="rate-oxygen-escape">0</dd></div><div><dt>Доля O₂, п.п./сут</dt><dd id="rate-oxygen-share">0</dd></div></dl><p id="oxygen-reason" class="balance-note"></p><p class="balance-note" id="oxygen-stock"></p><div class="formula-note" id="oxygen-formula"><small>БИОЛОГИЧЕСКИЙ ИСТОЧНИК</small><p id="oxygen-formula-text"></p></div></article>
+<dl class="balance-rows"><div><dt>Фототрофные сообщества</dt><dd id="rate-oxygen-source">0</dd></div><div><dt>Окисление грунта</dt><dd id="rate-oxygen-sink">0</dd></div><div id="oxygen-escape-row" hidden><dt>Уход O₂ в космос</dt><dd id="rate-oxygen-escape">0</dd></div><div id="oxygen-mixing-row" hidden><dt>Изменение состава смеси</dt><dd id="rate-oxygen-mixing">0</dd></div><div><dt>Доля O₂, п.п./сут</dt><dd id="rate-oxygen-share">0</dd></div></dl><p id="oxygen-reason" class="balance-note"></p><p class="balance-note" id="oxygen-stock"></p><div class="formula-note" id="oxygen-formula"><small>БИОЛОГИЧЕСКИЙ ИСТОЧНИК</small><p id="oxygen-formula-text"></p></div></article>
 <article class="balance-card bio-card"><div class="balance-title"><div><small>04 / СРЕДА ОБИТАНИЯ</small><h3>Вода и жизнь</h3></div><div class="region-choice"><label class="sr-only" for="cause-region">Район наблюдения</label><select id="cause-region" disabled><option value="1">Эллада</option><option value="0">Маринер</option><option value="2">Олимп</option></select></div></div>
 <p class="balance-unit" id="regional-condition">Условия района на расчётном шаге</p>
 <div class="process"><h4>Удержание воды <strong id="rate-water">0</strong><small>п.п./сут</small></h4>
@@ -144,13 +186,13 @@
 <div class="gates"><span id="gate-wet">Вода &gt; 8%</span><span id="gate-life-temp">Температура &gt; −13 °C</span></div>
 <dl class="balance-rows"><div><dt>Возникновение и распространение</dt><dd id="rate-seed">0</dd></div><div><dt>Рост существующих сообществ</dt><dd id="rate-population">0</dd></div><div><dt>Утрата живого покрова</dt><dd id="rate-life-loss">0</dd></div></dl><p id="life-reason" class="balance-note"></p></div></article>
 </div><p class="causal-disclaimer"><b>О модели:</b> это ускоренная фантастическая экология. Пороги и коэффициенты условны; они дают воспроизводимую логику, а не научный прогноз. Скорость относится к текущим земным суткам мира; п.п. — процентные пункты. Условия районов проверяются в рамках расчётного шага, после изменения давления и температуры.</p></section>
-<section class="section atlas" id="atlas"><div class="kicker"><span>04</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
+<section class="section atlas" id="atlas"><div class="kicker"><span>05</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
 <div class="atlas-grid" id="sites">
 <button class="place" type="button" disabled><small>РАЙОН / 01</small><strong>Долины Маринер</strong><span>Система каньонов</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 02</small><strong>Равнина Эллада</strong><span>Ударная впадина</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 03</small><strong>Гора Олимп</strong><span>Щитовой вулкан</span></button></div>
 <div id="region-detail" aria-live="polite" hidden></div></section>
-<section id="journal" class="section journal"><div><div class="kicker"><span>05</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Запись появляется, когда меняются условия, а не когда кто-то открывает страницу. <a href="#origin-card">С чего всё началось ↗</a></p></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
+<section id="journal" class="section journal"><div><div class="kicker"><span>06</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Запись появляется, когда меняются условия, а не когда кто-то открывает страницу. <a href="#origin-card">С чего всё началось ↗</a></p></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
 <details id="about"><summary>Как устроен этот мир <span aria-hidden="true">+</span></summary>
 <div class="about-grid"><div><h3>Общие часы</h3><p>Возраст считается от одной даты UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Архив и таймлапс показывают прошедшее время. Они не меняют общие часы или прогресс.</p></div>
 <div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. При приближении подгружаются местные фрагменты рельефа MDIM 2.1; свет, цвет и модельные изменения переданы художественно. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>

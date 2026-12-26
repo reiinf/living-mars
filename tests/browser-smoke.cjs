@@ -12,10 +12,12 @@ for(const dir of ['src','assets'])for(const item of fs.readdirSync(path.join(roo
 }
 const oldSpec=fs.readFileSync(path.join(__dirname,'pre-hydrology-world.json'),'utf8');
 async function useV3Snapshot(ctx){await ctx.route('**/data/world.json*',r=>r.fulfill({status:200,contentType:'application/json',body:oldSpec}));}
+const waterSpec=fs.readFileSync(path.join(__dirname,'pre-atmosphere-world.json'),'utf8');
+async function useV4Snapshot(ctx){await ctx.route('**/data/world.json*',r=>r.fulfill({status:200,contentType:'application/json',body:waterSpec}));}
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
-// Exercise the actual shipped world (no fixture interception) on both sides of the migration.
+// Keep the full original water-column regression under its frozen specification.
 async function testV4(b,origin,url){
  const epoch=Date.parse('2026-12-25T17:18:24.945Z'),dayMs=86400000;
  for(const [width,height,age] of [[1440,900,20.25],[390,844,3.75],[320,760,.25]]){
@@ -25,6 +27,7 @@ async function testV4(b,origin,url){
    await ctx.addInitScript(ms=>{Date.now=()=>ms;},fixed);
    p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
    await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await useV4Snapshot(p);
    await p.goto(url);await p.waitForSelector('html[data-ready=true]');
    // An actually coloured, geolocated map, not just a label that changes when pressed.
    const globe=p.locator('#globe');await globe.scrollIntoViewIfNeeded();
@@ -65,6 +68,69 @@ async function testV4(b,origin,url){
    }else if(process.env.MARS_QA_DIR){await p.locator('#subsurface').screenshot({path:path.join(process.env.MARS_QA_DIR,'v4-passport-'+width+'.png')});}
    assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
    console.log(`PASS v4 ${width}×${height} (virtual day ${age}): heat-map pixels + same-coordinate probe; ice/readiness vs archive absence; keyboard, responsive and same-origin assets`);
+  }finally{await ctx.close();}
+ }
+}
+
+// Real release config, not fixtures: future times are injected only into this test context.
+async function testV5(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),dayMs=86400000;
+ for(const [width,height,age] of [[1440,900,60.25],[390,844,4.75],[320,760,3.75]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const page=await ctx.newPage(),errors=[],outside=[],active=age>=4;
+   await ctx.addInitScript(ms=>{Date.now=()=>ms;},epoch+age*dayMs);
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await page.goto(url);await page.waitForSelector('html[data-ready=true]');
+   const text=async id=>page.locator(id).innerText(),visible=async id=>page.locator(id).isVisible();
+   const overflow=async()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+   const number=s=>Number(s.replaceAll('−','-').replaceAll(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+   await page.locator('#atmosphere').scrollIntoViewIfNeeded();
+   const expected=await page.evaluate(async({when,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(when);return {P:s.pressure,O:s.oxygenMbar,share:s.oxygenPct,species:s.atmosphere?.diagnostics.species??null,chem:s.geochemistry?.sites[1]??null};},{when:epoch+age*dayMs,base:origin+'/living-mars'});
+   assert(Math.abs(number(await text('#air-total'))-expected.P)<.002,'global reference pressure');
+   assert(Math.abs(number(await text('#air-o2-partial'))-expected.O)<.0002,'O2 partial pressure');
+   assert(Math.abs(number(await text('#air-o2-percent'))-expected.share)<.002,'O2 molar %');
+   assert.equal(await visible('#air-fluxes'),active);assert.equal(await visible('#air-reservoirs'),active);
+   assert.equal(await visible('#chem-active'),active);assert.equal(await overflow(),false);
+   assert.equal(await page.locator('#atmosphere').getAttribute('data-record'),active?'species':'partial');
+   assert.equal(await page.locator('#chemistry').getAttribute('data-record'),active?'chemistry':'water');
+   const selected=page.locator('#hydro-sites button[data-region="1"]');await selected.focus();await page.keyboard.press('Enter');
+   assert.equal(await selected.getAttribute('aria-pressed'),'true');assert.match(await text('#hydro-name'),/Эллада/);
+   assert.match(await text('#chem-region'),/Эллада/i);
+   if(active){
+    const rows=await page.locator('#air-composition [role=row]').evaluateAll(rs=>rs.slice(1).map(r=>[r.querySelector('[role=rowheader]').innerText,...Array.from(r.querySelectorAll('[role=cell]'),c=>c.innerText)]));
+    const symbols={co2:'CO₂',n2:'N₂',ar:'Ar',o2:'O₂',co:'CO'};
+    assert.equal(rows.length,5,'five resolved gas species, no invented sixth species value');
+    for(const [key,symbol] of Object.entries(symbols)){const row=rows.find(r=>r[0].startsWith(symbol+' ·'));assert(row,symbol+' row present');const x=expected.species[key];
+      assert(Math.abs(number(row[1])-x.partialMbar)<=Math.max(1e-6,x.partialMbar*.000066),'displayed partial matches '+symbol);
+      assert(Math.abs(number(row[2].replace('%',''))-100*x.moleFraction)<=Math.max(1e-6,100*x.moleFraction*.000066),'displayed mole share matches '+symbol);
+    }
+    for(const id of ['#air-fluxes','#air-retention','#chemistry .chemistry-fold']){await page.locator(id+' summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator(id).evaluate(x=>x.open),true);}
+    assert((await page.locator('#air-flow-table').innerText()).includes('CO₂'));
+    assert((await page.locator('#chem-stocks').innerText()).length>40);
+    const chemRows=await page.locator('#chem-flows > div').evaluateAll(rs=>rs.map(r=>[r.querySelector('dt').innerText,r.querySelector('dd').innerText]));
+    const chemValue=(name)=>chemRows.find(r=>r[0]===name)?.[1];
+    assert(Math.abs(number(chemValue('Жидкая вода').split(' ')[0])-expected.chem.liquidKgM2)<=Math.max(1e-6,expected.chem.liquidKgM2*.000066));
+    assert.equal(chemValue('Кислотность pH'),'не оценена');
+    if(expected.chem.liquidKgM2===0){assert.equal(chemValue('Активность воды'),'нет раствора');assert.equal(chemValue('Соль на кг воды'),'нет раствора');}
+    assert.doesNotMatch(await text('#atmosphere'),/\b(?:NaN|undefined|Infinity)\b/);assert.doesNotMatch(await text('#chemistry'),/\b(?:NaN|undefined|Infinity)\b/);
+    assert.equal(await overflow(),false);
+    const mixture=await text('#air-composition'),chem=await text('#chem-flows');
+    if(process.env.MARS_QA_DIR){await page.locator('#atmosphere').screenshot({path:path.join(process.env.MARS_QA_DIR,'v5-synthetic-air-'+width+'.png')});await page.locator('#chemistry').screenshot({path:path.join(process.env.MARS_QA_DIR,'v5-synthetic-chem-'+width+'.png')});}
+    const d=page.locator('#archive-day');await d.fill('4');await d.press('Enter');
+    await page.waitForFunction(()=>document.querySelector('#mode-label').textContent==='АРХИВ');
+    assert.equal(await visible('#air-fluxes'),false);assert.equal(await visible('#air-reservoirs'),false);assert.equal(await visible('#chem-active'),false);
+    assert.notEqual(await text('#air-composition'),mixture,'new gas mixture cannot be displayed in archive preceding v5');
+    assert.equal(await page.locator('#air-flow-table').textContent(),'','future gas flows cleared from the document');
+    assert.equal(await page.locator('#chem-flows').textContent(),'','future chemistry cleared from the document');
+    await page.locator('#live').click();assert.equal(await text('#air-composition'),mixture);assert.equal(await text('#chem-flows'),chem);
+    assert.equal(await visible('#air-reservoirs'),true);
+   }else{
+    assert.equal(await page.locator('#air-flow-table').textContent(),'');assert.equal(await page.locator('#chem-flows').textContent(),'');
+   }
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS v5 ${width}×${height} (virtual day ${age}): pressure/oxygen vs model; atmosphere and chemistry, no future stock or flow after rewind, keyboard folds and region, no overflow/external network`);
   }finally{await ctx.close();}
  }
 }
@@ -224,6 +290,7 @@ async function testV4(b,origin,url){
  assert.equal(await pe.locator('#entries li').count(),1);await exhausted.close();
  console.log('PASS depleted reserves and journal rewind (legacy v3 scenario)');
  }
- await testV4(b,origin,url);
+ if(process.env.MARS_V5_ONLY!=='1')await testV4(b,origin,url);
+ await testV5(b,origin,url);
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

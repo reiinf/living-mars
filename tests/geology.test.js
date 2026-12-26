@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DAY,createWorld,SITES} from '../src/world.js';
 import {volcanicAtmosphere,volcanicLocalStep,ESCAPE_FRACTION} from '../src/geology.js';
-const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const source=JSON.parse(fs.readFileSync(new URL('./pre-atmosphere-world.json',import.meta.url)));
 const v3Spec=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 const previous=JSON.parse(fs.readFileSync(new URL('./pre-reservoir-world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
