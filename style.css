@@ -349,9 +349,13 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
    at the cursor, rather than changing the structure of the instrument. */
 .hydro-mode-label{color:#51634e;margin:4px 0!important}
 #hydro-early-summary{font-variant-numeric:tabular-nums;margin:5px 0!important}
-#subsurface:not([data-record="balance"]) .phase-bar{background:repeating-linear-gradient(135deg,#d9dfd4,#d9dfd4 5px,#e6e9df 5px,#e6e9df 9px)}
+#subsurface[data-record="profile"] .phase-bar{background:repeating-linear-gradient(135deg,#d9dfd4,#d9dfd4 5px,#e6e9df 5px,#e6e9df 9px)}
 #hydro-stock-intro{min-block-size:3.1em}
 #hydro-reason,#hydro-gates,.air-oxygen-reason,.air-balance-note{min-block-size:3em}
+#hydro-reason{min-block-size:calc(18px + 2lh)}
+#hydro-gates,#water-reason,#life-reason{min-block-size:3lh}
+@media(max-width:850px){#hydro-reason{min-block-size:calc(18px + 3lh)}}
+@media(max-width:470px){#hydro-early-summary{min-block-size:2lh}}
 #air-reserve-note{margin-top:5px}
 #chem-carriers dd{max-width:70%;font:12px/1.45 Arial,sans-serif}
 .chem-carrier-fold>summary,.journal-older>summary{cursor:pointer;font:600 12px/1.4 Arial,sans-serif;padding:9px 0}
@@ -380,7 +384,7 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 @media(max-width:720px){
  #air-oxygen-reason{min-block-size:3lh}
  #air-reserve-note{min-block-size:3lh}
- #hydro-reason{min-block-size:calc(18px + 2lh)}
+ #hydro-reason{min-block-size:calc(18px + 3lh)}
  #hydro-gates{min-block-size:4lh}
  #water-reason,#life-reason{min-block-size:4lh}
 }

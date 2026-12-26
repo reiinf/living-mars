@@ -29,7 +29,7 @@ async function missingGasFlows(page){
 }
 async function missingChemistry(page){
  const rows=await page.locator('#chem-flows>div').evaluateAll(nodes=>Object.fromEntries(nodes.map(r=>[r.querySelector('dt').textContent,r.querySelector('dd').textContent])));
- assert(Object.keys(rows).length>=12);assert.equal(rows['Активность воды'],'—');assert.equal(rows['Состояние жидкой фазы'],'—');
+ assert(Object.keys(rows).length>=12);assert.equal(rows['Активность воды'],'—');const early=await page.locator('#subsurface').getAttribute('data-record')==='initial'&&await page.locator('#chem-factors .chem-factor').first().getAttribute('data-result')==='absent';assert.equal(rows['Состояние жидкой фазы'],early?'нет раствора на старте':'—');
  assert(Object.entries(rows).filter(([k])=>k.includes('парциальное давление')).every(([,v])=>v==='—'),'no later local gas diagnostics');
 }
 async function testV4(b,origin,url){
@@ -178,7 +178,7 @@ async function testV5(b,origin,url,unified=false){
     await missingGasFlows(page);await missingChemistry(page);
     if(process.env.MARS_QA_DIR){const tag=age===null?'unified-live':'unified-synthetic';await page.locator('#atmosphere').screenshot({path:path.join(process.env.MARS_QA_DIR,tag+'-air-'+width+'.png')});await page.locator('#subsurface').screenshot({path:path.join(process.env.MARS_QA_DIR,tag+'-water-'+width+'.png')});}
     await page.locator('#origin').click();assert.equal(await page.locator('#atmosphere').getAttribute('data-record'),'partial');
-    assert.equal(await visible('#air-preview'),true);assert.equal(await visible('#hydro-preview'),true);assert.equal(await text('#preview-ice'),'—');assert.equal(await text('#preview-salt'),'—');assert.equal(await table.count(),7);
+    assert.equal(await visible('#air-preview'),true);assert.equal(await visible('#hydro-preview'),true);assert.equal(await text('#preview-ice'),'24 кг/м²');assert.equal(await text('#preview-salt'),'0,24 кг/м²');assert.equal(await table.count(),7);
     await page.locator('#live').click();assert.equal(await page.locator('#atmosphere').getAttribute('data-record'),'estimate');assert.equal(await visible('#hydro-preview'),true);
    }else{
     await missingGasFlows(page);await missingChemistry(page);
@@ -707,14 +707,31 @@ async function testContextMap(b,origin,url){
     }
     await flip();await state('off',false,false);assert.equal(await pixels(),real,'all observed RGBA restored pixel-exact');assert.deepEqual(await camera(),overview);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);assert.equal(await p.locator('#ctx-observed-trace').isVisible(),false);assert.equal(await p.locator('#ctx-art-badge').isVisible(),false);
     if(missing==='none'){
-     // Zoom/pan selected view, then toggle again. CTX source resolution/tiles
-     // and geographic center are undisturbed. No art at the separate fracture.
-     const ip=edge.impact.map(x=>x/1024),fp=[732.9751293/1024,797.7933678/1024];
-     await p.locator('#ctx-focus-impact').click();await settled(ip);await saveBaseline();const deepReal=await pixels(),deepCamera=await camera();
-     assert.equal(deepCamera.z,8);await toggle.click();await state('ready',true,true);assert.deepEqual(await camera(),deepCamera);assert((await pixelDiff()).changed>1000);
-     await view.focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(x=>+document.querySelector('#ctx-view').dataset.ctxCameraX>x,deepCamera.x);await settled();const moved=await camera();assert(moved.x>deepCamera.x&&moved.y===deepCamera.y&&moved.z===deepCamera.z);
+     // Start already at maximum zoom, exactly as with the reported cropping.
+     // The focus must fit the whole crater with or without the separate artwork.
+     const ip=edge.impact.map(x=>x/1024),fp=[732.9751293/1024,797.7933678/1024],impactButton=p.locator('#ctx-focus-impact'),plus=p.locator('#ctx-zoom-in');
+     const zoomToMax=async()=>{
+      for(let i=0;i<9;i++){
+       const z=(await camera()).z;
+       if(z===12.8)return;
+       await plus.click();await p.waitForFunction(old=>+document.querySelector('#ctx-view').dataset.ctxZoom>old,z);
+      }
+      assert.equal((await camera()).z,12.8);
+     };
+     const fitCrater=async()=>{
+      await impactButton.click();await p.waitForFunction(()=>+document.querySelector('#ctx-view').dataset.ctxViewportKm===18);await settled(ip);
+      const dims=await view.evaluate(c=>({span:+c.dataset.ctxViewportKm,w:c.clientWidth,h:c.clientHeight}));
+      assert.equal(dims.span,18,'a 12 km modeled crater has 3 km of map on each side');
+      const fit=Math.min(dims.w,dims.h),rim=fit*6/dims.span;
+      for(const size of [dims.w,dims.h])assert(size/2-rim>=fit/6-1e-8,'whole rim fits the short as well as long canvas dimension');
+     };
+     await zoomToMax();await fitCrater();await saveBaseline();const fitReal=await pixels(),fitCamera=await camera();
+     assert.equal(fitCamera.z,49.152/18);await toggle.click();await state('ready',true,true);assert.deepEqual(await camera(),fitCamera);assert((await pixelDiff()).changed>1000);
+     await zoomToMax();await fitCrater();await state('ready',true,true);assert.deepEqual(await camera(),fitCamera,'art on and off return the same whole-crater framing');
+     if(process.env.MARS_QA_DIR)await view.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-whole-crater-'+width+'.png')});
+     await view.focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(x=>+document.querySelector('#ctx-view').dataset.ctxCameraX>x,fitCamera.x);await settled();const moved=await camera();assert(moved.x>fitCamera.x&&moved.y===fitCamera.y&&moved.z===fitCamera.z);
      await toggle.click();await state('off',false,false);await saveBaseline();const movedReal=await pixels();await toggle.click();await state('ready',true,true);assert.deepEqual(await camera(),moved);assert((await pixelDiff()).changed>1000);await toggle.click();await state('off',false,false);assert.equal(await pixels(),movedReal);
-     await p.locator('#ctx-focus-impact').click();await settled(ip);assert.equal(await pixels(),deepReal,'same view, source geometry and sampling unchanged');
+     await fitCrater();assert.equal(await pixels(),fitReal,'same view, source geometry and sampling unchanged');
      await p.locator('#ctx-focus-fracture').click();await settled(fp);const fractureReal=await pixels(),beforeFracture=await camera();await toggle.click();await state('ready',true,false);assert.equal(await pixels(),fractureReal,'model cannot be pasted over a different, actual lineament');assert.deepEqual(await camera(),beforeFracture);assert.match(await p.locator('#ctx-observed-fissure').innerText(),/борозда/i);const observedBox=await p.locator('#ctx-observed-fissure i').boundingBox(),canvasBox=await view.boundingBox();assert(observedBox&&Math.abs(observedBox.x+observedBox.width/2-(canvasBox.x+canvasBox.width/2))<2&&Math.abs(observedBox.y+observedBox.height/2-(canvasBox.y+canvasBox.height/2))<2,'actual focus centered on independently traced visible axis');assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false,'original model point remains geographically outside this view');
      if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-real-fracture-'+width+'.png')});
      await flip();await state('off',false,false);
@@ -744,7 +761,7 @@ async function testScenarioAvailability(b,origin,url){
  const epoch=Date.parse('2026-12-25T17:18:24.945Z'),intro=Date.parse('2026-12-26T04:42:17Z'),v5=epoch+86400000,photo=Date.parse('2026-12-26T07:06:22.789Z');
  const introSec=(intro-epoch)/1000;
  function which(ms){return ms>=v5?'species':ms>=intro?'estimate':'partial';}
- for(const [width,height] of [[1440,900],[390,844],[320,760]]){
+ for(const [width,height] of [[1440,900],[1366,850],[390,844],[320,760]]){
   const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
   try{
    if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
@@ -759,13 +776,28 @@ async function testScenarioAvailability(b,origin,url){
     const expected=await p.evaluate(async({base,ms})=>{const [{createWorld},{openAtmosphere,diagnoseAtmosphere},spec]=await Promise.all([import(base+'/src/world.js'),import(base+'/src/atmosphere.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const x=createWorld(spec).sample(ms),a=x.atmosphere?.diagnostics.species??(x.geology?diagnoseAtmosphere(openAtmosphere(x.pressure,x.oxygenMbar,x.geology.gas)).species:null);return {P:x.pressure,O:x.oxygenMbar,a,living:x.living};},{base:origin+'/living-mars',ms});
     assert(Math.abs(decimal(s.P)-expected.P)<.00012);assert(Math.abs(decimal(s.o2)-expected.O)<.0001);assert.equal(expected.living,0);
     if(kind==='partial'){
-     assert.equal(s.rows.length,6);assert.match(s.rows[5][0],/Остальные газы/);assert(Math.abs(decimal(s.rows[5][1])-(expected.P-expected.O))<.001);for(const n of [0,1,2,4])assert.deepEqual(s.rows[n].slice(1),['—','—']);assert(s.rows.flat().every(x=>!x.includes('≈')));assert.equal(s.previewIce,'—');assert.equal(s.previewSalt,'—');assert.equal(s.previewP,'');
+     assert.equal(s.rows.length,6);assert.match(s.rows[5][0],/Остальные газы/);assert(Math.abs(decimal(s.rows[5][1])-(expected.P-expected.O))<.001);for(const n of [0,1,2,4])assert.deepEqual(s.rows[n].slice(1),['—','—']);assert(s.rows.flat().every(x=>!x.includes('≈')));assert.equal(s.previewIce,'24 кг/м²');assert.equal(s.previewSalt,'0,24 кг/м²');assert.equal(s.previewP,'');
     }else{
      assert.equal(s.rows.length,6);assert.deepEqual(s.rows[5].slice(1),['—','—']);const names={'CO₂':'co2','N₂':'n2',Ar:'ar','O₂':'o2',CO:'co'};
      for(const [name,partial,share] of s.rows.slice(0,5)){const key=names[name.split(' · ')[0]],x=expected.a[key];assert(x);const estimate=kind==='estimate'&&key!=='o2';assert.equal(partial.startsWith('≈'),estimate);assert.equal(share.startsWith('≈'),estimate);assert(Math.abs(decimal(partial)-x.partialMbar)<=Math.max(1e-6,x.partialMbar*.000066));assert(Math.abs(decimal(share)-100*x.moleFraction)<=Math.max(1e-6,100*x.moleFraction*.000066));}
      if(kind==='estimate'){assert.match(s.previewIce,/кг\/м²/);assert.match(s.previewSalt,/кг\/м²/);assert.match(s.previewP,/мбар/);assert.equal(s.airMode,'Состав газовой смеси');assert.match(await p.locator('#air-preview').innerText(),/ОЦЕНКА/);}
     }
-    if(kind!=='species'){await missingGasFlows(p);await missingChemistry(p);}
+    const water=await p.evaluate(()=>{const q=id=>document.getElementById(id);return {
+     phases:['ice','liquid','vapor'].map(x=>q('hydro-'+x).textContent),flow:[...q('hydro-flows').querySelectorAll('dd')].map(e=>e.textContent),
+     bar:document.querySelector('.phase-bar [data-phase=ice]').style.width,mode:q('subsurface').dataset.record,
+     description:q('hydro-reason').textContent,total:q('hydro-stock-intro').textContent,
+     gates:['gate-pressure','gate-warmth','gate-wet','gate-life-temp'].map(x=>q(x).dataset.pass),
+     source:q('rate-oxygen-source').textContent,escape:q('rate-oxygen-escape').textContent,cooling:q('rate-cooling').dataset.sign};});
+    assert.match(water.total,/24 кг\/м²/);assert.deepEqual(water.gates,['true','false','false','false']);assert.equal(water.source,'0');
+    assert.equal(water.phases[0],'24');assert.equal(water.phases[1],'0');
+    if(kind!=='species'){
+     assert.deepEqual(water.phases,['24','0','0']);assert.equal(water.mode,'initial');assert.equal(water.bar,'100%');
+     assert.match(water.description,/старт.*не замер/);assert(water.flow.every(x=>x==='—'));
+     assert.equal(water.escape,'—');assert.equal(water.cooling,'zero');await missingGasFlows(p);await missingChemistry(p);
+    }else{
+     assert.equal(water.mode,'balance');assert.notEqual(water.escape,'—');assert.equal(water.cooling,'neg');
+     assert.equal(water.phases[2]==='0',ms===v5,'vapour starts at 0, then calculated sublimation transfers ice');
+    }
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     return s;
    };
@@ -932,19 +964,27 @@ async function testContextDetail(b,origin,url){
    await p.locator('#ctx-scenario-toggle').click();await p.waitForFunction(()=>document.querySelector('#ctx-view').dataset.ctxScenarioStatus==='off');
    const scale=async r=>{const v=await p.locator('#ctx-scale').evaluate(e=>({distance:+e.dataset.km,line:e.querySelector('i').getBoundingClientRect().width}));assert(Math.abs(v.line*r.km-v.distance)<Math.max(.03,r.km*1.6));};await scale(overview);
    const markCenter=async(name,r)=>{const target=name==='impact'?[265.728549059364/1024,327.16688659496504/1024]:[732.9751293/1024,797.7933678/1024];assert(Math.abs(r.x-target[0])<1e-8&&Math.abs(r.y-target[1])<1e-8,'scene coordinate remains precisely centered when focused');};
-   await p.locator('#ctx-focus-impact').click();let focused=await awaitTile({z:8,tier:missing?'12m':'6m',status:missing?'partial':'ready',target:6,coverage:missing?0:1,available:1});await markCenter('impact',focused);await scale(focused);
+   const fitZoom=spanKm/18,detailZoom=fitZoom*1.35**4;
+   const focusImpactDetail=async()=>{
+    await p.locator('#ctx-focus-impact').click();await markCenter('impact',await awaitTile({z:fitZoom}));
+    // Impact focus frames the crater; manual zoom still exercises native tiles.
+    for(let i=0;i<4;i++)await p.locator('#ctx-zoom-in').click();
+    const focused=await awaitTile({z:detailZoom,tier:missing?'12m':'6m',status:missing?'partial':'ready',target:6,coverage:missing?0:1,available:1});await markCenter('impact',focused);await scale(focused);
+    return focused;
+   };
+   let focused=await focusImpactDetail();
    assert(requested.some(u=>u.startsWith('detail/6/')));assert(requested.filter(u=>u.startsWith('detail/6/')).every(u=>native.includes(u.split('/').at(-1).replace('.webp',''))),'no requests outside available native windows');
    assert(new Set(requested.filter(u=>u.startsWith('detail/6/'))).size<=4,'only visible native impact neighbors requested');
    assert.match(await p.locator('#ctx-resolution').innerText(),missing?/12 м\/пиксель/:/6 м\/пиксель/);if(missing){assert.match(await p.locator('#ctx-detail-status').innerText(),/0%/);assert.notEqual(focused.reason,'ready');}
    else{
     const firstPixel=await view.evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let nonzero=0;for(let i=3;i<a.length;i+=4)if(a[i]===255)nonzero++;return nonzero/(a.length/4);});assert(firstPixel>.99,'source has no blank geometric holes');
     if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-native-impact-'+width+'.png')});
-    await p.locator('#ctx-focus-fracture').click();let other=await awaitTile({z:8,tier:'mixed',status:'partial',target:6});assert(other.coverage>0&&other.coverage<1,'real observed trace crosses the native coverage boundary');await markCenter('fracture',other);await scale(other);assert(requested.some(u=>/detail\/6\/[45]-[56]\.webp/.test(u)));
+    await p.locator('#ctx-focus-fracture').click();let other=await awaitTile({z:detailZoom,tier:'mixed',status:'partial',target:6});assert(other.coverage>0&&other.coverage<1,'real observed trace crosses the native coverage boundary');await markCenter('fracture',other);await scale(other);assert(requested.some(u=>/detail\/6\/[45]-[56]\.webp/.test(u)));
     // Reset and use the actual plus controls at the map centre. The requested
     // 6m level is not available here, and actual 12m fallback must stay visible.
     await p.locator('#ctx-reset').click();await awaitTile({z:1,tier:'48m',status:'ready',target:48});
     for(let i=0;i<7;i++)await p.locator('#ctx-zoom-in').click();const outsideNative=await awaitTile({z:1.35**7,tier:'12m',status:'partial',target:6,coverage:0,available:0});assert.equal(outsideNative.reason,'coverage-limit');assert.match(await p.locator('#ctx-resolution').innerText(),/12 м\/пиксель/);assert.match(await p.locator('#ctx-detail-status').innerText(),/0%/);await scale(outsideNative);
-    await p.locator('#ctx-focus-impact').click();focused=await awaitTile({z:1.35**7,tier:'6m',status:'ready',target:6,coverage:1,available:1});await markCenter('impact',focused);
+    focused=await focusImpactDetail();
     // Only actual pointer interactions can move the camera; the marker shifts
     // by the pan in CSS pixels, preserving source and scale while dragged.
     await view.scrollIntoViewIfNeeded();const box=await view.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};const dx=Math.min(45,box.width*.12);

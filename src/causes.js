@@ -1,4 +1,5 @@
 // Presentation of the exact current step returned by world.sample(). No simulation here.
+import {startingGates} from './water-basis.js';
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 export function signed(value,digits=4){
  if(!Number.isFinite(value))return '—';
@@ -9,12 +10,12 @@ export function signed(value,digits=4){
  if(abs<small)return (value<0?'−':'+')+'<'+fmt(small,digits);
  return (value<0?'−':'+')+fmt(abs,digits);
 }
-export function causeView(s,region,root=document){
+export function causeView(s,region,root=document,initial=null){
  const $=id=>root.getElementById(id),set=(id,text)=>{$(id).textContent=text;};
  const rate=(id,x,digits=4)=>{
    set(id,signed(x,digits));$(id).dataset.sign=!Number.isFinite(x)?'unknown':x>0?'pos':x<0?'neg':'zero';
  };
- const gate=(id,pass)=>{const label=pass==null?'Не оценено':pass?'Подтверждено моделью':'Не подтверждено моделью';$(id).dataset.pass=pass==null?'unknown':String(pass);$(id).title=label;$(id).setAttribute('aria-label',$(id).textContent+': '+label);};
+ const gate=(id,pass,origin)=>{const label=origin??(pass==null?'Не оценено':pass?'Подтверждено моделью':'Не подтверждено моделью');$(id).dataset.pass=pass==null?'unknown':String(pass);$(id).title=label;$(id).setAttribute('aria-label',$(id).textContent+': '+label);};
  const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',resolved=d.engine==='climate-v5',waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
  set('rule-tag',resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
  const origin=$('origin-card');origin.hidden=!s.geology;
@@ -37,18 +38,18 @@ export function causeView(s,region,root=document){
  rate('rate-pressure-escape',deep?-d.pressureEscape:undefined);
  $('greenhouse-label').textContent='Удержание тепла атмосферой';
  rate('rate-temp',d.temperature);rate('rate-heat',d.heat);rate('rate-greenhouse',d.greenhouse);rate('rate-cooling',d.cooling);
- rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',legacy?undefined:d.oxygenSource,7);rate('rate-oxygen-sink',legacy?undefined:-(d.oxygenSink-(d.oxygenEscape??0)),7);
+ rate('rate-oxygen',d.oxygenMbar,7);rate('rate-oxygen-source',d.oxygenSource,7);rate('rate-oxygen-sink',legacy?undefined:-(d.oxygenSink-(d.oxygenEscape??0)),7);
  rate('rate-oxygen-escape',deep?-d.oxygenEscape:undefined,7);rate('rate-oxygen-share',d.oxygenPct,6);
  rate('rate-oxygen-mixing',resolved?d.oxygenMixingDelta:undefined,7);
  if(legacy||resolved){
-   set('pressure-reason',s.geology?.gas===0?'Запас в недрах исчерпан; нового газа оттуда нет.':'В ранней главе давление росло только от дегазации. При раздельном учёте из притока вычитаются связывание грунтом и утечка в космос.');
-   set('oxygen-reason','В ранней главе O₂ разбавлялся газом из недр. Со сменой расчёта грунт и утечка учитываются раздельно. Дата отмечает начало учёта, а не самих процессов.');
+   set('pressure-reason',s.geology?.gas===0?'Запас в недрах исчерпан; нового газа оттуда нет.':'Глава I прибавляла только газ из недр. Связывание и утечка не входили в её баланс. Дата первого числа — начало учёта, а не событие на планете.');
+   set('oxygen-reason','O₂ задан с начала. В главе I его парциальное давление сохранялось, а доля падала от разбавления. Отдельные потери появились в расчёте, не обязательно на самой планете.');
  }else{
    set('pressure-reason',deep?(s.geology.gas===0?'Очаг исчерпан: выход газа равен нулю.':'Выход газа зависит от остатка в недрах и ослабевает при приближении к 198 мбар.')+' Грунт связывает O₂; в космос уходит 0,045% атмосферы за сутки.':'Выход газа повышает давление; окисление грунта удаляет часть газа из атмосферы. Приток ослабевает с приближением к 198 мбар.');
    set('oxygen-reason',waterModel?'Источника O₂ нет. Грунт связывает кислород, часть уходит вместе с атмосферой. Водяной пар местной колонки сюда не суммируется.':(d.oxygenSource>0?'Модель влажного живого покрова преобразует часть других газов в O₂.':'Нет активного влажного живого покрова: биологический источник равен нулю.')+' Грунт связывает часть кислорода.'+(deep?' Часть O₂ также уходит вместе с атмосферой.':''));
  }
  set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля от общего давления: '+fmt(s.oxygenPct,5)+'%.');
- set('oxygen-formula-text',(legacy||resolved)?'Здесь показано изменение парциального давления. Массу связанного и унесённого O₂ можно узнать только там, где есть раздельный учёт масс.':waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':
+ set('oxygen-formula-text',(legacy||resolved)?'Фототрофы не добавляют O₂ в этом расчёте: источник равен нулю. Прочерк у потерь означает, что отдельного расчёта не было.':waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':
  '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
 
  $('flow-water').dataset.active=String(s.wet>0||d.waterPp>0);$('flow-life').dataset.active=String(s.living>0||d.lifePp>0);$('flow-oxygen').dataset.active=String(d.oxygenSource>0);
@@ -58,14 +59,20 @@ export function causeView(s,region,root=document){
  // or a replicator; their historical values remain in the explanation below.
  const ids=['gate-pressure','gate-warmth','gate-wet','gate-life-temp'];
  const fields=['Запас H₂O','Жидкая фаза','Жидкая среда','Воспроизводящаяся линия'];
- const checks=col?[col.ice+col.liquid+col.vapor>0,col.readiness.waterPresent,col.readiness.waterPresent,col.readiness.replicatorObserved]:[null,null,null,null];
- for(let i=0;i<ids.length;i++){set(ids[i],fields[i]);gate(ids[i],checks[i]);}
+ const checks=col?[col.ice+col.liquid+col.vapor>0,col.readiness.waterPresent,col.readiness.waterPresent,col.readiness.replicatorObserved]:startingGates(initial,s.sites[region]);
+ const why=!col&&initial?['Исходный запас H₂O задан сценарием','На старте жидкость не задана; это не измерение на дату','На старте жидкая среда не задана; это не измерение на дату','Признаков самовоспроизведения нет']:null;
+ for(let i=0;i<ids.length;i++){set(ids[i],fields[i]);gate(ids[i],checks[i],checks[i]!=null?why?.[i]:null);}
  rate('rate-water',r.waterPp);rate('rate-water-gain',r.waterGainPp);rate('rate-water-loss',-r.waterLossPp);
  rate('rate-life',r.lifePp);rate('rate-seed',r.seedPp);rate('rate-population',r.growthPp);rate('rate-life-loss',-r.lossPp);
  if(col){
    set('water-reason','Здесь считается открытая вода колонки, не весь лёд или раствор в порах. '+col.diagnostics.reason);
    set('life-reason',(col.readiness.waterPresent?'Есть жидкая фаза, но это не доказательство жизни. ':'Жидкой фазы выше порога учёта сейчас нет. ')+
      'Условия для метаболизма и воспроизводства ещё не рассчитаны. Модель не создаёт организм, когда появляется вода.');
+   return;
+ }
+ if(initial&&s.sites[region].water===0&&s.sites[region].life===0){
+   set('water-reason','Исходный запас: '+initial.ice+' кг/м² льда. Жидкость и пар на старте равны нулю. Эта глава считала влажную площадь, не массы фаз по дням.');
+   set('life-reason','Живой покров равен нулю. Ни жидкая среда на старте, ни воспроизводящаяся линия не подтверждены. Один запас льда не означает, что появилась жизнь.');
    return;
  }
  const waterBlocks=[];if(d.pressureAfter<=12)waterBlocks.push('атмосфера слишком разрежена');if(r.localTemp<=-26)waterBlocks.push('район слишком холодный');

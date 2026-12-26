@@ -34,6 +34,15 @@ export function clampCamera(camera){
  const z=Number.isFinite(camera?.zoom)?clamp(camera.zoom,1,CONTEXT_MAX_ZOOM):1,half=.5/z;
  return {zoom:z,x:clamp(Number.isFinite(camera?.x)?camera.x:.5,half,1-half),y:clamp(Number.isFinite(camera?.y)?camera.y:.5,half,1-half)};
 }
+export function contextFocusCamera(camera,point){
+ const p=point&&contextPosition(point);
+ if(!p)return null;
+ // At the impact, show the full modeled rim and a quarter-diameter margin
+ // on every side. The square view uses the shorter canvas dimension, so
+ // this framing works unchanged for a wide desktop or a narrow phone.
+ const zoom=point.id===IMPACT_SITE.id?CONTEXT_WIDTH_KM/(IMPACT_SITE.diameterKm*1.5):Math.max(camera.zoom,8);
+ return clampCamera({...p,zoom});
+}
 export function contextViewport(camera,width,height){
  const c=clampCamera(camera);
  if(![width,height].every(x=>Number.isFinite(x)&&x>0))return null;
@@ -398,6 +407,6 @@ export function makeContextViewer({canvas,baseImage,scenarioOnOpen=false,onView=
   setScenario(on){return opened&&!!ctx&&baseReady?scenario.setEnabled(on):false;},
   zoom(step){return zoom(Math.pow(1.35,step));},
   reset(){return change({zoom:1,x:.5,y:.5});},
-  focus(point){const p=contextPosition(point);return !!p&&change({zoom:Math.max(camera.zoom,8),x:p.x,y:p.y});}
+  focus(point){const next=contextFocusCamera(camera,point);return !!next&&change(next);}
  };
 }
