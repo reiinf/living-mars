@@ -377,7 +377,7 @@ function renderHydrology(s,v){
  const scenario=scenarioPreview(s,v),preview=scenario?.columns[site.id];$('hydro-preview').hidden=!preview;
  put('preview-ice',preview?withUnit(preview.iceKgM2,'кг/м²'):'—');
  put('preview-salt',preview?withUnit(preview.saltKgM2,'кг/м²'):'—');
- put('preview-local-pressure',preview?'Оценка давления у поверхности сейчас: '+withUnit(nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],scenario.meanMolarMass),'мбар')+'. Учтены общепланетарное давление, оценка состава газов, температура и высота этой точки MOLA.':'');
+ put('preview-local-pressure',preview?'Оценка давления у поверхности в выбранный момент: '+withUnit(nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],scenario.meanMolarMass),'мбар')+'. Учтены общепланетарное давление, оценка состава газов, температура и высота этой точки MOLA.':'');
  renderChemistry(s,v,i);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
@@ -535,7 +535,7 @@ function installTimeline(){
   const control=key=>$(prefix+'-'+key),input=control('day');
   for(const key of ['play','speed','day'])control(key).disabled=false;
   control('now').onclick=()=>update(now=>timeline.live(now));
-  control('range').oninput=e=>update(now=>timeline.seek(world.epoch+Number(e.target.value)*1000,now));
+  control('range').oninput=e=>update(now=>timeline.seekSeconds(Number(e.target.value),Number(e.target.max),now));
   control('prev').onclick=()=>update((now,p)=>timeline.stepDay(-1,now,p));
   control('next').onclick=()=>update((now,p)=>timeline.stepDay(1,now,p));
   control('play').onclick=()=>update((now,p)=>{if(timeline.view(now,p).playing)timeline.pause(now,p);else timeline.play(now,p);});

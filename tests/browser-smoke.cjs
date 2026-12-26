@@ -101,7 +101,7 @@ async function testDockActual(b,origin,url){
 // Test old staggered forecast under the frozen fixture AND the current unified schedule.
 // Future times are injected only into the explicit virtual browser contexts.
 async function testV5(b,origin,url,unified=false){
- const epoch=Date.parse('2026-12-25T17:18:24.945Z'),dayMs=86400000;
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),intro=Date.parse('2026-12-26T04:42:17Z'),dayMs=86400000;
  const cases=unified?[[1440,900,60.25],[390,844,1.75],[320,760,.47],[1440,900,null]]:[[1440,900,60.25],[390,844,4.75],[320,760,3.75]];
  for(const [width,height,age] of cases){
   const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
@@ -112,20 +112,20 @@ async function testV5(b,origin,url,unified=false){
    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
    if(!unified)await useStaggeredV5Snapshot(page);
    await page.goto(url);await page.waitForSelector('html[data-ready=true]');
-   const when=await page.evaluate(()=>Date.now()),active=(when-epoch)/dayMs>=start,estimate=unified&&!active;
+   const when=await page.evaluate(()=>Date.now()),active=(when-epoch)/dayMs>=start,estimate=unified&&!active&&when>=intro;
    if(age===null)assert(Math.abs(when-Date.now())<10000,'this live test does not mock time');
    const text=async id=>page.locator(id).innerText(),visible=async id=>page.locator(id).isVisible();
    const overflow=async()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
    const number=s=>Number(s.replaceAll('−','-').replaceAll(/[\s\u00a0\u202f]/g,'').replace(',','.'));
    await page.locator('#atmosphere').scrollIntoViewIfNeeded();
-   const expected=await page.evaluate(async({when,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(when);return {P:s.pressure,O:s.oxygenMbar,share:s.oxygenPct,species:s.atmosphere?.diagnostics.species??null,chem:s.geochemistry?.sites[1]??null};},{when,base:origin+'/living-mars'});
+   const expected=await page.evaluate(async({when,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(when);return {P:s.pressure,O:s.oxygenMbar,share:s.oxygenPct,species:s.atmosphere?.diagnostics.species??null,chem:s.geochemistry?.sites[1]??null,hasWater:Boolean(s.hydrology)};},{when,base:origin+'/living-mars'});
    assert(Math.abs(number(await text('#air-total'))-expected.P)<.002,'global reference pressure');
    assert(Math.abs(number(await text('#air-o2-partial'))-expected.O)<.0002,'O2 partial pressure');
    assert(Math.abs(number(await text('#air-o2-percent'))-expected.share)<.002,'O2 molar %');
    assert.equal(await visible('#air-fluxes'),active);assert.equal(await visible('#air-reservoirs'),active);
    assert.equal(await visible('#chem-active'),active);assert.equal(await overflow(),false);
    assert.equal(await page.locator('#atmosphere').getAttribute('data-record'),active?'species':estimate?'estimate':'partial');
-   assert.equal(await page.locator('#chemistry').getAttribute('data-record'),active?'chemistry':estimate?'profile':'water');
+   assert.equal(await page.locator('#chemistry').getAttribute('data-record'),active?'chemistry':expected.hasWater?'water':'profile');
    assert.equal(await visible('#air-preview'),estimate);assert.equal(await visible('#hydro-preview'),estimate);
    const selected=page.locator('#hydro-sites button[data-region="1"]');await selected.focus();await page.keyboard.press('Enter');
    assert.equal(await selected.getAttribute('aria-pressed'),'true');assert.match(await text('#hydro-name'),/Эллада/);
@@ -671,9 +671,73 @@ async function testContextMap(b,origin,url){
  }
 }
 
+// Availability belongs to the selected historical instant, not view mode.
+// This date is the documented commit-time introduction of the scenario
+// estimate, not the physical opening of V or a claimed exact deploy instant.
+async function testScenarioAvailability(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),intro=Date.parse('2026-12-26T04:42:17Z'),v5=epoch+86400000,photo=Date.parse('2026-12-26T07:06:22.789Z');
+ const introSec=(intro-epoch)/1000;
+ function which(ms){return ms>=v5?'species':ms>=intro?'estimate':'partial';}
+ for(const [width,height] of [[1440,900],[390,844],[320,760]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
+   await ctx.addInitScript(ms=>{window.qaWallClock=ms;Date.now=()=>window.qaWallClock;},intro-1);
+   const p=await ctx.newPage(),errors=[],outside=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+   const raw=()=>p.evaluate(()=>{const q=id=>document.getElementById(id),txt=id=>q(id).textContent,rows=[...q('air-composition').querySelectorAll('[role=row]')].slice(1).map(r=>[r.querySelector('[role=rowheader]').textContent,...[...r.querySelectorAll('[role=cell]')].map(e=>e.textContent)]);return {mode:txt('mode-label'),rec:q('atmosphere').dataset.record,airMode:txt('air-mode'),rows,P:txt('air-total'),o2:txt('air-o2-partial'),totalTemp:txt('temperature'),time:txt('archive-time'),airPreview:!q('air-preview').hidden,hydroPreview:!q('hydro-preview').hidden,previewIce:txt('preview-ice'),previewSalt:txt('preview-salt'),previewP:txt('preview-local-pressure'),hydroBalance:!q('hydro-observed').hidden,chemistry:!q('chem-active').hidden,airFlux:!q('air-fluxes').hidden,airReservoir:!q('air-reservoirs').hidden,ledger:txt('air-flow-table'),chemFlows:txt('chem-flows'),notes:txt('entries'),pressure:txt('pressure'),heat:txt('heat-reserve'),gas:txt('gas-reserve'),range:q('archive-range').value,max:q('archive-range').max,dock:q('dock-range').value,ms:Number(q('globe').dataset.solarInstant)};});
+   const invariant=s=>({rec:s.rec,airMode:s.airMode,rows:s.rows,P:s.P,o2:s.o2,totalTemp:s.totalTemp,airPreview:s.airPreview,hydroPreview:s.hydroPreview,previewIce:s.previewIce,previewSalt:s.previewSalt,previewP:s.previewP,hydroBalance:s.hydroBalance,chemistry:s.chemistry,airFlux:s.airFlux,airReservoir:s.airReservoir,ledger:s.ledger,chemFlows:s.chemFlows,notes:s.notes,pressure:s.pressure,heat:s.heat,gas:s.gas});
+   const decimal=s=>Number(s.replaceAll('≈','').replaceAll('%','').replaceAll('−','-').replaceAll(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+   const check=async(ms,mode)=>{
+    const s=await raw(),kind=which(ms);assert.equal(s.mode,mode);assert.equal(s.rec,kind);assert.equal(s.airPreview,kind==='estimate');assert.equal(s.hydroPreview,kind==='estimate');assert.equal(s.airFlux,kind==='species');assert.equal(s.airReservoir,kind==='species');assert.equal(s.hydroBalance,kind==='species');assert.equal(s.chemistry,kind==='species');assert.equal(s.range,s.dock,'both timeline controls share selected cursor');
+    const expected=await p.evaluate(async({base,ms})=>{const [{createWorld},{openAtmosphere,diagnoseAtmosphere},spec]=await Promise.all([import(base+'/src/world.js'),import(base+'/src/atmosphere.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const x=createWorld(spec).sample(ms),a=x.atmosphere?.diagnostics.species??(x.geology?diagnoseAtmosphere(openAtmosphere(x.pressure,x.oxygenMbar,x.geology.gas)).species:null);return {P:x.pressure,O:x.oxygenMbar,a,living:x.living};},{base:origin+'/living-mars',ms});
+    assert(Math.abs(decimal(s.P)-expected.P)<.00012);assert(Math.abs(decimal(s.o2)-expected.O)<.0001);assert.equal(expected.living,0);
+    if(kind==='partial'){
+     assert.equal(s.rows.length,2);assert.match(s.rows[1][0],/Остальные газы/);assert(s.rows.flat().every(x=>!x.includes('≈')));assert.equal(s.previewIce,'—');assert.equal(s.previewSalt,'—');assert.equal(s.previewP,'');
+    }else{
+     assert.equal(s.rows.length,5);const names={'CO₂':'co2','N₂':'n2',Ar:'ar','O₂':'o2',CO:'co'};
+     for(const [name,partial,share] of s.rows){const key=names[name.split(' · ')[0]],x=expected.a[key];assert(x);const estimate=kind==='estimate'&&key!=='o2';assert.equal(partial.startsWith('≈'),estimate);assert.equal(share.startsWith('≈'),estimate);assert(Math.abs(decimal(partial)-x.partialMbar)<=Math.max(1e-6,x.partialMbar*.000066));assert(Math.abs(decimal(share)-100*x.moleFraction)<=Math.max(1e-6,100*x.moleFraction*.000066));}
+     if(kind==='estimate'){assert.match(s.previewIce,/кг\/м²/);assert.match(s.previewSalt,/кг\/м²/);assert.match(s.previewP,/мбар/);assert.match(s.airMode,/оценка/i);}
+    }
+    if(kind!=='species'){assert.equal(s.ledger,'');assert.equal(s.chemFlows,'');}
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    return s;
+   };
+   // This is the exact current-vs-End corner: the slider is second-based but
+   // both dates here differ by only 1 ms around the introduction and V boundary.
+   const restoreNow=async ms=>{await p.evaluate(ms=>{qaWallClock=ms;},ms);await p.locator('#archive-now').evaluate(e=>e.click());return check(ms,'СЕЙЧАС');};
+   const seekSec=async(prefix,value)=>{await p.locator('#'+prefix+'-range').evaluate((e,value)=>{e.value=String(value);e.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+   const endAt=async(prefix,ms,live)=>{const max=Number(await p.locator('#'+prefix+'-range').getAttribute('max'));await seekSec(prefix,max);const s=await check(ms,'АРХИВ');assert.deepEqual(invariant(s),invariant(live),'same selected millisecond must show identical observations independent of mode');return s;};
+   for(const ms of [intro-1,intro,intro+1,v5-1,v5,v5+1]){
+    // Enter archive first so Now remains a real enabled control at every step.
+    await seekSec('archive',0);const live=await restoreNow(ms);await endAt('archive',ms,live);
+   }
+   await seekSec('archive',0);const live=await restoreNow(photo);await endAt('archive',photo,live);
+   await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
+   await p.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,photo); // exact endpoint in a real rendered frame
+   await p.locator('#archive-now').click();assert.deepEqual(invariant(await check(photo,'СЕЙЧАС')),invariant(live));
+   await p.locator('#archive-range').press('Home');await check(epoch,'АРХИВ');
+   await p.locator('#archive-range').press('End');const fullEnd=await check(photo,'АРХИВ');assert.deepEqual(invariant(fullEnd),invariant(live));
+   await p.waitForFunction(ms=>Number(document.querySelector('#globe').dataset.solarInstant)===ms,photo);
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   await p.locator('#atmosphere').scrollIntoViewIfNeeded();await p.waitForFunction(()=>!document.querySelector('#archive-dock').hidden);
+   await seekSec('dock',Math.floor(introSec));await check(epoch+Math.floor(introSec)*1000,'АРХИВ');
+   await seekSec('dock',Math.ceil(introSec));await check(epoch+Math.ceil(introSec)*1000,'АРХИВ');
+   await p.locator('#dock-now').click();assert.deepEqual(invariant(await check(photo,'СЕЙЧАС')),invariant(live));await endAt('dock',photo,live);
+   await seekSec('dock',Math.floor(introSec)-5);await check(epoch+(Math.floor(introSec)-5)*1000,'АРХИВ');
+   await p.locator('#dock-play').click();await p.waitForFunction(()=>document.querySelector('#atmosphere').dataset.record==='estimate'&&document.querySelector('#mode-label').textContent==='АРХИВ');
+   await p.locator('#dock-play').click();const pause=await p.locator('#dock-range').inputValue();await p.waitForTimeout(300);assert.equal(await p.locator('#dock-range').inputValue(),pause,'paused playback does not spring to current time');assert.equal(await p.locator('#atmosphere').getAttribute('data-record'),'estimate');
+   await p.locator('#dock-now').click();assert.deepEqual(invariant(await check(photo,'СЕЙЧАС')),invariant(live));assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS availability ${width}×${height}: exact introduction and V5 boundary ±1ms, same endpoint vs Now (air and H2O), interior historical scrub/fullscreen/sticky/playback, no mutation or future leakage`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
  if(process.env.MARS_ENERGY_ONLY==='1'){await testEnergyDiagnostic(b,origin,url);return;}
+ if(process.env.MARS_AVAILABILITY_ONLY==='1'){await testScenarioAvailability(b,origin,url);return;}
+ if(process.env.MARS_OBSERVATION_REGRESSION_ONLY==='1'){await testV5(b,origin,url);await testV5(b,origin,url,true);return;}
  if(process.env.MARS_FINE_ONLY==='1'){await testFineDetail(b,origin,url);return;}
  if(process.env.MARS_CTX_ONLY==='1'){await testContextMap(b,origin,url);return;}
  if(process.env.MARS_QUALITY_ONLY==='1'){await testSettlingRace(b,origin,url);return;}
@@ -686,7 +750,7 @@ async function testContextMap(b,origin,url){
  if(process.env.MARS_IMMERSIVE_ONLY==='1')return;
  await testImpact(b,origin,url);
  if(process.env.MARS_IMPACT_ONLY==='1')return;
- if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);}
+ if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);await testScenarioAvailability(b,origin,url);}
  if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];

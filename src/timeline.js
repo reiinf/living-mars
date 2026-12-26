@@ -23,6 +23,13 @@ export function createTimeline(epoch){
    lastDay:Math.floor(total/DAY),progress:total?age/total:0};
  }
  function seek(ms,now){playing=false;mode='archive';selected=clamp(Number.isFinite(ms)?ms:epoch,epoch,actual(now));}
+ // The range's interior is displayed in whole seconds, but its right endpoint
+ // means the current instant, not the preceding truncated whole second.
+ // Use its displayed maximum even if time ticked since the range was painted.
+ function seekSeconds(seconds,displayedMax,now){
+  const atEnd=Number.isFinite(seconds)&&Number.isFinite(displayedMax)&&displayedMax>0&&seconds>=displayedMax;
+  seek(atEnd?actual(now):epoch+seconds*1000,now);
+ }
  function live(now){playing=false;mode='live';selected=actual(now);}
  function play(now,perf){
   advance(now,perf);const end=actual(now);if(end<=epoch)return;
@@ -37,5 +44,5 @@ export function createTimeline(epoch){
   seek(epoch+d*DAY,now);
  }
  function jumpDay(day,now){if(!Number.isFinite(day))return;seek(epoch+Math.trunc(day)*DAY,now);}
- return {view,seek,live,play,pause,setSpeed,stepDay,jumpDay};
+ return {view,seek,seekSeconds,live,play,pause,setSpeed,stepDay,jumpDay};
 }

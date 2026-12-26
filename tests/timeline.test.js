@@ -19,6 +19,19 @@ test('daily snapshots, prev/next and arbitrary scrub are bounded by elapsed worl
  t.jumpDay(22,now);assert.equal(t.view(now).ms,now);
  t.stepDay(-1,now,0);assert.equal(t.view(now).ms,epoch+DAY*21);
 });
+test('seconds slider right edge and Now select the exact same instant, including a stale displayed maximum',()=>{
+ const t=createTimeline(epoch),now=Date.parse('2026-12-26T04:42:17.000Z');
+ const displayedMax=Math.floor((now-epoch)/1000);
+ assert.notEqual(epoch+displayedMax*1000,now);
+ t.seekSeconds(displayedMax,displayedMax,now);assert.equal(t.view(now).ms,now);assert.equal(t.view(now).mode,'archive');
+ const world=createWorld(JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)))),sample=world.sample(t.view(now).ms);
+ t.live(now);assert.deepEqual(world.sample(t.view(now).ms),sample);
+ t.seekSeconds(displayedMax,displayedMax,now+1500);assert.equal(t.view(now+1500).ms,now+1500);
+ t.seekSeconds(displayedMax-1,displayedMax,now);assert.equal(t.view(now).ms,epoch+(displayedMax-1)*1000);
+ t.seekSeconds(0,displayedMax,now);assert.equal(t.view(now).ms,epoch);
+ t.seekSeconds(-100,displayedMax,now);assert.equal(t.view(now).ms,epoch);
+ t.seekSeconds(displayedMax+100,displayedMax,now);assert.equal(t.view(now).ms,now);
+});
 test('timelapse starts at genesis, pauses, changes playback speed and returns to live',()=>{
  const t=createTimeline(epoch),now=epoch+DAY*21;
  t.play(now,0);assert.equal(t.view(now,0).ms,epoch);assert(t.view(now,0).playing);

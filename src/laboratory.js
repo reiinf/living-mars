@@ -3,11 +3,13 @@
 import {SITES} from './world.js';
 import {openAtmosphere,diagnoseAtmosphere} from './atmosphere.js';
 import {HYDROLOGY_SITES} from './hydrology.js';
-// An explicit scenario card applies only to the actual live opening day.
-// The archive is a different product: it describes records the old engine
-// really computed, so even these read-only starting assumptions are absent there.
+// First published informational estimate: 0.7.1 commit 2fd2f5a46907e80d2f858d33836e871ef17a277f
+// (GitHub commit timestamp, not an asserted GitHub Pages deployment instant).
+// This is an observation-availability boundary, not a physical chapter change.
+// The same selected moment has the same knowledge in live, archive and playback.
+export const ESTIMATE_AVAILABLE_FROM=Date.parse('2026-12-26T04:42:17Z');
 export function scenarioPreview(s,v){
- if(v.mode!=='live'||s.day!==0||s.daily.engine!=='climate-v1'||!s.geology||s.atmosphere||s.hydrology)return null;
+ if(!Number.isFinite(v?.ms)||v.ms<ESTIMATE_AVAILABLE_FROM||s.day!==0||s.daily.engine!=='climate-v1'||!s.geology||s.atmosphere||s.hydrology)return null;
  const {species,meanMolarMass}=diagnoseAtmosphere(openAtmosphere(s.pressure,s.oxygenMbar,s.geology.gas));
  return {species,meanMolarMass,columns:HYDROLOGY_SITES};
 }
@@ -73,7 +75,7 @@ export function renderAtmosphere(s,v){
   {id:'o2',name:'O₂ · Кислород',partial:s.oxygenMbar,share:s.oxygenPct},
   {id:'unknown',name:GASES.unknown[1],partial:Math.max(0,s.pressure-s.oxygenMbar),share:Math.max(0,100-s.oxygenPct)}];
  mix(rows);table('air-composition',['Газ','мбар','Молярная доля'],rows.map(r=>({...r,cells:[(r.estimate?'≈':'')+num(r.partial),(r.estimate?'≈':'')+pct(r.share)]})),'gas');
- put('air-note',a?'Разбиение смеси — расчётное приближение, основанное на исследованных газах Марса. Неучтённые следовые газы не восстановлены. Средняя молярная масса: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':preview?'Общее давление и парциальное давление O₂ взяты из текущего снимка. Знак ≈ означает начальное допущение: остальные газы разложены пропорционально относительным долям исследованных газов сегодняшнего Марса с сохранением общего давления. Это оценка смеси сейчас, а не запись будущего и не новые потоки.':'Здесь O₂ учитывается отдельно. Остаток нельзя разложить на CO₂, N₂ и другие газы задним числом: их запасы эта глава не различала. Остальные газы — известный общий вклад, а не известный состав.');
+ put('air-note',a?'Разбиение смеси — расчётное приближение, основанное на исследованных газах Марса. Неучтённые следовые газы не восстановлены. Средняя молярная масса: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':preview?'Общее давление и парциальное давление O₂ взяты из выбранного снимка. Знак ≈ означает начальное допущение: остальные газы разделены по относительным долям исследованных газов настоящего Марса с сохранением общего давления. Оценка доступна с 26.12.2026 04:42:17 UTC (момент фиксации версии 0.7.1); это не раздельный учёт запасов или потоков.':'Здесь O₂ учитывается отдельно. Остаток нельзя разложить на CO₂, N₂ и другие газы задним числом: их запасы эта глава не различала. Остальные газы — известный общий вклад, а не известный состав.');
  put('air-o2-partial',num(s.oxygenMbar));put('air-o2-percent',num(s.oxygenPct));
  put('air-o2-delta',signed(d.oxygenMbar)+' мбар/сут');put('air-o2-percent-delta',signed(d.oxygenPct)+' п.п./сут · '+signed(d.oxygenPct*10000)+' ppm/сут');
  put('air-oxygen-reason',reasonForOxygen(d)+(a?' Изменение парциального давления в этой модели включает изменение молярной массы всей смеси; это не прямое измерение массы O₂.':''));
