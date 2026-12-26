@@ -27,7 +27,7 @@ export function journalForSnapshot(sample,epoch,throughMs){
 }
 
 // All existing milestones are recorded at integral model days. Recompute at
-// most once per actual day (also on clock rollback), not on every scrub/frame.
+// most once per completed model day (also on clock rollback), not on every scrub/frame.
 // A sample for the selected cursor is usable iff it is from that SAME day.
 export function createKnownJournal(world){
  let lastDay=null,entries=[];
@@ -54,7 +54,7 @@ const flags={later:'Позже выбранного снимка',selected:'Вр
 const kindOf=e=>e.kind==='method'?'Метод расчёта':e.key==='genesis'?'Исходный снимок':'Состояние мира';
 const dayOf=e=>String(e.day+1).padStart(2,'0');
 
-export function createJournalRenderer({host,menu,timestamp}){
+export function createJournalRenderer({host,menu,timestamp,now=()=>Date.now(),toUtc=ms=>ms}){
  const doc=host.ownerDocument,el=tag=>doc.createElement(tag),option=(value,text)=>{const o=el('option');o.value=value;o.textContent=text;return o;};
  let observedWorld,known,lastKey=null,rows=[],disclosure=null,foldNote=null,oldExpanded=false;
  const text=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -73,7 +73,7 @@ export function createJournalRenderer({host,menu,timestamp}){
    const li=el('li'),date=el('time'),kind=el('span'),meta=el('div'),title=el('h3'),p=el('p'),jump=el('button'),actions=el('div'),flag=el('span');
    li.dataset.journalKey=entry.key;li.dataset.kind=entry.kind;meta.className='journal-meta';
    kind.className='journal-kind';kind.textContent=kindOf(entry);
-   date.dateTime=new Date(entry.when).toISOString();date.title=date.dateTime;date.textContent='ДЕНЬ '+dayOf(entry)+' · '+timestamp(entry.when);
+   date.dateTime=new Date(toUtc(entry.when)).toISOString();date.title=date.dateTime;date.textContent='ДЕНЬ '+dayOf(entry)+' · '+timestamp(entry.when);
    meta.append(date,kind);title.textContent=entry.title;p.textContent=entry.text;
    actions.className='journal-actions';flag.className='journal-position';jump.type='button';jump.className='journal-jump';jump.dataset.journalKey=entry.key;jump.dataset.ms=String(entry.when);
    actions.append(jump,flag);li.append(meta,title,p,actions);(i<JOURNAL_VISIBLE?recent:older).append(li);
@@ -89,9 +89,9 @@ export function createJournalRenderer({host,menu,timestamp}){
  }
  function update(world,view,cursorSample,preferredKey){
   if(world!==observedWorld){observedWorld=world;known=createKnownJournal(world);lastKey=null;}
-  // `total` is the timeline's real elapsed span, independent of A/B, playback
+  // `total` is the timeline's model elapsed span, independent of A/B, playback
   // or cursor. Its start is clamped to epoch; a pre-epoch clock has no log yet.
-  const through=Math.min(world.epoch+view.total,Date.now()),entries=known(through,cursorSample);
+  const through=Math.min(world.epoch+view.total,now()),entries=known(through,cursorSample);
   const key=entries.map(e=>e.key+':'+e.when).join('|');
   if(key!==lastKey){rebuild(entries);lastKey=key;}
   const positions=journalPositions(entries,view,preferredKey);let foldedCurrent=false;

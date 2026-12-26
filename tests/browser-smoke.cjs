@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
 // Serve ONLY this project's public runtime roots and static file extensions. Importing a new
 // module/asset exercises the same URL as on GitHub Pages; no dependency or test fixture is public.
 const extensions=new Set(['.html','.js','.css','.json','.jpg','.svg','.webp','.bin','.png']);
-const files=new Set(['index.html','style.css','data/world.json']);
+const files=new Set(['index.html','style.css','data/world.json','data/observation-clock.json']);
 for(const dir of ['src','assets'])for(const item of fs.readdirSync(path.join(root,dir),{recursive:true})){
  const key=dir+'/'+item.split(path.sep).join('/');if(extensions.has(path.extname(key)))files.add(key);
 }
@@ -18,6 +18,9 @@ const staggeredSpec=fs.readFileSync(path.join(__dirname,'pre-merged-v5-world.jso
 async function useStaggeredV5Snapshot(ctx){await ctx.route('**/data/world.json*',r=>r.fulfill({status:200,contentType:'application/json',body:staggeredSpec}));}
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
+// These legacy UI fixtures replay the originally published 1× UTC mapping.
+// The production policy (unmodified) is exercised by clock-browser.cjs.
+if(file==='data/observation-clock.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({schema:1,id:'legacy-test-1x',initialRate:1,changes:[]}));return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
 // Immersive mode intentionally hides the old controls. Existing regression
 // cases reveal them explicitly instead of assuming they consume permanent space.

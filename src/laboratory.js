@@ -11,7 +11,8 @@ import {chemistryInventoryContext} from './chemistry-scenarios.js';
 // The same selected moment has the same knowledge in live, archive and playback.
 export const ESTIMATE_AVAILABLE_FROM=Date.parse('2026-12-26T04:42:17Z');
 export function scenarioPreview(s,v){
- if(!Number.isFinite(v?.ms)||v.ms<ESTIMATE_AVAILABLE_FROM||s.day!==0||s.daily.engine!=='climate-v1'||!s.geology||s.atmosphere||s.hydrology)return null;
+ const utcMs=v?.utcMs??v?.ms;
+ if(!Number.isFinite(utcMs)||utcMs<ESTIMATE_AVAILABLE_FROM||s.day!==0||s.daily.engine!=='climate-v1'||!s.geology||s.atmosphere||s.hydrology)return null;
  const {species,meanMolarMass}=diagnoseAtmosphere(openAtmosphere(s.pressure,s.oxygenMbar,s.geology.gas));
  return {species,meanMolarMass,columns:HYDROLOGY_SITES};
 }

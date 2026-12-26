@@ -1,6 +1,7 @@
 import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
+import {createObservationClock} from './observation-clock.js';
 import {createJournalRenderer} from './journal-navigation.js';
 import {causeView,signed} from './causes.js';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
@@ -89,6 +90,9 @@ function installFullscreen(){
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
+// Internal timeline, journal and A/B cursors are model instants, not UTC.
+let observationClock;
+const modelNow=()=>observationClock.modelAtUtc(Date.now());
 let world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
@@ -547,7 +551,7 @@ function requestTransect(){
 }
 
 const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
-function timestamp(ms){return stampFormat.format(ms)+' UTC';}
+function timestamp(modelMs){return stampFormat.format(observationClock.firstUtc(modelMs))+' UTC';}
 function clock(age){const sec=Math.min(86399,Math.max(0,Math.floor((age-Math.floor(age))*86400)));
  return two(Math.floor(sec/3600))+':'+two(Math.floor(sec/60)%60)+':'+two(sec%60);}
 function timelineView(v){
@@ -557,7 +561,7 @@ function timelineView(v){
  for(const prefix of ['archive','dock']){
   const control=key=>$(prefix+'-'+key),range=control('range'),input=control('day');
   range.max=String(maxSec);range.value=String(Math.min(maxSec,Math.floor(v.age/1000)));range.setAttribute('aria-valuetext','День '+two(v.day+1)+' · '+timestamp(v.ms));range.disabled=maxSec===0;
-  control('time').textContent=text;control('time').dateTime=new Date(v.ms).toISOString();
+  control('time').textContent=text;control('time').dateTime=new Date(observationClock.firstUtc(v.ms)).toISOString();control('time').dataset.modelMs=String(v.ms);control('time').title='День модели · реальная дата UTC по общим часам ×'+observationClock.rateAtModel(v.ms);
   control('age').textContent=v.total>=DAY?'ДЕНЬ '+two(v.lastDay+1):'СЕЙЧАС';
   input.max=String(v.lastDay+1);if(document.activeElement!==input)input.value=String(v.day+1);
   control('prev').disabled=v.age<=0;control('next').disabled=v.age>=v.total-1;
@@ -616,20 +620,22 @@ function retainDockAnchor(anchor){
  if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
 }
 function seekSnapshot(ms){
- timeline.seek(ms,Date.now());showState();
+ timeline.seek(ms,modelNow());showState();
 }
 function openJournalSnapshot(ms,key){
  if(!Number.isFinite(ms))return;
  selectedJournalKey=key;seekSnapshot(ms);
  $('journal-announcement').textContent='Открыт архивный снимок: '+timestamp(ms)+'. Показания на странице относятся к этому моменту.';
 }
-function showState(v=timeline.view(Date.now(),performance.now())){
+function showState(v=timeline.view(modelNow(),performance.now())){
+ // Only publication/availability dates use real UTC; all planetary sampling uses v.ms.
+ v={...v,utcMs:observationClock.asOfUtc(v.ms)};
  const anchor=dockAnchor();
- timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
+ timelineView(v);const rate=observationClock.rateAtModel(v.ms);put('world-clock-rate','Мир ×'+rate+' · 1 реальный день = '+rate+' сут. модели');const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
  if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
  put('water-label','Влажная площадь');
- put('metrics-note','Это показания модели. Влажная площадь и живой покров относятся к трём районам, а после перехода к фазовому учёту — к трём колонкам по 1 м². Это не доли всей планеты.');
+ put('metrics-note','Скорости «/сут» даны за одни модельные земные сутки (24 ч), не за реальные. Влажная площадь и живой покров относятся к трём районам, а после перехода к фазовому учёту — к трём колонкам по 1 м². Это не доли всей планеты.');
  $('epoch-label').textContent=archive?'ЭПОХА НА СНИМКЕ':'ТЕКУЩАЯ ЭПОХА';
  $('temperature').textContent=fmt(s.temp,2);$('pressure').textContent=fmt(s.pressure,3);$('water').textContent=fmt(100*s.wet,2);$('life').textContent=fmt(100*s.living,2);$('oxygen').textContent=fmt(s.oxygenPct,4);
  $('temperature-delta').textContent=signed(s.daily.temperature)+' °C/сут';$('pressure-delta').textContent=signed(s.daily.pressure)+' мбар/сут';
@@ -638,12 +644,12 @@ function showState(v=timeline.view(Date.now(),performance.now())){
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
  causeView(s,causeRegion,document,waterBasis[SITES[causeRegion].id]);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
- (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp})).update(world,v,s,selectedJournalKey);
+ (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp,now:modelNow,toUtc:observationClock.firstUtc})).update(world,v,s,selectedJournalKey);
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
- const update=action=>{action(Date.now(),performance.now());showState();};
+ const update=action=>{action(modelNow(),performance.now());showState();};
  for(const id of ['origin','live','cause-region'])$(id).disabled=false;
  $('entries').addEventListener('click',e=>{
   const btn=e.target.closest('button.journal-jump');if(!btn)return;
@@ -660,7 +666,7 @@ function installTimeline(){
   control('next').onclick=()=>update((now,p)=>timeline.stepDay(1,now,p));
   control('play').onclick=()=>update((now,p)=>{if(timeline.view(now,p).playing)timeline.pause(now,p);else timeline.play(now,p);});
   control('speed').onchange=e=>update((now,p)=>timeline.setSpeed(Number(e.target.value),now,p));
-  const jump=()=>{const n=Number(input.value);if(!Number.isFinite(n)||n<1){input.value=String(timeline.view(Date.now(),performance.now()).day+1);return;}update(now=>timeline.jumpDay(n-1,now));input.value=String(timeline.view(Date.now(),performance.now()).day+1);};
+  const jump=()=>{const n=Number(input.value);if(!Number.isFinite(n)||n<1){input.value=String(timeline.view(modelNow(),performance.now()).day+1);return;}update(now=>timeline.jumpDay(n-1,now));input.value=String(timeline.view(modelNow(),performance.now()).day+1);};
   input.onchange=jump;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};
  }
  installArchiveDock();
@@ -668,12 +674,12 @@ function installTimeline(){
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const spec=await r.json();world=createWorld(spec);waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();installPolarLab();const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot});let wasPlaying=false;
- window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
+ const spec=await r.json();world=createWorld(spec);const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ installTimeline();installHydrology();installPolarLab();const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
+ window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(Date.now(),performance.now());else showState();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(modelNow(),performance.now());else showState();});
  try{
    globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,initialClimate:{temp:s.temp,pressure:s.pressure},drawRegionalPatches:!s.hydrology,epoch:world.epoch,instant:lastView.v.ms,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},

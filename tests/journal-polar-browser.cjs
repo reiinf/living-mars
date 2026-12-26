@@ -4,6 +4,8 @@ const root=path.resolve(__dirname,'..'),epoch=Date.parse('2026-12-25T17:18:24.94
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream','.png':'image/png'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'),name=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,name);
+ // This frozen regression reproduces the old 1× UTC fixture, not the current publication.
+ if(req.method==='GET'&&name==='data/observation-clock.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({schema:1,id:'legacy-test-1x',initialRate:1,changes:[]}));return;}
  if(req.method!=='GET'||!file.startsWith(root+path.sep)||!(name==='index.html'||name==='style.css'||name==='data/world.json'||name.startsWith('src/')||name.startsWith('assets/'))||!mime[path.extname(file)]||!fs.existsSync(file))return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });

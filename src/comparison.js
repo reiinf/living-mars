@@ -59,7 +59,7 @@ export function compareNumber(n,signed=false){
  if(abs<.00001){const [m,e]=abs.toExponential(3).split('e');return sign+m.replace('.',',')+'×10'+[...String(Number(e))].map(superDigit).join('');}
  return sign+nf.format(abs);
 }
-function instantText(ms,epoch){return 'День '+String(Math.floor((ms-epoch)/DAY)+1).padStart(2,'0')+' · '+date.format(ms)+' UTC';}
+function instantText(ms,epoch,toUtc){return 'День '+String(Math.floor((ms-epoch)/DAY)+1).padStart(2,'0')+' · '+date.format(toUtc(ms))+' UTC';}
 function elapsedText(ms){
  const p=Math.abs(Math.trunc(ms));if(p===0)return 'Один момент · Δ = 0';
  const seconds=Math.floor(p/1000),d=Math.floor(seconds/86400),h=Math.floor(seconds/3600)%24,m=Math.floor(seconds/60)%60,s=seconds%60;
@@ -68,7 +68,7 @@ function elapsedText(ms){
  return (ms<0?'B раньше A на ':'B позже A на ')+parts.join(' ')+' · Δ = B − A';
 }
 const $=id=>document.getElementById(id);
-function setTime(id,ms,epoch){const el=$(id);el.textContent=instantText(ms,epoch);el.dateTime=new Date(ms).toISOString();el.title=el.dateTime;el.dataset.ms=String(ms);}
+function setTime(id,ms,epoch,toUtc){const el=$(id);el.textContent=instantText(ms,epoch,toUtc);el.dateTime=new Date(toUtc(ms)).toISOString();el.title=el.dateTime;el.dataset.ms=String(ms);}
 function tableRows(id,rows){
  const body=$(id).querySelector('tbody'),frag=document.createDocumentFragment();
  for(const x of rows){
@@ -94,16 +94,17 @@ function tableRows(id,rows){
  body.replaceChildren(frag);
 }
 
-export function installComparison({world,waterReplay=null,getSelected,seek,now=()=>Date.now()}){
+export function installComparison({world,waterReplay=null,getSelected,seek,now=()=>Date.now(),toUtc=ms=>ms,asOfUtc=ms=>ms}){
  const panel=$('comparison'),epoch=world.epoch;let frames=null,region=1;
  const bounded=ms=>compareInstant(ms,epoch,now());
  const chosen=()=>bounded(getSelected());
  const frame=ms=>({ms,s:world.sample(ms)});
  function render(){
   if(!frames)return;
-  const data=compareObservations(frames.a.s,frames.a.ms,frames.b.s,frames.b.ms,region,waterReplay);
-  for(const key of ['a','b'])setTime('compare-'+key+'-time',frames[key].ms,epoch);
-  $('compare-span').textContent=elapsedText(data.elapsedMs);
+  const data=compareObservations(frames.a.s,asOfUtc(frames.a.ms),frames.b.s,asOfUtc(frames.b.ms),region,waterReplay);
+  for(const key of ['a','b'])setTime('compare-'+key+'-time',frames[key].ms,epoch,toUtc);
+  const modelSpan=frames.b.ms-frames.a.ms,utcSpan=toUtc(frames.b.ms)-toUtc(frames.a.ms);
+  $('compare-span').textContent=elapsedText(modelSpan)+(modelSpan===0?'':(' · по часам модели; между наблюдениями UTC: '+elapsedText(utcSpan).split(' · ')[0]));
   $('compare-air-method').textContent='A: '+data.airA+' · B: '+data.airB;
   $('compare-water-method').textContent='A: '+data.waterA+' · B: '+data.waterB;
   tableRows('compare-table',data.core);tableRows('compare-gases',data.gas);tableRows('compare-water',data.water);
@@ -114,7 +115,7 @@ export function installComparison({world,waterReplay=null,getSelected,seek,now=(
   if(!panel.open)return;
   // Defensive clamp if the device's wall clock moved backwards since capture.
   if(frames){let changed=false;for(const key of ['a','b']){const limit=bounded(frames[key].ms);if(limit!==frames[key].ms){frames[key]=frame(limit);changed=true;}}if(changed)render();}
-  const selected=bounded(ms),el=$('compare-selected');if(el.dataset.ms!==String(selected))setTime('compare-selected',selected,epoch);
+  const selected=bounded(ms),el=$('compare-selected');if(el.dataset.ms!==String(selected))setTime('compare-selected',selected,epoch,toUtc);
  }
  function open(){panel.open=true;initialize();sync();}
  panel.addEventListener('toggle',()=>{if(panel.open){initialize();sync();}});
