@@ -7,6 +7,7 @@ import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observat
 import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from './solar.js';
 import {renderAtmosphere,renderChemistry,scenarioPreview} from './laboratory.js';
 import {waterBases} from './water-basis.js';
+import {createWaterReplay} from './water-replay.js';
 import {COLUMN_HEIGHT_M,nearSurfacePressure} from './hydroclimate.js';
 import {IMPACT_SITE,FRACTURE_SITE,drawImpactInset} from './impact.js';
 import {scaleBarFor} from './view-scale.js';
@@ -88,7 +89,7 @@ function installFullscreen(){
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
 }
-let world,waterBasis,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
+let world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
@@ -429,6 +430,9 @@ function renderTerrain(){
 }
 // One set of rows, widths and units for both the initial assumption and the
 // dated balance. Never pass the initial basis on to observations/comparisons.
+// The proportional bar stays honest when a tiny vapour share is sub-pixel.
+// State the same mass once in human-sized units rather than enlarging the bar.
+const traceMass=x=>x>0&&x<.0001?withUnit(1e6*x,'мг/м²'):withUnit(1000*x,'г/м²');
 const stockCaption=total=>'Всего H₂O: '+withUnit(total,'кг/м²')+'. Фазы ниже в кг/м², значения округлены.';
 function showPhases(stock){
  for(const phase of ['ice','liquid','vapor']){
@@ -441,15 +445,15 @@ function showPhases(stock){
  }
 }
 function renderHydrology(s,v){
- const i=hydroRegion,site=SITES[i],h=s.hydrology?.sites?.[i],area=observation(s,i,'water');
+ const i=hydroRegion,site=SITES[i],actual=s.hydrology?.sites?.[i],retro=waterReplay?.column(s,i),h=actual??retro,area=observation(s,i,'water');
  const initial=waterBasis[site.id],airEstimate=scenarioPreview(s,v);
- const localEstimate=initial&&airEstimate?nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],airEstimate.meanMolarMass):null;
- $('subsurface').dataset.record=h?'balance':initial?'initial':'profile';
- put('hydro-preview',h?'ФАЗЫ В ВЫБРАННЫЙ МОМЕНТ':initial?'ИСХОДНОЕ СОСТОЯНИЕ · ДО ГЛАВЫ '+initial.rule:'ФАЗЫ НЕ РАЗДЕЛЯЛИСЬ');
+ const localEstimate=retro?.diagnostics.localPressureMbar??(initial&&airEstimate?nearSurfacePressure(s.pressure,s.temp,COLUMN_HEIGHT_M[site.id],airEstimate.meanMolarMass):null);
+ $('subsurface').dataset.record=actual?'balance':retro?'reconstruction':initial?'initial':'profile';
+ put('hydro-preview',retro?'≈ Ретроспективный расчёт':h?'ФАЗЫ В ВЫБРАННЫЙ МОМЕНТ':initial?'ИСХОДНОЕ СОСТОЯНИЕ · ДО ГЛАВЫ '+initial.rule:'ФАЗЫ НЕ РАЗДЕЛЯЛИСЬ');
  put('preview-ice',withUnit(initial?.ice,'кг/м²'));
  put('preview-salt',withUnit(initial?.salt,'кг/м²'));
- put('preview-local-pressure',localEstimate!=null?'Оценка давления у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Использованы атмосферная смесь, температура и высота точки MOLA.':'');
- renderChemistry(s,v,i,initial);
+ put('preview-local-pressure',retro?'Давление у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Для пересчёта по высоте принято приближение CO₂, без восстановления состава старой атмосферы.':localEstimate!=null?'Оценка давления у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Использованы атмосферная смесь, температура и высота точки MOLA.':'');
+ renderChemistry(s,v,i,initial,retro);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
   put('hydro-kind',site.kind);put('hydro-coord',coordinateText(site.lat,site.lon));put('hydro-name',site.name);
@@ -457,7 +461,10 @@ function renderHydrology(s,v){
   for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();renderIceContext();
  }
  put('hydro-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
- put('hydro-early-summary',(h?'Влажная площадь колонки: ':'Влажная площадь района: ')+area.waterText+' · воздух района: '+area.temperatureText+'.');
+ put('hydro-early-summary',(actual?'Влажная площадь колонки: ':'Влажная площадь района: ')+area.waterText+(retro?' · воздух у колонки по оценке: '+fmt(retro.diagnostics.localTempC,1)+' °C':' · воздух района: '+area.temperatureText)+'.');
+ const boundary=$('hydro-method-note');boundary.hidden=!waterReplay||(!retro&&s.day!==1);
+ if(!boundary.hidden)put('hydro-method-note',retro?'В первом дне сохранялись погода и влажная площадь, но не массы фаз. Здесь они оценены по той погоде, если считать от исходного льда. На начало дня 02 этот расчёт не переносится.':
+   'К концу дня 01 отдельная оценка давала ≈ '+traceMass(waterReplay.endVapor(i))+' пара. С начала дня 02 основной баланс стартовал с нуля пара. Это граница учёта, а не выпадение инея.');
  if(!h){
   put('hydro-stock-intro',initial?stockCaption(initial.total):'Массы фаз не заданы. Из процента влажной площади их восстановить нельзя.');
   showPhases(initial);
@@ -469,7 +476,9 @@ function renderHydrology(s,v){
  const d=h.diagnostics||{},f=h.flows||{},energy=h.energy||{},r=h.readiness||{},total=h.ice+h.liquid+h.vapor;
  put('hydro-stock-intro',stockCaption(total));
  showPhases({ice:h.ice,liquid:h.liquid,vapor:h.vapor,total});
- put('hydro-reason',d.reason||'Перенос ограничен запасом вещества и тепла.');
+ const note=d.reason||'Перенос ограничен запасом вещества и тепла.';
+ put('hydro-reason',retro?'Здесь лёд переходит сразу в водяной пар, не тая. К выбранному моменту в паре ≈ '+traceMass(h.vapor)+'. Жидкой воды нет.':note+
+  (h.vapor>0&&h.vapor<.01?' Сейчас в паре '+traceMass(h.vapor)+'.':''));
  values('hydro-flows',Object.fromEntries(flowRows.map(([key])=>[key,numberText(f[key])])));
  values('hydro-physics',{
   ground:withUnit(h.groundTempC,'°C'),forcing:withUnit(d.localTempC,'°C'),pressure:withUnit(d.localPressureMbar,'мбар'),vaporP:withUnit(d.vaporPartialMbar,'мбар'),
@@ -659,8 +668,8 @@ function installTimeline(){
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const spec=await r.json();world=createWorld(spec);waterBasis=waterBases(spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();installPolarLab();const s=showState();comparison=installComparison({world,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot});let wasPlaying=false;
+ const spec=await r.json();world=createWorld(spec);waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ installTimeline();installHydrology();installPolarLab();const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);

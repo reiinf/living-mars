@@ -10,7 +10,7 @@ export const compareInstant=(ms,epoch,now)=>Math.min(Math.max(epoch,Number.isFin
 function row(id,label,unit,a,b,{deltaUnit=unit,compatible=true,reason=''}={}){
  const known=a.n!==null&&b.n!==null;
  const comparable=known&&compatible&&a.source===b.source&&a.source!=='assumption';
- const status=!known?'unknown':!comparable?'incomparable':a.source==='estimate'?'estimated':'comparable';
+ const status=!known?'unknown':!comparable?'incomparable':['estimate','reconstruction'].includes(a.source)?'estimated':'comparable';
  return {id,label,unit,deltaUnit,a,b,delta:comparable?b.n-a.n:null,status,reason};
 }
 const r=reading;
@@ -26,9 +26,10 @@ const core=(a,b)=>[
 ];
 const gasNames={co2:'CO₂ · Углекислый газ',n2:'N₂ · Азот',ar:'Ar · Аргон',co:'CO · Угарный газ'};
 function gasReading(s,p,id){return s.atmosphere?r(s.atmosphere.diagnostics.species[id]?.partialMbar):r(p?.species[id]?.partialMbar,'estimate');}
-function waterReading(s,p,i,field){
+function waterReading(s,p,i,field,retro){
  const h=s.hydrology?.sites[i],site=SITES[i];
  if(h){return r(field==='salt'?h.diagnostics.saltTotal:field==='pressure'?h.diagnostics.localPressureMbar:h[field]);}
+ if(retro)return r(field==='salt'?retro.diagnostics.saltTotal:field==='pressure'?retro.diagnostics.localPressureMbar:retro[field],'reconstruction');
  if(!p)return r(null);
  const q=p.columns[site.id];
  if(field==='ice'||field==='salt')return r(q[field==='ice'?'iceKgM2':'saltKgM2'],'assumption');
@@ -37,14 +38,16 @@ function waterReading(s,p,i,field){
 }
 const gasReason='Сценарная оценка и раздельный учёт газов используют разные методы. Численная разность между ними не означает изменение массы газа.';
 const waterReason='Начальный запас — сценарное допущение, а не измеренный запас этого момента. До фазового учёта разность масс не определена.';
-export function compareObservations(a,msA,b,msB,region=1){
+const replayReason='Ретроспективный расчёт первого дня не передавался основному балансу; его разность со снимком дня 02 и позднее не является физическим переносом.';
+export function compareObservations(a,msA,b,msB,region=1,waterReplay=null){
  const i=Math.max(0,Math.min(SITES.length-1,Number.isInteger(region)?region:1));
  const pa=scenarioPreview(a,{ms:msA}),pb=scenarioPreview(b,{ms:msB});
+ const ra=waterReplay?.column(a,i),rb=waterReplay?.column(b,i);
  const gas=Object.entries(gasNames).map(([id,label])=>row(id,label,'мбар',gasReading(a,pa,id),gasReading(b,pb,id),{reason:gasReason}));
- const water=Object.entries({ice:'Лёд',liquid:'Жидкая H₂O',vapor:'Водяной пар',salt:'Суммарная соль',pressure:'Давление у поверхности'}).map(([id,label])=>row(id,label,id==='pressure'?'мбар':'кг/м²',waterReading(a,pa,i,id),waterReading(b,pb,i,id),{reason:id==='pressure'?'До фазового учёта доступна только сценарная барометрическая оценка. Методы не смешиваются.':waterReason}));
+ const water=Object.entries({ice:'Лёд',liquid:'Жидкая H₂O',vapor:'Водяной пар',salt:'Суммарная соль',pressure:'Давление у поверхности'}).map(([id,label])=>row(id,label,id==='pressure'?'мбар':'кг/м²',waterReading(a,pa,i,id,ra),waterReading(b,pb,i,id,rb),{reason:ra||rb?replayReason:id==='pressure'?'До фазового учёта доступна только сценарная барометрическая оценка. Методы не смешиваются.':waterReason}));
  return {msA,msB,elapsedMs:msB-msA,region:i,core:core(a,b),gas,water,
   airA:a.atmosphere?'учёт видов':pa?'начальная оценка':'неразделённая проба',airB:b.atmosphere?'учёт видов':pb?'начальная оценка':'неразделённая проба',
-  waterA:a.hydrology?'баланс':pa?'исходное допущение':'данных о массах нет',waterB:b.hydrology?'баланс':pb?'исходное допущение':'данных о массах нет'};
+  waterA:a.hydrology?'баланс':ra?'≈ ретроспективный расчёт':pa?'исходное допущение':'данных о массах нет',waterB:b.hydrology?'баланс':rb?'≈ ретроспективный расчёт':pb?'исходное допущение':'данных о массах нет'};
 }
 
 const nf=new Intl.NumberFormat('ru-RU',{maximumSignificantDigits:6,useGrouping:false});
@@ -79,8 +82,9 @@ function tableRows(id,rows){
     td.dataset.sign=x.delta===null||x.delta===0?'neutral':x.delta>0?'positive':'negative';
     if(x.delta===null)td.title=x.status==='incomparable'?x.reason||'Несопоставимые методы расчёта.':'Недостаточно данных в одном или обоих снимках.';
    }else{
-    const value=x[key];td.dataset.source=value.source;td.textContent=(value.source==='estimate'||value.source==='assumption'?'≈':'')+compareNumber(value.n);
+    const value=x[key];td.dataset.source=value.source;td.textContent=(['estimate','assumption','reconstruction'].includes(value.source)?'≈':'')+compareNumber(value.n);
     if(value.source==='unknown')td.title='Не оценено на этом снимке.';
+    if(value.source==='reconstruction')td.title='Ретроспективный расчёт первого дня по сохранённой погоде.';
     if(value.source==='assumption')td.title='Исходное допущение, не учтённый запас этого снимка.';
    }
    tr.append(td);
@@ -90,14 +94,14 @@ function tableRows(id,rows){
  body.replaceChildren(frag);
 }
 
-export function installComparison({world,getSelected,seek,now=()=>Date.now()}){
+export function installComparison({world,waterReplay=null,getSelected,seek,now=()=>Date.now()}){
  const panel=$('comparison'),epoch=world.epoch;let frames=null,region=1;
  const bounded=ms=>compareInstant(ms,epoch,now());
  const chosen=()=>bounded(getSelected());
  const frame=ms=>({ms,s:world.sample(ms)});
  function render(){
   if(!frames)return;
-  const data=compareObservations(frames.a.s,frames.a.ms,frames.b.s,frames.b.ms,region);
+  const data=compareObservations(frames.a.s,frames.a.ms,frames.b.s,frames.b.ms,region,waterReplay);
   for(const key of ['a','b'])setTime('compare-'+key+'-time',frames[key].ms,epoch);
   $('compare-span').textContent=elapsedText(data.elapsedMs);
   $('compare-air-method').textContent='A: '+data.airA+' · B: '+data.airB;

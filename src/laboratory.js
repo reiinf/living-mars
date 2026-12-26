@@ -129,14 +129,14 @@ function renderChemReference(c,i){
   set(chemReferenceRows.get(x.element),local+' Доступность местного вещества не установлена.');
  }
 }
-export function renderChemistry(s,v,i,initial=null){
+export function renderChemistry(s,v,i,initial=null,retro=null){
  const h=s.hydrology?.sites?.[i],c=s.geochemistry?.sites?.[i],r=h?.readiness,ph=c?.photons;
  const initiallyDry=!h&&startingGates(initial,s.sites[i])[1]===false;
  $('chemistry').dataset.record=c?'chemistry':h?'water':'profile';put('chem-region',SITES[i].name);put('chem-time',moment(v));
  const dry=h&&h.liquid===0;
  put('chem-intro','Для жизни недостаточно воды и тепла. У каждого из четырёх условий свой ответ, и одно выполненное условие не доказывает остальные.');
  factors([
-  initiallyDry?['absent','Нет жидкой H₂O','На старте вся вода задана льдом; дневного расчёта фаз ещё нет.']:!h?['unknown','Не оценена','В расчёте этой главы не определена масса жидкого растворителя.']:dry?['absent','Нет жидкой H₂O','Вода может сохраняться в виде льда или пара, но раствора сейчас нет.']:['present',r?.waterPresent?'Обнаружена в модели':'Следовая жидкая фаза',unit(h.liquid,'кг/м²')+' жидкой воды; пригодность раствора не следует из его массы.'],
+  retro?['absent','Нет жидкой H₂O','По ретроспективному расчёту лёд сублимирует без появления раствора.']:initiallyDry?['absent','Нет жидкой H₂O','На старте вся вода задана льдом; дневного расчёта фаз ещё нет.']:!h?['unknown','Не оценена','В расчёте этой главы не определена масса жидкого растворителя.']:dry?['absent','Нет жидкой H₂O','Вода может сохраняться в виде льда или пара, но раствора сейчас нет.']:['present',r?.waterPresent?'Обнаружена в модели':'Следовая жидкая фаза',unit(h.liquid,'кг/м²')+' жидкой воды; пригодность раствора не следует из его массы.'],
   ['unknown','Не оценены','Газ или минерал может содержать элемент, не отдавая его в раствор.'],
   ['unknown','Не оценена','Падающий свет не равен энергии, доступной для химических реакций.'],
   ['unknown','Нет подтверждения',s.living>0&&!c?'В ранней модели записан живой покров, но механизм наследования и воспроизведения не моделировался.':'Признаков наследования в снимке нет. Одна жидкая вода не доказывает жизнь.']
@@ -151,8 +151,8 @@ export function renderChemistry(s,v,i,initial=null){
  put('chem-energy-note','Поток света указан над атмосферой; он не равен полезной энергии в порах. Прочерк: оценки для этого снимка нет.');
  const reading=(x,u)=>Number.isFinite(x)?unit(x,u):'—';
  dl('chem-energy',[['Падающий поток света',reading(ph?.upperWm2,'Вт/м²')],['На поверхности',reading(ph?.surfaceWm2,'Вт/м²')],['В порах грунта',reading(ph?.poreWm2,'Вт/м²')],['Химическая свободная энергия','не оценена']]);
- put('chem-flows-note',c?'Соль — условный аналог NaCl. Местное давление газа не показывает, сколько его доступно для реакции.':initiallyDry?'На старте жидкость и пар заданы нулём. Прочерки ниже: химического расчёта для выбранного часа нет.':'Состав раствора и парциальные давления местных газов в этой главе отдельно не рассчитаны.');
+ put('chem-flows-note',c?'Соль — условный аналог NaCl. Местное давление газа не показывает, сколько его доступно для реакции.':retro?'Для первого дня пересчитаны только фазы H₂O. Состав местных газов и раствора эта оценка не восстанавливает.':initiallyDry?'На старте жидкость и пар заданы нулём. Прочерки ниже: химического расчёта для выбранного часа нет.':'Состав раствора и парциальные давления местных газов в этой главе отдельно не рассчитаны.');
  const eff=(x,u)=>Number.isFinite(x)?num(x)+(u?' '+u:''):!c?'—':dry?'нет раствора':'не оценено';
  const gasKeys=['co2','n2','ar','o2','co',...(c?.gasPartialsMbar?.other>0?['other']:[]),'h2o'];
- dl('chem-flows',[['Жидкая вода',initiallyDry?'0 кг/м² · на старте':reading(h?.liquid,'кг/м²')],['Состояние жидкой фазы',initiallyDry?'нет раствора на старте':!c?'—':c.liquidState==='absent'?'нет раствора':c.liquidState==='can-retain'?'условно устойчива':'равновесие не подтверждено'],['Активность воды',eff(c?.waterActivity,'')],['Доля соли в растворе',Number.isFinite(c?.saltMassFraction)?pct(100*c.saltMassFraction):!c?'—':dry?'нет раствора':'не оценено'],['Соль на кг воды',eff(c?.saltMolKgWater,'моль/кг')],['Растворённая соль',reading(c?.dissolvedSaltKgM2,'кг/м²')],['Кислотность pH',Number.isFinite(c?.pH)?num(c.pH):'не оценена'],...gasKeys.map(id=>[(GASES[id]?.[0]||id)+' · парциальное давление',reading(c?.gasPartialsMbar?.[id],'мбар')])]);
+ dl('chem-flows',[['Жидкая вода',retro?'≈ '+reading(retro.liquid,'кг/м²')+' · ретроспективно':initiallyDry?'0 кг/м² · на старте':reading(h?.liquid,'кг/м²')],['Состояние жидкой фазы',retro?'нет раствора по оценке':initiallyDry?'нет раствора на старте':!c?'—':c.liquidState==='absent'?'нет раствора':c.liquidState==='can-retain'?'условно устойчива':'равновесие не подтверждено'],['Активность воды',eff(c?.waterActivity,'')],['Доля соли в растворе',Number.isFinite(c?.saltMassFraction)?pct(100*c.saltMassFraction):!c?'—':dry?'нет раствора':'не оценено'],['Соль на кг воды',eff(c?.saltMolKgWater,'моль/кг')],['Растворённая соль',reading(c?.dissolvedSaltKgM2,'кг/м²')],['Кислотность pH',Number.isFinite(c?.pH)?num(c.pH):'не оценена'],...gasKeys.map(id=>[(GASES[id]?.[0]||id)+' · парциальное давление',reading(c?.gasPartialsMbar?.[id],'мбар')])]);
 }

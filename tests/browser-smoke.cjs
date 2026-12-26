@@ -29,7 +29,7 @@ async function missingGasFlows(page){
 }
 async function missingChemistry(page){
  const rows=await page.locator('#chem-flows>div').evaluateAll(nodes=>Object.fromEntries(nodes.map(r=>[r.querySelector('dt').textContent,r.querySelector('dd').textContent])));
- assert(Object.keys(rows).length>=12);assert.equal(rows['Активность воды'],'—');const early=await page.locator('#subsurface').getAttribute('data-record')==='initial'&&await page.locator('#chem-factors .chem-factor').first().getAttribute('data-result')==='absent';assert.equal(rows['Состояние жидкой фазы'],early?'нет раствора на старте':'—');
+ assert(Object.keys(rows).length>=12);assert.equal(rows['Активность воды'],'—');const mode=await page.locator('#subsurface').getAttribute('data-record');const early=mode==='initial'&&await page.locator('#chem-factors .chem-factor').first().getAttribute('data-result')==='absent';assert.equal(rows['Состояние жидкой фазы'],mode==='reconstruction'?'нет раствора по оценке':early?'нет раствора на старте':'—');
  assert(Object.entries(rows).filter(([k])=>k.includes('парциальное давление')).every(([,v])=>v==='—'),'no later local gas diagnostics');
 }
 async function testV4(b,origin,url){
@@ -776,7 +776,7 @@ async function testScenarioAvailability(b,origin,url){
     const expected=await p.evaluate(async({base,ms})=>{const [{createWorld},{openAtmosphere,diagnoseAtmosphere},spec]=await Promise.all([import(base+'/src/world.js'),import(base+'/src/atmosphere.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const x=createWorld(spec).sample(ms),a=x.atmosphere?.diagnostics.species??(x.geology?diagnoseAtmosphere(openAtmosphere(x.pressure,x.oxygenMbar,x.geology.gas)).species:null);return {P:x.pressure,O:x.oxygenMbar,a,living:x.living};},{base:origin+'/living-mars',ms});
     assert(Math.abs(decimal(s.P)-expected.P)<.00012);assert(Math.abs(decimal(s.o2)-expected.O)<.0001);assert.equal(expected.living,0);
     if(kind==='partial'){
-     assert.equal(s.rows.length,6);assert.match(s.rows[5][0],/Остальные газы/);assert(Math.abs(decimal(s.rows[5][1])-(expected.P-expected.O))<.001);for(const n of [0,1,2,4])assert.deepEqual(s.rows[n].slice(1),['—','—']);assert(s.rows.flat().every(x=>!x.includes('≈')));assert.equal(s.previewIce,'24 кг/м²');assert.equal(s.previewSalt,'0,24 кг/м²');assert.equal(s.previewP,'');
+     assert.equal(s.rows.length,6);assert.match(s.rows[5][0],/Остальные газы/);assert(Math.abs(decimal(s.rows[5][1])-(expected.P-expected.O))<.001);for(const n of [0,1,2,4])assert.deepEqual(s.rows[n].slice(1),['—','—']);assert(s.rows.flat().every(x=>!x.includes('≈')));assert.equal(s.previewIce,'24 кг/м²');assert.equal(s.previewSalt,'0,24 кг/м²');assert.match(s.previewP,/приближение CO₂/);
     }else{
      assert.equal(s.rows.length,6);assert.deepEqual(s.rows[5].slice(1),['—','—']);const names={'CO₂':'co2','N₂':'n2',Ar:'ar','O₂':'o2',CO:'co'};
      for(const [name,partial,share] of s.rows.slice(0,5)){const key=names[name.split(' · ')[0]],x=expected.a[key];assert(x);const estimate=kind==='estimate'&&key!=='o2';assert.equal(partial.startsWith('≈'),estimate);assert.equal(share.startsWith('≈'),estimate);assert(Math.abs(decimal(partial)-x.partialMbar)<=Math.max(1e-6,x.partialMbar*.000066));assert(Math.abs(decimal(share)-100*x.moleFraction)<=Math.max(1e-6,100*x.moleFraction*.000066));}
@@ -791,8 +791,9 @@ async function testScenarioAvailability(b,origin,url){
     assert.match(water.total,/24 кг\/м²/);assert.deepEqual(water.gates,['true','false','false','false']);assert.equal(water.source,'0');
     assert.equal(water.phases[0],'24');assert.equal(water.phases[1],'0');
     if(kind!=='species'){
-     assert.deepEqual(water.phases,['24','0','0']);assert.equal(water.mode,'initial');assert.equal(water.bar,'100%');
-     assert.match(water.description,/старт.*не замер/);assert(water.flow.every(x=>x==='—'));
+     assert.equal(water.mode,'reconstruction');assert(water.flow.every(x=>x!=='—'));assert.match(water.description,/лёд переходит сразу в водяной пар/i);
+     const expectedVapor=(ms-epoch)/86400000*.0011497910066376744;assert(Math.abs(decimal(water.phases[2])-expectedVapor)<Math.max(1e-12,expectedVapor*.0005));
+     assert.match(await p.locator('#hydro-preview').textContent(),/≈ ретроспективный расчёт/i);assert.match(await p.locator('#hydro-method-note').textContent(),/не переносится/);
      assert.equal(water.escape,'—');assert.equal(water.cooling,'zero');await missingGasFlows(p);await missingChemistry(p);
     }else{
      assert.equal(water.mode,'balance');assert.notEqual(water.escape,'—');assert.equal(water.cooling,'neg');
@@ -865,9 +866,9 @@ async function testComparison(b,origin,url){
    const choose=async ms=>{await p.evaluate(ms=>{qaWallClock=ms;},ms);await p.locator('#dock-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});await p.locator('#dock-now').click();await p.waitForFunction(ms=>Number(document.querySelector('#compare-selected').dataset.ms)===ms,ms);assert.equal((await selected()).ms,ms);};
    const capture=async (id,ms)=>{await choose(ms);const cursor=await selected();await p.locator('#compare-'+id+'-capture').click();assert.deepEqual(await selected(),cursor,'capturing must not move selected world cursor');assert.equal((await timestamp(id+'-time')).ms,ms);};
    await capture('a',intro-1);await capture('b',intro+1);await verify(intro-1,intro+1);
-   let G=await rows('gases'),W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'unknown');assert.equal(g.a,'—');assert.match(g.b,/^≈/);assert.equal(g.delta,'—');}assert.equal(W.ice.status,'unknown');assert.match(W.ice.b,/^≈24/);assert.equal(W.ice.delta,'—');
-   await capture('a',intro);await capture('b',intro+30000);await verify(intro,intro+30000);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'estimated');assert.match(g.delta,/^≈/);}assert.equal(W.ice.status,'incomparable');assert.equal(W.ice.delta,'н/с');assert.equal(W.liquid.status,'unknown');
-   await capture('a',v5-1);await capture('b',v5);await verify(v5-1,v5);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'incomparable');assert.equal(g.delta,'н/с');}assert.equal(W.ice.status,'incomparable');assert.equal(W.liquid.status,'unknown');
+   let G=await rows('gases'),W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'unknown');assert.equal(g.a,'—');assert.match(g.b,/^≈/);assert.equal(g.delta,'—');}assert.equal(W.ice.status,'estimated');assert.equal(W.ice.sourceA,'reconstruction');assert.equal(W.ice.sourceB,'reconstruction');assert.match(W.ice.delta,/^≈/);
+   await capture('a',intro);await capture('b',intro+30000);await verify(intro,intro+30000);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'estimated');assert.match(g.delta,/^≈/);}assert.equal(W.ice.status,'estimated');assert.match(W.ice.delta,/^≈/);assert.equal(W.liquid.status,'estimated');
+   await capture('a',v5-1);await capture('b',v5);await verify(v5-1,v5);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'incomparable');assert.equal(g.delta,'н/с');}for(const q of Object.values(W)){assert.equal(q.status,'incomparable');assert.equal(q.delta,'н/с');}assert.equal(W.vapor.sourceA,'reconstruction');assert.equal(W.vapor.sourceB,'model');
    await capture('a',v5);await capture('b',v5+3600000);const core=await verify(v5,v5+3600000);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'comparable');assert.notEqual(g.delta,'—');}for(const w of Object.values(W))assert.equal(w.status,'comparable');assert.equal(number(W.ice.a),24);
    await p.locator('#compare-region').selectOption('2');assert.equal(number((await rows('water')).ice.a),2);assert.deepEqual(await rows('table'),core);assert.deepEqual(await rows('gases'),G);
    // Freeze A/B while scrubbing the real shared sticky timeline elsewhere.
