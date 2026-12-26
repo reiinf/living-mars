@@ -73,6 +73,27 @@ async function testV4(b,origin,url){
   }finally{await ctx.close();}
  }
 }
+// One actual-clock pass yields reviewable screenshots, not future test dates.
+async function testDockActual(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z');
+ const ctx=await b.newContext({viewport:{width:1366,height:900},reducedMotion:'reduce'});
+ try{
+  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+  await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+  const current=await p.evaluate(()=>Date.now());assert(Math.abs(current-Date.now())<10000);
+  const dock=p.locator('#archive-dock'),range=p.locator('#dock-range'),inline=p.locator('#archive-range');
+  if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'v072-top-actual-1366.png')});
+  await p.evaluate(()=>window.scrollTo(0,document.querySelector('#atmosphere').getBoundingClientRect().top+scrollY-135));await p.waitForFunction(()=>!document.querySelector('#archive-dock').hidden);
+  assert.equal(await dock.isVisible(),true);assert.equal(await range.inputValue(),await inline.inputValue());
+  assert(Number(await range.getAttribute('max'))<=Math.ceil((Date.now()-epoch)/1000),'actual user cannot scroll beyond current elapsed history');
+  if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'v072-dock-actual-1366.png')});
+  const pressure=await p.locator('#air-total').innerText();await range.evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}));});
+  await p.waitForFunction(()=>document.querySelector('#mode-label').textContent==='АРХИВ');assert.notEqual(await p.locator('#air-total').innerText(),pressure);
+  if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'v072-dock-actual-archive-1366.png')});
+  await p.locator('#dock-now').click();assert.equal(await p.locator('#mode-label').innerText(),'СЕЙЧАС');assert.deepEqual(errors,[]);
+  console.log('PASS v0.7.2 real current clock '+new Date(current).toISOString()+' on 1366×900, dock changes actual past and returns to live');
+ }finally{await ctx.close();}
+}
 
 // Test old staggered forecast under the frozen fixture AND the current unified schedule.
 // Future times are injected only into the explicit virtual browser contexts.
@@ -156,9 +177,98 @@ async function testV5(b,origin,url,unified=false){
  }
 }
 
+// Observer-control regressions introduced in 0.7.2. A fixed synthetic clock makes
+// DOM coordinates and subday sampling repeatable; the production clock remains real.
+async function testDock(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),daySec=86400,now=epoch+8.5*daySec*1000;
+ for(const [width,height] of [[1440,900],[1366,900],[390,844],[320,760]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const page=await ctx.newPage(),errors=[],outside=[];
+   await ctx.addInitScript(ms=>{Date.now=()=>ms;},now);
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await page.goto(url);await page.waitForSelector('html[data-ready=true]');
+   const dock=page.locator('#archive-dock'),range=page.locator('#dock-range'),inline=page.locator('#archive-range');
+   const title=page.locator('#dock-time'),inlineTitle=page.locator('#archive-time');
+   const tick=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const text=async id=>page.locator(id).innerText(),number=s=>Number(s.replaceAll('−','-').replaceAll(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+   const coords=()=>page.evaluate(()=>Object.fromEntries(['.eyebrow','h1','.lead','.chapter','.ticker','#viewport','#timeline','#archive-range'].map(k=>{const r=document.querySelector(k).getBoundingClientRect();return [k,[r.top+scrollY,r.left+scrollX,r.width,r.height]];})));
+   const stable=(a,b,message)=>Object.keys(a).forEach(id=>a[id].forEach((v,i)=>assert(Math.abs(v-b[id][i])<=.75,`${width} ${message} ${id} axis ${i}: ${v} -> ${b[id][i]}`)));
+   await tick();const baseline=await coords();assert.equal(await dock.isVisible(),false,'dock hidden when inline is not above viewport');
+   for(const layer of ['elevation','thermal','environment','world']){
+    await page.locator('#layer-switch button[data-layer='+layer+']').click();await tick();stable(baseline,await coords(),layer);
+    if(layer==='environment')for(const field of ['water','ice','life','temperature']){await page.locator('#environment-field').selectOption(field);await tick();stable(baseline,await coords(),'environment '+field);}
+   }
+   const scrollToPanel=async id=>{await page.evaluate(id=>{const box=document.querySelector(id);window.scrollTo(0,box.getBoundingClientRect().top+scrollY-140);},id);await page.waitForFunction(()=>!document.querySelector('#archive-dock').hidden&&document.querySelector('#archive-dock').getBoundingClientRect().height>0);await tick();await page.evaluate(id=>{const box=document.querySelector(id),dock=document.querySelector('#archive-dock');window.scrollTo(0,box.getBoundingClientRect().top+scrollY-dock.getBoundingClientRect().bottom-8);},id);await tick();};
+   const maybeScroll=()=>page.evaluate(()=>scrollY);
+   const topRect=()=>dock.boundingBox();
+   const sameCursor=async()=>{assert.equal(await range.inputValue(),await inline.inputValue(),'two inputs share the same cursor');assert.equal(await range.getAttribute('max'),await inline.getAttribute('max'));assert.equal(await title.innerText(),await inlineTitle.innerText());assert.equal(await page.locator('#dock-day').inputValue(),await page.locator('#archive-day').inputValue());};
+   const expected=async seconds=>page.evaluate(async({when,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(when);return {P:s.pressure,O:s.oxygenMbar,ice:s.hydrology?.sites[1].ice,vapor:s.hydrology?.sites[1].vapor};},{when:epoch+seconds*1000,base:origin+'/living-mars'});
+   const scrub=async seconds=>{await range.evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));},seconds);await tick();await sameCursor();};
+   await scrollToPanel('#atmosphere');const box=await topRect();assert(box&&box.y>=-.5&&box.y<10,'dock is fixed to viewport top');assert(box.height<height*.35,'dock must leave meaningful room for observation');
+   assert(await range.getAttribute('aria-label'),'sticky input accessible');assert(await range.getAttribute('aria-valuetext'),'sticky value accessible');await sameCursor();
+   const screenStart=await maybeScroll(),presentAir=await text('#air-total'),presentIce=await text('#hydro-ice'),presentVapor=await text('#hydro-vapor');
+   const selectedSeconds=3*daySec+12345;await scrub(selectedSeconds);assert.equal(Number(await range.inputValue()),selectedSeconds,'arbitrary subday scrub, not only an integer day');
+   const historical=await expected(selectedSeconds);assert(Math.abs(number(await text('#air-total'))-historical.P)<.002);assert.notEqual(await text('#air-total'),presentAir);assert.match(await text('#mode-label'),/АРХИВ/);
+   assert(Math.abs((await maybeScroll())-screenStart)<=2,'scrub may not jump page back to globe');
+   // Exercise the real pointer/touch target, not only synthetic input dispatch.
+   const track=await range.boundingBox();assert(track&&track.width>100);
+   if(width<500)await page.touchscreen.tap(track.x+track.width*.70,track.y+track.height/2);
+   else{await page.mouse.move(track.x+track.width*.36,track.y+track.height/2);await page.mouse.down();await page.mouse.move(track.x+track.width*.70,track.y+track.height/2,{steps:5});await page.mouse.up();}
+   await tick();await sameCursor();assert(Number(await range.inputValue())>selectedSeconds,'actual scrub control selects a different time');
+   assert(Math.abs((await maybeScroll())-screenStart)<=2,'physical scrub does not move reading position');
+   await page.locator('#dock-day').fill('2');await page.locator('#dock-day').press('Enter');await tick();await sameCursor();assert.equal(Number(await range.inputValue()),daySec);
+   await page.locator('#dock-next').click();await tick();await sameCursor();assert.equal(Number(await range.inputValue()),2*daySec);
+   await page.locator('#dock-prev').click();await tick();await sameCursor();assert.equal(Number(await range.inputValue()),daySec);
+   // Keyboard can use arbitrary range endpoints without moving the observer's viewport.
+   await range.focus();await range.press('Home');await tick();await sameCursor();assert.equal(await range.inputValue(),'0');
+   assert.equal(await page.locator('#atmosphere').getAttribute('data-record'),'partial');
+   await range.press('End');await tick();await sameCursor();assert.equal(await range.inputValue(),await range.getAttribute('max'));
+   assert(Number(await range.inputValue())<=Math.floor((now-epoch)/1000),'no future time allowed');
+   // Stay in a lower section for actual hydrology calculations, not a mirrored visual only.
+   await page.locator('#dock-now').click();await tick();await scrollToPanel('#subsurface');
+   const hydroStart=await maybeScroll(),headingY=await page.locator('#subsurface').evaluate(e=>e.getBoundingClientRect().top),hydroSeconds=2*daySec+34567;await scrub(hydroSeconds);
+   const historicalHydro=await expected(hydroSeconds);
+   assert(Math.abs(number(await text('#hydro-ice'))-historicalHydro.ice)<.002);
+   assert(Math.abs(number(await text('#hydro-vapor'))-historicalHydro.vapor)<.000005);assert.notEqual(await text('#hydro-vapor'),presentVapor);
+   // Preceding gas/metric rows can gain a wrapped line on a narrow phone. Adjusting
+   // scrollY to compensate is correct: the heading being read must not shift.
+   const actualHeadingY=await page.locator('#subsurface').evaluate(e=>e.getBoundingClientRect().top),actualScrollY=await maybeScroll();
+   assert(Math.abs(actualHeadingY-headingY)<=3,`historical hydrology heading jumped ${headingY} -> ${actualHeadingY}; scroll ${hydroStart} -> ${actualScrollY}`);
+   assert.equal(await page.locator('#hydro-observed').isVisible(),true);
+   // Cross the model-activation boundary while reading the lower section. The
+   // bounded sticky cursor now removes earlier panels, so absolute scrollY must
+   // legitimately compensate instead of abandoning the hydrology section.
+   await scrub(Math.floor(.25*daySec));assert.equal(await page.locator('#hydro-observed').isVisible(),false);
+   const pastHeadingY=await page.locator('#subsurface').evaluate(e=>e.getBoundingClientRect().top);
+   assert(Math.abs(pastHeadingY-headingY)<=3,`day1 rewind must keep hydrology heading ${headingY} -> ${pastHeadingY}`);
+   await scrub(hydroSeconds);assert.equal(await page.locator('#hydro-observed').isVisible(),true);
+   const restoredHeadingY=await page.locator('#subsurface').evaluate(e=>e.getBoundingClientRect().top);
+   assert(Math.abs(restoredHeadingY-headingY)<=3,'returning to the later chapter must retain the reading location');
+   await page.locator('#dock-speed').selectOption('4');assert.equal(await page.locator('#archive-speed').inputValue(),'4');
+   await page.locator('#dock-play').click();await page.waitForFunction(()=>Number(document.querySelector('#dock-range').value)>Number(document.querySelector('#dock-range').min));
+   await page.waitForFunction(old=>Number(document.querySelector('#dock-range').value)>old,hydroSeconds);
+   await page.locator('#dock-play').click();const pause=await range.inputValue();await page.waitForTimeout(300);assert.equal(await range.inputValue(),pause,'pause holds both sliders');await sameCursor();
+   await page.locator('#dock-now').click();await tick();await sameCursor();assert.equal(await text('#air-total'),presentAir);assert.equal(await text('#hydro-ice'),presentIce);assert.equal(await text('#hydro-vapor'),presentVapor);
+   assert(await page.locator('#dock-now').isDisabled());assert.equal(await text('#mode-label'),'СЕЙЧАС');
+   if(process.env.MARS_QA_DIR)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'v072-dock-synthetic-'+width+'.png')});
+   await page.evaluate(()=>window.scrollTo(0,0));await page.waitForFunction(()=>document.querySelector('#archive-dock').hidden);assert.equal(await dock.isVisible(),false);
+   await page.locator('#fullscreen').click();await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');
+   assert.equal(await dock.isVisible(),false,'fullscreen has one inline timeline, never a second offscreen dock');assert.equal(await inline.isVisible(),true);
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS v0.7.2 ${width}×${height}: stable hero across layers, sticky controls at lower sections, exact time/state sync, scroll retained, keyboard/playback/bounds, fullscreen, no overflow/error`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
- if(process.env.MARS_RELEASE_ONLY!=='1'){
+ await testDock(b,origin,url);
+ await testDockActual(b,origin,url);
+ if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];
    await p.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();outside.push(route.request().url());return route.abort();});
@@ -311,8 +421,10 @@ async function testV5(b,origin,url,unified=false){
  assert.equal(await pe.locator('#entries li').count(),1);await exhausted.close();
  console.log('PASS depleted reserves and journal rewind (legacy v3 scenario)');
  }
- if(process.env.MARS_V5_ONLY!=='1')await testV4(b,origin,url);
- if(process.env.MARS_UNIFIED_ONLY!=='1')await testV5(b,origin,url);
- await testV5(b,origin,url,true);
+ if(process.env.MARS_DOCK_ONLY!=='1'){
+  if(process.env.MARS_V5_ONLY!=='1')await testV4(b,origin,url);
+  if(process.env.MARS_UNIFIED_ONLY!=='1')await testV5(b,origin,url);
+  await testV5(b,origin,url,true);
+ }
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

@@ -21,7 +21,7 @@ function installFullscreen(){
   else{box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-modal');}
   btn.setAttribute('aria-pressed',String(now));btn.setAttribute('aria-label',now?'Выйти из полноэкранного режима':'На весь экран');btn.title=now?'Выйти из полноэкранного режима (Esc)':'На весь экран';
   path.setAttribute('d',now?'M10 4v6H4m16 0h-6V4m0 16v-6h6m-16 0h6v6':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
-  if(now)$('globe').focus({preventScroll:true});else{(returnFocus||btn).focus({preventScroll:true});returnFocus=null;}globe?.clearProbe();globe?.refresh();
+  if(now)$('globe').focus({preventScroll:true});else{(returnFocus||btn).focus({preventScroll:true});returnFocus=null;}globe?.clearProbe();globe?.refresh();syncArchiveDock();
  }
  async function exit(){
   if(fallback){fallback=false;sync();}
@@ -95,6 +95,7 @@ function renderLegend(s){
 }
 function renderObservation(s,v){
  lastView={s,v};
+ $('world-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ');
  if(layer==='thermal')$('thermal-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ');
  if(layer!=='environment')return;
  renderLegend(s);$('layer-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ')+' · 3 РАЙОНА';
@@ -129,7 +130,8 @@ function selectSite(i,scroll=false){
 function selectLayer(next){
  if(!['world','elevation','thermal','environment'].includes(next)||!globe)return;layer=next;
  for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.layer===layer));
- $('height-tools').hidden=layer!=='elevation';$('thermal-tools').hidden=layer!=='thermal';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ $('world-tools').hidden=layer!=='world';$('height-tools').hidden=layer!=='elevation';$('thermal-tools').hidden=layer!=='thermal';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ document.querySelector('.layer-slot').scrollTop=0;
  if(layer==='environment'&&activeSite>=0)inspectRegion=activeSite;
  globe.setLayer(layer);detailLabel();if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
 }
@@ -268,21 +270,72 @@ function timestamp(ms){return stampFormat.format(ms)+' UTC';}
 function clock(age){const sec=Math.min(86399,Math.max(0,Math.floor((age-Math.floor(age))*86400)));
  return two(Math.floor(sec/3600))+':'+two(Math.floor(sec/60)%60)+':'+two(sec%60);}
 function timelineView(v){
- const archive=v.mode!=='live',range=$('archive-range'),maxSec=Math.max(0,Math.floor(v.total/1000));
- range.max=String(maxSec);range.value=String(Math.min(maxSec,Math.floor(v.age/1000)));range.setAttribute('aria-valuetext','День '+two(v.day+1)+' · '+timestamp(v.ms));
- range.disabled=maxSec===0;
- $('archive-time').textContent='ДЕНЬ '+two(v.day+1)+' · '+timestamp(v.ms);
- $('archive-age').textContent=v.total>=DAY?'ДЕНЬ '+two(v.lastDay+1):'СЕЙЧАС';
- const input=$('archive-day');input.max=String(v.lastDay+1);if(document.activeElement!==input)input.value=String(v.day+1);
- $('archive-prev').disabled=v.age<=0;$('archive-next').disabled=v.age>=v.total-1;
- $('archive-now').disabled=!archive;$('archive-play').disabled=v.total<=1;
- $('archive-play-text').textContent=v.playing?'Ⅱ Пауза':'▶ История';
- $('archive-play').setAttribute('aria-label',v.playing?'Пауза таймлапса':'Воспроизвести историю');
- $('archive-dot').classList.toggle('archive',archive);$('timeline').dataset.archive=String(archive);
+ const archive=v.mode!=='live',maxSec=Math.max(0,Math.floor(v.total/1000)),text='ДЕНЬ '+two(v.day+1)+' · '+timestamp(v.ms);
+ // Both sets of controls render the same cursor. The dock has no clock,
+ // playback state, or history of its own.
+ for(const prefix of ['archive','dock']){
+  const control=key=>$(prefix+'-'+key),range=control('range'),input=control('day');
+  range.max=String(maxSec);range.value=String(Math.min(maxSec,Math.floor(v.age/1000)));range.setAttribute('aria-valuetext','День '+two(v.day+1)+' · '+timestamp(v.ms));range.disabled=maxSec===0;
+  control('time').textContent=text;control('time').dateTime=new Date(v.ms).toISOString();
+  control('age').textContent=v.total>=DAY?'ДЕНЬ '+two(v.lastDay+1):'СЕЙЧАС';
+  input.max=String(v.lastDay+1);if(document.activeElement!==input)input.value=String(v.day+1);
+  control('prev').disabled=v.age<=0;control('next').disabled=v.age>=v.total-1;
+  control('now').disabled=!archive;control('play').disabled=v.total<=1;
+  control('play-text').textContent=prefix==='dock'?(v.playing?'Ⅱ':'▶'):(v.playing?'Ⅱ Пауза':'▶ История');
+  const playLabel=v.playing?'Пауза таймлапса':'Воспроизвести историю';control('play').setAttribute('aria-label',playLabel);control('play').title=playLabel;
+  if(document.activeElement!==control('speed'))control('speed').value=String(v.speed);
+  control('dot').classList.toggle('archive',archive);
+ }
+ $('timeline').dataset.archive=$('archive-dock').dataset.archive=String(archive);
  $('mode-label').dataset.archive=String(archive);
  $('origin').setAttribute('aria-pressed',String(archive&&v.age===0));$('live').setAttribute('aria-pressed',String(!archive));
 }
+function syncArchiveDock(){
+ const dock=$('archive-dock'),original=$('timeline');if(!dock||!original)return;
+ const fullscreen=Boolean(document.fullscreenElement)||document.body.classList.contains('mars-fullscreen');
+ const visible=!fullscreen&&original.getBoundingClientRect().bottom<=0;
+ if(dock.hidden===!visible)return;
+ // If keyboard focus was in the dock when the inline archive returns,
+ // retain its logical counterpart without dragging the viewport anywhere.
+ const active=document.activeElement,focused=!visible&&dock.contains(active)?active.id.replace(/^dock-/,'archive-'):null;
+ dock.hidden=!visible;
+ if(focused)$(focused)?.focus({preventScroll:true});
+}
+function installArchiveDock(){
+ let pending=false;const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;syncArchiveDock();});};
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
+ document.addEventListener('fullscreenchange',schedule);
+ if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);ro.observe($('planet-observer'));ro.observe($('timeline'));}
+ syncArchiveDock();
+}
+// During playback or scrubbing from a distant section, preceding lab blocks
+// may legitimately change height when a chapter changes. Keep the section
+// being read under the stationary dock rather than forcing a return to the
+// globe, or retaining a scroll offset into the wrong section.
+function dockAnchor(){
+ const dock=$('archive-dock');if(dock.hidden)return null;
+ const paper=document.querySelector('.paper'),edge=dock.getBoundingClientRect().bottom+12,x=Math.min(innerWidth-4,Math.max(4,paper.getBoundingClientRect().left+innerWidth*.45)),y=Math.min(innerHeight-2,edge);
+ // Prefer the nearby section heading if it is entering the readable area.
+ // Otherwise an outgoing table just above it might become shorter on rewind
+ // and make the heading the visitor was approaching jump under the dock.
+ const nearby=[...paper.querySelectorAll('section,details#about')].find(q=>{const r=q.getBoundingClientRect();return r.top>=edge-9&&r.top<=edge+Math.min(innerHeight*.26,185);});
+ let el=nearby||document.elementFromPoint(x,y)?.closest('.paper article,.paper section,.paper details,footer');
+ if(!el){el=[...paper.querySelectorAll('section,details')].find(q=>{const r=q.getBoundingClientRect();return r.top<=edge&&r.bottom>edge;});}
+ if(!el)return null;
+ const chain=[];while(el&&el!==paper){if(el.getClientRects().length){const r=el.getBoundingClientRect();chain.push({el,top:r.top,height:r.height});}el=el.parentElement?.closest('.paper article,.paper section,.paper details,footer');}
+ return {chain,edge};
+}
+function retainDockAnchor(anchor){
+ if(!anchor||$('archive-dock').hidden)return;
+ const old=anchor.chain.find(({el})=>el.isConnected&&el.getClientRects().length);if(!old)return;
+ const rect=old.el.getBoundingClientRect();
+ // If the exact block became shorter than the reading position, retain its
+ // last available line instead of scrolling past the next section.
+ const desired=rect.height<old.height-1?Math.max(old.top,anchor.edge+25-rect.height):old.top,delta=rect.top-desired;
+ if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+}
 function showState(v=timeline.view(Date.now(),performance.now())){
+ const anchor=dockAnchor();
  timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
  if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
@@ -305,21 +358,26 @@ function showState(v=timeline.view(Date.now(),performance.now())){
    }$('entries').replaceChildren(fragment);lastJournal=key;
  }
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
- return s;
+ retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
  const update=action=>{action(Date.now(),performance.now());showState();};
- for(const id of ['origin','live','archive-play','archive-speed','archive-day','cause-region'])$(id).disabled=false;
+ for(const id of ['origin','live','cause-region'])$(id).disabled=false;
  $('origin').onclick=()=>update(now=>timeline.seek(world.epoch,now));
- $('live').onclick=$('archive-now').onclick=()=>update(now=>timeline.live(now));
- $('archive-range').oninput=e=>update(now=>timeline.seek(world.epoch+Number(e.target.value)*1000,now));
- $('archive-prev').onclick=()=>update((now,p)=>timeline.stepDay(-1,now,p));
- $('archive-next').onclick=()=>update((now,p)=>timeline.stepDay(1,now,p));
- $('archive-play').onclick=()=>update((now,p)=>{if(timeline.view(now,p).playing)timeline.pause(now,p);else timeline.play(now,p);});
- $('archive-speed').onchange=e=>update((now,p)=>timeline.setSpeed(Number(e.target.value),now,p));
- const input=$('archive-day');
- const jump=()=>{const n=Number(input.value);if(!Number.isFinite(n)||n<1){input.value=String(timeline.view(Date.now(),performance.now()).day+1);return;}update(now=>timeline.jumpDay(n-1,now));input.value=String(timeline.view(Date.now(),performance.now()).day+1);};
- input.onchange=jump;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};
+ $('live').onclick=()=>update(now=>timeline.live(now));
+ for(const prefix of ['archive','dock']){
+  const control=key=>$(prefix+'-'+key),input=control('day');
+  for(const key of ['play','speed','day'])control(key).disabled=false;
+  control('now').onclick=()=>update(now=>timeline.live(now));
+  control('range').oninput=e=>update(now=>timeline.seek(world.epoch+Number(e.target.value)*1000,now));
+  control('prev').onclick=()=>update((now,p)=>timeline.stepDay(-1,now,p));
+  control('next').onclick=()=>update((now,p)=>timeline.stepDay(1,now,p));
+  control('play').onclick=()=>update((now,p)=>{if(timeline.view(now,p).playing)timeline.pause(now,p);else timeline.play(now,p);});
+  control('speed').onchange=e=>update((now,p)=>timeline.setSpeed(Number(e.target.value),now,p));
+  const jump=()=>{const n=Number(input.value);if(!Number.isFinite(n)||n<1){input.value=String(timeline.view(Date.now(),performance.now()).day+1);return;}update(now=>timeline.jumpDay(n-1,now));input.value=String(timeline.view(Date.now(),performance.now()).day+1);};
+  input.onchange=jump;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};
+ }
+ installArchiveDock();
  $('cause-region').onchange=e=>{causeRegion=Number(e.target.value);showState();};
 }
 async function main(){

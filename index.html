@@ -10,6 +10,18 @@
 <header><div class="shell mast"><a class="brand" href="#planet"><img src="./assets/orbit.svg" width="36" height="36" alt=""><b>Living Mars</b></a>
 <nav aria-label="Навигация"><a href="#planet">Планета</a><a href="#environment">Среда</a><a href="#journal">Журнал</a></nav>
 <a class="source" href="https://github.com/reiinf/living-mars">Исходный код <span aria-hidden="true">↗</span></a></div></header>
+<aside id="archive-dock" class="archive-dock" hidden aria-label="Закреплённый архив мира">
+ <div class="shell dock-inner">
+  <div class="dock-status"><div class="timeline-title"><span class="time-dot" id="dock-dot"></span><b>АРХИВ МИРА</b></div><time id="dock-time">ДЕНЬ 01</time></div>
+  <div class="dock-scale"><input id="dock-range" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Момент истории в закреплённом архиве"><div class="dock-extents"><span>НАЧАЛО</span><span id="dock-age">СЕЙЧАС</span></div></div>
+  <div class="dock-actions">
+   <div class="dock-transport"><button type="button" id="dock-prev" aria-label="Предыдущий ежедневный снимок" title="Предыдущий день" disabled>‹</button><button type="button" id="dock-play" aria-label="Воспроизвести историю" title="Воспроизвести историю" disabled><span id="dock-play-text" aria-hidden="true">▶</span></button><button type="button" id="dock-next" aria-label="Следующий ежедневный снимок" title="Следующий день" disabled>›</button></div>
+   <label title="Скорость относительно обычного воспроизведения"><span class="sr-only">Скорость таймлапса в закреплённом архиве</span><select id="dock-speed" disabled><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+   <label class="dock-jump" title="Перейти к началу выбранного дня"><span class="dock-day-label" aria-hidden="true">День</span><input id="dock-day" type="number" min="1" max="1" value="1" inputmode="numeric" disabled aria-label="День архивного снимка в закреплённом архиве"></label>
+   <button id="dock-now" type="button" class="dock-now" disabled>Сейчас</button>
+  </div>
+ </div>
+</aside>
 <main id="planet"><section class="night"><div class="shell stage">
 <div class="intro"><p class="eyebrow"><span class="rule"></span> ОРБИТАЛЬНАЯ ОБСЕРВАТОРИЯ</p>
 <h1>Живой<br><i>Марс.</i></h1>
@@ -39,7 +51,18 @@
 <div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag" id="map-detail">VIKING / ОБЗОР</span></div></div>
 <div class="controls"><div><button id="rotate" class="rot" aria-label="Автовращение" aria-pressed="false" disabled><span id="rotate-icon" aria-hidden="true">Ⅱ</span> <span id="rotate-text">Вращение</span></button>
 <button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button><button id="fullscreen" class="fullscreen-button" title="На весь экран" aria-label="На весь экран" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
-<p class="help" id="globe-help">Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.</p><div class="layer-tools" id="height-tools" hidden><div class="layer-head"><span class="layer-kicker" id="height-status">MOLA · ВЫСОТЫ</span><div class="pole-actions" role="group" aria-label="Осмотреть полярную область">
+<p class="help" id="globe-help">Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.</p><div class="timeline" id="timeline" aria-label="История планеты">
+<div class="timeline-head"><div class="timeline-title"><span class="time-dot" id="archive-dot"></span><b>АРХИВ МИРА</b></div><time id="archive-time">День 01</time></div>
+<input id="archive-range" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Момент истории планеты">
+<div class="timeline-foot"><span>НАЧАЛО</span><span id="archive-age">СЕЙЧАС</span></div>
+<div class="timeline-actions">
+<div class="archive-transport"><button type="button" id="archive-prev" aria-label="Предыдущий ежедневный снимок" title="Предыдущий ежедневный снимок" disabled>‹</button><button type="button" id="archive-play" aria-label="Воспроизвести историю" disabled><span id="archive-play-text">▶ История</span></button><button type="button" id="archive-next" aria-label="Следующий ежедневный снимок" title="Следующий ежедневный снимок" disabled>›</button></div>
+<label class="archive-speed" title="Скорость относительно обычного воспроизведения"><span class="sr-only">Скорость таймлапса</span><select id="archive-speed" disabled><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label class="archive-jump" title="Нажмите Enter для снимка начала выбранного дня"><span>День</span><input id="archive-day" type="number" min="1" max="1" value="1" inputmode="numeric" disabled aria-label="День архивного снимка"><span class="sr-only">Начало выбранных суток</span></label>
+<button type="button" id="archive-now" class="archive-now" disabled>Сейчас</button>
+</div><div id="archive-mini" class="archive-mini" aria-label="Сводка выбранного момента"><span id="mini-temp">−63 °C</span><span id="mini-pressure">6,36 мбар</span><span id="mini-water">Вода 0%</span><span id="mini-life">Жизнь 0%</span><span id="mini-oxygen">O₂ 0,13%</span></div><p class="timeline-help">Каждый день доступен с его начала. Таймлапс воспроизводит только прошедшее время.</p>
+</div>
+<div class="layer-slot"><div class="layer-tools world-tools" id="world-tools"><div class="layer-head"><span class="layer-kicker">ПОВЕРХНОСТЬ МАРСА · VIKING</span><span class="layer-kicker" id="world-moment"></span></div><p class="layer-note">Основной вид: настоящие карты поверхности и рассчитанное освещение выбранного момента. При увеличении подгружаются фрагменты более подробной мозаики. Другие слои показывают высоты, оценку температуры и три расчётных района.</p></div><div class="layer-tools" id="height-tools" hidden><div class="layer-head"><span class="layer-kicker" id="height-status">MOLA · ВЫСОТЫ</span><div class="pole-actions" role="group" aria-label="Осмотреть полярную область">
 <button id="pole-north" type="button" disabled aria-pressed="false">Северная шапка</button>
 <button id="pole-south" type="button" disabled aria-pressed="false">Южная шапка</button></div></div>
 <div class="height-scale" aria-label="Шкала высоты над ареоидом, километры"><div></div><span>−8</span><span>−4</span><span>0</span><span>+4</span><span>+8</span><span>+16</span><span>+21 км</span></div><p class="layer-note">Реальная высота MOLA относительно ареоида, грубая сетка 0,5°. Полярные шапки можно осмотреть, но таяние отдельно пока не рассчитывается.</p>
@@ -57,17 +80,7 @@
 <div class="layer-legend" id="layer-legend"></div>
 <div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-temp">—</strong><strong id="inspect-pressure" hidden>—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
 <p class="layer-note" id="inspect-cause"></p><p class="layer-note" id="layer-description">Цветные метки относятся только к трём расчётным районам, не к остальной планете.</p>
-</div><div class="timeline" id="timeline" aria-label="История планеты">
-<div class="timeline-head"><div class="timeline-title"><span class="time-dot" id="archive-dot"></span><b>АРХИВ МИРА</b></div><time id="archive-time">День 01</time></div>
-<input id="archive-range" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Момент истории планеты">
-<div class="timeline-foot"><span>НАЧАЛО</span><span id="archive-age">СЕЙЧАС</span></div>
-<div class="timeline-actions">
-<div class="archive-transport"><button type="button" id="archive-prev" aria-label="Предыдущий ежедневный снимок" title="Предыдущий ежедневный снимок" disabled>‹</button><button type="button" id="archive-play" aria-label="Воспроизвести историю" disabled><span id="archive-play-text">▶ История</span></button><button type="button" id="archive-next" aria-label="Следующий ежедневный снимок" title="Следующий ежедневный снимок" disabled>›</button></div>
-<label class="archive-speed" title="Скорость относительно обычного воспроизведения"><span class="sr-only">Скорость таймлапса</span><select id="archive-speed" disabled><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-<label class="archive-jump" title="Нажмите Enter для снимка начала выбранного дня"><span>День</span><input id="archive-day" type="number" min="1" max="1" value="1" inputmode="numeric" disabled aria-label="День архивного снимка"><span class="sr-only">Начало выбранных суток</span></label>
-<button type="button" id="archive-now" class="archive-now" disabled>Сейчас</button>
-</div><div id="archive-mini" class="archive-mini" aria-label="Сводка выбранного момента"><span id="mini-temp">−63 °C</span><span id="mini-pressure">6,36 мбар</span><span id="mini-water">Вода 0%</span><span id="mini-life">Жизнь 0%</span><span id="mini-oxygen">O₂ 0,13%</span></div><p class="timeline-help">Каждый день доступен с его начала. Таймлапс воспроизводит только прошедшее время.</p>
-</div></div>
+</div></div></div>
 </div><div class="shell ticker"><span class="live"><i></i><b id="mode-label">СЕЙЧАС</b></span><span id="day-label">ДЕНЬ 01</span><span id="clock">00:00:00</span><span class="tline"></span><span class="unique">МИР 01 <b> / </b> ОБЩИЙ ДЛЯ ВСЕХ</span></div></section>
 <div class="paper"><div class="shell">
 <section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</span> <a href="#atmosphere">Состав атмосферы ↓</a> · <a href="#subsurface">Водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
