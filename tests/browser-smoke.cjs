@@ -19,6 +19,9 @@ async function useStaggeredV5Snapshot(ctx){await ctx.route('**/data/world.json*'
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
+// Immersive mode intentionally hides the old controls. Existing regression
+// cases reveal them explicitly instead of assuming they consume permanent space.
+async function showFullscreenTools(p){const button=p.locator('#fullscreen-tools');if(await button.isVisible()&&await button.getAttribute('aria-expanded')==='false')await button.click();}
 // Keep the full original water-column regression under its frozen specification.
 async function testV4(b,origin,url){
  const epoch=Date.parse('2026-12-25T17:18:24.945Z'),dayMs=86400000;
@@ -359,8 +362,84 @@ async function testImpact(b,origin,url){
  }
 }
 
+// Immersive mode: all space goes to the globe, archive is the only persistent
+// transport overlay, and detailed controls are revealed without resizing it.
+async function testImmersive(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),daySec=86400,now=epoch+4.25*daySec*1000;
+ const cases=[[1919,1079,true,false],[1440,900,true,false],[1919,1079,false,false],[390,844,false,false],[320,760,false,false],[844,390,false,false],[1919,1079,true,true]];
+ for(const [width,height,native,actual] of cases){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const page=await ctx.newPage(),errors=[],outside=[];
+   if(!native)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
+   if(!actual)await ctx.addInitScript(ms=>{Date.now=()=>ms;},now);
+   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await page.goto(url);await page.waitForSelector('html[data-ready=true]');
+   const clock=await page.evaluate(()=>Date.now());if(actual)assert(Math.abs(clock-Date.now())<10000);
+   const globe=page.locator('#globe'),box=page.locator('#planet-observer'),tools=page.locator('#fullscreen-tools'),menu=page.locator('#fullscreen-menu'),range=page.locator('#archive-range');
+   const tick=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const txt=id=>page.locator(id).textContent();
+   const rect=async id=>page.locator(id).evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};});
+   const camera=()=>rect('#globe');const original=await camera();const normalLayerParent=await page.locator('#layer-switch').evaluate(el=>el.parentElement.id);
+   const normalControlsParent=await page.locator('#globe-controls').evaluate(el=>el.parentElement.id);
+   const cursor=await range.inputValue(),mode=await txt('#mode-label'),notes=await txt('#entries');
+   assert.equal(await tools.isVisible(),false);assert.equal(await page.locator('#fullscreen-exit').isVisible(),false);
+   await page.locator('#fullscreen').click();await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');await tick();
+   assert.equal(await box.evaluate(e=>document.fullscreenElement===e),native);if(!native)assert(await box.evaluate(e=>e.classList.contains('is-expanded')));
+   const expanded=await camera(),timelineRect=await rect('#timeline'),win=await page.evaluate(()=>({w:innerWidth,h:innerHeight}));
+   assert(expanded.w>=win.w*.98&&expanded.h>=win.h*.98&&expanded.y<=3&&expanded.x<=3,`${width} globe must fill nearly all viewport, measured ${JSON.stringify(expanded)}`);
+   assert(timelineRect.h<=Math.min(height*.32,width<500?190:130)&&timelineRect.y+timelineRect.h<=win.h+1,'compact timeline overlays lower edge, does not consume viewport');
+   assert.equal(await tools.isVisible(),true);assert.equal(await tools.getAttribute('aria-expanded'),'false');assert.equal(await menu.isVisible(),false);
+   assert.equal(await page.locator('#fullscreen-exit').isVisible(),true);assert.equal(await page.locator('#archive-dock').isVisible(),false);
+   for(const id of ['#layer-switch','#globe-controls','.layer-slot','#globe-help'])assert.equal(await page.locator(id).isVisible(),false,'default immersive chrome hides '+id);
+   assert.equal(await page.locator('#impact-focus-top').isVisible(),true);assert.equal(await page.locator('#impact-plan-open').isVisible(),true);
+   const sameView=async()=>{const r=await camera();assert(Math.abs(r.w-expanded.w)<1&&Math.abs(r.h-expanded.h)<1&&Math.abs(r.x-expanded.x)<1&&Math.abs(r.y-expanded.y)<1,'tools do not take space away from fullscreen globe');};
+   if(actual){assert.equal(await txt('#mode-label'),'СЕЙЧАС');if(process.env.MARS_QA_DIR)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'v074-fullscreen-actual-1919.png')});}
+   else{
+    assert.equal(await range.inputValue(),cursor);assert.equal(await txt('#mode-label'),mode);assert.equal(await txt('#entries'),notes);
+    await globe.focus();const startZoom=Number((await txt('#zoom')).replace('%',''));await page.keyboard.press('+');await page.waitForFunction(z=>Number(document.querySelector('#zoom').textContent.replace('%',''))>z,startZoom);
+    await page.keyboard.press('Home');await page.waitForFunction(()=>document.querySelector('#zoom').textContent==='100%');await sameView();
+    const scrubSec=1*daySec+12345;await range.evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},scrubSec);await tick();assert.equal(Number(await range.inputValue()),scrubSec);assert.equal(await txt('#mode-label'),'АРХИВ');assert.match(await txt('#archive-time'),/ДЕНЬ 02/);await sameView();
+    const track=await range.boundingBox();assert(track&&track.width>80);if(width<500)await page.touchscreen.tap(track.x+track.width*.70,track.y+track.height/2);else await page.mouse.click(track.x+track.width*.70,track.y+track.height/2);await tick();
+    assert(Number(await range.inputValue())>scrubSec,'real fullscreen overlay pointer/touch changes the selected time');await sameView();
+    await page.locator('#archive-day').fill('3');await page.locator('#archive-day').press('Enter');assert.equal(Number(await range.inputValue()),2*daySec);
+    await range.focus();await range.press('End');assert.equal(await range.inputValue(),await range.getAttribute('max'));assert(Number(await range.inputValue())<=Math.floor((now-epoch)/1000));
+    await page.locator('#archive-now').click();assert.equal(await txt('#mode-label'),'СЕЙЧАС');assert.equal(await range.inputValue(),cursor);assert.equal(await txt('#entries'),notes);
+   }
+   await tools.focus();await tools.press('Enter');await page.waitForFunction(()=>document.querySelector('#fullscreen-tools').getAttribute('aria-expanded')==='true');assert(await menu.isVisible());assert(await page.locator('#globe-controls').isVisible());assert(await page.locator('#layer-switch').isVisible());await sameView();
+   const menuRect=await rect('#fullscreen-menu');assert(menuRect.y>=0&&menuRect.x>=0&&menuRect.x+menuRect.w<=win.w+1&&menuRect.y+menuRect.h<=win.h+1,'revealed controls fit viewport, including short landscape');
+   if(actual&&process.env.MARS_QA_DIR)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'v074-tools-actual-1919.png')});
+   if(!actual){
+    for(const layer of ['elevation','thermal','environment','world']){await page.locator('#layer-switch button[data-layer='+layer+']').click();await page.waitForFunction(l=>document.querySelector('#globe').dataset.layer===l,layer);assert(await menu.isVisible());await sameView();}
+    const z=await txt('#zoom');await page.locator('#plus').click();assert.notEqual(await txt('#zoom'),z);await page.locator('#minus').click();assert.equal(await txt('#zoom'),z);
+    await page.locator('#rotate').click();assert.equal(await page.locator('#rotate').getAttribute('aria-pressed'),'true');await page.locator('#rotate').click();assert.equal(await page.locator('#rotate').getAttribute('aria-pressed'),'false');await page.locator('#reset').click();await sameView();
+    if(await page.locator('#fullscreen-site').isVisible()){const opt=await page.locator('#fullscreen-site option').evaluateAll(os=>os.filter(o=>!o.disabled&&o.value&&/Эллада/i.test(o.textContent)).map(o=>o.value));assert(opt.length,'fullscreen menu has atlas locations');await page.locator('#fullscreen-site').selectOption(opt[0]);await page.waitForFunction(()=>/42\.4° Ю/.test(document.querySelector('#coord').textContent));assert.equal(await menu.isVisible(),false,'site navigation returns to clear globe');await showFullscreenTools(page);}
+   }
+   await page.locator('#fullscreen-menu-close').click();assert.equal(await menu.isVisible(),false);assert.equal(await tools.getAttribute('aria-expanded'),'false');await sameView();assert.equal(await globe.isVisible(),true);
+   // The existing crater shortcuts must work with tools collapsed, including the
+   // enlarged plan. Esc first closes the plan, then exits immersive view.
+   await page.locator('#impact-focus-top').click();await page.waitForFunction(()=>document.querySelector('#globe').dataset.impactVisible==='true'&&/165\.4° В/.test(document.querySelector('#coord').textContent));await sameView();
+   await page.locator('#impact-plan-open').click();await page.waitForFunction(()=>document.querySelector('#impact-dialog').open&&document.querySelector('#impact-modal-map').dataset.scenario==='fictional-crater');
+   const plan=await rect('#impact-dialog');assert(plan.x>=0&&plan.y>=0&&plan.x+plan.w<=win.w+1&&plan.y+plan.h<=win.h+1);
+   if(actual&&process.env.MARS_QA_DIR)await page.screenshot({path:path.join(process.env.MARS_QA_DIR,'v074-crater-plan-actual-1919.png')});
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await page.locator('#fullscreen').getAttribute('aria-pressed'),'true');
+   if(actual)await page.locator('#fullscreen-exit').click();else await page.keyboard.press('Escape');
+   await page.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');await tick();
+   assert.equal(await tools.isVisible(),false);assert.equal(await menu.isVisible(),false);assert.equal(await page.locator('#layer-switch').evaluate(el=>el.parentElement.id),normalLayerParent);assert.equal(await page.locator('#globe-controls').evaluate(el=>el.parentElement.id),normalControlsParent);
+   const restored=await camera();assert(Math.abs(restored.w-original.w)<=1&&Math.abs(restored.h-original.h)<=1,'normal globe layout restored');
+   assert.equal(await txt('#entries'),notes);if(!actual){assert.equal(await range.inputValue(),cursor);assert.equal(await txt('#mode-label'),mode);}
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS immersive ${width}×${height} ${native?'native':'fallback'} ${actual?'actual '+new Date(clock).toISOString():'synthetic'}: globe ${Math.round(expanded.w)}×${Math.round(expanded.h)}, archive overlay, reveal/camera/crater/modal/keyboard, restoration`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ await testImmersive(b,origin,url);
+ if(process.env.MARS_IMMERSIVE_ONLY==='1')return;
  await testImpact(b,origin,url);
  if(process.env.MARS_IMPACT_ONLY==='1')return;
  await testDock(b,origin,url);
@@ -450,7 +529,7 @@ async function testImpact(b,origin,url){
    assert(await p.locator('#planet-observer').evaluate(el=>el===document.fullscreenElement||el.classList.contains('is-expanded')));
    if(w<500)assert(await p.locator('#planet-observer').evaluate(el=>el.classList.contains('is-expanded')));
    const expanded=await p.locator('#planet-observer').boundingBox();assert(expanded.width>=w-2&&expanded.height>=h-2,'expanded planet spans the whole viewport');
-   assert.equal(await p.locator('#environment-tools').isVisible(),true);assert.equal(await p.locator('#inspect-region').isVisible(),true);
+   await showFullscreenTools(p);assert.equal(await p.locator('#environment-tools').isVisible(),true);assert.equal(await p.locator('#inspect-region').isVisible(),true);
    await p.locator('#globe').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'true');
    const envBounds=await p.locator('#environment-tools').boundingBox();assert(envBounds.y+envBounds.height<=expanded.height+1);
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
@@ -484,7 +563,7 @@ async function testImpact(b,origin,url){
    await p.waitForFunction(()=>!document.querySelector('#probe-info').hidden&&document.querySelector('#probe-info').dataset.pinned==='false');
    await p.mouse.click(globe.x+globe.width/2,globe.y+globe.height/2);
    assert.equal(await p.locator('#probe-info').getAttribute('data-pinned'),'false','fullscreen deep zoom mouse click never pins');
-   await p.locator('#plus').hover();assert.equal(await p.locator('#probe-info').isVisible(),false,'fullscreen mouseleave after click hides hover');
+   await showFullscreenTools(p);await p.locator('#plus').hover();assert.equal(await p.locator('#probe-info').isVisible(),false,'fullscreen mouseleave after click hides hover');
    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'zoom-'+w+'.png')});
    assert.equal(await p.locator('#zoom').innerText(),'640%');await p.getByRole('button',{name:'Выйти из полноэкранного режима'}).click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
    await p.locator('#reset').click();assert.equal(await p.locator('#zoom').innerText(),'100%');

@@ -13,13 +13,43 @@ const two=x=>String(x).padStart(2,'0');
 const places=[...document.querySelectorAll('.place')];
 const defaultHelp='Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.';
 function installFullscreen(){
- const box=$('planet-observer'),btn=$('fullscreen'),path=btn.querySelector('path');let fallback=false,expanded=false,returnFocus=null;
+ const box=$('planet-observer'),btn=$('fullscreen'),path=btn.querySelector('path'),
+   chrome=$('fullscreen-chrome'),tools=$('fullscreen-tools'),menu=$('fullscreen-menu');
+ let fallback=false,expanded=false,returnFocus=null;
+ // Relocate the actual controls, not cloned widgets or a second model of
+ // their state. The original parents/next siblings restore the normal page.
+ const movable=[['layer-switch','fullscreen-layer-host'],['globe-controls','fullscreen-controls-host'],
+  ['globe-coordinates','fullscreen-coordinates-host'],['layer-slot','fullscreen-detail-host']].map(([id,host])=>{
+   const el=$(id);return {el,host:$(host),parent:el.parentNode,next:el.nextSibling};
+  });
+ function reveal(show,focus=false){
+  menu.hidden=!show;tools.setAttribute('aria-expanded',String(show));box.classList.toggle('fullscreen-menu-open',show);
+  if(show){globe?.clearProbe();if(focus)($('layer-switch').querySelector('[aria-pressed=true]')||$('fullscreen-menu-close')).focus({preventScroll:true});}
+  else if(focus)tools.focus({preventScroll:true});
+ }
+ tools.onclick=()=>reveal(menu.hidden,true);$('fullscreen-menu-close').onclick=()=>reveal(false,true);
+ $('fullscreen-exit').onclick=()=>exit();
+ $('fullscreen-site').onchange=e=>{
+  const choice=e.target.value;if(!choice)return;
+  if(choice==='impact'||choice==='fracture')selectImpact(choice==='impact'?IMPACT_SITE:FRACTURE_SITE);
+  else selectSite(Number(choice));
+  e.target.value='';reveal(false);$('globe').focus({preventScroll:true});
+ };
+ box.addEventListener('pointerdown',e=>{
+  if(expanded&&!menu.hidden&&!menu.contains(e.target)&&!chrome.contains(e.target)&&!$('impact-dialog').open)reveal(false);
+ },true);
  function sync(){
   const now=fallback||document.fullscreenElement===box;
   if(now===expanded)return;expanded=now;
   box.classList.toggle('is-expanded',fallback);document.body.classList.toggle('mars-fullscreen',fallback);
-  if(now){box.setAttribute('role','dialog');box.setAttribute('aria-label','Полноэкранный глобус Марса');if(fallback)box.setAttribute('aria-modal','true');}
-  else{box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-modal');}
+  reveal(false);chrome.hidden=!now;
+  if(now){
+   box.setAttribute('role','dialog');box.setAttribute('aria-label','Полноэкранный глобус Марса');if(fallback)box.setAttribute('aria-modal','true');
+   for(const {el,host} of movable)host.append(el);
+  }else{
+   box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-modal');
+   for(const {el,parent,next} of movable)parent.insertBefore(el,next?.parentNode===parent?next:null);
+  }
   btn.setAttribute('aria-pressed',String(now));btn.setAttribute('aria-label',now?'Выйти из полноэкранного режима':'На весь экран');btn.title=now?'Выйти из полноэкранного режима (Esc)':'На весь экран';
   path.setAttribute('d',now?'M10 4v6H4m16 0h-6V4m0 16v-6h6m-16 0h6v6':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
   if(now)$('globe').focus({preventScroll:true});else{(returnFocus||btn).focus({preventScroll:true});returnFocus=null;}globe?.clearProbe();globe?.refresh();syncArchiveDock();
@@ -40,7 +70,7 @@ function installFullscreen(){
  document.addEventListener('keydown',e=>{
   if(!expanded||$('impact-dialog')?.open)return;
   if(e.key==='Escape'){e.preventDefault();exit();}
-  if(e.key==='Tab'&&fallback){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex],input:not(:disabled),select:not(:disabled)')].filter(el=>el.getClientRects().length>0);if(!els.length)return;
+  if(e.key==='Tab'){const els=[...box.querySelectorAll('button:not(:disabled),canvas[tabindex],input:not(:disabled),select:not(:disabled),a[href],summary')].filter(el=>el.getClientRects().length>0&&el.tabIndex>=0);if(!els.length)return;
    if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus();}
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
@@ -80,8 +110,10 @@ function renderProbe(point){
  const impactNote=$('probe-impact');
  impactNote.hidden=!point.impact;impactNote.textContent=point.impact?'Зона сценарного первичного удара. Рисунок поверхности вымышлен; высота MOLA показывает реальный фон без модельного кратера.':'';
  const scope=$('scope'),w=scope.clientWidth,h=scope.clientHeight,pw=box.offsetWidth,ph=box.offsetHeight,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+ const full=document.fullscreenElement===$('planet-observer')||$('planet-observer').classList.contains('is-expanded');
+ const safeTop=full?50:32,safeBottom=full?$('timeline').offsetHeight+18:5,maxTop=Math.max(safeTop,h-ph-safeBottom);
  const left=point.visible?clamp(point.x+15+pw>w-6?point.x-pw-15:point.x+15,5,Math.max(5,w-pw-5)):6;
- const top=point.visible?clamp(point.y+13+ph>h-6?point.y-ph-13:point.y+13,32,Math.max(5,h-ph-5)):32;
+ const top=point.visible?clamp(point.y+13+ph>h-safeBottom?point.y-ph-13:point.y+13,safeTop,maxTop):safeTop;
  box.style.left=left+'px';box.style.top=top+'px';
  target.hidden=!point.visible;target.classList.toggle('pinned',point.pinned);target.style.left=point.x+'px';target.style.top=point.y+'px';
  const announcement=point.pinned?coordinateText(point.lat,point.lon):'';
@@ -129,7 +161,7 @@ function selectSite(i,scroll=false){
  if(!SITES[i])return;activeSite=i;causeRegion=inspectRegion=hydroRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
  clearPole();setImpactSelection(null);places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
  $('globe-help').textContent=SITES[i].description;globe.focus(i);
- if(scroll)$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ if(scroll&&document.fullscreenElement!==$('planet-observer')&&!$('planet-observer').classList.contains('is-expanded'))$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function setImpactSelection(selection){
  impactSelection=selection;
@@ -152,7 +184,7 @@ function selectImpact(target=IMPACT_SITE,scroll=false){
  places.forEach(b=>b.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
  $('globe-help').textContent=defaultHelp;globe.clearProbe();selectLayer('world');globe.focusAt(target,MAX_ZOOM);
  $('globe').focus({preventScroll:true});
- if(scroll)$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ if(scroll&&document.fullscreenElement!==$('planet-observer')&&!$('planet-observer').classList.contains('is-expanded'))$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function renderImpactPlans(){
  if(!impactReady||!lastView)return;const sun=solarAt(world.epoch,lastView.v.ms);
