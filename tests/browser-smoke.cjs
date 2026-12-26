@@ -479,9 +479,74 @@ async function testMotionBudget(b,origin,url){
  }
 }
 
+// A real requestAnimationFrame timestamp is for the animation frame, not
+// necessarily for the instant its callback actually starts. In 0.7.5 a late
+// settle timer could render the 600 px preview again, clear `dirty`, and never
+// recover on a paused archive. The test injects precisely one stale timestamp
+// into the real draw callback; it does not fake any world clock or frame.
+async function testSettlingRace(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z');
+ for(const [width,height,dpr] of [[1919,1079,1],[1440,900,2]]){
+  const ctx=await b.newContext({viewport:{width,height},deviceScaleFactor:dpr,reducedMotion:'no-preference'});
+  try{
+   const p=await ctx.newPage(),errors=[],outside=[];
+   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await ctx.addInitScript(()=>{
+    const nativeRAF=requestAnimationFrame.bind(window);
+    window.renderClockQA={armed:false,lastWheel:0,settleMs:180,injected:[],paints:[]};
+    const qa=window.renderClockQA;
+    addEventListener('wheel',e=>{if(e.target.id==='globe'&&qa.armed)qa.lastWheel=performance.now();},true);
+    window.requestAnimationFrame=cb=>nativeRAF(timestamp=>{
+     const now=performance.now();
+     if(qa.armed&&qa.lastWheel&&cb.name==='draw'&&now-qa.lastWheel>=qa.settleMs){
+      // Deadline already passed in the actual callback, but this frame still
+      // carries a timestamp nominally from before the end of the hold.
+      const stale=qa.lastWheel+qa.settleMs*.7;
+      qa.injected.push({now,timestamp,stale,lastWheel:qa.lastWheel});qa.armed=false;return cb(stale);
+     }
+     return cb(timestamp);
+    });
+    document.addEventListener('DOMContentLoaded',()=>{const c=document.querySelector('#globe');new MutationObserver(()=>qa.paints.push({mode:c.dataset.renderMode,width:c.width,height:c.height,serial:Number(c.dataset.renderSerial),instant:Number(c.dataset.solarInstant)})).observe(c,{attributes:true,attributeFilter:['data-render-serial']});});
+   });
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+   const current=await p.evaluate(()=>Date.now());assert(Math.abs(current-Date.now())<10000);
+   await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');const c=p.locator('#globe'),box=await c.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};assert.equal(box.width,width);assert.equal(box.height,height);
+   await p.locator('#impact-focus-top').click();
+   const stable=async ms=>p.waitForFunction(ms=>{const c=document.querySelector('#globe');return c.dataset.renderMode==='settled'&&document.querySelector('#zoom').textContent==='640%'&&document.querySelector('#rotate').getAttribute('aria-pressed')==='false'&&document.querySelector('#map-detail').dataset.state==='ready'&&Number(c.dataset.detailTiles)>0&&/8\.3° С.*165\.4° В/.test(document.querySelector('#coord').textContent)&&(ms==null||Number(c.dataset.solarInstant)===ms);},ms,{timeout:15000});
+   await stable(null);await p.waitForTimeout(1200);await stable(null);
+   await p.locator('#archive-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});await stable(epoch);
+   assert.equal(await p.locator('#mode-label').textContent(),'АРХИВ');
+   const visual=()=>c.evaluate(el=>({width:el.width,height:el.height,serial:Number(el.dataset.renderSerial),mode:el.dataset.renderMode,instant:Number(el.dataset.solarInstant),x:Number(el.dataset.impactX),y:Number(el.dataset.impactY),png:el.toDataURL('image/png')}));
+   const before=await visual(),P=await p.locator('#pressure').textContent(),notes=await p.locator('#entries').textContent();
+   assert.equal(Math.max(before.width,before.height),Math.min(1600,Math.max(width,height)*dpr));
+   await p.mouse.move(mid.x-200,mid.y+180);
+   for(let i=0;i<12;i++){await p.mouse.wheel(0,-120);await p.waitForTimeout(20);}
+   await p.evaluate(async base=>{const mod=await import(base+'/src/globe.js');renderClockQA.settleMs=mod.MOTION_SETTLE_MS;renderClockQA.armed=true;renderClockQA.lastWheel=0;},origin+'/living-mars');
+   await p.mouse.wheel(0,120);await p.waitForTimeout(70);await p.mouse.wheel(0,-120);
+   await p.waitForFunction(()=>renderClockQA.injected.length===1,null,{timeout:6000});
+   // This is the previously failing case. No time advance, spin, resize or
+   // additional mouse event may accidentally rescue the paused preview.
+   await stable(epoch);const after=await visual();assert(after.serial>before.serial);
+   assert.equal(after.width,before.width);assert.equal(after.height,before.height);assert.equal(after.png,before.png,'precisely the pre-gesture full-resolution geographic raster must be restored');
+   assert.equal(after.x,before.x);assert.equal(after.y,before.y);assert.equal(after.instant,epoch);
+   assert.equal(await p.locator('#pressure').textContent(),P);assert.equal(await p.locator('#entries').textContent(),notes);
+   const injection=await p.evaluate(()=>renderClockQA.injected[0]);assert(injection.now>injection.stale);
+   assert.equal(await p.locator('#archive-range').inputValue(),'0');
+   await p.locator('#archive-play').click();await p.waitForTimeout(900);await p.locator('#archive-play').click();await stable(null);assert.equal(await p.locator('#mode-label').textContent(),'АРХИВ');
+   await p.locator('#archive-now').click();await stable(null);assert.equal(await p.locator('#mode-label').textContent(),'СЕЙЧАС');
+   await p.locator('#fullscreen-exit').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS stale-frame quality ${width}×${height} DPR${dpr}: authoritative settle after one late callback in archive (exact before/after PNG); live/default motion and playback pause recover, no changed world`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ if(process.env.MARS_QUALITY_ONLY==='1'){await testSettlingRace(b,origin,url);return;}
  await testMotionBudget(b,origin,url);
+ await testSettlingRace(b,origin,url);
  if(process.env.MARS_PERF_ONLY==='1')return;
  await testImmersive(b,origin,url);
  if(process.env.MARS_IMMERSIVE_ONLY==='1')return;

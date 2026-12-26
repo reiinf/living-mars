@@ -75,18 +75,30 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  let solarInstant=instant,sun=solarAt(epoch,instant),mode='world',yaw=wrap((sun.lon+38)*R),tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
  let motionUntil=0,settleTimer=0,lastQuality='',renderSerial=0,lastInstantInput=-Infinity;
  function previewAt(now){return cameraPreview({spin,goal:!!goal,pointers:pointer.size,now,motionUntil,zoom});}
+ function continuousPreview(){return !!goal||pointer.size>0||(spin&&zoom>1.5);}
  function scheduleSettled(){
   if(settleTimer)clearTimeout(settleTimer);
   settleTimer=setTimeout(()=>{
    settleTimer=0;const now=performance.now();
    if(now<motionUntil){scheduleSettled();return;}
-   // A stationary pointer or an easing camera owns its preview until it
-   // ends. A normal wide globe can continue auto-spinning at overview quality.
-   if(!previewAt(now)&&lastQuality==='interactive'){dirty=true;request();}
+   // Timeout and quality decisions must consult the SAME execution clock.
+   // An rAF timestamp describes an animation frame and can be older than
+   // this timeout even when its callback actually runs after the deadline.
+   if(!previewAt(now)&&(lastQuality==='interactive'||raf)){
+    dirty=true;request();
+   }
   },Math.max(0,motionUntil-performance.now())+2);
  }
  function holdMotion(now=performance.now(),duration=MOTION_SETTLE_MS){
   motionUntil=Math.max(motionUntil,now+duration);scheduleSettled();
+ }
+ function ensureQualityReturn(){
+  // A preview paint may itself finish AFTER its hold deadline, or a pending
+  // timeout may have already fired before the paint. Whichever order occurs,
+  // there must either be an outstanding wake or a requested full-quality draw.
+  if(lastQuality!=='interactive'||continuousPreview())return;
+  if(performance.now()>=motionUntil){dirty=true;request();}
+  else if(!settleTimer)scheduleSettled();
  }
  let heightGrid=null,heightTex=null,heightStatus='new',hover=null,probe=null;
  let meanTemp=null,pressure=null,thermalAmplitude=0;
@@ -190,11 +202,13 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  if(document.fullscreenElement?.contains(canvas)||canvas.closest('.is-expanded'))return true;
  const r=canvas.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
  }
- function draw(now){raf=0;if(!canDraw()){prev=0;return;}
- const dt=prev?Math.min(.075,(now-prev)/1000):0;prev=now;
- if(goal){const f=rm.matches?1:1-Math.exp(-dt*10);yaw=wrap(yaw+wrap(goal.yaw-yaw)*f);tilt+=(goal.tilt-tilt)*f;dirty=true;if(Math.abs(wrap(goal.yaw-yaw))+Math.abs(goal.tilt-tilt)<.001){yaw=goal.yaw;tilt=goal.tilt;goal=null;holdMotion(now);}}
+ function draw(frameTime){raf=0;if(!canDraw()){prev=0;return;}
+ // rAF time is used only to integrate animation. Timers, input holds, quality
+ // and pacing are based on performance.now() at actual callback execution.
+ const dt=prev?Math.max(0,Math.min(.075,(frameTime-prev)/1000)):0;prev=frameTime;
+ if(goal){const f=rm.matches?1:1-Math.exp(-dt*10);yaw=wrap(yaw+wrap(goal.yaw-yaw)*f);tilt+=(goal.tilt-tilt)*f;dirty=true;if(Math.abs(wrap(goal.yaw-yaw))+Math.abs(goal.tilt-tilt)<.001){yaw=goal.yaw;tilt=goal.tilt;goal=null;holdMotion();}}
  else if(spin&&!pointer.size){yaw=wrap(yaw+dt*.038);dirty=true;}
- const preview=previewAt(now),moving=preview||spin,quality=preview?'interactive':'settled';
+ const now=performance.now(),preview=previewAt(now),moving=preview||spin,quality=preview?'interactive':'settled';
  if(quality!==lastQuality)dirty=true;
  if(dirty&&(!painted||!moving||now-painted>=(preview?MOTION_FRAME_MS:45))){
  const rect=canvas.parentElement.getBoundingClientRect(),width=rect.width,height=rect.height;
@@ -314,7 +328,11 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
  notifyProbe();painted=now;dirty=false;lastQuality=quality;
  canvas.dataset.renderMode=quality;canvas.dataset.renderWidth=String(w);canvas.dataset.renderHeight=String(h);
+ canvas.dataset.renderReason=!preview?'settled':pointer.size?'pointer':goal?'focus':now<motionUntil?'hold':'spin';
+ canvas.dataset.renderHoldMs=String(Math.max(0,Math.ceil(motionUntil-performance.now())));
+ canvas.dataset.renderPointers=String(pointer.size);canvas.dataset.renderSpin=String(spin);
  canvas.dataset.renderSerial=String(++renderSerial);canvas.dataset.renderMs=(performance.now()-began).toFixed(2);}}
+ ensureQualityReturn();
  if(spin||goal||dirty)request();}
  function request(){if(!raf&&canDraw())raf=requestAnimationFrame(draw);}
  function radius(){return Math.max(70,Math.min(canvas.clientWidth*.447,canvas.clientHeight*.45)*zoom);}
@@ -366,9 +384,20 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,initialCl
  else{rotateBy(e.key==='ArrowRight'?-40:e.key==='ArrowLeft'?40:0,e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0);}});
  const resize=()=>{dirty=true;request();};new ResizeObserver(resize).observe(canvas.parentElement);
  new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;prev=0;if(visible)resize();}).observe(canvas);
- document.addEventListener('visibilitychange',()=>{prev=0;if(!document.hidden)resize();});
+ function releaseAbandonedPointers(){
+  // A fullscreen transition or window/tab switch can abandon a capture
+  // without a useful pointerup. Never let a dead gesture keep preview quality.
+  if(!pointer.size)return;
+  const ids=[...pointer.keys()];pointer.clear();pinch=null;
+  for(const id of ids){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}}
+  holdMotion();dirty=true;request();
+ }
+ window.addEventListener('blur',releaseAbandonedPointers);
+ document.addEventListener('visibilitychange',()=>{
+  prev=0;if(document.hidden)releaseAbandonedPointers();else resize();
+ });
  rm.addEventListener('change',()=>{if(rm.matches)setSpin(false);});
- document.addEventListener('fullscreenchange',resize);
+ document.addEventListener('fullscreenchange',()=>{releaseAbandonedPointers();resize();});
  window.addEventListener('scroll',()=>{if(dirty||spin||goal)request();},{passive:true});
  onRotation(spin);onZoom(zoom);setClimate(initialClimate?.temp,initialClimate?.pressure);
  siteState(initialSites,{drawRegionalPatches});request();
