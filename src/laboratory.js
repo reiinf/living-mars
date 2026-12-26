@@ -3,6 +3,7 @@
 import {SITES} from './world.js';
 import {openAtmosphere,diagnoseAtmosphere} from './atmosphere.js';
 import {HYDROLOGY_SITES} from './hydrology.js';
+import {chemistryInventoryContext} from './chemistry-scenarios.js';
 // First published informational estimate: 0.7.1 commit 2fd2f5a46907e80d2f858d33836e871ef17a277f
 // (GitHub commit timestamp, not an asserted GitHub Pages deployment instant).
 // This is an observation-availability boundary, not a physical chapter change.
@@ -97,6 +98,21 @@ function factors(details){const el=$('chem-factors');let m=structures.get(el);if
  details.forEach((d,i)=>{m[i].row.dataset.result=d[0];set(m[i].status,d[1]);set(m[i].p,d[2]||m[i].note);});
 }
 const elementNames={C:'Углерод',N:'Азот',P:'Фосфор',S:'Сера',Fe:'Железо',H:'Водород',O:'Кислород'};
+let chemReferenceKey='';
+function renderChemReference(c,i){
+ const q=chemistryInventoryContext(c),key=i+':'+JSON.stringify(q.rows.map(x=>x.localGasSpecies));
+ $('chem-reference').dataset.localObserved=String(q.observed);
+ if(key===chemReferenceKey)return;chemReferenceKey=key;
+ const frag=document.createDocumentFragment();
+ for(const x of q.rows){
+  const article=elem('article',null,'chem-reference-row');article.dataset.element=x.element;
+  const label=elem('h4',x.element+' · '+x.label),p=elem('p',x.realMarsCarrier+'. '+x.limitation),link=elem('a',x.sourceTitle+' ↗');link.href=x.sourceUrl;
+  const local=x.localGasSpecies===null?'Носители в газах выбранного снимка не разделены.':x.localGasSpecies.length?'Газовые формы модели: '+x.localGasSpecies.map(g=>GASES[g]?.[0]||g).join(', ')+'.':'Из известных газов выбранного снимка носитель не выделен; другие формы неизвестны.';
+  const state=elem('p',local+' Доступность местного вещества не установлена.','chem-local-unknown');
+  article.append(label,p,link,state);frag.append(article);
+ }
+ $('chem-reference-rows').replaceChildren(frag);
+}
 export function renderChemistry(s,v,i){
  const h=s.hydrology?.sites?.[i],c=s.geochemistry?.sites?.[i],r=h?.readiness,ph=c?.photons;
  $('chemistry').dataset.record=c?'chemistry':h?'water':'profile';put('chem-region',SITES[i].name);put('chem-time',moment(v));
@@ -110,6 +126,7 @@ export function renderChemistry(s,v,i){
  ]);
  $('chem-active').hidden=!c;
  put('chem-verdict',c?'Обитаемость остаётся неопределённой. Эта диагностика не присваивает балл жизни и не предсказывает дату её зарождения.':h?'Запасы воды учтены. Питательная среда и полезная энергия для химических реакций пока не оценены.':(s.living>0?'Ранний расчёт живого покрова сохранился. ':'Живой покров в этом снимке отсутствует. ')+'Химический паспорт и расчёт доступной энергии в этой главе отсутствуют.');
+ renderChemReference(c,i);
  if(!c){clear(['chem-stocks','chem-energy','chem-flows','chem-stock-note','chem-energy-note','chem-flows-note']);return;}
  put('chem-stock-note','Рассчитаны условные носители элементов, но не доли, доступные метаболизму. Минералы могут оставаться нерастворимыми, а реакции — энергетически недоступными.');
  const el=Object.entries(c.elements||{});table('chem-stocks',['Элемент','Доступность'],el.map(([id,e])=>({id,name:id+' · '+(elementNames[id]||e.label||id),cells:[(e.status==='unknown'?'Не оценена. ':'Не установлена. ')+(e.reason||'')+(e.gasSpecies?.length?' Газовые формы в модели: '+e.gasSpecies.map(g=>GASES[g]?.[0]||g).join(', ')+'.':'')]})));

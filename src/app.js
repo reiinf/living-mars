@@ -9,7 +9,10 @@ import {COLUMN_HEIGHT_M,nearSurfacePressure} from './hydroclimate.js';
 import {IMPACT_SITE,FRACTURE_SITE,drawImpactInset} from './impact.js';
 import {scaleBarFor} from './view-scale.js';
 import {energyDiagnostic} from './energy.js';
-import {ELYSIUM_CTX,contextPosition} from './context-map.js';
+import {energyConstraintsDiagnostic,auditWaterHeat} from './energy-constraints.js';
+import {makeContextViewer} from './context-viewer.js';
+import {installComparison} from './comparison.js';
+import {loadIceContext,iceContextAt} from './ice-context.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -79,7 +82,7 @@ function installFullscreen(){
  });
 }
 let world,globe,timeline,activeSite=-1,lastJournal='',causeRegion=1,lastRefresh=0;
-let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='';
+let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
 const detailShortNames={overview:'VIKING', 'mdim-6k':'MDIM 2.1 · 6K','mdim-12k':'MDIM 2.1 · 12K',mixed:'РАЗНЫЕ УРОВНИ'};
@@ -129,6 +132,7 @@ function detailLabel(){
  $('world-tools').dataset.detailState=detailState;$('world-detail-heading').textContent='ПОВЕРХНОСТЬ МАРСА · '+detailSourceText();
  $('world-detail-status').textContent=detailLongText();renderViewScale();
 }
+let energyConstraintsRendered=false;
 function renderEnergy(s,v){
  const q=energyDiagnostic(s),m=q.model,r=q.reference,sw=q.shortwave;
  $('energy-budget').dataset.basis=m.greenhouseBasis;
@@ -138,6 +142,14 @@ function renderEnergy(s,v){
  put('energy-greenhouse-basis',m.greenhouseBasis==='co2-partial-pressure'?'Парниковый вклад по давлению CO₂ (модель)':'Атмосферный вклад по общему давлению (модель)');
  for(const [id,value] of [['energy-model-direct',m.directKPerEarthDay],['energy-model-greenhouse',m.greenhouseProxyKPerEarthDay],['energy-model-cooling',m.coolingKPerEarthDay],['energy-model-total',m.totalKPerEarthDay]])put(id,signed(value,6)+' К/сут');
  put('energy-remaining',Number.isFinite(m.remainingHeatDegreeEq)?'Остаток внутреннего теплового запаса: '+fmt(m.remainingHeatDegreeEq,2)+' °C-экв. — условная сумма вкладов нагрева, не физический запас в джоулях.':'Для этой записи запас внутреннего тепла отдельно не рассчитан.');
+ if(!energyConstraintsRendered){
+  energyConstraintsRendered=true;const c=energyConstraintsDiagnostic(s),exp=n=>n.toExponential(2).replace('.',',').replace('e+','×10^'),j=q=>exp(q.min)+' – '+exp(q.max)+' Дж',range=(q,f,unit)=>f(q.min)+' … '+f(q.max)+' '+unit;
+  put('energy-analogue-j',j(c.analogue.sensibleHeatJ));put('energy-step-j',j(c.analogue.referenceStep1KJ));
+  put('energy-analogue-share',range(c.analogue.analogueShareOfStep1K,n=>fmt(n*100,4),'%'));
+  put('energy-constraint-olr',range(c.radiation.outgoingWm2,n=>fmt(n,1),'Вт/м²'));
+  put('energy-constraint-relative-olr',range(c.radiation.relativeToHistoricalOlrWm2,n=>fmt(n,1),'Вт/м²'));
+  put('energy-constraint-net',range(c.radiation.conditionalNetToaWm2,n=>fmt(n,1),'Вт/м²'));
+ }
 }
 function updateSun(sun,centerTime){
  const label='СОЛ '+two(sun.sol)+' · '+solarTimeText(centerTime);
@@ -249,23 +261,38 @@ function renderImpactPlans(){
 }
 function installContextMap(){
  const tabs=[ $('impact-tab-model'),$('impact-tab-observed') ],
-   panelModel=$('impact-panel-model'),panelObserved=$('impact-panel-observed'),img=$('ctx-image'),map=$('ctx-map'),status=$('ctx-load-status');
- for(const [el,site] of [[$('ctx-impact-marker'),IMPACT_SITE],[$('ctx-fracture-marker'),FRACTURE_SITE]]){
-  const p=contextPosition(site);if(p){el.style.left=(p.x*100)+'%';el.style.top=(p.y*100)+'%';}
-  else el.hidden=true;
- }
- img.onload=()=>{map.dataset.state='ready';status.hidden=true;};
- img.onerror=()=>{map.dataset.state='error';status.hidden=false;status.textContent='Не удалось загрузить наблюдаемую карту. Модельный план остаётся доступен.';};
+   panelModel=$('impact-panel-model'),panelObserved=$('impact-panel-observed'),img=$('ctx-image'),map=$('ctx-map'),status=$('ctx-load-status'),canvas=$('ctx-view');
+ const buttons=['ctx-zoom-out','ctx-zoom-in','ctx-reset','ctx-focus-impact','ctx-focus-fracture'];
+ const onView=m=>{
+  const ready=Boolean(m.rendered)||(m.reason==='canvas-unavailable'&&img.complete&&img.naturalWidth>0);
+  map.dataset.state=ready?'ready':m.status==='error'?'error':'loading';map.dataset.detailState=m.status;map.dataset.tier=m.tier||'48m';
+  status.hidden=ready;status.textContent=m.status==='error'?'Не удалось отрисовать наблюдаемую карту. Модельный план остаётся доступен.':'Загружаем реальную карту…';
+  put('ctx-zoom',Math.round((m.zoom||1)*100)+'%');for(const id of buttons)$(id).disabled=!ready||!m.interactive;
+  $('ctx-zoom-out').disabled=!ready||!m.interactive||m.zoom<=1.001;$('ctx-zoom-in').disabled=!ready||!m.interactive||m.zoom>=m.maxZoom-.001;
+  const base=m.sourcePixelMetres||48,fine=m.finestPixelMetres||base;
+  put('ctx-resolution',fine!==base?fine+'–'+base+' м/пиксель · смешано':base+' м/пиксель в карте');
+  const coverage=Number.isFinite(m.coverage)?Math.round(100*m.coverage):null;
+  put('ctx-detail-status',!ready?(m.status==='error'?'Карта недоступна.':'Загрузка обзорной карты.'):'CTX · '+(m.reason==='canvas-unavailable'?'Интерактивная отрисовка недоступна; сохранён реальный обзор 48 м/пиксель.':m.status==='loading'?'Подгружается детализация; пока показан доступный слой.':m.status==='partial'?'Часть кадра на более грубом уровне; детализация ограничена покрытием или загрузкой.':m.status==='error'?'Новый слой недоступен; сохранён обзор.':'Фактически показанный уровень: '+(fine!==base?fine+'–'+base:base)+' м/пиксель.')+(m.requestedPixelMetres<48&&coverage!==null?' Целевой уровень '+m.requestedPixelMetres+' м: '+coverage+'% кадра.':''));
+  put('ctx-viewport-km',Number.isFinite(m.viewportKm)?'Ширина вида ≈ '+fmt(m.viewportKm,m.viewportKm<10?2:1)+' км.':'');
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  for(const [id,p] of [['ctx-impact-marker',m.impact],['ctx-fracture-marker',m.fracture]]){
+   const el=$(id);el.hidden=!ready||!p?.visible||width<=0||height<=0;
+   if(!el.hidden){el.style.left=(100*p.x/width)+'%';el.style.top=(100*p.y/height)+'%';el.dataset.labelSide=p.x>width*.57?'left':'right';}
+  }
+  if(ready&&m.kmPerCssPixel>0){const bar=m.zoom<=1.001?{label:'10 км',pixels:10/m.kmPerCssPixel,distanceKm:10}:scaleBarFor(m.kmPerCssPixel,Math.min(84,width*.25));if(bar){$('ctx-scale').style.width=(bar.pixels+14)+'px';put('ctx-scale-text',bar.label);$('ctx-scale').setAttribute('aria-label',bar.label+' в проекции');$('ctx-scale').dataset.km=String(bar.distanceKm);}}
+ };
+ const viewer=makeContextViewer({canvas,baseImage:img,onView});
+ $('ctx-zoom-out').onclick=()=>viewer.zoom(-1);$('ctx-zoom-in').onclick=()=>viewer.zoom(1);$('ctx-reset').onclick=()=>viewer.reset();
+ $('ctx-focus-impact').onclick=()=>viewer.focus(IMPACT_SITE);$('ctx-focus-fracture').onclick=()=>viewer.focus(FRACTURE_SITE);
+ $('impact-dialog').addEventListener('close',()=>viewer.close());
  const choose=(mode,focus=false)=>{
   const observed=mode==='observed';
   panelModel.hidden=observed;panelObserved.hidden=!observed;
   for(const [i,t] of tabs.entries()){const selected=observed===(i===1);t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;if(selected&&focus)t.focus({preventScroll:true});}
   $('impact-dialog-kicker').textContent=observed?'РЕАЛЬНАЯ КАРТА · АРХИВНАЯ МОЗАИКА CTX':'ЛОКАЛЬНЫЙ ПЛАН · СЦЕНАРНАЯ РЕКОНСТРУКЦИЯ';
   $('impact-dialog-title').textContent=observed?'Равнина Элизий: реальные снимки':'Кратер первичного удара';
-  if(observed&&!img.getAttribute('src')){
-   map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';img.src=ELYSIUM_CTX.src;
-  }
-  if(!observed)requestAnimationFrame(renderImpactPlans);
+  if(observed){map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if(!panelObserved.hidden&&$('impact-dialog').open)viewer.open();});}
+  else{viewer.close();requestAnimationFrame(renderImpactPlans);}
  };
  tabs.forEach((tab,i)=>{
   tab.onclick=()=>choose(i?'observed':'model');
@@ -310,7 +337,7 @@ function installObservation(){
   const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
    activeSite=-1;setImpactSelection(null);places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
    clearPole();poleFocus=key;b.setAttribute('aria-pressed','true');$('pole-note').hidden=false;
-   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Высота статична; для этой полярной точки запасы и таяние льда не рассчитываются.';
+   renderPoleContext(key);requestIceContext();
    $('globe-help').textContent=defaultHelp;globe.focusAt(POLAR_TARGETS[key],1.7);
   };
  }
@@ -335,8 +362,32 @@ const physicsRows=[
  ['pore','Жидкость в порах'],['exposed','Открытая жидкость'],['salt','Соль, всего в колонке'],['dissolved','Из неё в растворе'],['aw','Активность воды в растворе']
 ];
 const energyRows=[
- ['exchange','Теплообмен со средой за шаг'],['latent','Смена фаз: поглощение (+) или выделение (−) тепла'],['sensible','Изменение тепла грунта за шаг']
+ ['exchange','Теплообмен со средой за шаг'],['latent','Смена фаз: поглощение (+) или выделение (−) тепла'],['sensible','Изменение тепла грунта за шаг'],['phaseAbsorbed','Поглощено фазами'],['phaseReleased','Выделено фазами'],['closure','Невязка баланса']
 ];
+let iceContextData=null,iceContextPromise=null,iceContextFailed=false;
+function renderPoleContext(key){
+ const target=POLAR_TARGETS[key];if(!target||poleFocus!==key)return;
+ const p=iceContextData?iceContextAt(iceContextData,target.lat,target.lon):null;
+ const farLat=key==='north'?89.8:-89.8,far=iceContextData?iceContextAt(iceContextData,farLat,0).polar:null;
+ put('pole-note',target.name+' — географический ориентир. '+(p?(p.polar?'В отмеченной точке USGS: '+p.polar.label+'. ':'В этой точке ледовая геологическая единица не выделена, что не исключает лёд. ')+(far?'Отдельно, у '+coordinateText(farLat,0)+': '+far.label+'. ':'')+(p.waterEquivalent?'GRS: '+fmt(p.waterEquivalent.wtPct,2)+'% массы H₂O-экв. ':'GRS: нет оценки. '):'')+'Геологическая карта статична; запасы и таяние льда модель не рассчитывает.');
+}
+function renderIceContext(){
+ const box=$('ice-context'),status=$('ice-context-status');if(!box.open)return;
+ box.dataset.state=iceContextData?'ready':iceContextFailed?'error':'loading';
+ $('ice-context-data').hidden=!iceContextData;status.hidden=Boolean(iceContextData);
+ if(!iceContextData){put('ice-context-status',iceContextFailed?'Справочная карта недоступна. Закройте и снова откройте раздел для повторной попытки.':'Загружаем справочные данные USGS и GRS…');return;}
+ const site=SITES[hydroRegion],p=iceContextAt(iceContextData,site.lat,site.lon),g=p.waterEquivalent;
+ put('ice-grs-value',g?fmt(g.wtPct,2)+' ± '+fmt(g.sigmaWithCorrectionWtPct,2)+'% массы':'не оценён');
+ put('ice-grs-area',g?'Ячейка '+coordinateText(g.centerLat,g.centerLon)+' · '+g.cellDeg+'° × '+g.cellDeg+'°, сглаживание ≈ '+g.smoothingDeg+'°. Неопределённость включает ошибки коррекции.':'В этой ячейке оценка GRS недоступна; это не нулевая концентрация.');
+ put('ice-polar-unit',p.polar?p.polar.unit+' · '+p.polar.label:'ледовая единица не выделена');
+ put('ice-polar-detail',p.polar?p.polar.detail:'Эта геологическая карта не выделяет здесь одну из выбранных полярных ледосодержащих единиц. Это не опровергает присутствие подповерхностного льда.');
+}
+function requestIceContext(){
+ if(iceContextData){renderIceContext();if(poleFocus)renderPoleContext(poleFocus);return;}
+ if(iceContextPromise)return;
+ iceContextFailed=false;renderIceContext();
+ iceContextPromise=loadIceContext().then(data=>{iceContextData=data;}).catch(()=>{iceContextFailed=true;}).finally(()=>{iceContextPromise=null;renderIceContext();if(poleFocus)renderPoleContext(poleFocus);});
+}
 const rowNodes=new Map();
 function setupRows(id,rows){
  const fragment=document.createDocumentFragment(),nodes={};
@@ -383,7 +434,7 @@ function renderHydrology(s,v){
   evidenceSelection=i;const evidence=waterEvidence[i];
   put('hydro-kind',site.kind);put('hydro-coord',coordinateText(site.lat,site.lon));put('hydro-name',site.name);
   put('hydro-evidence',evidence.text);put('hydro-source',evidence.label+' ↗');$('hydro-source').href=evidence.url;
-  for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();
+  for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();renderIceContext();
  }
  put('hydro-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
  $('hydro-profile').hidden=Boolean(h);$('hydro-observed').hidden=!h;$('subsurface').dataset.record=h?'balance':'profile';
@@ -411,14 +462,16 @@ function renderHydrology(s,v){
   melt:withUnit(d.meltPointC,'°C'),pore:withUnit(d.poreRetainedKgM2,'кг/м²'),exposed:withUnit(d.exposedLiquidKgM2,'кг/м²'),salt:withUnit(d.saltTotal,'кг/м²'),dissolved:withUnit(d.saltDissolved,'кг/м²'),
   aw:Number.isFinite(d.waterActivity)?numberText(d.waterActivity):'не определена'
  });
+ const audit=auditWaterHeat(h,site.id);
  values('hydro-energy',{exchange:withUnit(energy.boundaryHeatMJ,'МДж/м²'),
-  latent:withUnit(energy.latentHeatMJ,'МДж/м²'),sensible:withUnit(energy.sensibleHeatMJ,'МДж/м²')});
+  latent:withUnit(energy.latentHeatMJ,'МДж/м²'),sensible:withUnit(energy.sensibleHeatMJ,'МДж/м²'),phaseAbsorbed:withUnit(audit.phaseAbsorbedJm2,'Дж/м²'),phaseReleased:withUnit(audit.phaseReleasedJm2,'Дж/м²'),closure:Math.abs(audit.closureJm2)<1e-6?'≈ 0 Дж/м²':withUnit(audit.closureJm2,'Дж/м²')});
  put('hydro-gates',(r.waterPresent?'Есть различимая жидкая фаза.':'Различимой жидкой фазы сейчас нет.')+
   (r.chemistryAssessed?' Состав питательной среды оценён.':' Химическая доступность веществ для питания не оценена.')+
   (r.energyAssessed?' Источник энергии для обмена веществ оценён.':' Источник энергии для обмена веществ не оценён.')+
   (r.replicatorObserved?' Модель зарегистрировала самовоспроизведение.':' Самовоспроизведение не подтверждено.'));
 }
 function installHydrology(){
+ $('ice-context').addEventListener('toggle',()=>{if($('ice-context').open)requestIceContext();});
  setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
  for(const [i,b] of hydroButtons.entries()){b.disabled=false;b.onclick=()=>{
    hydroRegion=i;if(lastView)renderHydrology(lastView.s,lastView.v);globe?.requestHeights();
@@ -524,7 +577,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
    }$('entries').replaceChildren(fragment);lastJournal=key;
  }
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
- retainDockAnchor(anchor);return s;
+ comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
  const update=action=>{action(Date.now(),performance.now());showState();};
@@ -549,7 +602,7 @@ function installTimeline(){
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
  world=createWorld(await r.json());timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();const s=showState();let wasPlaying=false;
+ installTimeline();installHydrology();const s=showState();comparison=installComparison({world,getSelected:()=>lastView?.v.ms??world.epoch,seek:ms=>{timeline.seek(ms,Date.now());showState();}});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);

@@ -138,7 +138,7 @@ async function testV5(b,origin,url,unified=false){
       assert(Math.abs(number(row[1])-x.partialMbar)<=Math.max(1e-6,x.partialMbar*.000066),'displayed partial matches '+symbol);
       assert(Math.abs(number(row[2].replace('%',''))-100*x.moleFraction)<=Math.max(1e-6,100*x.moleFraction*.000066),'displayed mole share matches '+symbol);
     }
-    for(const id of ['#air-fluxes','#air-retention','#chemistry .chemistry-fold']){await page.locator(id+' summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator(id).evaluate(x=>x.open),true);}
+    for(const id of ['#air-fluxes','#air-retention','#chem-active .chemistry-fold']){await page.locator(id+' summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator(id).evaluate(x=>x.open),true);}
     assert((await page.locator('#air-flow-table').innerText()).includes('CO₂'));
     assert((await page.locator('#chem-stocks').innerText()).length>40);
     const chemRows=await page.locator('#chem-flows > div').evaluateAll(rs=>rs.map(r=>[r.querySelector('dt').innerText,r.querySelector('dd').innerText]));
@@ -553,7 +553,7 @@ async function testEnergyDiagnostic(b,origin,url){
    if(age!==null)await ctx.addInitScript(ms=>{Date.now=()=>ms;},epoch+age*daySec*1000);
    const p=await ctx.newPage(),errors=[],outside=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
    await p.goto(url);await p.waitForSelector('html[data-ready=true]');const now=await p.evaluate(()=>Date.now());if(age===null)assert(Math.abs(now-Date.now())<10000);
-   const box=p.locator('#energy-budget');await box.locator('summary').click();assert.equal(await box.evaluate(e=>e.open),true);
+   const box=p.locator('#energy-budget');await box.locator(':scope > summary').click();assert.equal(await box.evaluate(e=>e.open),true);
    const txt=id=>p.locator(id).innerText(),num=s=>Number((s.replaceAll('−','-').replaceAll(/[\u00a0\u202f]/g,'').match(/[+-]?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));
    const sameSnapshot=async(ms,mode)=>{
     const expected=await p.evaluate(async({ms,base})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const s=createWorld(spec).sample(ms);return {day:s.day,d:s.daily,heat:s.geology.heat,pressure:s.pressure,living:s.living};},{ms,base:origin+'/living-mars'});
@@ -653,7 +653,7 @@ async function testContextMap(b,origin,url){
    await p.locator('#impact-plan-open').click();await p.waitForFunction(()=>document.querySelector('#impact-dialog').open);assert.equal(await model.getAttribute('aria-selected'),'true');assert.equal(await p.locator('#impact-modal-map').isVisible(),true);assert.equal(await p.locator('#impact-panel-observed').isVisible(),false);assert.equal(requests.length,0,'opening the scenario view alone does not fetch CTX');
    await model.focus();await p.keyboard.press('End');await p.waitForFunction(missing=>document.querySelector('#ctx-map').dataset.state===(missing?'error':'ready'),missing,{timeout:15000});assert.equal(await observed.getAttribute('aria-selected'),'true');assert.equal(await model.getAttribute('aria-selected'),'false');assert.equal(await observed.getAttribute('tabindex'),'0');assert.equal(await model.getAttribute('tabindex'),'-1');
    assert.equal(await p.locator('#impact-modal-map').isVisible(),false);assert.equal(await p.locator('#impact-panel-observed').isVisible(),true);assert.match(await p.locator('#impact-dialog-title').innerText(),/реальные снимки/);assert.match(await p.locator('.ctx-note').innerText(),/Вымышленного кратера на этом изображении нет/);assert.equal(requests.length,1);
-   if(missing){assert.match(await p.locator('#ctx-load-status').innerText(),/не удалось загрузить/i);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);}
+   if(missing){assert.match(await p.locator('#ctx-load-status').innerText(),/не удалось (?:загрузить|отрисовать)/i);assert.equal(await p.locator('#ctx-impact-marker').isVisible(),false);assert.equal(await p.locator('#ctx-fracture-marker').isVisible(),false);}
    else{
     const image=await p.locator('#ctx-image').evaluate(e=>({nw:e.naturalWidth,nh:e.naturalHeight,rect:e.getBoundingClientRect().toJSON()}));assert.equal(image.nw,1024);assert.equal(image.nh,1024);assert(Math.abs(image.rect.width-image.rect.height)<=1);
     for(const [key,[x,y]] of Object.entries(edge)){const m=await p.locator('#ctx-'+key+'-marker i').boundingBox();assert(Math.abs(m.x+m.width/2-(image.rect.x+x/1024*image.rect.width))<=1.5);assert(Math.abs(m.y+m.height/2-(image.rect.y+y/1024*image.rect.height))<=1.5);}
@@ -663,7 +663,7 @@ async function testContextMap(b,origin,url){
     if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-observed-archive-origin-'+width+'.png')});
    }
    await observed.focus();await p.keyboard.press('Home');assert.equal(await model.getAttribute('aria-selected'),'true');assert.equal(await p.locator('#impact-modal-map').isVisible(),true);
-   await observed.click();assert.equal(requests.length,1,'switching tabs reuses the already requested observational image');await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await p.locator('#fullscreen').getAttribute('aria-pressed'),'true');
+   await observed.click();if(missing){await p.waitForFunction(()=>document.querySelector('#ctx-map').dataset.state==='error');assert(requests.length>=1,'unavailable map may retry on explicit reopening');}else assert.equal(requests.length,1,'switching tabs reuses the already requested observational image');await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await p.locator('#fullscreen').getAttribute('aria-pressed'),'true');
    await p.locator('#impact-plan-open').click();assert.equal(await model.getAttribute('aria-selected'),'true','each opening defaults to explicitly fictional model');await p.keyboard.press('Escape');await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');
    assert.deepEqual(await snapshot(),before);assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
    console.log(`PASS CTX map ${width}×${height} ${missing?'unavailable, no false image/markers':'48m real pixels; marker/scale alignment'}: lazy source, separate scenario, keyboard/modal, archive unchanged`);
@@ -733,24 +733,194 @@ async function testScenarioAvailability(b,origin,url){
  }
 }
 
+// Independent two-date UI test: exact captured timestamps, frozen A/B, correct
+// comparable quantities and explicitly unknown/incompatible semantics across
+// the old estimate introduction and physical V boundary. Selection never
+// creates a second world clock or future snapshot.
+async function testComparison(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),intro=Date.parse('2026-12-26T04:42:17Z'),v5=epoch+86400000;
+ const numerals={'⁻':'-','⁺':'+','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+ const number=s=>Number(s.replaceAll('≈','').replaceAll('−','-').replaceAll(',','.').replace('×10','e').replace(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>numerals[c]));
+ const close=(a,b)=>assert(Number.isFinite(a)&&Math.abs(a-b)<=Math.max(1e-12,Math.abs(b)*(Math.abs(b)<.00001?.0006:.000006)),`${a} vs ${b}`);
+ for(const [width,height] of [[1440,900],[390,844],[320,760]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   await ctx.addInitScript(ms=>{window.qaWallClock=ms;Date.now=()=>window.qaWallClock;},intro-1);
+   const p=await ctx.newPage(),errors=[],outside=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+   const panel=p.locator('#comparison'),timestamp=id=>p.locator('#compare-'+id).evaluate(e=>({ms:Number(e.dataset.ms),iso:e.dateTime})),selected=()=>timestamp('selected');
+   const rows=id=>p.locator('#compare-'+id+' tbody tr').evaluateAll(rs=>Object.fromEntries(rs.map(r=>[r.dataset.field,{status:r.dataset.status,a:r.querySelector('[data-col=a]').textContent,b:r.querySelector('[data-col=b]').textContent,delta:r.querySelector('[data-col=delta]').textContent,sourceA:r.querySelector('[data-col=a]').dataset.source,sourceB:r.querySelector('[data-col=b]').dataset.source}])));
+   const snapshots=async(a,b)=>p.evaluate(async({base,a,b})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const w=createWorld(spec);return [w.sample(a),w.sample(b)];},{base:origin+'/living-mars',a,b});
+   const verify=async(a,b)=>{
+    const A=await timestamp('a-time'),B=await timestamp('b-time');assert.equal(A.ms,a);assert.equal(B.ms,b);assert.equal(A.iso,new Date(a).toISOString());assert.equal(B.iso,new Date(b).toISOString());
+    const R=await rows('table'),[x,y]=await snapshots(a,b),fields={temp:[x.temp,y.temp],pressure:[x.pressure,y.pressure],'oxygen-partial':[x.oxygenMbar,y.oxygenMbar],'oxygen-share':[x.oxygenPct,y.oxygenPct],gas:[x.geology.gas,y.geology.gas],heat:[x.geology.heat,y.geology.heat]};
+    for(const [id,[m,n]] of Object.entries(fields)){assert.equal(R[id].status,'comparable');close(number(R[id].a),m);close(number(R[id].b),n);close(number(R[id].delta),n-m);}
+    for(const id of ['wet','life']){const comparable=Boolean(x.hydrology)===Boolean(y.hydrology);assert.equal(R[id].status,comparable?'comparable':'incomparable');if(!comparable)assert.equal(R[id].delta,'н/с');}
+    assert.equal(await p.locator('#compare-wet-note').isVisible(),Boolean(x.hydrology)!==Boolean(y.hydrology));
+    assert.doesNotMatch(await panel.innerText(),/\b(?:NaN|undefined|Infinity)\b/);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    if(a!==b)assert.match(await p.locator('#compare-span').innerText(),b>a?/B позже A/:/B раньше A/);else assert.match(await p.locator('#compare-span').innerText(),/Один момент/);
+    return R;
+   };
+   assert.equal(await panel.evaluate(e=>e.open),false);if(width>670)await p.locator('#compare-shortcut').click();else await panel.locator('summary').first().click();await p.waitForFunction(()=>document.querySelector('#comparison').open&&document.querySelector('#compare-a-time').dataset.ms);
+   await verify(epoch,intro-1);await p.waitForFunction(()=>!document.querySelector('#archive-dock').hidden);
+   await p.locator('#compare-gas-details summary').click();await p.locator('#compare-water-details summary').click();
+   const choose=async ms=>{await p.evaluate(ms=>{qaWallClock=ms;},ms);await p.locator('#dock-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});await p.locator('#dock-now').click();await p.waitForFunction(ms=>Number(document.querySelector('#compare-selected').dataset.ms)===ms,ms);assert.equal((await selected()).ms,ms);};
+   const capture=async (id,ms)=>{await choose(ms);const cursor=await selected();await p.locator('#compare-'+id+'-capture').click();assert.deepEqual(await selected(),cursor,'capturing must not move selected world cursor');assert.equal((await timestamp(id+'-time')).ms,ms);};
+   await capture('a',intro-1);await capture('b',intro+1);await verify(intro-1,intro+1);
+   let G=await rows('gases'),W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'unknown');assert.equal(g.a,'—');assert.match(g.b,/^≈/);assert.equal(g.delta,'—');}assert.equal(W.ice.status,'unknown');assert.match(W.ice.b,/^≈24/);assert.equal(W.ice.delta,'—');
+   await capture('a',intro);await capture('b',intro+30000);await verify(intro,intro+30000);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'estimated');assert.match(g.delta,/^≈/);}assert.equal(W.ice.status,'incomparable');assert.equal(W.ice.delta,'н/с');assert.equal(W.liquid.status,'unknown');
+   await capture('a',v5-1);await capture('b',v5);await verify(v5-1,v5);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'incomparable');assert.equal(g.delta,'н/с');}assert.equal(W.ice.status,'incomparable');assert.equal(W.liquid.status,'unknown');
+   await capture('a',v5);await capture('b',v5+3600000);const core=await verify(v5,v5+3600000);G=await rows('gases');W=await rows('water');for(const g of Object.values(G)){assert.equal(g.status,'comparable');assert.notEqual(g.delta,'—');}for(const w of Object.values(W))assert.equal(w.status,'comparable');assert.equal(number(W.ice.a),24);
+   await p.locator('#compare-region').selectOption('2');assert.equal(number((await rows('water')).ice.a),2);assert.deepEqual(await rows('table'),core);assert.deepEqual(await rows('gases'),G);
+   // Freeze A/B while scrubbing the real shared sticky timeline elsewhere.
+   const timeA=await timestamp('a-time'),timeB=await timestamp('b-time'),tableBefore=await rows('table');
+   await p.locator('#dock-range').evaluate(e=>{e.value='1000';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal((await selected()).ms,epoch+1000000);assert.deepEqual(await timestamp('a-time'),timeA);assert.deepEqual(await timestamp('b-time'),timeB);assert.deepEqual(await rows('table'),tableBefore);
+   await p.locator('#compare-b-open').click();assert.equal((await selected()).ms,v5+3600000);assert.equal(await p.locator('#mode-label').textContent(),'АРХИВ');assert.deepEqual(await rows('table'),tableBefore);
+   await p.locator('#compare-swap').click();const reversed=await verify(v5+3600000,v5);for(const [id,v] of Object.entries(tableBefore)){if(v.status==='comparable')close(number(v.delta),-number(reversed[id].delta));}
+   await p.locator('#compare-b-open').click();assert.equal((await selected()).ms,v5);assert.equal(await p.locator('#mode-label').textContent(),'АРХИВ');
+   // If the device clock is corrected backwards, no future stored timestamp
+   // can remain displayed as an observed snapshot.
+   await choose(intro-1);assert.equal((await timestamp('a-time')).ms,intro-1);assert.equal((await timestamp('b-time')).ms,intro-1);await verify(intro-1,intro-1);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS comparison ${width}×${height}: exact captured A/B dates and independent core deltas, explicit unknown/estimate/incompatible through V, regional choice, frozen cursors/swap/open/sticky and backwards clock bound`);
+  }finally{await ctx.close();}
+ }
+}
+
+// Q02-b/Q03/Q04 public-entry integration: real external observations stay
+// independent of simulated state, while complete-day phase-energy audit
+// follows the selected genuine model ledger only after V.
+async function testScienceContext(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),ice=JSON.parse(fs.readFileSync(path.join(root,'assets/ice-context/index.json'),'utf8'));
+ const sourceSites=[[-13.9,-58.6],[-42.4,70.5],[18.4,-134]],srcAt=(lat,lon)=>ice.water.values[Math.min(35,Math.floor((90-lat)/5))*72+Math.floor(((lon+180)%360+360)%360/5)];
+ const sanitize=s=>s.replaceAll('−','-').replaceAll(/[\u00a0\u202f]/g,'').replaceAll(',','.');
+ const num=s=>Number((sanitize(s).match(/[+-]?\d+(?:\.\d+)?(?:\s*×\s*10\^[+-]?\d+)?/)||[])[0]?.replace(/\s*×\s*10\^/,'e'));
+ const numbers=s=>[...sanitize(s).matchAll(/[+-]?\d+(?:\.\d+)?(?:\s*×\s*10\^[+-]?\d+)?/g)].map(v=>Number(v[0].replace(/\s*×\s*10\^/,'e')));
+ for(const [width,height,age,retry] of [[1440,900,null,false],[390,844,43.3,false],[320,760,1.001,true]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   if(age!==null)await ctx.addInitScript(ms=>{Date.now=()=>ms;},epoch+age*86400000);
+   const p=await ctx.newPage(),errors=[],outside=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});await ctx.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(origin+'/')){outside.push(u);return r.abort();}if(u.includes('/assets/ice-context/index.json')){requests.push(u);if(retry&&requests.length===1)return r.abort();}return r.continue();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');const now=await p.evaluate(()=>Date.now());if(age===null)assert(Math.abs(now-Date.now())<10000);
+   const active=(now-epoch)>=86400000, txt=id=>p.locator(id).innerText(),iceBox=p.locator('#ice-context');assert.equal(requests.length,0);assert.equal(await iceBox.getAttribute('data-state'),'idle');
+   const select=async i=>p.locator('#hydro-sites button[data-region="'+i+'"]').click();
+   await iceBox.locator('summary').click();
+   if(retry){await p.waitForFunction(()=>document.querySelector('#ice-context').dataset.state==='error');assert.equal(await p.locator('#ice-context-data').isVisible(),false);assert.match(await txt('#ice-context-status'),/недоступна/);await iceBox.locator('summary').click();await iceBox.locator('summary').click();}
+   await p.waitForFunction(()=>document.querySelector('#ice-context').dataset.state==='ready');assert.equal(requests.length,retry?2:1);
+   const readings=[];
+   for(let i=0;i<3;i++){await select(i);const v=srcAt(...sourceSites[i]),t=await txt('#ice-grs-value');assert(v);const q=numbers(t);assert.equal(q.length,2);assert(Math.abs(q[0]-v[0])<=.0051);assert(Math.abs(q[1]-v[2])<=.0051,'correction-inclusive PDS uncertainty, not raw sigma');assert.match(t,/% массы/);assert.match(await txt('#ice-grs-area'),/5° × 5°.*10°/);assert.match(await txt('#ice-polar-unit'),/ледовая единица не выделена/i);readings.push(t);}
+   assert.match(await iceBox.innerText(),/РЕАЛЬНЫЙ МАРС.*НЕ СОСТОЯНИЕ МОДЕЛИ/);assert.match(await iceBox.innerText(),/не отличает лёд от гидратации минералов/);assert.equal(requests.length,retry?2:1);
+   // Q04 reference cards: even where calculated carrier names become known,
+   // local availability and chemical energy remain explicitly unknown.
+   const chem=p.locator('#chem-reference');await chem.locator('summary').click();assert.equal(await chem.getAttribute('data-local-observed'),String(active));
+   const checkChem=async has=>{assert.equal(await chem.getAttribute('data-local-observed'),String(has));const list=await p.locator('#chem-reference-rows [data-element]').evaluateAll(x=>x.map(e=>({id:e.dataset.element,text:e.textContent,source:e.querySelector('a').href,local:e.querySelector('.chem-local-unknown').textContent})));assert.deepEqual(list.map(r=>r.id),['C','N','P','S','Fe']);for(const r of list){assert(r.source.startsWith('https://doi.org/'));assert.match(r.local,/Доступность местного вещества не установлена/);if(!has)assert.match(r.local,/не разделены/);}assert.equal(await p.locator('#chem-active').isVisible(),has);};await checkChem(active);
+   // Static thought-experiment, independently recomputed dimensionally from
+   // the stated analog inputs rather than from the runtime diagnostic helper.
+   const budget=p.locator('#energy-budget');await budget.locator(':scope > summary').click();await p.locator('#energy-constraints summary').click();const analog=numbers(await txt('#energy-analogue-j')),step=numbers(await txt('#energy-step-j')),R=3389500,S=586.2,A=4*Math.PI*R**2;
+   const expectedAnalog=[1.1e7*1000*630*200,2.8e7*3000*1200*1000],expectedStep=[180,605].map(g=>2*g*Math.sqrt(86400/Math.PI)*A);
+   for(let k=0;k<2;k++){assert(Math.abs(analog[k]/expectedAnalog[k]-1)<.006);assert(Math.abs(step[k]/expectedStep[k]-1)<.006);}
+   const olr=numbers(await txt('#energy-constraint-olr')),net=numbers(await txt('#energy-constraint-net')),black=5.670374419e-8*273.15**4;
+   for(const [q,v] of [[olr[0],black/2],[olr[1],black],[net[0],S/4*(1-.26)-black],[net[1],S/4*(1-.23)-black/2]])assert(Math.abs(q-v)<=.051);
+   for(const id of ['#energy-geological-flux','#energy-net-flux','#energy-reservoir-j'])assert.match(await txt(id),/не рассчитан/);
+   assert.match(await p.locator('#energy-constraints').innerText(),/НЕ ПРОГНОЗ/);
+   const proof=await p.evaluate(async({base,ms})=>{const [{createWorld},spec]=await Promise.all([import(base+'/src/world.js'),fetch(base+'/data/world.json').then(r=>r.json())]);const w=createWorld(spec),s=w.sample(ms);return {P:s.pressure,columns:s.hydrology?.sites??null};},{base:origin+'/living-mars',ms:now});
+   if(active){
+    const fold=p.locator('.hydro-fold').filter({has:p.locator('#hydro-energy')});await fold.locator('summary').click();await select(1);
+    const er=()=>p.locator('#hydro-energy > div').evaluateAll(rs=>Object.fromEntries(rs.map(r=>[r.querySelector('dt').textContent,r.querySelector('dd').textContent])));
+    const row=await er(),f=proof.columns[1].flows,absorbed=334000*f.melt+2500000*f.evaporation+2834000*f.sublimation,released=334000*f.freeze+2500000*f.condensation+2834000*f.deposition;
+    for(const [k,v] of [['Поглощено фазами',absorbed],['Выделено фазами',released]])assert(Math.abs(num(row[k])-v)<=Math.max(1e-6,Math.abs(v)*.0006),`${k} ${row[k]} vs ${v}`);
+    assert.match(row['Невязка баланса'],/≈\s*0 Дж\/м²/);assert.equal(Object.keys(row).length,6);
+   }else assert.equal(await p.locator('#hydro-observed').isVisible(),false);
+   const beforeRef=await txt('#ice-grs-value');await p.locator('#origin').click();await checkChem(false);assert.equal(await p.locator('#hydro-observed').isVisible(),false);assert.equal(await txt('#ice-grs-value'),beforeRef,'historical real-world data independent of simulation dates');
+   await p.locator('#live').click();await checkChem(active);assert(Math.abs(num(await txt('#pressure'))-proof.P)<.003);assert.equal(await txt('#ice-grs-value'),beforeRef);
+   // Both legacy pole shortcuts are real geographic reference points, not
+   // blanket claims about ice at the pole. GRS has no polar-bin estimate.
+   await p.getByRole('button',{name:'Высоты',exact:true}).click();await p.locator('#pole-north').click();assert.match(await txt('#pole-note'),/ледовая геологическая единица не выделена/);assert.match(await txt('#pole-note'),/Северный остаточный водяной лёд/);assert.match(await txt('#pole-note'),/GRS: нет оценки/);
+   await p.locator('#pole-south').click();assert.match(await txt('#pole-note'),/Гесперийские ледосодержащие/);assert.match(await txt('#pole-note'),/Южный остаточный лёд, главным образом CO₂/);assert.match(await txt('#pole-note'),/GRS: нет оценки/);assert.match(await txt('#pole-note'),/запасы и таяние льда модель не рассчитывает/i);assert.equal(requests.length,retry?2:1);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS Q02/Q03/Q04 context ${width}×${height} ${active?'calculated hydrology':'current pre-V'}${retry?' failed ice source retry':''}: independent physical values/units, exact raw GRS rows, static USGS and chemical references, no fabricated stock or energy, archive restore`);
+  }finally{await ctx.close();}
+ }
+}
+
+// Real V01 local CTX viewer: one bounded geographic map, native 6m source
+// only inside two windows, lower measured levels elsewhere. No simulated
+// crater pixels, no world time changes, no full-atlas downloads.
+async function testContextDetail(b,origin,url){
+ const native=['2-1','2-2','3-1','3-2','4-5','4-6','5-5','5-6'],spanKm=49.152;
+ for(const [width,height,dpr,missing] of [[1919,1079,1,false],[390,844,2,false],[1440,900,1,true]]){
+  const ctx=await b.newContext({viewport:{width,height},deviceScaleFactor:dpr,reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   if(width<500)await ctx.addInitScript(()=>{Element.prototype.requestFullscreen=undefined;});
+   const p=await ctx.newPage(),requested=[],errors=[],outside=[];p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await ctx.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(origin+'/')){outside.push(u);return r.abort();}if(u.includes('/assets/context/')){requested.push(u.split('/assets/context/')[1]);if(missing&&u.includes('/detail/6/'))return r.abort();}return r.continue();});
+   await ctx.addInitScript(()=>{window.ctxPerf={long:[],inputs:[]};try{new PerformanceObserver(l=>ctxPerf.long.push(...l.getEntries().map(e=>e.duration))).observe({entryTypes:['longtask']});}catch{};for(const type of ['wheel','pointermove','pointerdown','pointerup'])addEventListener(type,e=>{if(e.target?.id==='ctx-view'&&(type!=='pointermove'||e.buttons))ctxPerf.inputs.push({type,delay:Math.max(0,performance.now()-e.timeStamp)});},true);});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');assert.equal(requested.length,0);
+   await p.locator('#fullscreen').click();await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='true');await p.locator('#archive-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   const P=await p.locator('#pressure').textContent(),notes=await p.locator('#entries').textContent(),cursor=await p.locator('#archive-range').inputValue(),view=p.locator('#ctx-view');
+   await p.locator('#impact-plan-open').click();assert.equal(requested.length,0);const t=performance.now();await p.locator('#impact-tab-observed').click();
+   const read=()=>view.evaluate(c=>{const d=c.dataset;return {zoom:+d.ctxZoom,tier:d.ctxTier,status:d.ctxStatus,target:+d.ctxRequestedMetres,source:+d.ctxSourceMetres,finest:+d.ctxFinestMetres,coverage:+d.ctxCoverage,available:+d.ctxAvailableCoverage,loaded:+d.ctxLoadedTiles,needed:+d.ctxNeededTiles,cache:+d.ctxCacheTiles,bytes:+d.ctxCacheBytes,inflight:+d.ctxInflight,km:+d.ctxKmPerCssPixel,span:+d.ctxViewportKm,w:c.width,h:c.height,reason:d.ctxReason,rendered:d.ctxRendered,rect:c.getBoundingClientRect().toJSON()};});
+   const awaitTile=async({z,tier,status,target,coverage,available}={})=>{try{await p.waitForFunction(o=>{const d=document.querySelector('#ctx-view').dataset;return d.ctxRendered==='true'&&(o.z===undefined||Math.abs(+d.ctxZoom-o.z)<1e-8)&&(!o.tier||d.ctxTier===o.tier)&&(!o.status||d.ctxStatus===o.status)&&(o.target===undefined||+d.ctxRequestedMetres===o.target)&&(o.coverage===undefined||Math.abs(+d.ctxCoverage-o.coverage)<1e-8)&&(o.available===undefined||Math.abs(+d.ctxAvailableCoverage-o.available)<1e-8)&&+d.ctxInflight===0;},{z,tier,status,target,coverage,available},{timeout:12000});}catch(e){console.error('CTX DETAIL DEBUG',width,{z,tier,status,target,coverage,available},await read(),requested);throw e;}const r=await read();assert(r.cache<=12&&r.inflight<=2);assert.equal(r.bytes,r.cache*1028**2*4);assert(Math.abs(r.span-spanKm/r.zoom)<1e-9);assert(Math.abs(r.km-spanKm/(Math.min(r.rect.width,r.rect.height)*r.zoom))<1e-6);return r;};
+   const overview=await awaitTile({z:1,tier:'48m',status:'ready',target:48,coverage:1});const overviewMs=performance.now()-t;assert.deepEqual(requested,['elysium-ctx-48m.webp'],'only original observation at first overview, no manifest or fine tile prefetch');
+   const scale=async r=>{const v=await p.locator('#ctx-scale').evaluate(e=>({distance:+e.dataset.km,line:e.querySelector('i').getBoundingClientRect().width}));assert(Math.abs(v.line*r.km-v.distance)<Math.max(.03,r.km*1.6));};await scale(overview);
+   const markCenter=async(name,r)=>{const box=await p.locator('#ctx-'+name+'-marker i').boundingBox();assert(box);assert(Math.abs(box.x+box.width/2-(r.rect.x+r.rect.width/2))<2&&Math.abs(box.y+box.height/2-(r.rect.y+r.rect.height/2))<2,'scene coordinate remains precisely centered when focused');};
+   await p.locator('#ctx-focus-impact').click();let focused=await awaitTile({z:8,tier:missing?'12m':'6m',status:missing?'partial':'ready',target:6,coverage:missing?0:1,available:1});await markCenter('impact',focused);await scale(focused);
+   assert(requested.some(u=>u.startsWith('detail/6/')));assert(requested.filter(u=>u.startsWith('detail/6/')).every(u=>native.includes(u.split('/').at(-1).replace('.webp',''))),'no requests outside available native windows');
+   assert(new Set(requested.filter(u=>u.startsWith('detail/6/'))).size<=4,'only visible native impact neighbors requested');
+   assert.match(await p.locator('#ctx-resolution').innerText(),missing?/12 м\/пиксель/:/6 м\/пиксель/);if(missing){assert.match(await p.locator('#ctx-detail-status').innerText(),/0%/);assert.notEqual(focused.reason,'ready');}
+   else{
+    const firstPixel=await view.evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let nonzero=0;for(let i=3;i<a.length;i+=4)if(a[i]===255)nonzero++;return nonzero/(a.length/4);});assert(firstPixel>.99,'source has no blank geometric holes');
+    if(process.env.MARS_QA_DIR)await p.screenshot({path:path.join(process.env.MARS_QA_DIR,'ctx-native-impact-'+width+'.png')});
+    await p.locator('#ctx-focus-fracture').click();let other=await awaitTile({z:8,tier:'6m',status:'ready',target:6,coverage:1,available:1});await markCenter('fracture',other);await scale(other);assert(requested.some(u=>/detail\/6\/[45]-[56]\.webp/.test(u)));
+    // Reset and use the actual plus controls at the map centre. The requested
+    // 6m level is not available here, and actual 12m fallback must stay visible.
+    await p.locator('#ctx-reset').click();await awaitTile({z:1,tier:'48m',status:'ready',target:48});
+    for(let i=0;i<7;i++)await p.locator('#ctx-zoom-in').click();const outsideNative=await awaitTile({z:1.35**7,tier:'12m',status:'partial',target:6,coverage:0,available:0});assert.equal(outsideNative.reason,'coverage-limit');assert.match(await p.locator('#ctx-resolution').innerText(),/12 м\/пиксель/);assert.match(await p.locator('#ctx-detail-status').innerText(),/0%/);await scale(outsideNative);
+    await p.locator('#ctx-focus-impact').click();focused=await awaitTile({z:1.35**7,tier:'6m',status:'ready',target:6,coverage:1,available:1});await markCenter('impact',focused);
+    // Only actual pointer interactions can move the camera; the marker shifts
+    // by the pan in CSS pixels, preserving source and scale while dragged.
+    await view.scrollIntoViewIfNeeded();const box=await view.boundingBox(),mid={x:box.x+box.width/2,y:box.y+box.height/2};const dx=Math.min(45,box.width*.12);
+    await p.evaluate(()=>{ctxPerf.long=[];ctxPerf.inputs=[];});
+    if(width<500){
+     const cd=await ctx.newCDPSession(p);await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:mid.x-35,y:mid.y,id:1},{x:mid.x+35,y:mid.y,id:2}]});await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:mid.x-60,y:mid.y,id:1},{x:mid.x+60,y:mid.y,id:2}]});await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cd.detach();
+     await p.waitForFunction(z=>+document.querySelector('#ctx-view').dataset.ctxZoom>z,focused.zoom);const pinch=await awaitTile({tier:'6m',status:'ready',target:6,coverage:1,available:1});assert(pinch.zoom<=12.8);await markCenter('impact',pinch);await scale(pinch);
+    }else{
+     await p.mouse.move(mid.x-80,mid.y);await p.mouse.down();await p.mouse.move(mid.x-80+dx,mid.y,{steps:5});await p.mouse.up();await p.waitForFunction(({mid,dx})=>{const r=document.querySelector('#ctx-impact-marker i').getBoundingClientRect();return Math.abs(r.x+r.width/2-(mid.x+dx))<2;},{mid,dx});
+     const afterDrag=await awaitTile({z:focused.zoom});assert(Math.abs(afterDrag.km-focused.km)<1e-9);
+     await p.mouse.move(mid.x-100,mid.y+70);await p.mouse.wheel(0,-510);await p.waitForFunction(()=>+document.querySelector('#ctx-view').dataset.ctxZoom===12.8);const max=await awaitTile({z:12.8});assert(max.source>=6&&max.source<=48);await scale(max);
+    }
+    const perf=await p.evaluate(()=>window.ctxPerf);console.log(`CTX interaction diagnostics ${width}: base ready ${Math.round(overviewMs)}ms; ${perf.inputs.length} input events, max delay ${Math.round(Math.max(0,...perf.inputs.map(x=>x.delay)))}ms; ${perf.long.length} long tasks total ${Math.round(perf.long.reduce((s,n)=>s+n,0))}ms (cloud only)`);
+   }
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#impact-dialog').open);assert.equal(await p.locator('#fullscreen').getAttribute('aria-pressed'),'true');const count=requested.length;await p.waitForTimeout(300);assert.equal(requested.length,count,'closed observational view no background atlas requests');
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#fullscreen').getAttribute('aria-pressed')==='false');assert.equal(await p.locator('#archive-range').inputValue(),cursor);assert.equal(await p.locator('#pressure').textContent(),P);assert.equal(await p.locator('#entries').textContent(),notes);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log(`PASS CTX detail ${width}×${height} DPR${dpr}: ${missing?'native tile failure fallback':'6m only inside actual windows; 12m outside; pointer/pinch, scale and cache'}, no world changes/external loads`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
  if(process.env.MARS_ENERGY_ONLY==='1'){await testEnergyDiagnostic(b,origin,url);return;}
  if(process.env.MARS_AVAILABILITY_ONLY==='1'){await testScenarioAvailability(b,origin,url);return;}
  if(process.env.MARS_OBSERVATION_REGRESSION_ONLY==='1'){await testV5(b,origin,url);await testV5(b,origin,url,true);return;}
+ if(process.env.MARS_ARCHIVE_REGRESSION_ONLY==='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);await testScenarioAvailability(b,origin,url);await testV5(b,origin,url);await testV5(b,origin,url,true);return;}
+ if(process.env.MARS_COMPARISON_ONLY==='1'){await testComparison(b,origin,url);return;}
+ if(process.env.MARS_SCIENCE_ONLY==='1'){await testScienceContext(b,origin,url);return;}
  if(process.env.MARS_FINE_ONLY==='1'){await testFineDetail(b,origin,url);return;}
  if(process.env.MARS_CTX_ONLY==='1'){await testContextMap(b,origin,url);return;}
+ if(process.env.MARS_CTX_DETAIL_ONLY==='1'){await testContextDetail(b,origin,url);return;}
  if(process.env.MARS_QUALITY_ONLY==='1'){await testSettlingRace(b,origin,url);return;}
  await testMotionBudget(b,origin,url);
  await testSettlingRace(b,origin,url);
  if(process.env.MARS_PERF_ONLY==='1')return;
  await testFineDetail(b,origin,url);
  await testContextMap(b,origin,url);
+ await testContextDetail(b,origin,url);
  await testImmersive(b,origin,url);
  if(process.env.MARS_IMMERSIVE_ONLY==='1')return;
  await testImpact(b,origin,url);
  if(process.env.MARS_IMPACT_ONLY==='1')return;
- if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);await testScenarioAvailability(b,origin,url);}
+ if(process.env.MARS_RENDER_REGRESSION_ONLY!=='1'){await testDock(b,origin,url);await testDockActual(b,origin,url);await testEnergyDiagnostic(b,origin,url);await testScenarioAvailability(b,origin,url);await testComparison(b,origin,url);await testScienceContext(b,origin,url);}
  if(process.env.MARS_RELEASE_ONLY!=='1'&&process.env.MARS_DOCK_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];

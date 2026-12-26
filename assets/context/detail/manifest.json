@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "id": "elysium-ctx-local-v2",
+  "source": {
+    "name": "Mars CTX Controlled Equatorial Mosaics MC15, USGS Astrogeology (Robbins et al., 2023)",
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/Mars_MRO_CTX_Equi_Mosaics_Robbins/6mpp/MC15_6mpp.16bit.tif",
+    "catalog": "https://astrogeology.usgs.gov/search/map/mars_ctx_controlled_equatorial_mosaics",
+    "doi": "https://doi.org/10.1029/2022EA002443",
+    "copyright": "Public domain (USGS source catalog Use Constraints)",
+    "nativeMetres": 6,
+    "projection": "Equirectangular Mars; central meridian 180° E, sphere 3396190 m, standard parallel 0°"
+  },
+  "bounds": {
+    "west": 165.18481593516637,
+    "east": 166.01403990515246,
+    "north": 8.564936156787367,
+    "south": 7.735712186801288
+  },
+  "projectedWidthMetres": 49152,
+  "projectedOrigin": [
+    -878165.55419512,
+    507684
+  ],
+  "stretch": {
+    "dnLow": -23766,
+    "dnHigh": -22151,
+    "method": "same global 48 m display stretch; clip, linear map, np.rint. Brightness, not elevation/temperature."
+  },
+  "base": {
+    "file": "../elysium-ctx-48m.webp",
+    "pixelMetres": 48,
+    "width": 1024,
+    "height": 1024,
+    "sha256": "2d0c5058f43d5015d3364519767096568894913dfcb27ed6329d3402866a7db8"
+  },
+  "rawWindows": [
+    {
+      "file": "elysium-12m.tif",
+      "sha256": "50876ec9a7f672a1be5e523394a15f97e5cdfede053d8636bf4469c4f8a045ad",
+      "srcwin": [
+        298200,
+        211760,
+        8192,
+        8192
+      ],
+      "overview": "0",
+      "size": [
+        4096,
+        4096
+      ],
+      "transform": [
+        -878165.55419512,
+        12,
+        0,
+        507684,
+        0,
+        -12
+      ],
+      "bytes": 30976207,
+      "validPixels": 16777216,
+      "dnMin": -29269,
+      "dnMax": -18856
+    },
+    {
+      "file": "impact-6m.tif",
+      "sha256": "8abbfb43e8e764e293e2a369eebc4042ff76d75e7ba05a597b22e08e8b9edff0",
+      "srcwin": [
+        299224,
+        213808,
+        2048,
+        2048
+      ],
+      "overview": "NONE",
+      "size": [
+        2048,
+        2048
+      ],
+      "transform": [
+        -872021.55419512,
+        6,
+        0,
+        495396,
+        0,
+        -6
+      ],
+      "tileOrigin": [
+        2,
+        1
+      ],
+      "bytes": 7674158,
+      "validPixels": 4194304,
+      "dnMin": -27233,
+      "dnMax": -19679
+    },
+    {
+      "file": "fracture-6m.tif",
+      "sha256": "89ffb5acf3526edfba30679319d4c715480c4dc7378a99f35bb67e8c28835b5e",
+      "srcwin": [
+        303320,
+        215856,
+        2048,
+        2048
+      ],
+      "overview": "NONE",
+      "size": [
+        2048,
+        2048
+      ],
+      "transform": [
+        -847445.55419512,
+        6,
+        0,
+        483108,
+        0,
+        -6
+      ],
+      "tileOrigin": [
+        4,
+        5
+      ],
+      "bytes": 7394722,
+      "validPixels": 4194304,
+      "dnMin": -26405,
+      "dnMax": -20708
+    }
+  ],
+  "levels": [
+    {
+      "pixelMetres": 24,
+      "width": 2048,
+      "height": 2048,
+      "grid": 2,
+      "coverage": "full area; average 2x2 actual 12 m DN"
+    },
+    {
+      "pixelMetres": 12,
+      "width": 4096,
+      "height": 4096,
+      "grid": 4,
+      "coverage": "full area; COG overview 0"
+    },
+    {
+      "pixelMetres": 6,
+      "width": 8192,
+      "height": 8192,
+      "grid": 8,
+      "coverage": "two 2048² native windows only; no fabricated data outside"
+    }
+  ],
+  "coreTileSize": 1024,
+  "gutter": 2,
+  "totalTileBytes": 14459580,
+  "tiles": [
+    {
+      "metres": 24,
+      "row": 0,
+      "column": 0,
+      "file": "24/0-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 410008,
+      "sha256": "dfbede923b346501eadcf4f9610941d5252f92d6e924565b40f2b7cbb8b8e7bf",
+      "lossless": false
+    },
+    {
+      "metres": 24,
+      "row": 0,
+      "column": 1,
+      "file": "24/0-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 367480,
+      "sha256": "0fd5c312be1b44494b7052dac8495760b6e8e0c254d79eb6ccbda192a4a302b3",
+      "lossless": false
+    },
+    {
+      "metres": 24,
+      "row": 1,
+      "column": 0,
+      "file": "24/1-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 369992,
+      "sha256": "8242f4722481c27019be4621f2facc813ffff9b8367d6c73e5b1eb2cd632842d",
+      "lossless": false
+    },
+    {
+      "metres": 24,
+      "row": 1,
+      "column": 1,
+      "file": "24/1-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 342430,
+      "sha256": "e941af6843c01335e76f933fc331b80da5b077af5fecfabb1e9e68abe6f03531",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 0,
+      "column": 0,
+      "file": "12/0-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 464058,
+      "sha256": "7c6680d946ff30094fa05289e0cbb921729b40d227bc376af64d84471cd51146",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 0,
+      "column": 1,
+      "file": "12/0-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 424664,
+      "sha256": "25d51b21a4c5f9c2716cc3c6ce33b83b8240a83fd0774055df385de238396dc1",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 0,
+      "column": 2,
+      "file": "12/0-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 367550,
+      "sha256": "4732cb948b76f6d61a2d7fc9f3266c649923de8a56cdfe1d014a37e475f267d5",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 0,
+      "column": 3,
+      "file": "12/0-3.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 444946,
+      "sha256": "801a9355585b08d3b60eb8996cb6631958995b095c75ea993303074c050b73b2",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 1,
+      "column": 0,
+      "file": "12/1-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 445704,
+      "sha256": "2332739d88c1a5c894ff46e46c6a3b5a42070ad58532787f47a2563af8aeb84f",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 1,
+      "column": 1,
+      "file": "12/1-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 397140,
+      "sha256": "3ac4362b017ed7f8a6ae3571afb2796f143310ed9628d1a0809c1d0050271eba",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 1,
+      "column": 2,
+      "file": "12/1-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 384026,
+      "sha256": "c4b5d4d38a3eb2020d77dcf569c7b79add13e66958603e53fbdd69784cf0785f",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 1,
+      "column": 3,
+      "file": "12/1-3.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 387800,
+      "sha256": "43b42a285d719d1ce8ed3e012dbfef1067f65af12edc42b9511e983c39ab77f9",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 2,
+      "column": 0,
+      "file": "12/2-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 395140,
+      "sha256": "affa3bbeba53b3e4ae9c7073fd5a044578fb3480ed34470ad357eef3d440a5b9",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 2,
+      "column": 1,
+      "file": "12/2-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 409774,
+      "sha256": "ed4a2987510fef90935e04429e1236071e0bfc960f6e45fc627afebe713756e9",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 2,
+      "column": 2,
+      "file": "12/2-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 426314,
+      "sha256": "677104f684451ae02ddde84fb9bd06cb115b9de3a6ae01cbabc3502b5f19cbf6",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 2,
+      "column": 3,
+      "file": "12/2-3.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 346532,
+      "sha256": "7f47954c370a2b37e69ade2e6aca5cc821e78d7a758682a7987b66e2481a8680",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 3,
+      "column": 0,
+      "file": "12/3-0.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 383228,
+      "sha256": "d7170b3c89f94d29d3cd9d3452bb24ae4504a43a396f169c05e6da49d23167ba",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 3,
+      "column": 1,
+      "file": "12/3-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 413672,
+      "sha256": "41efcf84d7dbf49cf92023cab9d0928868c7b33b3156d4a8e430c8e168a10183",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 3,
+      "column": 2,
+      "file": "12/3-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 359500,
+      "sha256": "208cb57be690d790f09fbeca76796522c17bdeb4b306f616b4a0f877712a7042",
+      "lossless": false
+    },
+    {
+      "metres": 12,
+      "row": 3,
+      "column": 3,
+      "file": "12/3-3.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 314130,
+      "sha256": "fca067c5c9b475c111e38cc17ea694bccc66642477c005c0376f07d4e5311a96",
+      "lossless": false
+    },
+    {
+      "metres": 6,
+      "row": 2,
+      "column": 1,
+      "file": "6/2-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 864214,
+      "sha256": "4fe9424c8b47eb54d73c02ab3e2a297e469e2fd3a3d7729626cc00a502afea65",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 2,
+      "column": 2,
+      "file": "6/2-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 849020,
+      "sha256": "faf65c6392fce4460fd706edbd2189feaf77cba8e865fffc8faac8ee4d6f722f",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 3,
+      "column": 1,
+      "file": "6/3-1.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 854646,
+      "sha256": "aa506b4f04ee04bf334dfca5d0bb1898adc02ffbf24a2adae6ae98a13d2db1d0",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 3,
+      "column": 2,
+      "file": "6/3-2.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 803870,
+      "sha256": "c8ec07a8e43f2a498ca713a59e0541cfd8952a5ebd167012e6ce26972137bce6",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 4,
+      "column": 5,
+      "file": "6/4-5.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 839996,
+      "sha256": "0a4dffb5b1ee19a733cdb1fa221e013de8e3c72b3d5699c2cc7e61f2ca0582b2",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 4,
+      "column": 6,
+      "file": "6/4-6.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 832292,
+      "sha256": "bedd6ef8c04dac378b71bd09bcaf8b55d702f7549d8b05c9233e11e5780ac788",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 5,
+      "column": 5,
+      "file": "6/5-5.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 785294,
+      "sha256": "91ffa948fee3f5cee398988785d883d06219a30651bc433b7bdb53a40eceb634",
+      "lossless": true
+    },
+    {
+      "metres": 6,
+      "row": 5,
+      "column": 6,
+      "file": "6/5-6.webp",
+      "width": 1028,
+      "height": 1028,
+      "bytes": 776160,
+      "sha256": "74630465ec5ad1d16b13f8f8489fb1b92759e61cd8f0842dba782d68ddbea144",
+      "lossless": true
+    }
+  ],
+  "note": "These archival observations never contain the fictional crater or modelled events. Model positions are overlays only."
+}
