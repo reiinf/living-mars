@@ -24,13 +24,19 @@ export function unproject(x,y,tilt,yaw){
  const z=Math.sqrt(Math.max(0,1-rr)),ct=Math.cos(tilt),st=Math.sin(tilt);
  return {lat:Math.asin(clamp(y*ct+z*st,-1,1))/R,lon:wrapLongitude((Math.atan2(x,z*ct-y*st)+yaw)/R)};
 }
+// Public display kernel shared by the pointer probe and the thermal atlas.
+// The terrain image, landform height and camera never enter this estimate.
+export const SURFACE_LATITUDE_SCALE=36;
+export const surfaceLatitudePart=sinLat=>SURFACE_LATITUDE_SCALE*(1/3-sinLat*sinLat);
+export const surfaceAmplitude=pressure=>5+45/(1+Math.max(0,pressure)/80);
+export const surfaceTemperature=(mean,latitudePart,amplitude,incidence)=>mean+latitudePart+amplitude*incidence;
 export function estimateTemperature(state,lat,lon,sun){
- const incident=sunlight(lat,lon,sun),latitudePart=36*(1/3-Math.sin(lat*R)**2);
+ const incident=sunlight(lat,lon,sun),latitudePart=surfaceLatitudePart(Math.sin(lat*R));
  // A qualitative smaller day-night contrast in a denser atmosphere. This is
  // not a radiative-transfer/boundary-layer model or a new simulation rule.
- const amplitude=5+45/(1+Math.max(0,state.pressure)/80);
+ const amplitude=surfaceAmplitude(state.pressure);
  const lightPart=amplitude*incident;
- return {temperature:state.temp+latitudePart+lightPart,base:state.temp,latitudePart,lightPart,
+ return {temperature:surfaceTemperature(state.temp,latitudePart,amplitude,incident),base:state.temp,latitudePart,lightPart,
   localTime:localSolarTime(lon,sun),incident,amplitude,phase:incident>.035?'day':incident<-.035?'night':'twilight'};
 }
 export function coordinateText(lat,lon){

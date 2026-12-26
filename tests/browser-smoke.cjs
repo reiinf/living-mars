@@ -3,12 +3,75 @@
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const files=new Set(['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','src/geology.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg',...Array.from({length:8},(_,i)=>'assets/detail/'+Math.floor(i/4)+'-'+(i%4)+'.webp')]);
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream'};
+// Serve ONLY this project's public runtime roots and static file extensions. Importing a new
+// module/asset exercises the same URL as on GitHub Pages; no dependency or test fixture is public.
+const extensions=new Set(['.html','.js','.css','.json','.jpg','.svg','.webp','.bin','.png']);
+const files=new Set(['index.html','style.css','data/world.json']);
+for(const dir of ['src','assets'])for(const item of fs.readdirSync(path.join(root,dir),{recursive:true})){
+ const key=dir+'/'+item.split(path.sep).join('/');if(extensions.has(path.extname(key)))files.add(key);
+}
+const oldSpec=fs.readFileSync(path.join(__dirname,'pre-hydrology-world.json'),'utf8');
+async function useV3Snapshot(ctx){await ctx.route('**/data/world.json*',r=>r.fulfill({status:200,contentType:'application/json',body:oldSpec}));}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.bin':'application/octet-stream','.png':'image/png'};
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
+// Exercise the actual shipped world (no fixture interception) on both sides of the migration.
+async function testV4(b,origin,url){
+ const epoch=Date.parse('2026-12-25T17:18:24.945Z'),dayMs=86400000;
+ for(const [width,height,age] of [[1440,900,20.25],[390,844,3.75],[320,760,.25]]){
+  const ctx=await b.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<500});
+  try{
+   const p=await ctx.newPage(),errors=[],outside=[],active=age>=3,fixed=epoch+age*dayMs;
+   await ctx.addInitScript(ms=>{Date.now=()=>ms;},fixed);
+   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+   await p.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   await p.goto(url);await p.waitForSelector('html[data-ready=true]');
+   // An actually coloured, geolocated map, not just a label that changes when pressed.
+   const globe=p.locator('#globe');await globe.scrollIntoViewIfNeeded();
+   const rgbaSample=()=>globe.evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return [...Array(5)].flatMap((_,i)=>[...Array(5)].flatMap((_,j)=>{
+     const k=4*(Math.floor(c.height*(.4+i*.05))*c.width+Math.floor(c.width*(.4+j*.05)));return Array.from(a.slice(k,k+3));}));});
+   const rgbBefore=await rgbaSample();await p.getByRole('button',{name:'Тепло',exact:true}).click();
+   await p.waitForFunction(()=>document.querySelector('#globe').dataset.thermalKernel==='surface-v1');
+   assert.equal(await p.locator('#thermal-tools').isVisible(),true);assert.match(await p.locator('#thermal-tools').innerText(),/°C/);
+   assert(rgbBefore.some((v,i)=>Math.abs(v)>4),'meaningful initial globe');
+   const rgbAfter=await rgbaSample();assert(rgbAfter.filter((v,i)=>Math.abs(v-rgbBefore[i])>5).length>20,'the visible surface actually changes palette');
+   const center=Number(await globe.getAttribute('data-center-thermal-c'));await globe.focus();await p.keyboard.press('Enter');
+   await p.waitForFunction(()=>document.querySelector('#probe-info').dataset.pinned==='true');
+   const text=await p.locator('#probe-temp').innerText(),rounded=Number((text.replaceAll('−','-').match(/-?\d+(?:[,.]\d+)?/)||[])[0]?.replace(',','.'));
+   assert(Number.isFinite(center)&&Math.abs(rounded-center)<=.51,`${text} vs thermal center ${center}`);
+   await p.keyboard.press('Escape');assert.equal(await p.locator('#probe-info').isVisible(),false);
+   const layer=p.getByRole('button',{name:'Среда',exact:true});await layer.click();await p.locator('#environment-field').selectOption('ice');
+   await p.locator('#inspect-region').selectOption('1');await p.waitForFunction(()=>!document.querySelector('.model-point[data-region="1"]').hidden);
+   const iceReading=p.locator('.model-point[data-region="1"] .point-val');const reading=await iceReading.innerText();
+   if(active)assert.match(reading,/\d/,'active region has a finite ice stock');
+   else assert.doesNotMatch(reading,/\d/,'an era without ice accounts must not display a numeric zero');
+   const selected=p.locator('#hydro-sites button[data-region="2"]');await selected.focus();await p.keyboard.press('Enter');
+   assert.equal(await selected.getAttribute('aria-pressed'),'true');assert.match(await p.locator('#hydro-name').innerText(),/Олимп/);
+   assert.equal(await p.locator('#hydro-observed').isVisible(),active);assert.equal(await p.locator('#hydro-profile').isVisible(),!active);
+   const exposed=await p.locator('#subsurface').innerText();assert.doesNotMatch(exposed,/\b(?:NaN|undefined|Infinity)\b/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   if(active){
+    const ice=await p.locator('#hydro-ice').innerText();assert.match(ice,/\d/);
+    assert.match(exposed,/кг\s*\/\s*м²/);assert.match(await p.locator('#hydro-gates').innerText(),/хим|питател|веществ|реагент/i);
+    const fold=p.locator('#hydro-observed .hydro-fold').first();await fold.locator('summary').focus();await p.keyboard.press('Enter');
+    assert.equal(await fold.evaluate(e=>e.open),true);assert((await p.locator('#hydro-flows dt').count())>=3);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    if(process.env.MARS_QA_DIR)await p.locator('#subsurface').screenshot({path:path.join(process.env.MARS_QA_DIR,'v4-columns-'+width+'.png')});
+    await p.locator('#origin').click();assert.equal(await p.locator('#hydro-observed').isVisible(),false);
+    assert.equal(await p.locator('#hydro-profile').isVisible(),true);assert.equal(await p.locator('#entries li').count(),1);
+    await p.locator('#live').click();assert.equal(await p.locator('#hydro-ice').innerText(),ice,'read-only archive must not mutate regional stocks');
+    assert.equal(await p.locator('#hydro-observed').isVisible(),true);
+   }else if(process.env.MARS_QA_DIR){await p.locator('#subsurface').screenshot({path:path.join(process.env.MARS_QA_DIR,'v4-passport-'+width+'.png')});}
+   assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+   console.log(`PASS v4 ${width}×${height} (virtual day ${age}): heat-map pixels + same-coordinate probe; ice/readiness vs archive absence; keyboard, responsive and same-origin assets`);
+  }finally{await ctx.close();}
+ }
+}
+
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/living-mars/';
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:process.env.BROWSER_EXECUTABLE?['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']:[]});
+ if(process.env.MARS_RELEASE_ONLY!=='1'){
  for(const [w,h] of [[1440,900],[390,844],[320,760]]){
    const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',hasTouch:w<500}),p=await ctx.newPage(),errors=[],outside=[];
    await p.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();outside.push(route.request().url());return route.abort();});
@@ -17,6 +80,8 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
    // Test both early and distant history reproducibly, independent of the
    // real date the suite is run. Production still uses real Date.now().
    await ctx.addInitScript(day=>{const wall=Date.now(),now=Date.now.bind(Date);Date.now=()=>Date.parse('2026-12-25T17:18:24.945Z')+day*86400000+(now()-wall);},w>=500?90.4:.25);
+   // All original 0.5.0-specific outcomes stay covered under their original world spec.
+   await useV3Snapshot(p);
    await p.goto(url);await p.waitForSelector('html[data-ready=true]');await p.waitForFunction(()=>document.querySelector('#globe').width>100);
    const texture=await p.locator('#globe').evaluate(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let colored=0;for(let i=0;i<a.length;i+=4)if(a[i+3]&&a[i]>a[i+2]+4)colored++;return colored;});assert(texture>8000,'visible textured planet');
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,'horizontal overflow at '+w);
@@ -151,12 +216,14 @@ res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'
  }
  const exhausted=await b.newContext({viewport:{width:1280,height:850},reducedMotion:'reduce'}),pe=await exhausted.newPage();
  await exhausted.addInitScript(()=>{Date.now=()=>Date.parse('2026-12-25T17:18:24.945Z')+6000*86400000;});
- await pe.goto(url);await pe.waitForSelector('html[data-ready=true]');
+ await useV3Snapshot(pe);await pe.goto(url);await pe.waitForSelector('html[data-ready=true]');
  for(const key of ['gas','heat']){assert.equal(await pe.locator('#'+key+'-bar').evaluate(el=>el.value),0);}
  assert.match(await pe.locator('#geology-status').innerText(),/Оба запаса иссякли/);assert.equal(await pe.locator('#rate-volatiles').innerText(),'0');assert.equal(await pe.locator('#rate-heat').innerText(),'0');
  assert.match(await pe.locator('#entries').innerText(),/Глубинное тепло иссякло/);assert.match(await pe.locator('#entries').innerText(),/Дегазация прекратилась/);
  await pe.locator('#origin').click();assert.equal(await pe.locator('#gas-bar').evaluate(el=>el.value),260);
  assert.equal(await pe.locator('#entries li').count(),1);await exhausted.close();
- console.log('PASS depleted reserves and journal rewind (virtual future)');
+ console.log('PASS depleted reserves and journal rewind (legacy v3 scenario)');
+ }
+ await testV4(b,origin,url);
  }finally{if(b)await b.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
 

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {DAY,createWorld,SITES} from '../src/world.js';
 import {volcanicAtmosphere,volcanicLocalStep,ESCAPE_FRACTION} from '../src/geology.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const v3Spec=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 const previous=JSON.parse(fs.readFileSync(new URL('./pre-reservoir-world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
 const close=(a,b,tol=1e-10)=>assert(Math.abs(a-b)<tol,'balance '+a+' != '+b);
@@ -54,11 +55,11 @@ test('volcanic activity obeys remaining stock, backpressure, weather and conserv
  close(full.escape,(s.pressure+full.volatiles-full.oxidation)*ESCAPE_FRACTION);
  close(full.oxygenEscape,(s.oxygenMbar-full.oxidation)*ESCAPE_FRACTION);
 });
-test('cold, dry conditions can erode life and settlements and never predeclare future milestones',()=>{
+test('frozen v3 cold, dry conditions can erode life and settlements and never predeclare future milestones',()=>{
  const old={water:.01,life:.8,complexity:.2,settled:true};
  const after=volcanicLocalStep(old,SITES[1],1,-63,10);
  assert(after.life<old.life&&after.complexity<old.complexity&&!after.settled);assert.equal(after.growth,0);
- const w=createWorld(source),late=at(w,6000);
+ const w=createWorld(v3Spec),late=at(w,6000);
  for(const key of ['deep-heat-empty','deep-gas-empty']){
   const event=late.notes.find(n=>n.key===key);assert(event);
   assert(!at(w,event.day-.01).notes.some(n=>n.key===key));assert(at(w,event.day).notes.some(n=>n.key===key));

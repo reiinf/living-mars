@@ -2,7 +2,7 @@ import {createWorld,DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
 import {causeView,signed} from './causes.js';
-import {OBSERVATION_FIELDS,POLAR_TARGETS,observation} from './observation.js';
+import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight} from './solar.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
@@ -47,7 +47,8 @@ let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,
 let heightMapState='new',detailState='global',lastPinnedAnnouncement='';
 function detailLabel(){
  const tag=$('map-detail');
- if(layer==='elevation'){tag.textContent=heightMapState==='ready'?'MOLA / ВЫСОТЫ':heightMapState==='error'?'MOLA / НЕДОСТУПНО':'MOLA / ЗАГРУЗКА';}
+ if(layer==='thermal'){tag.textContent='ТЕМПЕРАТУРА / МОДЕЛЬ';}
+ else if(layer==='elevation'){tag.textContent=heightMapState==='ready'?'MOLA / ВЫСОТЫ':heightMapState==='error'?'MOLA / НЕДОСТУПНО':'MOLA / ЗАГРУЗКА';}
  else tag.textContent={global:'VIKING / ОБЗОР',loading:'РЕЛЬЕФ / ЗАГРУЗКА',ready:'MDIM 2.1 / РЕЛЬЕФ',partial:'РЕЛЬЕФ / ЧАСТИЧНО'}[detailState];
  tag.dataset.state=detailState;tag.dataset.height=heightMapState;
 }
@@ -70,7 +71,7 @@ function renderProbe(point){
  $('probe-basis').textContent='Средняя '+fmt(s.temp,1)+'°; широта '+signed(t.latitudePart,1)+'°; свет '+signed(t.lightPart,1)+'°.';
  let nearest=-1,dist=2.5;
  for(let i=0;i<SITES.length;i++){const a=Math.acos(sunlight(point.lat,point.lon,SITES[i]))*180/Math.PI;if(a<dist){dist=a;nearest=i;}}
- if(nearest>=0){const r=observation(s,nearest);$('probe-near').textContent='Рядом точка «'+r.name+'»: T шага '+r.temperatureText+', вода '+r.waterText+', жизнь '+r.lifeText+'.';}
+ if(nearest>=0){const r=observation(s,nearest);$('probe-near').textContent='Рядом точка «'+r.name+'»: '+(s.hydrology?'T среды ':'T шага ')+r.temperatureText+', влажная площадь '+r.waterText+', живой покров '+r.lifeText+'.';}
  else $('probe-near').textContent='Вне расчётных точек: вода и жизнь не определены.';
  const scope=$('scope'),w=scope.clientWidth,h=scope.clientHeight,pw=box.offsetWidth,ph=box.offsetHeight,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
  const left=point.visible?clamp(point.x+15+pw>w-6?point.x-pw-15:point.x+15,5,Math.max(5,w-pw-5)):6;
@@ -83,16 +84,18 @@ function renderProbe(point){
 }
 
 const modelPoints=[...document.querySelectorAll('.model-point')],layerButtons=[...document.querySelectorAll('#layer-switch button')];
-function renderLegend(){
- if(lastLegend===environmentField)return;lastLegend=environmentField;
+function renderLegend(s){
+ const key=environmentField+Boolean(s.hydrology);if(lastLegend===key)return;lastLegend=key;
  const frag=document.createDocumentFragment(),definition=OBSERVATION_FIELDS[environmentField];
  for(const item of definition.legend){const span=document.createElement('span'),dot=document.createElement('i');span.className='legend-item';span.dataset.tone=item.tone;dot.setAttribute('aria-hidden','true');span.append(dot,document.createTextNode(item.label));frag.append(span);}
  $('layer-legend').replaceChildren(frag);
- $('layer-description').textContent=definition.note+' Только три точки наблюдения, не глобальная карта.';
+ $('layer-description').textContent=fieldNote(environmentField,s.hydrology)+' Только три точки наблюдения, не глобальная карта.';
 }
 function renderObservation(s,v){
- lastView={s,v};if(layer!=='environment')return;
- renderLegend();$('layer-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ')+' · 3 РАЙОНА';
+ lastView={s,v};
+ if(layer==='thermal')$('thermal-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ');
+ if(layer!=='environment')return;
+ renderLegend(s);$('layer-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ')+' · 3 РАЙОНА';
  for(const [i,point] of modelPoints.entries()){
   const info=observation(s,i,environmentField);point.dataset.tone=info.tone;point.querySelector('.point-val').textContent=info.valueText;
   const label=info.name+': '+OBSERVATION_FIELDS[environmentField].label+' '+info.valueText;
@@ -100,9 +103,11 @@ function renderObservation(s,v){
  }
  const info=observation(s,inspectRegion,environmentField);
  $('inspect-region').value=String(inspectRegion);$('inspect-name').textContent=info.name;
- $('inspect-temp').textContent='T '+info.temperatureText;$('inspect-water').textContent='Вода '+info.waterText;$('inspect-life').textContent='Жизнь '+info.lifeText;
- $('inspect-cause').textContent=environmentField==='temperature'?'Расчётный шаг: '+info.temperatureText+'; '+info.waterCause:
+ $('inspect-temp').textContent='T '+info.temperatureText;$('inspect-pressure').hidden=!s.hydrology;$('inspect-pressure').textContent=s.hydrology?'Давление '+info.pressureText:'—';
+ $('inspect-water').textContent='Влажная площадь '+info.waterText;$('inspect-life').textContent='Жизнь '+info.lifeText;
+ $('inspect-cause').textContent=environmentField==='temperature'?(s.hydrology?'В выбранный момент: ':'Расчётный шаг: ')+info.temperatureText+'. '+info.waterCause:
   environmentField==='water'?'Вода '+signed(info.waterRate)+' п.п./сут. '+info.waterCause:
+  environmentField==='ice'?(s.hydrology?'Лёд: '+info.valueText+'. '+info.waterCause:'Для выбранного момента нет учёта массы льда. Это неизвестное значение, не ноль.'):
   'Живой покров '+signed(info.lifeRate)+' п.п./сут. '+info.lifeCause;
 }
 function placeModelPoints(points){
@@ -114,15 +119,15 @@ function clearPole(){
  $('pole-note').hidden=true;
 }
 function selectSite(i,scroll=false){
- if(!SITES[i])return;activeSite=i;causeRegion=inspectRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
+ if(!SITES[i])return;activeSite=i;causeRegion=inspectRegion=hydroRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
  clearPole();places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
  $('globe-help').textContent=SITES[i].description;globe.focus(i);
  if(scroll)$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function selectLayer(next){
- if(!['world','elevation','environment'].includes(next)||!globe)return;layer=next;
+ if(!['world','elevation','thermal','environment'].includes(next)||!globe)return;layer=next;
  for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.layer===layer));
- $('height-tools').hidden=layer!=='elevation';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ $('height-tools').hidden=layer!=='elevation';$('thermal-tools').hidden=layer!=='thermal';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
  if(layer==='environment'&&activeSite>=0)inspectRegion=activeSite;
  globe.setLayer(layer);detailLabel();if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
 }
@@ -135,10 +140,120 @@ function installObservation(){
   const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
    activeSite=-1;places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
    clearPole();poleFocus=key;b.setAttribute('aria-pressed','true');$('pole-note').hidden=false;
-   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Высота статична; запасы и таяние льда в этой версии не рассчитываются.';
+   $('pole-note').textContent=POLAR_TARGETS[key].name+' — географический ориентир. Высота статична; для этой полярной точки запасы и таяние льда не рассчитываются.';
    $('globe-help').textContent=defaultHelp;globe.focusAt(POLAR_TARGETS[key],1.7);
   };
  }
+}
+
+// Evidence describes a real region, not a measured stock at our exact column.
+const waterEvidence=[
+ {text:'В Хаосе Кандор нейтронный прибор FREND обнаружил повышенное содержание водорода. По этому сигналу нельзя однозначно отличить лёд от воды, связанной в минералах, и распространить результат на весь каньон.',label:'Данные ExoMars / ESA',url:'https://www.esa.int/ESA_Multimedia/Images/2021/12/ExoMars_Trace_Gas_Orbiter_maps_water-rich_region_of_Valles_Marineris'},
+ {text:'На восточной окраине Эллады радар SHARAD обнаружил под слоем обломков структуры, согласующиеся с залежами водяного льда. Это не измерение запаса на дне впадины в нашей точке.',label:'Радарное исследование / Science',url:'https://pubmed.ncbi.nlm.nih.gov/19023078/'},
+ {text:'Орбитальные камеры и спектрометр зафиксировали утренний водяной иней в кальдере Олимпа. Тонкий слой на поверхности не сообщает, сколько льда скрыто под грунтом.',label:'Наблюдения кальдеры / Nature Geoscience',url:'https://www.nature.com/articles/s41561-024-01457-7'}
+];
+let hydroRegion=1,profileSelection='',evidenceSelection=-1,previousHydro=null;
+const hydroButtons=[...document.querySelectorAll('#hydro-sites button')];
+const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
+const flowRows=[
+ ['melt','Таяние · лёд → жидкость'],['freeze','Замерзание · жидкость → лёд'],
+ ['sublimation','Сублимация · лёд → пар'],['deposition','Осаждение инея · пар → лёд'],
+ ['evaporation','Испарение · жидкость → пар'],['condensation','Конденсация · пар → жидкость']
+];
+const physicsRows=[
+ ['ground','Температура грунта'],['forcing','Температура окружающей среды'],['pressure','Общее давление у поверхности'],['vaporP','Вклад водяного пара в давление'],['melt','Условный порог таяния смеси'],
+ ['pore','Жидкость в порах'],['exposed','Открытая жидкость'],['salt','Соль, всего в колонке'],['dissolved','Из неё в растворе'],['aw','Активность воды в растворе']
+];
+const energyRows=[
+ ['exchange','Теплообмен со средой за шаг'],['latent','Смена фаз: поглощение (+) или выделение (−) тепла'],['sensible','Изменение тепла грунта за шаг']
+];
+const rowNodes=new Map();
+function setupRows(id,rows){
+ const fragment=document.createDocumentFragment(),nodes={};
+ for(const [key,label] of rows){
+  const row=document.createElement('div'),name=document.createElement('dt'),output=document.createElement('dd');
+  name.textContent=label;output.textContent='—';row.append(name,output);fragment.append(row);nodes[key]=output;
+ }
+ $(id).replaceChildren(fragment);rowNodes.set(id,nodes);
+}
+function values(id,entries={}){
+ for(const [key,el] of Object.entries(rowNodes.get(id)||{})){const next=entries[key]??'—';if(el.textContent!==next)el.textContent=next;}
+}
+const quantityFormat=new Intl.NumberFormat('ru-RU',{maximumSignificantDigits:4});
+// Small, nonzero masses never round down to a displayed zero.
+const numberText=x=>!Number.isFinite(x)?'—':x===0?'0':Math.abs(x)<.000001?x.toExponential(1).replace('.',',').replace('e-',' × 10^−'):quantityFormat.format(x).replace('-','−');
+const withUnit=(x,unit)=>Number.isFinite(x)?numberText(x)+' '+unit:'—';
+function renderTerrain(){
+ const site=SITES[hydroRegion],key=site.id+':'+heightMapState;
+ if(key===profileSelection)return;profileSelection=key;
+ const set=(id,attr,value)=>$(id).setAttribute(attr,value);
+ if(!globe||heightMapState!=='ready'){
+  put('transect-note',heightMapState==='error'?'Данные MOLA недоступны. На водный баланс это не влияет.':'При открытии участка загружается профиль MOLA.');
+  put('hydro-relief-value','—');set('transect-line','d','');set('transect-fill','d','');set('transect-marker','visibility','hidden');return;
+ }
+ const samples=Array.from({length:17},(_,j)=>globe.terrainAt(site.lat,site.lon-4+j*.5));
+ if(!samples.every(Number.isFinite))return;
+ const y=m=>9+(24000-m)*88/32000;
+ const path=samples.map((m,j)=>(j?'L':'M')+(37+314*j/16).toFixed(2)+' '+y(m).toFixed(2)).join(' ');
+ set('transect-line','d',path);set('transect-fill','d',path+' L351 97 L37 97 Z');
+ set('transect-marker','cy',String(y(samples[8])));set('transect-marker','visibility','visible');
+ const km=samples[8]/1000,height=(km>0?'+':'')+fmt(km,1)+' км';
+ put('hydro-relief-value',height+' в точке');
+ put('transect-title','Высота рельефа с запада на восток, '+site.name+'. В центре: '+height+' относительно ареоида.');
+ put('transect-note','С запада на восток: 4° долготы по обе стороны от точки. Шкала высоты общая для трёх профилей; это рельеф, не толщина льда.');
+}
+function renderHydrology(s,v){
+ const i=hydroRegion,site=SITES[i],h=s.hydrology?.sites?.[i],area=observation(s,i,'water');
+ if(evidenceSelection!==i){
+  evidenceSelection=i;const evidence=waterEvidence[i];
+  put('hydro-kind',site.kind);put('hydro-coord',coordinateText(site.lat,site.lon));put('hydro-name',site.name);
+  put('hydro-evidence',evidence.text);put('hydro-source',evidence.label+' ↗');$('hydro-source').href=evidence.url;
+  for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();
+ }
+ put('hydro-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
+ $('hydro-profile').hidden=Boolean(h);$('hydro-observed').hidden=!h;$('subsurface').dataset.record=h?'balance':'profile';
+ put('hydro-mode',h?'Баланс воды':'Паспорт района');
+ if(!h){
+  put('hydro-early-summary','В модели этого снимка влажная площадь составляет '+area.waterText+'. Температура района на расчётном шаге: '+area.temperatureText+'.');
+  put('hydro-gates','По температуре и влажной площади нельзя определить, пригодна ли вода для жизни. Состав раствора и доступная энергия в этой главе не установлены.');
+  if(previousHydro===true){
+   for(const id of ['hydro-ice','hydro-liquid','hydro-vapor','hydro-reason','hydro-stock-intro'])put(id,'—');
+   for(const el of document.querySelectorAll('.phase-bar [data-phase]'))el.style.width='0%';
+   values('hydro-flows');values('hydro-energy');values('hydro-physics');
+  }
+  previousHydro=false;return;
+ }
+ previousHydro=true;const d=h.diagnostics||{},f=h.flows||{},energy=h.energy||{},r=h.readiness||{},total=h.ice+h.liquid+h.vapor;
+ put('hydro-stock-intro','Всего '+withUnit(total,'кг/м²')+' H₂O. В начале главы модель задала этот запас в виде льда. Вода не поступает извне, только меняет фазу. Ниже — её распределение в выбранный момент, в кг/м².');
+ for(const phase of ['ice','liquid','vapor']){
+  put('hydro-'+phase,numberText(h[phase]));const bar=document.querySelector('.phase-bar [data-phase="'+phase+'"]');
+  const pct=Number.isFinite(total)&&total>0?Math.max(0,Math.min(100,h[phase]/total*100)):0;bar.style.width=pct+'%';
+ }
+ put('hydro-reason','В выбранный момент: '+(d.reason||'Перенос ограничен запасом вещества и тепла.'));
+ values('hydro-flows',Object.fromEntries(flowRows.map(([key])=>[key,numberText(f[key])])));
+ values('hydro-physics',{
+  ground:withUnit(h.groundTempC,'°C'),forcing:withUnit(d.localTempC,'°C'),pressure:withUnit(d.localPressureMbar,'мбар'),vaporP:withUnit(d.vaporPartialMbar,'мбар'),
+  melt:withUnit(d.meltPointC,'°C'),pore:withUnit(d.poreRetainedKgM2,'кг/м²'),exposed:withUnit(d.exposedLiquidKgM2,'кг/м²'),salt:withUnit(d.saltTotal,'кг/м²'),dissolved:withUnit(d.saltDissolved,'кг/м²'),
+  aw:Number.isFinite(d.waterActivity)?numberText(d.waterActivity):'не определена'
+ });
+ values('hydro-energy',{exchange:withUnit(energy.boundaryHeatMJ,'МДж/м²'),
+  latent:withUnit(energy.latentHeatMJ,'МДж/м²'),sensible:withUnit(energy.sensibleHeatMJ,'МДж/м²')});
+ put('hydro-gates',(r.waterPresent?'Есть различимая жидкая фаза.':'Различимой жидкой фазы сейчас нет.')+
+  (r.chemistryAssessed?' Состав питательной среды оценён.':' Химическая доступность веществ для питания не оценена.')+
+  (r.energyAssessed?' Источник энергии для обмена веществ оценён.':' Источник энергии для обмена веществ не оценён.')+
+  (r.replicatorObserved?' Модель зарегистрировала самовоспроизведение.':' Самовоспроизведение не подтверждено.'));
+}
+function installHydrology(){
+ setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
+ for(const [i,b] of hydroButtons.entries()){b.disabled=false;b.onclick=()=>{
+   hydroRegion=i;if(lastView)renderHydrology(lastView.s,lastView.v);globe?.requestHeights();
+ };}
+}
+function requestTransect(){
+ if(!globe)return;profileSelection='';renderTerrain();
+ if(!('IntersectionObserver' in window)){globe.requestHeights();return;}
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){globe.requestHeights();observer.disconnect();}},{rootMargin:'150px'});
+ observer.observe($('subsurface'));
 }
 
 const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
@@ -163,14 +278,17 @@ function timelineView(v){
 function showState(v=timeline.view(Date.now(),performance.now())){
  timelineView(v);const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
+ if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
+ put('water-label',s.hydrology?'Влажная площадь':'Жидкая вода');
+ put('metrics-note',s.hydrology?'Показания модели, а не телеметрия реального Марса. Влажная площадь — средняя доля в трёх колонках по 1 м², не доля всей планеты и не масса воды.':'Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.');
  $('epoch-label').textContent=archive?'ЭПОХА НА СНИМКЕ':'ТЕКУЩАЯ ЭПОХА';
  $('temperature').textContent=fmt(s.temp,2);$('pressure').textContent=fmt(s.pressure,3);$('water').textContent=fmt(100*s.wet,2);$('life').textContent=fmt(100*s.living,2);$('oxygen').textContent=fmt(s.oxygenPct,4);
  $('temperature-delta').textContent=signed(s.daily.temperature)+' °C/сут';$('pressure-delta').textContent=signed(s.daily.pressure)+' мбар/сут';
  $('water-delta').textContent=signed(s.daily.waterPp)+' п.п./сут';$('life-delta').textContent=signed(s.daily.lifePp)+' п.п./сут';$('oxygen-delta').textContent=signed(s.daily.oxygenPct,6)+' п.п./сут';
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
- $('clock').textContent=clock(s.age);globe?.update(s.sites);
- causeView(s,causeRegion);renderObservation(s,v);globe?.setInstant(v.ms);
+ $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
+ causeView(s,causeRegion);renderObservation(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);
  const key=s.notes.map(n=>n.key).join('|');if(key!==lastJournal){
    const fragment=document.createDocumentFragment();
    for(const e of [...s.notes].reverse()){
@@ -179,7 +297,7 @@ function showState(v=timeline.view(Date.now(),performance.now())){
      title.textContent=e.title;p.textContent=e.text;li.append(date,title,p);fragment.append(li);
    }$('entries').replaceChildren(fragment);lastJournal=key;
  }
- if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Местная вода: '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
+ if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  return s;
 }
 function installTimeline(){
@@ -200,21 +318,21 @@ function installTimeline(){
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
  world=createWorld(await r.json());timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();const s=showState();let wasPlaying=false;
+ installTimeline();installHydrology();const s=showState();let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(Date.now(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(Date.now(),performance.now());else showState();});
  try{
-   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,epoch:world.epoch,instant:lastView.v.ms,
+   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,initialClimate:{temp:s.temp,pressure:s.pressure},drawRegionalPatches:!s.hydrology,epoch:world.epoch,instant:lastView.v.ms,
     onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
     onZoom:z=>{$('zoom').textContent=Math.round(z*100)+'%';$('minus').disabled=z<=MIN_ZOOM+.001;$('plus').disabled=z>=MAX_ZOOM-.001;},
     onDetail:state=>{detailState=state;detailLabel();},onPoints:placeModelPoints,onSun:updateSun,onProbe:renderProbe,
-    onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();}});
+    onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();renderTerrain();}});
    const clear=()=>{activeSite=-1;clearPole();places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
    places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>selectSite(i,true);});
-   installObservation();$('probe-clear').onclick=()=>globe.clearProbe();
+   installObservation();requestTransect();$('probe-clear').onclick=()=>globe.clearProbe();
    $('minus').onclick=()=>globe.zoom(-1);$('plus').onclick=()=>globe.zoom(1);$('rotate').disabled=false;$('rotate').onclick=()=>globe.spin();
    $('reset').disabled=false;$('reset').onclick=()=>{clear();globe.reset();};installFullscreen();document.documentElement.dataset.ready='true';
  }catch(e){fallback('Глобус не удалось отрисовать. Телеметрия и журнал доступны.');document.documentElement.dataset.ready='limited';}

@@ -33,6 +33,7 @@
 <div class="layer-switch" id="layer-switch" role="group" aria-label="Слой глобуса">
 <button data-layer="world" aria-pressed="true" disabled>Мир</button>
 <button data-layer="elevation" aria-pressed="false" disabled>Высоты</button>
+<button data-layer="thermal" aria-pressed="false" disabled>Тепло</button>
 <button data-layer="environment" aria-pressed="false" disabled>Среда</button>
 </div><div class="compass" aria-hidden="true">С<b>✦</b>Ю</div>
 <div class="vbottom"><span class="coord" id="coord">09.0° С / 078.0° З</span><span class="tag" id="map-detail">VIKING / ОБЗОР</span></div></div>
@@ -43,13 +44,18 @@
 <button id="pole-south" type="button" disabled aria-pressed="false">Южная шапка</button></div></div>
 <div class="height-scale" aria-label="Шкала высоты над ареоидом, километры"><div></div><span>−8</span><span>−4</span><span>0</span><span>+4</span><span>+8</span><span>+16</span><span>+21 км</span></div><p class="layer-note">Реальная высота MOLA относительно ареоида, грубая сетка 0,5°. Полярные шапки можно осмотреть, но таяние отдельно пока не рассчитывается.</p>
 <p id="pole-note" class="layer-note" hidden></p></div>
+<div class="layer-tools thermal-tools" id="thermal-tools" hidden>
+  <div class="layer-head"><span class="layer-kicker">ТЕМПЕРАТУРА ПОВЕРХНОСТИ · °C</span><span class="layer-kicker" id="thermal-moment"></span></div>
+  <div class="thermal-scale" aria-label="Шкала температуры от минус 120 до плюс 40 градусов Цельсия"><div></div><span>−120</span><span>−80</span><span>−40</span><span>0</span><span>+40 °C</span></div>
+  <p class="layer-note">Цвет показывает расчёт для выбранного момента, линии соединяют точки одинаковой температуры с шагом 20 °C. Наведите курсор: зонд покажет вклад широты и солнечного света. Это не температура недр и не снимок тепловизора.</p>
+</div>
 <div class="layer-tools environment-tools" id="environment-tools" hidden>
 <div class="layer-head"><span class="layer-kicker" id="layer-moment">ТРИ МОДЕЛЬНЫХ РАЙОНА</span><div class="layer-selectors">
-<label class="sr-only" for="environment-field">Показатель слоя среды</label><select id="environment-field" disabled><option value="temperature">Температура</option><option value="water">Вода</option><option value="life">Живой покров</option></select>
+<label class="sr-only" for="environment-field">Показатель слоя среды</label><select id="environment-field" disabled><option value="temperature">Температура</option><option value="water">Влажная площадь</option><option value="ice">Запас льда</option><option value="life">Живой покров</option></select>
 <label class="sr-only" for="inspect-region">Район на глобусе</label><select id="inspect-region" disabled><option value="0">Маринер</option><option value="1" selected>Эллада</option><option value="2">Олимп</option></select>
 </div></div>
 <div class="layer-legend" id="layer-legend"></div>
-<div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-temp">—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
+<div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-temp">—</strong><strong id="inspect-pressure" hidden>—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
 <p class="layer-note" id="inspect-cause"></p><p class="layer-note" id="layer-description">Цветные метки относятся только к трём расчётным районам, не к остальной планете.</p>
 </div><div class="timeline" id="timeline" aria-label="История планеты">
 <div class="timeline-head"><div class="timeline-title"><span class="time-dot" id="archive-dot"></span><b>АРХИВ МИРА</b></div><time id="archive-time">День 01</time></div>
@@ -64,13 +70,53 @@
 </div></div>
 </div><div class="shell ticker"><span class="live"><i></i><b id="mode-label">СЕЙЧАС</b></span><span id="day-label">ДЕНЬ 01</span><span id="clock">00:00:00</span><span class="tline"></span><span class="unique">МИР 01 <b> / </b> ОБЩИЙ ДЛЯ ВСЕХ</span></div></section>
 <div class="paper"><div class="shell">
-<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p>Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
+<section id="environment" class="section"><div class="kicker"><span>01</span> ПЛАНЕТАРНАЯ СВОДКА</div><div class="sectionhead"><div><h2>Пульс планеты</h2><p><span id="metrics-note">Показания модели, а не телеметрия реального Марса. Вода и живой покров — доли в трёх модельных областях.</span> <a href="#subsurface">Разобрать водный баланс ↓</a></p></div><div class="seg" role="group" aria-label="Время наблюдения"><button id="live" aria-pressed="true" disabled>Сейчас</button><button id="origin" aria-pressed="false" disabled>При старте</button></div></div>
 <div class="metrics">
 <article><label>Средняя температура</label><strong><span id="temperature">−63,0</span> <small>°C</small></strong><div class="under"><i class="warm"></i><span id="temperature-delta">На старте: −63 °C</span></div></article>
 <article><label>Давление</label><strong><span id="pressure">6,36</span> <small>мбар</small></strong><div class="under"><i class="air"></i><span id="pressure-delta">На старте: 6,36 мбар</span></div></article>
-<article><label>Жидкая вода</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
+<article><label id="water-label">Жидкая вода</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
 <article><label>Живой покров</label><strong><span id="life">0,0</span> <small>%</small></strong><div class="under"><i class="life"></i><span id="life-delta">В наблюдаемых районах</span></div></article><article class="oxygen-metric"><label>Кислород O₂</label><strong><span id="oxygen">0,1300</span> <small>%</small></strong><div class="under"><i class="oxy"></i><span id="oxygen-delta">Начальная доля</span></div></article></div></section>
-<section id="causality" class="section causality"><div class="kicker"><span>02</span> МЕХАНИКА МИРА</div>
+<section class="section hydro-section" id="subsurface" aria-labelledby="hydro-title">
+<div class="kicker"><span>02</span> ЛАБОРАТОРИЯ СРЕДЫ</div>
+<div class="sectionhead"><div><h2 id="hydro-title">Вода под поверхностью</h2><p>На карте видна площадь влажной поверхности, но под сухим грунтом тоже может быть лёд. Переключите район, чтобы сравнить рельеф, показания выбранного снимка и данные о настоящем Марсе. Для учёта массы воды в каждом районе выделена модельная колонка площадью 1 м².</p></div></div>
+<div class="hydro-sites" id="hydro-sites" role="group" aria-label="Выбрать район для водного баланса">
+  <button type="button" data-region="0" aria-pressed="false" disabled><span>01</span> Маринер</button><button type="button" data-region="1" aria-pressed="true" disabled><span>02</span> Эллада</button><button type="button" data-region="2" aria-pressed="false" disabled><span>03</span> Олимп</button>
+</div>
+<div class="hydro-desk">
+  <article class="hydro-land" aria-label="Географический паспорт района">
+    <div class="hydro-caption"><span id="hydro-kind">Ударная впадина</span><span id="hydro-coord"></span></div>
+    <h3 id="hydro-name">Равнина Эллада</h3>
+    <figure class="transect"><div class="hydro-caption"><span>ПРОФИЛЬ РЕЛЬЕФА · MOLA</span><b id="hydro-relief-value">—</b></div>
+      <svg viewBox="0 0 360 112" role="img" aria-labelledby="transect-title"><title id="transect-title">Профиль высоты местности с запада на восток</title>
+        <g fill="none" stroke="#616c64" stroke-width="1"><path d="M37 9H351M37 31H351M37 53H351M37 75H351M37 97H351" opacity=".6"/></g>
+        <g fill="#c1cbbf" font-family="monospace" font-size="8"><text x="0" y="12">+24</text><text x="0" y="34">+16</text><text x="0" y="56">+8</text><text x="0" y="78">0</text><text x="0" y="100">−8 км</text></g>
+        <path id="transect-fill" fill="#bc8d6a" opacity=".34"/><path id="transect-line" fill="none" stroke="#eab38b" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+        <path d="M194 9V97" stroke="#d3d8c6" stroke-dasharray="2 4" opacity=".65"/><circle id="transect-marker" cx="194" cy="0" r="3" fill="#ffdbad" visibility="hidden"/>
+      </svg><figcaption id="transect-note">Профиль загружается. Рельеф не показывает толщину льда.</figcaption>
+    </figure>
+    <p class="hydro-caption hydro-source-label">ЧТО ИЗВЕСТНО О НАСТОЯЩЕМ МАРСЕ</p><p id="hydro-evidence"></p><a id="hydro-source" href="https://pubmed.ncbi.nlm.nih.gov/19023078/">Исследование ↗</a>
+  </article>
+  <article class="hydro-record" aria-labelledby="hydro-mode">
+    <div class="hydro-caption"><span>КОЛОНКА · 1 м²</span><span id="hydro-time"></span></div>
+    <h3 id="hydro-mode">Паспорт района</h3>
+    <div id="hydro-profile"><p id="hydro-early-summary"></p><p class="hydro-limit">Масса льда, жидкости и пара в этой главе не рассчитывалась. Отсутствие значения не означает нулевой запас.</p>
+      <p class="hydro-example"><b>Почему это важно.</b> Даже при 0% влажной поверхности в грунте может оставаться лёд. Процент площади нельзя перевести в килограммы без сведений о глубине и фазе воды.</p>
+    </div>
+    <div id="hydro-observed" hidden>
+      <p id="hydro-stock-intro"></p>
+      <div class="phase-bar" aria-hidden="true"><i data-phase="ice"></i><i data-phase="liquid"></i><i data-phase="vapor"></i></div>
+      <dl class="phase-list" aria-label="Запасы воды по фазам, килограммы на квадратный метр">
+        <div data-phase="ice"><dt>Лёд</dt><dd id="hydro-ice">—</dd></div><div data-phase="liquid"><dt>Жидкость</dt><dd id="hydro-liquid">—</dd></div><div data-phase="vapor"><dt>Пар</dt><dd id="hydro-vapor">—</dd></div>
+      </dl>
+      <p id="hydro-reason" class="hydro-limit"></p>
+      <details class="hydro-fold"><summary>Фазовые переходы и тепло за сутки</summary><p>Сколько воды переходит между фазами за полный шаг модели (земные сутки), кг/м². Это не прирост с начала дня и не поступление воды извне.</p><dl class="hydro-rows" id="hydro-flows"></dl><p><b>Куда уходит тепло за тот же шаг?</b> Часть меняет температуру грунта, часть расходуется или выделяется при смене фаз.</p><dl class="hydro-rows" id="hydro-energy"></dl></details>
+      <details class="hydro-fold"><summary>Температура, давление и соль в выбранный момент</summary><dl class="hydro-rows" id="hydro-physics"></dl><p>Вклад водяного пара не равен давлению всей атмосферы. Активность воды показывает влияние соли на жидкую воду: для чистой воды значение близко к 1. Без раствора этот показатель не определён.</p></details>
+    </div>
+    <p class="hydro-caption hydro-bio-label">ОБИТАЕМОСТЬ</p><p id="hydro-gates" class="hydro-gates"></p>
+  </article>
+</div><p class="hydro-foot">Рельеф взят из <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">данных MOLA</a>. Запасы и процессы в колонках задаёт симуляция, а не орбитальные измерения. Карты <a href="https://swim.psi.edu/">SWIM</a> объединяют косвенные признаки подземного льда. Это ориентир для постановки вопроса, не измерение запасов в этих трёх точках.</p>
+</section>
+<section id="causality" class="section causality"><div class="kicker"><span>03</span> МЕХАНИКА МИРА</div>
 <div class="sectionhead"><div><h2>Что меняет планету</h2><p>Скорости и условия текущего расчётного шага. Видно, что даёт прирост, что его тормозит и почему некоторые процессы пока стоят.</p></div><span class="rule-tag" id="rule-tag">Модель I</span></div>
 <article class="origin-card" id="origin-card" aria-label="Первопричина изменений и запасы недр" hidden>
 <div class="origin-story"><small>НУЛЕВОЙ МОМЕНТ · ИСТОРИЯ ЭТОГО МИРА</small><h3>Удар, разбудивший недра</h3>
@@ -98,17 +144,17 @@
 <div class="gates"><span id="gate-wet">Вода &gt; 8%</span><span id="gate-life-temp">Температура &gt; −13 °C</span></div>
 <dl class="balance-rows"><div><dt>Возникновение и распространение</dt><dd id="rate-seed">0</dd></div><div><dt>Рост существующих сообществ</dt><dd id="rate-population">0</dd></div><div><dt>Утрата живого покрова</dt><dd id="rate-life-loss">0</dd></div></dl><p id="life-reason" class="balance-note"></p></div></article>
 </div><p class="causal-disclaimer"><b>О модели:</b> это ускоренная фантастическая экология. Пороги и коэффициенты условны; они дают воспроизводимую логику, а не научный прогноз. Скорость относится к текущим земным суткам мира; п.п. — процентные пункты. Условия районов проверяются в рамках расчётного шага, после изменения давления и температуры.</p></section>
-<section class="section atlas" id="atlas"><div class="kicker"><span>03</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
+<section class="section atlas" id="atlas"><div class="kicker"><span>04</span> ПОЛЕВОЙ АТЛАС</div><div class="sectionhead"><div><h2>Три точки наблюдения</h2><p>Один климат не означает одну судьбу. Выберите район на глобусе или включите слой «Среда», чтобы сравнить наблюдения.</p></div></div>
 <div class="atlas-grid" id="sites">
 <button class="place" type="button" disabled><small>РАЙОН / 01</small><strong>Долины Маринер</strong><span>Система каньонов</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 02</small><strong>Равнина Эллада</strong><span>Ударная впадина</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 03</small><strong>Гора Олимп</strong><span>Щитовой вулкан</span></button></div>
 <div id="region-detail" aria-live="polite" hidden></div></section>
-<section id="journal" class="section journal"><div><div class="kicker"><span>04</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Запись появляется, когда меняются условия, а не когда кто-то открывает страницу. <a href="#origin-card">С чего всё началось ↗</a></p></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
+<section id="journal" class="section journal"><div><div class="kicker"><span>05</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Запись появляется, когда меняются условия, а не когда кто-то открывает страницу. <a href="#origin-card">С чего всё началось ↗</a></p></div><ol id="entries"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></section>
 <details id="about"><summary>Как устроен этот мир <span aria-hidden="true">+</span></summary>
 <div class="about-grid"><div><h3>Общие часы</h3><p>Возраст считается от одной даты UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Архив и таймлапс показывают прошедшее время. Они не меняют общие часы или прогресс.</p></div>
 <div><h3>Где кончаются реальные данные</h3><p>На глобусе мозаика Viking: NASA/JPL-Caltech и USGS. При приближении подгружаются местные фрагменты рельефа MDIM 2.1; свет, цвет и модельные изменения переданы художественно. Начальные средние значения приблизительны; лёд уже есть. Отсутствие биосферы в начале относится к нашему миру, а не доказывает отсутствие жизни на настоящем Марсе.</p></div>
-<div><h3>Что будет дальше</h3><p>В вымышленной истории удар открыл глубинный очаг. Конечные запасы тепла и летучих веществ питают развитие, но могут иссякнуть. Из условий климата рассчитываются изменения воды и нечеловеческой жизни. Ускоренная эволюция и цветные области будущего не являются научным прогнозом.</p></div>
+<div><h3>Что будет дальше</h3><p>В вымышленной истории удар открыл глубинный очаг. Конечные запасы тепла и летучих веществ питают развитие, но могут иссякнуть. В новой главе тепло и давление влияют на переходы воды между фазами. Сама по себе жидкая вода не порождает жизнь. Появление организмов или поселений не гарантировано.</p></div>
 <div><h3>Источники</h3><p><a href="https://maps.jpl.nasa.gov/tmaps/mars.html">Карта Viking ↗</a><br><a href="https://ntrs.nasa.gov/api/citations/20220019141/downloads/NASA-TP-20220019141.pdf">Справочные данные NASA ↗</a><br><a href="https://planetarynames.wr.usgs.gov/">Газеттир МАС / USGS ↗</a><br><a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Высоты MGS MOLA / NASA PDS ↗</a></p></div></div></details>
 </div></div></main>
 <footer><div class="shell"><span>Living Mars <b> / </b> Орбитальная обсерватория</span><span>Изображение: NASA/JPL-Caltech/USGS</span></div></footer>

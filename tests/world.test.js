@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {DAY,createWorld,SITES} from '../src/world.js';
 import {project,detailLocation,DETAIL_TILE,MAX_ZOOM} from '../src/globe.js';
 const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const v3Spec=JSON.parse(fs.readFileSync(new URL('./pre-hydrology-world.json',import.meta.url)));
 const at=(w,day)=>w.sample(w.epoch+day*DAY);
 const legacy=JSON.parse(fs.readFileSync(new URL('./legacy-snapshots.json',import.meta.url)));
 const core=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['daily','oxygenMbar','oxygenPct','geology'].includes(k)));
@@ -24,13 +25,13 @@ test('first-week climate history is a pinned baseline for future releases',()=>{
  const s=at(createWorld(legacy.source),7);assert.equal(s.temp.toFixed(5),'-57.75013');assert.equal(s.pressure.toFixed(5),'15.44076');assert.deepEqual(s.notes.map(n=>[n.key,n.day]),[['genesis',0],['pressure7',1],['warm60',4]]);
 });
 test('a later chapter starts at its own boundary and cannot rewrite any prior snapshot',()=>{
- const changed=structuredClone(source);changed.chapters.push({id:'test-only',fromDay:120,engine:'climate-v3',heat:.2,volatiles:0});
- const a=createWorld(source),b=createWorld(changed);for(const t of [0,1.31,7,119,119.999,120])assert.deepEqual(noRates(at(a,t)),noRates(at(b,t)));
+ const changed=structuredClone(v3Spec);changed.chapters.push({id:'test-only',fromDay:120,engine:'climate-v3',heat:.2,volatiles:0});
+ const a=createWorld(v3Spec),b=createWorld(changed);for(const t of [0,1.31,7,119,119.999,120])assert.deepEqual(noRates(at(a,t)),noRates(at(b,t)));
  assert.notEqual(at(a,120.1).pressure,at(b,120.1).pressure);
 });
-test('environment can support a nonhuman settlement, but not on an unchanging cold world',()=>{
- const w=createWorld(source);assert(at(w,30).wet>0);assert.equal(at(w,30).living,0);assert.equal(at(w,90).stage,2);assert(at(w,720).sites.some(s=>s.settled));
- const cold=structuredClone(source);for(const c of cold.chapters){c.heat=0;c.volatiles=0;}assert.equal(at(createWorld(cold),720).stage,0);
+test('frozen v3 proxy could support a nonhuman settlement, but not on an unchanging cold world',()=>{
+ const w=createWorld(v3Spec);assert(at(w,30).wet>0);assert.equal(at(w,30).living,0);assert.equal(at(w,90).stage,2);assert(at(w,720).sites.some(s=>s.settled));
+ const cold=structuredClone(v3Spec);for(const c of cold.chapters){c.heat=0;c.volatiles=0;}assert.equal(at(createWorld(cold),720).stage,0);
 });
 test('journal contains actual crossed milestones once; history view cannot leak future entries',()=>{
  const w=createWorld(source);const late=at(w,720),keys=late.notes.map(n=>n.key);assert.equal(new Set(keys).size,keys.length);assert(late.notes.every((n,i)=>n.day<=720&&(!i||n.day>=late.notes[i-1].day)));
@@ -45,7 +46,7 @@ test('atlas features project to the front centre at their own longitude and lati
  for(const p of SITES){const [x,y,z]=project(p.lat,p.lon,p.lat*Math.PI/180,p.lon*Math.PI/180);assert(Math.abs(x)<1e-10&&Math.abs(y)<1e-10&&Math.abs(z-1)<1e-10);}
 });
 test('application assets resolve under a project subpath with no remote runtime dependencies',()=>{
- const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','src/geology.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
+ const base=new URL('../',import.meta.url);for(const p of ['index.html','style.css','src/app.js','src/world.js','src/globe.js','src/climate.js','src/timeline.js','src/causes.js','src/observation.js','src/solar.js','src/elevation.js','src/geology.js','src/hydrology.js','src/hydroclimate.js','assets/mola-height.bin','data/world.json','assets/mars-viking.jpg','assets/orbit.svg'])assert(fs.statSync(new URL(p,base)).isFile(),p);
  const html=fs.readFileSync(new URL('index.html',base),'utf8');assert(!/<(?:img|script|link)\b[^>]*(?:src|href)=["'](?:https?:|\/)/i.test(html));
  const jpg=fs.readFileSync(new URL('assets/mars-viking.jpg',base));assert.equal(jpg.subarray(0,3).toString('hex'),'ffd8ff');
 });
@@ -81,14 +82,14 @@ test('daily causal ledger balances every displayed parameter before and after ne
  }
 });
 test('oxygen has no invented biogenic gain in a lifeless world; it follows wet live coverage',()=>{
- const w=createWorld(source),a=at(w,0),b=at(w,3),late=at(w,120);
+ const w=createWorld(v3Spec),a=at(w,0),b=at(w,3),late=at(w,120);
  assert.equal(a.daily.oxygenMode,'reference');assert.equal(a.daily.oxygenSource,0);assert.equal(a.daily.oxygenSink,0);assert(a.daily.oxygenPct<0);
  assert.equal(b.daily.oxygenMode,'active');assert.equal(b.daily.oxygenSource,0);assert(b.daily.oxygenSink>0);assert(b.daily.oxygenMbar<0);
  assert(late.daily.oxygenSource>0&&late.daily.wetLife>0&&late.daily.oxygenMbar>0);
  const old=createWorld(legacy.source);assert.equal(at(old,120).daily.oxygenSource,0);
 });
-test('future oxygen milestone is not in the archive until actually crossed',()=>{
- const w=createWorld(source);
+test('a frozen v3 future oxygen milestone is not in the archive until actually crossed',()=>{
+ const w=createWorld(v3Spec);
  const event=at(w,365).notes.find(n=>n.key==='oxygen-bio');assert(event&&event.day>1);
  assert(!at(w,event.day-.01).notes.some(n=>n.key===event.key));assert(at(w,event.day).notes.some(n=>n.key===event.key));
 });

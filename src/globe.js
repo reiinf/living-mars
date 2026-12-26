@@ -1,7 +1,8 @@
 // Dependency-free orthographic sphere renderer. UV origin is north, 180° west.
 import {clamp,SITES} from './world.js';
-import {solarAt,unproject,localSolarTime} from './solar.js';
+import {solarAt,unproject,localSolarTime,surfaceAmplitude,surfaceLatitudePart,surfaceTemperature} from './solar.js';
 import {fetchHeight,heightAt,heightColor,HEIGHT_ZERO,HEIGHT_STEP} from './elevation.js';
+import {THERMAL_LUT,thermalIndex,isothermInk,isothermLabels} from './thermal-map.js';
 const R=Math.PI/180,T=Math.PI*2,wrap=v=>((v+Math.PI)%T+T)%T-Math.PI;
 export const MIN_ZOOM=.78, MAX_ZOOM=6.4, ZOOM_STEP=1.13;
 export const DETAIL_TILE=1536, DETAIL_W=DETAIL_TILE*4, DETAIL_H=DETAIL_TILE*2;
@@ -27,7 +28,7 @@ export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{}}){
+export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{}}){
  const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
@@ -49,6 +50,14 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  let geoKey='',geom,buffer,lastOverlay='';const pointer=new Map(),rm=matchMedia('(prefers-reduced-motion: reduce)');
  let solarInstant=instant,sun=solarAt(epoch,instant),mode='world',yaw=wrap((sun.lon+38)*R),tilt=9*R,zoom=1,spin=!rm.matches,selected=null,goal=null,dirty=true,raf=0,visible=true,prev=0,painted=0,pinch=null;
  let heightGrid=null,heightTex=null,heightStatus='new',hover=null,probe=null;
+ let meanTemp=null,pressure=null,thermalAmplitude=0;
+ // Null means "not observed": never manufacture a default snapshot for the map.
+ function setClimate(temp,mbar){
+  const valid=Number.isFinite(temp)&&Number.isFinite(mbar)&&mbar>=0;
+  const t=valid?temp:null,p=valid?mbar:null;if(t===meanTemp&&p===pressure)return;
+  meanTemp=t;pressure=p;thermalAmplitude=valid?surfaceAmplitude(p):0;
+  if(mode==='thermal'){dirty=true;request();}
+ }
  function setInstant(ms){if(!Number.isFinite(ms)||ms===solarInstant)return;solarInstant=ms;sun=solarAt(epoch,ms);dirty=true;request();}
  function ensureHeight(){
   if(heightStatus!=='new')return;heightStatus='loading';onHeight(heightStatus);
@@ -95,8 +104,12 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  }
  function setSpin(next){spin=next;onRotation(spin);request();}
  function setZoom(v){zoom=clamp(v,MIN_ZOOM,MAX_ZOOM);dirty=true;onZoom(zoom);request();}
- function siteState(sites){const k=sites.map(s=>[Math.round(s.water*240),Math.round(s.life*240),+s.settled].join(',')).join('/');
- if(k!==lastOverlay){paintRegions(sites);lastOverlay=k;dirty=true;request();}}
+ function siteState(sites,{drawRegionalPatches:patches=true}={}){
+ // In v4 a site's stock belongs to a 1 m² test column: it is not evidence
+ // for a lake, ice sheet or living landscape surrounding that location.
+ const k=patches?sites.map(s=>[Math.round(s.water*240),Math.round(s.life*240),+s.settled].join(',')).join('/'):'columns-only';
+ if(k!==lastOverlay){if(patches)paintRegions(sites);else tex.set(base);lastOverlay=k;dirty=true;request();}
+ }
  function geometry(w,h,r,b){const key=[w,h,r,b].join(',');if(key===geoKey)return;geoKey=key;buffer=ctx.createImageData(w,h);
  const n=w*h,idx=new Int32Array(n),rows=new Int32Array(n),us=new Float32Array(n),vs=new Float32Array(n),nx=new Float32Array(n),ny=new Float32Array(n),nz=new Float32Array(n),rim=new Float32Array(n);
  const ct=Math.cos(b),st=Math.sin(b);let count=0;
@@ -122,9 +135,10 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  const screenR=Math.min(width*.447,height*.45)*zoom,r=screenR*(w/width);
  geometry(w,h,r,tilt);const {idx,rows,us,vs,nx,ny,nz,rim,count}=geom,dest=buffer.data,offset=yaw/T*mw+mw;
- const heights=mode==='elevation'&&!!heightTex,detailWeight=clamp((zoom-1.42)/.55,0,1),
-   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:tex;
+ const heights=mode==='elevation'&&!!heightTex,thermal=mode==='thermal',detailWeight=clamp((zoom-1.42)/.55,0,1),
+   needed=new Uint8Array(8),detailData=relief.map(t=>t.data),source=heights?heightTex:thermal?base:tex;
  const [sx,sy,sz]=project(sun.lat,sun.lon,tilt,yaw);
+ const cosTilt=Math.cos(tilt),sinTilt=Math.sin(tilt);
  for(let i=0;i<count;i++){
   const u=(us[i]+offset)%mw,x=u|0,f=u-x,k=(rows[i]+x)*4,k2=x===mw-1?k-(mw-1)*4:k+4,
     v=clamp(vs[i]*mh,0,mh-1),fy=v-Math.floor(v),rowOffset=rows[i]<(mh-1)*mw?mw*4:0,
@@ -138,7 +152,22 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
     blue=b1+(source[k3+2]+(source[k4+2]-source[k3+2])*f-b1)*fy;
   let bump=0;
   if(detailWeight>0)bump=(sampleRelief(detailData,needed,u/mw,vs[i])-128)*detailWeight*(heights?.55:1.25);
-  dest[p]=(red+bump)*l+183*haze;dest[p+1]=(green+bump)*l+82*haze;dest[p+2]=(blue+bump)*l+38*haze;
+  if(thermal){
+   if(meanTemp===null){dest[p]=dest[p+1]=dest[p+2]=72+(red+green+blue)/12;continue;}
+   const sinLat=clamp(ny[i]*cosTilt+nz[i]*sinTilt,-1,1);
+   const t=surfaceTemperature(meanTemp,surfaceLatitudePart(sinLat),thermalAmplitude,clamp(incidence,-1,1));
+   const j=thermalIndex(t);
+   // The colour is the temperature, not irradiance. No second solar shading
+   // is applied. A low-contrast local image contribution preserves landmarks.
+   const terrain=clamp((.31*red+.56*green+.13*blue-87)*.15+bump*.34,-18,18);
+   const ink=isothermInk(t,thermalAmplitude,sinLat,nx[i],ny[i],nz[i],sx,sy,sz,cosTilt,sinTilt,screenR);
+   const stroke=t<-70?213:28; // contrasting cartographic ink; does not encode a second quantity
+   dest[p]=(THERMAL_LUT[j]+terrain)*(1-ink)+stroke*ink;
+   dest[p+1]=(THERMAL_LUT[j+1]+terrain)*(1-ink)+stroke*ink;
+   dest[p+2]=(THERMAL_LUT[j+2]+terrain)*(1-ink)+stroke*ink;
+  }else{
+   dest[p]=(red+bump)*l+183*haze;dest[p+1]=(green+bump)*l+82*haze;dest[p+2]=(blue+bump)*l+38*haze;
+  }
  }
  let pending=false,missing=false,ready=0;
  if(detailWeight>0){for(let j=0;j<8;j++){if(!needed[j])continue;loadRelief(j);if(relief[j].status==='loading')pending=true;else if(relief[j].status==='error')missing=true;else if(relief[j].status==='ready')ready++;}
@@ -146,7 +175,26 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  canvas.dataset.detailTiles=String(ready);canvas.dataset.layer=mode;
  canvas.dataset.sunLon=String(sun.lon);canvas.dataset.sunLat=String(sun.lat);canvas.dataset.solarInstant=String(solarInstant);
  canvas.dataset.centerIncidence=String(sz);onSun(sun,localSolarTime(yaw/R,sun));
- ctx.putImageData(buffer,0,0);coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
+ if(thermal){
+  canvas.dataset.thermalKernel=meanTemp===null?'no-data':'surface-v1';
+  canvas.dataset.thermalUnits='C';
+  canvas.dataset.centerThermalC=meanTemp===null?'':String(surfaceTemperature(meanTemp,surfaceLatitudePart(sinTilt),thermalAmplitude,sz));
+ }else if(canvas.hasAttribute('data-thermal-kernel')){
+  delete canvas.dataset.thermalKernel;delete canvas.dataset.thermalUnits;delete canvas.dataset.centerThermalC;
+ }
+ ctx.putImageData(buffer,0,0);
+ if(thermal&&meanTemp!==null&&!pointer.size&&!goal){
+  const labels=isothermLabels({mean:meanTemp,amplitude:thermalAmplitude,sun,tilt,yaw,width,height,radius:screenR,project});
+  ctx.save();ctx.setTransform(w/width,0,0,h/height,0,0);ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='600 11px ui-monospace, monospace';ctx.lineJoin='round';ctx.lineWidth=3.5;
+  for(const label of labels){
+   const text=String(label.value).replace('-','−')+'°',j=thermalIndex(label.value);
+   ctx.strokeStyle='rgb('+THERMAL_LUT[j]+','+THERMAL_LUT[j+1]+','+THERMAL_LUT[j+2]+')';
+   ctx.fillStyle=label.value<-70?'#f0eef2':'#182930';
+   ctx.strokeText(text,label.x,label.y);ctx.fillText(text,label.x,label.y);
+  }ctx.restore();
+ }
+ coord.textContent=Math.abs(tilt/R).toFixed(1)+'° '+(tilt>=0?'С':'Ю')+'  /  '+Math.abs(yaw/R).toFixed(1)+'° '+(yaw>=0?'В':'З');
  if(selected){const [x,y,z]=project(selected.lat,selected.lon,tilt,yaw);const px=width/2+x*screenR,py=height/2-y*screenR;marker.hidden=(mode==='environment'&&SITES.includes(selected))||z<.15||px<5||px>width-5||py<5||py>height-5;marker.style.left=px+'px';marker.style.top=py+'px';name.textContent=selected.name;}else marker.hidden=true;
  if(mode==='environment')onPoints(SITES.map(site=>{const [x,y,z]=project(site.lat,site.lon,tilt,yaw),px=width/2+x*screenR,py=height/2-y*screenR;return {x:px,y:py,visible:z>.14&&px>=16&&px<=width-16&&py>=26&&py<=height-22};}));
  notifyProbe();painted=now;dirty=false;}}
@@ -165,7 +213,7 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  requestAnimationFrame(()=>request());
  }
  function focus(i){if(SITES[i])focusAt(SITES[i]);}
- function setLayer(next){if(!['world','elevation','environment'].includes(next)||mode===next)return;mode=next;if(mode==='elevation')ensureHeight();dirty=true;request();}
+ function setLayer(next){if(!['world','elevation','environment','thermal'].includes(next)||mode===next)return;mode=next;if(mode==='elevation')ensureHeight();dirty=true;request();}
  function reset(){selected=null;clearProbe();goal={yaw:wrap((sun.lon+38)*R),tilt:9*R};setZoom(1);setSpin(!rm.matches);dirty=true;request();}
  function clear(){selected=null;goal=null;dirty=true;canvas.dispatchEvent(new CustomEvent('atlas-drag'));}
  canvas.addEventListener('pointerdown',e=>{
@@ -204,6 +252,8 @@ export async function makeGlobe({canvas,marker,coord,name,initialSites,epoch,ins
  rm.addEventListener('change',()=>{if(rm.matches)setSpin(false);});
  document.addEventListener('fullscreenchange',resize);
  window.addEventListener('scroll',()=>{if(dirty||spin||goal)request();},{passive:true});
- onRotation(spin);onZoom(zoom);siteState(initialSites);request();
- return {focus,focusAt,setLayer,setInstant,clearProbe,pinCenter,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize};
+ onRotation(spin);onZoom(zoom);setClimate(initialClimate?.temp,initialClimate?.pressure);
+ siteState(initialSites,{drawRegionalPatches});request();
+ return {focus,focusAt,setLayer,setClimate,setInstant,clearProbe,pinCenter,reset,spin:()=>setSpin(!spin),zoom:zoomBy,update:siteState,refresh:resize,
+   requestHeights:ensureHeight,terrainAt:(lat,lon)=>heightAt(heightGrid,lat,lon)};
 }
