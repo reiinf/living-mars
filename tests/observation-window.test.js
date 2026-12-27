@@ -12,14 +12,14 @@ const eq=(a,b,tol=2e-10)=>assert(Math.abs(a-b)<tol,`${a} vs ${b}`);
 test('last REAL 24h, clipped to genesis, zero elapsed is not an unknowable future change',()=>{
  const read=createIntervalObserver(w,c);assert.equal(read(e,e-1),null);
  const zero=read(e,e);assert.deepEqual(zero.global,{temp:0,pressure:0,oxygen:0});assert.equal(zero.water,undefined);
- const r=read(age(9),e+12*3600000);
- assert.equal(r.end,age(3.5));assert.equal(r.start,e);assert.equal(r.realMs,DAY/2);assert.equal(r.modelMs,3.5*DAY);
- const whole=rd(read,10.25);assert.equal(whole.realMs,DAY);assert.equal(whole.modelMs,7*DAY);
- assert.equal(whole.end,age(10.25));assert.equal(whole.start,age(3.25));assert.equal(whole.clipped,false);
+ const r=read(age(19),e+12*3600000);
+ assert.equal(r.end,age(15));assert.equal(r.start,e);assert.equal(r.realMs,DAY/2);assert.equal(r.modelMs,15*DAY);
+ const whole=rd(read,40.25);assert.equal(whole.realMs,DAY);assert.equal(whole.modelMs,30*DAY);
+ assert.equal(whole.end,age(40.25));assert.equal(whole.start,age(10.25));assert.equal(whole.clipped,false);
  eq(whole.global.temp,w.sample(whole.end).temp-w.sample(whole.start).temp);
 });
-test('exact archived instant, UTC display first millisecond, no round-trip error at ×7 and rate transition',()=>{
- const ms=age(8)+1,q=elapsedWindow(c,ms,c.firstUtc(ms)+200);assert.equal(q.end,ms);assert.equal(q.start,ms-7*DAY);
+test('exact archived instant, UTC display first millisecond, no round-trip error at ×30 and rate transition',()=>{
+ const ms=age(38)+1,q=elapsedWindow(c,ms,c.firstUtc(ms)+200);assert.equal(q.end,ms);assert.equal(q.start,ms-30*DAY);
  assert.equal(q.utcEnd,c.firstUtc(ms));assert.equal(q.utcStart,c.firstUtc(q.start));assert.notEqual(ms,c.modelAtUtc(q.utcEnd));
  const clock=make(2,[{utc:new Date(age(2)).toISOString(),rate:7}]);
  const end=clock.modelAtUtc(age(2.5))+3,span=elapsedWindow(clock,end,age(3));
@@ -44,7 +44,7 @@ test('temperature terms close, each gas partial is from its own snapshot, atmosp
 });
 test('local extrema can be inside the window; closed snapshots with opposing phase flows balance for each 1 m² column',()=>{
  const read=createIntervalObserver(w,c),r=rd(read,72),p=r.water.columns[0].phases.liquid;
- assert.equal(r.water.fullSteps,7);assert.equal(p.maxAt,age(71));assert(p.max>p.end&&p.max>p.start);
+ assert.equal(r.water.fullSteps,30);assert.equal(p.maxAt,age(71));assert(p.max>p.end&&p.max>p.start);
  for(const {phases:p,flows:f} of r.water.columns){
   eq(p.ice.end-p.ice.start,-f.melt+f.freeze-f.sublimation+f.deposition);
   eq(p.liquid.end-p.liquid.start,f.melt-f.freeze-f.evaporation+f.condensation);
@@ -55,16 +55,16 @@ test('local extrema can be inside the window; closed snapshots with opposing pha
  assert.equal(check.start,0);assert.equal(check.end,0);assert(check.max>.10); // transient not on endpoints
 });
 test('gross phase ledger excludes both fractional edges, including any melt after the cursor',()=>{
- const read=createIntervalObserver(w,c),x=rd(read,64.5);assert.equal(x.water.fullSteps,6);
+ const read=createIntervalObserver(w,c),x=rd(read,64.5);assert.equal(x.water.fullSteps,29);
  for(let i=0;i<3;i++)for(const k of TRANSFERS){
-  let sum=0;for(let d=58;d<=63;d++)sum+=w.sample(age(d)).hydrology.sites[i].flows[k];
+  let sum=0;for(let d=35;d<=63;d++)sum+=w.sample(age(d)).hydrology.sites[i].flows[k];
   eq(x.water.columns[i].flows[k],sum);
  }
  const r=rd(read,1.9);assert.equal(r.water.fullSteps,0);assert(r.water.columns[1].phases.vapor.end>0);
 });
 test('1000-day archive read work scales with window not world age, even on successive scrub; no future calls, collapsing avoids boundary scan',()=>{
  const calls=[],world={epoch:e,sample(t){calls.push(t);return w.sample(t);}},read=createIntervalObserver(world,c);
- w.sample(age(1000));const t=age(1000)+45;read(t,c.firstUtc(t));assert(calls.length<=9);assert(calls.every(m=>m>=t-7*DAY&&m<=t));
+ w.sample(age(1000));const t=age(1000)+45;read(t,c.firstUtc(t));assert(calls.length<=32);assert(calls.every(m=>m>=t-30*DAY&&m<=t));
  calls.length=0;read(t+1,c.firstUtc(t+1));assert(calls.length<=2,'integral boundaries are cached');
  const t2=age(630.34);calls.length=0;read(t2,c.firstUtc(t2),{detail:false,selectedSnapshot:w.sample(t2)});assert.equal(calls.length,1);
 });
@@ -72,6 +72,6 @@ test('presentation guards pre-epoch, clock rollback and now past the finite hori
  const end=e+MAX_MODEL_AGE_MS,cap=c.firstUtc(end),window=elapsedWindow(c,end,cap+3*DAY,{live:true});
  assert.equal(window.utcEnd,cap+3*DAY);assert.equal(window.utcStart,cap+2*DAY);assert.equal(window.modelMs,0);
  const pinned=elapsedWindow(c,end,cap),revisited=elapsedWindow(c,end,cap+3*DAY);
- assert.deepEqual(revisited,pinned);assert.equal(pinned.utcEnd,cap);assert.equal(pinned.modelMs,7*DAY);
- const back=elapsedWindow(c,age(2000),age(1.25));assert.equal(back.end,age(8.75));assert.equal(back.start,age(1.75));
+ assert.deepEqual(revisited,pinned);assert.equal(pinned.utcEnd,cap);assert.equal(pinned.modelMs,30*DAY);
+ const back=elapsedWindow(c,age(2000),age(1.25));assert.equal(back.end,age(37.5));assert.equal(back.start,age(7.5));
 });

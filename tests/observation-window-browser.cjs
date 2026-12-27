@@ -4,7 +4,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),path=requir
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{
- const name=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html',file=path.resolve(root,name);
+ const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+ if(!pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
+ const name=pathname.slice('/living-mars/'.length)||'index.html',file=path.resolve(root,name);
  if(req.method!=='GET'||!file.startsWith(root+path.sep)||!(/^(?:(?:src|assets|data)\/|(?:index\.html|style\.css)$)/).test(name)||!types[path.extname(name)]||!fs.existsSync(file))return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(name)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });
@@ -12,7 +14,7 @@ async function run(){
  const {createWorld,DAY}=await import('../src/world.js'),{createObservationClock}=await import('../src/observation-clock.js');
  const w=createWorld(JSON.parse(fs.readFileSync(path.join(root,'data/world.json')))),e=w.epoch;
  const c=createObservationClock(e,JSON.parse(fs.readFileSync(path.join(root,'data/observation-clock.json'))));
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
  const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
  let passed=0;
  try{for(const width of [1440,390,320]){
@@ -34,14 +36,14 @@ async function run(){
   const day=async d=>{const el=page.locator('#archive-day');await el.fill(String(d+1));await el.press('Enter');await el.press('Tab');};
   // We prefer participant-visible controls over private app/module hooks.
   let v=await get();assert.equal(v.open,false);assert.equal(v.m,c.modelAtUtc(now));assert.match(v.head,/За 24 ч UTC/);assert(v.inside);passed++;
-  await panel.locator(':scope > summary').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#interval-age').textContent.includes('168'));
-  v=await get();assert(v.open&&v.inside);assert.equal(v.m,v.main);assert.equal(v.a,v.m-7*DAY);assert.equal(v.endUtc,now);assert.equal(v.startUtc,now-DAY);
+  await panel.locator(':scope > summary').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('#interval-age').textContent.includes('720'));
+  v=await get();assert(v.open&&v.inside);assert.equal(v.m,v.main);assert.equal(v.a,v.m-30*DAY);assert.equal(v.endUtc,now);assert.equal(v.startUtc,now-DAY);
   await click('origin');v=await get();assert(v.empty);assert.equal(v.m,e);assert.doesNotMatch(v.head,/кислород/);passed++;
   await day(1);v=await get();assert.equal(v.m,e+DAY);assert.equal(v.endUtc,c.firstUtc(e+DAY));
   assert.match(v.water,/Нет двух сопоставимых/);assert.match(v.gases,/ещё нет двух/);passed++;
   await click('compare-shortcut');await click('compare-a-capture');assert.equal(Number(await page.locator('#compare-a-time').getAttribute('data-ms')),e+DAY);
   await day(2);v=await get();assert.equal(v.a,e);assert.match(v.gases,/С начала раздельного учёта/);assert.match(v.flows,/шагов: 1/);assert(v.inside);passed++;
-  await day(72);await page.locator('#interval-site').selectOption('0');v=await get();assert.match(v.range,/день 72/);assert.match(v.flows,/шагов: 7/);
+  await day(72);await page.locator('#interval-site').selectOption('0');v=await get();assert.match(v.range,/день 72/);assert.match(v.flows,/шагов: 30/);
   const x=v.range;await page.locator('#interval-site').selectOption('2');assert.notEqual((await get()).range,x);
   await page.locator('#interval-site').selectOption('1');passed++;
   for(const prefix of ['archive','dock']){
@@ -55,8 +57,8 @@ async function run(){
   // Repeated fully rendered archive seeks over 1000 model days. Avoid timing network or navigation; assert only a generous regression ceiling.
   const timings=await page.evaluate(()=>{const inDay=document.querySelector('#archive-day'),sample=[];for(const d of [5,99,211,593,999,73,340,780,998,4,91,1000]){const before=performance.now();inDay.value=d;inDay.dispatchEvent(new Event('change',{bubbles:true}));sample.push(performance.now()-before);}return sample;});
   assert(Math.max(...timings)<2000,JSON.stringify(timings));assert.equal((await get()).m,e+999*DAY);passed++;
-  await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},e+3600000);
-  v=await get();assert.match(v.water,/Нет двух сопоставимых/);assert(!v.empty);assert.equal(v.m,e+7*3600000);
+  await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},e+1200000);
+  v=await get();assert.match(v.water,/Нет двух сопоставимых/);assert(!v.empty);assert.equal(v.m,e+30*1200000);
   await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();},e);
   v=await get();assert(v.empty&&v.inside);assert.doesNotMatch(v.info,/появилась жидкость/);passed++;
   if(process.env.MARS_OBSERVATION_SHOTS){await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#archive-now').click();},c.firstUtc(e+72*DAY));await panel.scrollIntoViewIfNeeded();
@@ -67,7 +69,7 @@ async function run(){
    await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},cap+2*DAY);
    v=await get();assert(v.empty);assert.match(v.info,/предел расчёта/);
    await click('compare-shortcut');await click('compare-b-capture');await click('compare-b-open');
-   v=await get();assert(!v.empty);assert.equal(v.m,horizon);assert.equal(v.endUtc,cap);assert.equal(v.a,horizon-7*DAY);
+   v=await get();assert(!v.empty);assert.equal(v.m,horizon);assert.equal(v.endUtc,cap);assert.equal(v.a,horizon-30*DAY);
    const frozen=v.net+' '+v.range;await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#compare-b-open').click();},cap+3*DAY);
    v=await get();assert.equal(v.endUtc,cap);assert.equal(v.net+' '+v.range,frozen);passed++;
   }

@@ -7,7 +7,7 @@ const at=f=>JSON.parse(readFileSync(new URL('../data/'+f,import.meta.url)));
 const w=createWorld(at('world.json')),base=at('observation-clock.json'),epoch=w.epoch;
 const utc=d=>new Date(d).toISOString();
 const rows=[];
-for(const rate of [1,3,7,10,20]){
+for(const rate of [1,3,7,10,20,30,50]){
  const c=createObservationClock(epoch,{...base,initialRate:rate,changes:[]});
  const s=w.sample(c.modelAtUtc(epoch+7*DAY)),h=s.hydrology.sites[1];
  rows.push({rate,modelDays:s.age,tC:+s.temp.toFixed(3),pMbar:+s.pressure.toFixed(3),

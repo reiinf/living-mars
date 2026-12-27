@@ -4,7 +4,9 @@ const assert=require('node:assert/strict'),http=require('node:http'),fs=require(
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{
- const name=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html',file=path.resolve(root,name);
+ const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+ if(!pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
+ const name=pathname.slice('/living-mars/'.length)||'index.html',file=path.resolve(root,name);
  if(req.method!=='GET'||!file.startsWith(root+path.sep)||!(/^(?:(?:src|assets|data)\/|(?:index\.html|style\.css)$)/).test(name)||!types[path.extname(name)]||!fs.existsSync(file))return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(name)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });
@@ -12,8 +14,8 @@ const run=async()=>{
  const {createWorld,DAY}=await import('../src/world.js'),{createObservationClock}=await import('../src/observation-clock.js');
  const w=createWorld(JSON.parse(fs.readFileSync(path.join(root,'data/world.json')))),e=w.epoch;
  const c=createObservationClock(e,JSON.parse(fs.readFileSync(path.join(root,'data/observation-clock.json'))));
- assert.equal(c.rateAtModel(e),7,'this is a production-clock acceptance test');
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+ assert.equal(c.rateAtModel(e),30,'this is a production-clock acceptance test');
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
  const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  let passed=0;
  try{for(const width of [1440,390,320]){
@@ -34,7 +36,7 @@ const run=async()=>{
     assert.equal(r.day,'ДЕНЬ '+String(snapshot.day+1).padStart(2,'0'));assert(Math.abs(asN(r.pressure)-snapshot.pressure)<.00051);
     assert.equal(r.overflow,false);assert.equal(r.mode,'СЕЙЧАС');passed++;return r;
    }
-   assert.match(await page.locator('#world-clock-rate').innerText(),/×7/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 08');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
+   assert.match(await page.locator('#world-clock-rate').innerText(),/×30/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 31');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
    await page.locator('#globe').scrollIntoViewIfNeeded();
    await page.waitForFunction(m=>Number(document.querySelector('#globe').dataset.solarInstant)===m,c.modelAtUtc(now));
    r=await live(cut-1);await page.locator('#compare-shortcut').click();await page.locator('#compare-a-capture').click();assert.equal(r.water,'reconstruction');assert(!r.keys.includes('pressure7'));assert(!/начальная оценка состава от/.test(r.air));
@@ -48,7 +50,10 @@ const run=async()=>{
    await live(now);await page.locator('#compare-b-capture').click();assert.match(await page.locator('#compare-span').innerText(),/по часам модели/);
    await page.locator('#compare-a-open').click();assert.equal((await state()).ms,e+DAY);
    await page.locator('#compare-b-open').click();assert.equal((await state()).ms,c.modelAtUtc(now));passed+=3;
-   await live(release-1);await live(release); // publishing a method cannot cause a physical event
+   const justBefore=await live(release-1),justAfter=await live(release); // publishing a method cannot cause a physical event
+   assert.deepEqual(justBefore.keys,justAfter.keys);assert.equal(justBefore.water,'balance');assert.equal(justAfter.water,'balance');
+   assert.doesNotMatch(justAfter.air,/начальная оценка состава от/);await page.locator('#origin').click();
+   assert.doesNotMatch((await state()).air,/начальная оценка состава от/);passed++;
    await live(now);await page.locator('#origin').click();
    for(const p of ['archive','dock']){
     await page.locator('#'+p+'-range').evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event('input',{bubbles:true}));});
@@ -59,7 +64,7 @@ const run=async()=>{
    r=await live(c.firstUtc(e+44*DAY));assert(r.keys.includes('column-liquid-1'));assert.equal(asN(r.wet),0);assert(!r.keys.includes('wet-1'));
    r=await live(c.firstUtc(e+68*DAY));assert(r.keys.includes('wet-1'));assert(asN(r.wet)>0);
    await live(now);assert(!(await state()).keys.includes('wet-1'),'after clock rollback journal cannot leak projections');
-   assert.deepEqual(errors,[]);await page.close();console.log('PASS production ×7 / '+width+'px');
+   assert.deepEqual(errors,[]);await page.close();console.log('PASS production ×30 / '+width+'px');
  }}finally{await b.close();server.close();}
  console.log('Verified '+passed+' UTC, exact control or threshold cases across three widths');
 };
