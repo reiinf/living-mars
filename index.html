@@ -58,7 +58,7 @@
 <div id="fullscreen-menu" class="fullscreen-menu" hidden role="region" aria-label="Инструменты полноэкранного вида"><div class="fullscreen-menu-head"><strong>Управление глобусом</strong><button type="button" id="fullscreen-menu-close" aria-label="Свернуть инструменты">×</button></div><div id="fullscreen-layer-host"></div><div id="fullscreen-controls-host"></div><label class="fullscreen-site-control"><span>Перейти к точке</span><select id="fullscreen-site" aria-label="Перейти к точке на Марсе"><option value="">Выбрать район</option><option value="0">Долины Маринер</option><option value="1">Равнина Эллада</option><option value="2">Гора Олимп</option><option value="impact">Кратер первичного удара</option><option value="fracture">Условная зона раскрытия недр</option></select></label><label class="fullscreen-site-control"><span>Снимок из журнала</span><select id="fullscreen-journal" disabled><option value="">Выбрать запись</option></select></label><div id="fullscreen-coordinates-host"></div><div id="fullscreen-detail-host"></div></div>
 <div class="controls" id="globe-controls"><div><button id="rotate" class="rot" aria-label="Автовращение" aria-pressed="false" disabled><span id="rotate-icon" aria-hidden="true">Ⅱ</span> <span id="rotate-text">Вращение</span></button>
 <button id="reset" title="Исходный вид" aria-label="Исходный вид" disabled>↺</button><button id="fullscreen" class="fullscreen-button" title="На весь экран" aria-label="На весь экран" aria-pressed="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div><button id="minus" aria-label="Отдалить" disabled>−</button><span id="zoom">100%</span><button id="plus" aria-label="Приблизить" disabled>+</button></div></div>
-<p class="help" id="globe-help">Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.</p><div class="timeline" id="timeline" aria-label="История планеты">
+<a class="atlas-launch" id="globe-open-atlas" href="#regional-atlas">Локальный атлас района ↘</a><p class="help" id="globe-help">Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.</p><div class="timeline" id="timeline" aria-label="История планеты">
 <div class="timeline-head"><div class="timeline-title"><span class="time-dot" id="archive-dot"></span><b>АРХИВ МИРА</b></div><time id="archive-time">День 01</time></div>
 <p id="history-revision" class="world-clock-rate" hidden>Архив пересчитан с начала по единой модели VI. Исходная эпоха и начальные запасы сохранены. Это не новое событие.</p>
 <p id="world-clock-rate" class="world-clock-rate" title="Общий темп наблюдения от исходной эпохи; меняются календарные даты, не модельная физика. Скорость таймлапса отдельная.">Общие часы планеты</p>
@@ -248,7 +248,7 @@
       </div>
       <p class="surface-grid-note" id="surface-grid-note">Одна клетка: 10 × 10 см.</p>
       <p class="surface-explain" id="surface-explain">Загружается снимок.</p>
-      <p class="surface-footnote"><i aria-hidden="true"></i> Квадрат равен смоченной площади. Форма и положение пятен неизвестны. Это не снимок и не карта всего района.</p>
+      <p class="surface-footnote"><i aria-hidden="true"></i> Квадрат равен смоченной площади. Форма и положение пятен неизвестны. Это не снимок и не карта всего района. <a id="surface-open-atlas" href="#regional-atlas">Настоящий рельеф ↘</a></p>
     </div>
     <div class="surface-history-panel" id="surface-band">
       <div class="surface-instrument-head"><h4>Когда вода вышла из пор?</h4>
@@ -315,6 +315,39 @@
     <p id="depth-extrapolation">Доли амплитуды на поверхности.</p><a class="depth-source" href="https://doi.org/10.1029/2024GL108600">Источник: измерения и оценки InSight</a>
   </div>
 </article>
+<article id="regional-atlas" class="regional-atlas" aria-labelledby="atlas-heading">
+  <header class="ra-head"><div><p>КАРТОГРАФИЯ / НАСТОЯЩИЙ МАРС</p><h3 id="atlas-heading" tabindex="-1">Место наблюдения в рельефе</h3></div><div><strong id="atlas-site">Равнина Эллада</strong><small id="atlas-time">Выбранный снимок</small></div></header>
+  <div class="ra-tools">
+    <div role="group" aria-label="Выбрать площадку для атласа" class="ra-regions"><button type="button" data-atlas-region="0" aria-pressed="false">01 Маринер</button><button type="button" data-atlas-region="1" aria-pressed="true">02 Эллада</button><button type="button" data-atlas-region="2" aria-pressed="false">03 Олимп</button></div>
+    <div role="group" aria-label="Слой локального атласа" class="ra-modes"><button type="button" data-atlas-mode="overview" aria-pressed="false">Мозаика · обзор</button><button type="button" data-atlas-mode="relief" aria-pressed="true">Рельеф · крупно</button></div>
+  </div>
+  <div class="ra-layout">
+    <figure class="ra-map-panel">
+      <div class="ra-map-frame"><canvas id="atlas-map" width="640" height="640" tabindex="0" aria-label="Локальный атлас. Нажмите точку для высоты. Стрелки перемещают пробу, Shift со стрелками перемещают карту, плюс и минус приближают." aria-describedby="atlas-instruction"></canvas>
+        <span class="ra-compass" aria-hidden="true">N<br>▲</span><div class="ra-scale" id="atlas-scale"><span id="atlas-bar-value">—</span></div>
+        <span class="ra-map-status" id="atlas-status" role="status">Карта загрузится при просмотре</span>
+      </div>
+      <figcaption class="ra-mapbar"><span id="atlas-scope">Детальный рельеф</span><span>Поле ≈ <strong id="atlas-width">—</strong></span></figcaption>
+      <div class="ra-maptools"><span id="atlas-resolution">MOLA · 128 отсчётов/°</span><div role="group" aria-label="Масштаб локальной карты"><button type="button" id="atlas-minus" aria-label="Отдалить атлас" disabled>−</button><output id="atlas-zoom">100%</output><button type="button" id="atlas-plus" aria-label="Приблизить атлас" disabled>+</button><button type="button" id="atlas-home" aria-label="К центру площадки">⌖</button></div></div>
+      <p id="atlas-instruction">Приближайте кнопками + / −; перетаскивайте увеличенную карту. В рельефе нажатие перемещает пробу. В обзоре нажмите рамку, чтобы открыть подробный рельеф.</p>
+      <button id="atlas-retry" type="button" hidden>Повторить загрузку</button>
+    </figure>
+    <div class="ra-reading">
+      <div class="ra-model"><div><span class="ra-label"><i></i> Точка модели · 1 м²</span><strong id="atlas-model-coord">—</strong></div><div><span>Влажная площадь на снимке</span><b id="atlas-wet">—</b></div></div>
+      <p class="ra-note">Золотая метка означает положение модельной колонки, не её физический размер. Вода на архивной мозаике не дорисовывается.</p>
+      <div class="ra-probe-head"><div><span class="ra-label"><i></i> Проба рельефа</span><strong id="atlas-coord">—</strong></div><b id="atlas-height">—</b></div>
+      <p class="ra-note">Высота относительно ареоида. Это реальная топографическая основа, а не новая высота в расчёте среды.</p>
+      <figure class="ra-profile"><figcaption>Профиль видимого разреза <b id="atlas-profile-range">—</b></figcaption>
+        <div class="ra-profile-graph"><svg viewBox="0 0 336 110" role="img" aria-label="Профиль высот рельефа по белой линии с запада на восток"><path d="M14 16H322M14 57.5H322M14 99H322" fill="none" stroke="#cbcbb9" stroke-width=".8"/><path id="atlas-line" d="" fill="none" stroke="#52684d" stroke-width="2.1" stroke-linejoin="round"/><circle id="atlas-profile-cursor" r="3.5" fill="#b07532" stroke="#fff" visibility="hidden"/></svg><span id="atlas-top-height">—</span><span id="atlas-bottom-height">—</span></div>
+        <p id="atlas-profile-note">Выберите точку.</p>
+      </figure>
+      <div class="ra-legend" id="atlas-legend" data-layer="relief"><div class="ra-elevation"></div><div class="ra-ticks"><span>−9 км</span><span>0 км</span><span>10 км</span><span>22 км</span></div></div>
+      <p class="ra-note">Атлас не измеряет влажность, лёд или толщину грунта. Точность ограничена шагом растра и пробелами между трассами MOLA; освещение постоянное; светотень усилена втрое.</p>
+      <div class="ra-source"><a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Данные MOLA / PDS ↗</a><a href="https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m">Мозаика Viking / USGS ↗</a><a href="#surface-observer">К масштабу 1 м² ↑</a></div>
+    </div>
+  </div>
+</article>
+
 <div class="hydro-desk">
   <article class="hydro-land" aria-label="Географический паспорт района">
     <div class="hydro-caption"><span id="hydro-kind">Ударная впадина</span><span id="hydro-coord"></span></div>
@@ -422,7 +455,7 @@
 <button class="place" type="button" disabled><small>РАЙОН / 01</small><strong>Долины Маринер</strong><span>Система каньонов</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 02</small><strong>Равнина Эллада</strong><span>Ударная впадина</span></button>
 <button class="place" type="button" disabled><small>РАЙОН / 03</small><strong>Гора Олимп</strong><span>Щитовой вулкан</span></button></div>
-<div id="region-detail" aria-live="polite" hidden></div><div class="atlas-impact"><div><small>ОТДЕЛЬНЫЙ ОРИЕНТИР · НЕ РАЙОН НАБЛЮДЕНИЯ</small><strong>Начальный удар · равнина Элизий</strong><p>Место вымышленного события до начала отсчёта. <a href="#impact-detail">Локальная схема ↓</a></p></div><button id="atlas-impact" type="button" disabled><span class="impact-icon" aria-hidden="true"></span> На глобусе ↗</button></div></section>
+<div id="region-detail" aria-live="polite" hidden></div><a id="region-open-atlas" class="atlas-launch" href="#regional-atlas">Открыть подробный атлас выбранного района ↘</a><div class="atlas-impact"><div><small>ОТДЕЛЬНЫЙ ОРИЕНТИР · НЕ РАЙОН НАБЛЮДЕНИЯ</small><strong>Начальный удар · равнина Элизий</strong><p>Место вымышленного события до начала отсчёта. <a href="#impact-detail">Локальная схема ↓</a></p></div><button id="atlas-impact" type="button" disabled><span class="impact-icon" aria-hidden="true"></span> На глобусе ↗</button></div></section>
 <section id="journal" class="section journal"><div><div class="kicker"><span>06</span> АРХИВ МИРА</div><h2>Журнал<br><i>планеты</i></h2><p>Здесь вся история до сегодняшнего дня. Ползунок меняет показания на странице, а журнал остаётся целым. По записи можно открыть точный снимок. <a href="#origin-card">С чего всё началось ↗</a></p><span id="journal-announcement" class="sr-only" role="status"></span></div><div class="journal-history" id="entries"><ol class="journal-recent" aria-label="Последние записи"><li><time>ДЕНЬ 01</time><h3>Начало отсчёта</h3><p>Холодная сухая поверхность, полярный лёд и тонкая атмосфера.</p></li></ol></div></section>
 <details id="about"><summary>Как устроен этот мир <span class="disclosure-icon" aria-hidden="true">+</span></summary>
 <div class="about-grid"><div><h3>Общие часы</h3><p>С момента старта <strong>семь модельных земных суток проходят за одни реальные</strong>. Начало общей шкалы UTC: <time id="epoch">25.12.2026</time>. Закрытие страницы и обновления интерфейса не перезапускают планету. Номер дня и солнечное время относятся к модели; дата UTC обозначает реальный момент этой истории. Скорость таймлапса меняет только просмотр. Архив и таймлапс показывают прошедшее время. Они не меняют общие часы или прогресс.</p></div>

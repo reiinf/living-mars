@@ -1,0 +1,2265 @@
+{
+  "schema": 1,
+  "stage": "VII",
+  "pins": {
+    "world": "fb088a9ba2aa981c5ca3d2aa80f9f9c66141cd9dcbfd46d36f87fe9e92c81361",
+    "clock": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "phase": "nacl-genesis-v1 / bodnar-1993",
+    "epoch": "2026-12-25T17:18:24.945Z",
+    "rate": 30
+  },
+  "reference": "2026-12-27T21:29:43.000Z",
+  "frames": {
+    "now": {
+      "utc": "2026-12-27T21:29:43.000Z",
+      "age": 65.23543576,
+      "ice": 22.25561142,
+      "liquid": 1.725641056,
+      "vapor": 0.01874752157,
+      "t": -8.445738947,
+      "p": 115.0508039,
+      "pv": 2.60046551,
+      "aw": 0.9189898019,
+      "pore": 1.725641056,
+      "exposed": 0,
+      "coverage": 0,
+      "salt": 0.24,
+      "dissolved": 0.24,
+      "dryMol": 45,
+      "capacityJ": 950000,
+      "poreCapacity": 2.2
+    },
+    "firstFuture": {
+      "utc": "2026-12-28T01:18:24.945Z",
+      "age": 70,
+      "ice": 21.77192248,
+      "liquid": 2.205828942,
+      "vapor": 0.02224857405,
+      "t": -6.466415034,
+      "p": 120.1974741,
+      "pv": 3.210597025,
+      "aw": 0.9377750064,
+      "pore": 2.2,
+      "exposed": 0.005828942049,
+      "coverage": 0.0003238301138,
+      "salt": 0.24,
+      "dissolved": 0.24,
+      "dryMol": 45,
+      "capacityJ": 950000,
+      "poreCapacity": 2.2
+    },
+    "thresholdFuture": {
+      "utc": "2026-12-28T05:18:24.945Z",
+      "age": 75,
+      "ice": 21.32250731,
+      "liquid": 2.652764887,
+      "vapor": 0.02472780224,
+      "t": -5.315623329,
+      "p": 125.6532759,
+      "pv": 3.719262714,
+      "aw": 0.9487737225,
+      "pore": 2.2,
+      "exposed": 0.4527648871,
+      "coverage": 0.02515360484,
+      "salt": 0.24,
+      "dissolved": 0.24,
+      "dryMol": 45,
+      "capacityJ": 950000,
+      "poreCapacity": 2.2
+    }
+  },
+  "defaults": {
+    "sols": 4,
+    "stepS": 30,
+    "wetArea": 0.01,
+    "trapArea": 0.01,
+    "skinDepth": 0.015,
+    "volC": 1000000,
+    "bedG": 5,
+    "solarTransmission": 0.65,
+    "albedo": 0.25,
+    "emissivity": 0.97,
+    "skyK": 240,
+    "trapSunFraction": 0.1,
+    "massTransfer": 0.001,
+    "airMixPerHour": 1,
+    "sourceVaporShare": 0.5
+  },
+  "cases": {
+    "now": {
+      "sealed": {
+        "finalWaterG": 0,
+        "finalIceG": 0,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01874752157,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.46130363,
+          -4.993016516
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0,
+          "dew": 0,
+          "frost": 0,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1696014.578,
+          "bedToWetJ": 115817.4526,
+          "bedToTrapJ": 167861.8185,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 3.552713679e-15,
+          "salt": 0,
+          "energy": 5.189795047e-7,
+          "tag": 0
+        }
+      },
+      "baseline": {
+        "finalWaterG": 0,
+        "finalIceG": 1.436115178,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.938731773,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01437267462,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.23613242,
+          -5.34023115
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0006658690489,
+          "dew": 0,
+          "frost": 0.005040715999,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1701313.836,
+          "bedToWetJ": 113409.6601,
+          "bedToTrapJ": 163111.4348,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.0007210104142
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.929024726e-7,
+          "tag": 0
+        }
+      },
+      "noSun": {
+        "finalWaterG": 0,
+        "finalIceG": 4.365877232,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.365880129,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01001576421,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -27.3246833,
+          -8.445738947
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0,
+          "dew": 0,
+          "frost": 0.008731757361,
+          "sunJ": 0,
+          "skyJ": 759698.5855,
+          "irJ": 1437134.73,
+          "bedToWetJ": 323088.7077,
+          "bedToTrapJ": 323088.5103,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 1.434584858e-9
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.573935151e-7,
+          "tag": 0
+        }
+      },
+      "coldSky": {
+        "finalWaterG": 0,
+        "finalIceG": 3.584499043,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.460934581,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01070208794,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -27.23399287,
+          -8.445738947
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.00001813409612,
+          "dew": 0,
+          "frost": 0.008063567719,
+          "sunJ": 115374.0522,
+          "skyJ": 759698.5855,
+          "irJ": 1482993.1,
+          "bedToWetJ": 264190.244,
+          "bedToTrapJ": 316975.2924,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.000421728728
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 6.4028427e-8,
+          "tag": 0
+        }
+      },
+      "warmSky": {
+        "finalWaterG": 0,
+        "finalIceG": 0,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 1.088841549,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01765868002,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -12.55398254,
+          0.09500969944
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0007964656568,
+          "dew": 0,
+          "frost": 0.001885307206,
+          "sunJ": 115374.0522,
+          "skyJ": 1651676.009,
+          "irJ": 1852150.871,
+          "bedToWetJ": 16985.00736,
+          "bedToTrapJ": 65978.71628,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.0005235967118
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.628673196e-7,
+          "tag": 0
+        }
+      },
+      "stagnant": {
+        "finalWaterG": 0,
+        "finalIceG": 1.654643105,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.716921704,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01437595676,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.20210764,
+          -5.333938418
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0006151642452,
+          "dew": 0,
+          "frost": 0.004986729055,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1701306.679,
+          "bedToWetJ": 113062.4001,
+          "bedToTrapJ": 163478.6667,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 3.552713679e-15,
+          "salt": 0,
+          "energy": 4.71714884e-7,
+          "tag": 0
+        }
+      },
+      "thinPatch": {
+        "finalWaterG": 0,
+        "finalIceG": 2.416767459,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.715659507,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.0136150946,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.32998208,
+          -5.352124112
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.001438887215,
+          "dew": 0,
+          "frost": 0.006571314181,
+          "sunJ": 220259.5542,
+          "skyJ": 1944018.371,
+          "irJ": 2569178.682,
+          "bedToWetJ": 226701.6795,
+          "bedToTrapJ": 163040.6862,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.00009716766366
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 7.124617696e-7,
+          "tag": 0
+        }
+      },
+      "compactPatch": {
+        "finalWaterG": 0,
+        "finalIceG": 0.4154488148,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.146939125,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01518513363,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.16211948,
+          -5.44413423
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0001482265142,
+          "dew": 0,
+          "frost": 0.003710614454,
+          "sunJ": 36709.9257,
+          "skyJ": 810007.6547,
+          "irJ": 1049566.581,
+          "bedToWetJ": 28328.66588,
+          "bedToTrapJ": 163097.9791,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.001350013873
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 8.707866073e-8,
+          "tag": 0
+        }
+      },
+      "hindered": {
+        "finalWaterG": 0,
+        "finalIceG": 0.2326870873,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0.3916952569,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01812313922,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.42374142,
+          -5.025767002
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.00005062617136,
+          "dew": 0,
+          "frost": 0.0006750085156,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1696770.396,
+          "bedToWetJ": 115434.6393,
+          "bedToTrapJ": 167229.2474,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.00007627762619
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.826579243e-7,
+          "tag": 0
+        }
+      },
+      "ventilated": {
+        "finalWaterG": 0,
+        "finalIceG": 1.593578951,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 5.585347507,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01156859511,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.15527288,
+          -5.875871987
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.002399891827,
+          "dew": 0,
+          "frost": 0.009578818286,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1704700.364,
+          "bedToWetJ": 112953.8653,
+          "bedToTrapJ": 158821.2707,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.001916148354
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.060566425e-7,
+          "tag": 0
+        }
+      },
+      "finiteDrierLocalAir": {
+        "finalWaterG": 0,
+        "finalIceG": 1.419421289,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.980201596,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01434789868,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.23706215,
+          -5.341499501
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0006688456397,
+          "dew": 0,
+          "frost": 0.005068468525,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1701343.536,
+          "bedToWetJ": 113487.1173,
+          "bedToTrapJ": 162992.4105,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": -0.0067489144
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.166511983e-7,
+          "tag": 0
+        }
+      },
+      "noBedLink": {
+        "finalWaterG": 0,
+        "finalIceG": 2.810088731,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 5.129924534,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.0108075083,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -32.11310462,
+          -3.169426317
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0008792377273,
+          "dew": 0,
+          "frost": 0.008819250992,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1436777.766,
+          "bedToWetJ": 0,
+          "bedToTrapJ": 0,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.001117077623
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 5.140900612e-7,
+          "tag": 0
+        }
+      },
+      "coupledBed": {
+        "finalWaterG": 0,
+        "finalIceG": 0.3247163789,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0.988629617,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01743417557,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -12.34286257,
+          -7.235983615
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0003809857501,
+          "dew": 0,
+          "frost": 0.001694331746,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1830522.042,
+          "bedToWetJ": 169141.4603,
+          "bedToTrapJ": 245830.9439,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.000318364736
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.564652383e-7,
+          "tag": 0
+        }
+      },
+      "shallowSkin": {
+        "finalWaterG": 0,
+        "finalIceG": 1.400672446,
+        "saltG": 0,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.935286061,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.01441156306,
+        "nightCount": 4,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 0,
+        "wetIntervals": [],
+        "temperatureRangeC": [
+          -18.17854944,
+          -5.227751755
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0.0007058320283,
+          "dew": 0,
+          "frost": 0.005041790536,
+          "sunJ": 115374.0522,
+          "skyJ": 1296012.248,
+          "irJ": 1702242.439,
+          "bedToWetJ": 113826.0563,
+          "bedToTrapJ": 164429.4889,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0.0007351956521
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.688052624e-7,
+          "tag": 0
+        }
+      }
+    },
+    "firstFuture": {
+      "sealed": {
+        "finalWaterG": 2.462383623,
+        "finalIceG": 3.366558426,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.02224857405,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.466333536,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.34182354,
+          -4.265246265
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0,
+          "dew": 0,
+          "frost": 0,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1726480.796,
+          "bedToWetJ": 130102.3935,
+          "bedToTrapJ": 182634.0663,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 3.552713679e-15,
+          "salt": 0,
+          "energy": 5.152542144e-7,
+          "tag": 0
+        }
+      },
+      "baseline": {
+        "finalWaterG": 2.494586289,
+        "finalIceG": 5.540570854,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.877713094,
+        "trapTaggedG": 0.001996315485,
+        "taggedInAirG": 0.3617932062,
+        "vaporKg": 0.01616464587,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.502259067,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.06218641,
+          -4.486442758
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0005213565125,
+          "subl": 0,
+          "dew": 0.002727571607,
+          "frost": 0.003877713094,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1733853.535,
+          "bedToWetJ": 126572.6909,
+          "bedToTrapJ": 176408.2224,
+          "tagVaporToTrapKg": 0.00001652096587,
+          "netVaporToTrapKg": 0.0008357627809
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 6.021000445e-7,
+          "tag": 3.382710778e-17
+        }
+      },
+      "noSun": {
+        "finalWaterG": 0,
+        "finalIceG": 11.21412239,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0.6342042509,
+        "peakSolidG": 0.6342042509,
+        "trapIceG": 5.40870344,
+        "trapTaggedG": 1.866600555e-7,
+        "taggedInAirG": 0.000185565812,
+        "vaporKg": 0.01145469028,
+        "nightCount": 3,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 1.775,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 1.775,
+            "hours": 1.775
+          }
+        ],
+        "temperatureRangeC": [
+          -26.07290213,
+          -6.466415034
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 3.600574258e-7,
+          "subl": 0,
+          "dew": 0.00009127205733,
+          "frost": 0.01070297178,
+          "sunJ": 0,
+          "skyJ": 759698.5855,
+          "irJ": 1468580.985,
+          "bedToWetJ": 333906.7342,
+          "bedToTrapJ": 335225.8254,
+          "tagVaporToTrapKg": 3.893898293e-10,
+          "netVaporToTrapKg": 0.00001176456366
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.899898052e-7,
+          "tag": 4.076600169e-17
+        }
+      },
+      "coldSky": {
+        "finalWaterG": 0,
+        "finalIceG": 10.38932519,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0.6342042509,
+        "peakSolidG": 0.6342042509,
+        "trapIceG": 5.523788188,
+        "trapTaggedG": 0.000004942221113,
+        "taggedInAirG": 0.0007631920593,
+        "vaporKg": 0.01216440273,
+        "nightCount": 3,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 33.9,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 1.775,
+            "hours": 1.775
+          },
+          {
+            "fromHours": 5.375,
+            "toHours": 13.59166667,
+            "hours": 8.216666667
+          },
+          {
+            "fromHours": 30.10138889,
+            "toHours": 38.18472222,
+            "hours": 8.083333333
+          },
+          {
+            "fromHours": 54.81944444,
+            "toHours": 62.78611111,
+            "hours": 7.966666667
+          },
+          {
+            "fromHours": 79.52916667,
+            "toHours": 87.3875,
+            "hours": 7.858333333
+          }
+        ],
+        "temperatureRangeC": [
+          -26.00558736,
+          -6.466415034
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00000137947491,
+          "subl": 0,
+          "dew": 0.001004792842,
+          "frost": 0.009080757963,
+          "sunJ": 112607.9984,
+          "skyJ": 759698.5855,
+          "irJ": 1514568.2,
+          "bedToWetJ": 275420.0964,
+          "bedToTrapJ": 329127.6797,
+          "tagVaporToTrapKg": 2.23467043e-8,
+          "netVaporToTrapKg": 0.0004817048806
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.469161361e-7,
+          "tag": 2.255140519e-17
+        }
+      },
+      "warmSky": {
+        "finalWaterG": 3.494099009,
+        "finalIceG": 2.18391287,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.031672999,
+        "trapTaggedG": 0.004733559202,
+        "taggedInAirG": 1.279490096,
+        "vaporKg": 0.02036783123,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 3.498893187,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -11.38924745,
+          0.6327976984
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.001528413758,
+          "subl": 0,
+          "dew": 0.001377483588,
+          "frost": 0.002031672999,
+          "sunJ": 112607.9984,
+          "skyJ": 1651676.009,
+          "irJ": 1884446.879,
+          "bedToWetJ": 32402.9809,
+          "bedToTrapJ": 79840.03932,
+          "tagVaporToTrapKg": 0.00007103521246,
+          "netVaporToTrapKg": 0.001091316227
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.838220775e-7,
+          "tag": 3.035766083e-17
+        }
+      },
+      "stagnant": {
+        "finalWaterG": 2.49960223,
+        "finalIceG": 5.811447888,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.597784592,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0.3172944991,
+        "vaporKg": 0.01616868139,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.50630873,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.01943143,
+          -4.483154338
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.000464738219,
+          "subl": 0,
+          "dew": 0.002946846288,
+          "frost": 0.003597784592,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1733852.947,
+          "bedToWetJ": 126124.6374,
+          "bedToTrapJ": 176869.4612,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.001202226e-7,
+          "tag": 1.908195824e-17
+        }
+      },
+      "thinPatch": {
+        "finalWaterG": 2.481846104,
+        "finalIceG": 7.090562484,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.556010234,
+        "trapTaggedG": 0.004816156519,
+        "taggedInAirG": 0.661005923,
+        "vaporKg": 0.01494909728,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.490730168,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.17174444,
+          -4.369276772
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.001251324133,
+          "subl": 0,
+          "dew": 0.004994790673,
+          "frost": 0.003556010234,
+          "sunJ": 214978.906,
+          "skyJ": 1944018.371,
+          "irJ": 2617160.706,
+          "bedToWetJ": 254343.5441,
+          "bedToTrapJ": 176471.7575,
+          "tagVaporToTrapKg": 0.00004277794051,
+          "netVaporToTrapKg": -0.00008122709574
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 6.025657058e-7,
+          "tag": 1.734723476e-17
+        }
+      },
+      "compactPatch": {
+        "finalWaterG": 2.505481249,
+        "finalIceG": 3.957360812,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.178760045,
+        "trapTaggedG": 0.0004460914807,
+        "taggedInAirG": 0.05538826255,
+        "vaporKg": 0.017435914,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.51152622,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -16.96958951,
+          -6.466415034
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0000615245987,
+          "subl": 0,
+          "dew": 0.0006954246106,
+          "frost": 0.004178760045,
+          "sunJ": 35829.81767,
+          "skyJ": 810007.6547,
+          "irJ": 1070400.151,
+          "bedToWetJ": 30870.95232,
+          "bedToTrapJ": 176262.2843,
+          "tagVaporToTrapKg": 0.000003934821053,
+          "netVaporToTrapKg": 0.001759346651
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 7.450580597e-8,
+          "tag": 7.806255642e-17
+        }
+      },
+      "hindered": {
+        "finalWaterG": 2.467995618,
+        "finalIceG": 3.709380057,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0.524483725,
+        "trapTaggedG": 0.000002275658886,
+        "taggedInAirG": 0.029635676,
+        "vaporKg": 0.0213756567,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.472011151,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.29244078,
+          -4.286187298
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00003110019808,
+          "subl": 0,
+          "dew": 0.0003795338244,
+          "frost": 0.000524483725,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1727537.087,
+          "bedToWetJ": 129546.4566,
+          "bedToTrapJ": 181792.4936,
+          "tagVaporToTrapKg": 1.280324776e-7,
+          "netVaporToTrapKg": 0.0000880266881
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 5.050096661e-7,
+          "tag": 5.551115123e-17
+        }
+      },
+      "ventilated": {
+        "finalWaterG": 2.503829148,
+        "finalIceG": 6.103987017,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 7.218052912,
+        "trapTaggedG": 0.03325398226,
+        "taggedInAirG": 1.114249754,
+        "vaporKg": 0.01225164703,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.51482051,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -16.98356662,
+          -4.988649587
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.002197875079,
+          "subl": 0,
+          "dew": 0.004976749194,
+          "frost": 0.007218052912,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1738567.95,
+          "bedToWetJ": 125601.3158,
+          "bedToTrapJ": 171036.325,
+          "tagVaporToTrapKg": 0.0001622675656,
+          "netVaporToTrapKg": 0.002219619971
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.261972547e-7,
+          "tag": 3.122502257e-17
+        }
+      },
+      "finiteDrierLocalAir": {
+        "finalWaterG": 2.494589121,
+        "finalIceG": 5.471405896,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.946409538,
+        "trapTaggedG": 0.002361211857,
+        "taggedInAirG": 0.3847297496,
+        "vaporKg": 0.01616511155,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.502262262,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.06216221,
+          -4.472950717
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0005494089925,
+          "subl": 0,
+          "dew": 0.00268646196,
+          "frost": 0.003946409538,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1733852.588,
+          "bedToWetJ": 126760.0466,
+          "bedToTrapJ": 176221.2455,
+          "tagVaporToTrapKg": 0.0000186005599,
+          "netVaporToTrapKg": -0.007994737601
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.889443517e-7,
+          "tag": 4.683753385e-17
+        }
+      },
+      "noBedLink": {
+        "finalWaterG": 0,
+        "finalIceG": 9.834874161,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0.6342042509,
+        "peakSolidG": 0.6342042509,
+        "trapIceG": 6.352675404,
+        "trapTaggedG": 0.003997210953,
+        "taggedInAirG": 0.2530015188,
+        "vaporKg": 0.01188996654,
+        "nightCount": 3,
+        "liquidNights": 0,
+        "taggedNights": 0,
+        "minNightLiquidG": 0,
+        "wetHours": 36.51666667,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 2.408333333,
+            "hours": 2.408333333
+          },
+          {
+            "fromHours": 5.741666667,
+            "toHours": 14.575,
+            "hours": 8.833333333
+          },
+          {
+            "fromHours": 30.60138889,
+            "toHours": 39.14305556,
+            "hours": 8.541666667
+          },
+          {
+            "fromHours": 55.31111111,
+            "toHours": 63.72777778,
+            "hours": 8.416666667
+          },
+          {
+            "fromHours": 80.00416667,
+            "toHours": 88.32083333,
+            "hours": 8.316666667
+          }
+        ],
+        "temperatureRangeC": [
+          -31.92847916,
+          -5.132005613
+        ],
+        "bedExcessG": 4.440892099e-13,
+        "flux": {
+          "evap": 0.0004697124275,
+          "subl": 0,
+          "dew": 0.0006168638335,
+          "frost": 0.01021145611,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1449294.758,
+          "bedToWetJ": 0,
+          "bedToTrapJ": 0,
+          "tagVaporToTrapKg": 0.00001925622637,
+          "netVaporToTrapKg": 0.001173343823
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.996545613e-7,
+          "tag": 5.117434254e-17
+        }
+      },
+      "coupledBed": {
+        "finalWaterG": 3.676138936,
+        "finalIceG": 2.918418953,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 1.535678558,
+        "trapTaggedG": 0.0002673850945,
+        "taggedInAirG": 0.2903802705,
+        "vaporKg": 0.01994727966,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 3.699320496,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -10.74457192,
+          -5.591540584
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0003354441541,
+          "subl": 0,
+          "dew": 0.001101059994,
+          "frost": 0.001535678558,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1876951.492,
+          "bedToWetJ": 191762.716,
+          "bedToTrapJ": 267760.2333,
+          "tagVaporToTrapKg": 0.000005562740696,
+          "netVaporToTrapKg": 0.0003851470272
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 5.403999239e-7,
+          "tag": 2.949029909e-17
+        }
+      },
+      "shallowSkin": {
+        "finalWaterG": 2.494800716,
+        "finalIceG": 5.535876099,
+        "saltG": 0.6342042509,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 3.876528765,
+        "trapTaggedG": 0.002219892045,
+        "taggedInAirG": 0.3915622954,
+        "vaporKg": 0.01617031052,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 2.502463365,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -17.06035431,
+          -4.198762855
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0005668087447,
+          "subl": 0,
+          "dew": 0.002768543511,
+          "frost": 0.003876528765,
+          "sunJ": 112607.9984,
+          "skyJ": 1296012.248,
+          "irJ": 1733545.787,
+          "bedToWetJ": 127367.0487,
+          "bedToTrapJ": 177867.2733,
+          "tagVaporToTrapKg": 0.00001815747342,
+          "netVaporToTrapKg": 0.0008375004132
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.612375051e-7,
+          "tag": 5.204170428e-17
+        }
+      }
+    },
+    "thresholdFuture": {
+      "sealed": {
+        "finalWaterG": 194.3274364,
+        "finalIceG": 258.4374507,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0,
+        "vaporKg": 0.02472780224,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 185.9810389,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.34091687,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0,
+          "subl": 0,
+          "dew": 0,
+          "frost": 0,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1783839.673,
+          "bedToWetJ": 87264.01106,
+          "bedToTrapJ": 191648.1282,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 0,
+          "salt": 0,
+          "energy": 5.480833352e-7,
+          "tag": 0
+        }
+      },
+      "baseline": {
+        "finalWaterG": 197.1420333,
+        "finalIceG": 257.4329133,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.976648813,
+        "trapTaggedG": 0.0004063286124,
+        "taggedInAirG": 0.0110646657,
+        "vaporKg": 0.01794109385,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 189.0259919,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.06262265,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00001345777501,
+          "subl": 0,
+          "dew": 0.001823517354,
+          "frost": 0.004976648813,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1791663.457,
+          "bedToWetJ": 85126.92202,
+          "bedToTrapJ": 183667.3654,
+          "tagVaporToTrapKg": 0.000001689111008,
+          "netVaporToTrapKg": 0.001575782717
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.320180207e-7,
+          "tag": 2.109423747e-15
+        }
+      },
+      "noSun": {
+        "finalWaterG": 0,
+        "finalIceG": 457.4858849,
+        "saltG": 40.9623836,
+        "solidSaltG": 40.9623836,
+        "peakSolidG": 40.9623836,
+        "trapIceG": 6.748126392,
+        "trapTaggedG": 0.0002478508709,
+        "taggedInAirG": 0.004226737799,
+        "vaporKg": 0.01325867806,
+        "nightCount": 3,
+        "liquidNights": 2,
+        "taggedNights": 2,
+        "minNightLiquidG": 0,
+        "wetHours": 71.46944444,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 71.46944444,
+            "hours": 71.46944444
+          }
+        ],
+        "temperatureRangeC": [
+          -25.24442686,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.000007247004666,
+          "subl": 0,
+          "dew": 0.003406217818,
+          "frost": 0.008070153363,
+          "sunJ": 0,
+          "skyJ": 759698.5855,
+          "irJ": 1557996.829,
+          "bedToWetJ": 243496.907,
+          "bedToTrapJ": 341565.3139,
+          "tagVaporToTrapKg": 5.874634749e-7,
+          "netVaporToTrapKg": 0.001013565955
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 2.869637683e-8,
+          "tag": 1.831867991e-15
+        }
+      },
+      "coldSky": {
+        "finalWaterG": 99.22760238,
+        "finalIceG": 357.7091042,
+        "saltG": 40.9623836,
+        "solidSaltG": 11.02451497,
+        "peakSolidG": 14.45409513,
+        "trapIceG": 6.798336876,
+        "trapTaggedG": 0.0002957216148,
+        "taggedInAirG": 0.004500878897,
+        "vaporKg": 0.01375764592,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 89.29260559,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -21.2,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.000007247004666,
+          "subl": 0,
+          "dew": 0.004179066448,
+          "frost": 0.006798336876,
+          "sunJ": 109817.9266,
+          "skyJ": 759698.5855,
+          "irJ": 1587289.452,
+          "bedToWetJ": 208713.1673,
+          "bedToTrapJ": 335637.4482,
+          "tagVaporToTrapKg": 7.602948619e-7,
+          "netVaporToTrapKg": 0.001308323543
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.842877388e-8,
+          "tag": 1.276756478e-15
+        }
+      },
+      "warmSky": {
+        "finalWaterG": 332.8690463,
+        "finalIceG": 119.810141,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.839375775,
+        "trapTaggedG": 0.00118172889,
+        "taggedInAirG": 0.1657214357,
+        "vaporKg": 0.02197412621,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 323.7225262,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -7.635385443,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0001678428058,
+          "subl": 0,
+          "dew": 0.00008214306253,
+          "frost": 0.002839375775,
+          "sunJ": 109817.9266,
+          "skyJ": 1651676.009,
+          "irJ": 1920468.769,
+          "bedToWetJ": 19696.06947,
+          "bedToTrapJ": 87763.70376,
+          "tagVaporToTrapKg": 0.00001286779959,
+          "netVaporToTrapKg": 0.001450118855
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.682224244e-7,
+          "tag": 4.218847494e-15
+        }
+      },
+      "stagnant": {
+        "finalWaterG": 198.1149835,
+        "finalIceG": 257.0784301,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.347041151,
+        "trapTaggedG": 0,
+        "taggedInAirG": 0.009531247017,
+        "vaporKg": 0.01795223458,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 189.9695454,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -13.97903547,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00001187238115,
+          "subl": 0,
+          "dew": 0.002440398891,
+          "frost": 0.004347041151,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1791481.593,
+          "bedToWetJ": 84373.55179,
+          "bedToTrapJ": 184694.4412,
+          "tagVaporToTrapKg": 0,
+          "netVaporToTrapKg": 0
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.979090929e-7,
+          "tag": 2.942091015e-15
+        }
+      },
+      "thinPatch": {
+        "finalWaterG": 186.9409301,
+        "finalIceG": 270.1126897,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.462435771,
+        "trapTaggedG": 0.0001404219324,
+        "taggedInAirG": 0.007990489089,
+        "vaporKg": 0.01597663375,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 173.8422704,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -15.54150836,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00001234544455,
+          "subl": 0,
+          "dew": 0.004301078162,
+          "frost": 0.004462435771,
+          "sunJ": 209652.4054,
+          "skyJ": 1944018.371,
+          "irJ": 2684705.576,
+          "bedToWetJ": 218469.3945,
+          "bedToTrapJ": 184061.7492,
+          "tagVaporToTrapKg": 5.228904314e-7,
+          "netVaporToTrapKg": 0.00009002237301
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.695037544e-7,
+          "tag": 3.16413562e-15
+        }
+      },
+      "compactPatch": {
+        "finalWaterG": 301.3801921,
+        "finalIceG": 151.2672133,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 5.249904076,
+        "trapTaggedG": 0.002114115305,
+        "taggedInAirG": 0.1153676686,
+        "vaporKg": 0.01959537995,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 317.5942895,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -8.229329829,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0001174817839,
+          "subl": 0,
+          "dew": 0,
+          "frost": 0.005249904076,
+          "sunJ": 34942.06756,
+          "skyJ": 810007.6547,
+          "irJ": 1104562.035,
+          "bedToWetJ": 5611.86732,
+          "bedToTrapJ": 183424.3147,
+          "tagVaporToTrapKg": 0.00001431084009,
+          "netVaporToTrapKg": 0.002660989945
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.183943823e-7,
+          "tag": 1.554312234e-15
+        }
+      },
+      "hindered": {
+        "finalWaterG": 194.86905,
+        "finalIceG": 258.2099244,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 0.6467015599,
+        "trapTaggedG": 5.348099647e-7,
+        "taggedInAirG": 0.001198431412,
+        "vaporKg": 0.02376701339,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 186.4889139,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.2937022,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.000001230346139,
+          "subl": 0,
+          "dew": 0.0003153176324,
+          "frost": 0.0006467015599,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1784917.357,
+          "bedToWetJ": 86904.23079,
+          "bedToTrapJ": 190611.7247,
+          "tagVaporToTrapKg": 1.626001801e-8,
+          "netVaporToTrapKg": 0.0001655211062
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.984904081e-7,
+          "tag": 2.220446049e-15
+        }
+      },
+      "ventilated": {
+        "finalWaterG": 195.8371457,
+        "finalIceG": 258.2823229,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 9.975324095,
+        "trapTaggedG": 0.01499252751,
+        "taggedInAirG": 0.1409524846,
+        "vaporKg": 0.01339789669,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 188.7762962,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.08356677,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.0001724702042,
+          "subl": 0,
+          "dew": 0.001527051658,
+          "frost": 0.009975324095,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1797533.903,
+          "bedToWetJ": 85581.427,
+          "bedToTrapJ": 175638.7035,
+          "tagVaporToTrapKg": 0.00003920327217,
+          "netVaporToTrapKg": 0.0042901654
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.693865776e-7,
+          "tag": 3.219646771e-15
+        }
+      },
+      "finiteDrierLocalAir": {
+        "finalWaterG": 197.1256421,
+        "finalIceG": 257.3727052,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 5.05513056,
+        "trapTaggedG": 0.002526386125,
+        "taggedInAirG": 0.07998463323,
+        "vaporKg": 0.01793921144,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 188.9852748,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.06616107,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00009707344358,
+          "subl": 0,
+          "dew": 0.001830533683,
+          "frost": 0.00505513056,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1791665.661,
+          "bedToWetJ": 85326.09712,
+          "bedToTrapJ": 183457.3072,
+          "tagVaporToTrapKg": 0.00001109548395,
+          "netVaporToTrapKg": -0.008237794125
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.870817065e-7,
+          "tag": 2.164934898e-15
+        }
+      },
+      "noBedLink": {
+        "finalWaterG": 122.495848,
+        "finalIceG": 332.932409,
+        "saltG": 40.9623836,
+        "solidSaltG": 4.004273986,
+        "peakSolidG": 4.947725245,
+        "trapIceG": 7.999087042,
+        "trapTaggedG": 0.001175448754,
+        "taggedInAirG": 0.009816739077,
+        "vaporKg": 0.01406534526,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 120.9434231,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -21.2,
+          -5.315623329
+        ],
+        "bedExcessG": 4.440892099e-13,
+        "flux": {
+          "evap": 0.00001403782901,
+          "subl": 0,
+          "dew": 0.002677407769,
+          "frost": 0.007999087042,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1571816.45,
+          "bedToWetJ": 0,
+          "bedToTrapJ": 0,
+          "tagVaporToTrapKg": 0.000002980487187,
+          "netVaporToTrapKg": 0.002657485637
+        },
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.989560694e-7,
+          "tag": 1.054711873e-15
+        }
+      },
+      "coupledBed": {
+        "finalWaterG": 285.5180046,
+        "finalIceG": 168.151679,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 2.170953058,
+        "trapTaggedG": 0.00006631694819,
+        "taggedInAirG": 0.01201461074,
+        "vaporKg": 0.02165205266,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 275.6068325,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -9.092763205,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00001304967302,
+          "subl": 0,
+          "dew": 0.0009178461923,
+          "frost": 0.002170953058,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1914547.036,
+          "bedToWetJ": 158493.4347,
+          "bedToTrapJ": 280407.0179,
+          "tagVaporToTrapKg": 6.504967119e-7,
+          "netVaporToTrapKg": 0.0006292433941
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.95929271e-7,
+          "tag": 1.110223025e-15
+        }
+      },
+      "shallowSkin": {
+        "finalWaterG": 196.8447261,
+        "finalIceG": 257.7407465,
+        "saltG": 40.9623836,
+        "solidSaltG": 0,
+        "peakSolidG": 0,
+        "trapIceG": 4.974933827,
+        "trapTaggedG": 0.0004097755329,
+        "taggedInAirG": 0.01122579571,
+        "vaporKg": 0.01793228298,
+        "nightCount": 3,
+        "liquidNights": 3,
+        "taggedNights": 3,
+        "minNightLiquidG": 188.4189674,
+        "wetHours": 98.63888889,
+        "wetIntervals": [
+          {
+            "fromHours": 0,
+            "toHours": 98.63888889,
+            "hours": 98.63888889
+          }
+        ],
+        "temperatureRangeC": [
+          -14.1163411,
+          -5.315623329
+        ],
+        "bedExcessG": 0,
+        "flux": {
+          "evap": 0.00001366584145,
+          "subl": 0,
+          "dew": 0.001834251276,
+          "frost": 0.004974933827,
+          "sunJ": 109817.9266,
+          "skyJ": 1296012.248,
+          "irJ": 1791439.423,
+          "bedToWetJ": 85565.91457,
+          "bedToTrapJ": 185135.8713,
+          "tagVaporToTrapKg": 0.000001703093795,
+          "netVaporToTrapKg": 0.001569801053
+        },
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 5.725305527e-7,
+          "tag": 1.054711873e-15
+        }
+      }
+    }
+  },
+  "convergence": {
+    "baseline": [
+      {
+        "stepS": 120,
+        "finalWaterG": 2.500453147,
+        "trapIceG": 3.85810534,
+        "trapTaggedG": 0.001967889759,
+        "wetHours": 98.63888889,
+        "energyNetJ": -326748.1299,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 2.345768735e-8,
+          "tag": 1.474514955e-17
+        }
+      },
+      {
+        "stepS": 60,
+        "finalWaterG": 2.496537769,
+        "trapIceG": 3.871201808,
+        "trapTaggedG": 0.001986717022,
+        "wetHours": 98.63888889,
+        "energyNetJ": -325737.8417,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 4.225876182e-8,
+          "tag": 3.295974604e-17
+        }
+      },
+      {
+        "stepS": 30,
+        "finalWaterG": 2.494586289,
+        "trapIceG": 3.877713094,
+        "trapTaggedG": 0.001996315485,
+        "wetHours": 98.63888889,
+        "energyNetJ": -325233.2887,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 6.021000445e-7,
+          "tag": 3.382710778e-17
+        }
+      },
+      {
+        "stepS": 15,
+        "finalWaterG": 2.493604351,
+        "trapIceG": 3.880960405,
+        "trapTaggedG": 0.002001183074,
+        "wetHours": 98.63888889,
+        "energyNetJ": -324981.0613,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 0.000001113163307,
+          "tag": 5.898059818e-17
+        }
+      }
+    ],
+    "coldSky": [
+      {
+        "stepS": 120,
+        "finalWaterG": 0,
+        "trapIceG": 5.504889049,
+        "trapTaggedG": 0.000003604481693,
+        "wetHours": 34,
+        "energyNetJ": -645310.4408,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 8.987262845e-8,
+          "tag": 1.127570259e-17
+        }
+      },
+      {
+        "stepS": 60,
+        "finalWaterG": 0,
+        "trapIceG": 5.517517319,
+        "trapTaggedG": 0.000004438893784,
+        "wetHours": 33.95,
+        "energyNetJ": -643276.5527,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 7.217749953e-8,
+          "tag": 1.908195824e-17
+        }
+      },
+      {
+        "stepS": 30,
+        "finalWaterG": 0,
+        "trapIceG": 5.523788188,
+        "trapTaggedG": 0.000004942221113,
+        "wetHours": 33.9,
+        "energyNetJ": -642261.6162,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.469161361e-7,
+          "tag": 2.255140519e-17
+        }
+      },
+      {
+        "stepS": 15,
+        "finalWaterG": 0,
+        "trapIceG": 5.526913697,
+        "trapTaggedG": 0.00000519477523,
+        "wetHours": 33.875,
+        "energyNetJ": -641754.4948,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 6.034970284e-7,
+          "tag": 3.729655473e-17
+        }
+      }
+    ],
+    "ventilated": [
+      {
+        "stepS": 120,
+        "finalWaterG": 2.509991881,
+        "trapIceG": 7.183400421,
+        "trapTaggedG": 0.0328336921,
+        "wetHours": 98.63888889,
+        "energyNetJ": -331529.9348,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 1.769512892e-8,
+          "tag": 3.035766083e-17
+        }
+      },
+      {
+        "stepS": 60,
+        "finalWaterG": 2.505878312,
+        "trapIceG": 7.206560751,
+        "trapTaggedG": 0.03311244578,
+        "wetHours": 98.63888889,
+        "energyNetJ": -330474.6274,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 1.839362085e-8,
+          "tag": 2.949029909e-17
+        }
+      },
+      {
+        "stepS": 30,
+        "finalWaterG": 2.503829148,
+        "trapIceG": 7.218052912,
+        "trapTaggedG": 0.03325398226,
+        "wetHours": 98.63888889,
+        "energyNetJ": -329947.7044,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 5.261972547e-7,
+          "tag": 3.122502257e-17
+        }
+      },
+      {
+        "stepS": 15,
+        "finalWaterG": 2.502798167,
+        "trapIceG": 7.223779085,
+        "trapTaggedG": 0.03332633485,
+        "wetHours": 98.63888889,
+        "energyNetJ": -329684.3169,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 0.000001087319106,
+          "tag": 3.035766083e-17
+        }
+      }
+    ],
+    "thinPatch": [
+      {
+        "stepS": 120,
+        "finalWaterG": 2.489393161,
+        "trapIceG": 3.53827074,
+        "trapTaggedG": 0.004765649405,
+        "wetHours": 98.63888889,
+        "energyNetJ": -460448.143,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 4.516914487e-8,
+          "tag": 8.67361738e-18
+        }
+      },
+      {
+        "stepS": 60,
+        "finalWaterG": 2.484354472,
+        "trapIceG": 3.550119948,
+        "trapTaggedG": 0.004799372961,
+        "wetHours": 98.63888889,
+        "energyNetJ": -458924.5001,
+        "residual": {
+          "water": 1.065814104e-14,
+          "salt": 0,
+          "energy": 2.316664904e-8,
+          "tag": 3.209238431e-17
+        }
+      },
+      {
+        "stepS": 30,
+        "finalWaterG": 2.481846104,
+        "trapIceG": 3.556010234,
+        "trapTaggedG": 0.004816156519,
+        "wetHours": 98.63888889,
+        "energyNetJ": -458163.4283,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 6.025657058e-7,
+          "tag": 1.734723476e-17
+        }
+      },
+      {
+        "stepS": 15,
+        "finalWaterG": 2.480582668,
+        "trapIceG": 3.558947692,
+        "trapTaggedG": 0.004824525453,
+        "wetHours": 98.63888889,
+        "energyNetJ": -457782.8878,
+        "residual": {
+          "water": 7.105427358e-15,
+          "salt": 0,
+          "energy": 0.000001085922122,
+          "tag": 4.683753385e-17
+        }
+      }
+    ]
+  },
+  "result": {
+    "actualNightSurvival": null,
+    "decision": "Research GO; canonical NO-GO",
+    "reason": "Unknown sky radiation, surface composition/geometry, moisture and thermal contact."
+  }
+}

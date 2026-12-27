@@ -23,6 +23,7 @@ import {installCyclePanel} from './cycle-panel.js';
 import {loadIceContext,iceContextAt} from './ice-context.js';
 import {installGroundSection} from './ground-section.js';
 import {installSurfaceObserver} from './surface-observer.js';
+import {installRegionalAtlas} from './regional-atlas.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -408,7 +409,7 @@ const waterEvidence=[
  {text:'На восточной окраине Эллады радар SHARAD обнаружил под слоем обломков структуры, согласующиеся с залежами водяного льда. Это не измерение запаса на дне впадины в нашей точке.',label:'Радарное исследование / Science',url:'https://pubmed.ncbi.nlm.nih.gov/19023078/'},
  {text:'Орбитальные камеры и спектрометр зафиксировали утренний водяной иней в кальдере Олимпа. Тонкий слой на поверхности не сообщает, сколько льда скрыто под грунтом.',label:'Наблюдения кальдеры / Nature Geoscience',url:'https://www.nature.com/articles/s41561-024-01457-7'}
 ];
-let hydroRegion=1,profileSelection='',evidenceSelection=-1,groundSectionUI=null,surfaceObserverUI=null;
+let hydroRegion=1,profileSelection='',evidenceSelection=-1,groundSectionUI=null,surfaceObserverUI=null,regionalAtlasUI=null;
 const hydroButtons=[...document.querySelectorAll('#hydro-sites button')];
 const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
 const flowRows=[
@@ -509,6 +510,7 @@ function renderHydrology(s,v){
  put('preview-local-pressure',retro?'Давление у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Для пересчёта по высоте принято приближение CO₂, без восстановления состава старой атмосферы.':localEstimate!=null?'Оценка давления у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Использованы атмосферная смесь, температура и высота точки MOLA.':'');
  groundSectionUI?.sync(actual,site,v);
  surfaceObserverUI?.sync(s,site,i,v);
+ regionalAtlasUI?.sync(s,site,i,v);
  renderChemistry(s,v,i,initial,retro);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
@@ -592,6 +594,10 @@ function installPolarLab(){
 function installHydrology(){
  groundSectionUI=installGroundSection();
  surfaceObserverUI=installSurfaceObserver({world,seek:seekSnapshot});
+ regionalAtlasUI=installRegionalAtlas({selectRegion:i=>hydroButtons[i]?.click()});
+ for(const id of ['surface-open-atlas','region-open-atlas','globe-open-atlas']){
+  $(id).addEventListener('click',e=>{e.preventDefault();if(id==='globe-open-atlas'&&activeSite>=0&&hydroRegion!==activeSite)hydroButtons[activeSite]?.click();regionalAtlasUI?.open();});
+ }
  $('ice-context').addEventListener('toggle',()=>{if($('ice-context').open)requestIceContext();});
  setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
  for(const [i,b] of hydroButtons.entries()){b.disabled=false;b.onclick=()=>{

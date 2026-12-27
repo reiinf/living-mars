@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "projection": "Simple cylindrical, north up/east positive; approximate square at centre latitude, R=3396 km; true geographic bounds retained",
+  "mola": {
+    "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/",
+    "catalog": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+    "dataset": "MGS-M-MOLA-5-MEGDR-L3-V1.0",
+    "sourcePixelsPerDegree": 128,
+    "nativeNSMetres": 463.05766716974557,
+    "note": "Ranges read from native up to 128 ppd interpolation between MOLA tracks. Hillshade fixed SW, vertical exaggeration 3x for legibility; color means height only."
+  },
+  "viking": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Mars_Viking_MDIM21_ClrMosaic_1km.jpg",
+    "catalog": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+    "sha1": "47824122f0d0ddb38743d756ad0af60673cdd5a7",
+    "bytes": 36708552,
+    "sourceSize": [
+      21339,
+      10670
+    ],
+    "note": "Public ~1km JPEG derivative, downsampled; not the native 232m product"
+  },
+  "sites": [
+    {
+      "id": "valles",
+      "lat": -13.9,
+      "lon": -58.6,
+      "bounds": {
+        "west": -62.71875,
+        "east": -54.4765625,
+        "north": -9.8984375,
+        "south": -17.8984375
+      },
+      "overviewBounds": {
+        "west": -77.71856238522878,
+        "east": -39.481437614771224,
+        "north": 4.658703611422423,
+        "south": -32.45870361142242
+      },
+      "gridSize": 512,
+      "imageSize": 1024,
+      "rangeM": [
+        -5748,
+        6218
+      ],
+      "sampleSpacingKm": 0.9261153343394911,
+      "overviewSize": 1200,
+      "overviewSpacingKm": 1.8333333333333333,
+      "products": [
+        {
+          "product": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt00n270hb.img",
+          "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt00n270hb.lbl",
+          "labelSha256": "a6a198c4062f40efe3dc84bf5fb7d5aa98efd73cb35e81df8cb5ce2e859ea270",
+          "range": [
+            29191680,
+            52784639
+          ],
+          "sourceRows": [
+            1267,
+            2291
+          ],
+          "sourceCols": [
+            3492,
+            4547
+          ],
+          "rangeSha256": "f017b412d898ed3a20e9f08bfb11166bec0759628211bdf90201138576dfd478",
+          "bytes": 23592960
+        }
+      ],
+      "files": {
+        "valles-mola.webp": {
+          "bytes": 93558,
+          "sha256": "4506c29b6d76c2761200f5952d3205b9d10e6e739f591d6706d1042a70d1ccb9"
+        },
+        "valles-mola.bin": {
+          "bytes": 524288,
+          "sha256": "0bd21bdf578276c956be7e9966da2021d799cd1a0c930c60926b87452382e467"
+        },
+        "valles-viking.webp": {
+          "bytes": 425702,
+          "sha256": "aa44afd727ce404029119a908f51d5c28daf4aca1ff8e86f1fbf2c4f4e285c8b"
+        }
+      }
+    },
+    {
+      "id": "hellas",
+      "lat": -42.4,
+      "lon": 70.5,
+      "bounds": {
+        "west": 65.078125,
+        "east": 75.9140625,
+        "north": -38.3984375,
+        "south": -46.3984375
+      },
+      "overviewBounds": {
+        "west": 45.36821126421424,
+        "east": 95.63178873578576,
+        "north": -23.841296388577575,
+        "south": -60.95870361142242
+      },
+      "gridSize": 512,
+      "imageSize": 1024,
+      "rangeM": [
+        -7482,
+        -4976
+      ],
+      "sampleSpacingKm": 0.9261153343394911,
+      "overviewSize": 1200,
+      "overviewSpacingKm": 1.8333333333333333,
+      "products": [
+        {
+          "product": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt00n000hb.img",
+          "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt00n000hb.lbl",
+          "labelSha256": "d27d0b5635a5024dd5d95845fd83477dc5f723976444d1e5882a675027b0da13",
+          "range": [
+            113241600,
+            129761279
+          ],
+          "sourceRows": [
+            4915,
+            5632
+          ],
+          "sourceCols": [
+            8330,
+            9717
+          ],
+          "rangeSha256": "175e156358d272ca016835a4e10ae0ec0ae17f9058ea499d4191f6583608abd5",
+          "bytes": 16519680
+        },
+        {
+          "product": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44s000hb.img",
+          "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44s000hb.lbl",
+          "labelSha256": "2e24168ff794d66cccb6c74ef8dabc400546b3d66e4c78eade8b7769b5c789ab",
+          "range": [
+            0,
+            7073279
+          ],
+          "sourceRows": [
+            0,
+            307
+          ],
+          "sourceCols": [
+            8330,
+            9717
+          ],
+          "rangeSha256": "dc36b308383ccd703892cbcdc972f12a57168acf757e1b011f8f4f259df581a7",
+          "bytes": 7073280
+        }
+      ],
+      "files": {
+        "hellas-mola.webp": {
+          "bytes": 44884,
+          "sha256": "c47708c191e3563b7dcfba970df5f1da6004e1dc58bf4edadba08ef11e3551c1"
+        },
+        "hellas-mola.bin": {
+          "bytes": 524288,
+          "sha256": "12928357941c11c5308b43d62d708440da0cefbf1549b9ee9a3965fb94faf07d"
+        },
+        "hellas-viking.webp": {
+          "bytes": 291314,
+          "sha256": "2bb6d0f9088eff17d7c7d7baa5431f0f4674e1140fcbbedfbdc828202d3afdf9"
+        }
+      }
+    },
+    {
+      "id": "olympus",
+      "lat": 18.4,
+      "lon": -134,
+      "bounds": {
+        "west": -138.21875,
+        "east": -129.7890625,
+        "north": 22.3984375,
+        "south": 14.3984375
+      },
+      "overviewBounds": {
+        "west": -153.55861817947988,
+        "east": -114.4413818205201,
+        "north": 36.95870361142242,
+        "south": -0.15870361142242473
+      },
+      "gridSize": 512,
+      "imageSize": 1024,
+      "rangeM": [
+        -1840,
+        21241
+      ],
+      "sampleSpacingKm": 0.9261153343394911,
+      "overviewSize": 1200,
+      "overviewSpacingKm": 1.8333333333333333,
+      "products": [
+        {
+          "product": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44n180hb.img",
+          "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44n180hb.lbl",
+          "labelSha256": "7baf5c98a89bd903b81f654c4f7b79274b32d24d64e3eb98694cd44865afdbdf",
+          "range": [
+            63705600,
+            87298559
+          ],
+          "sourceRows": [
+            2765,
+            3789
+          ],
+          "sourceCols": [
+            5348,
+            6427
+          ],
+          "rangeSha256": "ac07cfda395d4e5d64f547e72b6054829a1a48a3d132d26e5436522830acfdb9",
+          "bytes": 23592960
+        }
+      ],
+      "files": {
+        "olympus-mola.webp": {
+          "bytes": 59100,
+          "sha256": "425ec8136adeec70b96b0582f3f4961430fe7483e60efc385b130e1c25239484"
+        },
+        "olympus-mola.bin": {
+          "bytes": 524288,
+          "sha256": "5a7d1424ba733ce140075f6b9e3ed271afcfd09bdce184125a74868fd6976ab5"
+        },
+        "olympus-viking.webp": {
+          "bytes": 249940,
+          "sha256": "58f4a729078276a5c1243720ba62849c29a25962f4a18e64d2d6904db453c85c"
+        }
+      }
+    }
+  ]
+}
