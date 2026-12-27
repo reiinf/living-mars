@@ -25,7 +25,7 @@ test('CO2 frost pressure units and domain; opacity fit used only within 6..100',
   assert.ok(pressureOpacity(150,'variable',.8).tau>pressureOpacity(150,'variable',.265).tau);
 });
 test('post-source controls have the same air inventory; H0 does not open its deep stock',()=>{
-  const world=createWorld(JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url))));
+  const world=createWorld(JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url))));
   const live=world.sample(world.epoch+POST_IMPULSE_V5_FIXTURE.day*DAY);
   assert.equal(live.geology.gas,0);assert.equal(live.geology.heat,0);
   at(live.temp,POST_IMPULSE_V5_FIXTURE.tempC,1e-10);

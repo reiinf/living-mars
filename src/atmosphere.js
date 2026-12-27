@@ -93,7 +93,7 @@ export function diagnoseAtmosphere(state,options){
 export function stepAtmosphere(old,{
   tempC,weather,volatiles,initialGasMbarEq,oxygenOxidationFraction=ATMOSPHERE_PARAMETERS.defaultOxidationFraction,
   oxygenBindingCapacityMbarEq=ATMOSPHERE_PARAMETERS.oxygenBindingCapacityMbarEq,
-  escapeFraction=ATMOSPHERE_PARAMETERS.escapeFraction
+  escapeFraction=ATMOSPHERE_PARAMETERS.escapeFraction,escapeOperator=null,compensateEscape=false,escapeCarry=null
 }){
   validate(old);
   const capacity=capacityOf({oxygenBindingCapacityMbarEq});
@@ -116,15 +116,37 @@ export function stepAtmosphere(old,{
   const oxygenUptake=Math.min(state.air.o2*oxygenOxidationFraction,Math.max(0,capacity-state.bound.o2),state.air.o2);
   flows.bound.o2=oxygenUptake;state.air.o2-=oxygenUptake;state.bound.o2+=oxygenUptake;
   const afterBoundO2=partial(state.air,'o2'),afterBoundCO2=partial(state.air,'co2');
-  // The simplified sink transfers each same dry component to a cumulative escape ledger.
+  // V5 keeps its original arithmetic. The optional newer operator returns only the
+  // resolved outgoing mass (not partial pressure, not products of photochemistry).
+  // It sees the air left after the unchanged source and O₂ mineral uptake.
+  const proposal=escapeOperator?.(Object.freeze({...state.air}));
+  if(escapeOperator&&(!proposal?.removed||Object.keys(proposal.removed).length!==KEYS.length||
+    KEYS.some(k=>!finite(proposal.removed[k])||proposal.removed[k]>state.air[k])))
+    throw Error('Некорректный перенос массы в космос');
+  // A tiny VI loss at O(100 mbar) can round to the same ulp on every step,
+  // biasing integrated escape. Carry that rounding error in both affected sums.
+  // This is numerical state, not a physical reservoir, power or extra flux.
+  const carry=compensateEscape?{air:{},escaped:{}}:null;
+  if(carry&&(!escapeOperator||escapeCarry&&['air','escaped'].some(r=>KEYS.some(k=>!Number.isFinite(escapeCarry[r]?.[k])))))
+    throw Error('Некорректная поправка округления утечки');
+  const transfer=(r,k,delta,empty=false)=>{
+    const a=state[r][k],res=escapeCarry?.[r]?.[k]??0;
+    if(empty){state[r][k]=0;carry[r][k]=0;return;}
+    if(delta===0){carry[r][k]=res;return;}
+    const y=delta-res,next=Math.max(0,a+y);
+    state[r][k]=next;carry[r][k]=next===0?0:(next-a)-y;
+  };
   for(const k of KEYS){
-    const q=state.air[k]*escapeFraction;
-    flows.escaped[k]=q;state.air[k]-=q;state.escaped[k]+=q;
+    const q=escapeOperator?proposal.removed[k]:state.air[k]*escapeFraction;
+    flows.escaped[k]=q;
+    if(carry){
+      transfer('air',k,-q,q===state.air[k]);transfer('escaped',k,q);
+    }else{state.air[k]-=q;state.escaped[k]+=q;}
   }
   validate(state);
   const diagnostics=diagnose(state,capacity);
-  return {state,diagnostics,flows,gasActivity,degassedMbarEq:sum(flows.degassed),escapedMbarEq:sum(flows.escaped),boundMbarEq:sum(flows.bound),
-    oxygenPartialChanges:{mixing:afterDegasO2-beforeO2,binding:afterBoundO2-afterDegasO2,escape:diagnostics.oxygenMbar-afterBoundO2},
+  return {state,diagnostics,flows,...(escapeOperator?{escapeDiagnosis:proposal.diagnostics}:{}),...(carry?{escapeCarry:carry}:{}),gasActivity,degassedMbarEq:sum(flows.degassed),escapedMbarEq:sum(flows.escaped),boundMbarEq:sum(flows.bound),
+    oxygenPartialChanges:{mixing:afterDegasO2-beforeO2,binding:afterBoundO2-afterDegasO2,escape:proposal?.diagnostics?.oxygenPartialDeltaMbar??(diagnostics.oxygenMbar-afterBoundO2)},
     carbonDioxidePartialChanges:{mixing:afterDegasCO2-beforeCO2,binding:afterBoundCO2-afterDegasCO2,escape:diagnostics.species.co2.partialMbar-afterBoundCO2}};
 }
 /** Fractional archive interpolation of MASS, never the derived mole fraction or p_i.

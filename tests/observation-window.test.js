@@ -5,7 +5,7 @@ import {DAY,createWorld} from '../src/world.js';
 import {createObservationClock,MAX_MODEL_AGE_MS} from '../src/observation-clock.js';
 import {createIntervalObserver,elapsedWindow,TRANSFERS} from '../src/observation-window.js';
 const json=name=>JSON.parse(fs.readFileSync(new URL('../data/'+name,import.meta.url)));
-const w=createWorld(json('world.json')),e=w.epoch,c=createObservationClock(e,json('observation-clock.json'));
+const w=createWorld(JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url)))),e=w.epoch,c=createObservationClock(e,json('observation-clock.json'));
 const make=(initialRate,changes=[])=>createObservationClock(e,{id:'test-clock',schema:1,initialRate,changes});
 const age=d=>e+d*DAY,rd=(read,d,cl=c)=>read(age(d),cl.firstUtc(age(d)));
 const eq=(a,b,tol=2e-10)=>assert(Math.abs(a-b)<tol,`${a} vs ${b}`);

@@ -18,9 +18,18 @@ export function journalForSnapshot(sample,epoch,throughMs){
  // A ledger exists only once this world actually reached its first detailed
  // chapter. This is a note about the *method*, not a physical event on Mars.
  const day=sample.atmosphere?.fromDay,when=epoch+day*DAY;
- if(Number.isInteger(day)&&day>=0&&when<=throughMs){
+ if(Number.isInteger(day)&&day>=0&&when<=throughMs&&!(day===0&&sample.atmosphere?.escapeMethod?.fromDay===0)){
   entries.push({key:'method-species-ledger',kind:'method',when,day,title:'Начался раздельный учёт газов',
    text:'С этого снимка запасы и потоки газов рассчитываются по отдельности. Это смена метода, а не внезапный приток газа.'});
+ }
+ // A future rule in world.json is not yet a physical event or an observed method.
+ const cut=sample.atmosphere?.escapeMethod?.fromDay,cutMs=epoch+cut*DAY;
+ if(cut===0&&day===0&&cutMs<=throughMs){
+  entries.push({key:'method-resolved-genesis',kind:'method',when:cutMs,day:0,title:'Единый расчёт с начала',
+   text:'Архив пересчитан с исходного снимка по модели VI: газовый и водный балансы открыты в начальном состоянии. Это редакция модели, не событие на планете. Состав задан сценарием, не измерен.'});
+ }else if(Number.isInteger(cut)&&cut>0&&cutMs<=throughMs){
+  entries.push({key:'method-selective-escape',kind:'method',when:cutMs,day:cut,title:'Уточнён расчёт ухода газов',
+   text:'Вместо общего процента для всей атмосферы учитывается часть каналов ухода отдельных газов. Давление, недра, связанные вещества и ранее ушедшие массы на границе не менялись.'});
  }
  // Real observations first at a shared timestamp (stable sort).
  return entries.sort((a,b)=>b.when-a.when);

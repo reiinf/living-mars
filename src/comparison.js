@@ -46,7 +46,7 @@ export function compareObservations(a,msA,b,msB,region=1,waterReplay=null){
  const gas=Object.entries(gasNames).map(([id,label])=>row(id,label,'мбар',gasReading(a,pa,id),gasReading(b,pb,id),{reason:gasReason}));
  const water=Object.entries({ice:'Лёд',liquid:'Жидкая H₂O',vapor:'Водяной пар',salt:'Суммарная соль',pressure:'Давление у поверхности'}).map(([id,label])=>row(id,label,id==='pressure'?'мбар':'кг/м²',waterReading(a,pa,i,id,ra),waterReading(b,pb,i,id,rb),{reason:ra||rb?replayReason:id==='pressure'?'До фазового учёта доступна только сценарная барометрическая оценка. Методы не смешиваются.':waterReason}));
  return {msA,msB,elapsedMs:msB-msA,region:i,core:core(a,b),gas,water,
-  airA:a.atmosphere?'учёт видов':pa?'начальная оценка':'неразделённая проба',airB:b.atmosphere?'учёт видов':pb?'начальная оценка':'неразделённая проба',
+  airA:a.atmosphere?.escapeMethod?'учёт видов · выборочная утечка':a.atmosphere?'учёт видов':pa?'начальная оценка':'неразделённая проба',airB:b.atmosphere?.escapeMethod?'учёт видов · выборочная утечка':b.atmosphere?'учёт видов':pb?'начальная оценка':'неразделённая проба',
   waterA:a.hydrology?'баланс':ra?'≈ ретроспективный расчёт':pa?'исходное допущение':'данных о массах нет',waterB:b.hydrology?'баланс':rb?'≈ ретроспективный расчёт':pb?'исходное допущение':'данных о массах нет'};
 }
 
@@ -105,7 +105,9 @@ export function installComparison({world,waterReplay=null,getSelected,seek,now=(
   for(const key of ['a','b'])setTime('compare-'+key+'-time',frames[key].ms,epoch,toUtc);
   const modelSpan=frames.b.ms-frames.a.ms,utcSpan=toUtc(frames.b.ms)-toUtc(frames.a.ms);
   $('compare-span').textContent=elapsedText(modelSpan)+(modelSpan===0?'':(' · по часам модели; между наблюдениями UTC: '+elapsedText(utcSpan).split(' · ')[0]));
-  $('compare-air-method').textContent='A: '+data.airA+' · B: '+data.airB;
+  const [a,b]=[frames.a.s.atmosphere,frames.b.s.atmosphere];
+  $('compare-air-method').textContent='A: '+data.airA+' · B: '+data.airB+
+   (a&&b&&Boolean(a.escapeMethod)!==Boolean(b.escapeMethod)?'. Правило ухода различается, но единицы и учёт запасов те же: давления сопоставимы.':'');
   $('compare-water-method').textContent='A: '+data.waterA+' · B: '+data.waterB;
   tableRows('compare-table',data.core);tableRows('compare-gases',data.gas);tableRows('compare-water',data.water);
   $('compare-wet-note').hidden=!data.core.some(x=>['wet','life'].includes(x.id)&&x.status==='incomparable');

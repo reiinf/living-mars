@@ -120,7 +120,7 @@ test('reject inconsistent supplied chemistry, excess atmospheric pressure, impos
 });
 
 test('public world uses one selected moment and preserves pre-V archives',()=>{
- const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+ const spec=JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
  const from=spec.chapters.find(c=>c.engine==='climate-v5').fromDay,w=createWorld(spec);
  assert.equal(w.sample(w.epoch+from*DAY-1).geochemistry,undefined);
  const frames=[from,from+.5,from+1.25,44.1,100.9,250.7,1000,36525];

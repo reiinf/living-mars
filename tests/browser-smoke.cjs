@@ -20,6 +20,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
 const server=http.createServer((req,res)=>{const u=(req.url||'').split('?')[0];let file=u.startsWith('/living-mars/')?u.slice(13):null;if(file==='')file='index.html';if(!files.has(file)){res.writeHead(404).end();return;}
 // These legacy UI fixtures replay the originally published 1× UTC mapping.
 // The production policy (unmodified) is exercised by clock-browser.cjs.
+if(file==='data/world.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(fs.readFileSync(path.join(__dirname,'pre-energy-world.json')));return;}
 if(file==='data/observation-clock.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({schema:1,id:'legacy-test-1x',initialRate:1,changes:[]}));return;}
 res.writeHead(200,{'Content-Type':types[path.extname(file)]+'','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)));});
 // Immersive mode intentionally hides the old controls. Existing regression

@@ -36,11 +36,11 @@ const run=async()=>{
     assert.equal(r.day,'ДЕНЬ '+String(snapshot.day+1).padStart(2,'0'));assert(Math.abs(asN(r.pressure)-snapshot.pressure)<.00051);
     assert.equal(r.overflow,false);assert.equal(r.mode,'СЕЙЧАС');passed++;return r;
    }
-   assert.match(await page.locator('#world-clock-rate').innerText(),/×30/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 31');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
+   assert.match(await page.locator('#world-clock-rate').innerText(),/×30/);assert.match(await page.locator('#history-revision').innerText(),/Архив пересчитан с начала/);assert.match(await page.locator('#air-note').innerText(),/не измерениям/);assert.match(await page.locator('#air-flow-table').textContent(),/не рассчитан/);await live(e);assert.match(await page.locator('#rule-tag').innerText(),/Модель VI · с начала/);assert.equal((await state()).water,'balance');assert.deepEqual((await state()).keys,['genesis','method-resolved-genesis']);assert.match(await page.locator('#air-reserve-note').textContent(),/от исходного снимка/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 31');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
    await page.locator('#globe').scrollIntoViewIfNeeded();
    await page.waitForFunction(m=>Number(document.querySelector('#globe').dataset.solarInstant)===m,c.modelAtUtc(now));
-   r=await live(cut-1);await page.locator('#compare-shortcut').click();await page.locator('#compare-a-capture').click();assert.equal(r.water,'reconstruction');assert(!r.keys.includes('pressure7'));assert(!/начальная оценка состава от/.test(r.air));
-   r=await live(cut);assert.equal(r.water,'balance');assert(r.keys.includes('pressure7'));assert(r.keys.includes('method-species-ledger'));
+   r=await live(cut-1);await page.locator('#compare-shortcut').click();await page.locator('#compare-a-capture').click();assert.equal(r.water,'balance');assert(!r.keys.includes('pressure7'));assert(!/начальная оценка состава от/.test(r.air));
+   r=await live(cut);assert.equal(r.water,'balance');assert(r.keys.includes('pressure7'));assert(r.keys.includes('method-resolved-genesis'));assert(!r.keys.includes('method-species-ledger'));
    await page.locator('[data-journal-key="pressure7"].journal-jump').click();r=await state();
    assert.equal(r.ms,e+DAY);assert.equal(r.utc,cut);assert.equal(r.mode,'АРХИВ');
    await page.locator('#compare-b-capture').click();assert.match(await page.locator('#compare-span').innerText(),/UTC: B позже A на 1 мс/);passed++;

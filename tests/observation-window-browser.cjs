@@ -40,9 +40,9 @@ async function run(){
   v=await get();assert(v.open&&v.inside);assert.equal(v.m,v.main);assert.equal(v.a,v.m-30*DAY);assert.equal(v.endUtc,now);assert.equal(v.startUtc,now-DAY);
   await click('origin');v=await get();assert(v.empty);assert.equal(v.m,e);assert.doesNotMatch(v.head,/кислород/);passed++;
   await day(1);v=await get();assert.equal(v.m,e+DAY);assert.equal(v.endUtc,c.firstUtc(e+DAY));
-  assert.match(v.water,/Нет двух сопоставимых/);assert.match(v.gases,/ещё нет двух/);passed++;
+  assert.doesNotMatch(v.water,/Нет двух сопоставимых/);assert.doesNotMatch(v.gases,/ещё нет двух/);assert.match(v.flows,/шагов: 1/);assert.match(await page.locator('#interval-air-bal').innerText(),/только по учтённым/);assert.doesNotMatch(await page.locator('#interval-air-bal').innerText(),/по прежнему правилу/);passed++;
   await click('compare-shortcut');await click('compare-a-capture');assert.equal(Number(await page.locator('#compare-a-time').getAttribute('data-ms')),e+DAY);
-  await day(2);v=await get();assert.equal(v.a,e);assert.match(v.gases,/С начала раздельного учёта/);assert.match(v.flows,/шагов: 1/);assert(v.inside);passed++;
+  await day(2);v=await get();assert.equal(v.a,e);assert.doesNotMatch(v.gases,/ещё нет двух/);assert.match(v.flows,/шагов: 2/);assert(v.inside);passed++;
   await day(72);await page.locator('#interval-site').selectOption('0');v=await get();assert.match(v.range,/день 72/);assert.match(v.flows,/шагов: 30/);
   const x=v.range;await page.locator('#interval-site').selectOption('2');assert.notEqual((await get()).range,x);
   await page.locator('#interval-site').selectOption('1');passed++;
@@ -58,7 +58,7 @@ async function run(){
   const timings=await page.evaluate(()=>{const inDay=document.querySelector('#archive-day'),sample=[];for(const d of [5,99,211,593,999,73,340,780,998,4,91,1000]){const before=performance.now();inDay.value=d;inDay.dispatchEvent(new Event('change',{bubbles:true}));sample.push(performance.now()-before);}return sample;});
   assert(Math.max(...timings)<2000,JSON.stringify(timings));assert.equal((await get()).m,e+999*DAY);passed++;
   await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},e+1200000);
-  v=await get();assert.match(v.water,/Нет двух сопоставимых/);assert(!v.empty);assert.equal(v.m,e+30*1200000);
+  v=await get();assert.doesNotMatch(v.water,/Нет двух сопоставимых/);assert(!v.empty);assert.equal(v.m,e+30*1200000);
   await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();},e);
   v=await get();assert(v.empty&&v.inside);assert.doesNotMatch(v.info,/появилась жидкость/);passed++;
   if(process.env.MARS_OBSERVATION_SHOTS){await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#archive-now').click();},c.firstUtc(e+72*DAY));await panel.scrollIntoViewIfNeeded();

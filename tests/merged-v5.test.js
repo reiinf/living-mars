@@ -4,7 +4,8 @@ import {readFileSync as fs} from 'node:fs';
 import {DAY,SITES,createWorld} from '../src/world.js';
 import {HYDROLOGY_SITES} from '../src/hydrology.js';
 import {ATMOSPHERE_SPECIES,openAtmosphere} from '../src/atmosphere.js';
-const live=JSON.parse(fs(new URL('../data/world.json',import.meta.url)));
+// Freeze the originally published V5 experiment, including its obsolete gas-empty forecast.
+const live=JSON.parse(fs(new URL('./pre-energy-world.json',import.meta.url)));
 const prior=JSON.parse(fs(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const at=(w,t)=>w.sample(w.epoch+t*DAY);
 const close=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`balance ${a} != ${b}`);

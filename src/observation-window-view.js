@@ -40,7 +40,12 @@ export function installInterval(world,clock){
   let why=r.early?'В раннем учёте газ из недр дал '+number(r.early.gasAdded,true)+' мбар; уход и связывание отдельно не считались. ':'';
   if(r.gas){
    const a=r.gas,from=a.from>r.start?'С начала раздельного учёта ('+day(a.from,world.epoch)+')':'За интервал';
-   why+=from+': из недр '+number(a.supplied)+'; в космос '+number(a.escaped)+'; в грунт '+number(a.bound)+' мбар-экв. Для O₂: в грунт '+number(a.oxygenBound)+', в космос '+number(a.oxygenEscaped)+' мбар-экв.; его парциальное давление зависит также от смеси газов.';
+   why+=from+': из недр '+number(a.supplied)+'; в космос '+number(a.escaped)+'; в грунт '+number(a.bound)+' мбар-экв. ';
+   const parts=a.escapeParts;
+   if(parts){
+    why+=(parts.uniform.modelMs?'Уход по прежнему общему правилу: '+number(parts.uniform.escaped)+'; по новому выборочному: '+number(parts.selective.escaped)+' мбар-экв. Это части одного интервала, не две оценки одного шага. ':'Уход только по учтённым каналам: '+number(parts.selective.escaped)+' мбар-экв. ')+
+     'Для O₂: в грунт '+number(a.oxygenBound)+' мбар-экв.; '+(parts.uniform.modelMs?'в космос по прежнему правилу '+number(parts.uniform.oxygen)+' мбар-экв.; ':'')+'в новом правиле прямой уход O₂ не рассчитан. Уход горячих O и C не вычитается из запасов.';
+   }else why+='Для O₂: в грунт '+number(a.oxygenBound)+', в космос '+number(a.oxygenEscaped)+' мбар-экв.; его парциальное давление зависит также от смеси газов.';
    put('interval-gases',from+', изменение парциальных давлений (мбар): '+Object.entries(gasNames).map(([k])=>named(gasNames,k,a.partial[k],true)).join(' · ')+'.');
   }else put('interval-gases','Изменения отдельных газов, кроме pO₂: —. Для этой пары снимков ещё нет двух раздельных измерений состава модели.');
   put('interval-air-bal',why);renderWater(r);

@@ -5,7 +5,7 @@ import {scenarioPreview,ESTIMATE_AVAILABLE_FROM} from '../src/laboratory.js';
 import {createWorld,DAY,SITES} from '../src/world.js';
 import {diagnoseAtmosphere,openAtmosphere} from '../src/atmosphere.js';
 import {HYDROLOGY_SITES} from '../src/hydrology.js';
-const worldSpec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const worldSpec=JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const near=(actual,expected)=>assert(Math.abs(actual-expected)<1e-10,`${actual} != ${expected}`);
 test('opening-day estimate availability follows the introduction timestamp, not live/archive mode',()=>{
  const world=createWorld(worldSpec),boundary=Date.parse('2026-12-26T04:42:17.000Z');

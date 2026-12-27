@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {DAY,createWorld} from '../src/world.js';
 import {ESTIMATE_AVAILABLE_FROM} from '../src/laboratory.js';
 import {compareObservations,compareInstant,compareNumber} from '../src/comparison.js';
-const w=createWorld(JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url))));
+const w=createWorld(JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url))));
 const compare=(a,b,i)=>compareObservations(w.sample(a),a,w.sample(b),b,i);
 const intro=ESTIMATE_AVAILABLE_FROM,v5=w.epoch+DAY;
 const field=(rows,id)=>rows.find(x=>x.id===id);

@@ -1,9 +1,9 @@
 // One public world; no per-visitor state and no server ticks. Read README before extending.
 import {atmosphere,localStep,oxygenAt,mean} from './climate.js';
 import {volcanicAtmosphere,volcanicLocalStep,spendGeology} from './geology.js';
-import {localWaterStep,observeWater,LIQUID_REPORT_FLOOR} from './hydroclimate.js';
+import {openingColumn,localWaterStep,observeWater,LIQUID_REPORT_FLOOR} from './hydroclimate.js';
 import {resolvedAirStep} from './airclimate.js';
-import {observeAtmosphere} from './atmosphere.js';
+import {openAtmosphere,observeAtmosphere} from './atmosphere.js';
 import {diagnoseGeochemistry} from './geochemistry.js';
 import {solarAt} from './solar.js';
 export const DAY = 86_400_000;
@@ -27,22 +27,34 @@ function check(w) {
   if(w?.schema!==1 || typeof w.worldId!=='string' || !Number.isInteger(w.seed) || !Number.isFinite(Date.parse(w.epoch)) ||
     !w.epoch.endsWith('Z') || !Number.isFinite(w.genesis?.temperatureC) || !Number.isFinite(w.genesis.pressureMbar) || w.genesis.pressureMbar<=0 ||
     !Array.isArray(w.chapters) || w.chapters[0]?.fromDay!==0) throw Error('Некорректная запись мира');
-  const engines=['climate-v1','climate-v2','climate-v3','climate-v4','climate-v5'];
-  let last=-1, revision=0; const ids=new Set();
+  if(w.historyRevision!==undefined&&(w.historyRevision!=='resolved-genesis-v1'||w.chapters[0]?.engine!=='climate-v6'))throw Error('Некорректная редакция архива');
+  const engines=['climate-v1','climate-v2','climate-v3','climate-v4','climate-v5','climate-v6'];
+  let last=-1, revision=0,previous=null; const ids=new Set();
   if(w.geology&&![w.geology.gasMbarEq,w.geology.heatDegreeEq].every(x=>Number.isFinite(x)&&x>=0))throw Error('Некорректный запас недр');
-  for(const c of w.chapters){const v=engines.indexOf(c.engine);if(!c.id||ids.has(c.id)||v<revision||(v>=2&&!w.geology)||!Number.isInteger(c.fromDay)||c.fromDay<=last ||
-    ![c.heat,c.volatiles].every(k=>Number.isFinite(k)&&k>=0&&k<=3))throw Error('Некорректная глава');ids.add(c.id);last=c.fromDay;revision=v;}
+  for(const c of w.chapters){
+    const v=engines.indexOf(c.engine);
+    // VI either starts from genesis or makes a forward-only V5 handoff with the same sources.
+    const unsafeHandoff=v===5&&previous&&(previous.engine!=='climate-v5'||c.heat!==previous.heat||c.volatiles!==previous.volatiles);
+    if(!c.id||ids.has(c.id)||v<revision||unsafeHandoff||(v>=2&&!w.geology)||!Number.isInteger(c.fromDay)||c.fromDay<=last ||
+    ![c.heat,c.volatiles].every(k=>Number.isFinite(k)&&k>=0&&k<=3))throw Error('Некорректная глава');ids.add(c.id);last=c.fromDay;revision=v;previous=c;}
 }
 export function createWorld(spec){
   check(spec);
   const w=JSON.parse(JSON.stringify(spec)), epoch=Date.parse(w.epoch);
   const start={day:0,temp:w.genesis.temperatureC,pressure:w.genesis.pressureMbar,oxygenMbar:w.genesis.pressureMbar*.0013,sites:SITES.map(()=>({water:0,life:0,complexity:0,settled:false})),stage:0};
   if(w.geology)start.geology={gas:w.geology.gasMbarEq,heat:w.geology.heatDegreeEq};
+  // Opening stocks of the recalculated canonical world are assigned exactly once.
+  // The original scalar genesis, scenario ice, salt and geological budgets are unchanged.
+  // In legacy worlds with a later ledger the old migration path remains untouched.
+  if(w.chapters[0].engine==='climate-v6'){
+    start.gasState=openAtmosphere(start.pressure,start.oxygenMbar,start.geology.gas);
+    start.sites=start.sites.map((s,i)=>({...s,column:openingColumn(s,SITES[i],0,start.temp)}));
+  }
   const frames=[start],notes=[GENESIS_ENTRY],seen=new Set(['genesis']);
   function record(day,key,title,text){if(!seen.has(key)){notes.push({day,key,title,text});seen.add(key);}}
   const chapter=day=>w.chapters.filter(c=>c.fromDay<=day).at(-1);
   const dailyWeather=d=>.88+.16*noise(w.seed,d,4)+.04*Math.sin(d*.27);
-  const isResolved=c=>c.engine==='climate-v5',isWater=c=>c.engine==='climate-v4'||isResolved(c),isDeep=c=>c.engine==='climate-v3'||isWater(c);
+  const isResolved=c=>c.engine==='climate-v5'||c.engine==='climate-v6',isWater=c=>c.engine==='climate-v4'||isResolved(c),isDeep=c=>c.engine==='climate-v3'||isWater(c);
   const waterFrom=w.chapters.find(isWater)?.fromDay,atmosphereFrom=w.chapters.find(isResolved)?.fromDay;
   const airStep=(s,c,weather)=>isResolved(c)?resolvedAirStep(s,c,weather,w.geology):isDeep(c)?volcanicAtmosphere(s,c,weather,w.geology):atmosphere(s,c,weather);
   const habitat=(c,s,i,temp,pressure,meanMolarMass)=>isWater(c)?
@@ -73,7 +85,7 @@ export function createWorld(spec){
       if(s.geology.gas>0&&geology.gas===0)record(d,'deep-gas-empty','Дегазация прекратилась','Доступный запас глубинных газов израсходован. Атмосфера продолжает терять газ.');
     }
     const stage=stageOf(sites);
-    return {day:d,temp,pressure,oxygenMbar,sites,stage:isDeep(c)?stage:Math.max(s.stage,stage),...(geology?{geology}:{}),...(air.gasState?{gasState:air.gasState}:{})};
+    return {day:d,temp,pressure,oxygenMbar,sites,stage:isDeep(c)?stage:Math.max(s.stage,stage),...(geology?{geology}:{}),...(air.gasState?{gasState:air.gasState}:{}),...(air.escapeCarry?{escapeCarry:air.escapeCarry}:{})};
   }
   function explain(a,b,f){
     const c=chapter(a.day),weather=dailyWeather(a.day+1),air=airStep(a,c,weather);
@@ -96,7 +108,8 @@ export function createWorld(spec){
       ...(isDeep(c)?{pressureEscape:air.escape,oxygenEscape:air.oxygenEscape,gasActivity:air.gasActivity,heatActivity:air.heatActivity}:{}),
       ...(resolved?{oxygenMixingDelta:air.oxygenMixingDelta,greenhouseCO2Mbar:air.greenhouseCO2Mbar,
         greenhouseReferenceCO2Mbar:air.greenhouseReferenceCO2Mbar}:{})};
-    const atmosphere=resolved?{fromDay:atmosphereFrom,...resolved,flows:air.gasFlows}:null;
+    const atmosphere=resolved?{fromDay:atmosphereFrom,...resolved,flows:air.gasFlows,
+      ...(c.engine==='climate-v6'?{escapeMethod:{id:air.escapeDiagnosis.method,fromDay:c.fromDay,diagnostics:air.escapeDiagnosis}}:{})}:null;
     const geochemistry=resolved?{sites:waters.map((column,i)=>diagnoseGeochemistry({
       siteId:SITES[i].id,column,atmospherePressureMbar:observedPressure,
       atmosphericPartialsMbar:Object.fromEntries(Object.entries(resolved.diagnostics.species).map(([id,v])=>[id,v.partialMbar])),

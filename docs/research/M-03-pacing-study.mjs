@@ -173,7 +173,7 @@ function checkClock(w,policy,base,iso,rate){
 
 export function study(iso=DEFAULT_JOIN){
   // Frozen observational baseline of M-03, unaffected by the later clock-3 decision.
-  const spec=read('../../data/world.json'),policy={schema:1,id:'mars-01/clock-2',initialRate:7,changes:[]};
+  const spec=read('../../tests/pre-energy-world.json'),policy={schema:1,id:'mars-01/clock-2',initialRate:7,changes:[]};
   assert.ok(Number.isFinite(Date.parse(iso))&&new Date(Date.parse(iso)).toISOString()===iso,'supply exact ISO UTC');
   const trace=extract(spec),{w,first}=trace,base=createObservationClock(w.epoch,policy),ageAt=t=>(base.modelAtUtc(Date.parse(t))-w.epoch)/DAY;
   const anchorAge=ageAt(iso);

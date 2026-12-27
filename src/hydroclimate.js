@@ -19,7 +19,7 @@ export function nearSurfacePressure(pMbar,meanTemperatureC,altitudeM,meanMolarMa
   return pMbar*Math.exp(-G_MARS*altitudeM/(R*tk));
 }
 const localT=(t,geo,day)=>t+geo.warmth+3*Math.sin(day*.14+geo.lat*.024);
-function openingColumn(old,geo,day,meanTemperatureC){
+export function openingColumn(old,geo,day,meanTemperatureC){
   if(old.column)return old.column;
   // Canonical boundary: dry and lifeless. A non-dry historical scenario
   // needs an explicit mass migration; never infer kg/m² from an area fraction.

@@ -8,7 +8,7 @@ import {createKnownJournal} from '../src/journal-navigation.js';
 import {solarAt,SOL_MS} from '../src/solar.js';
 import {ESTIMATE_AVAILABLE_FROM,scenarioPreview} from '../src/laboratory.js';
 const load=f=>JSON.parse(readFileSync(new URL('../data/'+f,import.meta.url)));
-const spec=load('world.json'),published=load('observation-clock.json'),w=createWorld(spec),epoch=w.epoch,c=createObservationClock(epoch,published);
+const spec=JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url))),published=load('observation-clock.json'),w=createWorld(spec),epoch=w.epoch,c=createObservationClock(epoch,published);
 const policy=(rate,changes=[])=>({schema:1,id:'test',initialRate:rate,changes});
 test('published world clock: shared 30× since original UTC, no second world epoch',()=>{
  assert.equal(published.id,'mars-01/clock-3');assert.deepEqual(published.changes,[]);assert.equal(published.initialRate,30);assert.equal(c.modelAtUtc(epoch),epoch);
@@ -36,7 +36,7 @@ test('same canonical model sample after rewinds; wet and life are never invented
  const early=w.sample(c.modelAtUtc(epoch+.01*DAY));assert.equal(early.day,0);assert(early.notes.every(x=>x.day===0));
 });
 test('calendar, publication cutoff and the model use three different things; solar clock is model elapsed',()=>{
- const early=w.sample(epoch+.7*DAY);assert(early.daily.engine==='climate-v1');
+ const early=createWorld(JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url)))).sample(epoch+.7*DAY);assert(early.daily.engine==='climate-v1');
  assert.equal(scenarioPreview(early,{ms:epoch+.7*DAY,utcMs:c.asOfUtc(epoch+.7*DAY)}),null);
  assert.equal(scenarioPreview(early,{ms:epoch+.7*DAY,utcMs:ESTIMATE_AVAILABLE_FROM-1}),null);
  assert(scenarioPreview(early,{ms:epoch+.7*DAY,utcMs:ESTIMATE_AVAILABLE_FROM})); // identity-clock publication contract

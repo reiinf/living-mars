@@ -52,6 +52,11 @@ export function createIntervalObserver(world,clock){
   const heat={source:0,greenhouse:0,relaxation:0},columns=SITES.map(site=>({site:site.id,
    phases:keys(PHASES,()=>({start:null,end:null,min:null,max:null,maxAt:null})),flows:keys(TRANSFERS,()=>0)}));
   let fullSteps=0,legacyMs=0,legacyGas=0;
+  // Each partial step follows the same linear MASS interpolation as the archive.
+  // Summing outgoing transfers also resolves VI flux below the precision of
+  // subtraction of two large, nearly equal cumulative escape ledgers.
+  const part=()=>({modelMs:0,escaped:0,oxygen:0});
+  const escapeParts={uniform:part(),selective:part()};
   function accept(t,s){
    if(previous){
     const {at,state}=previous,q=(t-at)/DAY,d=state.daily;
@@ -59,6 +64,11 @@ export function createIntervalObserver(world,clock){
     // These are the terms of that interpolation, not new subdaily events.
     heat.source+=q*d.heat;heat.greenhouse+=q*d.greenhouse;heat.relaxation+=q*d.cooling;
     if(!state.atmosphere){legacyMs+=t-at;legacyGas+=q*d.volatiles;}
+    else{
+     const p=state.atmosphere.escapeMethod?escapeParts.selective:escapeParts.uniform;
+     p.modelMs+=t-at;p.escaped+=q*GASES.reduce((n,k)=>n+state.atmosphere.flows.escaped[k],0);
+     p.oxygen+=q*state.atmosphere.flows.escaped.o2;
+    }
     // Gross opposing transfers aren't inferable inside a partial day. Include a
     // ledger ONLY if its opening and closing are both inside the passed window.
     if(state.hydrology&&q===1&&(at-e)%DAY===0){
@@ -91,6 +101,10 @@ export function createIntervalObserver(world,clock){
    report.gas={from:firstAir.at,partial:keys(GASES,k=>diff(x.species[k]?.partialMbar,y.species[k]?.partialMbar)),
     supplied:x.totals.deep-y.totals.deep,bound:y.totals.bound-x.totals.bound,escaped:y.totals.escaped-x.totals.escaped,
     oxygenBound:diff(old.bound.o2,next.bound.o2),oxygenEscaped:diff(old.escaped.o2,next.escaped.o2)};
+   if(escapeParts.selective.modelMs){
+    report.gas.escapeParts=escapeParts;report.gas.escaped=escapeParts.uniform.escaped+escapeParts.selective.escaped;
+    report.gas.oxygenEscaped=escapeParts.uniform.oxygen+escapeParts.selective.oxygen;
+   }
   }else report.gas=null;
   report.water=firstWater!==null&&firstWater<end?{from:firstWater,columns,fullSteps}:null;
   return report;

@@ -21,7 +21,7 @@ test('S/4 and albedo partition at the top; no double division of an annual globa
   near(solarAtDistanceRatio(.5),solarAtDistanceRatio(1)*4);
 });
 test('read-only diagnostics use the selected instant, retain legacy attribution and never claim a physical heat stock',()=>{
-  const world = createWorld(read('../data/world.json'));
+  const world = createWorld(read('./pre-energy-world.json'));
   for(const days of [0,.26,.92,1,1.1,70,369]){
     const time=world.epoch+days*DAY, s=world.sample(time), before=structuredClone(s);
     freezeDeep(s);

@@ -675,7 +675,7 @@ function installTimeline(){
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const spec=await r.json();world=createWorld(spec);const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ const spec=await r.json();world=createWorld(spec);$('history-revision').hidden=spec.historyRevision!=='resolved-genesis-v1';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
  installTimeline();installHydrology();installPolarLab();intervalUI=installInterval(world,observationClock);const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;

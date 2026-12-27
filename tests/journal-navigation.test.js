@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createWorld,DAY} from '../src/world.js';
 import {journalForSnapshot,createKnownJournal,journalPositions} from '../src/journal-navigation.js';
-const spec=JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const world=createWorld(spec),epoch=world.epoch,cut=epoch+DAY;
 const entries=ms=>journalForSnapshot(world.sample(ms),epoch,ms);
 test('The pressure threshold is a closing-step observation, never backdated to the interpolated crossing',()=>{

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createWorld,DAY} from '../src/world.js';
 import {createObservationClock} from '../src/observation-clock.js';
 const at=f=>JSON.parse(readFileSync(new URL('../data/'+f,import.meta.url)));
-const w=createWorld(at('world.json')),base=at('observation-clock.json'),epoch=w.epoch;
+const w=createWorld(JSON.parse(readFileSync(new URL('../tests/pre-energy-world.json',import.meta.url)))),base=at('observation-clock.json'),epoch=w.epoch;
 const utc=d=>new Date(d).toISOString();
 const rows=[];
 for(const rate of [1,3,7,10,20,30,50]){

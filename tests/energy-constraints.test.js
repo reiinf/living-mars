@@ -83,7 +83,7 @@ test('audit all six latent pathways, independently from net lumped heat and sour
  assert(wrong.closureJm2<0&&wrong.latentClosureJm2<0,'report lies detected, not forced closed');
 });
 test('real archived local hydrology accounting: before/after I-V activation, fractional frame; no future stocks or energy feedback',()=>{
- const w=createWorld(read('../data/world.json'));
+ const w=createWorld(read('./pre-energy-world.json'));
  for(const day of [0,.5,1-1/DAY]) assert.equal(energyConstraintsDiagnostic(w.sample(w.epoch+DAY*day)).hydrology,null);
  let melting=false,freezing=false,sublimation=false;
  for(const day of [1,1.25,1.9,8,33,43,43.25,43.99,60,95,160,230,365,1000,1500]){

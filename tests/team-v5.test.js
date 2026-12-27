@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import {createWorld,DAY,SITES} from '../src/world.js';
 import {ATMOSPHERE_SPECIES,ATMOSPHERE_PARAMETERS} from '../src/atmosphere.js';
 import {solarAt} from '../src/solar.js';
-const source=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const source=JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const archived=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const current={...source,chapters:source.chapters.slice(0,2)};
+const unified=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
 const keys=Object.keys(ATMOSPHERE_SPECIES),reservoirs=['air','deep','bound','escaped'];
 const sum=xs=>xs.reduce((a,b)=>a+b,0),total=(r)=>sum(Object.values(r));
 const near=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`expected ${a} ≈ ${b} ±${tol}`);
@@ -17,11 +18,11 @@ const speciesMass=(s,k)=>sum(reservoirs.map(r=>s.atmosphere.state[r][k]));
 
 // Test both rollout schedules. The latter is a frozen previous-version forecast, NOT
 // historical observations the public timeline is allowed to expose before they occur.
-for(const [spec,startDay,name] of [[current,1,'unified day1'],[archived,4,'frozen staggered']]){
+for(const [spec,startDay,name] of [[current,1,'frozen day1'],[archived,4,'frozen staggered'],[unified,0,'canonical VI genesis']]){
 test(name+': dry atmospheric mass, mole fractions and pressure stay mutually consistent, including archive fractions',()=>{
  const w=createWorld(spec),start=at(w,startDay),chronological=createWorld(spec),baseline=keys.map(k=>speciesMass(start,k));
  assert.equal(start.atmosphere.fromDay,startDay);
- assert.equal(start.hydrology.fromDay,startDay===1?1:3);
+ assert.equal(start.hydrology.fromDay,startDay===4?3:startDay);
  const order=[36525,startDay,startDay+.01,5000.24,14.125,7.99,365.5,105.3,startDay,6000,36525];
  const byDay=new Map([...new Set(order)].sort((a,b)=>a-b).map(d=>[d,at(chronological,d)]));
  for(const day of order){const s=at(w,day),a=s.atmosphere,d=a.diagnostics;

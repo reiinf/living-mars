@@ -9,7 +9,7 @@ import {causeView} from '../src/causes.js';
 import {waterBases,startingGates} from '../src/water-basis.js';
 import {SITES} from '../src/world.js';
 import {initialHydrology} from '../src/hydrology.js';
-const spec=JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const V=Date.parse(spec.epoch)+DAY,bases=waterBases(spec);
 // Deliberately tiny DOM double. Does not interpret CSS or pretend to be a browser.
 class Node {

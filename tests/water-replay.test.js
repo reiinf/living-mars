@@ -6,7 +6,7 @@ import {HYDROLOGY_SITES} from '../src/hydrology.js';
 import {createWaterReplay} from '../src/water-replay.js';
 import {compareObservations} from '../src/comparison.js';
 import {ESTIMATE_AVAILABLE_FROM as E,scenarioPreview} from '../src/laboratory.js';
-const spec=JSON.parse(readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const w=createWorld(spec),epoch=w.epoch,V=epoch+DAY,replay=createWaterReplay(w,spec);
 // Independent checked first-day endpoints; masses in kg/m²; energies in MJ/m².
 const expected=[

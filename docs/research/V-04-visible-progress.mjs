@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createWorld,DAY,SITES} from '../../src/world.js';
 import {LIQUID_REPORT_FLOOR} from '../../src/hydroclimate.js';
 
-const file = new URL('../../data/world.json', import.meta.url);
+const file = new URL('../../tests/pre-energy-world.json', import.meta.url);
 const endAge=1825; // finite design audit; absence after/before this window is not proven
 const round=(x,places=5)=>+x.toFixed(places);
 const thresholds={

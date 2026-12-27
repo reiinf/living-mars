@@ -84,22 +84,22 @@ export function renderAtmosphere(s,v){
    partial:id==='o2'?s.oxygenMbar:item?.partialMbar,share:id==='o2'?s.oxygenPct:item?100*item.moleFraction:undefined,estimate:Boolean(preview&&id!=='o2')};
  });
  mix(rows.filter(r=>Number.isFinite(r.share)));table('air-composition',['Газ','мбар','Молярная доля'],rows.map(r=>({...r,cells:[(r.estimate?'≈':'')+num(r.partial),(r.estimate?'≈':'')+pct(r.share)]})),'gas');
- put('air-note',a?'Пять газов учитываются раздельно. Следовые газы отдельно не определены. Средняя молярная масса смеси: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':preview?'O₂ и общее давление взяты из снимка. Знаком ≈ отмечена начальная оценка состава от 26.12, 04:42 UTC; отдельных потоков этих газов ещё нет.':'Известны только O₂ и суммарный остаток. Прочерк означает, что для этого газа нет отдельной оценки, а не что его не было.');
+ put('air-note',a?(atm.fromDay===0?'Состав задан моделью от начала, по референсным соотношениям газов, а не измерениям этой планеты. ':'')+'Пять газов учитываются раздельно. Следовые газы отдельно не определены. Средняя молярная масса смеси: '+unit(atm.diagnostics.meanMolarMass,'г/моль')+'.':preview?'O₂ и общее давление взяты из снимка. Знаком ≈ отмечена начальная оценка состава от 26.12, 04:42 UTC; отдельных потоков этих газов ещё нет.':'Известны только O₂ и суммарный остаток. Прочерк означает, что для этого газа нет отдельной оценки, а не что его не было.');
  put('air-o2-partial',num(s.oxygenMbar));put('air-o2-percent',num(s.oxygenPct));
  put('air-o2-delta',signed(d.oxygenMbar)+' мбар/сут');put('air-o2-percent-delta',signed(d.oxygenPct)+' п.п./сут · '+signed(d.oxygenPct*10000)+' ppm/сут');
  put('air-oxygen-reason',reasonForOxygen(d)+(a?' На него влияет и состав смеси.':''));
- const legacy=d.engine==='climate-v1',escape=d.pressureEscape;
+ const legacy=d.engine==='climate-v1',escape=d.pressureEscape,selective=Boolean(atm?.escapeMethod);
  budget([['Выход из недр',a?sum(atm.flows.degassed):d.volatiles],
   ['Связывание грунтом',a?-sum(atm.flows.bound):legacy?undefined:-(d.pressureLoss-(escape??0))],
-  ['Уход в космос',a?-sum(atm.flows.escaped):Number.isFinite(escape)?-escape:undefined]]);
+  [selective?'Уход в космос (учтённая часть)':'Уход в космос',a?-sum(atm.flows.escaped):Number.isFinite(escape)?-escape:undefined]]);
  put('air-net',signed(d.pressure)+' мбар/сут');
  put('air-ledger-note','За полные сутки. Прочерк: потери не считали отдельно, а не измерили ноль. Мбар-экв. массы не равен парциальному давлению газа.');
  const totals=atm?.diagnostics?.totals,stock=x=>Number.isFinite(x)?unit(x,'мбар-экв.'):'—';
  dl('air-reservoirs',[['Остаток в недрах',stock(s.geology?.gas??totals?.deep)],['Связано в грунте',stock(totals?.bound)],['Ушло в космос',stock(totals?.escaped)],['Остаток способности связывать O₂',stock(atm?.diagnostics?.oxygenBindingRemainingMbarEq)]]);
- put('air-reserve-note',a?'Накопленные связывание и утечка отсчитываются с открытия их раздельного баланса, не с рождения планеты.':'Остаток в недрах восстановлен по начальному запасу и прошедшей дегазации. Накопленные потери этой главой не записаны.');
+ put('air-reserve-note',a?(atm.fromDay===0?'Накопленные связывание и учтённая утечка отсчитываются от исходного снимка модели (не от физического рождения Марса).':'Накопленные связывание и утечка отсчитываются с открытия их раздельного баланса, не с рождения планеты.'):'Остаток в недрах восстановлен по начальному запасу и прошедшей дегазации. Накопленные потери этой главой не записаны.');
  const flowSpecies=species.filter(id=>id!=='other'||a?.other?.weightMbarEq>0);
- table('air-flow-table',['Газ','Из недр','Связано','Ушло'],flowSpecies.map(id=>({id,name:GASES[id][0],cells:a?[signed(atm.flows.degassed[id]),signed(-atm.flows.bound[id]),signed(-atm.flows.escaped[id])]:['—','—','—']})));
- put('air-flow-note',a?'Потоки в мбар-экв. массы за полные сутки модели; знак указывает перенос в атмосферу или из неё.':'Суммарная дегазация известна. Её разбивки и суточных потерь каждого газа в этом снимке нет.');
+ table('air-flow-table',['Газ','Из недр','Связано','Ушло'],flowSpecies.map(id=>({id,name:GASES[id][0],cells:a?[signed(atm.flows.degassed[id]),signed(-atm.flows.bound[id]),selective&&['o2','other'].includes(id)?'не рассчитан':signed(-atm.flows.escaped[id])]:['—','—','—']})));
+ put('air-flow-note',selective?'Перенос за полные сутки модели, мбар-экв. массы. Учтена только часть мировых потерь: выход из запасов CO₂, CO, N₂ и Ar. Уход горячих атомов O и C и водорода здесь не рассчитан. Это не измерение всей утечки и не нулевой уход кислорода. Учтённый глобальный поток: '+unit(atm.escapeMethod.diagnostics.actualKgS,'кг/с')+'.':a?'Потоки в мбар-экв. массы за полные сутки модели; знак указывает перенос в атмосферу или из неё.':'Суммарная дегазация известна. Её разбивки и суточных потерь каждого газа в этом снимке нет.');
  const warm=x=>Number.isFinite(x)?unit(x,'мбар'):'—';
  dl('air-warming-table',[['CO₂ в выбранный момент',mixSpecies?.co2?(preview?'≈ ':'')+warm(mixSpecies.co2.partialMbar):'—'],['CO₂ в условии суточного расчёта',warm(d.greenhouseCO2Mbar)],['Исходный эталон CO₂',warm(d.greenhouseReferenceCO2Mbar)],['Тепловой вклад за сутки',signed(d.greenhouse)+' °C']]);
  put('air-warming-note',a?'Тепловой вклад здесь зависит от расчётного парциального давления CO₂. Отдельные тепловые коэффициенты азота и аргона не заданы.':'Здесь тепловой вклад зависел от общего давления, а не от раздельных газов. Оценка состава не меняет старое уравнение.');
