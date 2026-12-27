@@ -6,6 +6,9 @@ const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'),name=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,name);
  // This frozen regression reproduces the old 1× UTC fixture, not the current publication.
  if(req.method==='GET'&&name==='data/observation-clock.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({schema:1,id:'legacy-test-1x',initialRate:1,changes:[]}));return;}
+ // This is the legacy V1→V5 handoff regression. Serve the pinned old world too,
+ // otherwise the current unified VIII correctly has its method note at genesis.
+ if(req.method==='GET'&&name==='data/world.json'){res.writeHead(200,{'Content-Type':'application/json'});res.end(fs.readFileSync(path.join(__dirname,'pre-energy-world.json')));return;}
  if(req.method!=='GET'||!file.startsWith(root+path.sep)||!(name==='index.html'||name==='style.css'||name==='data/world.json'||name.startsWith('src/')||name.startsWith('assets/'))||!mime[path.extname(file)]||!fs.existsSync(file))return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });

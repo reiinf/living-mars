@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
 });
 async function run(){
  const {createWorld,DAY}=await import('../src/world.js'),{createObservationClock}=await import('../src/observation-clock.js');
- const w=createWorld(JSON.parse(fs.readFileSync(path.join(root,'data/world.json')))),e=w.epoch;
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',w=createWorld(spec),e=w.epoch;
  const c=createObservationClock(e,JSON.parse(fs.readFileSync(path.join(root,'data/observation-clock.json'))));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
  const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
@@ -43,7 +43,7 @@ async function run(){
   assert.doesNotMatch(v.water,/Нет двух сопоставимых/);assert.doesNotMatch(v.gases,/ещё нет двух/);assert.match(v.flows,/шагов: 1/);assert.match(await page.locator('#interval-air-bal').innerText(),/только по учтённым/);assert.doesNotMatch(await page.locator('#interval-air-bal').innerText(),/по прежнему правилу/);passed++;
   await click('compare-shortcut');await click('compare-a-capture');assert.equal(Number(await page.locator('#compare-a-time').getAttribute('data-ms')),e+DAY);
   await day(2);v=await get();assert.equal(v.a,e);assert.doesNotMatch(v.gases,/ещё нет двух/);assert.match(v.flows,/шагов: 2/);assert(v.inside);passed++;
-  await day(72);await page.locator('#interval-site').selectOption('0');v=await get();assert.match(v.range,/день 72/);assert.match(v.flows,/шагов: 30/);
+  await day(72);await page.locator('#interval-site').selectOption('0');v=await get();assert.match(v.range,v8?/день 73/:/день 72/);assert.match(v.flows,/шагов: 30/);
   const x=v.range;await page.locator('#interval-site').selectOption('2');assert.notEqual((await get()).range,x);
   await page.locator('#interval-site').selectOption('1');passed++;
   for(const prefix of ['archive','dock']){

@@ -6,7 +6,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
- const epoch=Date.parse(JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))).epoch),day=86400000,utc=epoch+44.5*day/30;
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),day=86400000,utc=epoch+44.5*day/30;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
  let passed=0;
  for(const width of [1440,390,320]){
@@ -21,7 +21,7 @@ let browser;
   ok((await txt('cycle-frame')).includes('День 45'),'selected frame');
   ok((await txt('cycle-frost')).includes('°C')&&(await txt('cycle-pressure')).includes('мбар'),'threshold from current live frame');
   eq(await el('cycle-bands').locator('dt').count(),2);eq(await el('cycle-bands').locator('.cycle-track').count(),2);eq(await attr('cycle-result','data-region'),'1');
-  eq(await page.locator('[data-measure="ns"] td').first().innerText(),'22,81 г');eq(await page.locator('[data-measure="sn"] td').first().innerText(),'0 г');
+  eq(await page.locator('[data-measure="ns"] td').first().innerText(),v8?'24,54 г':'22,81 г');eq(await page.locator('[data-measure="sn"] td').first().innerText(),'0 г');
   eq(await page.locator('[data-measure="all"] td').allTextContents().then(x=>x.join('|')),'24 кг|24 кг');
   ok((await txt('cycle-base')).includes('12:00 модели'),'fractional start before computing');
   if(process.env.CYCLE_QA_IMAGES){fs.mkdirSync(process.env.CYCLE_QA_IMAGES,{recursive:true});await el('cycles').screenshot({path:path.join(process.env.CYCLE_QA_IMAGES,'cycles-'+width+'.png')});}

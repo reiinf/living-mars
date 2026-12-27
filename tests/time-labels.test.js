@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorld,DAY} from '../src/world.js';
 import {causeView} from '../src/causes.js';
-const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url)));
 const dom=()=>{const nodes=new Map();return {getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',dataset:{},parentElement:{dataset:{}},setAttribute(){}});return nodes.get(id);}}};
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 test('cause conditions are the selected local diagnostics, not the next closing endpoint',()=>{

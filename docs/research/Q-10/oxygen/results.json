@@ -1,0 +1,1322 @@
+{
+  "referenceCommit": "c501226ec24ef4325d27e4b5ef11c6314d1b44ea",
+  "hashes": {
+    "src/world.js": "8ef0134c3a5f1d15279fa65268e86cd6a6e8fa5168f4e9019df42b532cf8d013",
+    "src/airclimate.js": "c7de9976a9b686f2173551c7259f7e6a2d73e018c7640ca15d9d46136968f7b0",
+    "src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "data/world.json": "fb088a9ba2aa981c5ca3d2aa80f9f9c66141cd9dcbfd46d36f87fe9e92c81361",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f"
+  },
+  "scenarioStep": "model Earth days (86400 s); 36525 days = 100 Julian Earth years",
+  "bounds": {
+    "planetM2": 144371390882487.03,
+    "craterM2": 113097335.52923255,
+    "siteFractionMax": 2.0779740235666838e-14,
+    "footprintFraction": 7.83377751214502e-7,
+    "initialO2KgM2": 0.1639701822214462,
+    "initialO2Kg": 23672603270565.03,
+    "initialO2PartialPa": 0.8268,
+    "pinnedCapacityO2KgM2": 0.5390835579514824,
+    "FeOequivToFullyUseCapKgM2": 4.841421445487494,
+    "FeOequivToUseInitialO2KgM2": 1.4725894435438305,
+    "dryControlReferenceKgM2Day": 0.0024595527333216927,
+    "grossIntoApertureKgM2DayProjected": 121.95773008306134,
+    "grossIntoApertureKgM2DayPlanet": 0.0000955389723356938,
+    "oldToOneApertureGross": 25.74397309487065,
+    "minPerfectlyActiveKm2": 2911.574762966121,
+    "minPerfectlyActiveDiameterKm": 60.88622279022877,
+    "requiredFeOequivKgPerCraterM2": 1879794.8260093117,
+    "depthMIfDensity3000And15PctFeO": 4177.321835576248,
+    "oneIllustrativeMeterCapacityFractionOfInitialO2": 0.00023938782774252137,
+    "boundsNotPlanetEstimate": true
+  },
+  "trajectories": {
+    "VII": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.00811138105731567,
+          "qO2MbarEq": 0.005992044354009419,
+          "boundMbarEq": 0.0000912494064062348,
+          "totalPMbar": 7.5794916528353085,
+          "tempC": -62.28522430375797,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.004160425358956942,
+          "qO2MbarEq": 0.003128476743141803,
+          "boundMbarEq": 0.002954817017273849,
+          "totalPMbar": 53.52182223977195,
+          "tempC": -37.033682960380894,
+          "gasDeepMbarEq": 212.83522294315452,
+          "hellasLiquidKgM2": 0.7980546727285568
+        },
+        "65": {
+          "oxygenMbar": 0.0030268521263005052,
+          "qO2MbarEq": 0.0022776855746091617,
+          "boundMbarEq": 0.00380560818580649,
+          "totalPMbar": 70.73756504271259,
+          "tempC": -28.715030438257546,
+          "gasDeepMbarEq": 195.6186293490186,
+          "hellasLiquidKgM2": 1.7031646358106602
+        },
+        "70": {
+          "oxygenMbar": 0.002806250752199233,
+          "qO2MbarEq": 0.0021119076519777458,
+          "boundMbarEq": 0.003971386108437906,
+          "totalPMbar": 74.30521274742881,
+          "tempC": -27.095579109398194,
+          "gasDeepMbarEq": 192.05081586637337,
+          "hellasLiquidKgM2": 2.2058289420489134
+        },
+        "75": {
+          "oxygenMbar": 0.002602180725253307,
+          "qO2MbarEq": 0.001958520721116569,
+          "boundMbarEq": 0.004124773039299084,
+          "totalPMbar": 77.92361444004257,
+          "tempC": -25.493587353749106,
+          "gasDeepMbarEq": 188.43226078682244,
+          "hellasLiquidKgM2": 2.6527648871037814
+        },
+        "90": {
+          "oxygenMbar": 0.002078259787655428,
+          "qO2MbarEq": 0.001564537577121657,
+          "boundMbarEq": 0.004518756183293996,
+          "totalPMbar": 87.55085079659038,
+          "tempC": -21.44752060319368,
+          "gasDeepMbarEq": 178.8046304471115,
+          "hellasLiquidKgM2": 3.6368555335852206
+        },
+        "120": {
+          "oxygenMbar": 0.0014501017284277813,
+          "qO2MbarEq": 0.0010919642313619814,
+          "boundMbarEq": 0.004991329529053673,
+          "totalPMbar": 104.2133157254477,
+          "tempC": -15.294237379082691,
+          "gasDeepMbarEq": 162.14169294487013,
+          "hellasLiquidKgM2": 23.95641229777249
+        },
+        "180": {
+          "oxygenMbar": 0.0007808263502453329,
+          "qO2MbarEq": 0.0005881507913092147,
+          "boundMbarEq": 0.00549514296910644,
+          "totalPMbar": 128.78872185644863,
+          "tempC": -8.716142903040032,
+          "gasDeepMbarEq": 137.56578300035252,
+          "hellasLiquidKgM2": 23.94279231570191
+        },
+        "365": {
+          "oxygenMbar": 0.00011581416776504826,
+          "qO2MbarEq": 0.00008726073283512084,
+          "boundMbarEq": 0.005996033027580529,
+          "totalPMbar": 167.88104009927162,
+          "tempC": -7.824699215027031,
+          "gasDeepMbarEq": 98.47296386723501,
+          "hellasLiquidKgM2": 23.95125553435703
+        },
+        "687": {
+          "oxygenMbar": 0.00000408207856509349,
+          "qO2MbarEq": 0.0000030759872688333557,
+          "boundMbarEq": 0.006080217773146821,
+          "totalPMbar": 189.32520083753448,
+          "tempC": -19.61637409874508,
+          "gasDeepMbarEq": 77.02871894381562,
+          "hellasLiquidKgM2": 23.98023297941924
+        },
+        "1400": {
+          "oxygenMbar": 1.3382624697586367e-10,
+          "qO2MbarEq": 1.0084608732697557e-10,
+          "boundMbarEq": 0.006083293659569571,
+          "totalPMbar": 197.30074309084,
+          "tempC": -48.82345899885565,
+          "gasDeepMbarEq": 69.05317361371378,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 2.2127439270174494e-25,
+          "qO2MbarEq": 1.6674396852445811e-25,
+          "boundMbarEq": 0.006083293760415629,
+          "totalPMbar": 197.9997059611551,
+          "tempC": -60.110639502934,
+          "gasDeepMbarEq": 68.35421074042404,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 3.7509070743788174e-241,
+          "qO2MbarEq": 2.8265409485165378e-241,
+          "boundMbarEq": 0.006083293760415629,
+          "totalPMbar": 197.99999999962918,
+          "tempC": -60.11063319843408,
+          "gasDeepMbarEq": 68.35391665999876,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {},
+      "maxSpeciesClosureMbarEq": 2.5295321393059567e-12,
+      "maxO2ClosureMbarEq": 2.5153490401663703e-17,
+      "maxGlobalMassClosureMbarEq": 2.5579538487363607e-12,
+      "maxStartingLocalWaterClosureKgM2": 2.7711166694643907e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": 46,
+      "firstDifferenceDay": null,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "decoupled-legacy-015": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.00811138105731567,
+          "qO2MbarEq": 0.005992044354009419,
+          "boundMbarEq": 0.0000912494064062348,
+          "totalPMbar": 7.5794916528353085,
+          "tempC": -62.28522430375797,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.004160425358956942,
+          "qO2MbarEq": 0.003128476743141803,
+          "boundMbarEq": 0.002954817017273849,
+          "totalPMbar": 53.52182223977195,
+          "tempC": -37.033682960380894,
+          "gasDeepMbarEq": 212.83522294315452,
+          "hellasLiquidKgM2": 0.7980546727285568
+        },
+        "65": {
+          "oxygenMbar": 0.0030268521263005052,
+          "qO2MbarEq": 0.0022776855746091617,
+          "boundMbarEq": 0.00380560818580649,
+          "totalPMbar": 70.73756504271259,
+          "tempC": -28.715030438257546,
+          "gasDeepMbarEq": 195.6186293490186,
+          "hellasLiquidKgM2": 1.7031646358106602
+        },
+        "70": {
+          "oxygenMbar": 0.002806250752199233,
+          "qO2MbarEq": 0.0021119076519777458,
+          "boundMbarEq": 0.003971386108437906,
+          "totalPMbar": 74.30521274742881,
+          "tempC": -27.095579109398194,
+          "gasDeepMbarEq": 192.05081586637337,
+          "hellasLiquidKgM2": 2.2058289420489134
+        },
+        "75": {
+          "oxygenMbar": 0.0026017487930065017,
+          "qO2MbarEq": 0.0019581956263860045,
+          "boundMbarEq": 0.004125098134029646,
+          "totalPMbar": 77.92361411706767,
+          "tempC": -25.49358735370795,
+          "gasDeepMbarEq": 188.4322607847026,
+          "hellasLiquidKgM2": 2.65276488706666
+        },
+        "90": {
+          "oxygenMbar": 0.0020735445733373577,
+          "qO2MbarEq": 0.001560987889441283,
+          "boundMbarEq": 0.004522305870974367,
+          "totalPMbar": 87.55084737918291,
+          "tempC": -21.447520601559546,
+          "gasDeepMbarEq": 178.8046303148313,
+          "hellasLiquidKgM2": 3.6368555332806856
+        },
+        "120": {
+          "oxygenMbar": 0.0013172755858192624,
+          "qO2MbarEq": 0.0009919423870010918,
+          "boundMbarEq": 0.00509135137341456,
+          "totalPMbar": 104.2132215581178,
+          "tempC": -15.294237305296972,
+          "gasDeepMbarEq": 162.1416870903557,
+          "hellasLiquidKgM2": 23.956412266883923
+        },
+        "180": {
+          "oxygenMbar": 0.0005317729728988014,
+          "qO2MbarEq": 0.0004005532671852855,
+          "boundMbarEq": 0.005682740493230366,
+          "totalPMbar": 128.78857942649518,
+          "tempC": -8.716142246308557,
+          "gasDeepMbarEq": 137.5657378327821,
+          "hellasLiquidKgM2": 23.942792257225555
+        },
+        "365": {
+          "oxygenMbar": 0.00003245680813635483,
+          "qO2MbarEq": 0.00002445473272115715,
+          "boundMbarEq": 0.006058839027694492,
+          "totalPMbar": 167.88105690997452,
+          "tempC": -7.824697627203897,
+          "gasDeepMbarEq": 98.47288425053219,
+          "hellasLiquidKgM2": 23.95125553634597
+        },
+        "687": {
+          "oxygenMbar": 2.498768188094823e-7,
+          "qO2MbarEq": 1.8829081739783467e-7,
+          "boundMbarEq": 0.006083105469598251,
+          "totalPMbar": 189.32522866218915,
+          "tempC": -19.616373415627006,
+          "gasDeepMbarEq": 77.0286882314648,
+          "hellasLiquidKgM2": 23.980232981418798
+        },
+        "1400": {
+          "oxygenMbar": 5.220880242840428e-12,
+          "qO2MbarEq": 3.934245761171356e-12,
+          "boundMbarEq": 0.006083293756481398,
+          "totalPMbar": 197.30074552622648,
+          "tempC": -48.82345894625804,
+          "gasDeepMbarEq": 69.05317117823074,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 8.632440430931206e-27,
+          "qO2MbarEq": 6.505078865789188e-27,
+          "boundMbarEq": 0.0060832937604156185,
+          "totalPMbar": 197.99970596217403,
+          "tempC": -60.11063950291214,
+          "gasDeepMbarEq": 68.35421073940547,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 1.4633180769895023e-242,
+          "qO2MbarEq": 1.1027008622974973e-242,
+          "boundMbarEq": 0.0060832937604156185,
+          "totalPMbar": 197.99999999962915,
+          "tempC": -60.11063319843408,
+          "gasDeepMbarEq": 68.3539166599992,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": -0.0002490533773465316,
+          "day": 180
+        },
+        "qO2MbarEq": {
+          "signed": -0.00018759752412392922,
+          "day": 180
+        },
+        "boundMbarEq": {
+          "signed": 0.00018759752412392597,
+          "day": 180
+        },
+        "totalPMbar": {
+          "signed": -0.00014939831585536467,
+          "day": 162
+        },
+        "tempC": {
+          "signed": 0.000001597284953192002,
+          "day": 345
+        },
+        "hellasLiquidKgM2": {
+          "signed": 0.000005696382395115052,
+          "day": 799
+        },
+        "gasDeepMbarEq": {
+          "signed": -0.00008333055930620503,
+          "day": 310
+        }
+      },
+      "maxSpeciesClosureMbarEq": 2.9842794901924208e-12,
+      "maxO2ClosureMbarEq": 3.5561831257524545e-17,
+      "maxGlobalMassClosureMbarEq": 3.0127011996228248e-12,
+      "maxStartingLocalWaterClosureKgM2": 2.948752353404416e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": 46,
+      "firstDifferenceDay": 71,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "decoupled-legacy-006": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.008185474286411967,
+          "qO2MbarEq": 0.00604679399785316,
+          "boundMbarEq": 0.00003649976256249393,
+          "totalPMbar": 7.579546402479152,
+          "tempC": -62.28522430714086,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.006207838225022911,
+          "qO2MbarEq": 0.004668095178936914,
+          "boundMbarEq": 0.001415198581478743,
+          "totalPMbar": 53.52314688030288,
+          "tempC": -37.03368549521218,
+          "gasDeepMbarEq": 212.83543792105948,
+          "hellasLiquidKgM2": 0.7980546203219722
+        },
+        "65": {
+          "oxygenMbar": 0.005466980252906627,
+          "qO2MbarEq": 0.004113900416938452,
+          "boundMbarEq": 0.001969393343477207,
+          "totalPMbar": 70.73902105005402,
+          "tempC": -28.715035295403872,
+          "gasDeepMbarEq": 195.61900955651956,
+          "hellasLiquidKgM2": 1.703163993437109
+        },
+        "70": {
+          "oxygenMbar": 0.005304367925119035,
+          "qO2MbarEq": 0.003991955549181581,
+          "boundMbarEq": 0.0020913382112340783,
+          "totalPMbar": 74.30667484513633,
+          "tempC": -27.095584545027194,
+          "gasDeepMbarEq": 192.0512338165631,
+          "hellasLiquidKgM2": 2.205827672060911
+        },
+        "75": {
+          "oxygenMbar": 0.005146635378179917,
+          "qO2MbarEq": 0.003873625389916684,
+          "boundMbarEq": 0.0022096683704989763,
+          "totalPMbar": 77.92507244827685,
+          "tempC": -25.493593409299717,
+          "gasDeepMbarEq": 188.4327178832569,
+          "hellasLiquidKgM2": 2.6527627639247355
+        },
+        "90": {
+          "oxygenMbar": 0.004701365427522873,
+          "qO2MbarEq": 0.0035392674719363156,
+          "boundMbarEq": 0.0025440262884793446,
+          "totalPMbar": 87.55226170809644,
+          "tempC": -21.447528457601184,
+          "gasDeepMbarEq": 178.80519426550026,
+          "hellasLiquidKgM2": 3.636849938322897
+        },
+        "120": {
+          "oxygenMbar": 0.003923669628779334,
+          "qO2MbarEq": 0.0029546423374437704,
+          "boundMbarEq": 0.00312865142297189,
+          "totalPMbar": 104.21443587016292,
+          "tempC": -15.294248706165373,
+          "gasDeepMbarEq": 162.14243547826098,
+          "hellasLiquidKgM2": 23.95641273229508
+        },
+        "180": {
+          "oxygenMbar": 0.0027337080675756053,
+          "qO2MbarEq": 0.002059149982106167,
+          "boundMbarEq": 0.004024143778309492,
+          "totalPMbar": 128.78926920110283,
+          "tempC": -8.7161591118241,
+          "gasDeepMbarEq": 137.56670665488934,
+          "hellasLiquidKgM2": 23.94279255396546
+        },
+        "365": {
+          "oxygenMbar": 0.000897659087864548,
+          "qO2MbarEq": 0.0006763462617011321,
+          "boundMbarEq": 0.005406947498714522,
+          "totalPMbar": 167.88080073610814,
+          "tempC": -7.824716717188837,
+          "gasDeepMbarEq": 98.47379231592754,
+          "hellasLiquidKgM2": 23.95125549795358
+        },
+        "687": {
+          "oxygenMbar": 0.00012926520081432886,
+          "qO2MbarEq": 0.00009740581172690334,
+          "boundMbarEq": 0.005985887948688752,
+          "totalPMbar": 189.32492832739004,
+          "tempC": -19.6163821361829,
+          "gasDeepMbarEq": 77.02908578378494,
+          "hellasLiquidKgM2": 23.980232960839565
+        },
+        "1400": {
+          "oxygenMbar": 0.000001769942632137691,
+          "qO2MbarEq": 0.0000013337577167826156,
+          "boundMbarEq": 0.006081960002698865,
+          "totalPMbar": 197.3007073206349,
+          "tempC": -48.82345979584819,
+          "gasDeepMbarEq": 69.05321071757608,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 2.3019486517681114e-12,
+          "qO2MbarEq": 1.7346609738646449e-12,
+          "boundMbarEq": 0.0060832937586809965,
+          "totalPMbar": 197.99970594487903,
+          "tempC": -60.11063950328293,
+          "gasDeepMbarEq": 68.3542107567016,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 2.7842608725278358e-98,
+          "qO2MbarEq": 2.0981131261044698e-98,
+          "boundMbarEq": 0.0060832937604156,
+          "totalPMbar": 197.99999999962915,
+          "tempC": -60.11063319843408,
+          "gasDeepMbarEq": 68.35391665999882,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": 0.0026311951802535415,
+          "day": 96
+        },
+        "qO2MbarEq": {
+          "signed": 0.001980957265035615,
+          "day": 96
+        },
+        "boundMbarEq": {
+          "signed": -0.0019809572650356087,
+          "day": 96
+        },
+        "totalPMbar": {
+          "signed": 0.0014626271797197887,
+          "day": 71
+        },
+        "tempC": {
+          "signed": -0.000018753661533921218,
+          "day": 277
+        },
+        "gasDeepMbarEq": {
+          "signed": 0.000959957844926862,
+          "day": 230
+        },
+        "hellasLiquidKgM2": {
+          "signed": -0.0000702872667730503,
+          "day": 799
+        }
+      },
+      "maxSpeciesClosureMbarEq": 2.5295321393059567e-12,
+      "maxO2ClosureMbarEq": 5.377642775528102e-17,
+      "maxGlobalMassClosureMbarEq": 2.6147972675971687e-12,
+      "maxStartingLocalWaterClosureKgM2": 2.8421709430404007e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": 116,
+      "firstDifferenceDay": 1,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "no-mineral-sink": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.008234869562316973,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 7.5795829022417145,
+          "tempC": -62.28522430939607,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.00808976105065288,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 53.524385494946856,
+          "tempC": -37.03368756795899,
+          "gasDeepMbarEq": 212.83561450499693,
+          "hellasLiquidKgM2": 0.7980545794029171
+        },
+        "65": {
+          "oxygenMbar": 0.00808404174388949,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 70.74064384873293,
+          "tempC": -28.715039669905575,
+          "gasDeepMbarEq": 195.6193561511841,
+          "hellasLiquidKgM2": 1.7031634487491458
+        },
+        "70": {
+          "oxygenMbar": 0.008083188726649414,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 74.30837601471418,
+          "tempC": -27.09558954884854,
+          "gasDeepMbarEq": 192.05162398519644,
+          "hellasLiquidKgM2": 2.2058265728696154
+        },
+        "75": {
+          "oxygenMbar": 0.008082403519457822,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 77.92684458795858,
+          "tempC": -25.49359911356674,
+          "gasDeepMbarEq": 188.43315541194565,
+          "hellasLiquidKgM2": 2.652760880149637
+        },
+        "90": {
+          "oxygenMbar": 0.008080631000597896,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 87.55422625425506,
+          "tempC": -21.447536355183175,
+          "gasDeepMbarEq": 178.80577374563,
+          "hellasLiquidKgM2": 3.6368445846335313
+        },
+        "120": {
+          "oxygenMbar": 0.00807833827051396,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 104.21667699570608,
+          "tempC": -15.29426177361164,
+          "gasDeepMbarEq": 162.1433230041407,
+          "hellasLiquidKgM2": 23.95641356320204
+        },
+        "180": {
+          "oxygenMbar": 0.008076040791472786,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 128.79177741444306,
+          "tempC": -8.716184057258936,
+          "gasDeepMbarEq": 137.56822258532716,
+          "hellasLiquidKgM2": 23.942793570191693
+        },
+        "365": {
+          "oxygenMbar": 0.008073773429473791,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 167.88303877872735,
+          "tempC": -7.8247773527662305,
+          "gasDeepMbarEq": 98.4769612208069,
+          "hellasLiquidKgM2": 23.951256156919854
+        },
+        "687": {
+          "oxygenMbar": 0.008072927686610451,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 189.32610962923172,
+          "tempC": -19.61647823657163,
+          "gasDeepMbarEq": 77.03389036989147,
+          "hellasLiquidKgM2": 23.980233132201093
+        },
+        "1400": {
+          "oxygenMbar": 0.008072660085581981,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 197.30088658771646,
+          "tempC": -48.823577979061376,
+          "gasDeepMbarEq": 69.05911341049666,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 0.0080726376641321,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 197.9997061228424,
+          "tempC": -60.1107612942466,
+          "gasDeepMbarEq": 68.36029387249614,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 0.008072637655464905,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 197.99999999962913,
+          "tempC": -60.11075499309407,
+          "gasDeepMbarEq": 68.3599999537574,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": 0.008072689831951972,
+          "day": 1086
+        },
+        "qO2MbarEq": {
+          "signed": 0.006083293760415654,
+          "day": 2675
+        },
+        "boundMbarEq": {
+          "signed": -0.006083293760415629,
+          "day": 2397
+        },
+        "totalPMbar": {
+          "signed": 0.0034149521276987116,
+          "day": 101
+        },
+        "tempC": {
+          "signed": -0.00012179466011019713,
+          "day": 29461
+        },
+        "gasDeepMbarEq": {
+          "signed": 0.006083293758734953,
+          "day": 11803
+        },
+        "hellasLiquidKgM2": {
+          "signed": -0.0012256281929268198,
+          "day": 799
+        }
+      },
+      "maxSpeciesClosureMbarEq": 2.3874235921539366e-12,
+      "maxO2ClosureMbarEq": 0,
+      "maxGlobalMassClosureMbarEq": 2.4442670110147446e-12,
+      "maxStartingLocalWaterClosureKgM2": 2.2382096176443156e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": null,
+      "firstDifferenceDay": 1,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "crater-contacts-ceiling": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.008230093396124202,
+          "qO2MbarEq": 0.006079764491739793,
+          "boundMbarEq": 0.0000035292686758614226,
+          "totalPMbar": 7.579579372973039,
+          "tempC": -62.28522430917801,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.007894860373370501,
+          "qO2MbarEq": 0.005936728071141158,
+          "boundMbarEq": 0.00014656568927449534,
+          "totalPMbar": 53.524256728312324,
+          "tempC": -37.03368735922691,
+          "gasDeepMbarEq": 212.83559670594207,
+          "hellasLiquidKgM2": 0.7980545834745137
+        },
+        "65": {
+          "oxygenMbar": 0.007801471624252297,
+          "qO2MbarEq": 0.005870652118249646,
+          "boundMbarEq": 0.00021264164216600832,
+          "totalPMbar": 70.74046712986527,
+          "tempC": -28.715039217795937,
+          "gasDeepMbarEq": 195.6193202284094,
+          "hellasLiquidKgM2": 1.7031635040807331
+        },
+        "70": {
+          "oxygenMbar": 0.007780101630003222,
+          "qO2MbarEq": 0.005855188786638673,
+          "boundMbarEq": 0.00022810497377698024,
+          "totalPMbar": 74.30818861800527,
+          "tempC": -27.09558902851193,
+          "gasDeepMbarEq": 192.0515832769315,
+          "hellasLiquidKgM2": 2.205826685134498
+        },
+        "75": {
+          "oxygenMbar": 0.007758923627589597,
+          "qO2MbarEq": 0.005839817718874445,
+          "boundMbarEq": 0.00024347604154120847,
+          "totalPMbar": 77.92664708580165,
+          "tempC": -25.49359851649615,
+          "gasDeepMbarEq": 188.43310943806094,
+          "hellasLiquidKgM2": 2.652761073861947
+        },
+        "90": {
+          "oxygenMbar": 0.007696661011833313,
+          "qO2MbarEq": 0.005794225625443511,
+          "boundMbarEq": 0.00028906813497214085,
+          "totalPMbar": 87.55399933760357,
+          "tempC": -21.447535512728212,
+          "gasDeepMbarEq": 178.8057115941465,
+          "hellasLiquidKgM2": 3.6368451471358725
+        },
+        "120": {
+          "oxygenMbar": 0.00757606080611193,
+          "qO2MbarEq": 0.005705053080977142,
+          "boundMbarEq": 0.0003782406794385118,
+          "totalPMbar": 104.21639815585064,
+          "tempC": -15.294260322830496,
+          "gasDeepMbarEq": 162.14322360331664,
+          "hellasLiquidKgM2": 23.956413460656282
+        },
+        "180": {
+          "oxygenMbar": 0.007345580438947764,
+          "qO2MbarEq": 0.005533065315751305,
+          "boundMbarEq": 0.0005502284446643523,
+          "totalPMbar": 128.79141270360014,
+          "tempC": -8.716181049215031,
+          "gasDeepMbarEq": 137.5680370677254,
+          "hellasLiquidKgM2": 23.942793424019438
+        },
+        "365": {
+          "oxygenMbar": 0.006687814349138583,
+          "qO2MbarEq": 0.0050390139091937534,
+          "boundMbarEq": 0.0010442798512219006,
+          "totalPMbar": 167.882504254969,
+          "tempC": -7.824767825077141,
+          "gasDeepMbarEq": 98.47645146471402,
+          "hellasLiquidKgM2": 23.95125600723553
+        },
+        "687": {
+          "oxygenMbar": 0.005671187489577585,
+          "qO2MbarEq": 0.004273467212799449,
+          "boundMbarEq": 0.001809826547616202,
+          "totalPMbar": 189.32546533163068,
+          "tempC": -19.616455369844225,
+          "gasDeepMbarEq": 77.03272484094519,
+          "hellasLiquidKgM2": 23.98023305944669
+        },
+        "1400": {
+          "oxygenMbar": 0.0038761300293765713,
+          "qO2MbarEq": 0.0029209100871093216,
+          "boundMbarEq": 0.0031623836733063256,
+          "totalPMbar": 197.30034204303172,
+          "tempC": -48.82352604092851,
+          "gasDeepMbarEq": 69.05649557150912,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 0.0010882860028921981,
+          "qO2MbarEq": 0.0008200920580154412,
+          "boundMbarEq": 0.005263201702400191,
+          "totalPMbar": 197.99954498873862,
+          "tempC": -60.110659310948684,
+          "gasDeepMbarEq": 68.35519180489865,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 9.3344741469333e-12,
+          "qO2MbarEq": 7.034104787452171e-12,
+          "boundMbarEq": 0.006083293753381495,
+          "totalPMbar": 197.99999999962776,
+          "tempC": -60.11063319843429,
+          "gasDeepMbarEq": 68.35391666000626,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": 0.006711031763277729,
+          "day": 259
+        },
+        "qO2MbarEq": {
+          "signed": 0.005055964638821888,
+          "day": 259
+        },
+        "boundMbarEq": {
+          "signed": -0.005055964638821885,
+          "day": 259
+        },
+        "totalPMbar": {
+          "signed": 0.00317139534359967,
+          "day": 98
+        },
+        "tempC": {
+          "signed": -0.000081300636541215,
+          "day": 709
+        },
+        "gasDeepMbarEq": {
+          "signed": 0.004007705071330747,
+          "day": 713
+        },
+        "hellasLiquidKgM2": {
+          "signed": -0.0009227057006597761,
+          "day": 799
+        }
+      },
+      "maxSpeciesClosureMbarEq": 1.3926637620897964e-12,
+      "maxO2ClosureMbarEq": 6.505213034913027e-17,
+      "maxGlobalMassClosureMbarEq": 1.4210854715202004e-12,
+      "maxStartingLocalWaterClosureKgM2": 1.8118839761882555e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": 1327,
+      "firstDifferenceDay": 1,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "crater-probability-0.01": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.008234821786941451,
+          "qO2MbarEq": 0.006083258457589711,
+          "boundMbarEq": 3.5302825943126634e-8,
+          "totalPMbar": 7.579582866938889,
+          "tempC": -62.28522430939389,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.008087788424576395,
+          "qO2MbarEq": 0.006081810340435592,
+          "boundMbarEq": 0.0000014834199800636189,
+          "totalPMbar": 53.52438419097096,
+          "tempC": -37.03368756585497,
+          "gasDeepMbarEq": 212.83561432555302,
+          "hellasLiquidKgM2": 0.7980545794438855
+        },
+        "65": {
+          "oxygenMbar": 0.008081165991151829,
+          "qO2MbarEq": 0.006081129676742641,
+          "boundMbarEq": 0.000002164083673016529,
+          "totalPMbar": 70.74064204824086,
+          "tempC": -28.715039665331414,
+          "gasDeepMbarEq": 195.61935578759264,
+          "hellasLiquidKgM2": 1.7031634493076107
+        },
+        "70": {
+          "oxygenMbar": 0.008080100165452679,
+          "qO2MbarEq": 0.006080969290381788,
+          "boundMbarEq": 0.000002324470033870591,
+          "totalPMbar": 74.30837410264536,
+          "tempC": -27.095589543579656,
+          "gasDeepMbarEq": 192.05162357279534,
+          "hellasLiquidKgM2": 2.205826574003581
+        },
+        "75": {
+          "oxygenMbar": 0.008079102885408739,
+          "qO2MbarEq": 0.006080809444855652,
+          "boundMbarEq": 0.0000024843155600060497,
+          "totalPMbar": 77.92684256983385,
+          "tempC": -25.49359910751547,
+          "gasDeepMbarEq": 188.43315494575495,
+          "hellasLiquidKgM2": 2.6527608821081508
+        },
+        "90": {
+          "oxygenMbar": 0.00807669804038078,
+          "qO2MbarEq": 0.0060803328657450355,
+          "boundMbarEq": 0.00000296089467062204,
+          "totalPMbar": 87.55422392531626,
+          "tempC": -21.447536346623302,
+          "gasDeepMbarEq": 178.8057731136743,
+          "hellasLiquidKgM2": 3.636844590337371
+        },
+        "120": {
+          "oxygenMbar": 0.008073154229944101,
+          "qO2MbarEq": 0.006079389907518154,
+          "boundMbarEq": 0.0000039038528975029204,
+          "totalPMbar": 104.21667410822809,
+          "tempC": -15.294261758793807,
+          "gasDeepMbarEq": 162.14332198776597,
+          "hellasLiquidKgM2": 23.956413562141172
+        },
+        "180": {
+          "oxygenMbar": 0.00806838811016039,
+          "qO2MbarEq": 0.006077529274025335,
+          "boundMbarEq": 0.000005764486390320747,
+          "totalPMbar": 128.79177356821214,
+          "tempC": -8.716184026211094,
+          "gasDeepMbarEq": 137.56822066707187,
+          "hellasLiquidKgM2": 23.942793568652096
+        },
+        "365": {
+          "oxygenMbar": 0.008058582127477946,
+          "qO2MbarEq": 0.0060718475332444555,
+          "boundMbarEq": 0.000011446227171203857,
+          "totalPMbar": 167.88303279418977,
+          "tempC": -7.824777250974936,
+          "gasDeepMbarEq": 98.47695575911726,
+          "hellasLiquidKgM2": 23.95125615525206
+        },
+        "687": {
+          "oxygenMbar": 0.008044471124708057,
+          "qO2MbarEq": 0.006061850308649456,
+          "boundMbarEq": 0.00002144345176620437,
+          "totalPMbar": 189.32610151065003,
+          "tempC": -19.616477975922344,
+          "gasDeepMbarEq": 77.03387704502153,
+          "hellasLiquidKgM2": 23.980233131304033
+        },
+        "1400": {
+          "oxygenMbar": 0.008013652421073561,
+          "qO2MbarEq": 0.006038827061747255,
+          "boundMbarEq": 0.00004446669866841036,
+          "totalPMbar": 197.3008770542771,
+          "tempC": -48.823577287952595,
+          "gasDeepMbarEq": 69.05907847723758,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 0.007912483776380983,
+          "qO2MbarEq": 0.0059626054847886755,
+          "boundMbarEq": 0.00012068827562698232,
+          "totalPMbar": 197.9996963138213,
+          "tempC": -60.110759083924755,
+          "gasDeepMbarEq": 68.36018299324223,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 0.006571245831290765,
+          "qO2MbarEq": 0.004951881398476056,
+          "boundMbarEq": 0.0011314123619395745,
+          "totalPMbar": 197.9999918536879,
+          "tempC": -60.110732512124514,
+          "gasDeepMbarEq": 68.35887668733521,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": 0.008040389502105073,
+          "day": 686
+        },
+        "qO2MbarEq": {
+          "signed": 0.00605877446356155,
+          "day": 688
+        },
+        "boundMbarEq": {
+          "signed": -0.006058774463561544,
+          "day": 688
+        },
+        "totalPMbar": {
+          "signed": 0.003412413391359337,
+          "day": 101
+        },
+        "tempC": {
+          "signed": -0.00012028526984408927,
+          "day": 2281
+        },
+        "gasDeepMbarEq": {
+          "signed": 0.006007558415134895,
+          "day": 2280
+        },
+        "hellasLiquidKgM2": {
+          "signed": -0.001222111252616287,
+          "day": 799
+        }
+      },
+      "maxSpeciesClosureMbarEq": 1.9610979506978765e-12,
+      "maxO2ClosureMbarEq": 5.204170427930421e-17,
+      "maxGlobalMassClosureMbarEq": 1.8189894035458565e-12,
+      "maxStartingLocalWaterClosureKgM2": 1.5631940186722204e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": null,
+      "firstDifferenceDay": 1,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    },
+    "crater-finite-450-kg-FeOeq-per-m2": {
+      "frames": {
+        "0": {
+          "oxygenMbar": 0.008268,
+          "qO2MbarEq": 0.006083293760415654,
+          "boundMbarEq": 0,
+          "totalPMbar": 6.36,
+          "tempC": -63,
+          "gasDeepMbarEq": 260,
+          "hellasLiquidKgM2": 0
+        },
+        "1": {
+          "oxygenMbar": 0.008232898794237135,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 7.5795814459752355,
+          "tempC": -62.285224309306095,
+          "gasDeepMbarEq": 258.78041709775704,
+          "hellasLiquidKgM2": 0
+        },
+        "44": {
+          "oxygenMbar": 0.008087824532759944,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 53.52438437470142,
+          "tempC": -37.03368756379882,
+          "gasDeepMbarEq": 212.83561416897592,
+          "hellasLiquidKgM2": 0.7980545795036152
+        },
+        "65": {
+          "oxygenMbar": 0.008082106577303558,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 70.74064284634312,
+          "tempC": -28.715039663741614,
+          "gasDeepMbarEq": 195.6193556973074,
+          "hellasLiquidKgM2": 1.7031634496643302
+        },
+        "70": {
+          "oxygenMbar": 0.008081253761615725,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 74.30837503621647,
+          "tempC": -27.09558954223556,
+          "gasDeepMbarEq": 192.0516235074277,
+          "hellasLiquidKgM2": 2.205826574584146
+        },
+        "75": {
+          "oxygenMbar": 0.008080468739956149,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 77.92684363351292,
+          "tempC": -25.493599106486506,
+          "gasDeepMbarEq": 188.43315491012487,
+          "hellasLiquidKgM2": 2.6527608828654157
+        },
+        "90": {
+          "oxygenMbar": 0.008078696639921529,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 87.55422536294014,
+          "tempC": -21.447536346803876,
+          "gasDeepMbarEq": 178.8057731806785,
+          "hellasLiquidKgM2": 3.6368445909296114
+        },
+        "120": {
+          "oxygenMbar": 0.00807640445159743,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 104.21667621092385,
+          "tempC": -15.294261762800653,
+          "gasDeepMbarEq": 162.14332233265645,
+          "hellasLiquidKgM2": 23.956413562901055
+        },
+        "180": {
+          "oxygenMbar": 0.00807410751545482,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 128.7917767820903,
+          "tempC": -8.716184042503437,
+          "gasDeepMbarEq": 137.5682217614135,
+          "hellasLiquidKgM2": 23.94279356992693
+        },
+        "365": {
+          "oxygenMbar": 0.008071840689253058,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 167.88303839710764,
+          "tempC": -7.824777331255756,
+          "gasDeepMbarEq": 98.47696014616002,
+          "hellasLiquidKgM2": 23.951256156791672
+        },
+        "687": {
+          "oxygenMbar": 0.008070995146248072,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 189.3261094439682,
+          "tempC": -19.616478210880423,
+          "gasDeepMbarEq": 77.03388909888822,
+          "hellasLiquidKgM2": 23.98023313216687
+        },
+        "1400": {
+          "oxygenMbar": 0.008070727608454651,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 197.30088655591058,
+          "tempC": -48.82357795052433,
+          "gasDeepMbarEq": 69.05911198603545,
+          "hellasLiquidKgM2": 0
+        },
+        "3652": {
+          "oxygenMbar": 0.008070705192302477,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 197.99970612280495,
+          "tempC": -60.11076126509153,
+          "gasDeepMbarEq": 68.36029241626704,
+          "hellasLiquidKgM2": 0
+        },
+        "36525": {
+          "oxygenMbar": 0.008070705183637325,
+          "qO2MbarEq": 0.006081837493936829,
+          "boundMbarEq": 0.0000014562664788255375,
+          "totalPMbar": 197.99999999962913,
+          "tempC": -60.11075496393827,
+          "gasDeepMbarEq": 68.35999849749071,
+          "hellasLiquidKgM2": 0
+        }
+      },
+      "maxAbsDeltaFromVII": {
+        "oxygenMbar": {
+          "signed": 0.008070757344156411,
+          "day": 1086
+        },
+        "qO2MbarEq": {
+          "signed": 0.006081837493936829,
+          "day": 2675
+        },
+        "boundMbarEq": {
+          "signed": -0.0060818374939368034,
+          "day": 2397
+        },
+        "totalPMbar": {
+          "signed": 0.0034141037607611224,
+          "day": 101
+        },
+        "tempC": {
+          "signed": -0.00012176550425380128,
+          "day": 22748
+        },
+        "gasDeepMbarEq": {
+          "signed": 0.00608183749220359,
+          "day": 8450
+        },
+        "hellasLiquidKgM2": {
+          "signed": -0.0012253286395136342,
+          "day": 799
+        }
+      },
+      "maxSpeciesClosureMbarEq": 2.4726887204451486e-12,
+      "maxO2ClosureMbarEq": 0,
+      "maxGlobalMassClosureMbarEq": 2.5011104298755527e-12,
+      "maxStartingLocalWaterClosureKgM2": 2.8066438062523957e-13,
+      "firstLiquid": [
+        47,
+        44,
+        146
+      ],
+      "firstExposedMg": [
+        89,
+        70,
+        null
+      ],
+      "firstOpen2p5": [
+        93,
+        75,
+        null
+      ],
+      "lastLiquid": [
+        1231,
+        1290,
+        465
+      ],
+      "oxygenHalfByMassDay": null,
+      "firstDifferenceDay": 1,
+      "life": false,
+      "ejectedO2MbarEq": 0
+    }
+  }
+}

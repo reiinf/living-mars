@@ -7,8 +7,8 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
 let browser;
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',epoch=Date.parse(spec.epoch),day=86400000,t0=epoch+70.25*day/30;
-  const expected=v7?{mass:'1,14 кг',space:'1,06 кг',mm:'2,86 мм',valles:'575 г',before:69.5,full:70,out:'5,83 г'}:{mass:'1,36 кг',space:'835 г',mm:'3,41 мм',valles:'688 г',before:64.5,full:65,out:'66,5 г'};
+  const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),day=86400000,t0=epoch+70.25*day/30;
+  const expected=v8?{mass:'1,23 кг',space:'969 г',mm:'3,08 мм',valles:'624 г',before:66.5,full:67,out:'71,9 г'}:v7?{mass:'1,14 кг',space:'1,06 кг',mm:'2,86 мм',valles:'575 г',before:69.5,full:70,out:'5,83 г'}:{mass:'1,36 кг',space:'835 г',mm:'3,41 мм',valles:'688 г',before:64.5,full:65,out:'66,5 г'};
   const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
   browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
   let checks=0;
@@ -29,7 +29,7 @@ let browser;
     await site(1);await seek(0);eq(await t('depth-site'),'Равнина Эллада');eq(await state(),'ice');eq(await t('depth-ice'),'24 кг');eq(await t('depth-vapor'),'0 г');eq(await pore(),'hidden');eq(await surface(),'hidden');
     const header=await t('depth-date');eq(header,'День 1 · архив');eq(await id('depth-probe').inputValue(),'10');
     eq(await t('depth-pct-diurnal'),'5 %');eq(await t('depth-pct-annual'),'88,6 %');
-    await seek(43);eq(await state(),'ice-vapor');eq(await t('depth-inside'),'0 г');eq(await pore(),'hidden');eq(await t('depth-vapor'),'8,28 г');
+    await seek(v8?41:43);eq(await state(),'ice-vapor');eq(await t('depth-inside'),'0 г');eq(await pore(),'hidden');eq(await t('depth-vapor'),v8?'8,55 г':'8,28 г');
     await seek(57.1163385);eq(await t('depth-inside'),expected.mass);eq(await t('depth-outside'),'0 г');eq(await pore(),'visible');eq(await surface(),'hidden');
     ok((await t('depth-threshold')).includes(expected.space),'Hellas finite outstanding capacity');
     const geometry=selector('.depth-method>summary');await geometry.focus();await page.keyboard.press('Enter');ok(await selector('.depth-method').getAttribute('open')!==null,'method opened from keyboard');

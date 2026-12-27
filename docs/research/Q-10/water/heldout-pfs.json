@@ -1,0 +1,97 @@
+{
+  "source": "MEX-M-PFS-5-DDR-MAPS-V1.0/H2O_LS_LAT.TAB",
+  "sha256": "a6513ca27377ecbd842bd78a4c82cec120a0e6ccc96cafb614997ebb35ea87c5",
+  "zeroGridCells": 1175,
+  "positiveGridCells": 1417,
+  "normalization": "PFS 6.1 mbar, predicted tracer scaled by 610 Pa / local total pressure, fixed 636 Pa dry, no actual topography in the zonal model",
+  "selection": "positive reported retrievals only, coverage >= 70% sine-latitude area in a band, equal Ls-bin, area-weighted RMSE; not a measured total mass",
+  "scenarios": {
+    "1": {
+      "pairCount": 207,
+      "areaEqualLsWeightedRmsePrUm": 4.87973436006891,
+      "constantBaselineRmsePrUm": 6.163715291997536,
+      "poles": [
+        {
+          "band": [
+            -90,
+            -70
+          ],
+          "coveredBins": 18,
+          "observedPeakPrUm": 15.071756179470858,
+          "modelPeakPrUm": 31.57832205327156,
+          "observedPeakLs": 322.5,
+          "modelPeakLs": 227.5
+        },
+        {
+          "band": [
+            70,
+            90
+          ],
+          "coveredBins": 26,
+          "observedPeakPrUm": 54.648762009119345,
+          "modelPeakPrUm": 47.54481633682263,
+          "observedPeakLs": 107.5,
+          "modelPeakLs": 112.5
+        }
+      ]
+    },
+    "3": {
+      "pairCount": 207,
+      "areaEqualLsWeightedRmsePrUm": 7.376521669265776,
+      "constantBaselineRmsePrUm": 6.163715291997536,
+      "poles": [
+        {
+          "band": [
+            -90,
+            -70
+          ],
+          "coveredBins": 18,
+          "observedPeakPrUm": 15.071756179470858,
+          "modelPeakPrUm": 48.00251028474456,
+          "observedPeakLs": 322.5,
+          "modelPeakLs": 227.5
+        },
+        {
+          "band": [
+            70,
+            90
+          ],
+          "coveredBins": 26,
+          "observedPeakPrUm": 54.648762009119345,
+          "modelPeakPrUm": 52.286141124140705,
+          "observedPeakLs": 107.5,
+          "modelPeakLs": 107.5
+        }
+      ]
+    },
+    "20": {
+      "pairCount": 207,
+      "areaEqualLsWeightedRmsePrUm": 18.888522279704777,
+      "constantBaselineRmsePrUm": 6.163715291997536,
+      "poles": [
+        {
+          "band": [
+            -90,
+            -70
+          ],
+          "coveredBins": 18,
+          "observedPeakPrUm": 15.071756179470858,
+          "modelPeakPrUm": 103.77934373928157,
+          "observedPeakLs": 322.5,
+          "modelPeakLs": 227.5
+        },
+        {
+          "band": [
+            70,
+            90
+          ],
+          "coveredBins": 26,
+          "observedPeakPrUm": 54.648762009119345,
+          "modelPeakPrUm": 85.87832679409738,
+          "observedPeakLs": 107.5,
+          "modelPeakLs": 52.5
+        }
+      ]
+    }
+  }
+}

@@ -5,7 +5,7 @@ import {createWorld,DAY,SITES} from '../src/world.js';
 import {cycleSample,archiveLabel} from '../src/cycles/input.js';
 import {polarFrostDiagnostic,saturation} from '../src/cycles/polar.js';
 import {calculate} from '../src/cycles/worker.js';
-const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));const w=createWorld(spec),at=d=>w.sample(w.epoch+d*DAY);
+const spec=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url)));const w=createWorld(spec),at=d=>w.sample(w.epoch+d*DAY);
 const close=(a,b,tol=1e-8)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<tol,'not close: '+a+' / '+b);
 test('polar snapshot diagnoses threshold from partial pressure, not bulk or column gas',()=>{
  const s=at(44.5),data=polarFrostDiagnostic(cycleSample(s,1).polar);

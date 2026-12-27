@@ -5,7 +5,7 @@ import {createWorld,DAY,SITES} from '../src/world.js';
 import {createWorld as frozenWorld} from '../docs/research/Q-07/living-mars/src/world.js';
 import {readSurface,patchGeometry,createSurfaceHistory,chartGeometry,crossings,TRACE_KG} from '../src/surface-observer.js';
 
-const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url))),world=createWorld(spec);
+const spec=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url))),world=createWorld(spec);
 const E=world.epoch,ms=d=>E+d*DAY,frame=d=>world.sample(ms(d));
 const read=(a,i=1)=>readSurface(frame(a).hydrology.sites[i],SITES[i].id);
 const history=createSurfaceHistory(world),win=(d,i=1,span=30)=>history(ms(d),frame(d),i,span);

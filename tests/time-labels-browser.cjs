@@ -6,8 +6,8 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
- const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',epoch=Date.parse(spec.epoch),day=86400000,utc=epoch+70.25*day/30;
- const beforeOpen=v7?69:64;
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),day=86400000,utc=epoch+70.25*day/30;
+ const beforeOpen=v8?66:v7?69:64,beforeLiquid=v8?41:43;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
  let passed=0;
  for(const width of [1440,390,320]){
@@ -25,7 +25,7 @@ let browser;
    const target=sec/86400,expected=await expectAge(target);await page.waitForFunction(t=>document.querySelector('#regional-condition').textContent===t,expected.expected);return expected;
   };
   await page.goto(url);await page.waitForSelector('html[data-ready=true]');await el('cause-region').selectOption('1');await page.locator('#hydro-sites [data-region="1"]').click();
-  for(const age of [...new Set([0,.75,43,44.123,44.82467,64,64.5,65,68.2,beforeOpen,beforeOpen+.5,beforeOpen+1])]){
+  for(const age of [...new Set([0,.75,beforeLiquid,43,44.123,44.82467,64,64.5,65,68.2,beforeOpen,beforeOpen+.5,beforeOpen+1])]){
    const e=await seek(age);eq(await txt('regional-condition'),e.expected);eq(await attr('flow-water','data-active'),String(e.wet>0));
    ok((await txt('causal-step-label')).includes('шаг дня '+e.day),'correct full-step label');
    ok((await txt('hydro-step-label')).includes('шаг дня '+e.day),'correct phase label');
@@ -34,7 +34,7 @@ let browser;
    ok((await txt('metrics-note')).includes('шагу дня '+e.day),'top rates labeled');
    ok((await txt('gas-ledger')).includes('осталось на снимке'),'source remainder distinct');ok((await txt('heat-ledger')).includes('На полный шаг'),'source rate distinct');
    eq(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-   if(age===43){eq(e.liquid,0);ok(e.melt>0,'complete current step contains upcoming melt');eq(await attr('gate-warmth','data-pass'),'false');}
+   if(age===beforeLiquid){eq(e.liquid,0);ok(e.melt>0,'complete current step contains upcoming melt');eq(await attr('gate-warmth','data-pass'),'false');}
    if(age===beforeOpen){eq(e.wet,0);eq(await attr('flow-water','data-active'),'false');eq(await attr('rate-water','data-sign'),'pos');}
   }
   await seek(.75);await page.locator('#interval>summary').click();await page.waitForFunction(()=>document.querySelector('#interval-water-flow').textContent.includes('Полных суточных шагов внутри нет'));ok((await txt('interval-water-flow')).includes('Полных суточных шагов внутри нет'),'no gross flows in partial interval');

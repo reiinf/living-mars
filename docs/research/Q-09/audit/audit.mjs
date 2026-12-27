@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const find=(env,rel,scratch,check)=>[process.env[env],path.join(here,'..',rel),path.join(here,'..',scratch)].find(x=>x&&fs.existsSync(path.join(x,check)));
-const root=[process.env.LIVING_MARS_ROOT,path.resolve(here,'../../../..'),path.resolve(here,'../mars-live-0916')].find(x=>x&&fs.existsSync(path.join(x,'data/world.json')));
+const root=[process.env.LIVING_MARS_ROOT,path.resolve(here,'../../frozen-v7'),path.resolve(here,'../../../..'),path.resolve(here,'../mars-live-0916')].find(x=>x&&fs.existsSync(path.join(x,'data/world.json')));
 assert.ok(root,'set LIVING_MARS_ROOT');
 const brine=find('Q09_BRINE','brine-cycles','mars-next-brinecycles','stand.mjs')??find('Q09_BRINE','brinecycles','mars-next-brinecycles','stand.mjs');
 const redox=find('Q09_REDOX','redox','mars-next-redox','redox.mjs');

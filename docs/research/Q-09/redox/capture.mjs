@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {pathToFileURL,fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const repo=path.resolve(process.argv[2]||process.env.MARS_REPO||'../../../..');
+const repo=path.resolve(process.argv[2]||process.env.MARS_REPO||fileURLToPath(new URL('../../frozen-v7/',import.meta.url)));
 const b=fs.readFileSync(path.join(repo,'data/world.json'));
 const worldSHA256=sha(b);
 if(worldSHA256!=='fb088a9ba2aa981c5ca3d2aa80f9f9c66141cd9dcbfd46d36f87fe9e92c81361')throw Error('Requires exact 0.9.16/VII');

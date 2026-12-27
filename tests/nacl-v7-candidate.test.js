@@ -3,8 +3,8 @@ import {MAX_DEP,MAX_WT,wtAtDepression,binaryMeltPoint,binaryEquilibrate} from '.
 import {createWorld,DAY} from '../src/world.js';import {stepHydrology,diagnoseHydrology} from '../src/hydrology.js';
 import {audit} from '../docs/research/Q-08/nacl-v7-check.mjs';
 const near=(x,y,e)=>assert(Math.abs(x-y)<=e,x+' != '+y);const v7=JSON.parse(fs.readFileSync(new URL('../data/world-v7-candidate.json',import.meta.url)));
-test('public VII equals frozen genesis candidate; VI remains an independently runnable control',()=>{
- const live=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url))),vi=JSON.parse(fs.readFileSync(new URL('../docs/research/Q-08/v6-world.json',import.meta.url)));
+test('released VII equals frozen genesis candidate; VI remains an independently runnable control',()=>{
+ const live=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url))),vi=JSON.parse(fs.readFileSync(new URL('../docs/research/Q-08/v6-world.json',import.meta.url)));
  assert.deepEqual(live,v7);for(const field of ['schema','worldId','seed','epoch','genesis','geology'])assert.deepEqual(live[field],vi[field]);
  assert(live.chapters.length===1&&live.chapters[0].fromDay===0&&live.chapters[0].heat===vi.chapters[0].heat&&live.chapters[0].volatiles===vi.chapters[0].volatiles);
  const zero=s=>{const w=createWorld(s);return w.sample(w.epoch);};const v=zero(live),old=zero(vi);assert.deepEqual(v.atmosphere.state,old.atmosphere.state);assert.equal(v.living,0);

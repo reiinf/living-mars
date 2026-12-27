@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {FRAMES,PINS,MAX_WT,meltPoint,incidence} from './stand.mjs';
 function search(){
- for(const start of [process.env.LIVING_MARS_ROOT,dirname(fileURLToPath(import.meta.url)),process.cwd()].filter(Boolean))
+ for(const start of [process.env.LIVING_MARS_ROOT,fileURLToPath(new URL('../../frozen-v7/',import.meta.url)),dirname(fileURLToPath(import.meta.url)),process.cwd()].filter(Boolean))
  for(let a=resolve(start);;a=dirname(a)){
   for(const p of [a,join(a,'mars-live-0916'),join(a,'living-mars')]){
    const w=join(p,'data/world.json');if(exists(w)&&createHash('sha256').update(read(w)).digest('hex')===PINS.world)return p;

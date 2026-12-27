@@ -5,7 +5,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,epoch=Date.parse(JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))).epoch),url='http://127.0.0.1:'+server.address().port+'/living-mars/',utc=epoch+80.25*day/30;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),url='http://127.0.0.1:'+server.address().port+'/living-mars/',utc=epoch+80.25*day/30;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});let n=0;
  const eq=(x,y,note)=>{assert.equal(x,y,note);n++;},ok=(a,note)=>{assert.ok(a,note);n++;};
  for(const [width,height] of [[1440,900],[390,844],[320,740]]){
@@ -17,7 +17,7 @@ let browser;
   eq(requests.length,0,'no atlas download above fold');
   await id('globe-open-atlas').click();await state();
   eq(await current(),selected);eq(await t('site'),'Равнина Эллада');eq(await t('height'),'−6 040 м');eq(await t('width'),'474 км');
-  eq(await t('wet'),'4,085 %');eq(await requests.filter(x=>x.endsWith('viking.webp')).length,0,'relief only');eq(requests.filter(x=>x.endsWith('mola.bin')).length,1);
+  eq(await t('wet'),v8?'11,835 %':'4,085 %');eq(await requests.filter(x=>x.endsWith('viking.webp')).length,0,'relief only');eq(requests.filter(x=>x.endsWith('mola.bin')).length,1);
   eq(await loc('[data-atlas-region="1"]').getAttribute('aria-pressed'),'true');
   if(width===1440){
    // A real unmodified wheel gesture over the atlas must zoom, not scroll the page.
@@ -65,7 +65,7 @@ let browser;
   const dataURL=await c.evaluate(e=>e.toDataURL()),count=requests.length;
   await id('dock-range').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
   await page.waitForFunction(()=>document.querySelector('#atlas-time').textContent==='День 1 · архив');eq(await t('wet'),'0 %');eq(await t('zoom'),'200%');eq(await c.evaluate(e=>e.toDataURL()),dataURL,'real terrain stays static');eq(requests.length,count);
-  await id('archive-now').click();eq(await t('time'),'День 81 · сейчас');eq(await t('wet'),'4,085 %');
+  await id('archive-now').click();eq(await t('time'),'День 81 · сейчас');eq(await t('wet'),v8?'11,835 %':'4,085 %');
   await id('atlas-home').click();
   // Inject a failed, not-yet-loaded alternate image, then recover with same real static source.
   await page.route('**/assets/regional-atlas/olympus-viking.webp',r=>r.abort());

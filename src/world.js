@@ -27,9 +27,10 @@ function check(w) {
   if(w?.schema!==1 || typeof w.worldId!=='string' || !Number.isInteger(w.seed) || !Number.isFinite(Date.parse(w.epoch)) ||
     !w.epoch.endsWith('Z') || !Number.isFinite(w.genesis?.temperatureC) || !Number.isFinite(w.genesis.pressureMbar) || w.genesis.pressureMbar<=0 ||
     !Array.isArray(w.chapters) || w.chapters[0]?.fromDay!==0) throw Error('Некорректная запись мира');
-  const revisionEngine={'resolved-genesis-v1':'climate-v6','nacl-genesis-v1':'climate-v7'};
+  const revisionEngine={'resolved-genesis-v1':'climate-v6','nacl-genesis-v1':'climate-v7','co2-dry-reference-genesis-v1':'climate-v8'};
+  if(w.chapters.some(c=>c.engine==='climate-v8') && (w.historyRevision!=='co2-dry-reference-genesis-v1' || w.chapters.length!==1))throw Error('Для VIII нужен единый расчёт с начала');
   if((w.historyRevision!==undefined&&(!Object.hasOwn(revisionEngine,w.historyRevision)||revisionEngine[w.historyRevision]!==w.chapters[0]?.engine))||(w.chapters.some(c=>c.engine==='climate-v7')&&(w.historyRevision!=='nacl-genesis-v1'||w.chapters.length!==1)))throw Error('Некорректная редакция архива');
-  const engines=['climate-v1','climate-v2','climate-v3','climate-v4','climate-v5','climate-v6','climate-v7'];
+  const engines=['climate-v1','climate-v2','climate-v3','climate-v4','climate-v5','climate-v6','climate-v7','climate-v8'];
   let last=-1, revision=0,previous=null; const ids=new Set();
   if(w.geology&&![w.geology.gasMbarEq,w.geology.heatDegreeEq].every(x=>Number.isFinite(x)&&x>=0))throw Error('Некорректный запас недр');
   for(const c of w.chapters){
@@ -47,7 +48,7 @@ export function createWorld(spec){
   // Opening stocks of the recalculated canonical world are assigned exactly once.
   // The original scalar genesis, scenario ice, salt and geological budgets are unchanged.
   // In legacy worlds with a later ledger the old migration path remains untouched.
-  if(['climate-v6','climate-v7'].includes(w.chapters[0].engine)){
+  if(['climate-v6','climate-v7','climate-v8'].includes(w.chapters[0].engine)){
     start.gasState=openAtmosphere(start.pressure,start.oxygenMbar,start.geology.gas);
     start.sites=start.sites.map((s,i)=>({...s,column:openingColumn(s,SITES[i],0,start.temp)}));
   }
@@ -55,11 +56,11 @@ export function createWorld(spec){
   function record(day,key,title,text){if(!seen.has(key)){notes.push({day,key,title,text});seen.add(key);}}
   const chapter=day=>w.chapters.filter(c=>c.fromDay<=day).at(-1);
   const dailyWeather=d=>.88+.16*noise(w.seed,d,4)+.04*Math.sin(d*.27);
-  const isResolved=c=>['climate-v5','climate-v6','climate-v7'].includes(c.engine),isWater=c=>c.engine==='climate-v4'||isResolved(c),isDeep=c=>c.engine==='climate-v3'||isWater(c);
+  const isResolved=c=>['climate-v5','climate-v6','climate-v7','climate-v8'].includes(c.engine),isWater=c=>c.engine==='climate-v4'||isResolved(c),isDeep=c=>c.engine==='climate-v3'||isWater(c);
   const waterFrom=w.chapters.find(isWater)?.fromDay,atmosphereFrom=w.chapters.find(isResolved)?.fromDay;
   const airStep=(s,c,weather)=>isResolved(c)?resolvedAirStep(s,c,weather,w.geology):isDeep(c)?volcanicAtmosphere(s,c,weather,w.geology):atmosphere(s,c,weather);
   const habitat=(c,s,i,temp,pressure,meanMolarMass)=>isWater(c)?
-    localWaterStep(s.sites[i],SITES[i],s.day,s.temp,temp,pressure,meanMolarMass,c.engine==='climate-v7'?'bodnar-1993':undefined):
+    localWaterStep(s.sites[i],SITES[i],s.day,s.temp,temp,pressure,meanMolarMass,(c.engine==='climate-v7'||c.engine==='climate-v8')?'bodnar-1993':undefined):
     (isDeep(c)?volcanicLocalStep:localStep)(s.sites[i],SITES[i],s.day+1,temp,pressure);
   function tick(s){
     const c=chapter(s.day), d=s.day+1, weather=dailyWeather(d);
@@ -94,7 +95,7 @@ export function createWorld(spec){
     const observedPressure=resolved?resolved.diagnostics.pressureMbar:mix(a.pressure,b.pressure,f);
     const local=a.sites.map((old,i)=>{
       const x=habitat(c,a,i,b.temp,b.pressure,air.meanMolarMass);
-      if(x.column)waters.push(observeWater(x,SITES[i],f,a.day,mix(a.temp,b.temp,f),observedPressure,resolved?.diagnostics.meanMolarMass,c.engine==='climate-v7'?'bodnar-1993':undefined));
+      if(x.column)waters.push(observeWater(x,SITES[i],f,a.day,mix(a.temp,b.temp,f),observedPressure,resolved?.diagnostics.meanMolarMass,(c.engine==='climate-v7'||c.engine==='climate-v8')?'bodnar-1993':undefined));
       return {localTemp:x.local,...(x.column?{localPressureMbar:x.localPressureMbar}:{thermalFactor:x.thermal,pressureFactor:x.gas,waterCap:x.waterCap}),
         waterAfter:x.water,waterGainPp:100*x.waterGain,waterLossPp:100*x.waterLoss,waterPp:100*(b.sites[i].water-old.water),
         seedPp:100*x.seed,growthPp:100*x.livingGrowth,lossPp:100*x.loss,lifePp:100*(b.sites[i].life-old.life),
@@ -110,7 +111,7 @@ export function createWorld(spec){
       ...(resolved?{oxygenMixingDelta:air.oxygenMixingDelta,greenhouseCO2Mbar:air.greenhouseCO2Mbar,
         greenhouseReferenceCO2Mbar:air.greenhouseReferenceCO2Mbar}:{})};
     const atmosphere=resolved?{fromDay:atmosphereFrom,...resolved,flows:air.gasFlows,
-      ...(['climate-v6','climate-v7'].includes(c.engine)?{escapeMethod:{id:air.escapeDiagnosis.method,fromDay:c.fromDay,diagnostics:air.escapeDiagnosis}}:{})}:null;
+      ...(['climate-v6','climate-v7','climate-v8'].includes(c.engine)?{escapeMethod:{id:air.escapeDiagnosis.method,fromDay:c.fromDay,diagnostics:air.escapeDiagnosis}}:{})}:null;
     const geochemistry=resolved?{sites:waters.map((column,i)=>diagnoseGeochemistry({
       siteId:SITES[i].id,column,atmospherePressureMbar:observedPressure,
       atmosphericPartialsMbar:Object.fromEntries(Object.entries(resolved.diagnostics.species).map(([id,v])=>[id,v.partialMbar])),

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createWorld,SITES,DAY} from '../src/world.js';
 import {groundSection as ledger,amplitudeAtDepth as amplitude,massLabel} from '../src/ground-section.js';
-const w=createWorld(JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url))));
+const w=createWorld(JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url))));
 const at=(age,i)=>w.sample(w.epoch+age*DAY).hydrology.sites[i];
 const obs=(age,i)=>ledger(at(age,i),SITES[i].id);
 function near(a,b,tol=1e-8){assert.ok(Math.abs(a-b)<tol,`${a} vs ${b}`);}
