@@ -95,6 +95,20 @@
 <article><label>Давление</label><strong><span id="pressure">6,36</span> <small>мбар</small></strong><div class="under"><i class="air"></i><span id="pressure-delta">На старте: 6,36 мбар</span></div></article>
 <article><label id="water-label">Влажная площадь</label><strong><span id="water">0,0</span> <small>%</small></strong><div class="under"><i class="water"></i><span id="water-delta">В наблюдаемых районах</span></div></article>
 <article><label>Живой покров</label><strong><span id="life">0,0</span> <small>%</small></strong><div class="under"><i class="life"></i><span id="life-delta">В наблюдаемых районах</span></div></article><article class="oxygen-metric"><label>Кислород O₂</label><strong><span id="oxygen">0,1300</span> <small>%</small></strong><div class="under"><i class="oxy"></i><span id="oxygen-delta">Начальная доля</span></div></article></div>
+<details id="interval" class="comparison interval">
+ <summary><span class="compare-title"><span class="compare-symbol" aria-hidden="true">24ч</span><span><strong>Между снимками</strong><small id="interval-preview">Изменения за последние 24 земных часа до выбранного снимка</small></span></span><span class="compare-plus disclosure-icon" aria-hidden="true">+</span></summary>
+ <div class="interval-body">
+  <p class="interval-caption" id="interval-status"></p>
+  <div id="interval-readings">
+   <p class="interval-dates"><time id="interval-start"></time> → <time id="interval-end"></time> UTC<br><span id="interval-age"></span></p>
+   <div class="interval-grid">
+    <article><h3>Атмосфера</h3><p id="interval-air-net"></p><p id="interval-heat"></p><p id="interval-air-bal"></p><p id="interval-gases"></p></article>
+    <article><div class="interval-site"><h3>Вода в колонке</h3><label>Район <select id="interval-site"><option value="0">Маринер</option><option value="1" selected>Эллада</option><option value="2">Олимп</option></select></label></div>
+     <p id="interval-water-net"></p><p id="interval-water-range"></p><p id="interval-water-flow"></p></article>
+   </div>
+  </div>
+ </div>
+</details>
 <details id="comparison" class="comparison">
  <summary><span class="compare-title"><span class="compare-symbol" aria-hidden="true">A↔B</span><span><strong>Сравнить два момента</strong><small>Зафиксируйте две даты и посмотрите, что изменилось</small></span></span><span class="compare-plus disclosure-icon" aria-hidden="true">+</span></summary>
  <div class="compare-body">
