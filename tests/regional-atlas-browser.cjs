@@ -19,6 +19,33 @@ let browser;
   eq(await current(),selected);eq(await t('site'),'Равнина Эллада');eq(await t('height'),'−6 040 м');eq(await t('width'),'474 км');
   eq(await t('wet'),'4,085 %');eq(await requests.filter(x=>x.endsWith('viking.webp')).length,0,'relief only');eq(requests.filter(x=>x.endsWith('mola.bin')).length,1);
   eq(await loc('[data-atlas-region="1"]').getAttribute('aria-pressed'),'true');
+  if(width===1440){
+   // A real unmodified wheel gesture over the atlas must zoom, not scroll the page.
+   const canvas=id('atlas-map'),atlas=id('regional-atlas');
+   await canvas.scrollIntoViewIfNeeded();const box=await canvas.boundingBox();
+   let pageY=await page.evaluate(()=>scrollY);
+   await page.mouse.move(box.x+box.width*.42,box.y+box.height*.52);
+   await page.mouse.wheel(0,-120);
+   await page.waitForFunction(()=>Number(document.querySelector('#regional-atlas').dataset.zoom)>1,{},{timeout:2000});
+   ok(Number(await atlas.getAttribute('data-zoom'))>1,'ordinary wheel zooms without Ctrl');
+   eq(await page.evaluate(()=>scrollY),pageY,'map wheel never moves the document');eq(await current(),selected);
+   await page.mouse.wheel(0,120);await page.waitForFunction(()=>Number(document.querySelector('#regional-atlas').dataset.zoom)<1.001);
+   eq(await t('zoom'),'100%');eq(await page.evaluate(()=>scrollY),pageY);
+   await canvas.evaluate(e=>{const r=e.getBoundingClientRect();e.dispatchEvent(new WheelEvent('wheel',{deltaY:-3,deltaMode:1,clientX:r.left+r.width*.5,clientY:r.top+r.height*.5,bubbles:true,cancelable:true}));});
+   ok(Number(await atlas.getAttribute('data-zoom'))>1,'line-mode wheel zooms with no modifier');
+   const prev=await atlas.getAttribute('data-zoom');
+   await canvas.evaluate(e=>e.dispatchEvent(new WheelEvent('wheel',{deltaY:0,deltaX:120,bubbles:true,cancelable:true})));
+   eq(await atlas.getAttribute('data-zoom'),prev,'horizontal scroll does not change zoom');
+   await id('atlas-home').click();eq(await t('zoom'),'100%');
+   // The rest of the site still scrolls normally.
+   const outside=await loc('.ra-reading').boundingBox();
+   const currentZoom=await atlas.getAttribute('data-zoom');
+   pageY=await page.evaluate(()=>scrollY);
+   await page.mouse.move(outside.x+Math.min(50,outside.width/2),Math.min(height-50,Math.max(100,outside.y+100)));
+   await page.mouse.wheel(0,250);await page.waitForFunction(y=>scrollY!==y,pageY);
+   eq(await atlas.getAttribute('data-zoom'),currentZoom);eq(await current(),selected);
+  }
+
   await id('atlas-plus').click();eq(await t('zoom'),'200%');eq(await t('width'),'237 км');await id('atlas-plus').click();eq(await t('zoom'),'400%');
   eq(await t('width'),'119 км');ok(await id('atlas-plus').isDisabled());eq(await current(),selected);
   const c=id('atlas-map'),rect=await c.boundingBox(),old=await t('coord');await (width<=390?c.tap({position:{x:rect.width*.67,y:rect.height*.62}}):c.click({position:{x:rect.width*.67,y:rect.height*.62}}));ok((await t('coord'))!==old,'probe moves on click');ok((await id('atlas-line').getAttribute('d')).length>300,'visible measured profile');

@@ -115,7 +115,15 @@ export function installRegionalAtlas({selectRegion},doc=document){
  cn.addEventListener('pointerdown',e=>{if(state!=='ready'||e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,view:atlasView(camera),moved:false};cn.setPointerCapture?.(e.pointerId);});
  cn.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved&&camera.zoom>1){const r=cn.getBoundingClientRect();cameraTo({zoom:drag.view.zoom,x:drag.view.x-dx/r.width*drag.view.span,y:drag.view.y-dy/r.height*drag.view.span});}});
  cn.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;if(!drag.moved)probeAt(relative(e));drag=null;});cn.addEventListener('pointercancel',()=>{drag=null;});
- cn.addEventListener('wheel',e=>{if(state!=='ready'||!e.ctrlKey)return;e.preventDefault();zoomAt(e.deltaY>0?.8:1.25,relative(e));},{passive:false});
+ // Match the globe and crater viewer: ordinary vertical wheel/pinch on the map
+ // zooms towards the cursor; the enclosing page remains scrollable outside it.
+ cn.addEventListener('wheel',e=>{
+  if(state!=='ready'||!Number.isFinite(e.deltaY)||e.deltaY===0)return;
+  e.preventDefault();e.stopPropagation();
+  const delta=clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?450:1),-520,520);
+  const target=clamp(camera.zoom*Math.exp(-delta*.0022),1,4);
+  if(target!==camera.zoom)cameraTo(atlasZoom(camera,target,relative(e)));
+ },{passive:false});
  const home=()=>{camera=atlasCamera();if(entry)probe=atlasPoint(entry.bounds,SITES[index].lat,SITES[index].lon);paint();};
  cn.addEventListener('keydown',e=>{if(state!=='ready')return;if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')home();else zoomAt(e.key==='-'?.5:2);return;}
   const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!step)return;e.preventDefault();const v=atlasView(camera),k=v.span/30;
