@@ -442,3 +442,36 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .instruments:fullscreen .region-caption,.instruments.is-expanded .region-caption{top:calc(max(12px,env(safe-area-inset-top)) + 43px);left:max(12px,env(safe-area-inset-left))}
 @media(max-width:670px){.region-caption{top:48px;left:8px;width:224px;height:76px;padding:4px 6px}.region-caption button{font-size:12px}.region-caption-reading{gap:4px}.instruments:fullscreen .region-caption,.instruments.is-expanded .region-caption{top:calc(max(8px,env(safe-area-inset-top)) + 39px);left:max(8px,env(safe-area-inset-left))}}
 @media(max-width:360px){.region-caption{top:57px;height:64px;padding-block:3px}.region-caption button{height:17px}.region-caption-kind{height:11px;font-size:9px}.region-caption-reading{height:14px}}
+
+/* V-05. A canonical local water ledger beside an explicitly independent InSight example. */
+.ground-section{--depth-ink:#263d37;--depth-secondary:#435a50;display:grid;grid-template-columns:1fr 1fr;border:1px solid #aeb8a9;border-radius:12px;overflow:hidden;margin:12px 0 24px;color:var(--depth-ink);scroll-margin-top:94px}
+.ground-section *{box-sizing:border-box}.ground-section :is(h3,p,dl,dd){margin:0}
+.depth-ledger,.depth-thermal{min-width:0;padding:clamp(17px,2.7vw,34px)}
+.depth-ledger{background:#e8ede2}.depth-thermal{background:#f4efe4;border-inline-start:1px solid #b2b8a7;display:flex;flex-direction:column;align-items:stretch}
+.depth-tag{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.065em;font:600 10px/1.5 ui-monospace,monospace;color:#4b6055;margin-bottom:10px}
+.ground-section h3{font-size:clamp(21px,2.4vw,32px);font-weight:550;line-height:1.04;letter-spacing:-.03em;color:#233a33;text-wrap:balance}
+.depth-place{font-weight:700;font-size:15px;padding-top:12px}.depth-verdict,.depth-intro{font-size:14px;line-height:1.46;color:var(--depth-secondary);margin-top:5px!important}
+.depth-diagram-note{font:500 11px/1.5 ui-monospace,monospace;color:#476154;padding-top:12px}
+.depth-stack{display:grid;grid-template-columns:minmax(52px,20%) minmax(0,1fr);margin:5px 0 10px;border-block:1px solid #aabab0;align-items:stretch}
+#ground-diagram{display:block;width:100%;height:100%;min-height:110px;max-height:174px}.depth-has-vapor,.depth-has-open,.depth-has-pore{visibility:hidden}
+#ground-diagram[data-vapor="true"] .depth-has-vapor,#ground-diagram[data-water="open"] .depth-has-open,#ground-diagram:is([data-water="open"],[data-water="pore"]) .depth-has-pore{visibility:visible}
+.depth-readings{display:grid;grid-template-rows:repeat(3,minmax(36px,1fr))}.depth-readings>div,.depth-bottom>div{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0}
+.depth-readings>div{padding:6px 0 6px 12px}.depth-readings>div+div{border-top:1px solid #bdc9bc}
+.ground-section dt{font-size:13px;line-height:1.3}.ground-section dd{font:650 13px/1.3 ui-monospace,monospace;white-space:nowrap;letter-spacing:-.02em;color:#263d37}
+.depth-limit label{display:block;font-size:13px}.depth-limit meter{appearance:none;display:block;margin:7px 0 12px;width:100%;height:5px;border:0;border-radius:3px;background:#d3d9cd}
+.depth-limit meter::-webkit-meter-bar{border:0;background:#cbd5c8;border-radius:3px;height:5px}
+.depth-limit meter::-webkit-meter-optimum-value,.depth-limit meter::-webkit-meter-suboptimum-value,.depth-limit meter::-webkit-meter-even-less-good-value{background:#52766c;border-radius:3px}
+.depth-limit meter::-moz-meter-bar{background:#52766c}.depth-limit meter[hidden]{display:none}
+.depth-bottom{display:grid;gap:5px;border-top:1px dashed #b6c1b2;padding-top:9px}
+.depth-method{font-size:13px;margin-top:12px;border-top:1px solid #bcc6b9;padding-top:8px}.depth-method summary{cursor:pointer;font-weight:600}.depth-method p{margin:6px 0 1px;line-height:1.4;color:#40574c}
+.depth-wave{display:block;width:100%;max-width:380px;align-self:center;max-height:195px;min-height:98px;margin:6px 0 0}.depth-daily-stroke,.depth-season-stroke{stroke-width:2.2;fill:none}.depth-daily-stroke{stroke:#954626}.depth-season-stroke{stroke:#29666d;stroke-dasharray:6 3}
+.depth-slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-top:0}.depth-slider output{font:650 13px/1.3 ui-monospace,monospace}.depth-slider input{width:100%;margin:0;accent-color:#4b6055;grid-column:1/-1;min-height:25px;cursor:pointer}
+.depth-results{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #c8c3b4;padding:7px 0;margin-top:3px!important}.depth-results>div{padding-inline:7px}.depth-results>div+div{border-left:1px solid #c8c3b4}.depth-results>div:first-child{padding-left:0}.depth-results dt:before{display:inline-block;width:11px;vertical-align:middle;border-top:2px solid #954626;content:"";margin-right:5px}.depth-results>div+div dt:before{border-top:2px dashed #29666d}.depth-results dd{font-size:18px;margin-top:2px}
+#depth-extrapolation{font-size:12px;line-height:1.42;color:#4b5449;margin:6px 0}.depth-source{color:#2e584e;text-underline-offset:.2em;font-size:12px}
+.ground-section :focus-visible{outline:2px solid #4a6360;outline-offset:3px;border-radius:3px}
+@media(max-width:750px){.ground-section{grid-template-columns:minmax(0,1fr)}.depth-thermal{border-inline-start:0;border-top:1px solid #b2b8a7}.ground-section h3{font-size:23px}.depth-tag{font-size:9px}}
+@media(max-width:390px){.depth-ledger,.depth-thermal{padding:14px}.depth-stack{grid-template-columns:43px minmax(0,1fr)}.depth-readings>div{padding-inline-start:6px}.ground-section dt,.ground-section dd{font-size:12px}.depth-results dd{font-size:16px}}
+
+.ground-section .depth-inventory{font-size:12px;line-height:1.4;margin-top:8px;color:#40574c}
+.depth-method summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.depth-method summary::-webkit-details-marker{display:none}.depth-method summary::after{content:"";width:7px;height:7px;margin:0 3px 4px 0;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);flex:none}.depth-method[open] summary::after{margin:4px 3px 0 0;transform:rotate(225deg)}

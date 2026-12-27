@@ -216,6 +216,44 @@
 <div class="hydro-sites" id="hydro-sites" role="group" aria-label="Выбрать район для водного баланса">
   <button type="button" data-region="0" aria-pressed="false" disabled><span>01</span> Маринер</button><button type="button" data-region="1" aria-pressed="true" disabled><span>02</span> Эллада</button><button type="button" data-region="2" aria-pressed="false" disabled><span>03</span> Олимп</button>
 </div>
+<article class="ground-section" id="ground-slice" aria-labelledby="depth-title">
+  <div class="depth-ledger">
+    <div class="depth-tag"><span>Срез · 1 м² модели</span><span id="depth-date">—</span></div>
+    <h3 id="depth-title">Где находится вода?</h3>
+    <p class="depth-place" id="depth-site">Выбранный район</p><p class="depth-verdict" id="depth-verdict">Загружается снимок района…</p>
+    <p class="depth-diagram-note">Схема без масштаба. Массы воды на 1 м².</p>
+    <div class="depth-stack">
+      <svg id="ground-diagram" aria-hidden="true" focusable="false" viewBox="0 0 90 132" preserveAspectRatio="none">
+        <defs><pattern id="depth-grain" width="13" height="12" patternUnits="userSpaceOnUse"><path d="M1 4l3 -1m3 6l3 1" stroke="#b09a78" stroke-width="1"/></pattern></defs>
+        <rect x="0" y="0" width="90" height="54" fill="#dce8df"/><path d="M0 50l10 -2 9 2 14 -1 8 3 12 -3 10 1 11 -3 16 2v84H0z" fill="#cdb28e"/>
+        <path d="M0 56h90v78H0z" fill="url(#depth-grain)"/><path d="M0 50l10 -2 9 2 14 -1 8 3 12 -3 10 1 11 -3 16 2" fill="none" stroke="#746647" stroke-width="2"/>
+        <g class="depth-has-vapor" fill="none" stroke="#438081" stroke-width="1.6" stroke-linecap="round"><path d="M14 29q9 -5 19 0t21 -1M35 21q7 -3 14 0t18 -1"/></g>
+        <path class="depth-has-open" d="M4 47q17 2 33 0t25 -1" stroke="#236574" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <g class="depth-has-pore" fill="#346b78" stroke="#e0e9da" stroke-width=".8"><ellipse cx="22" cy="82" rx="4" ry="2.1"/><ellipse cx="53" cy="95" rx="3" ry="2"/><ellipse cx="33" cy="111" rx="4" ry="2"/></g>
+      </svg>
+      <dl class="depth-readings"><div><dt>Пар в воздухе над площадкой</dt><dd id="depth-vapor">—</dd></div><div><dt>Жидкость вне пор</dt><dd id="depth-outside">—</dd></div><div><dt>Жидкость в порах</dt><dd id="depth-inside">—</dd></div></dl>
+    </div>
+    <div class="depth-limit"><label for="depth-pore-meter" id="depth-threshold">Предел удержания жидкости порами</label><meter id="depth-pore-meter" min="0" max="1" value="0" aria-label="Заполнение до модельного предела удержания пор">0</meter></div>
+    <dl class="depth-bottom"><div><dt>Лёд · глубина неизвестна</dt><dd id="depth-ice">—</dd></div><div><dt>Грунт · среднее по колонке</dt><dd id="depth-temperature">—</dd></div></dl>
+    <p id="depth-inventory" class="depth-inventory"></p>
+    <details class="depth-method"><summary>Можно ли определить глубину воды?</summary><p>Нет. Эта модель различает запасы воды и предел удержания пор, но не раскладывает массу и температуру по слоям.</p><p id="depth-geometry"></p></details>
+  </div>
+  <div class="depth-thermal">
+    <div class="depth-tag"><span>Отдельный пример · по данным InSight</span></div>
+    <h3>Как глубоко проникают колебания температуры?</h3>
+    <p class="depth-intro">День сменяется ночью, сезон сменяется сезоном. Сравните, какая доля каждого перепада остаётся на глубине в грунте у станции InSight. Это не профиль выбранного района.</p>
+    <svg class="depth-wave" viewBox="0 0 300 154" role="img" aria-labelledby="depth-chart-title"><title id="depth-chart-title">Затухание амплитуды суточного и сезонного циклов по глубине. Числа для выбранной глубины приведены под графиком.</title>
+      <g fill="none" stroke="#ccc3b2" stroke-width=".9"><path d="M38 24H278M38 58H278M38 92H278M38 126H278"/><path d="M38 24V126M158 24V126M278 24V126" stroke-dasharray="2 3"/></g>
+      <g fill="#4a514a" font-family="system-ui,sans-serif" font-size="9"><text x="2" y="27">0 см</text><text x="2" y="61">10</text><text x="2" y="95">20</text><text x="2" y="129">30</text><text x="36" y="143">0 %</text><text x="158" y="143" text-anchor="middle">50 %</text><text x="282" y="143" text-anchor="end">100 %</text></g>
+      <line id="depth-guide" x1="38" x2="278" y1="58" y2="58" stroke="#313d39" opacity=".8" stroke-dasharray="2 2"/>
+      <path id="depth-line-diurnal" class="depth-daily-stroke"/><path id="depth-line-annual" class="depth-season-stroke"/>
+      <circle id="depth-marker-diurnal" r="3.7" fill="#954626" stroke="white"/><circle id="depth-marker-annual" r="3.7" fill="#29666d" stroke="white"/>
+    </svg>
+    <div class="depth-slider"><label for="depth-probe">Глубина примера</label><output id="depth-probe-output" for="depth-probe">10 см</output><input id="depth-probe" type="range" min="0" max="30" step="1" value="10" aria-describedby="depth-extrapolation"></div>
+    <dl class="depth-results"><div><dt>За один сол</dt><dd id="depth-pct-diurnal">—</dd></div><div><dt>За марсианский год</dt><dd id="depth-pct-annual">—</dd></div></dl>
+    <p id="depth-extrapolation">Доли амплитуды на поверхности.</p><a class="depth-source" href="https://doi.org/10.1029/2024GL108600">Источник: измерения и оценки InSight</a>
+  </div>
+</article>
 <div class="hydro-desk">
   <article class="hydro-land" aria-label="Географический паспорт района">
     <div class="hydro-caption"><span id="hydro-kind">Ударная впадина</span><span id="hydro-coord"></span></div>
