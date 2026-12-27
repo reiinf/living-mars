@@ -419,3 +419,26 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .cycle-track::after{content:'';position:absolute;top:-3px;bottom:-3px;left:var(--frost);width:2px;background:#263d32}
 .cycle-key{font:11px/1.4 Arial,sans-serif;color:#4d5c51;margin:4px 0}.cycle-key span{font-weight:bold;color:#263d32}
 .cycle-shortcut{white-space:nowrap;color:#3b5f46;text-underline-offset:2px}
+
+/* 0.9.13 — region geometry is an overlay, not a resizable layout row. */
+.region-caption[hidden]{display:none}
+.region-caption{position:absolute;z-index:5;pointer-events:none;top:48px;left:12px;width:232px;height:80px;padding:5px 8px;border:1px solid #948269c7;background:#1f241ded;color:#e5e6d5;font:10px/1.3 Arial,sans-serif;box-shadow:0 2px 9px #0e100e77}
+.region-caption button{display:flex;align-items:center;justify-content:space-between;width:100%;height:20px;gap:4px;padding:0;border:0;background:transparent;color:#ffe0b6;font:700 13px/1 Arial,sans-serif;text-align:left;pointer-events:auto}
+.region-caption button:hover{color:#fff3dc;text-decoration:underline}.region-caption button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.region-caption-kind{height:13px;font-size:10px;color:#c5baa2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.region-caption-reading{height:16px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.region-caption-reading strong{font:600 11px/1 var(--mono);color:#e9f1e4}
+#region-caption-light{margin-left:auto;color:#d9bd98;font:10px/1 var(--mono)}
+.region-caption[data-preview=true]{border-color:#e1b080}
+.model-point{width:32px;height:32px;display:grid;place-items:center;z-index:1}
+.model-point .point-num{width:28px;height:28px;font-size:12px;border-width:2px;box-shadow:0 0 0 3px #201d18b0}
+.model-point .point-label{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);width:98px;height:34px;padding:3px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--tone);background:#22251ef2;pointer-events:auto;gap:2px;color:#fff4db;font:600 11px/1 Arial,sans-serif}
+.model-point .point-label .point-val{position:static;inset:auto;transform:none;padding:0;border:0;background:none;color:#f6ecda;font:10px/1 var(--mono);letter-spacing:-.25px}
+.model-point[data-side=left] .point-label{left:auto;right:calc(100% + 4px)}
+.model-point[data-side=below] .point-label{left:50%;top:calc(100% + 4px);transform:translateX(-50%)}
+.model-point[data-side=above] .point-label{left:50%;top:auto;bottom:calc(100% + 4px);transform:translateX(-50%)}
+.model-point[data-side=hidden] .point-label{visibility:hidden;pointer-events:none}
+.model-point:hover .point-num,.model-point:focus-visible .point-num{outline:2px solid #fff4d8;outline-offset:3px}
+.instruments:fullscreen .region-caption,.instruments.is-expanded .region-caption{top:calc(max(12px,env(safe-area-inset-top)) + 43px);left:max(12px,env(safe-area-inset-left))}
+@media(max-width:670px){.region-caption{top:48px;left:8px;width:224px;height:76px;padding:4px 6px}.region-caption button{font-size:12px}.region-caption-reading{gap:4px}.instruments:fullscreen .region-caption,.instruments.is-expanded .region-caption{top:calc(max(8px,env(safe-area-inset-top)) + 39px);left:max(8px,env(safe-area-inset-left))}}
+@media(max-width:360px){.region-caption{top:57px;height:64px;padding-block:3px}.region-caption button{height:17px}.region-caption-kind{height:11px;font-size:9px}.region-caption-reading{height:14px}}

@@ -38,11 +38,16 @@
 <div id="probe-local">—</div><div id="probe-height">—</div>
 <p id="probe-basis"></p><p id="probe-near"></p><p id="probe-impact" hidden></p><p class="probe-disclaimer">Условная температура, не измерение.</p>
 </div><span class="sr-only" id="probe-announcement" aria-live="polite"></span><div class="model-points" id="model-points" hidden aria-label="Расчётные районы на планете">
-<button class="model-point" data-region="0" type="button" hidden disabled><span class="point-num">01</span><span class="point-val"></span></button>
-<button class="model-point" data-region="1" type="button" hidden disabled><span class="point-num">02</span><span class="point-val"></span></button>
-<button class="model-point" data-region="2" type="button" hidden disabled><span class="point-num">03</span><span class="point-val"></span></button>
+<button class="model-point" data-region="0" type="button" hidden disabled><span class="point-num" aria-hidden="true">01</span><span class="point-label" aria-hidden="true"><b>Маринер</b><span class="point-val"></span></span></button>
+<button class="model-point" data-region="1" type="button" hidden disabled><span class="point-num" aria-hidden="true">02</span><span class="point-label" aria-hidden="true"><b>Эллада</b><span class="point-val"></span></span></button>
+<button class="model-point" data-region="2" type="button" hidden disabled><span class="point-num" aria-hidden="true">03</span><span class="point-label" aria-hidden="true"><b>Олимп</b><span class="point-val"></span></span></button>
 </div><button id="impact-point" class="impact-point" type="button" aria-label="Кратер первичного удара — приблизить" hidden disabled><span class="impact-cross" aria-hidden="true"></span><span class="impact-marker-label">Удар</span></button><button id="fracture-point" class="impact-point fracture-point" type="button" aria-label="Условная область раскрытия недр — приблизить" hidden disabled><span class="impact-cross" aria-hidden="true"></span><span class="impact-marker-label">Условная зона</span></button></div>
-<div class="layer-switch" id="layer-switch" role="group" aria-label="Слой глобуса">
+<aside id="region-caption" class="region-caption" hidden aria-label="Выбранный район и две оценки температуры">
+<button type="button" id="region-caption-focus" title="Показать этот район в центре глобуса"><span id="region-caption-name">Долины Маринер</span><span aria-hidden="true">›</span></button>
+<div class="region-caption-kind" id="region-caption-kind">Система каньонов</div>
+<div class="region-caption-reading"><span>Поверхность</span><strong id="region-caption-surface">—</strong><span id="region-caption-light">—</span></div>
+<div class="region-caption-reading"><span id="region-caption-step-label">Среда за шаг</span><strong id="region-caption-step">—</strong></div>
+</aside><div class="layer-switch" id="layer-switch" role="group" aria-label="Слой глобуса">
 <button data-layer="world" aria-pressed="true" disabled>Мир</button>
 <button data-layer="elevation" aria-pressed="false" disabled>Высоты</button>
 <button data-layer="thermal" aria-pressed="false" disabled>Тепло</button>
@@ -78,11 +83,11 @@
 </div>
 <div class="layer-tools environment-tools" id="environment-tools" hidden>
 <div class="layer-head"><span class="layer-kicker" id="layer-moment">ТРИ МОДЕЛЬНЫХ РАЙОНА</span><div class="layer-selectors">
-<label class="sr-only" for="environment-field">Показатель слоя среды</label><select id="environment-field" disabled><option value="temperature">Температура</option><option value="water">Влажная площадь</option><option value="ice">Запас льда</option><option value="life">Живой покров</option></select>
+<label class="sr-only" for="environment-field">Показатель слоя среды</label><select id="environment-field" disabled><option value="temperature">T поверхности</option><option value="water">Влажная площадь</option><option value="ice">Запас льда</option><option value="life">Живой покров</option></select>
 <label class="sr-only" for="inspect-region">Район на глобусе</label><select id="inspect-region" disabled><option value="0">Маринер</option><option value="1" selected>Эллада</option><option value="2">Олимп</option></select>
 </div></div>
 <div class="layer-legend" id="layer-legend"></div>
-<div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-temp">—</strong><strong id="inspect-pressure" hidden>—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
+<div class="observation-readout"><span id="inspect-name">Равнина Эллада</span><strong id="inspect-surface">—</strong><strong id="inspect-temp">—</strong><strong id="inspect-pressure" hidden>—</strong><strong id="inspect-water">—</strong><strong id="inspect-life">—</strong></div>
 <p class="layer-note" id="inspect-cause"></p><p class="layer-note" id="layer-description">Цветные метки относятся только к трём расчётным районам, не к остальной планете.</p>
 </div></div><dialog id="impact-dialog" class="impact-dialog" aria-labelledby="impact-dialog-title"><div class="impact-dialog-head"><div><p class="hydro-caption" id="impact-dialog-kicker">РЕАЛЬНАЯ КАРТА · АРХИВНАЯ МОЗАИКА CTX</p><h3 id="impact-dialog-title">Равнина Элизий</h3></div><button type="button" id="impact-dialog-close" aria-label="Закрыть локальный план">×</button></div><div class="ctx-observed" id="impact-panel-observed">
  <div class="ctx-layer-row"><div class="ctx-layer-switch"><button type="button" id="ctx-scenario-toggle" aria-pressed="false" aria-controls="ctx-map" disabled><span class="ctx-toggle-dot" aria-hidden="true"></span>Модель кратера</button><span id="ctx-scenario-status" aria-live="polite">Выключена · реальные снимки</span></div><span id="ctx-resolution">48 м/пиксель в карте</span></div>

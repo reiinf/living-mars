@@ -4,7 +4,8 @@ import {createTimeline} from './timeline.js';
 import {createObservationClock} from './observation-clock.js';
 import {createJournalRenderer} from './journal-navigation.js';
 import {causeView,signed} from './causes.js';
-import {OBSERVATION_FIELDS,POLAR_TARGETS,fieldNote,observation} from './observation.js';
+import {OBSERVATION_FIELDS,POLAR_TARGETS,displayFieldNote,observation,regionWeather} from './observation.js';
+import {layoutRegionLabels} from './region-labels.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from './solar.js';
 import {renderAtmosphere,renderChemistry,scenarioPreview} from './laboratory.js';
 import {waterBases} from './water-basis.js';
@@ -96,7 +97,7 @@ function installFullscreen(){
 let observationClock;
 const modelNow=()=>observationClock.modelAtUtc(Date.now());
 let intervalUI,cycleUI,world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
-let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
+let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null,hoverRegion=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
 const detailShortNames={overview:'VIKING', 'mdim-6k':'MDIM 2.1 · 6K','mdim-12k':'MDIM 2.1 · 12K',mixed:'РАЗНЫЕ УРОВНИ'};
@@ -184,7 +185,7 @@ function renderProbe(point){
  $('probe-basis').textContent='Средняя '+fmt(s.temp,1)+'°; широта '+signed(t.latitudePart,1)+'°; свет '+signed(t.lightPart,1)+'°.';
  let nearest=-1,dist=2.5;
  for(let i=0;i<SITES.length;i++){const a=Math.acos(sunlight(point.lat,point.lon,SITES[i]))*180/Math.PI;if(a<dist){dist=a;nearest=i;}}
- if(nearest>=0){const r=observation(s,nearest);$('probe-near').textContent='Рядом точка «'+r.name+'»: '+(s.hydrology?'T среды ':'T шага ')+r.temperatureText+', влажная площадь '+r.waterText+', живой покров '+r.lifeText+'.';}
+ if(nearest>=0){const r=observation(s,nearest);$('probe-near').textContent='Рядом точка «'+r.name+'»: '+(s.hydrology?'T среды за суточный шаг ':'T шага ')+r.temperatureText+', влажная площадь '+r.waterText+', живой покров '+r.lifeText+'.';}
  else $('probe-near').textContent='Вне расчётных точек: вода и жизнь не определены.';
  const impactNote=$('probe-impact');
  impactNote.hidden=!point.impact;impactNote.textContent=point.impact?'Зона сценарного первичного удара. Рисунок поверхности вымышлен; высота MOLA показывает реальный фон без модельного кратера.':'';
@@ -206,7 +207,7 @@ function renderLegend(s){
  const frag=document.createDocumentFragment(),definition=OBSERVATION_FIELDS[environmentField];
  for(const item of definition.legend){const span=document.createElement('span'),dot=document.createElement('i');span.className='legend-item';span.dataset.tone=item.tone;dot.setAttribute('aria-hidden','true');span.append(dot,document.createTextNode(item.label));frag.append(span);}
  $('layer-legend').replaceChildren(frag);
- $('layer-description').textContent=fieldNote(environmentField,s.hydrology)+' Только три точки наблюдения, не глобальная карта.';
+ $('layer-description').textContent=displayFieldNote(environmentField,s.hydrology)+' Только три точки наблюдения, не глобальная карта.';
 }
 function renderObservation(s,v){
  lastView={s,v};
@@ -214,30 +215,67 @@ function renderObservation(s,v){
  if(layer==='thermal')$('thermal-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ');
  if(layer!=='environment')return;
  renderLegend(s);$('layer-moment').textContent='ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ')+' · 3 РАЙОНА';
+ const sun=solarAt(world.epoch,v.ms);
  for(const [i,point] of modelPoints.entries()){
-  const info=observation(s,i,environmentField);point.dataset.tone=info.tone;point.querySelector('.point-val').textContent=info.valueText;
-  const label=info.name+': '+OBSERVATION_FIELDS[environmentField].label+' '+info.valueText;
+  const info=regionWeather(s,i,environmentField,sun);point.dataset.tone=info.tone;
+  point.querySelector('.point-val').textContent=info.valueText;
+  const label=info.name+' · '+info.kind+'. '+(environmentField==='temperature'?'':OBSERVATION_FIELDS[environmentField].label+' '+info.valueText+'. ')+
+   'Поверхность '+info.surfaceText+', '+info.phaseText.toLowerCase()+' '+info.localText+'. '+(s.hydrology?'Среда за суточный шаг ':'T шага ')+info.temperatureText;
   point.setAttribute('aria-label',label);point.title=label;point.setAttribute('aria-pressed',String(i===inspectRegion));
+  point.dataset.surfaceC=String(info.surfaceC);point.dataset.mediumC=String(info.temperature);point.dataset.phase=info.phase;point.dataset.instant=String(v.ms);
  }
- const info=observation(s,inspectRegion,environmentField);
+ const info=regionWeather(s,inspectRegion,environmentField,sun);
  $('inspect-region').value=String(inspectRegion);$('inspect-name').textContent=info.name;
- $('inspect-temp').textContent='T '+info.temperatureText;$('inspect-pressure').hidden=!s.hydrology;$('inspect-pressure').textContent=s.hydrology?'Давление '+info.pressureText:'—';
+ put('inspect-surface','Поверхность '+info.surfaceText+' · '+info.phaseText.toLowerCase()+' '+info.localText);
+ $('inspect-temp').textContent=(s.hydrology?'Среда за суточный шаг ':'T шага ')+info.temperatureText;$('inspect-pressure').hidden=!s.hydrology;$('inspect-pressure').textContent=s.hydrology?'Давление '+info.pressureText:'—';
  $('inspect-water').textContent='Влажная площадь '+info.waterText;$('inspect-life').textContent='Жизнь '+info.lifeText;
- $('inspect-cause').textContent=environmentField==='temperature'?(s.hydrology?'В выбранный момент: ':'Расчётный шаг: ')+info.temperatureText+'. '+info.waterCause:
+ $('inspect-cause').textContent=environmentField==='temperature'?(s.hydrology?'Вода рассчитывается по среде за суточный шаг, с поправкой района, а не по моментной оценке поверхности. ':'Условная температура поверхности не подменяет температуру шага. ')+info.waterCause:
   environmentField==='water'?'Вода '+signed(info.waterRate)+' п.п./сут. '+info.waterCause:
   environmentField==='ice'?(s.hydrology?'Лёд: '+info.valueText+'. '+info.waterCause:'Для выбранного момента нет учёта массы льда. Это неизвестное значение, не ноль.'):
   'Живой покров '+signed(info.lifeRate)+' п.п./сут. '+info.lifeCause;
+ renderRegionCaption();
+}
+function renderRegionCaption(){
+ if(!lastView||layer!=='environment')return;
+ const {s,v}=lastView,i=hoverRegion??inspectRegion,info=regionWeather(s,i,environmentField,solarAt(world.epoch,v.ms));
+ const caption=$('region-caption');caption.dataset.region=String(i);caption.dataset.instant=String(v.ms);caption.dataset.preview=String(i!==inspectRegion);
+ put('region-caption-name',info.numeral+' · '+info.name);
+ put('region-caption-kind',(i===inspectRegion?'': 'Наведение · ')+info.kind);
+ put('region-caption-surface',info.surfaceText);
+ put('region-caption-light',info.phaseText+' '+info.localText);
+ put('region-caption-step-label',s.hydrology?'Среда за шаг (24ч)':'T расчётного шага');
+ put('region-caption-step',info.temperatureText);
+ $('region-caption-focus').setAttribute('aria-label','Перейти к району '+info.name);
 }
 function placeModelPoints(points){
- if(layer!=='environment')return;const w=$('scope').clientWidth;
- points.forEach((p,i)=>{const el=modelPoints[i];el.hidden=!p.visible;el.style.left=p.x+'px';el.style.top=p.y+'px';el.dataset.align=p.x>w*.67?'left':'right';});
+ if(layer!=='environment')return;
+ const scope=$('scope'),frame=scope.getBoundingClientRect();
+ const obstacles=[];
+ for(const id of ['region-caption','layer-switch','impact-point','fracture-point','map-scale','sun-clock','timeline','fullscreen-chrome','fullscreen-menu']){
+  const e=$(id);if(!e||!e.getClientRects().length)continue;
+  // Include impact point labels as independent overlays. The impact locator is
+  // a separate fixed corner control and must also remain reachable.
+  const label=id==='impact-point'||id==='fracture-point'?e.querySelector('.impact-marker-label'):null;
+  for(const node of label?[e,label]:[e]){
+   const b=node.getBoundingClientRect();if(b.bottom>frame.top&&b.top<frame.bottom&&b.right>frame.left&&b.left<frame.right)
+    obstacles.push({left:b.left-frame.left,right:b.right-frame.left,top:b.top-frame.top,bottom:b.bottom-frame.top});
+  }
+ }
+ const locator=scope.parentElement.querySelector('.impact-locator').getBoundingClientRect();
+ obstacles.push({left:locator.left-frame.left,right:locator.right-frame.left,top:locator.top-frame.top,bottom:locator.bottom-frame.top});
+ const placed=layoutRegionLabels(points,{width:frame.width,height:frame.height,obstacles,selected:inspectRegion});
+ points.forEach((p,i)=>{
+  const el=modelPoints[i],style=placed[i];el.hidden=!style.visible;
+  if(style.visible){el.style.left=p.x+'px';el.style.top=p.y+'px';el.dataset.side=style.side;}
+ });
+ if(hoverRegion!==null&&!placed[hoverRegion].visible){hoverRegion=null;renderRegionCaption();}
 }
 function clearPole(){
  poleFocus=null;for(const id of ['pole-north','pole-south'])$(id).setAttribute('aria-pressed','false');
  $('pole-note').hidden=true;
 }
 function selectSite(i,scroll=false){
- if(!SITES[i])return;activeSite=i;causeRegion=inspectRegion=hydroRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
+ if(!SITES[i])return;hoverRegion=null;globe?.clearProbe();activeSite=i;causeRegion=inspectRegion=hydroRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
  clearPole();setImpactSelection(null);places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
  $('globe-help').textContent=SITES[i].description;globe.focus(i);
  if(scroll&&document.fullscreenElement!==$('planet-observer')&&!$('planet-observer').classList.contains('is-expanded'))$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -334,7 +372,7 @@ function installImpact(){
 function selectLayer(next){
  if(!['world','elevation','thermal','environment'].includes(next)||!globe)return;layer=next;
  for(const b of layerButtons)b.setAttribute('aria-pressed',String(b.dataset.layer===layer));
- $('world-tools').hidden=layer!=='world';$('height-tools').hidden=layer!=='elevation';$('thermal-tools').hidden=layer!=='thermal';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';
+ $('world-tools').hidden=layer!=='world';$('height-tools').hidden=layer!=='elevation';$('thermal-tools').hidden=layer!=='thermal';$('environment-tools').hidden=layer!=='environment';$('model-points').hidden=layer!=='environment';$('region-caption').hidden=layer!=='environment';hoverRegion=null;
  document.querySelector('.layer-slot').scrollTop=0;
  if(layer==='environment'&&activeSite>=0)inspectRegion=activeSite;
  globe.setLayer(layer);detailLabel();if(lastView)renderObservation(lastView.s,lastView.v);globe.refresh();
@@ -343,7 +381,14 @@ function installObservation(){
  for(const button of layerButtons){button.disabled=false;button.onclick=()=>selectLayer(button.dataset.layer);}
  $('environment-field').disabled=false;$('environment-field').onchange=e=>{environmentField=e.target.value;if(lastView)renderObservation(lastView.s,lastView.v);};
  $('inspect-region').disabled=false;$('inspect-region').value=String(inspectRegion);$('inspect-region').onchange=e=>selectSite(Number(e.target.value));
- modelPoints.forEach((b,i)=>{b.disabled=false;b.onclick=()=>selectSite(i);});
+ $('region-caption-focus').onclick=()=>selectSite(hoverRegion??inspectRegion);
+ modelPoints.forEach((b,i)=>{
+  b.disabled=false;b.onclick=()=>selectSite(i);
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hoverRegion=i;renderRegionCaption();}});
+  b.addEventListener('pointerleave',()=>{if(hoverRegion===i){hoverRegion=null;renderRegionCaption();}});
+  b.addEventListener('focus',()=>{hoverRegion=i;renderRegionCaption();});
+  b.addEventListener('blur',()=>{if(hoverRegion===i){hoverRegion=null;renderRegionCaption();}});
+ });
  for(const key of ['north','south']){
   const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
    activeSite=-1;setImpactSelection(null);places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;

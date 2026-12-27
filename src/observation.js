@@ -1,6 +1,7 @@
 // A read-only view of the three regions the simulation actually computes.
 // No interpolation into unsimulated planetary terrain and no new events.
 import {SITES} from './world.js';
+import {estimateTemperature,solarTimeText} from './solar.js';
 const number=(v,d=1)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
 const pct=v=>v>0&&v<.01?'<0,01%':number(v,2)+'%';
 export const POLAR_TARGETS=Object.freeze({
@@ -45,4 +46,21 @@ export function observation(state,index,field='temperature'){
   waterCause:h?(h.diagnostics?.reason||'Массы фаз учитываются отдельно в локальной колонке.'):blockers.length?'Удержание воды ограничено: '+blockers.join(', ')+'.':
    'Условия допускают вместимость жидкой воды '+pct(100*regional.waterCap)+'.',
   lifeCause:h?'Жидкая вода сама по себе не запускает жизнь. Биодоступная химия и источник энергии для обмена веществ пока не оценены.':regional.canGrow?'Условия текущего шага допускают рост живого покрова.':'Рост пока ограничен: нужны вода выше 8% и температура выше −13 °C.'};
+}
+
+// Display only: the instantaneous surface temperature uses exactly the same
+// geography, sun, state and kernel as the thermal map and the point probe.
+// The column's forcing is retained separately; never feed this into hydrology.
+export function regionWeather(state,index,field,sun){
+ const column=observation(state,index,field),geo=SITES[index];
+ const current=estimateTemperature(state,geo.lat,geo.lon,sun);
+ const surfaceText='≈ '+number(current.temperature,1)+' °C';
+ const phaseText={day:'День',night:'Ночь',twilight:'Сумерки'}[current.phase];
+ const localText=solarTimeText(current.localTime);
+ return {...column,surfaceC:current.temperature,surfaceText,phaseText,localText,phase:current.phase,
+  ...(field==='temperature'?{value:current.temperature,valueText:surfaceText,
+   tone:current.temperature<=-26?'cold':current.temperature<=-13?'mild':'warm'}:{})};
+}
+export function displayFieldNote(field,hydrology){
+ return field==='temperature'?'Метки: моментная оценка поверхности, как в слое «Тепло», с учётом дня и ночи. Цвета условны, не пороги обитаемости.':fieldNote(field,hydrology);
 }
