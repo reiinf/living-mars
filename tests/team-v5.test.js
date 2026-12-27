@@ -8,7 +8,8 @@ import {solarAt} from '../src/solar.js';
 const source=JSON.parse(fs.readFileSync(new URL('./pre-energy-world.json',import.meta.url)));
 const archived=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',import.meta.url)));
 const current={...source,chapters:source.chapters.slice(0,2)};
-const unified=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const unified=JSON.parse(fs.readFileSync(new URL('../docs/research/Q-08/v6-world.json',import.meta.url)));
+const currentVII=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
 const keys=Object.keys(ATMOSPHERE_SPECIES),reservoirs=['air','deep','bound','escaped'];
 const sum=xs=>xs.reduce((a,b)=>a+b,0),total=(r)=>sum(Object.values(r));
 const near=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`expected ${a} ≈ ${b} ±${tol}`);
@@ -18,7 +19,7 @@ const speciesMass=(s,k)=>sum(reservoirs.map(r=>s.atmosphere.state[r][k]));
 
 // Test both rollout schedules. The latter is a frozen previous-version forecast, NOT
 // historical observations the public timeline is allowed to expose before they occur.
-for(const [spec,startDay,name] of [[current,1,'frozen day1'],[archived,4,'frozen staggered'],[unified,0,'canonical VI genesis']]){
+for(const [spec,startDay,name] of [[current,1,'frozen day1'],[archived,4,'frozen staggered'],[unified,0,'archived VI genesis'],[currentVII,0,'canonical VII genesis']]){
 test(name+': dry atmospheric mass, mole fractions and pressure stay mutually consistent, including archive fractions',()=>{
  const w=createWorld(spec),start=at(w,startDay),chronological=createWorld(spec),baseline=keys.map(k=>speciesMass(start,k));
  assert.equal(start.atmosphere.fromDay,startDay);

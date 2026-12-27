@@ -191,7 +191,7 @@
     <table class="cycle-table"><caption class="sr-only">Условный перенос пара и остатки воды через выбранный срок</caption><thead><tr><th scope="col">За срок опыта</th><th scope="col">С переносом</th><th scope="col">Без переноса</th></tr></thead><tbody id="cycle-numbers"></tbody></table>
     <p id="cycle-takeaway" class="cycle-takeaway"></p>
    </div>
-   <details class="cycle-method"><summary>Условия и границы расчёта</summary><p>Два соседних склона по 0,5 м², наклоны по 30° к северу и югу. Температура воздуха и давление удерживаются на уровне исходного кадра; с течением условных суток меняется сезонное освещение. Перемешивание пара в первой ветви задано временем 6 часов; во второй выключено, но таяние и испарение на каждом склоне не запрещены. Это не перенос между Элладой и Олимпом и не прогноз предстоящей погоды.</p><p><a href="https://github.com/reiinf/living-mars/blob/main/docs/research/Q-05-cycle-observer.md">Методика и ограничения ↗</a></p></details>
+   <details class="cycle-method"><summary>Условия и границы расчёта</summary><p>Два соседних склона по 0,5 м², наклоны по 30° к северу и югу. Температура воздуха и давление удерживаются на уровне исходного кадра; с течением условных суток меняется сезонное освещение. Перемешивание пара в первой ветви задано временем 6 часов; во второй выключено, но таяние и испарение на каждом склоне не запрещены. Это не перенос между Элладой и Олимпом и не прогноз предстоящей погоды. Запасы взяты из выбранного кадра VII; отдельные условные склоны сохраняют прежнюю линейную формулу рассола VI.</p><p><a href="https://github.com/reiinf/living-mars/blob/main/docs/research/Q-05-cycle-observer.md">Методика и ограничения ↗</a></p></details>
   </section>
  </div>
 </details>
@@ -216,6 +216,67 @@
 <div class="hydro-sites" id="hydro-sites" role="group" aria-label="Выбрать район для водного баланса">
   <button type="button" data-region="0" aria-pressed="false" disabled><span>01</span> Маринер</button><button type="button" data-region="1" aria-pressed="true" disabled><span>02</span> Эллада</button><button type="button" data-region="2" aria-pressed="false" disabled><span>03</span> Олимп</button>
 </div>
+<article class="surface-observer" id="surface-observer" aria-labelledby="surface-heading">
+  <header class="surface-head">
+    <div><p class="surface-eyebrow">ПОЛЕВОЙ АТЛАС <span>/</span> ВИД СВЕРХУ</p><h3 id="surface-heading">След воды на поверхности</h3></div>
+    <div class="surface-location"><strong id="surface-site">Выбранная точка</strong><span id="surface-moment">Выбранный снимок</span></div>
+  </header>
+  <div class="surface-layout">
+    <div class="surface-square-panel">
+      <div class="surface-instrument-head"><h4>Один квадратный метр</h4>
+        <div class="surface-pills" role="group" aria-label="Увеличение схемы площади"><button type="button" data-magnify="1" aria-pressed="true" aria-label="Весь квадратный метр">1×</button><button type="button" data-magnify="10" aria-pressed="false" aria-label="Лупа: увеличить длину в десять раз">10×</button></div>
+      </div>
+      <div class="surface-sample">
+        <figure>
+          <svg id="surface-grid" viewBox="0 0 124 126" aria-hidden="true" focusable="false">
+            <defs><pattern id="surface-grid-lines" patternUnits="userSpaceOnUse" width="10" height="10"><path d="M0 10V0H10" fill="none" stroke="#71817b" stroke-width=".58"/></pattern></defs>
+            <g transform="translate(7,6)">
+              <rect width="100" height="100" fill="#f3f0e2"/>
+              <rect id="surface-patch" x="50" y="50" width="0" height="0" fill="#16726d"/>
+              <rect width="100" height="100" fill="url(#surface-grid-lines)"/>
+              <rect width="100" height="100" fill="none" stroke="#324940" stroke-width="1"/>
+              <path d="M0 103v3 M50 103v3 M100 103v3" fill="none" stroke="#41574c" stroke-width=".9"/>
+              <g fill="#354a41" font-family="system-ui,sans-serif" font-size="7.5"><text x="0" y="117">0</text><text x="50" y="117" text-anchor="middle" id="surface-middle-tick">50</text><text x="100" y="117" text-anchor="end" id="surface-tick">100 см</text></g>
+            </g>
+          </svg>
+          <figcaption>Поле <b id="surface-field">100 × 100 см</b></figcaption>
+        </figure>
+        <div class="surface-reading">
+          <span>Влажная площадь</span><strong id="surface-area">—</strong><small id="surface-share">—</small>
+          <span>Вода вне пор</span><b id="surface-open-mass">—</b>
+        </div>
+      </div>
+      <p class="surface-grid-note" id="surface-grid-note">Одна клетка: 10 × 10 см.</p>
+      <p class="surface-explain" id="surface-explain">Загружается снимок.</p>
+      <p class="surface-footnote"><i aria-hidden="true"></i> Квадрат равен смоченной площади. Форма и положение пятен неизвестны. Это не снимок и не карта всего района.</p>
+    </div>
+    <div class="surface-history-panel" id="surface-band">
+      <div class="surface-instrument-head"><h4>Когда вода вышла из пор?</h4>
+        <div class="surface-pills" role="group" aria-label="Период до выбранного снимка"><button type="button" data-window="7" aria-pressed="false">7 сут.</button><button type="button" data-window="30" aria-pressed="true">30 сут.</button></div>
+      </div>
+      <p class="surface-age">Часы модели · Пройдено в окне: <b id="surface-span">—</b></p>
+      <div class="surface-plot">
+        <svg id="surface-graph" viewBox="0 0 360 150" role="img" aria-labelledby="surface-graph-title surface-graph-desc">
+          <title id="surface-graph-title">Масса жидкой H₂O на одном квадратном метре</title><desc id="surface-graph-desc">Окно заканчивается выбранным моментом.</desc>
+          <path d="M38 14H346M38 76H346M38 138H346" fill="none" stroke="#c8caba" stroke-width=".8"/>
+          <path d="M38 14V138" fill="none" stroke="#829186"/>
+          <g fill="#43594d" font-family="system-ui,sans-serif" font-size="11"><text x="3" y="17" id="surface-axis-top">кг</text><text x="3" y="140">0</text></g>
+          <path id="surface-fill" fill="#77aaa0"/>
+          <line id="surface-limit-line" x1="38" x2="346" y1="45" y2="45" stroke="#5d7164" stroke-width="1.25" stroke-dasharray="4 3"/>
+          <path id="surface-line" fill="none" stroke="#70482d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle id="surface-end" r="3.6" visibility="hidden" fill="#70482d" stroke="#faf8ef" stroke-width="1.4"/>
+        </svg>
+        <div class="surface-dates"><span id="surface-from">—</span><span id="surface-to">—</span></div>
+      </div>
+      <dl class="surface-legend">
+        <div><dt><i class="sw-line" aria-hidden="true"></i>Жидкая H₂O</dt><dd><span id="surface-begin">—</span> → <b id="surface-current">—</b></dd></div>
+        <div><dt><i class="sw-limit" aria-hidden="true"></i>Вместимость пор</dt><dd id="surface-limit">—</dd></div>
+      </dl>
+      <p class="surface-footnote"><i aria-hidden="true"></i> Выше пунктира жидкость не помещается в порах. График обрывается на выбранном снимке, даже если в архиве есть более поздние дни.</p>
+      <div class="surface-return"><button type="button" id="surface-trace" disabled>К появлению следа <span aria-hidden="true">↗</span></button><span id="surface-trace-note">След: не меньше 1 мг вне пор.</span></div>
+    </div>
+  </div>
+</article>
 <article class="ground-section" id="ground-slice" aria-labelledby="depth-title">
   <div class="depth-ledger">
     <div class="depth-tag"><span>Срез · 1 м² модели</span><span id="depth-date">—</span></div>

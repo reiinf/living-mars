@@ -13,15 +13,15 @@ export function signed(value,digits=4){
 export function causeView(s,region,root=document,initial=null){
  const $=id=>root.getElementById(id),set=(id,text)=>{$(id).textContent=text;};
  const rate=(id,x,digits=4)=>{
-   const sharp=s.daily.engine==='climate-v6'&&Number.isFinite(x)&&Math.abs(x)>0&&Math.abs(x)<1e-8;
+   const sharp=['climate-v6','climate-v7'].includes(s.daily.engine)&&Number.isFinite(x)&&Math.abs(x)>0&&Math.abs(x)<1e-8;
    const sf=n=>String(n).replace(/[-0-9]/g,k=>({'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'})[k]);
    const [mantissa,exponent]=sharp?Math.abs(x).toExponential(2).split('e'):[];
    set(id,sharp?(x<0?'−':'+')+mantissa.replace('.',',')+'×10'+sf(Number(exponent)):signed(x,digits));$(id).dataset.sign=!Number.isFinite(x)?'unknown':x>0?'pos':x<0?'neg':'zero';
  };
  const gate=(id,pass,origin)=>{const label=origin??(pass==null?'Не оценено':pass?'Подтверждено моделью':'Не подтверждено моделью');$(id).dataset.pass=pass==null?'unknown':String(pass);$(id).title=label;$(id).setAttribute('aria-label',$(id).textContent+': '+label);};
- const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',selective=d.engine==='climate-v6',resolved=d.engine==='climate-v5'||selective,waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
+ const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',selective=['climate-v6','climate-v7'].includes(d.engine),resolved=d.engine==='climate-v5'||selective,waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
  set('causal-step-label','Полный расчётный шаг дня '+(s.day+1)+' (24 ч модели), а не накопленный итог прошедших часов.');
- set('rule-tag',selective?(s.atmosphere.fromDay===0?'Модель VI · с начала':'Модель VI · выборочная утечка'):resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
+ set('rule-tag',d.engine==='climate-v7'?'Модель VII · раствор NaCl с начала':selective?(s.atmosphere.fromDay===0?'Модель VI · с начала':'Модель VI · выборочная утечка'):resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
  const origin=$('origin-card');origin.hidden=!s.geology;
  if(s.geology){
    const g=s.geology;

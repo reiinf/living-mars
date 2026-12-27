@@ -12,7 +12,8 @@ const server=http.createServer((req,res)=>{
 });
 const run=async()=>{
  const {createWorld,DAY}=await import('../src/world.js'),{createObservationClock}=await import('../src/observation-clock.js');
- const w=createWorld(JSON.parse(fs.readFileSync(path.join(root,'data/world.json')))),e=w.epoch;
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7';
+ const w=createWorld(spec),e=w.epoch,wetFullAge=v7?75:68;
  const c=createObservationClock(e,JSON.parse(fs.readFileSync(path.join(root,'data/observation-clock.json'))));
  assert.equal(c.rateAtModel(e),30,'this is a production-clock acceptance test');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
@@ -36,7 +37,7 @@ const run=async()=>{
     assert.equal(r.day,'ДЕНЬ '+String(snapshot.day+1).padStart(2,'0'));assert(Math.abs(asN(r.pressure)-snapshot.pressure)<.00051);
     assert.equal(r.overflow,false);assert.equal(r.mode,'СЕЙЧАС');passed++;return r;
    }
-   assert.match(await page.locator('#world-clock-rate').innerText(),/×30/);assert.match(await page.locator('#history-revision').innerText(),/Архив пересчитан с начала/);assert.match(await page.locator('#air-note').innerText(),/не измерениям/);assert.match(await page.locator('#air-flow-table').textContent(),/не рассчитан/);await live(e);assert.match(await page.locator('#rule-tag').innerText(),/Модель VI · с начала/);assert.equal((await state()).water,'balance');assert.deepEqual((await state()).keys,['genesis','method-resolved-genesis']);assert.match(await page.locator('#air-reserve-note').textContent(),/от исходного снимка/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 31');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
+   assert.match(await page.locator('#world-clock-rate').innerText(),/×30/);assert.match(await page.locator('#history-revision').innerText(),v7?/Архив с начала пересчитан по модели VII/:/Архив пересчитан с начала/);assert.match(await page.locator('#air-note').innerText(),/не измерениям/);assert.match(await page.locator('#air-flow-table').textContent(),/не рассчитан/);await live(e);assert.match(await page.locator('#rule-tag').innerText(),v7?/Модель VII · раствор NaCl с начала/:/Модель VI · с начала/);assert.equal((await state()).water,'balance');assert.deepEqual((await state()).keys,['genesis','method-resolved-genesis']);assert.match(await page.locator('#air-reserve-note').textContent(),/от исходного снимка/);let r=await live(now);assert.equal(r.day,'ДЕНЬ 31');assert(r.keys.includes('warm60'));assert(!r.keys.includes('column-liquid-1'));
    await page.locator('#globe').scrollIntoViewIfNeeded();
    await page.waitForFunction(m=>Number(document.querySelector('#globe').dataset.solarInstant)===m,c.modelAtUtc(now));
    r=await live(cut-1);await page.locator('#compare-shortcut').click();await page.locator('#compare-a-capture').click();assert.equal(r.water,'balance');assert(!r.keys.includes('pressure7'));assert(!/начальная оценка состава от/.test(r.air));
@@ -62,7 +63,8 @@ const run=async()=>{
    }
    r=await live(c.firstUtc(e+44*DAY)-1);assert(!r.keys.includes('column-liquid-1'));
    r=await live(c.firstUtc(e+44*DAY));assert(r.keys.includes('column-liquid-1'));assert.equal(asN(r.wet),0);assert(!r.keys.includes('wet-1'));
-   r=await live(c.firstUtc(e+68*DAY));assert(r.keys.includes('wet-1'));assert(asN(r.wet)>0);
+   r=await live(c.firstUtc(e+wetFullAge*DAY)-1);assert(!r.keys.includes('wet-1'),'journal cannot announce an unfinished day');
+   r=await live(c.firstUtc(e+wetFullAge*DAY));assert(r.keys.includes('wet-1'));assert(asN(r.wet)>0);
    await live(now);assert(!(await state()).keys.includes('wet-1'),'after clock rollback journal cannot leak projections');
    assert.deepEqual(errors,[]);await page.close();console.log('PASS production ×30 / '+width+'px');
  }}finally{await b.close();server.close();}

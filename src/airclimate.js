@@ -6,7 +6,7 @@ import {v6Escape} from './species-escape.js';
 export const CO2_REFERENCE_PARTIAL_MBAR=6.36*.955;
 const fraction=(left,initial)=>initial>0?Math.sqrt(Math.max(0,Math.min(1,left/initial))):0;
 export function resolvedAirStep(s,c,weather,initial){
- const selective=c.engine==='climate-v6';
+ const selective=c.engine==='climate-v6'||c.engine==='climate-v7';
  if(selective&&!s.gasState)throw Error('Для смены расчёта утечки необходим существующий баланс газов');
  const gasOpening=s.gasState??openAtmosphere(s.pressure,oxygenAt(s),s.geology.gas);
  const dryness=1-mean(s.sites.map(x=>x.water));

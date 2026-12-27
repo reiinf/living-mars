@@ -3,7 +3,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readFileSync,existsSync} from 'node:fs';
 import {configure,startFrozen,advanceFrozen,emptyBudget,mass,energy,poreBounds,MY} from './subsurface.mjs';
 const dir=dirname(fileURLToPath(import.meta.url));
-const root=process.env.LIVING_MARS_ROOT??[resolve(dir,'../living-mars'),resolve(dir,'../../..'),resolve(dir,'../../../..')].find(x=>existsSync(resolve(x,'src/world.js')));
+const root=process.env.LIVING_MARS_ROOT??[resolve(dir,'../../Q-07/living-mars'),resolve(dir,'../living-mars'),resolve(dir,'../../..'),resolve(dir,'../../../..')].find(x=>existsSync(resolve(x,'src/world.js')));
 if(!root)throw Error('Set LIVING_MARS_ROOT');
 const dyn=x=>import(pathToFileURL(resolve(root,x)).href);
 const {createWorld,DAY,SITES}=await dyn('src/world.js'),{HYDROLOGY_SITES}=await dyn('src/hydrology.js');

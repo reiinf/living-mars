@@ -1,7 +1,7 @@
 // Presentation-only scenario constants. These are not observations at the
 // cursor. Do not feed them into world.sample(), the map, or A/B differences.
 import {HYDROLOGY_SITES,initialHydrology} from './hydrology.js';
-const roman={'climate-v4':'IV','climate-v5':'V','climate-v6':'VI'};
+const roman={'climate-v4':'IV','climate-v5':'V','climate-v6':'VI','climate-v7':'VII'};
 export function waterBases(spec){
  if(!Array.isArray(spec?.chapters))return Object.freeze({});
  const rule=spec.chapters.find(c=>Object.hasOwn(roman,c?.engine));

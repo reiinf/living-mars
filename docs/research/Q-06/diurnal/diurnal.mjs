@@ -6,7 +6,7 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const here=dirname(fileURLToPath(import.meta.url));
-const root=[process.env.LIVING_MARS_ROOT,resolve(here,'../living-mars'),resolve(here,'../../../..')].find(x=>x&&existsSync(resolve(x,'src/world.js')));
+const root=[process.env.LIVING_MARS_ROOT,resolve(here,'../../Q-07/living-mars'),resolve(here,'../living-mars'),resolve(here,'../../../..')].find(x=>x&&existsSync(resolve(x,'src/world.js')));
 if(!root) throw Error('Set LIVING_MARS_ROOT for canonical 0.9.13 source');
 const importFile=x=>import(pathToFileURL(resolve(root,x)));
 const {createWorld,DAY,SITES}=await importFile('src/world.js');

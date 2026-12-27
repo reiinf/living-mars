@@ -27,10 +27,10 @@ export function openingColumn(old,geo,day,meanTemperatureC){
     throw Error('Нужен отдельный переход масс: предыдущая область уже не сухая и безжизненная');
   return {...initialHydrology(geo.id,undefined,localT(meanTemperatureC,geo,day)),liquidEndpoints:0};
 }
-export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter,meanMolarMass){
+export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter,meanMolarMass,liquidus){
   const opening=openingColumn(old,geo,day,meanTemperatureBefore),local=localT(meanTemperatureAfter,geo,day+1);
   const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(pAfter,meanTemperatureAfter,altitudeM,meanMolarMass);
-  const x=stepHydrology(opening,{siteId:geo.id,localTempC:local,pressureMbar:localPressureMbar});
+  const x=stepHydrology(opening,{siteId:geo.id,localTempC:local,pressureMbar:localPressureMbar,liquidus});
   const water=x.coverage,liquidEndpoints=x.state.liquid>=LIQUID_REPORT_FLOOR?opening.liquidEndpoints+1:0;
   return {opening,column:{...x.state,liquidEndpoints},local,localPressureMbar,
     diagnostics:{...x.diagnostics,altitudeM,localPressureMbar,localTempC:local},flows:x.flows,
@@ -43,12 +43,12 @@ export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperature
 // A stock and intensive property must be sampled at the *same* instant.
 // The step ledger is explicitly separate: never report the solution that may
 // form at day's end as a solution measured while the selected frame is dry.
-export function observeWater(x,geo,f,day,meanTemperatureC,referencePressureMbar,meanMolarMass){
+export function observeWater(x,geo,f,day,meanTemperatureC,referencePressureMbar,meanMolarMass,liquidus){
   const mix=(key)=>x.opening[key]+(x.column[key]-x.opening[key])*f;
   const stock={ice:mix('ice'),liquid:mix('liquid'),vapor:mix('vapor'),groundTempC:mix('groundTempC')};
   const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(referencePressureMbar,meanTemperatureC,altitudeM,meanMolarMass);
   const localTempC=localT(meanTemperatureC,geo,day+f);
-  const instant=diagnoseHydrology(stock,{siteId:geo.id,localTempC,pressureMbar:localPressureMbar});
+  const instant=diagnoseHydrology(stock,{siteId:geo.id,localTempC,pressureMbar:localPressureMbar,liquidus});
   const {sensibleHeatMJ,latentHeatMJ,boundaryHeatMJ}=x.diagnostics;
   return {...stock,coverage:instant.coverage,flows:{...x.flows},energy:{sensibleHeatMJ,latentHeatMJ,boundaryHeatMJ},
     diagnostics:{...instant,altitudeM,localPressureMbar,localTempC},readiness:{

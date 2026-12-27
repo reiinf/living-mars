@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';
 import {DAY,YEAR,AREA,G,L,KG_PER_MBAR,begin,runStep,sumQ,partial,caps,capBurden,weights} from './polar.mjs';
-export const defaultRoot=fileURLToPath(new URL('../../../../',import.meta.url));
+export const defaultRoot=fileURLToPath(new URL('../../Q-07/living-mars/',import.meta.url));
 export async function native(root=defaultRoot){
   const read=f=>JSON.parse(fs.readFileSync(path.join(root,f)));
   const get=f=>import(pathToFileURL(path.resolve(root,'src',f)).href);

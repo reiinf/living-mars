@@ -2,7 +2,7 @@ import fs from 'node:fs';import path from 'node:path';import {pathToFileURL,file
 import {advance,begin,elements,fromView,condition} from './mineral-contact.mjs';
 export const DAY=86400;
 const ids=['valles','hellas','olympus'];
-export async function canonical(root=process.env.LIVING_MARS_ROOT??[fileURLToPath(new URL('../living-mars/',import.meta.url)),fileURLToPath(new URL('../../../../',import.meta.url))].find(p=>fs.existsSync(path.join(p,'src/world.js')))){
+export async function canonical(root=process.env.LIVING_MARS_ROOT??[fileURLToPath(new URL('../../Q-07/living-mars/',import.meta.url)),fileURLToPath(new URL('../living-mars/',import.meta.url)),fileURLToPath(new URL('../../../../',import.meta.url))].find(p=>fs.existsSync(path.join(p,'src/world.js')))){
   const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json')));
   const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'))),{createWorld,DAY:MS}=await import(pathToFileURL(path.resolve(root,'src/world.js')).href);
   if(spec.chapters[0]?.engine!=='climate-v6'||spec.chapters.length!==1)throw Error('Needs one canonical V6 trajectory');

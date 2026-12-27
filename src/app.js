@@ -22,6 +22,7 @@ import {installInterval} from './observation-window-view.js';
 import {installCyclePanel} from './cycle-panel.js';
 import {loadIceContext,iceContextAt} from './ice-context.js';
 import {installGroundSection} from './ground-section.js';
+import {installSurfaceObserver} from './surface-observer.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
@@ -407,7 +408,7 @@ const waterEvidence=[
  {text:'На восточной окраине Эллады радар SHARAD обнаружил под слоем обломков структуры, согласующиеся с залежами водяного льда. Это не измерение запаса на дне впадины в нашей точке.',label:'Радарное исследование / Science',url:'https://pubmed.ncbi.nlm.nih.gov/19023078/'},
  {text:'Орбитальные камеры и спектрометр зафиксировали утренний водяной иней в кальдере Олимпа. Тонкий слой на поверхности не сообщает, сколько льда скрыто под грунтом.',label:'Наблюдения кальдеры / Nature Geoscience',url:'https://www.nature.com/articles/s41561-024-01457-7'}
 ];
-let hydroRegion=1,profileSelection='',evidenceSelection=-1,groundSectionUI=null;
+let hydroRegion=1,profileSelection='',evidenceSelection=-1,groundSectionUI=null,surfaceObserverUI=null;
 const hydroButtons=[...document.querySelectorAll('#hydro-sites button')];
 const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
 const flowRows=[
@@ -507,6 +508,7 @@ function renderHydrology(s,v){
  put('preview-salt',withUnit(initial?.salt,'кг/м²'));
  put('preview-local-pressure',retro?'Давление у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Для пересчёта по высоте принято приближение CO₂, без восстановления состава старой атмосферы.':localEstimate!=null?'Оценка давления у поверхности: ≈ '+withUnit(localEstimate,'мбар')+'. Использованы атмосферная смесь, температура и высота точки MOLA.':'');
  groundSectionUI?.sync(actual,site,v);
+ surfaceObserverUI?.sync(s,site,i,v);
  renderChemistry(s,v,i,initial,retro);
  if(evidenceSelection!==i){
   evidenceSelection=i;const evidence=waterEvidence[i];
@@ -589,6 +591,7 @@ function installPolarLab(){
 }
 function installHydrology(){
  groundSectionUI=installGroundSection();
+ surfaceObserverUI=installSurfaceObserver({world,seek:seekSnapshot});
  $('ice-context').addEventListener('toggle',()=>{if($('ice-context').open)requestIceContext();});
  setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
  for(const [i,b] of hydroButtons.entries()){b.disabled=false;b.onclick=()=>{
@@ -726,7 +729,7 @@ function installTimeline(){
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const spec=await r.json();world=createWorld(spec);$('history-revision').hidden=spec.historyRevision!=='resolved-genesis-v1';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ const spec=await r.json();world=createWorld(spec);$('history-revision').hidden=!['resolved-genesis-v1','nacl-genesis-v1'].includes(spec.historyRevision);if(spec.historyRevision==='nacl-genesis-v1')$('history-revision').textContent='Архив с начала пересчитан по модели VII: уточнена температура плавления модельного раствора NaCl. Исходная эпоха и запасы сохранены.';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
  installTimeline();installHydrology();cycleUI=installCyclePanel(SITES);installPolarLab();intervalUI=installInterval(world,observationClock);const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;

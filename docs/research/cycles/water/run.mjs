@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {AREA,YEAR,makePair,validate,waterMass,advancePair,zeroBudget} from '../../../../src/cycles/water.js';
 import {previewWaterPair,snapshotInput} from '../../../../src/cycles/water-preview.js';
 const dir=fileURLToPath(new URL('.',import.meta.url));
-const root=process.env.LIVING_MARS_ROOT??resolve(dir,'../../../..');
+const root=process.env.LIVING_MARS_ROOT??resolve(dir,'../../Q-07/living-mars');
 if(!root)throw Error('Укажите LIVING_MARS_ROOT: нужен неизменённый checkout 0.9.11');
 const dynamic=rel=>import(pathToFileURL(resolve(root,rel)).href);
 const {createWorld,DAY,SITES}=await dynamic('src/world.js');

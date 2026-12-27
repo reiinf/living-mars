@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {auditWaterKg,auditEnergyJ,auditMoles,near} from './audit.mjs';
 const home=dirname(fileURLToPath(import.meta.url));
-const root=resolve(process.argv[2]??(fs.existsSync(resolve(home,'../living-mars/src/world.js'))?resolve(home,'../living-mars'):resolve(home,'../../..')));
+const root=resolve(process.argv[2]??(fs.existsSync(resolve(home,'../Q-07/living-mars/src/world.js'))?resolve(home,'../Q-07/living-mars'):null)??(fs.existsSync(resolve(home,'../living-mars/src/world.js'))?resolve(home,'../living-mars'):resolve(home,'../../..')));
 process.env.LIVING_MARS_ROOT=root;
 const sibling=(group,name)=>{
  const paths=[resolve(home,group,name),resolve(home,'../mars-next-'+group,name)];const path=paths.find(f=>fs.existsSync(f));if(!path)throw Error('Missing '+name);return import(pathToFileURL(path).href);

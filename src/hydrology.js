@@ -1,3 +1,4 @@
+import {NACL_BINARY_ID,MAX_WT,MAX_DEP,binaryMeltPoint,binaryEquilibrate,wtAtDepression} from './nacl-liquidus.js';
 // climate-v4: three independent 1 m² hydrological columns, not a SWIM inventory.
 // Local H₂O never enters the planet-wide atmospheric ledger. No lateral flow or escape.
 const T0=273.15, TRIPLE_K=273.16, TRIPLE_MBAR=6.11657;
@@ -40,35 +41,37 @@ const sat=(t,latent)=>TRIPLE_MBAR*Math.exp((latent/RV)*(1/TRIPLE_K-1/Math.max(1e
 // is 0°C at 0 salt, −21.1°C at 23.3 wt%; no credit for salt above effective solubility.
 const wt=(liq,s)=>s>0?Math.min(EUT_WT,s/(s+liq)):0;
 const freezing=(liq,s)=>-A*wt(liq,s);
-const activity=(liq,s)=>Math.exp(-LF/RV*(1/(T0+freezing(liq,s))-1/T0));
+const melt=(liq,s,binary)=>binary?binaryMeltPoint(liq,s):freezing(liq,s);
+const activity=(liq,s,binary)=>Math.exp(-LF/RV*(1/(T0+melt(liq,s,binary))-1/T0));
+function useBinary(id){if(id===undefined||id==='v6-linear')return false;if(id===NACL_BINARY_ID)return true;throw Error('Неизвестная диаграмма плавления');}
 const partial=(v,P,dryMoles)=>P*v/(dryMoles*MOLAR_WATER+v);
 // Cap NEW melting: local bulk pressure has to exceed the solution's equilibrium vapour
 // pressure at the liquidus. An existing exposed liquid is allowed to boil, not turned
 // instantly into ice on depressurisation. No inferred lithostatic or sealed-pore pressure.
-function liquidPressureCeiling(P,S){
+function liquidPressureCeiling(P,S,binary){
   if(P>TRIPLE_MBAR)return Infinity;
   if(!S||!P)return 0;
   // Inverse of p_liq(T,c)*a_w(c), evaluated at T=Tf(c).
   const invT=(LV/TRIPLE_K+LF/T0-RV*Math.log(P/TRIPLE_MBAR))/LS;
   const depression=T0-1/invT;
-  if(depression>=-EUT_C)return 0;
+  if(depression>=(binary?MAX_DEP:-EUT_C))return 0;
   if(depression<=0)return Infinity;
-  const frac=depression/A;
+  const frac=binary?wtAtDepression(depression):depression/A;
   return S*(1-frac)/frac;
 }
 // Derived thermodynamic diagnostics at exactly the sampled stocks and ground temperature,
 // not from the endpoint of a future step. Pure observation; no phase/heat transfer.
-function instantaneousDiagnostics({ice,liquid,vapor,groundTempC:T},P,p){
-  const S=p.saltKgM2,total=ice+liquid+vapor,cap=liquidPressureCeiling(P,S);
-  const tf=freezing(liquid,S),aw=liquid>0?activity(liquid,S):null;
-  const pEq=sat(T,LV)*(aw??activity(0,S));
+function instantaneousDiagnostics({ice,liquid,vapor,groundTempC:T},P,p,binary=false){
+  const S=p.saltKgM2,total=ice+liquid+vapor,cap=liquidPressureCeiling(P,S,binary);
+  const tf=melt(liquid,S,binary),aw=liquid>0?activity(liquid,S,binary):null;
+  const pEq=sat(T,LV)*(aw??activity(0,S,binary));
   const bulkCanRetainLiquid=cap>0&&T>=tf-1e-8&&P>=pEq;
   const poreRetainedKgM2=Math.min(liquid,p.poreRetentionKgM2);
   // Geometry accounts for all existing liquid even if temporary conditions favour
   // freezing or boiling. An interpolated state may lie just below the curved liquidus.
   const exposedLiquidKgM2=Math.max(0,liquid-poreRetainedKgM2);
   const coverage=Math.min(p.maxWetFraction,exposedLiquidKgM2/p.filmDepthKgM2);
-  const saltDissolved=Math.min(S,liquid*EUT_WT/(1-EUT_WT));
+  const maxWt=binary?MAX_WT:EUT_WT,saltDissolved=Math.min(S,liquid*maxWt/(1-maxWt));
   const reason=total<=EPS?'В этой колонке нет запаса H₂O.'
     :liquid>EPS&&!bulkCanRetainLiquid?'Жидкость присутствует, но её устойчивость при этих температуре и давлении не подтверждается; возможен фазовый переход.'
     :cap<=0?'При таком давлении устойчивая жидкая фаза этого состава невозможна.'
@@ -82,32 +85,33 @@ function instantaneousDiagnostics({ice,liquid,vapor,groundTempC:T},P,p){
     reason};
 }
 /** Observe local H₂O stocks and phase conditions without advancing or re-equilibrating state. */
-export function diagnoseHydrology(state,{siteId,localTempC,pressureMbar},overrides){
+export function diagnoseHydrology(state,{siteId,localTempC,pressureMbar,liquidus},overrides){
   const p=spec(siteId,overrides);
   if(!state||![state.ice,state.liquid,state.vapor,pressureMbar].every(nn)||!validT(state.groundTempC)||!validT(localTempC))throw Error('Некорректное состояние водной колонки');
-  return instantaneousDiagnostics(state,pressureMbar,p);
+  return instantaneousDiagnostics(state,pressureMbar,p,useBinary(liquidus));
 }
 /** Earth-day enthalpy step, no clock or hidden history. H = C*T + Lf*liquid + Ls*vapor,
  * in MJ per m² relative to ice at 0°C. H changes only by reported boundaryHeatMJ.
  * The regional air/contact temperature and total pressure force the model, not vice versa.
  * No conversion of arbitrary geological °C-equivalents to joules.
  */
-export function stepHydrology(old,{siteId,localTempC,pressureMbar},overrides){
-  const p=spec(siteId,overrides),S=p.saltKgM2,C=p.heatCapacityMJ,P=pressureMbar;
+export function stepHydrology(old,{siteId,localTempC,pressureMbar,liquidus},overrides){
+  const binary=useBinary(liquidus),p=spec(siteId,overrides),S=p.saltKgM2,C=p.heatCapacityMJ,P=pressureMbar;
   if(!old||![old.ice,old.liquid,old.vapor,P].every(nn)||!validT(old.groundTempC)||!validT(localTempC))throw Error('Некорректное состояние водной колонки');
   let {ice,liquid,vapor}=old;
   const total=ice+liquid+vapor,flows={melt:0,freeze:0,sublimation:0,evaporation:0,deposition:0,condensation:0};
   const coupling=-Math.expm1(-p.conductanceWPerK*SEC_DAY*1e-6/C);
   const boundaryHeatMJ=C*(localTempC-old.groundTempC)*coupling;
   let T=old.groundTempC+boundaryHeatMJ/C;
-  const cap=liquidPressureCeiling(P,S);
+  const cap=liquidPressureCeiling(P,S,binary);
   // Fixed-enthalpy ice/brine partition. For partial melt above the eutectic,
   // h−Lf*q = −C*A*S/(S+q), solved analytically. A trace of salt cannot melt all the ice.
   function equilibrateFusion(){
     const upper=Math.max(liquid,Math.min(ice+liquid,cap)),h=C*T+LF*liquid;
     if(!upper)return;
     let desired;
-    if(h<=C*freezing(0,S))desired=0;
+    if(binary)desired=binaryEquilibrate(upper,h,C,LF,S);
+    else if(h<=C*freezing(0,S))desired=0;
     else if(h-LF*upper>=C*freezing(upper,S))desired=upper;
     else if(!S)desired=h/LF;
     else{
@@ -128,7 +132,7 @@ export function stepHydrology(old,{siteId,localTempC,pressureMbar},overrides){
   // condensation heating; the same heat cannot pay two latent costs.
   function exchange(isLiquid){
     const L=isLiquid?LV:LS,condensed=isLiquid?liquid:ice;
-    const eq=(temp,liq)=>isLiquid?sat(temp,LV)*activity(liq,S):sat(temp,LS);
+    const eq=(temp,liq)=>isLiquid?sat(temp,LV)*activity(liq,S,binary):sat(temp,LS);
     const pEq=eq(T,liquid),diff=partial(vapor,P,p.dryGasMolM2)-pEq;
     if(Math.abs(diff)<1e-13)return false;
     const dir=diff<0?1:-1; // + creates vapour; − creates condensed water
@@ -157,14 +161,14 @@ export function stepHydrology(old,{siteId,localTempC,pressureMbar},overrides){
   if(total>0&&p.vaporExchangeFraction>0){
     // At exactly the melting point a dry, all-ice column must still sublimate.
     // Select a *new* condensed phase by T only if there is no condensed mass.
-    const liqPhase=liquid>0||(ice===0&&T>=freezing(liquid,S)&&cap>0);
+    const liqPhase=liquid>0||(ice===0&&T>=melt(liquid,S,binary)&&cap>0);
     const depleted=exchange(liqPhase);
     if(depleted&&(liqPhase?ice:liquid)>0)exchange(!liqPhase);
   }
   // Evaporative cooling can freeze brine, deposition can liberate heat for melting.
   equilibrateFusion();
   const state={ice,liquid,vapor,groundTempC:T};
-  const diagnostics={...instantaneousDiagnostics(state,P,p),
+  const diagnostics={...instantaneousDiagnostics(state,P,p,binary),
     sensibleHeatMJ:C*(T-old.groundTempC),boundaryHeatMJ,latentHeatMJ:LF*(liquid-old.liquid)+LS*(vapor-old.vapor)};
   return {state,flows,diagnostics,coverage:diagnostics.coverage};
 }

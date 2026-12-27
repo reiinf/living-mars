@@ -1,0 +1,85 @@
+{
+  "type": "post-hoc measured nighttime channel; not new independent validation",
+  "gamma": 300,
+  "held": {
+    "143": {
+      "bins": 35,
+      "hours": 24,
+      "RMSE_K": 11.53032,
+      "biasK": -8.5838,
+      "MAE_K": 10.24221,
+      "observed": {
+        "sampledMinK": 203.81693,
+        "sampledMaxK": 260.17988,
+        "rangeK": 56.36295,
+        "minAtLMST": 5.25047,
+        "maxAtLMST": 13.2506
+      },
+      "predicted": {
+        "sampledMinK": 188.12492,
+        "sampledMaxK": 265.57819,
+        "rangeK": 77.45326,
+        "minAtLMST": 4.04513,
+        "maxAtLMST": 13.2506
+      },
+      "sampledRangeErrorK": 21.09031,
+      "sampledPeakPhaseErrorH": 0,
+      "sampledTroughPhaseErrorH": -1.20534
+    },
+    "145": {
+      "bins": 35,
+      "hours": 24,
+      "RMSE_K": 11.44944,
+      "biasK": -8.56797,
+      "MAE_K": 10.12123,
+      "observed": {
+        "sampledMinK": 204.05816,
+        "sampledMaxK": 260.10352,
+        "rangeK": 56.04536,
+        "minAtLMST": 5.25045,
+        "maxAtLMST": 13.25058
+      },
+      "predicted": {
+        "sampledMinK": 188.54868,
+        "sampledMaxK": 265.22587,
+        "rangeK": 76.67719,
+        "minAtLMST": 4.0451,
+        "maxAtLMST": 13.25058
+      },
+      "sampledRangeErrorK": 20.63183,
+      "sampledPeakPhaseErrorH": 0,
+      "sampledTroughPhaseErrorH": -1.20535
+    }
+  },
+  "meanRMSE_K": 11.48988,
+  "night0_Wm2": {
+    "143": {
+      "original": 95.2481922634095,
+      "withHighGain": 0.00013842404762769912,
+      "maxSolarGapFrom": 14.20542,
+      "maxSolarGapTo": 3.20781,
+      "nightHGrows": 20100,
+      "rawHGRange": [
+        -0.0001496,
+        0.28022443
+      ]
+    },
+    "145": {
+      "original": 98.32999181431963,
+      "withHighGain": 0.000043030479882858724,
+      "maxSolarGapFrom": 14.20529,
+      "maxSolarGapTo": 3.20781,
+      "nightHGrows": 20100,
+      "rawHGRange": [
+        -0.00015735,
+        0.14036652
+      ]
+    }
+  },
+  "cleanValidation": false,
+  "ledger": {
+    "maxStepResidual": 1.0442818165756762e-8,
+    "cumulativeResidual": 0.00004361945368402953,
+    "netEnergyJ": -3216267.7441410003
+  }
+}

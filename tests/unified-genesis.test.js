@@ -14,7 +14,8 @@ import {energyDiagnostic} from '../src/energy.js';
 import {createWaterReplay} from '../src/water-replay.js';
 import {waterBases} from '../src/water-basis.js';
 const read=p=>JSON.parse(fs(new URL(p,import.meta.url)));
-const spec=read('../data/world.json'),legacy=read('./pre-energy-world.json'),clockSpec=read('../data/observation-clock.json');
+// Pinned historical VI integration, preserved alongside the live VII assertions.
+const spec=read('../docs/research/Q-08/v6-world.json'),legacy=read('./pre-energy-world.json'),clockSpec=read('../data/observation-clock.json');
 const actual=createWorld(spec),epoch=actual.epoch,c=createObservationClock(epoch,clockSpec),time=d=>epoch+d*DAY,at=(w,d)=>w.sample(time(d));
 const near=(x,y,tol=1e-10)=>assert(Math.abs(x-y)<=tol,`${x} != ${y} within ${tol}`),keys=Object.keys(ATMOSPHERE_SPECIES);
 test('explicit recalibration preserves canonical genesis and starts every inventory with no historical transfers',()=>{

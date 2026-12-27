@@ -7,7 +7,7 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const home=dirname(fileURLToPath(import.meta.url)),root=resolve(process.argv[2]??(fs.existsSync(resolve(home,'../living-mars/src/world.js'))?resolve(home,'../living-mars'):resolve(home,'../../..')));
+const home=dirname(fileURLToPath(import.meta.url)),root=resolve(process.argv[2]??(fs.existsSync(resolve(home,'../Q-07/living-mars/src/world.js'))?resolve(home,'../Q-07/living-mars'):null)??(fs.existsSync(resolve(home,'../living-mars/src/world.js'))?resolve(home,'../living-mars'):resolve(home,'../../..')));
 const utc=process.argv[3]??'2026-12-27T05:10:00Z';
 const read=f=>fs.readFileSync(resolve(root,f),'utf8'),mod=f=>import(pathToFileURL(resolve(root,'src',f)).href);
 const hash=x=>createHash('sha256').update(x).digest('hex');

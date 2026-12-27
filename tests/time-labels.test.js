@@ -20,9 +20,9 @@ test('cause conditions are the selected local diagnostics, not the next closing 
   }
   assert.deepEqual(h,copy);
  }
- // The old whole-step gain is already positive at the opening of day 65.
+ // The old whole-step gain is already positive at the opening of day 70 (VII).
  // This is a true distinction, not a test of a case where both are zero.
- const s=w.sample(w.epoch+64*DAY);assert.equal(s.wet,0);assert(s.daily.waterPp>0);
+ const s=w.sample(w.epoch+69*DAY);assert.equal(s.wet,0);assert(s.daily.waterPp>0);
  causeView(s,1,d);assert.equal(d.getElementById('flow-water').dataset.active,'false');
  assert.equal(d.getElementById('rate-water').dataset.sign,'pos');
 });
