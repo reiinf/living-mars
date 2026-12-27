@@ -129,7 +129,7 @@
 </details></section>
 <section class="section air-section" id="atmosphere" aria-labelledby="air-title">
 <div class="kicker"><span>02</span> ПЛАНЕТАРНАЯ ЛАБОРАТОРИЯ</div>
-<div class="sectionhead"><div><h2 id="air-title">Из чего состоит атмосфера</h2><p>Общее давление описывает всю смесь. Парциальное давление показывает вклад отдельного газа, а его процент — только долю смеси. Эти показатели не обязаны расти или падать вместе.</p></div></div>
+<div class="sectionhead"><div><h2 id="air-title">Из чего состоит атмосфера</h2><p>Общее давление описывает всю смесь. Парциальное давление показывает вклад отдельного газа, а его процент — только долю смеси. Эти показатели не обязаны расти или падать вместе. <a class="cycle-shortcut" id="cycle-shortcut" href="#cycles">Открыть круговорот ↓</a></p></div></div>
 <div class="air-desk">
  <article class="air-sample" aria-labelledby="air-mode">
   <div class="hydro-caption"><span>АТМОСФЕРНАЯ ПРОБА</span><span id="air-time"></span></div>
@@ -157,6 +157,39 @@
   <details class="air-fluxes" id="air-retention"><summary>Какие газы влияют на удержание тепла</summary><dl id="air-warming-table"></dl><p id="air-warming-note"></p></details>
  </article>
 </div><p class="hydro-foot">Это состав модельной атмосферы над ареоидом — условным нулевым уровнем высоты. Отдельный учёт местной H₂O не входит в эту планетарную таблицу. Данные не означают, что в отдельных точках Марса измерены те же значения.</p>
+<details class="cycle-panel" id="cycles" data-state="closed">
+ <summary><span class="cycle-summary"><span class="cycle-badge" aria-hidden="true">⇄</span><span><strong>Круговорот</strong><small>Сухой лёд на полюсах и обмен водой между склонами</small></span></span><i class="cycle-plus" aria-hidden="true"></i></summary>
+ <div class="cycle-body">
+  <div class="cycle-top"><b>ПОКАЗАНИЯ ВЫБРАННОГО СНИМКА</b><span id="cycle-frame">—</span></div>
+  <div class="cycle-boxes">
+   <article aria-labelledby="cycle-co2-title"><h3 id="cycle-co2-title">Где может осесть CO₂?</h3>
+    <div class="cycle-values"><div><small>Давление именно CO₂</small><strong id="cycle-pressure">—</strong></div><div><small>Порог сухого инея</small><strong id="cycle-frost">—</strong></div></div>
+    <p>Если поверхность холоднее этого порога, газ может осесть как сухой лёд. Это не водяной иней.</p>
+    <dl id="cycle-bands" class="cycle-rows" aria-label="Условные температуры сухой поверхности на полюсах"></dl>
+    <div class="cycle-key" id="cycle-key" hidden><span aria-hidden="true">┃</span> порог инея · полоса: диапазон температур</div>
+    <p class="cycle-note" id="cycle-polar-note">Диапазон решений, не температура самого льда. Масса шапок не вычисляется, воздух мира не меняется.</p>
+   </article>
+   <article aria-labelledby="cycle-stock-title"><h3 id="cycle-stock-title">Вода на одном м²</h3>
+    <label class="cycle-select">Колонка <select id="cycle-region"><option value="0">Долины Маринер</option><option value="1" selected>Эллада</option><option value="2">Олимп</option></select></label>
+    <dl class="cycle-rows"><div><dt>Лёд</dt><dd id="cycle-ice">—</dd></div><div><dt>Жидкость, включая поры</dt><dd id="cycle-liquid">—</dd></div><div><dt>Водяной пар</dt><dd id="cycle-vapor">—</dd></div></dl>
+    <p id="cycle-boundary" class="cycle-note"></p>
+   </article>
+  </div>
+  <section class="cycle-experiment" aria-labelledby="cycle-water-title">
+   <p class="cycle-eyebrow">УСЛОВНЫЙ ОПЫТ · НЕ ИСТОРИЯ МИРА</p>
+   <h3 id="cycle-water-title">Куда уйдёт вода между двумя склонами?</h3>
+   <p>Две половины выбранного метра получают поровну воды и соли. У них разное освещение. Сравните, что получится, если разрешить перенос пара между ними или оставить каждую половину изолированной. Новая вода не добавляется.</p>
+   <div class="cycle-controls"><label>Срок опыта <select id="cycle-duration" aria-label="Срок опыта в модельных земных сутках"><option value="1">1 сутки</option><option value="30" selected>30 суток</option><option value="687">687 суток · год Марса</option></select></label><button type="button" id="cycle-run">Рассчитать от этого снимка</button></div>
+   <p id="cycle-state" class="cycle-status" role="status">Опыт использует только начальные показания выбранного снимка.</p>
+   <div id="cycle-result" hidden>
+    <div class="cycle-out-head"><strong id="cycle-base"></strong><small id="cycle-held"></small></div>
+    <table class="cycle-table"><caption class="sr-only">Условный перенос пара и остатки воды через выбранный срок</caption><thead><tr><th scope="col">За срок опыта</th><th scope="col">С переносом</th><th scope="col">Без переноса</th></tr></thead><tbody id="cycle-numbers"></tbody></table>
+    <p id="cycle-takeaway" class="cycle-takeaway"></p>
+   </div>
+   <details class="cycle-method"><summary>Условия и границы расчёта</summary><p>Два соседних склона по 0,5 м², наклоны по 30° к северу и югу. Температура воздуха и давление удерживаются на уровне исходного кадра; с течением условных суток меняется сезонное освещение. Перемешивание пара в первой ветви задано временем 6 часов; во второй выключено, но таяние и испарение на каждом склоне не запрещены. Это не перенос между Элладой и Олимпом и не прогноз предстоящей погоды.</p><p><a href="https://github.com/reiinf/living-mars/blob/main/docs/research/Q-05-cycle-observer.md">Методика и ограничения ↗</a></p></details>
+  </section>
+ </div>
+</details>
 <details class="polar-lab" id="polar-lab" data-state="idle">
  <summary><span><small>МЫСЛЕННЫЙ ОПЫТ · ВНЕ ИСТОРИИ МИРА</small><strong>Как сухой лёд меняет давление?</strong></span><i aria-hidden="true"></i></summary>
  <div class="polar-lab-body"><p>Сухой лёд состоит из CO₂, а не из воды. Когда он превращается в газ, в воздухе становится больше массы; когда газ оседает льдом, масса воздуха уменьшается. Лёд на одном полюсе может убывать, пока на другом его становится больше.</p>

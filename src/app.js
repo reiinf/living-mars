@@ -18,6 +18,7 @@ import {makeContextViewer} from './context-viewer.js';
 import {OBSERVED_FISSURE_SITE} from './context-map.js';
 import {installComparison} from './comparison.js';
 import {installInterval} from './observation-window-view.js';
+import {installCyclePanel} from './cycle-panel.js';
 import {loadIceContext,iceContextAt} from './ice-context.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
@@ -94,7 +95,7 @@ function installFullscreen(){
 // Internal timeline, journal and A/B cursors are model instants, not UTC.
 let observationClock;
 const modelNow=()=>observationClock.modelAtUtc(Date.now());
-let intervalUI,world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
+let intervalUI,cycleUI,world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
 let heightMapState='new',detailState='global',detailMeta={},currentZoom=1,currentZoomCap=MAX_ZOOM,centralScale=null,lastPinnedAnnouncement='';
@@ -647,7 +648,7 @@ function showState(v=timeline.view(modelNow(),performance.now())){
  causeView(s,causeRegion,document,waterBasis[SITES[causeRegion].id]);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
  (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp,now:modelNow,toUtc:observationClock.firstUtc})).update(world,v,s,selectedJournalKey);
  if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
- intervalUI?.sync(v.ms,s,v.mode);comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
+ cycleUI?.sync(s,v);intervalUI?.sync(v.ms,s,v.mode);comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
  const update=action=>{action(modelNow(),performance.now());showState();};
@@ -676,7 +677,7 @@ function installTimeline(){
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
  const spec=await r.json();world=createWorld(spec);$('history-revision').hidden=spec.historyRevision!=='resolved-genesis-v1';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();installPolarLab();intervalUI=installInterval(world,observationClock);const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
+ installTimeline();installHydrology();cycleUI=installCyclePanel(SITES);installPolarLab();intervalUI=installInterval(world,observationClock);const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
