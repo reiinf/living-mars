@@ -152,6 +152,7 @@ function renderEnergy(s,v){
  const q=energyDiagnostic(s),m=q.model,r=q.reference,sw=q.shortwave;
  $('energy-budget').dataset.basis=m.greenhouseBasis;
  put('energy-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
+ put('energy-step-label','Полный расчётный шаг дня '+(s.day+1)+': К за 24 ч модели, не уже прошедшее изменение.');
  for(const [id,value] of [['energy-incoming',sw.globalMeanIncomingWm2],['energy-reflected',sw.globalMeanReflectedWm2],['energy-absorbed',sw.globalMeanAbsorbedWm2]])put(id,fmt(value,2)+' Вт/м²');
  put('energy-emitted-reference',fmt(r.annualEmittedWm2,1)+' ± '+fmt(r.annualEmittedUncertaintyWm2,1)+' Вт/м²');
  put('energy-greenhouse-basis',m.greenhouseBasis==='co2-partial-pressure'?'Атмосферный вклад · давление CO₂':'Атмосферный вклад · общее давление');
@@ -230,9 +231,9 @@ function renderObservation(s,v){
  $('inspect-temp').textContent=(s.hydrology?'Среда за суточный шаг ':'T шага ')+info.temperatureText;$('inspect-pressure').hidden=!s.hydrology;$('inspect-pressure').textContent=s.hydrology?'Давление '+info.pressureText:'—';
  $('inspect-water').textContent='Влажная площадь '+info.waterText;$('inspect-life').textContent='Жизнь '+info.lifeText;
  $('inspect-cause').textContent=environmentField==='temperature'?(s.hydrology?'Вода рассчитывается по среде за суточный шаг, с поправкой района, а не по моментной оценке поверхности. ':'Условная температура поверхности не подменяет температуру шага. ')+info.waterCause:
-  environmentField==='water'?'Вода '+signed(info.waterRate)+' п.п./сут. '+info.waterCause:
+  environmentField==='water'?'Вода на полный шаг: '+signed(info.waterRate)+' п.п./сут. '+info.waterCause:
   environmentField==='ice'?(s.hydrology?'Лёд: '+info.valueText+'. '+info.waterCause:'Для выбранного момента нет учёта массы льда. Это неизвестное значение, не ноль.'):
-  'Живой покров '+signed(info.lifeRate)+' п.п./сут. '+info.lifeCause;
+  'Живой покров на полный шаг: '+signed(info.lifeRate)+' п.п./сут. '+info.lifeCause;
  renderRegionCaption();
 }
 function renderRegionCaption(){
@@ -512,6 +513,7 @@ function renderHydrology(s,v){
   for(const [j,b] of hydroButtons.entries())b.setAttribute('aria-pressed',String(i===j));renderTerrain();renderIceContext();
  }
  put('hydro-time','ДЕНЬ '+two(v.day+1)+' · '+(v.mode==='live'?'СЕЙЧАС':'АРХИВ'));
+ put('hydro-step-label','Полный расчётный шаг дня '+(s.day+1)+' (24 ч модели); фазовые переносы в кг/м², не прирост с начала видимых суток.');
  put('hydro-early-summary',(actual?'Влажная площадь колонки: ':'Влажная площадь района: ')+area.waterText+(retro?' · воздух у колонки по оценке: '+fmt(retro.diagnostics.localTempC,1)+' °C':' · воздух района: '+area.temperatureText)+'.');
  const boundary=$('hydro-method-note');boundary.hidden=!waterReplay||(!retro&&s.day!==1);
  if(!boundary.hidden)put('hydro-method-note',retro?'В первом дне сохранялись погода и влажная площадь, но не массы фаз. Здесь они оценены по той погоде, если считать от исходного льда. На начало дня 02 этот расчёт не переносится.':
@@ -682,7 +684,7 @@ function showState(v=timeline.view(modelNow(),performance.now())){
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
  if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
  put('water-label','Влажная площадь');
- put('metrics-note','Скорости «/сут» даны за одни модельные земные сутки (24 ч), не за реальные. Влажная площадь и живой покров относятся к трём районам, а после перехода к фазовому учёту — к трём колонкам по 1 м². Это не доли всей планеты.');
+ put('metrics-note','Скорости «/сут» относятся к полному расчётному шагу дня '+(s.day+1)+' (24 ч модели), не к уже прошедшим часам. Влажная площадь и живой покров относятся к трём районам, а после перехода к фазовому учёту — к трём колонкам по 1 м². Это не доли всей планеты.');
  $('epoch-label').textContent=archive?'ЭПОХА НА СНИМКЕ':'ТЕКУЩАЯ ЭПОХА';
  $('temperature').textContent=fmt(s.temp,2);$('pressure').textContent=fmt(s.pressure,3);$('water').textContent=fmt(100*s.wet,2);$('life').textContent=fmt(100*s.living,2);$('oxygen').textContent=fmt(s.oxygenPct,4);
  $('temperature-delta').textContent=signed(s.daily.temperature)+' °C/сут';$('pressure-delta').textContent=signed(s.daily.pressure)+' мбар/сут';

@@ -20,6 +20,7 @@ export function causeView(s,region,root=document,initial=null){
  };
  const gate=(id,pass,origin)=>{const label=origin??(pass==null?'Не оценено':pass?'Подтверждено моделью':'Не подтверждено моделью');$(id).dataset.pass=pass==null?'unknown':String(pass);$(id).title=label;$(id).setAttribute('aria-label',$(id).textContent+': '+label);};
  const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',selective=d.engine==='climate-v6',resolved=d.engine==='climate-v5'||selective,waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
+ set('causal-step-label','Полный расчётный шаг дня '+(s.day+1)+' (24 ч модели), а не накопленный итог прошедших часов.');
  set('rule-tag',selective?(s.atmosphere.fromDay===0?'Модель VI · с начала':'Модель VI · выборочная утечка'):resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
  const origin=$('origin-card');origin.hidden=!s.geology;
  if(s.geology){
@@ -28,7 +29,7 @@ export function causeView(s,region,root=document,initial=null){
      const f=max>0?value/max:0,bar=$(key+'-bar');
      bar.max=max||1;bar.value=value;bar.setAttribute('aria-valuetext',fmt(100*f,2)+'% осталось');
      set(key+'-reserve',(value>0&&value<.01?'<0,01':fmt(value,2))+' / '+fmt(max,0)+' '+unit);
-     set(key+'-ledger','За сутки: '+signed(-flow,3)+' '+unit+' · осталось '+fmt(100*f,2)+'%\nАктивность источника: '+(deep?fmt(100*activity,1)+'%':'—'));
+     set(key+'-ledger','На полный шаг: '+signed(-flow,3)+' '+unit+' · осталось на снимке '+fmt(100*f,2)+'%\nАктивность в начале шага: '+(deep?fmt(100*activity,1)+'%':'—'));
      bar.parentElement.dataset.empty=String(value===0);
    };
    stock('gas',g.gas,g.initialGas,d.volatiles,'мбар-экв.',d.gasActivity);
@@ -63,9 +64,10 @@ export function causeView(s,region,root=document,initial=null){
  set('oxygen-formula-text',(legacy||resolved)?'Фототрофы не добавляют O₂ в этом расчёте: источник равен нулю. Прочерк у потерь означает, что отдельного расчёта не было.':waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':
  '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
 
- $('flow-water').dataset.active=String(s.wet>0||d.waterPp>0);$('flow-life').dataset.active=String(s.living>0||d.lifePp>0);$('flow-oxygen').dataset.active=String(d.oxygenSource>0);
+ // Highlight observed states, never the closing state of the not-yet-completed daily step.
+ $('flow-water').dataset.active=String(s.wet>0);$('flow-life').dataset.active=String(s.living>0);$('flow-oxygen').dataset.active=String(s.living>0&&s.wet>0&&d.oxygenSource>0);
  const col=s.hydrology?.sites[region];
- set('regional-condition',(col?'У колонки ≈ '+fmt(r.localPressureMbar,2):'По планете '+fmt(d.pressureAfter,2))+' мбар · воздух района '+fmt(r.localTemp,1)+' °C.');
+ set('regional-condition',col?'В выбранный момент у колонки ≈ '+fmt(col.diagnostics.localPressureMbar,2)+' мбар · среда '+fmt(col.diagnostics.localTempC,1)+' °C.':'На снимке по планете '+fmt(s.pressure,2)+' мбар · T района на шаге '+fmt(r.localTemp,1)+' °C.');
  // The questions stay put. Old area thresholds are not evidence of solvent mass
  // or a replicator; their historical values remain in the explanation below.
  const ids=['gate-pressure','gate-warmth','gate-wet','gate-life-temp'];
@@ -87,9 +89,9 @@ export function causeView(s,region,root=document,initial=null){
    return;
  }
  const waterBlocks=[];if(d.pressureAfter<=12)waterBlocks.push('атмосфера слишком разрежена');if(r.localTemp<=-26)waterBlocks.push('район слишком холодный');
- set('water-reason',waterBlocks.length?'Ранняя модель площади: нужны более 12 мбар и −26 °C. Сейчас '+waterBlocks.join(', ')+'. Массы фаз не считались.':
+ set('water-reason',waterBlocks.length?'Ранняя модель площади: нужны более 12 мбар и −26 °C. На расчётном шаге '+waterBlocks.join(', ')+'. Массы фаз не считались.':
  'Условная вместимость района '+fmt(100*r.waterCap,2)+'%. Вода приближается к ней; при ухудшении условий жидкий покров сокращается; отдельный запас льда пока не рассчитан.');
  const lifeBlocks=[];if(r.waterAfter<=.08)lifeBlocks.push('воды недостаточно ('+fmt(100*r.waterAfter,2)+'%)');if(r.localTemp<=-13)lifeBlocks.push('слишком холодно');
- set('life-reason',lifeBlocks.length?'По раннему правилу нужны влажная площадь выше 8% и температура выше −13 °C. Сейчас '+lifeBlocks.join(', ')+'.'+(deep?' Холод и сухость могут сокращать живой покров и устойчивость поселений.':''):
+ set('life-reason',lifeBlocks.length?'По раннему правилу нужны влажная площадь выше 8% и температура выше −13 °C. На расчётном шаге '+lifeBlocks.join(', ')+'.'+(deep?' Холод и сухость могут сокращать живой покров и устойчивость поселений.':''):
  'Оба порога пройдены. Есть вклад первичного возникновения и роста существующих сообществ; сухость уменьшает выживший покров.'+(deep?' При охлаждении и высыхании возможны утрата покрова и поселений.':''));
 }
