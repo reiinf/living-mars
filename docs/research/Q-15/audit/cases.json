@@ -1,0 +1,451 @@
+{
+  "description": "Holdout frozen before candidate outputs; one horizontal incident energy unit, bottom→top optical layers; synthetic cases not observational targets.",
+  "cases": [
+    {
+      "id": "vacuum",
+      "mu": 0.7,
+      "albedo": 0.32,
+      "layers": [
+        {
+          "tauVis": 0,
+          "omega": 0.95,
+          "g": 0.8
+        },
+        {
+          "tauVis": 0,
+          "omega": 0.9,
+          "g": 0.65
+        }
+      ],
+      "method": "exact",
+      "extreme": false,
+      "seed": 305441741
+    },
+    {
+      "id": "pure_vertical_black",
+      "mu": 1,
+      "albedo": 0,
+      "layers": [
+        {
+          "tauVis": 0.45,
+          "omega": 0,
+          "g": 0.2
+        },
+        {
+          "tauVis": 0.35,
+          "omega": 0,
+          "g": 0.8
+        }
+      ],
+      "method": "exact",
+      "extreme": false,
+      "seed": 1319345964
+    },
+    {
+      "id": "pure_oblique_reflective",
+      "mu": 0.19,
+      "albedo": 0.62,
+      "layers": [
+        {
+          "tauVis": 0.15,
+          "omega": 0,
+          "g": 0
+        },
+        {
+          "tauVis": 0.5,
+          "omega": 0,
+          "g": 0
+        },
+        {
+          "tauVis": 0.08,
+          "omega": 0,
+          "g": 0
+        }
+      ],
+      "method": "exact",
+      "extreme": false,
+      "seed": 2333250187
+    },
+    {
+      "id": "pure_near_grazing",
+      "mu": 0.05,
+      "albedo": 0.3,
+      "layers": [
+        {
+          "tauVis": 0.01,
+          "omega": 0,
+          "g": 0
+        },
+        {
+          "tauVis": 0.04,
+          "omega": 0,
+          "g": 0
+        }
+      ],
+      "method": "exact",
+      "extreme": false,
+      "seed": 3347154410
+    },
+    {
+      "id": "pure_zero_inner",
+      "mu": 0.6,
+      "albedo": 0.88,
+      "layers": [
+        {
+          "tauVis": 0.3,
+          "omega": 0,
+          "g": 0
+        },
+        {
+          "tauVis": 0,
+          "omega": 0,
+          "g": 0
+        },
+        {
+          "tauVis": 0.17,
+          "omega": 0,
+          "g": 0
+        }
+      ],
+      "method": "exact",
+      "extreme": false,
+      "seed": 66091337
+    },
+    {
+      "id": "clear_weak_dust",
+      "mu": 0.83,
+      "albedo": 0.13,
+      "layers": [
+        {
+          "tauVis": 0.08,
+          "omega": 0.95,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.02,
+          "omega": 0.95,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 1079995560
+    },
+    {
+      "id": "ordinary_dust_mixed",
+      "mu": 0.52,
+      "albedo": 0.23,
+      "layers": [
+        {
+          "tauVis": 0.38,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.27,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 2093899783
+    },
+    {
+      "id": "ordinary_dust_split",
+      "mu": 0.52,
+      "albedo": 0.23,
+      "layers": [
+        {
+          "tauVis": 0.19,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.19,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.135,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.135,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 3107804006
+    },
+    {
+      "id": "equal_depth_lower_concentrated",
+      "mu": 0.37,
+      "albedo": 0.42,
+      "layers": [
+        {
+          "tauVis": 1.35,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.15,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 4121708229
+    },
+    {
+      "id": "equal_depth_upper_concentrated",
+      "mu": 0.37,
+      "albedo": 0.42,
+      "layers": [
+        {
+          "tauVis": 0.15,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 1.35,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 840645156
+    },
+    {
+      "id": "dust_over_ice_frost",
+      "mu": 0.28,
+      "albedo": 0.65,
+      "layers": [
+        {
+          "tauVis": 0.31,
+          "omega": 0.9,
+          "g": 0.6
+        },
+        {
+          "tauVis": 0.78,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 1854549379
+    },
+    {
+      "id": "cloud_over_dust",
+      "mu": 0.69,
+      "albedo": 0.2,
+      "layers": [
+        {
+          "tauVis": 0.7,
+          "omega": 0.9,
+          "g": 0.6
+        },
+        {
+          "tauVis": 0.45,
+          "omega": 0.995,
+          "g": 0.8
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 2868453602
+    },
+    {
+      "id": "cloud_under_dust",
+      "mu": 0.69,
+      "albedo": 0.2,
+      "layers": [
+        {
+          "tauVis": 0.45,
+          "omega": 0.995,
+          "g": 0.8
+        },
+        {
+          "tauVis": 0.7,
+          "omega": 0.9,
+          "g": 0.6
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 3882357825
+    },
+    {
+      "id": "thick_highly_forward_grazing",
+      "mu": 0.05,
+      "albedo": 0.6,
+      "layers": [
+        {
+          "tauVis": 0.4,
+          "omega": 0.96,
+          "g": 0.8
+        },
+        {
+          "tauVis": 2.6,
+          "omega": 0.98,
+          "g": 0.85
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 601294752
+    },
+    {
+      "id": "rayleigh_like_isotropic",
+      "mu": 0.42,
+      "albedo": 0.5,
+      "layers": [
+        {
+          "tauVis": 0.52,
+          "omega": 0.98,
+          "g": 0
+        },
+        {
+          "tauVis": 0.65,
+          "omega": 0.85,
+          "g": 0
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 1615198975
+    },
+    {
+      "id": "conservative_both_air_and_ground",
+      "mu": 0.45,
+      "albedo": 1,
+      "layers": [
+        {
+          "tauVis": 0.65,
+          "omega": 1,
+          "g": 0.6
+        },
+        {
+          "tauVis": 0.8,
+          "omega": 1,
+          "g": 0.8
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 2629103198
+    },
+    {
+      "id": "extreme_thick_hotspot",
+      "mu": 0.081,
+      "albedo": 0.52,
+      "layers": [
+        {
+          "tauVis": 1,
+          "omega": 0.9,
+          "g": 0.65
+        },
+        {
+          "tauVis": 3.9,
+          "omega": 0.995,
+          "g": 0.89
+        }
+      ],
+      "method": "mc",
+      "extreme": true,
+      "seed": 3643007421
+    },
+    {
+      "id": "extreme_high_sun_bright_cloud",
+      "mu": 0.96,
+      "albedo": 0.89,
+      "layers": [
+        {
+          "tauVis": 0.2,
+          "omega": 0.999,
+          "g": 0.85
+        },
+        {
+          "tauVis": 4.5,
+          "omega": 0.999,
+          "g": 0.88
+        }
+      ],
+      "method": "mc",
+      "extreme": true,
+      "seed": 361944348
+    },
+    {
+      "id": "separate_surface_direct_diffuse",
+      "mu": 0.57,
+      "albedo": 0.4,
+      "albedoDirect": 0.68,
+      "albedoDiffuse": 0.14,
+      "layers": [
+        {
+          "tauVis": 0.8,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.65,
+          "omega": 0.98,
+          "g": 0.8
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 2282071052
+    },
+    {
+      "id": "modern_domain_near_zenith",
+      "mu": 0.999,
+      "albedo": 0.22,
+      "albedoDirect": 0.24,
+      "albedoDiffuse": 0.2,
+      "layers": [
+        {
+          "tauVis": 0.0525,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 0.0175,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": false,
+      "seed": 2682309234
+    },
+    {
+      "id": "modern_domain_near_horizon",
+      "mu": 0.01,
+      "albedo": 0.46,
+      "albedoDirect": 0.5,
+      "albedoDiffuse": 0.45,
+      "layers": [
+        {
+          "tauVis": 0.35,
+          "omega": 0.93,
+          "g": 0.65
+        },
+        {
+          "tauVis": 1.05,
+          "omega": 0.93,
+          "g": 0.65
+        }
+      ],
+      "method": "mc",
+      "extreme": true,
+      "seed": 2686342625
+    }
+  ]
+}

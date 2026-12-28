@@ -1,0 +1,13 @@
+import fs from 'node:fs'; import {gunzipSync} from 'node:zlib'; import {createHash} from 'node:crypto';
+import {forcedColumn,boxWeights,co2SnowSensitivity} from './cloud-column.mjs';
+const mcsRaw=gunzipSync(fs.readFileSync(new URL('./mcs.json.gz',import.meta.url))),m=JSON.parse(mcsRaw);
+const average=a=>a.reduce((s,x)=>s+x,0)/a.length,sum=a=>a.reduce((s,x)=>s+x,0);
+const med=a=>{const b=a.slice().sort((x,y)=>x-y);return (b[Math.floor((b.length-1)/2)]+b[Math.ceil((b.length-1)/2)])/2;};
+const subsets=Object.fromEntries(['all','day','night'].map(k=>[k,m.eligibleProfiles.filter(r=>r.region==='tropics'&&(k==='all'||r.light===k))]));
+const observed=Object.fromEntries(Object.entries(subsets).map(([k,a])=>[k,{n:a.length,meanNormalizedIRWeights:Array.from({length:4},(_,j)=>average(a.map(r=>r.tauIR11p9Retrieved[j]/sum(r.tauIR11p9Retrieved)))),medianAndMinUpperMeasuredVsReported:[med(a.map(r=>sum(r.tauIR11p9Retrieved.slice(2))/r.tauIR11p9Published)),Math.min(...a.map(r=>sum(r.tauIR11p9Retrieved.slice(2))/r.tauIR11p9Published))]}]));
+const tests=[['equal2',[.5,.5]],['upper2',[0,1]],['wrongLower2',[1,0]],['equal4',[.25,.25,.25,.25]],['observed4',observed.all.meanNormalizedIRWeights],['day4',observed.day.meanNormalizedIRWeights]];
+const scenes=Object.fromEntries(tests.map(([k,layerWeights])=>[k,{weights:layerWeights,...forcedColumn({layerWeights})}]));
+const alternateTau=[.1,.35].map(cloudTau=>({cloudTau,uniform:forcedColumn({layerWeights:[.5,.5],cloudTau,S:200,mu:.5}),upper:forcedColumn({layerWeights:[0,1],cloudTau,S:200,mu:.5})}));
+const geometry=[];for(const H of [7,10])for(const [id,z0,z1] of [['ACB_S',17,33],['ACB_N',25,45],['snowMeasuredPart',5,15],['snowSurfaceContinuation',0,15],['snowDetached',20,30]])geometry.push({id,z0,z1,H,two:boxWeights({z0,z1,H}),four:boxWeights({z0,z1,H,edges:[1,.75,.5,.25,0]})});
+const snow=[.04,.19,.34].map(tau=>co2SnowSensitivity({tau,availableKg:.02,layerWeights:[0,1]}));
+console.log(JSON.stringify({version:'Q15 finite-cloud placement sensitivity only',provenance:{mcsSHA:m.sourceSHA256,derivedDataSHA:createHash('sha256').update(mcsRaw).digest('hex')},observed,scenes,alternateTau,geometry,snow},null,2));

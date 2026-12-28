@@ -1,0 +1,435 @@
+{
+  "sourceSHA": "e510fb0ce803fb3ab4eebd3ff3b2bf8088f8539153a92fb51815d4fcb318e63b",
+  "verticalSHA": "54f77fdff515408b318d1ea8b6bd606c8137f3ec7c35546f6fd5e4d01eba429b",
+  "profileDataSHA": "750d41e91c9d48d3f83bd22cc8bab8847280535f1949027667e27cbd93f03347",
+  "profileSourceSHA": "0ccf174b33e6acaa43aa339232ac552f24fb8647665ebed7c5adf1287b938e6e",
+  "method": "Only source MY32 afternoon profile-shape observations, same optical MY26 total; 0.35° Ls distance allows nearest model daily midpoint, compared to uniform peer adding solver. No seasonal interpolation, known local samples only, elsewhere EXACT fallback 50/50. IR relative extinction shape used conditionally at visible wavelengths; not true observed daily climate or global profile. Four frozen variants differ solely in supported lower extension, none selected by climate output.",
+  "maxLsGap": 0.35,
+  "nEval": 570,
+  "order": [
+    "reflected",
+    "surface",
+    "lower",
+    "upper"
+  ],
+  "referenceFullSameState": [
+    41.096996230842954,
+    95.67108922269229,
+    4.768862543846291,
+    5.682979608689931
+  ],
+  "referenceSampleSensitivity": {
+    "strict": {
+      "weights": [
+        0.4511066842134268,
+        0.5488933157865733
+      ],
+      "weightsExt0": [
+        0.26181663914560804,
+        0.738183360854392
+      ],
+      "weightsExt2": [
+        0.5593465048139069,
+        0.44065349518609304
+      ],
+      "my": 32,
+      "kind": "strict",
+      "n": 58,
+      "cells": 57,
+      "medianExtrapolated": 0.26676563608182124,
+      "condition": "SPATIALLY INCOMPLETE sampled MCS profile-shape sensitivity only; not a global map. No extra total dust."
+    },
+    "conditional": {
+      "weights": [
+        0.5508068667785401,
+        0.44919313322146
+      ],
+      "weightsExt0": [
+        0.14093498314176262,
+        0.8590650168582373
+      ],
+      "weightsExt2": [
+        0.6570543631384577,
+        0.3429456368615424
+      ],
+      "my": 32,
+      "kind": "conditional",
+      "n": 429,
+      "cells": 372,
+      "medianExtrapolated": 0.5754241636457254,
+      "condition": "SPATIALLY INCOMPLETE sampled MCS profile-shape sensitivity only; not a global map. No extra total dust."
+    }
+  },
+  "results": {
+    "strict": {
+      "days": [
+        {
+          "day": 33,
+          "ls": 43.934628
+        },
+        {
+          "day": 34,
+          "ls": 44.380771
+        },
+        {
+          "day": 35,
+          "ls": 44.826596
+        },
+        {
+          "day": 395,
+          "ls": 223.843909
+        },
+        {
+          "day": 396,
+          "ls": 224.467039
+        }
+      ],
+      "latitudeBands": [
+        32.5,
+        37.5,
+        42.5,
+        47.5,
+        52.5,
+        57.5
+      ],
+      "nDayBands": 30,
+      "measurementMatchedExactly": 12,
+      "insolationCoverage": 0.001219903278682394,
+      "annualEquivalentSparseDeltaWm2": [
+        5.99821628205258e-8,
+        -9.922926412885403e-8,
+        -0.0007891446926551431,
+        0.000789183939756459
+      ],
+      "annualEquivalentSparseTotalWm2": [
+        41.09699629082512,
+        95.67108912346302,
+        4.768073399153636,
+        5.683768792629687
+      ],
+      "localNormalizedDeltaPerIncident": [
+        3.339874308078759e-7,
+        -5.525197063419521e-7,
+        -0.004394046430506017,
+        0.0043942649627815925
+      ],
+      "maxLocalAbsDeltaWm2": [
+        0.00009904380096514842,
+        0.0002817442215672372,
+        3.00663072601621,
+        3.006318730595071
+      ],
+      "lowerOpticalWeightRange": [
+        0.3258261087939739,
+        0.5482552783141261
+      ],
+      "meanMedianLowerExtrapolated": 0.21787232427234532
+    },
+    "conditional": {
+      "days": [
+        {
+          "day": 33,
+          "ls": 43.934628
+        },
+        {
+          "day": 34,
+          "ls": 44.380771
+        },
+        {
+          "day": 35,
+          "ls": 44.826596
+        },
+        {
+          "day": 395,
+          "ls": 223.843909
+        },
+        {
+          "day": 396,
+          "ls": 224.467039
+        },
+        {
+          "day": 541,
+          "ls": 314.193821
+        },
+        {
+          "day": 542,
+          "ls": 314.769977
+        }
+      ],
+      "latitudeBands": [
+        -87.5,
+        -82.5,
+        -77.5,
+        -72.5,
+        -67.5,
+        -62.5,
+        -57.5,
+        -52.5,
+        -47.5,
+        -42.5,
+        -37.5,
+        -32.5,
+        -27.5,
+        -22.5,
+        -17.5,
+        -12.5,
+        -7.5,
+        -2.5,
+        2.5,
+        7.5,
+        12.5,
+        17.5,
+        22.5,
+        27.5,
+        32.5,
+        37.5,
+        42.5,
+        47.5,
+        52.5,
+        57.5,
+        62.5,
+        67.5,
+        72.5,
+        77.5,
+        82.5,
+        87.5
+      ],
+      "nDayBands": 180,
+      "measurementMatchedExactly": 78,
+      "insolationCoverage": 0.008292645404817011,
+      "annualEquivalentSparseDeltaWm2": [
+        3.742153561792335e-8,
+        -1.1121348030336128e-7,
+        0.0049055671684360294,
+        -0.004905493376491288
+      ],
+      "annualEquivalentSparseTotalWm2": [
+        41.09699626826449,
+        95.6710891114788,
+        4.773768111014727,
+        5.678074115313439
+      ],
+      "localNormalizedDeltaPerIncident": [
+        3.065221830930189e-8,
+        -9.109567047171459e-8,
+        0.004018181330480351,
+        -0.004018120887028143
+      ],
+      "maxLocalAbsDeltaWm2": [
+        0.00026547376408814216,
+        0.000495673414036446,
+        4.765893380018886,
+        4.765693695372123
+      ],
+      "lowerOpticalWeightRange": [
+        0.38637727230361757,
+        0.7757713320871014
+      ],
+      "meanMedianLowerExtrapolated": 0.56626956157725
+    },
+    "conditionalNoLowerExtension": {
+      "days": [
+        {
+          "day": 33,
+          "ls": 43.934628
+        },
+        {
+          "day": 34,
+          "ls": 44.380771
+        },
+        {
+          "day": 35,
+          "ls": 44.826596
+        },
+        {
+          "day": 395,
+          "ls": 223.843909
+        },
+        {
+          "day": 396,
+          "ls": 224.467039
+        },
+        {
+          "day": 541,
+          "ls": 314.193821
+        },
+        {
+          "day": 542,
+          "ls": 314.769977
+        }
+      ],
+      "latitudeBands": [
+        -87.5,
+        -82.5,
+        -77.5,
+        -72.5,
+        -67.5,
+        -62.5,
+        -57.5,
+        -52.5,
+        -47.5,
+        -42.5,
+        -37.5,
+        -32.5,
+        -27.5,
+        -22.5,
+        -17.5,
+        -12.5,
+        -7.5,
+        -2.5,
+        2.5,
+        7.5,
+        12.5,
+        17.5,
+        22.5,
+        27.5,
+        32.5,
+        37.5,
+        42.5,
+        47.5,
+        52.5,
+        57.5,
+        62.5,
+        67.5,
+        72.5,
+        77.5,
+        82.5,
+        87.5
+      ],
+      "nDayBands": 180,
+      "measurementMatchedExactly": 78,
+      "insolationCoverage": 0.008292645404817011,
+      "annualEquivalentSparseDeltaWm2": [
+        -6.717536558907574e-8,
+        -2.466018120734586e-7,
+        -0.03965745115505904,
+        0.039657764932236717
+      ],
+      "annualEquivalentSparseTotalWm2": [
+        41.09699616366759,
+        95.67108897609047,
+        4.729205092691232,
+        5.722637373622168
+      ],
+      "localNormalizedDeltaPerIncident": [
+        -5.5023770057616375e-8,
+        -2.0199311584436153e-7,
+        -0.032483670975093006,
+        0.032483927991978925
+      ],
+      "maxLocalAbsDeltaWm2": [
+        0.00023510814924065926,
+        0.0005755899856580982,
+        12.12853757246523,
+        12.128570656459162
+      ],
+      "lowerOpticalWeightRange": [
+        0.01753276739150393,
+        0.4562515672654649
+      ],
+      "meanMedianLowerExtrapolated": 0.56626956157725
+    },
+    "conditionalDoubledLowerExtension": {
+      "days": [
+        {
+          "day": 33,
+          "ls": 43.934628
+        },
+        {
+          "day": 34,
+          "ls": 44.380771
+        },
+        {
+          "day": 35,
+          "ls": 44.826596
+        },
+        {
+          "day": 395,
+          "ls": 223.843909
+        },
+        {
+          "day": 396,
+          "ls": 224.467039
+        },
+        {
+          "day": 541,
+          "ls": 314.193821
+        },
+        {
+          "day": 542,
+          "ls": 314.769977
+        }
+      ],
+      "latitudeBands": [
+        -87.5,
+        -82.5,
+        -77.5,
+        -72.5,
+        -67.5,
+        -62.5,
+        -57.5,
+        -52.5,
+        -47.5,
+        -42.5,
+        -37.5,
+        -32.5,
+        -27.5,
+        -22.5,
+        -17.5,
+        -12.5,
+        -7.5,
+        -2.5,
+        2.5,
+        7.5,
+        12.5,
+        17.5,
+        22.5,
+        27.5,
+        32.5,
+        37.5,
+        42.5,
+        47.5,
+        52.5,
+        57.5,
+        62.5,
+        67.5,
+        72.5,
+        77.5,
+        82.5,
+        87.5
+      ],
+      "nDayBands": 180,
+      "measurementMatchedExactly": 78,
+      "insolationCoverage": 0.008292645404817011,
+      "annualEquivalentSparseDeltaWm2": [
+        3.821456129891623e-8,
+        -4.635993154420155e-9,
+        0.016868529148527385,
+        -0.016868562727095464
+      ],
+      "annualEquivalentSparseTotalWm2": [
+        41.09699626905751,
+        95.6710892180563,
+        4.785731072994818,
+        5.666111045962835
+      ],
+      "localNormalizedDeltaPerIncident": [
+        3.130179069849679e-8,
+        -3.797371537624824e-9,
+        0.013817119727439368,
+        -0.013817147231858477
+      ],
+      "maxLocalAbsDeltaWm2": [
+        0.00024993863090116974,
+        0.0004701114810075069,
+        6.509177267727139,
+        6.508902248260892
+      ],
+      "lowerOpticalWeightRange": [
+        0.5040187450157944,
+        0.862081548142891
+      ],
+      "meanMedianLowerExtrapolated": 0.56626956157725
+    }
+  }
+}
