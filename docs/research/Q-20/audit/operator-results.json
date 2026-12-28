@@ -1,0 +1,63 @@
+{
+  "status": "audited: synthetic numerical + held-target leakage, not site validation",
+  "independent_dense": {
+    "steps": 1560,
+    "conditions": "\u00b1/0, closed or prescribed headspace, 1/7 cells, 0/finite D, finite/infinite exterior R, finite heat & capacity, empty seeded/unseeded",
+    "max_abs_errors_vs_dense_SI": {
+      "dm": 1.9481757786848908e-20,
+      "external": 1.789505331840479e-16,
+      "concentration": 2.417011903121935e-15,
+      "water": 1.960237527853792e-16,
+      "latent": 5.5067062021407764e-14
+    }
+  },
+  "closed_equilibria": [
+    {
+      "case": "dry_exhausted",
+      "analytic_final_ice_kg_m2": 0.0,
+      "numeric_final_ice_kg_m2": 0.0,
+      "analytic_gas_kg_m3": 5.756512372673435e-05,
+      "max_conc_error_kg_m3": 3.366447745567491e-17,
+      "water_error_kg_m2": -4.444381874243314e-18,
+      "time_s": 7500.0
+    },
+    {
+      "case": "coexist_wet",
+      "analytic_final_ice_kg_m2": 0.000972940502991074,
+      "numeric_final_ice_kg_m2": 0.0009729405029910739,
+      "analytic_gas_kg_m3": 0.00027270846065937065,
+      "max_conc_error_kg_m3": 3.2526065174565133e-19,
+      "water_error_kg_m2": 0.0,
+      "time_s": 7500.0
+    },
+    {
+      "case": "coexist_rich",
+      "analytic_final_ice_kg_m2": 0.0006505110610833286,
+      "numeric_final_ice_kg_m2": 0.0006505110610833287,
+      "analytic_gas_kg_m3": 0.00027270846065937065,
+      "max_conc_error_kg_m3": 3.2526065174565133e-19,
+      "water_error_kg_m2": 1.0842021724855044e-19,
+      "time_s": 7500.0
+    },
+    {
+      "case": "full_supersaturated",
+      "analytic_final_ice_kg_m2": 0.0002,
+      "numeric_final_ice_kg_m2": 0.0002,
+      "analytic_gas_kg_m3": 0.0012879565134253502,
+      "max_conc_error_kg_m3": 7.71518265940685e-16,
+      "water_error_kg_m2": -1.0191500421363742e-16,
+      "time_s": 7500.0
+    }
+  ],
+  "no_target_leak": {
+    "held_observed_J_multiplied_by": 7,
+    "held_rows_mutated": 14,
+    "unchanged_model_coefficients": 5,
+    "predictions_and_apparatus_identical": true,
+    "score_did_change": true
+  },
+  "canonical_hashes": {
+    "data/world.json": "8b0f7ed92293e302c4043274cfc7cd7d2d667757f5d4dbbe24f16b58eb96214b",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "closed_model_heat_limited": {
+    "heat_J_m2": 0.003,
+    "imposed_T_K": 250.0,
+    "limit_J_m2": 0.003,
+    "water_residual_kg_m2": 1.734723475976807e-18
+  },
+  "common_D_relative_error": 4.280505012705411e-16,
+  "note": "Exact Fourier slab vs independently authored implicit finite volume Column. Experiments not calibrated by these tests.",
+  "sealed_error_kg_m2": 0.0,
+  "series_comparisons": [
+    {
+      "Fo": 0.05,
+      "levels": [
+        {
+          "basal_abs_kg_m2": 3.4376105441207006e-06,
+          "expected": null,
+          "inventory_error_kg_m2": 6.938893903907228e-18,
+          "max_flux_abs": 0.0540904497009147,
+          "max_mass_abs": 0.0040487835490466695,
+          "n": 10,
+          "obtained": null,
+          "steps": 50,
+          "upper_abs_kg_m2": 6.147294979225641e-09
+        },
+        {
+          "basal_abs_kg_m2": 3.4780480304193867e-06,
+          "expected": null,
+          "inventory_error_kg_m2": -1.3877787807814457e-17,
+          "max_flux_abs": 0.012819051414098226,
+          "max_mass_abs": 0.000995251892282667,
+          "n": 20,
+          "obtained": null,
+          "steps": 200,
+          "upper_abs_kg_m2": 4.3336217030555335e-09
+        },
+        {
+          "basal_abs_kg_m2": 3.4879349005909055e-06,
+          "expected": {
+            "M_in": 0.25231325222627726,
+            "M_out": 0.0002693421250030692,
+            "M_stored": 0.2520439101012742,
+            "flux_in": 2.523132532421288,
+            "flux_out": 0.03400146641008128
+          },
+          "inventory_error_kg_m2": -1.0408340855860843e-17,
+          "max_flux_abs": 0.003166336565243011,
+          "max_mass_abs": 0.0002478405962097474,
+          "n": 40,
+          "obtained": {
+            "M_in": 0.25207638674035493,
+            "M_out": 0.0002803172344496304,
+            "M_stored": 0.25179606950506445,
+            "flux_in": 2.526298868986531,
+            "flux_out": 0.034606830670431445
+          },
+          "steps": 800,
+          "upper_abs_kg_m2": 3.878698349802492e-09
+        }
+      ]
+    },
+    {
+      "Fo": 0.25,
+      "levels": [
+        {
+          "basal_abs_kg_m2": 7.81230465626663e-06,
+          "expected": null,
+          "inventory_error_kg_m2": 1.0408340855860843e-17,
+          "max_flux_abs": 0.005604297286971205,
+          "max_mass_abs": 0.0015429132498249176,
+          "n": 10,
+          "obtained": null,
+          "steps": 250,
+          "upper_abs_kg_m2": 1.3890554671302793e-06
+        },
+        {
+          "basal_abs_kg_m2": 7.828339283427396e-06,
+          "expected": null,
+          "inventory_error_kg_m2": -3.469446951953614e-18,
+          "max_flux_abs": 0.0013928858966745228,
+          "max_mass_abs": 0.0003840754295634241,
+          "n": 20,
+          "obtained": null,
+          "steps": 1000,
+          "upper_abs_kg_m2": 1.390357081264476e-06
+        },
+        {
+          "basal_abs_kg_m2": 7.832326487447472e-06,
+          "expected": {
+            "M_in": 0.5661456326219427,
+            "M_out": 0.10051579339027596,
+            "M_stored": 0.4656298392316668,
+            "flux_in": 1.1697133917683906,
+            "flux_out": 0.8304935009764246
+          },
+          "inventory_error_kg_m2": -1.3877787807814457e-17,
+          "max_flux_abs": 0.0003477229836588158,
+          "max_mass_abs": 9.59163866848245e-05,
+          "n": 40,
+          "obtained": {
+            "M_in": 0.5660497162352579,
+            "M_out": 0.10050735948038172,
+            "M_stored": 0.46554235675391353,
+            "flux_in": 1.1700611147520494,
+            "flux_out": 0.8301525874965006
+          },
+          "steps": 4000,
+          "upper_abs_kg_m2": 1.3907019670943973e-06
+        }
+      ]
+    }
+  ],
+  "source_sha256": "c9563ccdff69abd6ae8dc3e1e2beaac9349c3e9bfacf1093f897db57bb35a248"
+}

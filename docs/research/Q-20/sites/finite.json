@@ -1,0 +1,725 @@
+{
+  "schema": "q20-site-finite-bracket-v1",
+  "pressureConvention": "Prescribed total local P as in VIII; finite dry moles, variable volume. This is diagnostic enthalpy bookkeeping, not a constant-volume Mars vessel.",
+  "scope": "Three finite 1-m\u00b2 columns, independent fixed-age experiments, not integrated in time or shared with the global ledger. Transfer positive=ice to gas. Never use as a second exchange pathway in VIII.",
+  "saturation": "VIII constant-latent ice Clausius\u2013Clapeyron: 611.657 Pa at 273.16 K; L_s=2.834 MJ/kg, R_v=461.5 J kg^-1 K^-1. NOT field data.",
+  "geometry": "For geometry SENSITIVITY ONLY: constant illustrative D=1e-4 m\u00b2/s; planar layer thickness 2, 5, 20 cm; closed finite, isothermal ideal carrier, negligible storage in layer, no external water and no advection. No measured local D/L,Tfront. Number after 86400 s is not a forecast.",
+  "temperatureSensitivity": "Paired independent what-ifs shift the assumed bulk/front reference by \u00b13 K before each endpoint test. Not extra heat supplied to VIII. Above documented melt onset or with pre-existing brine, pure-ice diagnostic returns unavailable.",
+  "rows": [
+    {
+      "id": "valles",
+      "snapshots": [
+        {
+          "age": 0,
+          "referenceIce_kg_m2": 8,
+          "referenceVapor_kg_m2": 0,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 0.0,
+            "initial_pIce_Pa": 6.454121500259403,
+            "isothermalEquilibriumTransfer_kg_m2": 0.004379346197428314,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.004368531028535556,
+            "noBoundaryHeatFinal_T_K": 227.14702595073942,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 3.832004158432767e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.003989410535498034,
+            "isothermalHeatRequired_MJ_m2": 0.011305989457601428,
+            "terminal_pV_pIceResidual_Pa": 8.881784197001252e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.00436889413110815,
+            "0.05": 0.003989410535498034,
+            "0.20": 0.0019908440887648703
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.003038194052447642,
+            "0": 0.004368531028535556,
+            "3": 0.006225985775676698
+          }
+        },
+        {
+          "age": 1,
+          "referenceIce_kg_m2": 7.998868888625233,
+          "referenceVapor_kg_m2": 0.0011311113747673512,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 1.991153424609717,
+            "initial_pIce_Pa": 6.619355914714375,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0026448803852270305,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0026392598744570655,
+            "noBoundaryHeatFinal_T_K": 227.36782835781054,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 4.795643049337883e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.0024954371828689995,
+            "isothermalHeatRequired_MJ_m2": 0.007072068976250745,
+            "terminal_pV_pIceResidual_Pa": 8.881784197001252e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.002642861817832463,
+            "0.05": 0.0024954371828689995,
+            "0.20": 0.0013568630698963056
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.0014934104167353204,
+            "0": 0.0026392598744570655,
+            "3": 0.004237329089292703
+          }
+        },
+        {
+          "age": 7,
+          "referenceIce_kg_m2": 7.997172953461841,
+          "referenceVapor_kg_m2": 0.0028270465381596307,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 9.945807996866044,
+            "initial_pIce_Pa": 10.766699213169874,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0002344671888790382,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0002340776443325403,
+            "noBoundaryHeatFinal_T_K": 231.5499809846474,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 3.832763099953507e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.00023365043863552099,
+            "isothermalHeatRequired_MJ_m2": 0.0006621653430930665,
+            "terminal_pV_pIceResidual_Pa": -3.552713678800501e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.00023446702086725611,
+            "0.05": 0.00023365043863552099,
+            "0.20": 0.00017751607313626024
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0006678353537729867,
+            "0": 0.0002340776443325403,
+            "3": 0.0014758825161905256
+          }
+        },
+        {
+          "age": 30,
+          "referenceIce_kg_m2": 7.994926019016521,
+          "referenceVapor_kg_m2": 0.005073980983479149,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 45.72204490919368,
+            "initial_pIce_Pa": 45.819517472535495,
+            "isothermalEquilibriumTransfer_kg_m2": 1.0904201159215102e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 1.0877242806238505e-05,
+            "noBoundaryHeatFinal_T_K": 244.92616967535187,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 3.563684449533339e-15,
+            "isothermalTransferAfterInterval_kg_m2": 1.0904188487357162e-05,
+            "isothermalHeatRequired_MJ_m2": 3.0902470173170196e-05,
+            "terminal_pV_pIceResidual_Pa": -1.4210854715202004e-14
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 1.0904201159215085e-05,
+            "0.05": 1.0904188487357162e-05,
+            "0.20": 1.0546187067040612e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0013533734478589333,
+            "0": 1.0877242806238505e-05,
+            "3": 0.0018268827625248269
+          }
+        },
+        {
+          "age": 45,
+          "referenceIce_kg_m2": 7.993169532274622,
+          "referenceVapor_kg_m2": 0.006830467725378721,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 81.39724897799576,
+            "initial_pIce_Pa": 89.79708231505325,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0007133070018975366,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0007108225731708583,
+            "noBoundaryHeatFinal_T_K": 251.67699916191035,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 1.1813466871402056e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.0007133069840014237,
+            "isothermalHeatRequired_MJ_m2": 0.0020215119926600346,
+            "terminal_pV_pIceResidual_Pa": 0.0
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0007133070018975366,
+            "0.05": 0.0007133069840014237,
+            "0.20": 0.0007043370724876164
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0012240632525002564,
+            "0": 0.0007108225731708583,
+            "3": null
+          }
+        },
+        {
+          "age": 65,
+          "referenceIce_kg_m2": 7.125969015886963,
+          "referenceVapor_kg_m2": 0.018664438996841577,
+          "referenceLiquid_kg_m2": 0.855366545116195,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 100,
+          "referenceIce_kg_m2": 0,
+          "referenceVapor_kg_m2": 0.029079017544466585,
+          "referenceLiquid_kg_m2": 7.970920982455535,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 365,
+          "referenceIce_kg_m2": 0,
+          "referenceVapor_kg_m2": 0.05074083515005988,
+          "referenceLiquid_kg_m2": 7.949259164849942,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 687,
+          "referenceIce_kg_m2": 0,
+          "referenceVapor_kg_m2": 0.022905617971212728,
+          "referenceLiquid_kg_m2": 7.977094382028792,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 1585,
+          "referenceIce_kg_m2": 7.999242999442062,
+          "referenceVapor_kg_m2": 0.0007570005579353577,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 33.86344099813761,
+            "initial_pIce_Pa": 35.42610914233875,
+            "isothermalEquilibriumTransfer_kg_m2": 3.497655416108891e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 3.4962872633102695e-05,
+            "noBoundaryHeatFinal_T_K": 242.4384420854131,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 7.683212247845683e-15,
+            "isothermalTransferAfterInterval_kg_m2": 3.497655416108891e-05,
+            "isothermalHeatRequired_MJ_m2": 9.912355449252597e-05,
+            "terminal_pV_pIceResidual_Pa": -7.105427357601002e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 3.497655416108891e-05,
+            "0.05": 3.497655416108891e-05,
+            "0.20": 3.49765530328523e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.00018053159625096667,
+            "0": 3.4962872633102695e-05,
+            "3": 0.0003226961424858233
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellas",
+      "snapshots": [
+        {
+          "age": 0,
+          "referenceIce_kg_m2": 24,
+          "referenceVapor_kg_m2": 0,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 0.0,
+            "initial_pIce_Pa": 8.59169763222393,
+            "isothermalEquilibriumTransfer_kg_m2": 0.006203488627966294,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.006190055654641809,
+            "noBoundaryHeatFinal_T_K": 229.57898561419816,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 2.1510571102112408e-16,
+            "isothermalTransferAfterInterval_kg_m2": 0.005548523420055935,
+            "isothermalHeatRequired_MJ_m2": 0.01572451537243852,
+            "terminal_pV_pIceResidual_Pa": -1.7763568394002505e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.006180806688190883,
+            "0.05": 0.005548523420055935,
+            "0.20": 0.002672892960121742
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.004336969170807758,
+            "0": 0.006190055654641809,
+            "3": 0.0087603613345116
+          }
+        },
+        {
+          "age": 1,
+          "referenceIce_kg_m2": 23.998839456346747,
+          "referenceVapor_kg_m2": 0.0011605436532528975,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 1.9192362448578653,
+            "initial_pIce_Pa": 8.692219545174115,
+            "isothermalEquilibriumTransfer_kg_m2": 0.004122246120044502,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.004114654770623541,
+            "noBoundaryHeatFinal_T_K": 229.68507292362247,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 2.723515857283587e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.0038366255367400215,
+            "isothermalHeatRequired_MJ_m2": 0.010872996771121222,
+            "terminal_pV_pIceResidual_Pa": 1.7763568394002505e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0041170018303450925,
+            "0.05": 0.0038366255367400215,
+            "0.20": 0.0020100293122145797
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.0025375394339224268,
+            "0": 0.004114654770623541,
+            "3": 0.006300215125930542
+          }
+        },
+        {
+          "age": 7,
+          "referenceIce_kg_m2": 23.996811498337326,
+          "referenceVapor_kg_m2": 0.003188501662669821,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 10.477637982742685,
+            "initial_pIce_Pa": 11.64489814601606,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0003567681062284934,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.00035633716320851157,
+            "noBoundaryHeatFinal_T_K": 232.2366554722408,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 1.0521748403102826e-14,
+            "isothermalTransferAfterInterval_kg_m2": 0.00035493872060420777,
+            "isothermalHeatRequired_MJ_m2": 0.001005896334192325,
+            "terminal_pV_pIceResidual_Pa": -1.7763568394002505e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.00035676743407707406,
+            "0.05": 0.00035493872060420777,
+            "0.20": 0.0002613185793062192
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.000682894104911403,
+            "0": 0.00035633716320851157,
+            "3": 0.0017843450381174152
+          }
+        },
+        {
+          "age": 30,
+          "referenceIce_kg_m2": 23.99284333925162,
+          "referenceVapor_kg_m2": 0.007156660748375034,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 59.40463317992941,
+            "initial_pIce_Pa": 64.63777927079495,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0006365139459361836,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0006350298707266193,
+            "noBoundaryHeatFinal_T_K": 248.33244444693025,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 8.039142268545518e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.0006365112911130075,
+            "isothermalHeatRequired_MJ_m2": 0.0018038729990142632,
+            "terminal_pV_pIceResidual_Pa": 0.0
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0006365139459361609,
+            "0.05": 0.0006365112911130075,
+            "0.20": 0.0006077646779457472
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0014089938331269263,
+            "0": 0.0006350298707266193,
+            "3": 0.003336633280645907
+          }
+        },
+        {
+          "age": 45,
+          "referenceIce_kg_m2": 23.15448320317102,
+          "referenceVapor_kg_m2": 0.00901816330065158,
+          "referenceLiquid_kg_m2": 0.8364986335283274,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 65,
+          "referenceIce_kg_m2": 21.999047594957684,
+          "referenceVapor_kg_m2": 0.020818329265424113,
+          "referenceLiquid_kg_m2": 1.9801340757768893,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 100,
+          "referenceIce_kg_m2": 5.749589711403747,
+          "referenceVapor_kg_m2": 0.0321685753464362,
+          "referenceLiquid_kg_m2": 18.218241713249824,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 365,
+          "referenceIce_kg_m2": 0,
+          "referenceVapor_kg_m2": 0.07033174103542772,
+          "referenceLiquid_kg_m2": 23.92966825896457,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 687,
+          "referenceIce_kg_m2": 0,
+          "referenceVapor_kg_m2": 0.029176465699392123,
+          "referenceLiquid_kg_m2": 23.97082353430061,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 1585,
+          "referenceIce_kg_m2": 23.998995243534576,
+          "referenceVapor_kg_m2": 0.001004756465461846,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 41.66438463145804,
+            "initial_pIce_Pa": 44.31066389561517,
+            "isothermalEquilibriumTransfer_kg_m2": 6.390040723897711e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 6.387947764003958e-05,
+            "noBoundaryHeatFinal_T_K": 244.59935976262872,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 2.8141551589033753e-15,
+            "isothermalTransferAfterInterval_kg_m2": 6.390040723897711e-05,
+            "isothermalHeatRequired_MJ_m2": 0.00018109375411526113,
+            "terminal_pV_pIceResidual_Pa": 0.0
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 6.390040723897711e-05,
+            "0.05": 6.390040723897711e-05,
+            "0.20": 6.390039886193179e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.00022254028952143912,
+            "0": 6.387947764003958e-05,
+            "3": 0.00044432173228936697
+          }
+        }
+      ]
+    },
+    {
+      "id": "olympus",
+      "snapshots": [
+        {
+          "age": 0,
+          "referenceIce_kg_m2": 2,
+          "referenceVapor_kg_m2": 0,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 0.0,
+            "initial_pIce_Pa": 0.15036118899464332,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0005651157972531693,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.000564766273421718,
+            "noBoundaryHeatFinal_T_K": 199.4281581966741,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 1.9231578135547878e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.00022214798160734411,
+            "isothermalHeatRequired_MJ_m2": 0.0006295673798752132,
+            "terminal_pV_pIceResidual_Pa": 0.0
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0004028996501628501,
+            "0.05": 0.00022214798160734411,
+            "0.20": 6.634087923109332e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.0003527762036411922,
+            "0": 0.000564766273421718,
+            "3": 0.0008917911618113584
+          }
+        },
+        {
+          "age": 1,
+          "referenceIce_kg_m2": 1.9998225817156787,
+          "referenceVapor_kg_m2": 0.00017741828432123478,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 0.057064476618033204,
+            "initial_pIce_Pa": 0.15844091712425923,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0003155799868186102,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.00031541028323774046,
+            "noBoundaryHeatFinal_T_K": 199.76950850487157,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 3.6300172936987174e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.00014272801456281702,
+            "isothermalHeatRequired_MJ_m2": 0.00040449119327102347,
+            "terminal_pV_pIceResidual_Pa": 2.7755575615628914e-17
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.00024549201281187747,
+            "0.05": 0.00014272801456281702,
+            "0.20": 4.4097721236409125e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": 0.0001309327415759879,
+            "0": 0.00031541028323774046,
+            "3": 0.0005995296941024482
+          }
+        },
+        {
+          "age": 7,
+          "referenceIce_kg_m2": 1.9995641370244668,
+          "referenceVapor_kg_m2": 0.00043586297553296395,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 0.3005640341624992,
+            "initial_pIce_Pa": 0.3244552678043196,
+            "isothermalEquilibriumTransfer_kg_m2": 3.468700906125212e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 3.467002371071462e-05,
+            "noBoundaryHeatFinal_T_K": 204.54089974772126,
+            "adiabaticMassError_kg_m2": 2.220446049250313e-16,
+            "adiabaticEnthalpyError_MJ_m2": 2.30809024236861e-15,
+            "isothermalTransferAfterInterval_kg_m2": 2.4855781180838822e-05,
+            "isothermalHeatRequired_MJ_m2": 7.044128386649723e-05,
+            "terminal_pV_pIceResidual_Pa": -1.1102230246251565e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 3.3203463815605464e-05,
+            "0.05": 2.4855781180838822e-05,
+            "0.20": 9.378088773885458e-06
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.00013497903208003359,
+            "0": 3.467002371071462e-05,
+            "3": 0.00029062956441538263
+          }
+        },
+        {
+          "age": 30,
+          "referenceIce_kg_m2": 1.9994186401922,
+          "referenceVapor_kg_m2": 0.0005813598078000049,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 1.19024946816286,
+            "initial_pIce_Pa": 1.224761123507606,
+            "isothermalEquilibriumTransfer_kg_m2": 1.6882153366883394e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 1.6872550321083704e-05,
+            "noBoundaryHeatFinal_T_K": 214.0099443708196,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 4.302561453818632e-15,
+            "isothermalTransferAfterInterval_kg_m2": 1.6409917524466792e-05,
+            "isothermalHeatRequired_MJ_m2": 4.650570626433889e-05,
+            "terminal_pV_pIceResidual_Pa": -2.220446049250313e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 1.6879943927850748e-05,
+            "0.05": 1.6409917524466792e-05,
+            "0.20": 9.978099216320677e-06
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.00018365317733648158,
+            "0": 1.6872550321083704e-05,
+            "3": 0.00030855008200600614
+          }
+        },
+        {
+          "age": 45,
+          "referenceIce_kg_m2": 1.9985003895519848,
+          "referenceVapor_kg_m2": 0.0014996104480151254,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 4.332205585067007,
+            "initial_pIce_Pa": 4.96572741606051,
+            "isothermalEquilibriumTransfer_kg_m2": 0.000220247750727851,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0002199212681769895,
+            "noBoundaryHeatFinal_T_K": 224.98418427659115,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 5.218915577476224e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.00021840766498631105,
+            "isothermalHeatRequired_MJ_m2": 0.0006189673225712055,
+            "terminal_pV_pIceResidual_Pa": 8.881784197001252e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0002202463444104255,
+            "0.05": 0.00021840766498631105,
+            "0.20": 0.00015367675821109197
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.00031156030228116484,
+            "0": 0.0002199212681769895,
+            "3": 0.0009660606614837531
+          }
+        },
+        {
+          "age": 65,
+          "referenceIce_kg_m2": 1.996481537776988,
+          "referenceVapor_kg_m2": 0.0035184622230118043,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 13.895485919841423,
+            "initial_pIce_Pa": 13.72395850073475,
+            "isothermalEquilibriumTransfer_kg_m2": -4.3813055439568486e-05,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": -4.369104674422741e-05,
+            "noBoundaryHeatFinal_T_K": 233.68985624357433,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 8.196568423990414e-16,
+            "isothermalTransferAfterInterval_kg_m2": -4.3730432276739336e-05,
+            "isothermalHeatRequired_MJ_m2": -0.0001239320450722793,
+            "terminal_pV_pIceResidual_Pa": -1.7763568394002505e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": -4.381304867440861e-05,
+            "0.05": -4.3730432276739336e-05,
+            "0.20": -3.468235892534872e-05
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0010536970186360247,
+            "0": -4.369104674422741e-05,
+            "3": 0.0013412376250338258
+          }
+        },
+        {
+          "age": 100,
+          "referenceIce_kg_m2": 1.9902932020412551,
+          "referenceVapor_kg_m2": 0.009706797958744719,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 53.21050195292641,
+            "initial_pIce_Pa": 55.943363760694716,
+            "isothermalEquilibriumTransfer_kg_m2": 0.0005113888057930744,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": 0.0005075919772816644,
+            "noBoundaryHeatFinal_T_K": 246.88842456929407,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 3.2183457288059714e-15,
+            "isothermalTransferAfterInterval_kg_m2": 0.0005112329041552764,
+            "isothermalHeatRequired_MJ_m2": 0.0014488340503760533,
+            "terminal_pV_pIceResidual_Pa": -7.105427357601002e-15
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": 0.0005113888049616575,
+            "0.05": 0.0005112329041552764,
+            "0.20": 0.0004438678693026183
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.0022202686277807025,
+            "0": 0.0005075919772816644,
+            "3": 0.004150164907706857
+          }
+        },
+        {
+          "age": 365,
+          "referenceIce_kg_m2": 1.8515266926107092,
+          "referenceVapor_kg_m2": 0.01961927963887333,
+          "referenceLiquid_kg_m2": 0.12885402775041752,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "not pure ice; skip"
+        },
+        {
+          "age": 687,
+          "referenceIce_kg_m2": 1.993562806005082,
+          "referenceVapor_kg_m2": 0.0064371939949200265,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 72.87436158663014,
+            "initial_pIce_Pa": 71.38392945048436,
+            "isothermalEquilibriumTransfer_kg_m2": -0.0001337478580705079,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": -0.000133151104218653,
+            "noBoundaryHeatFinal_T_K": 249.33626518118712,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 4.100452616340178e-15,
+            "isothermalTransferAfterInterval_kg_m2": -0.00013374785088757847,
+            "isothermalHeatRequired_MJ_m2": -0.0003790414094153974,
+            "terminal_pV_pIceResidual_Pa": -1.4210854715202004e-14
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": -0.0001337478580705079,
+            "0.05": -0.00013374785088757847,
+            "0.20": -0.00013171130126989606
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -0.001780378465930659,
+            "0": -0.000133151104218653,
+            "3": null
+          }
+        },
+        {
+          "age": 1585,
+          "referenceIce_kg_m2": 1.999892077373932,
+          "referenceVapor_kg_m2": 0.00010792262606993362,
+          "referenceLiquid_kg_m2": 0,
+          "adoptedSiteFlux_kg_m2_s": null,
+          "status": "hypothetical transfer only",
+          "finite": {
+            "initial_pV_Pa": 1.0231866287391185,
+            "initial_pIce_Pa": 0.9892766665060512,
+            "isothermalEquilibriumTransfer_kg_m2": -3.5776617502476403e-06,
+            "noBoundaryHeatEquilibriumTransfer_kg_m2": -3.577301767782627e-06,
+            "noBoundaryHeatFinal_T_K": 212.4293022399796,
+            "adiabaticMassError_kg_m2": 0.0,
+            "adiabaticEnthalpyError_MJ_m2": 2.2964469274756524e-15,
+            "isothermalTransferAfterInterval_kg_m2": -3.577661551641184e-06,
+            "isothermalHeatRequired_MJ_m2": -1.0139092837351116e-05,
+            "terminal_pV_pIceResidual_Pa": -1.1102230246251565e-16
+          },
+          "sealedFlux": 0.0,
+          "layers_m": {
+            "0.02": -3.5776617502476403e-06,
+            "0.05": -3.577661551641184e-06,
+            "0.20": -3.52274552493079e-06
+          },
+          "temperatureSensitivity_kg_m2": {
+            "-3": -3.896039268148689e-05,
+            "0": -3.577301767782627e-06,
+            "3": 4.81540528774609e-05
+          }
+        }
+      ]
+    }
+  ]
+}

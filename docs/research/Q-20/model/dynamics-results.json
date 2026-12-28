@@ -1,0 +1,165 @@
+{
+  "domain": "isothermal dry-pore trace-vapor controls; imposed boundary conditions; not current Mars",
+  "cover_m": 0.05,
+  "phi": 0.4,
+  "D_bulk_m2_s": 0.0004,
+  "initial_ice_kg_m2": 0.05,
+  "upper_test_time_s": 3600.0,
+  "finite_receiver_equilibrium_water_kg_m2": 2.6671131422097305e-05,
+  "boundary_cases": {
+    "open_thermostat": {
+      "T_K": 220.0,
+      "time_s": 3600.0,
+      "ice_kg_m2": 0.049246758514388,
+      "pore_kg_m2": 2.614816806087981e-07,
+      "finite_receiver_kg_m2": 0.0,
+      "prescribed_boundary_net_out_kg_m2": 0.000752980003932933,
+      "subl_kg_m2": 0.0007532414856135359,
+      "depos_kg_m2": 0.0,
+      "imposed_thermostat_latent_J_m2": 2136.5694739428036,
+      "mass_residual_kg_m2": 1.5334955527634975e-15,
+      "latent_residual_J_m2": 4.355115379439667e-09
+    },
+    "finite_1m_receiver": {
+      "T_K": 220.0,
+      "time_s": 3600.0,
+      "ice_kg_m2": 0.04997332886857798,
+      "pore_kg_m2": 5.229633612174294e-07,
+      "finite_receiver_kg_m2": 2.6148168060863045e-05,
+      "prescribed_boundary_net_out_kg_m2": 0.0,
+      "subl_kg_m2": 2.667113142205394e-05,
+      "depos_kg_m2": 0.0,
+      "imposed_thermostat_latent_J_m2": 75.65266427865608,
+      "mass_residual_kg_m2": 5.551115123125783e-17,
+      "latent_residual_J_m2": 8.220979452744359e-11
+    },
+    "zero_heat_dry": {
+      "T_K": 220.0,
+      "time_s": 3600.0,
+      "ice_kg_m2": 0.05,
+      "pore_kg_m2": 0.0,
+      "finite_receiver_kg_m2": 0.0,
+      "prescribed_boundary_net_out_kg_m2": 0.0,
+      "subl_kg_m2": 0.0,
+      "depos_kg_m2": 0.0,
+      "imposed_thermostat_latent_J_m2": 0.0,
+      "mass_residual_kg_m2": 0.0,
+      "latent_residual_J_m2": 0.0
+    },
+    "zero_heat_old_pore_gas": {
+      "T_K": 220.0,
+      "time_s": 3600.0,
+      "ice_kg_m2": 0.05,
+      "pore_kg_m2": 0.0,
+      "finite_receiver_kg_m2": 0.0,
+      "prescribed_boundary_net_out_kg_m2": 3.1377801673056226e-07,
+      "subl_kg_m2": 0.0,
+      "depos_kg_m2": 0.0,
+      "imposed_thermostat_latent_J_m2": 0.0,
+      "mass_residual_kg_m2": 0.0,
+      "latent_residual_J_m2": 0.0
+    },
+    "limited_1mW_m2": {
+      "T_K": 220.0,
+      "time_s": 3600.0,
+      "ice_kg_m2": 0.04999873083025071,
+      "pore_kg_m2": 4.406839414771817e-10,
+      "finite_receiver_kg_m2": 0.0,
+      "prescribed_boundary_net_out_kg_m2": 1.268729067512817e-06,
+      "subl_kg_m2": 1.2691697514542804e-06,
+      "depos_kg_m2": 0.0,
+      "imposed_thermostat_latent_J_m2": 3.5999999999999455,
+      "mass_residual_kg_m2": 2.157996004115148e-15,
+      "latent_residual_J_m2": 6.121445572659923e-09
+    }
+  },
+  "analytic_grid_refinement": [
+    {
+      "cells": 8,
+      "steps": 16,
+      "t_s": 0.4,
+      "front_kg_m2": 2.3289077620545872e-07,
+      "upper_kg_m2": 1.9913962910634567e-08,
+      "pore_kg_m2": 2.1297681329482384e-07,
+      "front_relative_error": -0.013594447310234958,
+      "upper_relative_error": 0.0874399805280921,
+      "mass_residual_kg_m2": 0.0,
+      "heat_residual_J_m2": 9.992007221626409e-16,
+      "oracle": {
+        "front_kg_m2": 2.3610043107564026e-07,
+        "upper_kg_m2": 1.8312700716561637e-08,
+        "steady_J_kg_m2_s": 2.0918534448703768e-07,
+        "lag_s": 0.41666666666666674,
+        "Fo": 0.15999999999999998
+      }
+    },
+    {
+      "cells": 16,
+      "steps": 64,
+      "t_s": 0.4,
+      "front_kg_m2": 2.3530288349198127e-07,
+      "upper_kg_m2": 1.872567189756057e-08,
+      "pore_kg_m2": 2.1657721159441937e-07,
+      "front_relative_error": -0.0033780013870600145,
+      "upper_relative_error": 0.02255108011596829,
+      "mass_residual_kg_m2": -6.938893903907228e-18,
+      "heat_residual_J_m2": 3.9968028886505635e-15,
+      "oracle": {
+        "front_kg_m2": 2.3610043107564026e-07,
+        "upper_kg_m2": 1.8312700716561637e-08,
+        "steady_J_kg_m2_s": 2.0918534448703768e-07,
+        "lag_s": 0.41666666666666674,
+        "Fo": 0.15999999999999998
+      }
+    },
+    {
+      "cells": 32,
+      "steps": 256,
+      "t_s": 0.4,
+      "front_kg_m2": 2.3590128040862997e-07,
+      "upper_kg_m2": 1.8416704040654028e-08,
+      "pore_kg_m2": 2.174845763679702e-07,
+      "front_relative_error": -0.0008434998026177754,
+      "upper_relative_error": 0.005679300159060263,
+      "mass_residual_kg_m2": -3.469446951953614e-17,
+      "heat_residual_J_m2": 1.709743457922741e-14,
+      "oracle": {
+        "front_kg_m2": 2.3610043107564026e-07,
+        "upper_kg_m2": 1.8312700716561637e-08,
+        "steady_J_kg_m2_s": 2.0918534448703768e-07,
+        "lag_s": 0.41666666666666674,
+        "Fo": 0.15999999999999998
+      }
+    }
+  ],
+  "retreat_geometry_test": {
+    "T_K": 220.0,
+    "time_s": 1209600.0,
+    "initial_ice_kg_m2": 2.0,
+    "initial_mantle_m": 0.05,
+    "free_gas_D_m2_s": 0.00264,
+    "bed_D_m2_s": 0.0004,
+    "pore_ice_water_per_bulk_m3": 300.0,
+    "following_screen": {
+      "lost_kg_m2": 0.2530305926915208,
+      "remaining_kg_m2": 1.7469694073084792,
+      "dry_regolith_m": 0.05,
+      "free_gap_m": 0.0,
+      "latent_J_m2": 717721.2761694987
+    },
+    "fixed_screen_opening_separate_gap": {
+      "lost_kg_m2": 0.2529248939340912,
+      "remaining_kg_m2": 1.7470751060659089,
+      "dry_regolith_m": 0.05,
+      "free_gap_m": 0.0002758177687394669,
+      "latent_J_m2": 717421.4616440496
+    },
+    "initially_ice_cemented_regolith": {
+      "lost_kg_m2": 0.25093170205498044,
+      "remaining_kg_m2": 1.7490682979450196,
+      "dry_regolith_m": 0.050836439006849934,
+      "free_gap_m": 0.0,
+      "latent_J_m2": 711767.772878952
+    }
+  }
+}

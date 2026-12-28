@@ -1,0 +1,113 @@
+{
+  "JSC_external_200mm": {
+    "conservative_pair_of_reported_spans_mm_h": [
+      -0.12,
+      0.44
+    ],
+    "gross_minus_control_mm_h": 0.15999999999999998,
+    "gross_norm_mm_h": 0.43,
+    "independent_scatter_quadrature_mm_h_if_appropriate": 0.2102379604162864,
+    "soil_only_norm_mm_h": 0.27
+  },
+  "clay_lag": {
+    "fit_parameters_dev_only": {
+      "L2_coeff_mins_per_mm2": 0.01889630078835658,
+      "power_a_minutes_at_1mm": 0.258681318730873,
+      "power_b": 1.205469658366745
+    },
+    "group_equal_scores": {
+      "L2": {
+        "mean_abs_ln": 0.619872145662839,
+        "signed_ln_bias": -0.619872145662839
+      },
+      "constant": {
+        "mean_abs_ln": 2.5173844482597634,
+        "signed_ln_bias": -2.5173844482597634
+      },
+      "empirical_power": {
+        "mean_abs_ln": 1.1838924279822234,
+        "signed_ln_bias": -1.1838924279822234
+      }
+    },
+    "holdout": [
+      {
+        "L2_pred_m": 30.234081261370527,
+        "L_mm": 40,
+        "constant_pred_m": 8.5,
+        "empirical_power_pred_m": 22.08003597728692,
+        "max_m": 46.0,
+        "med_m": 45.5,
+        "min_m": 42.0,
+        "n_t2": 4
+      },
+      {
+        "L2_pred_m": 47.240751970891445,
+        "L_mm": 50,
+        "constant_pred_m": 8.5,
+        "empirical_power_pred_m": 28.89494399037402,
+        "max_m": 95.0,
+        "med_m": 90.0,
+        "min_m": 75.0,
+        "n_t2": 3
+      },
+      {
+        "L2_pred_m": 68.02668283808369,
+        "L_mm": 60,
+        "constant_pred_m": 8.5,
+        "empirical_power_pred_m": 35.9975088036999,
+        "max_m": 140.0,
+        "med_m": 140.0,
+        "min_m": 140.0,
+        "n_t2": 3
+      },
+      {
+        "L2_pred_m": 106.29169193450575,
+        "L_mm": 75,
+        "constant_pred_m": 8.5,
+        "empirical_power_pred_m": 47.10798486677612,
+        "max_m": 230.0,
+        "med_m": 215.0,
+        "min_m": 200.0,
+        "n_t2": 2
+      }
+    ],
+    "n_missing_t2": 13,
+    "train_by_depth_t2_minutes": {
+      "10": 4.0,
+      "15": 7.0,
+      "20": 10.0,
+      "30": 15.0
+    }
+  },
+  "fig4": {
+    "actual_last_selected_s": 79189,
+    "figure_printed_steady_g_per_h": 0.287,
+    "observed_2_to_22h_loss_g": 5.729999999999985,
+    "observed_total_loss_g": 7.96,
+    "published_area_m2": 0.00398,
+    "same_day_T2_runs": [
+      "H07-T2-15",
+      "H07-T2-16"
+    ],
+    "slope_from_selected_steady_g_per_h": 0.28707986552314474
+  },
+  "hudson_RH_basis_check": {
+    "ice": {
+      "max_abs_rel": 0.08381276390140367,
+      "median_abs_rel": 0.0035574345325302395,
+      "median_signed_rel": 0.001141629851050852
+    },
+    "liquid": {
+      "max_abs_rel": 0.105141979101037,
+      "median_abs_rel": 0.017609999969067994,
+      "median_signed_rel": -0.017609999969067994
+    }
+  },
+  "source_counts": {
+    "Chevrier2007Fig3_external_raw_digitized": 9,
+    "Chevrier2007Fig4a_external_normalized_groups_nonindependent": 10,
+    "Chevrier2008": 39,
+    "Hudson2007": 85,
+    "Hudson2007Fig4_selected_within_same_experiment": 15
+  }
+}
