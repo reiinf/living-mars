@@ -1,0 +1,220 @@
+{
+  "sources": {
+    "hend": "https://doi.org/10.1029/2006JE002832",
+    "grs": "https://doi.org/10.1029/2006JE002678",
+    "gravity": "https://www.sciencedirect.com/science/article/pii/S0019103516001287",
+    "gravity_author_copy": "https://www.researchgate.net/publication/297633790_Seasonal_and_static_gravity_field_of_Mars_from_MGS_Mars_Odyssey_and_MRO_radio_science",
+    "pds_pressure": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=VL1%2FVL2-M-MET-4-DAILY-AVG-PRESSURE-V1.0",
+    "mars24": "https://www.giss.nasa.gov/tools/mars24/help/algorithm.html",
+    "mola": "https://doi.org/10.1029/2003JE002223",
+    "co2_depletion": "https://doi.org/10.1029/2022JE007332",
+    "insight_correction": "https://doi.org/10.7910/DVN/RUWICY"
+  },
+  "capTargets": [
+    {
+      "id": "HEND_S50",
+      "hemisphere": "S",
+      "poleward": 50,
+      "massE15": 6.6,
+      "sigmaE15": 0.6,
+      "ls": 160
+    },
+    {
+      "id": "HEND_S60",
+      "hemisphere": "S",
+      "poleward": 60,
+      "massE15": 6.1,
+      "sigmaE15": 0.6,
+      "ls": 166
+    },
+    {
+      "id": "NS_S60_secondary",
+      "hemisphere": "S",
+      "poleward": 60,
+      "massE15": 5.4,
+      "sigmaE15": null,
+      "ls": 165
+    },
+    {
+      "id": "GRS_N_total",
+      "hemisphere": "N",
+      "poleward": 0,
+      "massE15": 3.5,
+      "sigmaE15": null,
+      "ls": 340
+    },
+    {
+      "id": "GRS_N_density_support_only",
+      "hemisphere": "N",
+      "poleward": 56.25,
+      "massE15": 3.5,
+      "sigmaE15": null,
+      "ls": 340
+    },
+    {
+      "id": "GRS_S40_secondary",
+      "hemisphere": "S",
+      "poleward": 40,
+      "massE15": 6.1,
+      "sigmaE15": null,
+      "ls": 142.5
+    }
+  ],
+  "beltTargets": [
+    {
+      "southLatBounds": [
+        50,
+        60
+      ],
+      "colDensityKgM2": [
+        164,
+        171
+      ],
+      "peakLs": [
+        135,
+        145
+      ],
+      "relativeError": 0.12
+    },
+    {
+      "southLatBounds": [
+        70,
+        80
+      ],
+      "colDensityKgM2": [
+        750,
+        750
+      ],
+      "peakLs": null,
+      "relativeError": 0.12
+    },
+    {
+      "southLatBounds": [
+        80,
+        90
+      ],
+      "colDensityKgM2": [
+        1000,
+        1120
+      ],
+      "peakLs": [
+        180,
+        187
+      ],
+      "relativeError": 0.12
+    }
+  ],
+  "gravity": {
+    "source": "Genova et al 2016 Table4 (normalized Cbar ×1e9): ODY C20, joint C30",
+    "epochUtc": "2000-01-01T00:00:00Z",
+    "periodEarthDays": 686.98,
+    "coefficients": {
+      "C20": [
+        {
+          "k": 1,
+          "A": 0.468,
+          "B": 0.961,
+          "sigmaA": 0.743,
+          "sigmaB": 0.579
+        },
+        {
+          "k": 2,
+          "A": 0.038,
+          "B": 1.264,
+          "sigmaA": 0.646,
+          "sigmaB": 0.599
+        },
+        {
+          "k": 3,
+          "A": -0.486,
+          "B": -0.011,
+          "sigmaA": 0.617,
+          "sigmaB": 0.612
+        }
+      ],
+      "C30": [
+        {
+          "k": 1,
+          "A": -3.26,
+          "B": -1.544,
+          "sigmaA": 0.185,
+          "sigmaB": 0.172
+        },
+        {
+          "k": 2,
+          "A": 0.621,
+          "B": -0.202,
+          "sigmaA": 0.173,
+          "sigmaB": 0.171
+        },
+        {
+          "k": 3,
+          "A": -0.069,
+          "B": 0.207,
+          "sigmaA": 0.167,
+          "sigmaB": 0.174
+        }
+      ]
+    },
+    "pointMassSouthDiagnostic": {
+      "peakE15": 8.4,
+      "ls": 180,
+      "uncertainty": null,
+      "figure": 15
+    },
+    "remarks": "No long 11/5.5-year terms from one modeled year. Harmonic normalization and thin sphere; ignore elastic load and topographic radius corrections, return caveat.",
+    "table3": {
+      "source": "Genova et al 2016, Table3 normalized global 3-frequency fit; C20 known mission instability (secondary), C30 useful phase diagnostic under stated epoch.",
+      "coefficients": {
+        "C20": [
+          {
+            "k": 1,
+            "A": 2.39,
+            "B": -0.83,
+            "sigmaA": 0.016,
+            "sigmaB": 0.016
+          },
+          {
+            "k": 2,
+            "A": 1.23,
+            "B": 0.73,
+            "sigmaA": 0.016,
+            "sigmaB": 0.016
+          },
+          {
+            "k": 3,
+            "A": 0.53,
+            "B": 0.46,
+            "sigmaA": 0.016,
+            "sigmaB": 0.016
+          }
+        ],
+        "C30": [
+          {
+            "k": 1,
+            "A": 1.67,
+            "B": 2.35,
+            "sigmaA": 0.011,
+            "sigmaB": 0.011
+          },
+          {
+            "k": 2,
+            "A": 0.32,
+            "B": 0.21,
+            "sigmaA": 0.011,
+            "sigmaB": 0.011
+          },
+          {
+            "k": 3,
+            "A": 0.13,
+            "B": 0.15,
+            "sigmaA": 0.011,
+            "sigmaB": 0.011
+          }
+        ]
+      }
+    },
+    "epochLsSource": "https://eclipse.gsfc.nasa.gov/TYPE/mars1.html NASA RP1349 section 2000, Jan1 0 DT gives Ls274.1°, approximate UTC negligible",
+    "table4Caveat": "5-frequency monthly fit phase epoch not separately explicit in available text, compare phase-invariant amplitudes and do not infer seasonal misphase from table4 A/B; Table3 uses stated Eq3 reference epoch."
+  }
+}

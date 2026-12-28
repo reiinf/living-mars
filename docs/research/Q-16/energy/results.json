@@ -1,0 +1,4275 @@
+{
+  "source": {
+    "forcingRaw": "34bfa8ba519de94d772853a9b2ea3431135ebe9bc6a74f3c4ca1099d7864f763",
+    "map": "9f72189e2bd4506f45f9850197b0737bd63084776bb5017a1d6c970373aa498d",
+    "operator": "a4f811ee2e3d54aa9132eb7949d09573cdeb1a31183948c81db7223f922ff197",
+    "q15Series": "3487edbb3cb79a45beabb4d70c19ca62adefeb16d7a908dde56989ea361b17a0",
+    "q15Ledger": "2f8cb7688b69e85943b0b43e0aa532673969bc21de4731e970165ae2e326dc46"
+  },
+  "criteria": "no active integration; independent Phoenix material properties and MCS/THEMIS-derived mapping vs frozen Q15; exact finite thermal conservation and periodic spin; mass-equivalent diagnostic at fixed boundary m and T, not predicted cap change. Compare direction and magnitude per region, uncertainty and coverage.",
+  "harmonic": [
+    {
+      "lat": -77.5,
+      "annualSkin": {
+        "upper": 0.43467063683016394,
+        "deep": 2.243461351381491,
+        "pureIce": 7.297163844972085
+      },
+      "exactSameGround": {
+        "magnitude": 0.06887065347980777,
+        "phaseDeg": 14.531966315626837
+      },
+      "q15Discrete": {
+        "magnitude": 0.08512240824994546,
+        "phaseDeg": 18.333741901821217
+      },
+      "pureIceSameBurial": {
+        "magnitude": 0.07717900796792773,
+        "phaseDeg": 8.060451781384264
+      }
+    },
+    {
+      "lat": 77.5,
+      "annualSkin": {
+        "upper": 0.8693412736603279,
+        "deep": 2.243461351381491,
+        "pureIce": 7.297163844972085
+      },
+      "exactSameGround": {
+        "magnitude": 0.11665466548219798,
+        "phaseDeg": 22.577449315870062
+      },
+      "q15Discrete": {
+        "magnitude": 0.13681369917796793,
+        "phaseDeg": 27.314116173996023
+      },
+      "pureIceSameBurial": {
+        "magnitude": 0.1431408384850765,
+        "phaseDeg": 12.454059912100838
+      }
+    }
+  ],
+  "phoenix": {
+    "coordinates": [
+      68.25,
+      234.25
+    ],
+    "nearestDepthM": 0.07014531642,
+    "nearestTI": 236.589386,
+    "nineCellDepthRangeM": [
+      0.06839665025,
+      0.08790999651
+    ],
+    "nineCellTIRange": [
+      147.6127472,
+      275.896759
+    ],
+    "independentInSituDepthMeanM": 0.046,
+    "independentTECPk": 0.085,
+    "independentTECPcv": 1050000,
+    "sources": [
+      "10.1029/2009JE003417",
+      "10.1029/2009JE003420"
+    ],
+    "independentTECPInertia": 298.74738492579314,
+    "mapDepthErrorM": 0.024145316420000007,
+    "mapTIRelativeError": -0.20806206869805
+  },
+  "stepBound": {
+    "description": "Homogeneous semi-infinite ideal step 40K, 180 Earth days, not actual polar heat. No ice cover or gradients from earlier seasons. E release=2 I ΔT sqrt(t/π).",
+    "deltaHeatJm2": 218093940.69887564,
+    "deltaCO2kgM2": 369.65074694724683
+  },
+  "results": [
+    {
+      "lo": -90,
+      "hi": -85,
+      "lat": -87.5,
+      "areaWeight": 0.0019026509541272274,
+      "coverage": 0,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.116608197015978e-7,
+        "maxClosingErrorK": 3.174045559717342e-8,
+        "annualOpeningClosingGroundJm2": -44038056.248054296,
+        "annualFromLedgerJm2": -44038056.23999996
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.7419209970887939,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0.7523739533606352,
+          "summedJm2": 27497161.348261807,
+          "latentEquivalentKgM2": 46.60535821739289
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0.7590255469183528,
+          "summedJm2": 22231554.659019787,
+          "latentEquivalentKgM2": 37.68060111698269
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0.7523739533606352,
+          "summedJm2": 27497161.348261807,
+          "latentEquivalentKgM2": 46.60535821739289
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "actual": {
+        "annualMeanWm2": -0.7419209970887912,
+        "growth": {
+          "days": 423,
+          "meanWm2": -2.1227185794326244,
+          "summedJm2": -77579420.46624002,
+          "latentEquivalentKgM2": -131.49054316311867
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": -2.070644677286136,
+          "summedJm2": -60648354.33984001,
+          "latentEquivalentKgM2": -102.79382091498307
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": -2.1227185794326244,
+          "summedJm2": -77579420.46624002,
+          "latentEquivalentKgM2": -131.49054316311867
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.7423338961229781,
+        "maxWm2": 0.7919708632547708,
+        "annualMeanWm2": 0.7419209970887939
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -1.4621976603796821e-15,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0.25820300051429285,
+          "summedJm2": 9436596.700395962,
+          "latentEquivalentKgM2": 15.994231695586377
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0.23759797628634033,
+          "summedJm2": 6959149.686236394,
+          "latentEquivalentKgM2": 11.795168959722702
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0.25820300051429285,
+          "summedJm2": 9436596.700395962,
+          "latentEquivalentKgM2": 15.994231695586377
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.003376148152712774,
+        "growth": {
+          "days": 423,
+          "meanWm2": -0.0028609251980183646,
+          "summedJm2": -104558.80539701677,
+          "latentEquivalentKgM2": -0.1772183142322318
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": -0.008013566354546739,
+          "summedJm2": -234714.15309813217,
+          "latentEquivalentKgM2": -0.39782059847141044
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": -0.0028609251980183646,
+          "summedJm2": -104558.80539701677,
+          "latentEquivalentKgM2": -0.1772183142322318
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.000244175089638332,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0.019833650578299382,
+          "summedJm2": 724864.3944152232,
+          "latentEquivalentKgM2": 1.228583719347836
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0.024256209636413475,
+          "summedJm2": 710454.6777666962,
+          "latentEquivalentKgM2": 1.2041604707910105
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0.019833650578299382,
+          "summedJm2": 724864.3944152232,
+          "latentEquivalentKgM2": 1.228583719347836
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.004339071493997865,
+        "growth": {
+          "days": 423,
+          "meanWm2": 0.15915961063837714,
+          "summedJm2": 5816838.121922896,
+          "latentEquivalentKgM2": 9.859047664276096
+        },
+        "darkGrowth": {
+          "days": 339,
+          "meanWm2": 0.19093641540746714,
+          "summedJm2": 5592451.23271855,
+          "latentEquivalentKgM2": 9.478730902912796
+        },
+        "minToPeak": {
+          "days": 423,
+          "meanWm2": 0.15915961063837714,
+          "summedJm2": 5816838.121922896,
+          "latentEquivalentKgM2": 9.859047664276096
+        },
+        "firstMinLs": 259.2126094,
+        "peakLs": 192.3851279,
+        "peakM": 988.9788809,
+        "massCondensedKgM2": 990.0508146000002
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.005318409675965086,
+          "maxRemapResidualJm2": 5.587935447692871e-9,
+          "periodicClosureK": 2.5008262127812486e-10,
+          "yearDriftWm2": 1.5657253271683658e-11,
+          "maxBaseDeltaK": 0.7313190996213734,
+          "annualBoundaryJm2": 741722.9656655808,
+          "annualMassSensibleJm2": -741722.9692448693,
+          "annualStorageJm2": -0.006963968276977539
+        },
+        "porous": {
+          "maxResidualJm2": 0.00004972104215994477,
+          "maxRemapResidualJm2": 6.984919309616089e-9,
+          "periodicClosureK": 1.3351950656215195e-9,
+          "yearDriftWm2": 2.476241434123949e-12,
+          "maxBaseDeltaK": 5.818291618617366,
+          "annualBoundaryJm2": 1013769.81648118,
+          "annualMassSensibleJm2": -1013769.8543397792,
+          "annualStorageJm2": -0.03655600547790527
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.615802541033624,
+        "porousM": 1.9779577618000002
+      }
+    },
+    {
+      "lo": -85,
+      "hi": -80,
+      "lat": -82.5,
+      "areaWeight": 0.0056934725397687624,
+      "coverage": 0,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.194493060019397e-7,
+        "maxClosingErrorK": 5.7487170579406666e-9,
+        "annualOpeningClosingGroundJm2": -43254657.44803889,
+        "annualFromLedgerJm2": -43254657.443520054
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.7287228665211065,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0.7399276075429091,
+          "summedJm2": 26275125.31489172,
+          "latentEquivalentKgM2": 44.5341107032063
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0.751242729374046,
+          "summedJm2": 18888045.19901401,
+          "latentEquivalentKgM2": 32.013635930532224
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0.7399276075429091,
+          "summedJm2": 26275125.31489172,
+          "latentEquivalentKgM2": 44.5341107032063
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "actual": {
+        "annualMeanWm2": -0.7287228665211072,
+        "growth": {
+          "days": 411,
+          "meanWm2": -2.100892121411192,
+          "summedJm2": -74603519.58816001,
+          "latentEquivalentKgM2": -126.44664336976273
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": -2.0437884247422677,
+          "summedJm2": -51385746.090239994,
+          "latentEquivalentKgM2": -87.09448489871185
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": -2.100892121411192,
+          "summedJm2": -74603519.58816001,
+          "latentEquivalentKgM2": -126.44664336976273
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.7291345402766529,
+        "maxWm2": 0.7783987238390133,
+        "annualMeanWm2": 0.7287228665211065
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 2.6535461520152943e-16,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0.2541854104071157,
+          "summedJm2": 9026225.59772084,
+          "latentEquivalentKgM2": 15.298687453764135
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0.23017991120304176,
+          "summedJm2": 5787275.399431357,
+          "latentEquivalentKgM2": 9.808941354968402
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0.2541854104071157,
+          "summedJm2": 9026225.59772084,
+          "latentEquivalentKgM2": 15.298687453764135
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.004426213985843447,
+        "growth": {
+          "days": 411,
+          "meanWm2": -0.003549119164032863,
+          "summedJm2": -126030.64116247257,
+          "latentEquivalentKgM2": -0.21361125620758065
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": -0.010325047485650125,
+          "summedJm2": -259596.4739032097,
+          "latentEquivalentKgM2": -0.4399940235647622
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": -0.003549119164032863,
+          "summedJm2": -126030.64116247257,
+          "latentEquivalentKgM2": -0.21361125620758065
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.004879332980574038,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0.020449349401717134,
+          "summedJm2": 726164.5769947361,
+          "latentEquivalentKgM2": 1.230787418635146
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0.02640670488565284,
+          "summedJm2": 663927.9369170379,
+          "latentEquivalentKgM2": 1.1253015879949795
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0.020449349401717134,
+          "summedJm2": 726164.5769947361,
+          "latentEquivalentKgM2": 1.230787418635146
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": -0.0005040186954911489,
+        "growth": {
+          "days": 411,
+          "meanWm2": 0.16322298409107533,
+          "summedJm2": 5796113.454267722,
+          "latentEquivalentKgM2": 9.823921108928342
+        },
+        "darkGrowth": {
+          "days": 291,
+          "meanWm2": 0.20565380449233434,
+          "summedJm2": 5170630.214068066,
+          "latentEquivalentKgM2": 8.76378002384418
+        },
+        "minToPeak": {
+          "days": 411,
+          "meanWm2": 0.16322298409107533,
+          "summedJm2": 5796113.454267722,
+          "latentEquivalentKgM2": 9.823921108928342
+        },
+        "firstMinLs": 257.9449814,
+        "peakLs": 189.4772139,
+        "peakM": 969.5210649,
+        "massCondensedKgM2": 970.4900606000001
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.00047029400593601167,
+          "maxRemapResidualJm2": 7.450580596923828e-9,
+          "periodicClosureK": 1.7791990103432909e-10,
+          "yearDriftWm2": 2.41229258790554e-12,
+          "maxBaseDeltaK": 0.7330110715407159,
+          "annualBoundaryJm2": 701796.8923459052,
+          "annualMassSensibleJm2": -701796.8992597752,
+          "annualStorageJm2": -0.0050362348556518555
+        },
+        "porous": {
+          "maxResidualJm2": 0.000053581868996843696,
+          "maxRemapResidualJm2": 6.51925802230835e-9,
+          "periodicClosureK": 1.1903296126547502e-9,
+          "yearDriftWm2": 1.2936318682932324e-12,
+          "maxBaseDeltaK": 5.79610413948248,
+          "annualBoundaryJm2": 961501.5473027035,
+          "annualMassSensibleJm2": -961501.5831338924,
+          "annualStorageJm2": -0.034497737884521484
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.6036868399128269,
+        "porousM": 1.9390421298
+      }
+    },
+    {
+      "lo": -80,
+      "hi": -75,
+      "lat": -77.5,
+      "areaWeight": 0.009440963361569854,
+      "coverage": 0.9156739566820206,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.1109290332100841e-7,
+        "maxClosingErrorK": 2.9441110882544308e-8,
+        "annualOpeningClosingGroundJm2": -42016548.12479822,
+        "annualFromLedgerJm2": -42016548.139199935
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.7078641055312921,
+        "growth": {
+          "days": 389,
+          "meanWm2": 0.7205531059063195,
+          "summedJm2": 24217501.66826904,
+          "latentEquivalentKgM2": 41.04661299706617
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": 0.7336973782302816,
+          "summedJm2": 15087165.928024927,
+          "latentEquivalentKgM2": 25.57146767461852
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": 0.7205531059063195,
+          "summedJm2": 24217501.66826904,
+          "latentEquivalentKgM2": 41.04661299706617
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "actual": {
+        "annualMeanWm2": -0.7078641055312944,
+        "growth": {
+          "days": 389,
+          "meanWm2": -2.157463371979433,
+          "summedJm2": -72511480.94687995,
+          "latentEquivalentKgM2": -122.90081516420331
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": -2.0900653016806725,
+          "summedJm2": -42978430.81152,
+          "latentEquivalentKgM2": -72.84479798562712
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": -2.157463371979433,
+          "summedJm2": -72511480.94687995,
+          "latentEquivalentKgM2": -122.90081516420331
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.7082819370306662,
+        "maxWm2": 0.7574591639180461,
+        "annualMeanWm2": 0.7078641055312921
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 1.558190742858189e-15,
+        "growth": {
+          "days": 389,
+          "meanWm2": 0.2662199959732077,
+          "summedJm2": 8947547.576661123,
+          "latentEquivalentKgM2": 15.165334875696818
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": 0.23816646655201898,
+          "summedJm2": 4897464.685002477,
+          "latentEquivalentKgM2": 8.300787601699113
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": 0.2662199959732077,
+          "summedJm2": 8947547.576661123,
+          "latentEquivalentKgM2": 15.165334875696818
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 2.7666693131852517e-16,
+        "growth": {
+          "days": 389,
+          "meanWm2": -1.6901930831902752,
+          "summedJm2": -56806713.44879188,
+          "latentEquivalentKgM2": -96.28256516744386
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": -1.3391230766703892,
+          "summedJm2": -27536655.65018855,
+          "latentEquivalentKgM2": -46.67229771218398
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": -1.6901930831902752,
+          "summedJm2": -56806713.44879188,
+          "latentEquivalentKgM2": -96.28256516744386
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 9.256706674021684e-16,
+        "growth": {
+          "days": 389,
+          "meanWm2": -3.8924321168646334,
+          "summedJm2": -130823086.47497359,
+          "latentEquivalentKgM2": -221.7340448728366
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": -3.4730624800082297,
+          "summedJm2": -71417278.38890523,
+          "latentEquivalentKgM2": -121.04623455746649
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": -3.8924321168646334,
+          "summedJm2": -130823086.47497359,
+          "latentEquivalentKgM2": -221.7340448728366
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0030205406962792018,
+        "growth": {
+          "days": 389,
+          "meanWm2": -0.004616730214891519,
+          "summedJm2": -155166.455830418,
+          "latentEquivalentKgM2": -0.26299399293291187
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": -0.012209094561235515,
+          "summedJm2": -251058.05328159814,
+          "latentEquivalentKgM2": -0.42552212420609853
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": -0.004616730214891519,
+          "summedJm2": -155166.455830418,
+          "latentEquivalentKgM2": -0.26299399293291187
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.0018573168135807357,
+        "growth": {
+          "days": 389,
+          "meanWm2": 0.021482973776204763,
+          "summedJm2": 722034.1554287316,
+          "latentEquivalentKgM2": 1.2237867041164943
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": 0.028468991019172475,
+          "summedJm2": 585413.5561254475,
+          "latentEquivalentKgM2": 0.9922263663143178
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": 0.021482973776204763,
+          "summedJm2": 722034.1554287316,
+          "latentEquivalentKgM2": 1.2237867041164943
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.002092912253209189,
+        "growth": {
+          "days": 389,
+          "meanWm2": 0.17155740463341457,
+          "summedJm2": 5765975.74676721,
+          "latentEquivalentKgM2": 9.772840248757984
+        },
+        "darkGrowth": {
+          "days": 238,
+          "meanWm2": 0.22403937096344456,
+          "summedJm2": 4606966.392995504,
+          "latentEquivalentKgM2": 7.808417615246617
+        },
+        "minToPeak": {
+          "days": 389,
+          "meanWm2": 0.17155740463341457,
+          "summedJm2": 5765975.74676721,
+          "latentEquivalentKgM2": 9.772840248757984
+        },
+        "firstMinLs": 254.139039,
+        "peakLs": 183.1612414,
+        "peakM": 901.1126845,
+        "massCondensedKgM2": 901.9448323
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.00243072904413566,
+          "maxRemapResidualJm2": 6.51925802230835e-9,
+          "periodicClosureK": 1.7749357539287303e-10,
+          "yearDriftWm2": 5.63704638523177e-12,
+          "maxBaseDeltaK": 0.7466527166849914,
+          "annualBoundaryJm2": 566320.258872458,
+          "annualMassSensibleJm2": -566320.2619049134,
+          "annualStorageJm2": -0.004355907440185547
+        },
+        "porous": {
+          "maxResidualJm2": 0.00024488309281878173,
+          "maxRemapResidualJm2": 5.587935447692871e-9,
+          "periodicClosureK": 1.0610676781652728e-9,
+          "yearDriftWm2": 1.2758682998992299e-12,
+          "maxBaseDeltaK": 5.909055670681454,
+          "annualBoundaryJm2": 800793.2155441188,
+          "annualMassSensibleJm2": -800793.2455207545,
+          "annualStorageJm2": -0.028375625610351562
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.5610913353051058,
+        "porousM": 1.802225369
+      },
+      "refinement": {
+        "fineFrostCells": 16,
+        "fineGroundCells": 75,
+        "coarseGroundCells": 49,
+        "coarseGrowthKgM2": 9.772840248757984,
+        "fineGrowthKgM2": 9.78656816458664,
+        "deltaGrowthKgM2": 0.013727915828656734,
+        "maxResidualJm2": 0.00032092593028210104,
+        "periodicClosureK": 1.2809380223188782e-9
+      }
+    },
+    {
+      "lo": -75,
+      "hi": -70,
+      "lat": -72.5,
+      "areaWeight": 0.013116602751579998,
+      "coverage": 0.9996276513187643,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.0427175012317491e-7,
+        "maxClosingErrorK": 2.5637007183831884e-8,
+        "annualOpeningClosingGroundJm2": -38790428.87361321,
+        "annualFromLedgerJm2": -38790428.74848001
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.6535128030567702,
+        "growth": {
+          "days": 358,
+          "meanWm2": 0.6678272834999063,
+          "summedJm2": 20656699.2713923,
+          "latentEquivalentKgM2": 35.01135469727509
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": 0.6772788053731384,
+          "summedJm2": 10006387.982104896,
+          "latentEquivalentKgM2": 16.959979630686263
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": 0.6678272834999063,
+          "summedJm2": 20656699.2713923,
+          "latentEquivalentKgM2": 35.01135469727509
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "actual": {
+        "annualMeanWm2": -0.6535128030567687,
+        "growth": {
+          "days": 358,
+          "meanWm2": -2.2853290706703917,
+          "summedJm2": -70687970.55072002,
+          "latentEquivalentKgM2": -119.81011957749156
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": -2.2070050099415224,
+          "summedJm2": -32607174.81888003,
+          "latentEquivalentKgM2": -55.266397998101745
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": -2.2853290706703917,
+          "summedJm2": -70687970.55072002,
+          "latentEquivalentKgM2": -119.81011957749156
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.6539061594746813,
+        "maxWm2": 0.7002610381683279,
+        "annualMeanWm2": 0.6535128030567702
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -8.206277320300648e-16,
+        "growth": {
+          "days": 358,
+          "meanWm2": 0.29544013399577435,
+          "summedJm2": 9138317.872650094,
+          "latentEquivalentKgM2": 15.48867436042389
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": 0.2652878906187602,
+          "summedJm2": 3919469.4111578106,
+          "latentEquivalentKgM2": 6.643168493487814
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": 0.29544013399577435,
+          "summedJm2": 9138317.872650094,
+          "latentEquivalentKgM2": 15.48867436042389
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 2.792526035738385e-16,
+        "growth": {
+          "days": 358,
+          "meanWm2": -1.9270018509898834,
+          "summedJm2": -59604479.65333828,
+          "latentEquivalentKgM2": -101.02454178531913
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": -1.5481878286795396,
+          "summedJm2": -22873546.25604299,
+          "latentEquivalentKgM2": -38.76872246786947
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": -1.9270018509898834,
+          "summedJm2": -59604479.65333828,
+          "latentEquivalentKgM2": -101.02454178531913
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 1.3988486901245058e-15,
+        "growth": {
+          "days": 358,
+          "meanWm2": -4.410434770823628,
+          "summedJm2": -136420039.9832998,
+          "latentEquivalentKgM2": -231.22040675135557
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": -3.9718517274956997,
+          "summedJm2": -58681726.16271246,
+          "latentEquivalentKgM2": -99.46055281815671
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": -4.410434770823628,
+          "summedJm2": -136420039.9832998,
+          "latentEquivalentKgM2": -231.22040675135557
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.002408193749010484,
+        "growth": {
+          "days": 358,
+          "meanWm2": -0.005880572079330395,
+          "summedJm2": -181893.1511001843,
+          "latentEquivalentKgM2": -0.30829347644099037
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": -0.01325040248461413,
+          "summedJm2": -195766.74646868298,
+          "latentEquivalentKgM2": -0.3318080448621745
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": -0.005880572079330395,
+          "summedJm2": -181893.1511001843,
+          "latentEquivalentKgM2": -0.30829347644099037
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.0029543714420727386,
+        "growth": {
+          "days": 358,
+          "meanWm2": 0.023703661091457728,
+          "summedJm2": 733182.6819520972,
+          "latentEquivalentKgM2": 1.2426825117832156
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": 0.03142330994240857,
+          "summedJm2": 464260.55041312124,
+          "latentEquivalentKgM2": 0.7868822888357987
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": 0.023703661091457728,
+          "summedJm2": 733182.6819520972,
+          "latentEquivalentKgM2": 1.2426825117832156
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0006139445157192724,
+        "growth": {
+          "days": 358,
+          "meanWm2": 0.19176123281589205,
+          "summedJm2": 5931405.04447492,
+          "latentEquivalentKgM2": 10.053228888940543
+        },
+        "darkGrowth": {
+          "days": 171,
+          "meanWm2": 0.25212630380451,
+          "summedJm2": 3725014.8629293526,
+          "latentEquivalentKgM2": 6.31358451343958
+        },
+        "minToPeak": {
+          "days": 358,
+          "meanWm2": 0.19176123281589205,
+          "summedJm2": 5931405.04447492,
+          "latentEquivalentKgM2": 10.053228888940543
+        },
+        "firstMinLs": 247.1574044,
+        "peakLs": 175.2879712,
+        "peakM": 806.0388826,
+        "massCondensedKgM2": 806.6122278000001
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0005094813532195985,
+          "maxRemapResidualJm2": 7.916241884231567e-9,
+          "periodicClosureK": 1.687112671788782e-10,
+          "yearDriftWm2": 6.120393081232578e-11,
+          "maxBaseDeltaK": 0.7848631415399439,
+          "annualBoundaryJm2": 364044.2848901207,
+          "annualMassSensibleJm2": -364044.290295223,
+          "annualStorageJm2": -0.005196571350097656
+        },
+        "porous": {
+          "maxResidualJm2": 0.000046478002332150936,
+          "maxRemapResidualJm2": 7.450580596923828e-9,
+          "periodicClosureK": 1.1409042599552777e-9,
+          "yearDriftWm2": 1.2230216839270724e-12,
+          "maxBaseDeltaK": 6.278041058292558,
+          "annualBoundaryJm2": 575848.1015335986,
+          "annualMassSensibleJm2": -575848.1370465815,
+          "annualStorageJm2": -0.034101009368896484
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.501892205853051,
+        "porousM": 1.6120777652
+      }
+    },
+    {
+      "lo": -70,
+      "hi": -65,
+      "lat": -67.5,
+      "areaWeight": 0.01669241687462919,
+      "coverage": 0.9918488704710114,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.1633287311241247e-7,
+        "maxClosingErrorK": 8.0873405750026e-9,
+        "annualOpeningClosingGroundJm2": -33761076.31417361,
+        "annualFromLedgerJm2": -33761076.32447998
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.5687819478893733,
+        "growth": {
+          "days": 323,
+          "meanWm2": 0.5841272283219875,
+          "summedJm2": 16301355.386227371,
+          "latentEquivalentKgM2": 27.62941590885995
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": 0.5890788274446025,
+          "summedJm2": 2901095.4093991783,
+          "latentEquivalentKgM2": 4.917110863388438
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": 0.5841272283219875,
+          "summedJm2": 16301355.386227371,
+          "latentEquivalentKgM2": 27.62941590885995
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "actual": {
+        "annualMeanWm2": -0.5687819478893739,
+        "growth": {
+          "days": 323,
+          "meanWm2": -2.4905081272445826,
+          "summedJm2": -69503108.40864001,
+          "latentEquivalentKgM2": -117.80187865871189
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": -2.3962544087719295,
+          "summedJm2": -11801073.712319998,
+          "latentEquivalentKgM2": -20.001819851389826
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": -2.4905081272445826,
+          "summedJm2": -69503108.40864001,
+          "latentEquivalentKgM2": -117.80187865871189
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.5691223447821413,
+        "maxWm2": 0.6100472893542008,
+        "annualMeanWm2": 0.5687819478893733
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 9.634861241361256e-16,
+        "growth": {
+          "days": 323,
+          "meanWm2": 0.3437642607428417,
+          "summedJm2": 9593497.977402631,
+          "latentEquivalentKgM2": 16.26016606339429
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": 0.30939484638967496,
+          "summedJm2": 1523707.7394998714,
+          "latentEquivalentKgM2": 2.582555490677748
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": 0.3437642607428417,
+          "summedJm2": 9593497.977402631,
+          "latentEquivalentKgM2": 16.26016606339429
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 7.317452482536694e-16,
+        "growth": {
+          "days": 323,
+          "meanWm2": -1.7415104129517889,
+          "summedJm2": -48600679.39632816,
+          "latentEquivalentKgM2": -82.37403287513247
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": -1.444274379396224,
+          "summedJm2": -7112762.463650525,
+          "latentEquivalentKgM2": -12.055529599407668
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": -1.7415104129517889,
+          "summedJm2": -48600679.39632816,
+          "latentEquivalentKgM2": -82.37403287513247
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 1.132524447827234e-15,
+        "growth": {
+          "days": 323,
+          "meanWm2": -3.5807808979667635,
+          "summedJm2": -99929568.67573807,
+          "latentEquivalentKgM2": -169.37215029786114
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": -3.3259690131872577,
+          "summedJm2": -16379732.196144607,
+          "latentEquivalentKgM2": -27.76225795956713
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": -3.5807808979667635,
+          "summedJm2": -99929568.67573807,
+          "latentEquivalentKgM2": -169.37215029786114
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0010540451665627124,
+        "growth": {
+          "days": 323,
+          "meanWm2": -0.006703219555626421,
+          "summedJm2": -187068.08878277766,
+          "latentEquivalentKgM2": -0.31706455725894517
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": -0.013188227380180252,
+          "summedJm2": -64949.38220191171,
+          "latentEquivalentKgM2": -0.11008369864730798
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": -0.006703219555626421,
+          "summedJm2": -187068.08878277766,
+          "latentEquivalentKgM2": -0.31706455725894517
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.002104102443812885,
+        "growth": {
+          "days": 323,
+          "meanWm2": 0.0261629256423548,
+          "summedJm2": 730133.998486324,
+          "latentEquivalentKgM2": 1.2375152516717356
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": 0.034581673825765595,
+          "summedJm2": 170307.8272571304,
+          "latentEquivalentKgM2": 0.28865733433411933
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": 0.0261629256423548,
+          "summedJm2": 730133.998486324,
+          "latentEquivalentKgM2": 1.2375152516717356
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0009983905597612834,
+        "growth": {
+          "days": 323,
+          "meanWm2": 0.2149200343806651,
+          "summedJm2": 5997816.383468097,
+          "latentEquivalentKgM2": 10.165790480454401
+        },
+        "darkGrowth": {
+          "days": 57,
+          "meanWm2": 0.2873036078793758,
+          "summedJm2": 1414912.80808435,
+          "latentEquivalentKgM2": 2.3981573018378817
+        },
+        "minToPeak": {
+          "days": 323,
+          "meanWm2": 0.2149200343806651,
+          "summedJm2": 5997816.383468097,
+          "latentEquivalentKgM2": 10.165790480454401
+        },
+        "firstMinLs": 235.1310422,
+        "peakLs": 166.5183502,
+        "peakM": 687.1497912,
+        "massCondensedKgM2": 687.4613373000005
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0006321957043837756,
+          "maxRemapResidualJm2": 4.6566128730773926e-9,
+          "periodicClosureK": 2.4002133613976184e-10,
+          "yearDriftWm2": 1.681099703887412e-11,
+          "maxBaseDeltaK": 0.8186705951850684,
+          "annualBoundaryJm2": 111200.60128050028,
+          "annualMassSensibleJm2": -111200.60837975406,
+          "annualStorageJm2": -0.006489276885986328
+        },
+        "porous": {
+          "maxResidualJm2": 0.00015220398199744523,
+          "maxRemapResidualJm2": 4.889443516731262e-9,
+          "periodicClosureK": 1.1143015399284195e-9,
+          "yearDriftWm2": 2.5059954111839033e-12,
+          "maxBaseDeltaK": 6.69832338883819,
+          "annualBoundaryJm2": 295354.6579951374,
+          "annualMassSensibleJm2": -295354.68875334953,
+          "annualStorageJm2": -0.029244422912597656
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.42786412901618925,
+        "porousM": 1.3742995824
+      }
+    },
+    {
+      "lo": -65,
+      "hi": -60,
+      "lat": -62.5,
+      "areaWeight": 0.02014119162610567,
+      "coverage": 0.8455476624408318,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.2151530714987757e-7,
+        "maxClosingErrorK": 2.3620032152393833e-8,
+        "annualOpeningClosingGroundJm2": -28213150.82558918,
+        "annualFromLedgerJm2": -28213150.86720001
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.47531455312954946,
+        "growth": {
+          "days": 283,
+          "meanWm2": 0.49215771892318066,
+          "summedJm2": 12033846.816934476,
+          "latentEquivalentKgM2": 20.396350537177078
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": 0.49215771892318066,
+          "summedJm2": 12033846.816934476,
+          "latentEquivalentKgM2": 20.396350537177078
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "actual": {
+        "annualMeanWm2": -0.4753145531295489,
+        "growth": {
+          "days": 283,
+          "meanWm2": -2.7299391113074214,
+          "summedJm2": -66750287.19840002,
+          "latentEquivalentKgM2": -113.13607999728816
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": -2.7299391113074214,
+          "summedJm2": -66750287.19840002,
+          "latentEquivalentKgM2": -113.13607999728816
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.47561020950668775,
+        "maxWm2": 0.5123478344479993,
+        "annualMeanWm2": 0.47531455312954946
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -1.0097050156998513e-15,
+        "growth": {
+          "days": 283,
+          "meanWm2": 0.39758833016281686,
+          "summedJm2": 9721511.778477067,
+          "latentEquivalentKgM2": 16.477138607588248
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": 0.39758833016281686,
+          "summedJm2": 9721511.778477067,
+          "latentEquivalentKgM2": 16.477138607588248
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 5.972902909773768e-16,
+        "growth": {
+          "days": 283,
+          "meanWm2": -1.0634287130644413,
+          "summedJm2": -26002108.148881264,
+          "latentEquivalentKgM2": -44.07136974386655
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": -1.0634287130644413,
+          "summedJm2": -26002108.148881264,
+          "latentEquivalentKgM2": -44.07136974386655
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -2.3271050297819874e-17,
+        "growth": {
+          "days": 283,
+          "meanWm2": -1.962466011055569,
+          "summedJm2": -47984648.929521926,
+          "latentEquivalentKgM2": -81.32991343986767
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": -1.962466011055569,
+          "summedJm2": -47984648.929521926,
+          "latentEquivalentKgM2": -81.32991343986767
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.00028731731959700504,
+        "growth": {
+          "days": 283,
+          "meanWm2": -0.006478292795008215,
+          "summedJm2": -158402.03278930485,
+          "latentEquivalentKgM2": -0.26847802167678786
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": -0.006478292795008215,
+          "summedJm2": -158402.03278930485,
+          "latentEquivalentKgM2": -0.26847802167678786
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.0008985618579026987,
+        "growth": {
+          "days": 283,
+          "meanWm2": 0.026257503181865368,
+          "summedJm2": 642027.4618004265,
+          "latentEquivalentKgM2": 1.0881821386447907
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": 0.026257503181865368,
+          "summedJm2": 642027.4618004265,
+          "latentEquivalentKgM2": 1.0881821386447907
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0013654316656484128,
+        "growth": {
+          "days": 283,
+          "meanWm2": 0.22304706169291097,
+          "summedJm2": 5453768.314865705,
+          "latentEquivalentKgM2": 9.243675109941872
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 283,
+          "meanWm2": 0.22304706169291097,
+          "summedJm2": 5453768.314865705,
+          "latentEquivalentKgM2": 9.243675109941872
+        },
+        "firstMinLs": 221.3568243,
+        "peakLs": 157.4635389,
+        "peakM": 539.0273798,
+        "massCondensedKgM2": 539.0731265999998
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0010411408147774637,
+          "maxRemapResidualJm2": 4.190951585769653e-9,
+          "periodicClosureK": 2.190745362895541e-10,
+          "yearDriftWm2": 5.127898106138673e-11,
+          "maxBaseDeltaK": 0.7781896241028505,
+          "annualBoundaryJm2": -117691.36658471663,
+          "annualMassSensibleJm2": 117691.35702056444,
+          "annualStorageJm2": -0.005900859832763672
+        },
+        "porous": {
+          "maxResidualJm2": 0.00022868748055770993,
+          "maxRemapResidualJm2": 3.4924596548080444e-9,
+          "periodicClosureK": 1.0263079275318887e-9,
+          "yearDriftWm2": 6.5352168121535215e-12,
+          "maxBaseDeltaK": 6.624713929679672,
+          "annualBoundaryJm2": 16692.04419395324,
+          "annualMassSensibleJm2": -16692.073990357123,
+          "annualStorageJm2": -0.028558731079101562
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.33563348679950183,
+        "porousM": 1.0780547595999999
+      }
+    },
+    {
+      "lo": -60,
+      "hi": -55,
+      "lat": -57.5,
+      "areaWeight": 0.0234366797477234,
+      "coverage": 0.5092169330923167,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.1822605028299904e-7,
+        "maxClosingErrorK": 1.7570073396200314e-8,
+        "annualOpeningClosingGroundJm2": -22017718.93672745,
+        "annualFromLedgerJm2": -22017718.900799975
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.3709384417758375,
+        "growth": {
+          "days": 242,
+          "meanWm2": 0.38488597076581416,
+          "summedJm2": 8047503.785548255,
+          "latentEquivalentKgM2": 13.63983692465806
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": 0.38488597076581416,
+          "summedJm2": 8047503.785548255,
+          "latentEquivalentKgM2": 13.63983692465806
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "actual": {
+        "annualMeanWm2": -0.3709384417758365,
+        "growth": {
+          "days": 242,
+          "meanWm2": -3.0057799252066117,
+          "summedJm2": -62847251.30016,
+          "latentEquivalentKgM2": -106.52076491552542
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": -3.0057799252066117,
+          "summedJm2": -62847251.30016,
+          "latentEquivalentKgM2": -106.52076491552542
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.37119328175026334,
+        "maxWm2": 0.43571539243777346,
+        "annualMeanWm2": 0.3709384417758375
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -5.572123710200203e-16,
+        "growth": {
+          "days": 242,
+          "meanWm2": 0.461051400560674,
+          "summedJm2": 9640031.52404302,
+          "latentEquivalentKgM2": 16.33903648142885
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": 0.461051400560674,
+          "summedJm2": 9640031.52404302,
+          "latentEquivalentKgM2": 16.33903648142885
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 1.8422914819107402e-16,
+        "growth": {
+          "days": 242,
+          "meanWm2": -0.47888176487088985,
+          "summedJm2": -10012843.045332462,
+          "latentEquivalentKgM2": -16.97092041581773
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": -0.47888176487088985,
+          "summedJm2": -10012843.045332462,
+          "latentEquivalentKgM2": -16.97092041581773
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 4.589568253181142e-16,
+        "growth": {
+          "days": 242,
+          "meanWm2": -0.8531943138134126,
+          "summedJm2": -17839269.268661883,
+          "latentEquivalentKgM2": -30.236049607901496
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": -0.8531943138134126,
+          "summedJm2": -17839269.268661883,
+          "latentEquivalentKgM2": -30.236049607901496
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.0010277575031909097,
+        "growth": {
+          "days": 242,
+          "meanWm2": -0.005524067906882038,
+          "summedJm2": -115501.63105141514,
+          "latentEquivalentKgM2": -0.19576547635833075
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": -0.005524067906882038,
+          "summedJm2": -115501.63105141514,
+          "latentEquivalentKgM2": -0.19576547635833075
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.00029304605581642097,
+        "growth": {
+          "days": 242,
+          "meanWm2": 0.02290650581041765,
+          "summedJm2": 478947.54868886055,
+          "latentEquivalentKgM2": 0.811775506252306
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": 0.02290650581041765,
+          "summedJm2": 478947.54868886055,
+          "latentEquivalentKgM2": 0.811775506252306
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0010301231916271046,
+        "growth": {
+          "days": 242,
+          "meanWm2": 0.204430073861112,
+          "summedJm2": 4274387.528347219,
+          "latentEquivalentKgM2": 7.244724624317321
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 242,
+          "meanWm2": 0.204430073861112,
+          "summedJm2": 4274387.528347219,
+          "latentEquivalentKgM2": 7.244724624317321
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 147.1426939,
+        "peakM": 377.890559,
+        "massCondensedKgM2": 377.8905591
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.002567795687355101,
+          "maxRemapResidualJm2": 3.259629011154175e-9,
+          "periodicClosureK": 3.2028424357122276e-10,
+          "yearDriftWm2": 4.0740744111644744e-12,
+          "maxBaseDeltaK": 0.6613793102560237,
+          "annualBoundaryJm2": -247599.54618397332,
+          "annualMassSensibleJm2": 247599.53339266626,
+          "annualStorageJm2": -0.008426666259765625
+        },
+        "porous": {
+          "maxResidualJm2": 0.0008926170703489333,
+          "maxRemapResidualJm2": 2.5029294192790985e-9,
+          "periodicClosureK": 1.0325607036065776e-9,
+          "yearDriftWm2": 1.2854162179110062e-12,
+          "maxBaseDeltaK": 5.869291831412909,
+          "annualBoundaryJm2": -169060.45379741027,
+          "annualMassSensibleJm2": 169060.42408067256,
+          "annualStorageJm2": -0.029162883758544922
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.23529922727272726,
+        "porousM": 0.755781118
+      },
+      "refinement": {
+        "fineFrostCells": 16,
+        "fineGroundCells": 75,
+        "coarseGroundCells": 49,
+        "coarseGrowthKgM2": 7.244724624317321,
+        "fineGrowthKgM2": 7.2471143605867665,
+        "deltaGrowthKgM2": 0.002389736269445386,
+        "maxResidualJm2": 0.0028707188612315804,
+        "periodicClosureK": 2.725073500187136e-10
+      }
+    },
+    {
+      "lo": -55,
+      "hi": -50,
+      "lat": -52.5,
+      "areaWeight": 0.026553800585006893,
+      "coverage": 0.3730126198539175,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.1987555925685456e-7,
+        "maxClosingErrorK": 2.7872886221302906e-8,
+        "annualOpeningClosingGroundJm2": -15197005.225841813,
+        "annualFromLedgerJm2": -15197005.226879997
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.25602804104803545,
+        "growth": {
+          "days": 192,
+          "meanWm2": 0.26639018342675863,
+          "summedJm2": 4419093.474829813,
+          "latentEquivalentKgM2": 7.489988940389514
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": 0.26639018342675863,
+          "summedJm2": 4419093.474829813,
+          "latentEquivalentKgM2": 7.489988940389514
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "actual": {
+        "annualMeanWm2": -0.2560280410480349,
+        "growth": {
+          "days": 192,
+          "meanWm2": -3.275295541145835,
+          "summedJm2": -54333222.67296003,
+          "latentEquivalentKgM2": -92.09020792027124
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": -3.275295541145835,
+          "summedJm2": -54333222.67296003,
+          "latentEquivalentKgM2": -92.09020792027124
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.2562349772791855,
+        "maxWm2": 0.301944420132394,
+        "annualMeanWm2": 0.25602804104803545
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -2.010360178506106e-16,
+        "growth": {
+          "days": 192,
+          "meanWm2": 0.5228740310304575,
+          "summedJm2": 8673852.725958053,
+          "latentEquivalentKgM2": 14.701445298233988
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": 0.5228740310304575,
+          "summedJm2": 8673852.725958053,
+          "latentEquivalentKgM2": 14.701445298233988
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 4.524926446798309e-18,
+        "growth": {
+          "days": 192,
+          "meanWm2": -0.2530939573401269,
+          "summedJm2": -4198525.039523898,
+          "latentEquivalentKgM2": -7.116144134786267
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": -0.2530939573401269,
+          "summedJm2": -4198525.039523898,
+          "latentEquivalentKgM2": -7.116144134786267
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -6.005223812965184e-16,
+        "growth": {
+          "days": 192,
+          "meanWm2": -0.4690408556396328,
+          "summedJm2": -7780824.946034741,
+          "latentEquivalentKgM2": -13.187838891584306
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": -0.4690408556396328,
+          "summedJm2": -7780824.946034741,
+          "latentEquivalentKgM2": -13.187838891584306
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.0008563150366132144,
+        "growth": {
+          "days": 192,
+          "meanWm2": -0.0037493109845476414,
+          "summedJm2": -62196.57006046391,
+          "latentEquivalentKgM2": -0.1054179153567185
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": -0.0037493109845476414,
+          "summedJm2": -62196.57006046391,
+          "latentEquivalentKgM2": -0.1054179153567185
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.0006171084915447152,
+        "growth": {
+          "days": 192,
+          "meanWm2": 0.01645551659919236,
+          "summedJm2": 272977.2737606822,
+          "latentEquivalentKgM2": 0.4626733453570885
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": 0.01645551659919236,
+          "summedJm2": 272977.2737606822,
+          "latentEquivalentKgM2": 0.4626733453570885
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": -0.00010228789269460329,
+        "growth": {
+          "days": 192,
+          "meanWm2": 0.15499607240785548,
+          "summedJm2": 2571198.8459594334,
+          "latentEquivalentKgM2": 4.357964145693955
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 192,
+          "meanWm2": 0.15499607240785548,
+          "summedJm2": 2571198.8459594334,
+          "latentEquivalentKgM2": 4.357964145693955
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 135.1942995,
+        "peakM": 216.9999106,
+        "massCondensedKgM2": 216.99990979999993
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0022186447167769074,
+          "maxRemapResidualJm2": 1.6298145055770874e-9,
+          "periodicClosureK": 2.661124653968727e-10,
+          "yearDriftWm2": 5.735412145213559e-12,
+          "maxBaseDeltaK": 0.4507044401919984,
+          "annualBoundaryJm2": -228433.81310421228,
+          "annualMassSensibleJm2": 228433.8064055017,
+          "annualStorageJm2": -0.0066661834716796875
+        },
+        "porous": {
+          "maxResidualJm2": 0.00029853201704099774,
+          "maxRemapResidualJm2": 1.3387762010097504e-9,
+          "periodicClosureK": 6.28716634309967e-10,
+          "yearDriftWm2": 9.046097204645775e-12,
+          "maxBaseDeltaK": 4.219897365636399,
+          "annualBoundaryJm2": -197875.70978239126,
+          "annualMassSensibleJm2": 197875.69121052828,
+          "annualStorageJm2": -0.01665210723876953
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.1351182506849315,
+        "porousM": 0.43399982119999997
+      }
+    },
+    {
+      "lo": 50,
+      "hi": 55,
+      "lat": 52.5,
+      "areaWeight": 0.026553800585006893,
+      "coverage": 0.7683148526671826,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.9208912860335658e-7,
+        "maxClosingErrorK": 3.8881864838913316e-8,
+        "annualOpeningClosingGroundJm2": -321391.7454141162,
+        "annualFromLedgerJm2": -321391.8172801046
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.005414574526927941,
+        "growth": {
+          "days": 70,
+          "meanWm2": 0.002517855515746386,
+          "summedJm2": 15227.990159234141,
+          "latentEquivalentKgM2": 0.025810152812261258
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": 0.002517855515746386,
+          "summedJm2": 15227.990159234141,
+          "latentEquivalentKgM2": 0.025810152812261258
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "actual": {
+        "annualMeanWm2": -0.005414574526930438,
+        "growth": {
+          "days": 70,
+          "meanWm2": -5.94949092,
+          "summedJm2": -35982521.08416,
+          "latentEquivalentKgM2": -60.987323871457626
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": -5.94949092,
+          "summedJm2": -35982521.08416,
+          "latentEquivalentKgM2": -60.987323871457626
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.006786106866791987,
+        "maxWm2": 0.026737227264083785,
+        "annualMeanWm2": 0.005414574526927941
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 4.828742936797624e-16,
+        "growth": {
+          "days": 70,
+          "meanWm2": 0.7201968917527067,
+          "summedJm2": 4355750.80132037,
+          "latentEquivalentKgM2": 7.382628476814187
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": 0.7201968917527067,
+          "summedJm2": 4355750.80132037,
+          "latentEquivalentKgM2": 7.382628476814187
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 3.3419813899924655e-16,
+        "growth": {
+          "days": 70,
+          "meanWm2": 0.6649449874391313,
+          "summedJm2": 4021587.2840318666,
+          "latentEquivalentKgM2": 6.816249633952316
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": 0.6649449874391313,
+          "summedJm2": 4021587.2840318666,
+          "latentEquivalentKgM2": 6.816249633952316
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -3.813866576587146e-17,
+        "growth": {
+          "days": 70,
+          "meanWm2": -0.11368768895600342,
+          "summedJm2": -687583.1428059087,
+          "latentEquivalentKgM2": -1.1653951572981502
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": -0.11368768895600342,
+          "summedJm2": -687583.1428059087,
+          "latentEquivalentKgM2": -1.1653951572981502
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.00005051362657413324,
+        "growth": {
+          "days": 70,
+          "meanWm2": -0.0003761327176972909,
+          "summedJm2": -2274.8506766332157,
+          "latentEquivalentKgM2": -0.003855679112937654
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": -0.0003761327176972909,
+          "summedJm2": -2274.8506766332157,
+          "latentEquivalentKgM2": -0.003855679112937654
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.000034019037178840675,
+        "growth": {
+          "days": 70,
+          "meanWm2": 0.010615636589553265,
+          "summedJm2": 64203.37009361814,
+          "latentEquivalentKgM2": 0.10881927134511549
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": 0.010615636589553265,
+          "summedJm2": 64203.37009361814,
+          "latentEquivalentKgM2": 0.10881927134511549
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": -0.000015074106192134748,
+        "growth": {
+          "days": 70,
+          "meanWm2": 0.10663408990607512,
+          "summedJm2": 644922.9757519424,
+          "latentEquivalentKgM2": 1.0930897894100717
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 70,
+          "meanWm2": 0.10663408990607512,
+          "summedJm2": 644922.9757519424,
+          "latentEquivalentKgM2": 1.0930897894100717
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 296.4930907,
+        "peakM": 26.8193654,
+        "massCondensedKgM2": 26.819365199999993
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0023428573622368276,
+          "maxRemapResidualJm2": 1.815294581319904e-10,
+          "periodicClosureK": 1.057287590811029e-11,
+          "yearDriftWm2": 9.094947017729282e-13,
+          "maxBaseDeltaK": 0.11779708545952872,
+          "annualBoundaryJm2": -13333.703562799383,
+          "annualMassSensibleJm2": 13333.698528688315,
+          "annualStorageJm2": -0.000028133392333984375
+        },
+        "porous": {
+          "maxResidualJm2": 0.0003186996327713132,
+          "maxRemapResidualJm2": 1.5825207810848951e-10,
+          "periodicClosureK": 1.3272938303998671e-11,
+          "yearDriftWm2": 2.2817303602096217e-12,
+          "maxBaseDeltaK": 1.1810800902800054,
+          "annualBoundaryJm2": -12209.193083188075,
+          "annualMassSensibleJm2": 12209.191528976895,
+          "annualStorageJm2": -0.00025463104248046875
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.016699480323785803,
+        "porousM": 0.0536387308
+      }
+    },
+    {
+      "lo": 55,
+      "hi": 60,
+      "lat": 57.5,
+      "areaWeight": 0.0234366797477234,
+      "coverage": 0.72385001752734,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.8605329410448235e-7,
+        "maxClosingErrorK": 9.133799494520645e-9,
+        "annualOpeningClosingGroundJm2": -8929594.193949858,
+        "annualFromLedgerJm2": -8929594.223999854
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.15043927947598046,
+        "growth": {
+          "days": 139,
+          "meanWm2": 0.14472612347132696,
+          "summedJm2": 1738102.8524412483,
+          "latentEquivalentKgM2": 2.945937038036014
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": 0.14472612347132696,
+          "summedJm2": 1738102.8524412483,
+          "latentEquivalentKgM2": 2.945937038036014
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "actual": {
+        "annualMeanWm2": -0.15043927947598007,
+        "growth": {
+          "days": 139,
+          "meanWm2": -5.240390865467625,
+          "summedJm2": -62934998.137919985,
+          "latentEquivalentKgM2": -106.6694883693559
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": -5.240390865467625,
+          "summedJm2": -62934998.137919985,
+          "latentEquivalentKgM2": -106.6694883693559
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.15066150193234631,
+        "maxWm2": 0.19383296297939356,
+        "annualMeanWm2": 0.15043927947598046
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 1.0155227782743063e-15,
+        "growth": {
+          "days": 139,
+          "meanWm2": 0.6060773913463628,
+          "summedJm2": 7278747.039113279,
+          "latentEquivalentKgM2": 12.336859388327593
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": 0.6060773913463628,
+          "summedJm2": 7278747.039113279,
+          "latentEquivalentKgM2": 12.336859388327593
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": -1.0471972634018944e-16,
+        "growth": {
+          "days": 139,
+          "meanWm2": 0.09330098615669878,
+          "summedJm2": 1120507.5233474898,
+          "latentEquivalentKgM2": 1.8991652938093047
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": 0.09330098615669878,
+          "summedJm2": 1120507.5233474898,
+          "latentEquivalentKgM2": 1.8991652938093047
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 1.1958734180824102e-16,
+        "growth": {
+          "days": 139,
+          "meanWm2": -0.9103062566928747,
+          "summedJm2": -10932414.020378748,
+          "latentEquivalentKgM2": -18.52951528877754
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": -0.9103062566928747,
+          "summedJm2": -10932414.020378748,
+          "latentEquivalentKgM2": -18.52951528877754
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.00038469328581350635,
+        "growth": {
+          "days": 139,
+          "meanWm2": -0.0018339254514089186,
+          "summedJm2": -22024.71110124055,
+          "latentEquivalentKgM2": -0.037330018815661954
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": -0.0018339254514089186,
+          "summedJm2": -22024.71110124055,
+          "latentEquivalentKgM2": -0.037330018815661954
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.00014123009374496112,
+        "growth": {
+          "days": 139,
+          "meanWm2": 0.04138655293978279,
+          "summedJm2": 497035.9461856155,
+          "latentEquivalentKgM2": 0.8424338070942635
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": 0.04138655293978279,
+          "summedJm2": 497035.9461856155,
+          "latentEquivalentKgM2": 0.8424338070942635
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0003164380688235355,
+        "growth": {
+          "days": 139,
+          "meanWm2": 0.37837309922880225,
+          "summedJm2": 4544109.572498224,
+          "latentEquivalentKgM2": 7.701880631352922
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 139,
+          "meanWm2": 0.37837309922880225,
+          "summedJm2": 4544109.572498224,
+          "latentEquivalentKgM2": 7.701880631352922
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 317.6367487,
+        "peakM": 159.7437217,
+        "massCondensedKgM2": 159.74372149999994
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0003029322833754122,
+          "maxRemapResidualJm2": 1.2078089639544487e-9,
+          "periodicClosureK": 2.4641622076160274e-11,
+          "yearDriftWm2": 5.011990822367807e-12,
+          "maxBaseDeltaK": 0.5579990051679147,
+          "annualBoundaryJm2": -94549.61709781346,
+          "annualMassSensibleJm2": 94549.61628908738,
+          "annualStorageJm2": 0.0005846023559570312
+        },
+        "porous": {
+          "maxResidualJm2": 0.0001789139350876212,
+          "maxRemapResidualJm2": 1.0477378964424133e-9,
+          "periodicClosureK": 3.1178615245153196e-11,
+          "yearDriftWm2": 5.9259264162392356e-12,
+          "maxBaseDeltaK": 5.062069189336398,
+          "annualBoundaryJm2": -67383.89950586806,
+          "annualMassSensibleJm2": 67383.89761146599,
+          "annualStorageJm2": -0.00014734268188476562
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.09946682546699875,
+        "porousM": 0.3194874434
+      }
+    },
+    {
+      "lo": 60,
+      "hi": 65,
+      "lat": 62.5,
+      "areaWeight": 0.02014119162610567,
+      "coverage": 0.9361325104020342,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.915307477062811e-7,
+        "maxClosingErrorK": 4.8898755267146043e-8,
+        "annualOpeningClosingGroundJm2": -16334578.12768468,
+        "annualFromLedgerJm2": -16334578.10880008
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.275193037845706,
+        "growth": {
+          "days": 188,
+          "meanWm2": 0.26706543263874144,
+          "summedJm2": 4337997.2354376055,
+          "latentEquivalentKgM2": 7.352537687182382
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": 0.26706543263874144,
+          "summedJm2": 4337997.2354376055,
+          "latentEquivalentKgM2": 7.352537687182382
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "actual": {
+        "annualMeanWm2": -0.2751930378457073,
+        "growth": {
+          "days": 188,
+          "meanWm2": -4.666569536170215,
+          "summedJm2": -75800022.28992003,
+          "latentEquivalentKgM2": -128.47461405071192
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": -4.666569536170215,
+          "summedJm2": -75800022.28992003,
+          "latentEquivalentKgM2": -128.47461405071192
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.275450824621883,
+        "maxWm2": 0.3536999104820593,
+        "annualMeanWm2": 0.275193037845706
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -4.046577079565345e-16,
+        "growth": {
+          "days": 188,
+          "meanWm2": 0.5221197785885128,
+          "summedJm2": 8480895.98756893,
+          "latentEquivalentKgM2": 14.37439997893039
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": 0.5221197785885128,
+          "summedJm2": 8480895.98756893,
+          "latentEquivalentKgM2": 14.37439997893039
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": -3.697511325098047e-16,
+        "growth": {
+          "days": 188,
+          "meanWm2": -0.789365973553562,
+          "summedJm2": -12821829.381625218,
+          "latentEquivalentKgM2": -21.731914206144438
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": -0.789365973553562,
+          "summedJm2": -12821829.381625218,
+          "latentEquivalentKgM2": -21.731914206144438
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -4.1241472472247446e-16,
+        "growth": {
+          "days": 188,
+          "meanWm2": -2.8961334173853754,
+          "summedJm2": -47042474.32527413,
+          "latentEquivalentKgM2": -79.73300733097311
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": -2.8961334173853754,
+          "summedJm2": -47042474.32527413,
+          "latentEquivalentKgM2": -79.73300733097311
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "frostCpChange": {
+        "annualMeanWm2": -0.0003655577032581017,
+        "growth": {
+          "days": 188,
+          "meanWm2": -0.002957163975081295,
+          "summedJm2": -48033.80588004049,
+          "latentEquivalentKgM2": -0.08141323030515338
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": -0.002957163975081295,
+          "summedJm2": -48033.80588004049,
+          "latentEquivalentKgM2": -0.08141323030515338
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.00044265336370860104,
+        "growth": {
+          "days": 188,
+          "meanWm2": 0.06159879175668473,
+          "summedJm2": 1000561.4942621813,
+          "latentEquivalentKgM2": 1.695866939427426
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": 0.06159879175668473,
+          "summedJm2": 1000561.4942621813,
+          "latentEquivalentKgM2": 1.695866939427426
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.00100143587862796,
+        "growth": {
+          "days": 188,
+          "meanWm2": 0.5189205874480844,
+          "summedJm2": 8428930.886036724,
+          "latentEquivalentKgM2": 14.286323535655464
+        },
+        "darkGrowth": {
+          "days": 0,
+          "meanWm2": null,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 188,
+          "meanWm2": 0.5189205874480844,
+          "summedJm2": 8428930.886036724,
+          "latentEquivalentKgM2": 14.286323535655464
+        },
+        "firstMinLs": 29.4591874,
+        "peakLs": 332.1621063,
+        "peakM": 316.5145272,
+        "massCondensedKgM2": 316.5145274000001
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0006704286206513643,
+          "maxRemapResidualJm2": 2.2118911147117615e-9,
+          "periodicClosureK": 4.7123194235609844e-11,
+          "yearDriftWm2": 6.285638676217786e-12,
+          "maxBaseDeltaK": 0.9062895473012418,
+          "annualBoundaryJm2": -108154.99842706363,
+          "annualMassSensibleJm2": 108154.99526744409,
+          "annualStorageJm2": -0.000583648681640625
+        },
+        "porous": {
+          "maxResidualJm2": 0.00007693801308050752,
+          "maxRemapResidualJm2": 2.561137080192566e-9,
+          "periodicClosureK": 5.454126039694529e-11,
+          "yearDriftWm2": 1.596056620201125e-12,
+          "maxBaseDeltaK": 7.560862867226234,
+          "annualBoundaryJm2": -22438.482087505963,
+          "annualMassSensibleJm2": 22438.478811339523,
+          "annualStorageJm2": -0.0016679763793945312
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.1970825200498132,
+        "porousM": 0.6330290543999999
+      }
+    },
+    {
+      "lo": 65,
+      "hi": 70,
+      "lat": 67.5,
+      "areaWeight": 0.01669241687462919,
+      "coverage": 0.9996988956014715,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.7979001576406972e-7,
+        "maxClosingErrorK": 4.539921860668983e-8,
+        "annualOpeningClosingGroundJm2": -22657433.061679095,
+        "annualFromLedgerJm2": -22657433.149439942
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.38171588005822443,
+        "growth": {
+          "days": 231,
+          "meanWm2": 0.3731338797306717,
+          "summedJm2": 7447155.225216638,
+          "latentEquivalentKgM2": 12.622296991892608
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": 0.37370768554694056,
+          "summedJm2": 1291533.7612502265,
+          "latentEquivalentKgM2": 2.189040273305469
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": 0.3731338797306717,
+          "summedJm2": 7447155.225216638,
+          "latentEquivalentKgM2": 12.622296991892608
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "actual": {
+        "annualMeanWm2": -0.3817158800582232,
+        "growth": {
+          "days": 231,
+          "meanWm2": -4.220368674891776,
+          "summedJm2": -84231806.16096002,
+          "latentEquivalentKgM2": -142.76577315416952
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": -4.085548569999999,
+          "summedJm2": -14119655.857919998,
+          "latentEquivalentKgM2": -23.93162009816949
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": -4.220368674891776,
+          "summedJm2": -84231806.16096002,
+          "latentEquivalentKgM2": -142.76577315416952
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.381909613442692,
+        "maxWm2": 0.4146794079432512,
+        "annualMeanWm2": 0.38171588005822443
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 3.070485803184567e-16,
+        "growth": {
+          "days": 231,
+          "meanWm2": 0.4633916781890845,
+          "summedJm2": 9248556.469969025,
+          "latentEquivalentKgM2": 15.675519440625466
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": 0.4280625161021702,
+          "summedJm2": 1479384.0556491003,
+          "latentEquivalentKgM2": 2.5074306027950852
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": 0.4633916781890845,
+          "summedJm2": 9248556.469969025,
+          "latentEquivalentKgM2": 15.675519440625466
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": -1.4525013894222572e-15,
+        "growth": {
+          "days": 231,
+          "meanWm2": -1.7767328581122466,
+          "summedJm2": -35460745.07534746,
+          "latentEquivalentKgM2": -60.10295775482621
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": -1.5325537475339543,
+          "summedJm2": -5296505.751477347,
+          "latentEquivalentKgM2": -8.977128392334485
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": -1.7767328581122466,
+          "summedJm2": -35460745.07534746,
+          "latentEquivalentKgM2": -60.10295775482621
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -9.243778312745117e-17,
+        "growth": {
+          "days": 231,
+          "meanWm2": -5.989728147539078,
+          "summedJm2": -119545390.25984393,
+          "latentEquivalentKgM2": -202.6193055251592
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": -5.751209760301203,
+          "summedJm2": -19876180.931600958,
+          "latentEquivalentKgM2": -33.68844225695078
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": -5.989728147539078,
+          "summedJm2": -119545390.25984393,
+          "latentEquivalentKgM2": -202.6193055251592
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.000057384683094364315,
+        "growth": {
+          "days": 231,
+          "meanWm2": -0.0031570147373856825,
+          "summedJm2": -63008.96293463841,
+          "latentEquivalentKgM2": -0.10679485243159052
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": -0.005644303077296164,
+          "summedJm2": -19506.711435135545,
+          "latentEquivalentKgM2": -0.033062222771416176
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": -0.0031570147373856825,
+          "summedJm2": -63008.96293463841,
+          "latentEquivalentKgM2": -0.10679485243159052
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.00046253152286491,
+        "growth": {
+          "days": 231,
+          "meanWm2": 0.0681471275600538,
+          "summedJm2": 1360107.6306945777,
+          "latentEquivalentKgM2": 2.3052671706687757
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": 0.0783879804017875,
+          "summedJm2": 270908.86026857764,
+          "latentEquivalentKgM2": 0.45916755977725027
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": 0.0681471275600538,
+          "summedJm2": 1360107.6306945777,
+          "latentEquivalentKgM2": 2.3052671706687757
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0021163279594011595,
+        "growth": {
+          "days": 231,
+          "meanWm2": 0.5430687114438201,
+          "summedJm2": 10838782.57048034,
+          "latentEquivalentKgM2": 18.370817916068372
+        },
+        "darkGrowth": {
+          "days": 40,
+          "meanWm2": 0.6465267764904933,
+          "summedJm2": 2234396.539551145,
+          "latentEquivalentKgM2": 3.7871127789002457
+        },
+        "minToPeak": {
+          "days": 231,
+          "meanWm2": 0.5430687114438201,
+          "summedJm2": 10838782.57048034,
+          "latentEquivalentKgM2": 18.370817916068372
+        },
+        "firstMinLs": 38.5542726,
+        "peakLs": 343.9539902,
+        "peakM": 462.1482337,
+        "massCondensedKgM2": 462.148233
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0034051325055770576,
+          "maxRemapResidualJm2": 3.550667315721512e-9,
+          "periodicClosureK": 9.242739906767383e-11,
+          "yearDriftWm2": 9.906209186283377e-11,
+          "maxBaseDeltaK": 1.093318073420221,
+          "annualBoundaryJm2": -14600.91503034329,
+          "annualMassSensibleJm2": 14600.91738274938,
+          "annualStorageJm2": 0.0005817413330078125
+        },
+        "porous": {
+          "maxResidualJm2": 0.000029390619602054358,
+          "maxRemapResidualJm2": 3.725290298461914e-9,
+          "periodicClosureK": 2.085300820908742e-10,
+          "yearDriftWm2": 8.094858117146941e-12,
+          "maxBaseDeltaK": 8.626102065659211,
+          "annualBoundaryJm2": 138471.93148669368,
+          "annualMassSensibleJm2": -138471.93924645276,
+          "annualStorageJm2": -0.006224632263183594
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.28776353281444583,
+        "porousM": 0.9242964673999999
+      }
+    },
+    {
+      "lo": 70,
+      "hi": 75,
+      "lat": 72.5,
+      "areaWeight": 0.013116602751579998,
+      "coverage": 1,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.9408124396491644e-7,
+        "maxClosingErrorK": 4.106627216060588e-8,
+        "annualOpeningClosingGroundJm2": -28218803.438313983,
+        "annualFromLedgerJm2": -28218803.509440046
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.4754097847161583,
+        "growth": {
+          "days": 268,
+          "meanWm2": 0.46512460812065837,
+          "summedJm2": 10770053.32595547,
+          "latentEquivalentKgM2": 18.254327671110964
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": 0.4659374412905618,
+          "summedJm2": 4951610.376083058,
+          "latentEquivalentKgM2": 8.39255995946281
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": 0.46512460812065837,
+          "summedJm2": 10770053.32595547,
+          "latentEquivalentKgM2": 18.254327671110964
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "actual": {
+        "annualMeanWm2": -0.47540978471615797,
+        "growth": {
+          "days": 268,
+          "meanWm2": -3.80794118097015,
+          "summedJm2": -88173639.63360001,
+          "latentEquivalentKgM2": -149.44684683661018
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": -3.692767358536586,
+          "summedJm2": -39243777.27264001,
+          "latentEquivalentKgM2": -66.51487673328816
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": -3.80794118097015,
+          "summedJm2": -88173639.63360001,
+          "latentEquivalentKgM2": -149.44684683661018
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.4756276830500824,
+        "maxWm2": 0.512457981819828,
+        "annualMeanWm2": 0.4754097847161583
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": -8.710483410086745e-16,
+        "growth": {
+          "days": 268,
+          "meanWm2": 0.4041799381121092,
+          "summedJm2": 9358867.30297351,
+          "latentEquivalentKgM2": 15.862486954192391
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": 0.37427030031962144,
+          "summedJm2": 3977445.3355566813,
+          "latentEquivalentKgM2": 6.7414327721299685
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": 0.4041799381121092,
+          "summedJm2": 9358867.30297351,
+          "latentEquivalentKgM2": 15.862486954192391
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": -5.326484845945438e-16,
+        "growth": {
+          "days": 268,
+          "meanWm2": -1.6042426336661955,
+          "summedJm2": -37146559.03106749,
+          "latentEquivalentKgM2": -62.96026954418219
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": -1.367859213246842,
+          "summedJm2": -14536513.43101684,
+          "latentEquivalentKgM2": -24.638158357655662
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": -1.6042426336661955,
+          "summedJm2": -37146559.03106749,
+          "latentEquivalentKgM2": -62.96026954418219
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 2.5598155327601863e-16,
+        "growth": {
+          "days": 268,
+          "meanWm2": -5.73089768097654,
+          "summedJm2": -132700081.98254798,
+          "latentEquivalentKgM2": -224.9153931907593
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": -5.454401219349877,
+          "summedJm2": -57965012.63827501,
+          "latentEquivalentKgM2": -98.24578413266951
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": -5.73089768097654,
+          "summedJm2": -132700081.98254798,
+          "latentEquivalentKgM2": -224.9153931907593
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0008075943783876885,
+        "growth": {
+          "days": 268,
+          "meanWm2": -0.0024224690310184526,
+          "summedJm2": -56092.75490703847,
+          "latentEquivalentKgM2": -0.095072465944133
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": -0.004674605513678914,
+          "summedJm2": -49677.96771496855,
+          "latentEquivalentKgM2": -0.08419994527960771
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": -0.0024224690310184526,
+          "summedJm2": -56092.75490703847,
+          "latentEquivalentKgM2": -0.095072465944133
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.0009152021041707957,
+        "growth": {
+          "days": 268,
+          "meanWm2": 0.06758092723128856,
+          "summedJm2": 1564849.8862259327,
+          "latentEquivalentKgM2": 2.652287942755818
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": 0.07585044245184537,
+          "summedJm2": 806077.8220242512,
+          "latentEquivalentKgM2": 1.3662335966512733
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": 0.06758092723128856,
+          "summedJm2": 1564849.8862259327,
+          "latentEquivalentKgM2": 2.652287942755818
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0026736273443410067,
+        "growth": {
+          "days": 268,
+          "meanWm2": 0.5204728050648184,
+          "summedJm2": 12051651.895836882,
+          "latentEquivalentKgM2": 20.426528637011664
+        },
+        "darkGrowth": {
+          "days": 123,
+          "meanWm2": 0.6004181464617462,
+          "summedJm2": 6380763.726078269,
+          "latentEquivalentKgM2": 10.814853773014015
+        },
+        "minToPeak": {
+          "days": 268,
+          "meanWm2": 0.5204728050648184,
+          "summedJm2": 12051651.895836882,
+          "latentEquivalentKgM2": 20.426528637011664
+        },
+        "firstMinLs": 51.9209821,
+        "peakLs": 354.8021254,
+        "peakM": 589.7999906,
+        "massCondensedKgM2": 589.7999901000003
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0003717129584401846,
+          "maxRemapResidualJm2": 4.3655745685100555e-9,
+          "periodicClosureK": 1.5117507246031892e-10,
+          "yearDriftWm2": 1.2827072737309209e-11,
+          "maxBaseDeltaK": 1.1555332416778015,
+          "annualBoundaryJm2": 126567.92041892755,
+          "annualMassSensibleJm2": -126567.9240031474,
+          "annualStorageJm2": -0.0017349720001220703
+        },
+        "porous": {
+          "maxResidualJm2": 0.00001786497887223959,
+          "maxRemapResidualJm2": 5.587935447692871e-9,
+          "periodicClosureK": 3.283275873400271e-10,
+          "yearDriftWm2": 1.2845724484122911e-11,
+          "maxBaseDeltaK": 8.798043222455249,
+          "annualBoundaryJm2": 339589.35222835396,
+          "annualMassSensibleJm2": -339589.35863173025,
+          "annualStorageJm2": -0.004877567291259766
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.36724781481942714,
+        "porousM": 1.1795999812
+      }
+    },
+    {
+      "lo": 75,
+      "hi": 80,
+      "lat": 77.5,
+      "areaWeight": 0.009440963361569854,
+      "coverage": 0.9970014160529446,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.846526433979534e-7,
+        "maxClosingErrorK": 3.641019930000766e-8,
+        "annualOpeningClosingGroundJm2": -33019151.549778055,
+        "annualFromLedgerJm2": -33019151.53247998
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.5562825410480349,
+        "growth": {
+          "days": 302,
+          "meanWm2": 0.5444302741094033,
+          "summedJm2": 14205710.256281838,
+          "latentEquivalentKgM2": 24.077475010647184
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": 0.5453628515043915,
+          "summedJm2": 8245886.3147463985,
+          "latentEquivalentKgM2": 13.976078499570168
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": 0.5444302741094033,
+          "summedJm2": 14205710.256281838,
+          "latentEquivalentKgM2": 24.077475010647184
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "actual": {
+        "annualMeanWm2": -0.5562825410480347,
+        "growth": {
+          "days": 302,
+          "meanWm2": -3.492911426158936,
+          "summedJm2": -91139839.26047988,
+          "latentEquivalentKgM2": -154.47430383132183
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": -3.3782198891428568,
+          "summedJm2": -51078684.72383999,
+          "latentEquivalentKgM2": -86.57404190481354
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": -3.492911426158936,
+          "summedJm2": -91139839.26047988,
+          "latentEquivalentKgM2": -154.47430383132183
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.5565281292022619,
+        "maxWm2": 0.5972505729345257,
+        "annualMeanWm2": 0.5562825410480349
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 7.608340611259443e-16,
+        "growth": {
+          "days": 302,
+          "meanWm2": 0.3619928228241566,
+          "summedJm2": 9445406.327386154,
+          "latentEquivalentKgM2": 16.009163266756193
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": 0.33181717162659324,
+          "summedJm2": 5017075.634994091,
+          "latentEquivalentKgM2": 8.503518025413713
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": 0.3619928228241566,
+          "summedJm2": 9445406.327386154,
+          "latentEquivalentKgM2": 16.009163266756193
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 1.1629060968271655e-15,
+        "growth": {
+          "days": 302,
+          "meanWm2": -1.0628069537646452,
+          "summedJm2": -27731609.283190135,
+          "latentEquivalentKgM2": -47.002727598627345
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": -0.8949622753351286,
+          "summedJm2": -13531829.603067145,
+          "latentEquivalentKgM2": -22.935304411978212
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": -1.0628069537646452,
+          "summedJm2": -27731609.283190135,
+          "latentEquivalentKgM2": -47.002727598627345
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": -7.757016765939958e-18,
+        "growth": {
+          "days": 302,
+          "meanWm2": -3.830000975263462,
+          "summedJm2": -99935449.44735447,
+          "latentEquivalentKgM2": -169.38211770738044
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": -3.659039145450345,
+          "summedJm2": -55324671.87920921,
+          "latentEquivalentKgM2": -93.77063030374443
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": -3.830000975263462,
+          "summedJm2": -99935449.44735447,
+          "latentEquivalentKgM2": -169.38211770738044
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0010651478064085196,
+        "growth": {
+          "days": 302,
+          "meanWm2": -0.001355991947209199,
+          "summedJm2": -35381.62668014019,
+          "latentEquivalentKgM2": -0.059968858779898625
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": -0.004223987624109721,
+          "summedJm2": -63866.69287653898,
+          "latentEquivalentKgM2": -0.10824863199413387
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": -0.001355991947209199,
+          "summedJm2": -35381.62668014019,
+          "latentEquivalentKgM2": -0.059968858779898625
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": 0.00034488737387380826,
+        "growth": {
+          "days": 302,
+          "meanWm2": 0.06333589912916016,
+          "summedJm2": 1652610.94879735,
+          "latentEquivalentKgM2": 2.8010355064361865
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": 0.07107253597232542,
+          "summedJm2": 1074616.7439015605,
+          "latentEquivalentKgM2": 1.8213843116975603
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": 0.06333589912916016,
+          "summedJm2": 1652610.94879735,
+          "latentEquivalentKgM2": 2.8010355064361865
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.00483670281884759,
+        "growth": {
+          "days": 302,
+          "meanWm2": 0.4752905920657804,
+          "summedJm2": 12401662.360653995,
+          "latentEquivalentKgM2": 21.01976671297287
+        },
+        "darkGrowth": {
+          "days": 175,
+          "meanWm2": 0.5450812202846026,
+          "summedJm2": 8241628.05070319,
+          "latentEquivalentKgM2": 13.968861102886763
+        },
+        "minToPeak": {
+          "days": 302,
+          "meanWm2": 0.4752905920657804,
+          "summedJm2": 12401662.360653995,
+          "latentEquivalentKgM2": 21.01976671297287
+        },
+        "firstMinLs": 61.5849617,
+        "peakLs": 3.8068518,
+        "peakM": 704.9659896,
+        "massCondensedKgM2": 704.9659896000002
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.00031707616290077567,
+          "maxRemapResidualJm2": 5.122274160385132e-9,
+          "periodicClosureK": 7.761968845443334e-11,
+          "yearDriftWm2": 9.130918243727137e-12,
+          "maxBaseDeltaK": 1.1493554541749518,
+          "annualBoundaryJm2": 259051.6573469102,
+          "annualMassSensibleJm2": -259051.6614987878,
+          "annualStorageJm2": -0.0021371841430664062
+        },
+        "porous": {
+          "maxResidualJm2": 0.00003168993862345815,
+          "maxRemapResidualJm2": 5.122274160385132e-9,
+          "periodicClosureK": 3.085744992858963e-10,
+          "yearDriftWm2": 3.68682862017522e-12,
+          "maxBaseDeltaK": 8.58583728026261,
+          "annualBoundaryJm2": 525671.4483511231,
+          "annualMassSensibleJm2": -525671.4544335038,
+          "annualStorageJm2": -0.004534244537353516
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.43895765230386047,
+        "porousM": 1.4099319791999998
+      }
+    },
+    {
+      "lo": 80,
+      "hi": 85,
+      "lat": 82.5,
+      "areaWeight": 0.0056934725397687624,
+      "coverage": 0,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.9520267269257374e-7,
+        "maxClosingErrorK": 4.4687141098620486e-8,
+        "annualOpeningClosingGroundJm2": -36702423.06117514,
+        "annualFromLedgerJm2": -36702423.017280005
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.6183356080058211,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0.6051500657397322,
+          "summedJm2": 17254038.674371243,
+          "latentEquivalentKgM2": 29.244133346391937
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0.6060615253716675,
+          "summedJm2": 11520017.474264655,
+          "latentEquivalentKgM2": 19.52545334621128
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0.6051500657397322,
+          "summedJm2": 17254038.674371243,
+          "latentEquivalentKgM2": 29.244133346391937
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "actual": {
+        "annualMeanWm2": -0.6183356080058225,
+        "growth": {
+          "days": 330,
+          "meanWm2": -3.333208117878788,
+          "summedJm2": -95036429.85696,
+          "latentEquivalentKgM2": -161.07869467281355
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": -3.212187599545457,
+          "summedJm2": -61057261.89216004,
+          "latentEquivalentKgM2": -103.48688456298312
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": -3.333208117878788,
+          "summedJm2": -95036429.85696,
+          "latentEquivalentKgM2": -161.07869467281355
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.6186102725502409,
+        "maxWm2": 0.6627876557319796,
+        "annualMeanWm2": 0.6183356080058211
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 6.28964776104965e-16,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0.3414528161751422,
+          "summedJm2": 9735502.694785655,
+          "latentEquivalentKgM2": 16.500852025060432
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0.30870265686061304,
+          "summedJm2": 5867820.101606533,
+          "latentEquivalentKgM2": 9.945457799333107
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0.3414528161751422,
+          "summedJm2": 9735502.694785655,
+          "latentEquivalentKgM2": 16.500852025060432
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0018242857212497653,
+        "growth": {
+          "days": 330,
+          "meanWm2": -0.0003509545786678328,
+          "summedJm2": -10006.41694697725,
+          "latentEquivalentKgM2": -0.016960028723690252
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": -0.003608725816683588,
+          "summedJm2": -68594.66032352165,
+          "latentEquivalentKgM2": -0.11626213614156211
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": -0.0003509545786678328,
+          "summedJm2": -10006.41694697725,
+          "latentEquivalentKgM2": -0.016960028723690252
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.001064100028406432,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0.058455503409111646,
+          "summedJm2": 1666683.3132005911,
+          "latentEquivalentKgM2": 2.8248869715264258
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0.0657930608814815,
+          "summedJm2": 1250594.5012352003,
+          "latentEquivalentKgM2": 2.119651697008814
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0.058455503409111646,
+          "summedJm2": 1666683.3132005911,
+          "latentEquivalentKgM2": 2.8248869715264258
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.004050088893794568,
+        "growth": {
+          "days": 330,
+          "meanWm2": 0.4343596306934782,
+          "summedJm2": 12384461.790332451,
+          "latentEquivalentKgM2": 20.99061320395331
+        },
+        "darkGrowth": {
+          "days": 220,
+          "meanWm2": 0.4962526947212108,
+          "summedJm2": 9432771.221260775,
+          "latentEquivalentKgM2": 15.98774783264538
+        },
+        "minToPeak": {
+          "days": 330,
+          "meanWm2": 0.4343596306934782,
+          "summedJm2": 12384461.790332451,
+          "latentEquivalentKgM2": 20.99061320395331
+        },
+        "firstMinLs": 67.2663287,
+        "peakLs": 10.6394233,
+        "peakM": 783.5523539,
+        "massCondensedKgM2": 783.5523538999997
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0031610355945304036,
+          "maxRemapResidualJm2": 5.122274160385132e-9,
+          "periodicClosureK": 1.0194867172685917e-10,
+          "yearDriftWm2": 5.729194896275658e-11,
+          "maxBaseDeltaK": 1.123096846765094,
+          "annualBoundaryJm2": 345456.3998831678,
+          "annualMassSensibleJm2": -345456.40463895403,
+          "annualStorageJm2": -0.00026917457580566406
+        },
+        "porous": {
+          "maxResidualJm2": 0.00030244566733017564,
+          "maxRemapResidualJm2": 5.587935447692871e-9,
+          "periodicClosureK": 8.36593017083942e-10,
+          "yearDriftWm2": 2.148059508044753e-12,
+          "maxBaseDeltaK": 8.307742172356626,
+          "annualBoundaryJm2": 649018.288900453,
+          "annualMassSensibleJm2": -649018.2999422997,
+          "annualStorageJm2": -0.009296655654907227
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.4878906313200498,
+        "porousM": 1.5671047078
+      }
+    },
+    {
+      "lo": 85,
+      "hi": 90,
+      "lat": 87.5,
+      "areaWeight": 0.0019026509541272274,
+      "coverage": 0,
+      "exactReplay": {
+        "maxFluxErrorWm2": 1.9674782691936343e-7,
+        "maxClosingErrorK": 4.6369109441002365e-8,
+        "annualOpeningClosingGroundJm2": -39588677.51241011,
+        "annualFromLedgerJm2": -39588677.55359998
+      },
+      "periodicSpinOffset": {
+        "annualMeanWm2": 0.666961115720523,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0.6526104334694666,
+          "summedJm2": 19396626.259406097,
+          "latentEquivalentKgM2": 32.87563772780695
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0.6534442538428578,
+          "summedJm2": 14904802.052454047,
+          "latentEquivalentKgM2": 25.262376360091604
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0.6526104334694666,
+          "summedJm2": 19396626.259406097,
+          "latentEquivalentKgM2": 32.87563772780695
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "actual": {
+        "annualMeanWm2": -0.6669611157205237,
+        "growth": {
+          "days": 344,
+          "meanWm2": -3.2679861831395383,
+          "summedJm2": -97129778.1408001,
+          "latentEquivalentKgM2": -164.6267426115256
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": -3.1751688401515166,
+          "summedJm2": -72424331.17632003,
+          "latentEquivalentKgM2": -122.75310368867802
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": -3.2679861831395383,
+          "summedJm2": -97129778.1408001,
+          "latentEquivalentKgM2": -164.6267426115256
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "periodicBaselineError": {
+        "rmseWm2": 0.6672672514791346,
+        "maxWm2": 0.7146360806833598,
+        "annualMeanWm2": 0.666961115720523
+      },
+      "numericalMeshOnly": {
+        "annualMeanWm2": 5.064685530094965e-16,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0.32857959061876557,
+          "summedJm2": 9765911.160534702,
+          "latentEquivalentKgM2": 16.552391797516446
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0.3033920994658784,
+          "summedJm2": 6920252.4319768995,
+          "latentEquivalentKgM2": 11.729241410130339
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0.32857959061876557,
+          "summedJm2": 9765911.160534702,
+          "latentEquivalentKgM2": 16.552391797516446
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "jointMapSameLowerProperties": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "jointMapPureWaterIce": {
+        "annualMeanWm2": 0,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0,
+          "summedJm2": 0,
+          "latentEquivalentKgM2": 0
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "frostCpChange": {
+        "annualMeanWm2": 0.0021211172437954444,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0.00022198121172178187,
+          "summedJm2": 6597.636782310112,
+          "latentEquivalentKgM2": 0.011182435224254427
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": -0.0023735998169843973,
+          "summedJm2": -54140.862385487315,
+          "latentEquivalentKgM2": -0.09176417353472427
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0.00022198121172178187,
+          "summedJm2": 6597.636782310112,
+          "latentEquivalentKgM2": 0.011182435224254427
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "denseFrostResistance": {
+        "annualMeanWm2": -0.001567652122880857,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0.05475370012350893,
+          "summedJm2": 1627367.573590883,
+          "latentEquivalentKgM2": 2.7582501247303104
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0.05976346108551674,
+          "summedJm2": 1363180.6419762026,
+          "latentEquivalentKgM2": 2.3104756643664452
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0.05475370012350893,
+          "summedJm2": 1627367.573590883,
+          "latentEquivalentKgM2": 2.7582501247303104
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "porousFrostResistance": {
+        "annualMeanWm2": 0.0036820375454413037,
+        "growth": {
+          "days": 344,
+          "meanWm2": 0.4071164120197258,
+          "summedJm2": 12100151.151485484,
+          "latentEquivalentKgM2": 20.508730765229632
+        },
+        "darkGrowth": {
+          "days": 264,
+          "meanWm2": 0.44953331931117707,
+          "summedJm2": 10253675.200160224,
+          "latentEquivalentKgM2": 17.37911050874614
+        },
+        "minToPeak": {
+          "days": 344,
+          "meanWm2": 0.4071164120197258,
+          "summedJm2": 12100151.151485484,
+          "latentEquivalentKgM2": 20.508730765229632
+        },
+        "firstMinLs": 69.0123919,
+        "peakLs": 13.5253218,
+        "peakM": 812.1026999,
+        "massCondensedKgM2": 812.1027008000001
+      },
+      "frostLedger": {
+        "dense": {
+          "maxResidualJm2": 0.0009112298721447587,
+          "maxRemapResidualJm2": 5.791662260890007e-9,
+          "periodicClosureK": 7.773337529215496e-11,
+          "yearDriftWm2": 3.3785862996182914e-11,
+          "maxBaseDeltaK": 1.0870351875511517,
+          "annualBoundaryJm2": 382053.8355915305,
+          "annualMassSensibleJm2": -382053.8379320135,
+          "annualStorageJm2": -0.001463174819946289
+        },
+        "porous": {
+          "maxResidualJm2": 0.00006164790829643607,
+          "maxRemapResidualJm2": 6.05359673500061e-9,
+          "periodicClosureK": 1.5539285413979087e-9,
+          "yearDriftWm2": 1.6395773627664312e-12,
+          "maxBaseDeltaK": 8.035254093716446,
+          "annualBoundaryJm2": 693658.6152961578,
+          "annualMassSensibleJm2": -693658.6367129099,
+          "annualStorageJm2": -0.020031452178955078
+        }
+      },
+      "peakThickness": {
+        "denseM": 0.5056679326899128,
+        "porousM": 1.6242053998
+      }
+    }
+  ],
+  "regional": [
+    {
+      "group": "S50–60",
+      "areaM2": 7217195176519.886,
+      "coverage": 0.43686831494586786,
+      "annualActualGroundWm2": -0.3099006632676054,
+      "actualGrowthCondensedE15kg": 2.1105180593186663,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.07486525191946211,
+          "darkGrowth": 0,
+          "minToPeak": 0.07486525191946211
+        },
+        "numericalMeshOnly": {
+          "growth": 0.1116441307820074,
+          "darkGrowth": 0,
+          "minToPeak": 0.1116441307820074
+        },
+        "jointMapSameLowerProperties": {
+          "growth": -0.08470308470341775,
+          "darkGrowth": 0,
+          "minToPeak": -0.08470308470341775
+        },
+        "jointMapPureWaterIce": {
+          "growth": -0.15286329524277828,
+          "darkGrowth": 0,
+          "minToPeak": -0.15286329524277828
+        },
+        "frostCpChange": {
+          "growth": -0.0010665204175450205,
+          "darkGrowth": 0,
+          "minToPeak": -0.0010665204175450205
+        },
+        "denseFrostResistance": {
+          "growth": 0.004520421039039041,
+          "darkGrowth": 0,
+          "minToPeak": 0.004520421039039041
+        },
+        "porousFrostResistance": {
+          "growth": 0.04121988030512677,
+          "darkGrowth": 0,
+          "minToPeak": 0.04121988030512677
+        }
+      }
+    },
+    {
+      "group": "S60–70",
+      "areaM2": 5317719290472.09,
+      "coverage": 0.9118490880438347,
+      "annualActualGroundWm2": -0.5176725186133109,
+      "actualGrowthCondensedE15kg": 3.224241417474993,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.1258930847699876,
+          "darkGrowth": 0.011849782059772758,
+          "minToPeak": 0.1258930847699876
+        },
+        "numericalMeshOnly": {
+          "growth": 0.08709791407652619,
+          "darkGrowth": 0.006223719694762408,
+          "minToPeak": 0.08709791407652619
+        },
+        "jointMapSameLowerProperties": {
+          "growth": -0.32666504594921586,
+          "darkGrowth": -0.02905271049139558,
+          "minToPeak": -0.32666504594921586
+        },
+        "jointMapPureWaterIce": {
+          "growth": -0.6446632913514737,
+          "darkGrowth": -0.06690447204628622,
+          "minToPeak": -0.6446632913514737
+        },
+        "frostCpChange": {
+          "growth": -0.0015447798085887789,
+          "darkGrowth": -0.00026529152454483743,
+          "minToPeak": -0.0015447798085887789
+        },
+        "denseFrostResistance": {
+          "growth": 0.00614652613054673,
+          "darkGrowth": 0.000695637458020857,
+          "minToPeak": 0.00614652613054673
+        },
+        "porousFrostResistance": {
+          "growth": 0.0513774821402041,
+          "darkGrowth": 0.005779337127300125,
+          "minToPeak": 0.0513774821402041
+        }
+      }
+    },
+    {
+      "group": "S70–80",
+      "areaM2": 3256667194679.101,
+      "coverage": 0.964490715394109,
+      "annualActualGroundWm2": -0.6762603216827464,
+      "actualGrowthCondensedE15kg": 2.7568063988228686,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.12224641759389457,
+          "darkGrowth": 0.06697051064844872,
+          "minToPeak": 0.12224641759389457
+        },
+        "numericalMeshOnly": {
+          "growth": 0.050000744340470284,
+          "darkGrowth": 0.023893932053582576,
+          "minToPeak": 0.050000744340470284
+        },
+        "jointMapSameLowerProperties": {
+          "growth": -0.3225399731938272,
+          "darkGrowth": -0.13702943930971362,
+          "minToPeak": -0.3225399731938272
+        },
+        "jointMapPureWaterIce": {
+          "growth": -0.7400779546235134,
+          "darkGrowth": -0.3533313119209157,
+          "minToPeak": -0.7400779546235134
+        },
+        "frostCpChange": {
+          "growth": -0.0009422658280063712,
+          "darkGrowth": -0.0012083211344534133,
+          "minToPeak": -0.0009422658280063712
+        },
+        "denseFrostResistance": {
+          "growth": 0.004021248288974443,
+          "darkGrowth": 0.0028424987428682033,
+          "minToPeak": 0.004021248288974443
+        },
+        "porousFrostResistance": {
+          "growth": 0.03235784960139776,
+          "darkGrowth": 0.022598708575290987,
+          "minToPeak": 0.03235784960139776
+        }
+      }
+    },
+    {
+      "group": "S80–90",
+      "areaM2": 1096662914128.901,
+      "coverage": 0,
+      "annualActualGroundWm2": -0.7320286889893014,
+      "actualGrowthCondensedE15kg": 1.0696735695175528,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.04940785521429432,
+          "darkGrowth": 0.03666481667081407,
+          "minToPeak": 0.04940785521429432
+        },
+        "numericalMeshOnly": {
+          "growth": 0.016968561075693146,
+          "darkGrowth": 0.011302695823354796,
+          "minToPeak": 0.016968561075693146
+        },
+        "jointMapSameLowerProperties": {
+          "growth": 0,
+          "darkGrowth": 0,
+          "minToPeak": 0
+        },
+        "jointMapPureWaterIce": {
+          "growth": 0,
+          "darkGrowth": 0,
+          "minToPeak": 0
+        },
+        "frostCpChange": {
+          "growth": -0.00022426282500874042,
+          "darkGrowth": -0.00047094057891288506,
+          "minToPeak": -0.00022426282500874042
+        },
+        "denseFrostResistance": {
+          "growth": 0.0013491535866402807,
+          "darkGrowth": 0.0012557381363147654,
+          "minToPeak": 0.0013491535866402807
+        },
+        "porousFrostResistance": {
+          "growth": 0.010783178807532682,
+          "darkGrowth": 0.009807301227482334,
+          "minToPeak": 0.010783178807532682
+        }
+      }
+    },
+    {
+      "group": "S50–90",
+      "areaM2": 16888244575799.977,
+      "coverage": 0.6598049076844633,
+      "annualActualGroundWm2": -0.4733821916547035,
+      "actualGrowthCondensedE15kg": 9.16123944513408,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.37241260949763855,
+          "darkGrowth": 0.11548510937903554,
+          "minToPeak": 0.37241260949763855
+        },
+        "numericalMeshOnly": {
+          "growth": 0.265711350274697,
+          "darkGrowth": 0.041420347571699774,
+          "minToPeak": 0.265711350274697
+        },
+        "jointMapSameLowerProperties": {
+          "growth": -0.7339081038464609,
+          "darkGrowth": -0.1660821498011092,
+          "minToPeak": -0.7339081038464609
+        },
+        "jointMapPureWaterIce": {
+          "growth": -1.5376045412177655,
+          "darkGrowth": -0.42023578396720196,
+          "minToPeak": -1.5376045412177655
+        },
+        "frostCpChange": {
+          "growth": -0.0037778288791489112,
+          "darkGrowth": -0.001944553237911136,
+          "minToPeak": -0.0037778288791489112
+        },
+        "denseFrostResistance": {
+          "growth": 0.016037349045200495,
+          "darkGrowth": 0.004793874337203825,
+          "minToPeak": 0.016037349045200495
+        },
+        "porousFrostResistance": {
+          "growth": 0.13573839085426131,
+          "darkGrowth": 0.038185346930073444,
+          "minToPeak": 0.13573839085426131
+        }
+      }
+    },
+    {
+      "group": "N50–90",
+      "areaM2": 16888244575799.977,
+      "coverage": 0.8158625791036067,
+      "annualActualGroundWm2": -0.27236905047572063,
+      "actualGrowthCondensedE15kg": 5.622310119715417,
+      "delta": {
+        "periodicSpinOffset": {
+          "growth": 0.1623188787595161,
+          "darkGrowth": 0.06320622946394304,
+          "minToPeak": 0.1623188787595161
+        },
+        "numericalMeshOnly": {
+          "growth": 0.2195883300595603,
+          "darkGrowth": 0.04179580898939439,
+          "minToPeak": 0.2195883300595603
+        },
+        "jointMapSameLowerProperties": {
+          "growth": -0.35876849153346707,
+          "darkGrowth": -0.09955133211331262,
+          "minToPeak": -0.35876849153346707
+        },
+        "jointMapPureWaterIce": {
+          "growth": -1.444088684416222,
+          "darkGrowth": -0.39504019278661945,
+          "minToPeak": -1.444088684416222
+        },
+        "frostCpChange": {
+          "growth": -0.0009078325785595688,
+          "darkGrowth": -0.0005074376445290037,
+          "minToPeak": -0.0009078325785595688
+        },
+        "denseFrostResistance": {
+          "growth": 0.02567436754211701,
+          "darkGrowth": 0.00855325268985596,
+          "minToPeak": 0.02567436754211701
+        },
+        "porousFrostResistance": {
+          "growth": 0.2062826182623391,
+          "darkGrowth": 0.06656125982944011,
+          "minToPeak": 0.2062826182623391
+        }
+      }
+    }
+  ]
+}
