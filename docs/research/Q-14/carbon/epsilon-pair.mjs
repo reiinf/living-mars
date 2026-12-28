@@ -1,0 +1,16 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';
+import {project} from './solver.mjs';
+import {baseCfg,prior,readFixture} from './fixed.mjs';
+import {warmState,modern} from './driver.mjs';
+const here=path.dirname(fileURLToPath(import.meta.url)),src=[path.join(here,'../ice/ice.mjs'),path.join(here,'../mars-q14-ice/ice.mjs')].find(x=>fs.existsSync(x));
+const ice=await import(pathToFileURL(src).href),{observedOptics}=await import(pathToFileURL(path.join(project,'docs/research/Q-12/carbon/observed-optics.mjs')).href),{scorePaths}=await import(pathToFileURL(path.join(project,'docs/research/Q-12/audit/score.mjs')).href);
+const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const fixed=readFixture(['ice-fixed.json','ice-fixed.json.gz'].map(p=>path.join(here,p)).find(p=>fs.existsSync(p)));if(fixed.sourceIceSHA!==sha(src)||fixed.mieDataSHA!==ice.dataSha)throw Error('Ice source changed after fixed-state test');
+const baseline=prior.rows.spectral;
+const o=observedOptics(),opening=warmState({...baseCfg,legacySW:null,optics:o.fn,spectral:false},4);
+if(opening.sha256!==baseline.openingDigest)throw Error('Opening not exact Q13');
+const cfg={...baseCfg,optics:observedOptics().fn,opticsTag:'Exact Q12 MY26 observed + explicit .5 fallback',surfaceOptics:x=>({iceEmissivity:ice.surfaceOptics(x,{kind:'iceBands'}).iceEmissivity}),surfaceTag:'Gary-Bicas2020 Table1 broadband vs Q13 using 32um channel; preserve Q13 A45, frost alpha, SW and LW fraction, no new geometry, no Mie-derived optical weight'};
+const file=path.join(here,'epsilonOnly.csv'),candidate=modern(cfg,file,{opening,years:3});candidate.seriesSHA256=sha(file);
+const scores=scorePaths({epsilonOnly:file,Q11:path.join(project,'docs/research/Q-11/carbon/modern-joint.csv.gz')});
+const r=scores.models.epsilonOnly;
+console.log(JSON.stringify({parentCommit:'a43fc3c3988131e6e217a0ea655e43d1b1befb4b',openingSHA:opening.sha256,openingYears:4,years:3,baselineSeries:baseline.seriesSHA256,sourceIceSHA:sha(src),rows:{epsilonOnly:candidate},RO:{n:scores.observations.n,baseline:prior.RO.models.spectral,epsilonOnly:{all:r.all,gate:r.gate,sha256:r.provenance.sha256}},status:'Conditional paired modern test; independent broadband emissivity only. Global SW/no absolute surface map remains blocking; no canonical approval.'},null,2));

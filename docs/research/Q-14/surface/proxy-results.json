@@ -1,0 +1,663 @@
+{
+  "method": "All variants use same Q13 directional-beam hemispheric solver, exact observed solar μ, Q13 frozen directional last-year previous-step frost (not measured), measured dust only; coarse source figure A45, no fit; mapped region |lat|<60°, coverage>=.7, no polar interpolation. TES is near-nadir directional Lambert proxy, not hemispheric or bolometric.",
+  "mapSHA": "64f7aab271c7c59d5a35847cebe396566a8908e988aa22c6cddb35096e4b8e71",
+  "inputFrostSHA": "b496d7dbda785fcb5574ba7cf782ca3752f73899942d4865880a305f9e36d438",
+  "inputs": {
+    "docs/research/Q-13/solar/solar.mjs": "6da643d961f5783775808f15bc54667fbca55f9cb4b23e707bf4108ce8b5c641",
+    "docs/research/Q-13/solar/surface.mjs": "61e101c0b8a08533e03ba7706ca090fa14c32268062970654ffa89f7d903c567",
+    "docs/research/Q-13/audit/tes-sw-rows.tar.gz": "6e88aadadc58d59ff0cdbbe01828d97cefdf0f24fcf6b26f4d5b769ff2fd8ee8",
+    "docs/research/Q-13/audit/tes-sw.py": "f4f265071f989f77840b13726e90f88afa9d1e5579113653c847401bed7b6ee7",
+    "docs/research/Q-12/dust/observed-dust.json": "d45902d5f8391978fcd8b31c2951d3a258e92ef17ef987e2e6379883e72ad70e",
+    "docs/research/Q-13/carbon/directional.json.gz": "90a3d32bcc1019edcebc765cbf08222cb72847bd3a1329c5cf8ec5e5382b1d70"
+  },
+  "newInputs": {
+    "tes-new.py": "3d953bb50493a3feeeb07c85b34de77ebc7544fa77888d291e8812a7b0ab8e4e",
+    "join-dust.py": "12223bf31702aa1f1fe32fba5ce949e9444e33b42d62919208cc2288c045b98e",
+    "tes-new-rows.tar.gz": "25d84abb6024740c9f197d067c510684e412641ecc16bf56e47bf2bc5885e27d",
+    "dust-new-maps.tar.gz": "0ef44fd346da5ad0ab65f1d371b2296ae628e87cf55780cf4dbd4149b2adb539"
+  },
+  "coverage": {
+    "priorReference": {
+      "total": 1136,
+      "knownDust": 997,
+      "knownMapped": 794
+    },
+    "priorHoldout": {
+      "total": 649,
+      "knownDust": 567,
+      "knownMapped": 476
+    },
+    "newHoldout": {
+      "total": 1412,
+      "knownDust": 1223,
+      "knownMapped": 990
+    }
+  },
+  "groups": {
+    "priorReference": {
+      "selectedRows": 794,
+      "eligibleRows": 794,
+      "eligibleCells": 463,
+      "bands": 43,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.06318369064135892,
+          "rmse": 0.08052979558196825,
+          "areaWeightedBias": 0.05962248122570725,
+          "solarAreaWeightedBias": 0.049558947811570345,
+          "solarAreaWeightedRMSE": 0.0655694069202982,
+          "responseWeightedReflectedProxyRMSE": 8.575959370089844,
+          "countRangePlus05": 0.8372093023255814,
+          "solarAreaWeightedRangePlus05": 0.9057650507163225
+        },
+        "baseline25Angular": {
+          "bias": 0.06208818748418534,
+          "rmse": 0.08305504576952713,
+          "areaWeightedBias": 0.0583126671004646,
+          "solarAreaWeightedBias": 0.04706596929077902,
+          "solarAreaWeightedRMSE": 0.06715908668985023,
+          "responseWeightedReflectedProxyRMSE": 8.684415121947886,
+          "countRangePlus05": 0.8372093023255814,
+          "solarAreaWeightedRangePlus05": 0.9057650507163225
+        },
+        "q13NominalAngular": {
+          "bias": 0.04234763357491545,
+          "rmse": 0.06925194908458204,
+          "areaWeightedBias": 0.03936452423220182,
+          "solarAreaWeightedBias": 0.028063844617967425,
+          "solarAreaWeightedRMSE": 0.05458066818566376,
+          "responseWeightedReflectedProxyRMSE": 6.730378143631248,
+          "countRangePlus05": 0.8372093023255814,
+          "solarAreaWeightedRangePlus05": 0.9057650507163225
+        },
+        "mappedZonal": {
+          "bias": 0.04255985374833037,
+          "rmse": 0.050598978369474155,
+          "areaWeightedBias": 0.04197944934466884,
+          "solarAreaWeightedBias": 0.038698650612483274,
+          "solarAreaWeightedRMSE": 0.04319479300913347,
+          "responseWeightedReflectedProxyRMSE": 5.773865505639147,
+          "countRangePlus05": 0.9534883720930233,
+          "solarAreaWeightedRangePlus05": 0.981574746601534
+        },
+        "mappedLocal": {
+          "bias": 0.04412402937288742,
+          "rmse": 0.05097959067858179,
+          "areaWeightedBias": 0.04372964817479151,
+          "solarAreaWeightedBias": 0.04072500234980157,
+          "solarAreaWeightedRMSE": 0.04431660210087323,
+          "responseWeightedReflectedProxyRMSE": 5.957775401631439,
+          "countRangePlus05": 0.9534883720930233,
+          "solarAreaWeightedRangePlus05": 0.981574746601534
+        },
+        "mappedLocalAngular": {
+          "bias": 0.042155566572822795,
+          "rmse": 0.05050621932717336,
+          "areaWeightedBias": 0.041531801258965925,
+          "solarAreaWeightedBias": 0.03749435950258163,
+          "solarAreaWeightedRMSE": 0.04236264841423078,
+          "responseWeightedReflectedProxyRMSE": 5.559179418187991,
+          "countRangePlus05": 0.9534883720930233,
+          "solarAreaWeightedRangePlus05": 0.981574746601534
+        },
+        "mappedLocalLow": {
+          "bias": -0.01138994494089632,
+          "rmse": 0.03657224543555391,
+          "areaWeightedBias": -0.01292488106821557,
+          "solarAreaWeightedBias": -0.01895770381604871,
+          "solarAreaWeightedRMSE": 0.03161878842798947,
+          "responseWeightedReflectedProxyRMSE": 4.419119481025715,
+          "countRangePlus05": 0.9767441860465116,
+          "solarAreaWeightedRangePlus05": 0.9919682377838086
+        },
+        "mappedLocalHigh": {
+          "bias": 0.0960246804801045,
+          "rmse": 0.09887009451531281,
+          "areaWeightedBias": 0.09630221956529708,
+          "solarAreaWeightedBias": 0.09428146560609175,
+          "solarAreaWeightedRMSE": 0.09590196342488261,
+          "responseWeightedReflectedProxyRMSE": 13.505537104471138,
+          "countRangePlus05": 0.627906976744186,
+          "solarAreaWeightedRangePlus05": 0.6066266022285606
+        }
+      }
+    },
+    "priorHoldout": {
+      "selectedRows": 476,
+      "eligibleRows": 476,
+      "eligibleCells": 446,
+      "bands": 44,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.08564292139909814,
+          "rmse": 0.09376160325989912,
+          "areaWeightedBias": 0.08100737022514955,
+          "solarAreaWeightedBias": 0.07757345918653617,
+          "solarAreaWeightedRMSE": 0.08525913109729964,
+          "responseWeightedReflectedProxyRMSE": 16.18040376154998,
+          "countRangePlus05": 0.5909090909090909,
+          "solarAreaWeightedRangePlus05": 0.6993588931425423
+        },
+        "baseline25Angular": {
+          "bias": 0.08422116092198818,
+          "rmse": 0.09291135870501231,
+          "areaWeightedBias": 0.07942220357835987,
+          "solarAreaWeightedBias": 0.07547801189004898,
+          "solarAreaWeightedRMSE": 0.08377750884342267,
+          "responseWeightedReflectedProxyRMSE": 15.850251456020715,
+          "countRangePlus05": 0.5909090909090909,
+          "solarAreaWeightedRangePlus05": 0.6993588931425423
+        },
+        "q13NominalAngular": {
+          "bias": 0.07586885154972924,
+          "rmse": 0.08853298885806983,
+          "areaWeightedBias": 0.06964213941184243,
+          "solarAreaWeightedBias": 0.06533983200609238,
+          "solarAreaWeightedRMSE": 0.07744405651847293,
+          "responseWeightedReflectedProxyRMSE": 14.946534433839854,
+          "countRangePlus05": 0.6590909090909091,
+          "solarAreaWeightedRangePlus05": 0.7624234242931366
+        },
+        "mappedZonal": {
+          "bias": 0.06834863808543835,
+          "rmse": 0.07570269219209422,
+          "areaWeightedBias": 0.0660540847969819,
+          "solarAreaWeightedBias": 0.06012884096633244,
+          "solarAreaWeightedRMSE": 0.06609519811982353,
+          "responseWeightedReflectedProxyRMSE": 11.684881720029962,
+          "countRangePlus05": 0.8181818181818182,
+          "solarAreaWeightedRangePlus05": 0.9001700235579673
+        },
+        "mappedLocal": {
+          "bias": 0.0715579805107192,
+          "rmse": 0.07766171956849563,
+          "areaWeightedBias": 0.06948655958959055,
+          "solarAreaWeightedBias": 0.06387093176022374,
+          "solarAreaWeightedRMSE": 0.06839076864871746,
+          "responseWeightedReflectedProxyRMSE": 12.114684518010248,
+          "countRangePlus05": 0.7954545454545454,
+          "solarAreaWeightedRangePlus05": 0.8795761311848366
+        },
+        "mappedLocalAngular": {
+          "bias": 0.0704151371581311,
+          "rmse": 0.07742024272984023,
+          "areaWeightedBias": 0.06818208539898472,
+          "solarAreaWeightedBias": 0.062109090568688505,
+          "solarAreaWeightedRMSE": 0.06761385381395053,
+          "responseWeightedReflectedProxyRMSE": 11.919721468038466,
+          "countRangePlus05": 0.7954545454545454,
+          "solarAreaWeightedRangePlus05": 0.8795761311848366
+        },
+        "mappedLocalLow": {
+          "bias": 0.031893870112131656,
+          "rmse": 0.04794444731596204,
+          "areaWeightedBias": 0.028677500133119378,
+          "solarAreaWeightedBias": 0.02226796459038255,
+          "solarAreaWeightedRMSE": 0.03739565058788195,
+          "responseWeightedReflectedProxyRMSE": 6.358568612715231,
+          "countRangePlus05": 0.9090909090909091,
+          "solarAreaWeightedRangePlus05": 0.960171741331777
+        },
+        "mappedLocalHigh": {
+          "bias": 0.10968958643276759,
+          "rmse": 0.11387018713855739,
+          "areaWeightedBias": 0.10846825042820625,
+          "solarAreaWeightedBias": 0.10271243112246574,
+          "solarAreaWeightedRMSE": 0.10593559600211837,
+          "responseWeightedReflectedProxyRMSE": 18.978872039103894,
+          "countRangePlus05": 0.38636363636363635,
+          "solarAreaWeightedRangePlus05": 0.4809794927525404
+        }
+      }
+    },
+    "newHoldout": {
+      "selectedRows": 990,
+      "eligibleRows": 978,
+      "eligibleCells": 802,
+      "bands": 89,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.06765379431179588,
+          "rmse": 0.08422887767845333,
+          "areaWeightedBias": 0.0630276668542691,
+          "solarAreaWeightedBias": 0.05750686107494153,
+          "solarAreaWeightedRMSE": 0.07169111807765523,
+          "responseWeightedReflectedProxyRMSE": 11.965447147296084,
+          "countRangePlus05": 0.797752808988764,
+          "solarAreaWeightedRangePlus05": 0.874003594591788
+        },
+        "baseline25Angular": {
+          "bias": 0.0661292520083423,
+          "rmse": 0.08478411731859944,
+          "areaWeightedBias": 0.061245761356976264,
+          "solarAreaWeightedBias": 0.05456028519007566,
+          "solarAreaWeightedRMSE": 0.07057863347972197,
+          "responseWeightedReflectedProxyRMSE": 11.592514544383237,
+          "countRangePlus05": 0.7865168539325843,
+          "solarAreaWeightedRangePlus05": 0.867572923767813
+        },
+        "q13NominalAngular": {
+          "bias": 0.05130799756517948,
+          "rmse": 0.07634494220065648,
+          "areaWeightedBias": 0.046051321754157014,
+          "solarAreaWeightedBias": 0.039803462885991736,
+          "solarAreaWeightedRMSE": 0.06247574973889118,
+          "responseWeightedReflectedProxyRMSE": 10.50050608046895,
+          "countRangePlus05": 0.8426966292134831,
+          "solarAreaWeightedRangePlus05": 0.9141020857749182
+        },
+        "mappedZonal": {
+          "bias": 0.0468312830211926,
+          "rmse": 0.058490728133970334,
+          "areaWeightedBias": 0.04507579169678755,
+          "solarAreaWeightedBias": 0.04104136889177043,
+          "solarAreaWeightedRMSE": 0.048295748222801374,
+          "responseWeightedReflectedProxyRMSE": 7.595048271823135,
+          "countRangePlus05": 0.8876404494382022,
+          "solarAreaWeightedRangePlus05": 0.9474998963923621
+        },
+        "mappedLocal": {
+          "bias": 0.05062176431232959,
+          "rmse": 0.06119928140323222,
+          "areaWeightedBias": 0.048846964055117105,
+          "solarAreaWeightedBias": 0.04403912309020504,
+          "solarAreaWeightedRMSE": 0.05036504149667255,
+          "responseWeightedReflectedProxyRMSE": 7.8235172064300205,
+          "countRangePlus05": 0.8876404494382022,
+          "solarAreaWeightedRangePlus05": 0.942398529334962
+        },
+        "mappedLocalAngular": {
+          "bias": 0.04897772412725259,
+          "rmse": 0.06122186152565292,
+          "areaWeightedBias": 0.04694760019178953,
+          "solarAreaWeightedBias": 0.041242965309772166,
+          "solarAreaWeightedRMSE": 0.04921596438297211,
+          "responseWeightedReflectedProxyRMSE": 7.53928017450164,
+          "countRangePlus05": 0.8764044943820225,
+          "solarAreaWeightedRangePlus05": 0.9370597508330636
+        },
+        "mappedLocalLow": {
+          "bias": 0.0001629397416015407,
+          "rmse": 0.043447351705083875,
+          "areaWeightedBias": -0.002892064651880377,
+          "solarAreaWeightedBias": -0.008753453651123004,
+          "solarAreaWeightedRMSE": 0.03323325576100741,
+          "responseWeightedReflectedProxyRMSE": 4.977671948254663,
+          "countRangePlus05": 0.9325842696629213,
+          "solarAreaWeightedRangePlus05": 0.9748031963116977
+        },
+        "mappedLocalHigh": {
+          "bias": 0.09821977478917404,
+          "rmse": 0.10360893113588705,
+          "areaWeightedBias": 0.09722056875046059,
+          "solarAreaWeightedBias": 0.09168855513174184,
+          "solarAreaWeightedRMSE": 0.09533239918095779,
+          "responseWeightedReflectedProxyRMSE": 15.234814304221645,
+          "countRangePlus05": 0.6404494382022472,
+          "solarAreaWeightedRangePlus05": 0.6975953240932798
+        }
+      }
+    }
+  },
+  "newByProduct": {
+    "1106": {
+      "selectedRows": 180,
+      "eligibleRows": 175,
+      "eligibleCells": 166,
+      "bands": 21,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.039003741120580845,
+          "rmse": 0.06095581385848383,
+          "areaWeightedBias": 0.03615614394854695,
+          "solarAreaWeightedBias": 0.026898151206921406,
+          "solarAreaWeightedRMSE": 0.050264241767834575,
+          "responseWeightedReflectedProxyRMSE": 6.575614152702998,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "baseline25Angular": {
+          "bias": 0.03923184520962496,
+          "rmse": 0.06632027463952311,
+          "areaWeightedBias": 0.03622465363877057,
+          "solarAreaWeightedBias": 0.02549497430281563,
+          "solarAreaWeightedRMSE": 0.05455534943782555,
+          "responseWeightedReflectedProxyRMSE": 7.054018059599265,
+          "countRangePlus05": 0.9523809523809523,
+          "solarAreaWeightedRangePlus05": 0.9694349114971043
+        },
+        "q13NominalAngular": {
+          "bias": 0.018307024733250764,
+          "rmse": 0.055025481585687694,
+          "areaWeightedBias": 0.016169231174359134,
+          "solarAreaWeightedBias": 0.005512042766862791,
+          "solarAreaWeightedRMSE": 0.046739260864640454,
+          "responseWeightedReflectedProxyRMSE": 5.962042536640015,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "mappedZonal": {
+          "bias": 0.017290204759101882,
+          "rmse": 0.021835672350580523,
+          "areaWeightedBias": 0.017522374419574317,
+          "solarAreaWeightedBias": 0.015760167648314928,
+          "solarAreaWeightedRMSE": 0.019207405369741366,
+          "responseWeightedReflectedProxyRMSE": 2.5819803967866974,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "mappedLocal": {
+          "bias": 0.028128166663271368,
+          "rmse": 0.030342138127622237,
+          "areaWeightedBias": 0.028825783567012014,
+          "solarAreaWeightedBias": 0.027707111850407716,
+          "solarAreaWeightedRMSE": 0.029297856515768956,
+          "responseWeightedReflectedProxyRMSE": 4.060209871208088,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "mappedLocalAngular": {
+          "bias": 0.02711080677797376,
+          "rmse": 0.03098970791287217,
+          "areaWeightedBias": 0.027648655160010215,
+          "solarAreaWeightedBias": 0.025300987250029727,
+          "solarAreaWeightedRMSE": 0.028245009865386087,
+          "responseWeightedReflectedProxyRMSE": 3.755149760601043,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "mappedLocalLow": {
+          "bias": -0.03221309274027694,
+          "rmse": 0.03824713275344261,
+          "areaWeightedBias": -0.032612982720254306,
+          "solarAreaWeightedBias": -0.03673994935789911,
+          "solarAreaWeightedRMSE": 0.040688726823911225,
+          "responseWeightedReflectedProxyRMSE": 6.223185452994365,
+          "countRangePlus05": 1,
+          "solarAreaWeightedRangePlus05": 1
+        },
+        "mappedLocalHigh": {
+          "bias": 0.08658044138779493,
+          "rmse": 0.08793926390785384,
+          "areaWeightedBias": 0.08805472899769158,
+          "solarAreaWeightedBias": 0.08749738545453561,
+          "solarAreaWeightedRMSE": 0.0885652358229006,
+          "responseWeightedReflectedProxyRMSE": 12.711514342549084,
+          "countRangePlus05": 0.9523809523809523,
+          "solarAreaWeightedRangePlus05": 0.9385307425561794
+        }
+      }
+    },
+    "1144": {
+      "selectedRows": 189,
+      "eligibleRows": 189,
+      "eligibleCells": 181,
+      "bands": 23,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.07610706856229883,
+          "rmse": 0.08604903482083907,
+          "areaWeightedBias": 0.07008127250073243,
+          "solarAreaWeightedBias": 0.06625332859723035,
+          "solarAreaWeightedRMSE": 0.07515411200695497,
+          "responseWeightedReflectedProxyRMSE": 13.858366598905082,
+          "countRangePlus05": 0.6086956521739131,
+          "solarAreaWeightedRangePlus05": 0.7369796294828619
+        },
+        "baseline25Angular": {
+          "bias": 0.0762507526459558,
+          "rmse": 0.08653921900793099,
+          "areaWeightedBias": 0.07001456023046482,
+          "solarAreaWeightedBias": 0.06567773811563975,
+          "solarAreaWeightedRMSE": 0.07476973153699665,
+          "responseWeightedReflectedProxyRMSE": 13.746014653166933,
+          "countRangePlus05": 0.6086956521739131,
+          "solarAreaWeightedRangePlus05": 0.7369796294828619
+        },
+        "q13NominalAngular": {
+          "bias": 0.06643166368969391,
+          "rmse": 0.08106597055861374,
+          "areaWeightedBias": 0.059011375636428456,
+          "solarAreaWeightedBias": 0.05466719307205911,
+          "solarAreaWeightedRMSE": 0.0683833940207866,
+          "responseWeightedReflectedProxyRMSE": 12.937358093245434,
+          "countRangePlus05": 0.7391304347826086,
+          "solarAreaWeightedRangePlus05": 0.8545014260093506
+        },
+        "mappedZonal": {
+          "bias": 0.05662116805092831,
+          "rmse": 0.06388327179477045,
+          "areaWeightedBias": 0.05312376680309055,
+          "solarAreaWeightedBias": 0.0470390803326971,
+          "solarAreaWeightedRMSE": 0.05224072609851335,
+          "responseWeightedReflectedProxyRMSE": 8.882270649715094,
+          "countRangePlus05": 0.782608695652174,
+          "solarAreaWeightedRangePlus05": 0.8898385603307096
+        },
+        "mappedLocal": {
+          "bias": 0.06545137285563328,
+          "rmse": 0.07276949249640219,
+          "areaWeightedBias": 0.06226044128493779,
+          "solarAreaWeightedBias": 0.05552475973294133,
+          "solarAreaWeightedRMSE": 0.060521176452664666,
+          "responseWeightedReflectedProxyRMSE": 10.170474765214143,
+          "countRangePlus05": 0.7391304347826086,
+          "solarAreaWeightedRangePlus05": 0.8521345475651434
+        },
+        "mappedLocalAngular": {
+          "bias": 0.06582082638938883,
+          "rmse": 0.0739882143433217,
+          "areaWeightedBias": 0.062443582370712764,
+          "solarAreaWeightedBias": 0.0552095000218283,
+          "solarAreaWeightedRMSE": 0.060977404234811204,
+          "responseWeightedReflectedProxyRMSE": 10.191248630534037,
+          "countRangePlus05": 0.7391304347826086,
+          "solarAreaWeightedRangePlus05": 0.8521345475651434
+        },
+        "mappedLocalLow": {
+          "bias": 0.023828514251641685,
+          "rmse": 0.043062360048450724,
+          "areaWeightedBias": 0.019396302098758332,
+          "solarAreaWeightedBias": 0.012010696448037306,
+          "solarAreaWeightedRMSE": 0.029692179634231108,
+          "responseWeightedReflectedProxyRMSE": 4.649139566206626,
+          "countRangePlus05": 0.8695652173913043,
+          "solarAreaWeightedRangePlus05": 0.9499554020099091
+        },
+        "mappedLocalHigh": {
+          "bias": 0.10844346424986809,
+          "rmse": 0.11353223981350039,
+          "areaWeightedBias": 0.10614774186585943,
+          "solarAreaWeightedBias": 0.09905034605202637,
+          "solarAreaWeightedRMSE": 0.10268484344451631,
+          "responseWeightedReflectedProxyRMSE": 17.547811266516185,
+          "countRangePlus05": 0.34782608695652173,
+          "solarAreaWeightedRangePlus05": 0.4550754315533663
+        }
+      }
+    },
+    "1176": {
+      "selectedRows": 299,
+      "eligibleRows": 296,
+      "eligibleCells": 215,
+      "bands": 23,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.07486515078610267,
+          "rmse": 0.08132932815852877,
+          "areaWeightedBias": 0.07104283087273575,
+          "solarAreaWeightedBias": 0.06950158255540625,
+          "solarAreaWeightedRMSE": 0.07566719549841032,
+          "responseWeightedReflectedProxyRMSE": 15.24044971185795,
+          "countRangePlus05": 0.8260869565217391,
+          "solarAreaWeightedRangePlus05": 0.9129902848797858
+        },
+        "baseline25Angular": {
+          "bias": 0.07040795481570405,
+          "rmse": 0.07753931114550183,
+          "areaWeightedBias": 0.06611402834185191,
+          "solarAreaWeightedBias": 0.06344414619912464,
+          "solarAreaWeightedRMSE": 0.06988664033504585,
+          "responseWeightedReflectedProxyRMSE": 13.98906124503193,
+          "countRangePlus05": 0.8260869565217391,
+          "solarAreaWeightedRangePlus05": 0.9129902848797858
+        },
+        "q13NominalAngular": {
+          "bias": 0.05975793408119033,
+          "rmse": 0.07198828569830525,
+          "areaWeightedBias": 0.05399629230458614,
+          "solarAreaWeightedBias": 0.05127333385676936,
+          "solarAreaWeightedRMSE": 0.06253090481504825,
+          "responseWeightedReflectedProxyRMSE": 12.939609265647492,
+          "countRangePlus05": 0.8260869565217391,
+          "solarAreaWeightedRangePlus05": 0.9129902848797858
+        },
+        "mappedZonal": {
+          "bias": 0.05192313918001553,
+          "rmse": 0.05688366585238725,
+          "areaWeightedBias": 0.05132874718856031,
+          "solarAreaWeightedBias": 0.04759998851103869,
+          "solarAreaWeightedRMSE": 0.051336461724701826,
+          "responseWeightedReflectedProxyRMSE": 9.483225078460872,
+          "countRangePlus05": 0.9130434782608695,
+          "solarAreaWeightedRangePlus05": 0.9695965891895139
+        },
+        "mappedLocal": {
+          "bias": 0.04770571462438449,
+          "rmse": 0.05397002986659893,
+          "areaWeightedBias": 0.04627772682033206,
+          "solarAreaWeightedBias": 0.041426373908056584,
+          "solarAreaWeightedRMSE": 0.04618961043066243,
+          "responseWeightedReflectedProxyRMSE": 8.376224274266752,
+          "countRangePlus05": 0.9565217391304348,
+          "solarAreaWeightedRangePlus05": 0.9870867245646633
+        },
+        "mappedLocalAngular": {
+          "bias": 0.04436720918382512,
+          "rmse": 0.05295060707434894,
+          "areaWeightedBias": 0.042503220527556146,
+          "solarAreaWeightedBias": 0.036745451812605294,
+          "solarAreaWeightedRMSE": 0.04362994015455607,
+          "responseWeightedReflectedProxyRMSE": 7.76305220651784,
+          "countRangePlus05": 0.9130434782608695,
+          "solarAreaWeightedRangePlus05": 0.9695965891895139
+        },
+        "mappedLocalLow": {
+          "bias": -0.00015078999811440173,
+          "rmse": 0.02875884098129923,
+          "areaWeightedBias": -0.0026794326938004167,
+          "solarAreaWeightedBias": -0.008338199059533377,
+          "solarAreaWeightedRMSE": 0.022827511309896898,
+          "responseWeightedReflectedProxyRMSE": 4.138912638134393,
+          "countRangePlus05": 0.9565217391304348,
+          "solarAreaWeightedRangePlus05": 0.9870867245646633
+        },
+        "mappedLocalHigh": {
+          "bias": 0.08939364406159578,
+          "rmse": 0.09473399144002208,
+          "areaWeightedBias": 0.08820896695238625,
+          "solarAreaWeightedBias": 0.08232884050734814,
+          "solarAreaWeightedRMSE": 0.08704946474629617,
+          "responseWeightedReflectedProxyRMSE": 16.210090432442943,
+          "countRangePlus05": 0.6521739130434783,
+          "solarAreaWeightedRangePlus05": 0.7686935871234821
+        }
+      }
+    },
+    "1384": {
+      "selectedRows": 322,
+      "eligibleRows": 318,
+      "eligibleCells": 240,
+      "bands": 22,
+      "method": "Equal occupied longitude cells within each >=6/12 cells latitude stripe; equal bands, area weights, solar weighted; compare near-nadir Lambert proxy not true hemispheric.",
+      "scores": {
+        "baseline25": {
+          "bias": 0.07862491296383636,
+          "rmse": 0.10245806169157545,
+          "areaWeightedBias": 0.0733696915933748,
+          "solarAreaWeightedBias": 0.05922591725767507,
+          "solarAreaWeightedRMSE": 0.07904967847221324,
+          "responseWeightedReflectedProxyRMSE": 9.711284653543705,
+          "countRangePlus05": 0.7727272727272727,
+          "solarAreaWeightedRangePlus05": 0.8717495749899636
+        },
+        "baseline25Angular": {
+          "bias": 0.07674929126009832,
+          "rmse": 0.10376221065598525,
+          "areaWeightedBias": 0.07128248499586184,
+          "solarAreaWeightedBias": 0.05612671442418494,
+          "solarAreaWeightedRMSE": 0.07965343463538069,
+          "responseWeightedReflectedProxyRMSE": 9.696698370328042,
+          "countRangePlus05": 0.7727272727272727,
+          "solarAreaWeightedRangePlus05": 0.8717495749899636
+        },
+        "q13NominalAngular": {
+          "bias": 0.058163796144198636,
+          "rmse": 0.09165522845743387,
+          "areaWeightedBias": 0.05326902922068338,
+          "solarAreaWeightedBias": 0.03786487964036354,
+          "solarAreaWeightedRMSE": 0.06785423294857264,
+          "responseWeightedReflectedProxyRMSE": 7.88015429318479,
+          "countRangePlus05": 0.8181818181818182,
+          "solarAreaWeightedRangePlus05": 0.9081750601453245
+        },
+        "mappedZonal": {
+          "bias": 0.05947140102878601,
+          "rmse": 0.07573399401699521,
+          "areaWeightedBias": 0.056867910662096816,
+          "solarAreaWeightedBias": 0.04902461430205739,
+          "solarAreaWeightedRMSE": 0.057867587674308135,
+          "responseWeightedReflectedProxyRMSE": 7.106142481202079,
+          "countRangePlus05": 0.8636363636363636,
+          "solarAreaWeightedRangePlus05": 0.9387067524119622
+        },
+        "mappedLocal": {
+          "bias": 0.059637841446737554,
+          "rmse": 0.07544264135007464,
+          "areaWeightedBias": 0.056948023425159866,
+          "solarAreaWeightedBias": 0.0491162310244277,
+          "solarAreaWeightedRMSE": 0.05769480279774977,
+          "responseWeightedReflectedProxyRMSE": 7.098259237669193,
+          "countRangePlus05": 0.8636363636363636,
+          "solarAreaWeightedRangePlus05": 0.9387067524119622
+        },
+        "mappedLocalAngular": {
+          "bias": 0.05706207667291419,
+          "rmse": 0.07477853068938477,
+          "areaWeightedBias": 0.05413839552749037,
+          "solarAreaWeightedBias": 0.04538642348927297,
+          "solarAreaWeightedRMSE": 0.05570339351675223,
+          "responseWeightedReflectedProxyRMSE": 6.700719299451358,
+          "countRangePlus05": 0.8636363636363636,
+          "solarAreaWeightedRangePlus05": 0.9387067524119622
+        },
+        "mappedLocalLow": {
+          "bias": 0.0066540421235102435,
+          "rmse": 0.05862440749545422,
+          "areaWeightedBias": 0.002522383273831219,
+          "solarAreaWeightedBias": -0.008696293025398866,
+          "solarAreaWeightedRMSE": 0.04124609001052602,
+          "responseWeightedReflectedProxyRMSE": 4.77086995642994,
+          "countRangePlus05": 0.9090909090909091,
+          "solarAreaWeightedRangePlus05": 0.9643415685782584
+        },
+        "mappedLocalHigh": {
+          "bias": 0.10786896345132385,
+          "rmse": 0.11483669817728871,
+          "areaWeightedBias": 0.10614258569539148,
+          "solarAreaWeightedBias": 0.09988434511441972,
+          "solarAreaWeightedRMSE": 0.10310080956170099,
+          "responseWeightedReflectedProxyRMSE": 13.714117710168964,
+          "countRangePlus05": 0.6363636363636364,
+          "solarAreaWeightedRangePlus05": 0.6723365619830197
+        }
+      }
+    }
+  }
+}

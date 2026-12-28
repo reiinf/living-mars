@@ -1,0 +1,94 @@
+{
+  "reference": "Independent hemisphere Gauss-Legendre cos view plus azimuth quadrature. Integral (2/μ0) ∫ μ [mean azimuth πI/Fnormal] dμ, compare MC escaped weight. Includes 89°+ angles, never substitutes single view. .012 allowance for two MC estimators + quadrature.",
+  "sourceSHA": "6164f5b97dd5c7f4c8c563a18a0ecae795ca60528811bf322e9f748a052cb518",
+  "cases": [
+    {
+      "label": "Lambert vacuum analytic",
+      "tau": 0,
+      "incidence": 45,
+      "A": 0.23,
+      "omega": 0.93,
+      "phase": "HG 0.65",
+      "shape": [
+        0,
+        0
+      ],
+      "photons": 500,
+      "n": 12,
+      "naz": 16,
+      "escapeEstimator": 0.23,
+      "integratedDirectionalRadiance": 0.23000000000000018,
+      "difference": 1.6653345369377348e-16,
+      "budgetResidual": 0,
+      "truncated": 0,
+      "minDirectional": 0.16263455967290696,
+      "pass": true
+    },
+    {
+      "label": "non-Lambert reciprocal vacuum",
+      "tau": 0,
+      "incidence": 75,
+      "A": 0.23,
+      "omega": 0.93,
+      "phase": "HG 0.65",
+      "shape": [
+        0.7,
+        0.1
+      ],
+      "photons": 500,
+      "n": 12,
+      "naz": 16,
+      "escapeEstimator": 0.23,
+      "integratedDirectionalRadiance": 0.2299999999999994,
+      "difference": 6.106226635438361e-16,
+      "budgetResidual": 0,
+      "truncated": 0,
+      "minDirectional": 0.052927611892863366,
+      "pass": true
+    },
+    {
+      "label": "dust+ground actual full directional closure",
+      "tau": 0.65,
+      "incidence": 45,
+      "A": 0.23,
+      "omega": 0.93,
+      "phase": "HG 0.65",
+      "shape": [
+        0,
+        0
+      ],
+      "photons": 50000,
+      "n": 12,
+      "naz": 16,
+      "escapeEstimator": 0.2612285184371351,
+      "integratedDirectionalRadiance": 0.2615013248222893,
+      "difference": 0.00027280638515420064,
+      "budgetResidual": 8.326672684688674e-17,
+      "truncated": 0,
+      "minDirectional": 0.12595544366587091,
+      "pass": true
+    },
+    {
+      "label": "side-phase dusty high-incidence closure",
+      "tau": 1.4,
+      "incidence": 70,
+      "A": 0.3,
+      "omega": 0.93,
+      "phase": "TES side lower 24",
+      "shape": [
+        0,
+        0
+      ],
+      "photons": 50000,
+      "n": 16,
+      "naz": 16,
+      "escapeEstimator": 0.44035050093921824,
+      "integratedDirectionalRadiance": 0.4393259709863951,
+      "difference": 0.00102452995282315,
+      "budgetResidual": 6.106226635438361e-16,
+      "truncated": 0,
+      "minDirectional": 0.09114140042096026,
+      "pass": true
+    }
+  ]
+}
