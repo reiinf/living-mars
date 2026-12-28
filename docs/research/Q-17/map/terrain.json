@@ -1,0 +1,1408 @@
+{
+  "schema": "q17-mola-16ppd-slope-diagnostic-v1",
+  "role": "resolution/terrain sensitivity ONLY; not the canonical Q16 pressure, an energy source, an insolation correction, a frost probability or a heat measurement",
+  "radiusM": 3396000.0,
+  "angularStepDeg": 0.0625,
+  "angularStencilExtentDeg": 0.125,
+  "requireFiveObservedCellsForSlope": true,
+  "beamSolarDeclinationsDeg": {
+    "northSummerLs90": 25.19,
+    "equinox": 0,
+    "southSummerLs270": -25.19
+  },
+  "beamNotes": "192 midpoints of hour angle; simple tangent plane above flat horizon, no atmosphere, terrain-cast shadow, inter-facet exchange or frost feedback. Ratio of daily facet to flat energy per horizontal area at each local latitude, not globally closed projected irradiance. Full-grid native elevation & p are only a labeled same-product control (include PDS interpolation when counts=0); nativeMeasuredElevation and slope exclude it.",
+  "sectors": [
+    {
+      "id": "b06-e000",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9703349294636903,
+        "n": 37261,
+        "mean": 1537.597732156659,
+        "p10p50p90": [
+          1192.0,
+          1510.0,
+          1969.0
+        ],
+        "spatialSD": 335.26627841712514
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9567371324727895,
+      "meanElevationUsingFullNativeGridM": 1537.6359933023864,
+      "nativeMinusQ16fullMapElevationM": 3.6325717192894444,
+      "nativeMinusQ16PressureFactor": -0.000200712431573713,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8872444756327829,
+        "n": 34072,
+        "mean": 1.3016117340067952,
+        "p10p50p90": [
+          0.23118403559085055,
+          0.8030498624831025,
+          2.9075843171680544
+        ],
+        "spatialSD": 1.5038718721452267
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0027520175494948,
+          "p10p50p90": [
+            0.7994406715719801,
+            0.9977133778562649,
+            1.1949354524340552
+          ],
+          "meanDifference192vs96": -0.0003800190968610284
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0001639592262688,
+          "p10p50p90": [
+            0.971746786607502,
+            0.9997661811144976,
+            1.028636903035463
+          ],
+          "meanDifference192vs96": 4.864438049723141e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0003962380799118,
+          "p10p50p90": [
+            0.9998508681711049,
+            1.0000932859928626,
+            1.0009850765686372
+          ],
+          "meanDifference192vs96": 1.5243624590155491e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e030",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9683661281878749,
+        "n": 37185,
+        "mean": 515.2727676117519,
+        "p10p50p90": [
+          -417.0,
+          627.0,
+          1231.0
+        ],
+        "spatialSD": 669.9505071240721
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.0582182643078453,
+      "meanElevationUsingFullNativeGridM": 516.1238879382372,
+      "nativeMinusQ16fullMapElevationM": 1.874281963956264,
+      "nativeMinusQ16PressureFactor": -9.056611394164804e-05,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8804830123816324,
+        "n": 33809,
+        "mean": 0.8635652420464843,
+        "p10p50p90": [
+          0.1918808085932585,
+          0.6024722079295458,
+          1.6365976927457146
+        ],
+        "spatialSD": 1.021818296649303
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0442320901189912,
+          "p10p50p90": [
+            0.9249016441892208,
+            1.0367029829386696,
+            1.1793580922955305
+          ],
+          "meanDifference192vs96": -0.00034385265778835716
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0065659389164783,
+          "p10p50p90": [
+            0.9900634551549584,
+            1.0052925955233039,
+            1.026607819317313
+          ],
+          "meanDifference192vs96": 3.9053009266210026e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0001044516193465,
+          "p10p50p90": [
+            0.9997841325589223,
+            0.9999820674008882,
+            1.0003541688324515
+          ],
+          "meanDifference192vs96": 7.550846008230749e-06
+        }
+      }
+    },
+    {
+      "id": "b06-e060",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9656447732394178,
+        "n": 37082,
+        "mean": -606.6867361159719,
+        "p10p50p90": [
+          -2077.0,
+          -551.0,
+          666.0
+        ],
+        "spatialSD": 1047.4196524903202
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.183855666917076,
+      "meanElevationUsingFullNativeGridM": -608.6917310643577,
+      "nativeMinusQ16fullMapElevationM": 4.748574073480427,
+      "nativeMinusQ16PressureFactor": -0.00017123761765103218,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8728769760602515,
+        "n": 33521,
+        "mean": 1.7393153744574525,
+        "p10p50p90": [
+          0.3530384462090989,
+          1.1230561923615674,
+          3.8389391197672253
+        ],
+        "spatialSD": 2.008715884143206
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.1011277513473057,
+          "p10p50p90": [
+            0.8499198359365652,
+            1.0905563938389744,
+            1.3285922864352637
+          ],
+          "meanDifference192vs96": -0.0005281534194894189
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0144055157295517,
+          "p10p50p90": [
+            0.9798020527236146,
+            1.0129514371199992,
+            1.049569115507473
+          ],
+          "meanDifference192vs96": 5.7011960631347947e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0005640912059952,
+          "p10p50p90": [
+            0.9997291530495631,
+            1.0000270492543673,
+            1.0013575964220112
+          ],
+          "meanDifference192vs96": -1.4671528554277558e-06
+        }
+      }
+    },
+    {
+      "id": "b06-e090",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9712039424997483,
+        "n": 37293,
+        "mean": 1493.6155371557581,
+        "p10p50p90": [
+          300.0,
+          1692.0,
+          2536.0
+        ],
+        "spatialSD": 901.6809572345177
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9640817486784722,
+      "meanElevationUsingFullNativeGridM": 1493.3369303082532,
+      "nativeMinusQ16fullMapElevationM": 4.991154504942415,
+      "nativeMinusQ16PressureFactor": -0.00010657056183538405,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8898594669243864,
+        "n": 34164,
+        "mean": 2.1284332809405844,
+        "p10p50p90": [
+          0.2506441352740975,
+          1.186264948209727,
+          5.4460196412961865
+        ],
+        "spatialSD": 2.474601266847766
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.052407926126814,
+          "p10p50p90": [
+            0.7120573538953244,
+            1.01181212841879,
+            1.4399593908474326
+          ],
+          "meanDifference192vs96": -0.00043658085496867116
+        },
+        "equinox": {
+          "meanLocalRatio": 1.005767605822019,
+          "p10p50p90": [
+            0.9579986375412698,
+            1.001777841495558,
+            1.0642762850313197
+          ],
+          "meanDifference192vs96": 5.313182889632451e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0009629373979796,
+          "p10p50p90": [
+            0.9998540281539258,
+            1.0001734122175634,
+            1.0024453218635614
+          ],
+          "meanDifference192vs96": 1.0687526141861525e-06
+        }
+      }
+    },
+    {
+      "id": "b06-e120",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9699536231846496,
+        "n": 37247,
+        "mean": 1126.3976282634312,
+        "p10p50p90": [
+          543.0,
+          1060.0,
+          1860.0
+        ],
+        "spatialSD": 552.0666113713305
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.996707894064636,
+      "meanElevationUsingFullNativeGridM": 1125.3298116387316,
+      "nativeMinusQ16fullMapElevationM": -1.7450593918354116,
+      "nativeMinusQ16PressureFactor": 0.00036336110792500875,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.886483430512016,
+        "n": 34040,
+        "mean": 1.3443009235799008,
+        "p10p50p90": [
+          0.218398169774677,
+          0.7710504240789776,
+          2.954703205408534
+        ],
+        "spatialSD": 1.8096573431543361
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.001332369806472,
+          "p10p50p90": [
+            0.8066750469118394,
+            1.0000000000000004,
+            1.1835218124852025
+          ],
+          "meanDifference192vs96": -0.00020290395917732518
+        },
+        "equinox": {
+          "meanLocalRatio": 0.9993747071277013,
+          "p10p50p90": [
+            0.9715697225459692,
+            1.0000073068797246,
+            1.0267945843574204
+          ],
+          "meanDifference192vs96": 4.818216956037347e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.000450907288716,
+          "p10p50p90": [
+            0.9998443453056706,
+            1.0000832535618633,
+            1.0008844951670701
+          ],
+          "meanDifference192vs96": 1.9744203426652618e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e150",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9711719500738919,
+        "n": 37294,
+        "mean": 1810.8910343208352,
+        "p10p50p90": [
+          1151.0,
+          1901.0,
+          2277.0
+        ],
+        "spatialSD": 441.78264593077523
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9321510253691211,
+      "meanElevationUsingFullNativeGridM": 1809.8774292090134,
+      "nativeMinusQ16fullMapElevationM": -1.4845606855394635,
+      "nativeMinusQ16PressureFactor": 0.0003138757065307418,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8915326203647477,
+        "n": 34236,
+        "mean": 1.2215426677603458,
+        "p10p50p90": [
+          0.19966787030084315,
+          0.6578498404284612,
+          2.753461236076234
+        ],
+        "spatialSD": 1.7429745707361872
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0088064036189877,
+          "p10p50p90": [
+            0.8390630216100418,
+            0.997815764028867,
+            1.1633653330829286
+          ],
+          "meanDifference192vs96": -0.0003482236480583101
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0008883963730038,
+          "p10p50p90": [
+            0.9777677486378504,
+            0.9997676863653476,
+            1.0233760059066475
+          ],
+          "meanDifference192vs96": 4.3876065596748504e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004377607206885,
+          "p10p50p90": [
+            0.999870908540569,
+            1.0000692121882528,
+            1.0009615025024252
+          ],
+          "meanDifference192vs96": 1.6493583455678973e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e180",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9693068219798322,
+        "n": 37222,
+        "mean": 1731.6858410392836,
+        "p10p50p90": [
+          950.0,
+          1855.0,
+          2426.0
+        ],
+        "spatialSD": 591.3709145980912
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9399004607540468,
+      "meanElevationUsingFullNativeGridM": 1732.0746228815215,
+      "nativeMinusQ16fullMapElevationM": 1.654260574135833,
+      "nativeMinusQ16PressureFactor": 5.8813060321183386e-05,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8841305056690956,
+        "n": 33951,
+        "mean": 1.5191216870003237,
+        "p10p50p90": [
+          0.20243730028262066,
+          0.7730406960169754,
+          3.8540584484407887
+        ],
+        "spatialSD": 2.054710256991475
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.021434519520069,
+          "p10p50p90": [
+            0.7943727044056615,
+            1.0059681220860277,
+            1.2333193663838884
+          ],
+          "meanDifference192vs96": -0.0003693049555748562
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0021513083635814,
+          "p10p50p90": [
+            0.9718090231652436,
+            1.0009086001953007,
+            1.0337389632282872
+          ],
+          "meanDifference192vs96": 4.701588373468013e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0006121245478123,
+          "p10p50p90": [
+            0.9998485926069919,
+            1.0000721968176625,
+            1.0015153883179457
+          ],
+          "meanDifference192vs96": 1.9422253016543323e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e210",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9708624992072433,
+        "n": 37281,
+        "mean": 1807.1067402286976,
+        "p10p50p90": [
+          1250.0,
+          1801.0,
+          2427.0
+        ],
+        "spatialSD": 480.04968848757153
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9325486745216357,
+      "meanElevationUsingFullNativeGridM": 1807.1135539296763,
+      "nativeMinusQ16fullMapElevationM": 3.428631034727232,
+      "nativeMinusQ16PressureFactor": -8.104548181708804e-05,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8856820656707249,
+        "n": 34008,
+        "mean": 1.455948144481802,
+        "p10p50p90": [
+          0.17646160631315158,
+          0.6867174104390809,
+          3.7529088780906386
+        ],
+        "spatialSD": 2.1118410283554265
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0102168193387004,
+          "p10p50p90": [
+            0.8022602494077653,
+            0.995833582743145,
+            1.207912865068093
+          ],
+          "meanDifference192vs96": -0.0002900073081280041
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0005629495374617,
+          "p10p50p90": [
+            0.9711853867506057,
+            0.9994101529207,
+            1.0299766794536005
+          ],
+          "meanDifference192vs96": 4.21411221576129e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0006017133957705,
+          "p10p50p90": [
+            0.9998591173161696,
+            1.0000848612696631,
+            1.0013563986845928
+          ],
+          "meanDifference192vs96": -7.263721278683022e-06
+        }
+      }
+    },
+    {
+      "id": "b06-e240",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9716894438072211,
+        "n": 37315,
+        "mean": 1680.4623447726074,
+        "p10p50p90": [
+          1117.0,
+          1649.0,
+          2365.0
+        ],
+        "spatialSD": 563.2245783837017
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9445431278865445,
+      "meanElevationUsingFullNativeGridM": 1679.7840147529228,
+      "nativeMinusQ16fullMapElevationM": -0.2554453071882108,
+      "nativeMinusQ16PressureFactor": 0.00024346471776803824,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8921440819687863,
+        "n": 34267,
+        "mean": 1.3768736913489905,
+        "p10p50p90": [
+          0.144281502212091,
+          0.6234757744474868,
+          3.36634816208598
+        ],
+        "spatialSD": 2.2122580461779564
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0060165373718741,
+          "p10p50p90": [
+            0.8117262618151819,
+            0.9911036553349764,
+            1.1923419636205086
+          ],
+          "meanDifference192vs96": -0.00026848561250036873
+        },
+        "equinox": {
+          "meanLocalRatio": 0.9993814700082283,
+          "p10p50p90": [
+            0.9729866958972884,
+            0.9987424795091284,
+            1.0264119051856493
+          ],
+          "meanDifference192vs96": 3.719860304907119e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0006038248312479,
+          "p10p50p90": [
+            0.9998037360934597,
+            1.0000772081299172,
+            1.0011272977526746
+          ],
+          "meanDifference192vs96": -2.1546955691675862e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e270",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9709380697552564,
+        "n": 37286,
+        "mean": 1182.9315297776718,
+        "p10p50p90": [
+          610.0,
+          988.0,
+          2125.0
+        ],
+        "spatialSD": 591.600595497508
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9911260205404653,
+      "meanElevationUsingFullNativeGridM": 1185.1840769882479,
+      "nativeMinusQ16fullMapElevationM": 0.34071539664796546,
+      "nativeMinusQ16PressureFactor": 0.00017676220284446043,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8901726561417375,
+        "n": 34191,
+        "mean": 1.2831250450548162,
+        "p10p50p90": [
+          0.17270271184297978,
+          0.66932582099874,
+          2.8107515048178033
+        ],
+        "spatialSD": 1.9090426553679691
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 0.9902645178707706,
+          "p10p50p90": [
+            0.7937555868045338,
+            0.9873146633751512,
+            1.1610312388821828
+          ],
+          "meanDifference192vs96": -0.00026834398817765504
+        },
+        "equinox": {
+          "meanLocalRatio": 0.9978547397548942,
+          "p10p50p90": [
+            0.9693519009764175,
+            0.9982782674096519,
+            1.0230627978305749
+          ],
+          "meanDifference192vs96": 4.12403055676247e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004946863809172,
+          "p10p50p90": [
+            0.9998544931213635,
+            1.0000921443979618,
+            1.0009711728937531
+          ],
+          "meanDifference192vs96": 2.404456194149418e-06
+        }
+      }
+    },
+    {
+      "id": "b06-e300",
+      "nativeMeasuredElevation": {
+        "coverage": 0.967287012433723,
+        "n": 37141,
+        "mean": 145.05125035595069,
+        "p10p50p90": [
+          -2255.0,
+          223.0,
+          1993.0
+        ],
+        "spatialSD": 1505.814947328703
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.1069139773392458,
+      "meanElevationUsingFullNativeGridM": 140.9882387634395,
+      "nativeMinusQ16fullMapElevationM": 20.360509293288104,
+      "nativeMinusQ16PressureFactor": -0.0007885529345605935,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8760539688473663,
+        "n": 33635,
+        "mean": 4.734330601163756,
+        "p10p50p90": [
+          0.39648773437705187,
+          3.1845143099397157,
+          11.57644002304273
+        ],
+        "spatialSD": 4.6761185095811735
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.1309734103982616,
+          "p10p50p90": [
+            0.31884007075586107,
+            1.011484098818718,
+            2.028184532046797
+          ],
+          "meanDifference192vs96": -0.0013841132715748383
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0140980993249984,
+          "p10p50p90": [
+            0.8874092467481366,
+            1.0021354444545052,
+            1.1553467587095618
+          ],
+          "meanDifference192vs96": 5.9818577916370685e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0041457869287966,
+          "p10p50p90": [
+            0.9999310142270428,
+            1.0010116280409898,
+            1.0110971143806537
+          ],
+          "meanDifference192vs96": 4.8758413521809985e-05
+        }
+      }
+    },
+    {
+      "id": "b06-e330",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9656283091867282,
+        "n": 37082,
+        "mean": 1172.850577019242,
+        "p10p50p90": [
+          -107.0,
+          1436.0,
+          1862.0
+        ],
+        "spatialSD": 737.9210286927257
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9932160071481213,
+      "meanElevationUsingFullNativeGridM": 1173.7198068650775,
+      "nativeMinusQ16fullMapElevationM": -0.32022893550788467,
+      "nativeMinusQ16PressureFactor": 0.0002824083459886939,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8742661221502677,
+        "n": 33579,
+        "mean": 1.7232442751366503,
+        "p10p50p90": [
+          0.267146603418513,
+          0.9995712818324912,
+          4.139895585430392
+        ],
+        "spatialSD": 2.0620860920288986
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0314943011734543,
+          "p10p50p90": [
+            0.7443994213094901,
+            1.017792689330049,
+            1.3081765241421521
+          ],
+          "meanDifference192vs96": -0.0005548446216336878
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0031195955851695,
+          "p10p50p90": [
+            0.9630924672828592,
+            1.0026353304057278,
+            1.0434130810866709
+          ],
+          "meanDifference192vs96": 5.218064662937394e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0005986991636058,
+          "p10p50p90": [
+            0.9997623070172021,
+            1.0000915485642554,
+            1.0015607111782991
+          ],
+          "meanDifference192vs96": 3.0056151687496424e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e000",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9690028531802936,
+        "n": 37210,
+        "mean": 1526.4020021801416,
+        "p10p50p90": [
+          1057.0,
+          1524.0,
+          2053.0
+        ],
+        "spatialSD": 436.36122494827475
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.8808376217440239,
+      "meanElevationUsingFullNativeGridM": 1526.5106549955983,
+      "nativeMinusQ16fullMapElevationM": 2.070461969896087,
+      "nativeMinusQ16PressureFactor": 8.83665706364889e-05,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8842749601712925,
+        "n": 33960,
+        "mean": 1.3798011758001434,
+        "p10p50p90": [
+          0.19020642970281737,
+          0.7209242025570691,
+          3.420136809410303
+        ],
+        "spatialSD": 1.823031897224717
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0020825046054858,
+          "p10p50p90": [
+            0.8817045229427986,
+            0.9995554328713376,
+            1.1136597463126257
+          ],
+          "meanDifference192vs96": 4.5790974332104994e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0003496614287932,
+          "p10p50p90": [
+            0.9757303347457965,
+            0.9999999999999994,
+            1.023685791753582
+          ],
+          "meanDifference192vs96": 4.0700285055539354e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0003681046609383,
+          "p10p50p90": [
+            0.999972563167826,
+            1.0000417227541176,
+            1.000656440730737
+          ],
+          "meanDifference192vs96": -2.0733976065612225e-05
+        }
+      }
+    },
+    {
+      "id": "b07-e030",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9671843266487077,
+        "n": 37138,
+        "mean": -1120.1073092821864,
+        "p10p50p90": [
+          -4082.0,
+          -852.0,
+          1075.0
+        ],
+        "spatialSD": 1947.0052916178
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.1595466182597256,
+      "meanElevationUsingFullNativeGridM": -1125.5375528479592,
+      "nativeMinusQ16fullMapElevationM": 3.6156373835842714,
+      "nativeMinusQ16PressureFactor": -0.0001259282256631522,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8787759108572448,
+        "n": 33743,
+        "mean": 1.22838662276149,
+        "p10p50p90": [
+          0.22394036657819003,
+          0.7664561285470965,
+          2.356630530200668
+        ],
+        "spatialSD": 1.6622839934291551
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0346872051829639,
+          "p10p50p90": [
+            0.9457788032819391,
+            1.026681696023252,
+            1.1330675396862198
+          ],
+          "meanDifference192vs96": 5.353553934162036e-06
+        },
+        "equinox": {
+          "meanLocalRatio": 1.00703892655186,
+          "p10p50p90": [
+            0.9887377418027288,
+            1.0055924268781558,
+            1.027045673891839
+          ],
+          "meanDifference192vs96": 4.202529749486317e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.000306569694121,
+          "p10p50p90": [
+            0.9999564758160681,
+            1.0000201672738538,
+            1.0004182031238371
+          ],
+          "meanDifference192vs96": 9.701814992713054e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e060",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9635705710431919,
+        "n": 37000,
+        "mean": -4297.131696781332,
+        "p10p50p90": [
+          -6105.0,
+          -4737.0,
+          -1564.0
+        ],
+        "spatialSD": 1726.1153306378003
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.5696577302358807,
+      "meanElevationUsingFullNativeGridM": -4294.977800757697,
+      "nativeMinusQ16fullMapElevationM": 6.80911045547964,
+      "nativeMinusQ16PressureFactor": -0.0003257576125579309,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8664670911360768,
+        "n": 33271,
+        "mean": 1.7623651041550685,
+        "p10p50p90": [
+          0.31587302483109986,
+          1.1095284404139465,
+          3.979326838786418
+        ],
+        "spatialSD": 2.0950811306525488
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.083965659059927,
+          "p10p50p90": [
+            0.9499167427837621,
+            1.0637847834492042,
+            1.235723552190437
+          ],
+          "meanDifference192vs96": 0.0003564488559719692
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0168855861405883,
+          "p10p50p90": [
+            0.9894169866632927,
+            1.013351883777009,
+            1.0472883263357116
+          ],
+          "meanDifference192vs96": 4.779041964275699e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0006181007716812,
+          "p10p50p90": [
+            0.9999539037640212,
+            1.0000529639820162,
+            1.001106066644153
+          ],
+          "meanDifference192vs96": 2.3100384061169876e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e090",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9690076973715228,
+        "n": 37209,
+        "mean": 962.6027205742039,
+        "p10p50p90": [
+          -797.0,
+          1139.0,
+          2182.0
+        ],
+        "spatialSD": 1068.2598680048434
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9345232417173692,
+      "meanElevationUsingFullNativeGridM": 964.2941916005886,
+      "nativeMinusQ16fullMapElevationM": 12.461847468107067,
+      "nativeMinusQ16PressureFactor": -0.0005671770211881366,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8847951821329259,
+        "n": 33975,
+        "mean": 2.5514003720809426,
+        "p10p50p90": [
+          0.3053712183844316,
+          1.616663445409925,
+          6.204599797903349
+        ],
+        "spatialSD": 2.656391276248025
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0236099255000073,
+          "p10p50p90": [
+            0.7532752898600175,
+            1.0066626779821506,
+            1.310090894043478
+          ],
+          "meanDifference192vs96": 1.9642654695228856e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0046241441564951,
+          "p10p50p90": [
+            0.9480157834717063,
+            1.0015120493865053,
+            1.0655157558630384
+          ],
+          "meanDifference192vs96": 5.3079634377173335e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0010170866372994,
+          "p10p50p90": [
+            0.9999799233359941,
+            1.0001682508020986,
+            1.0026166880633651
+          ],
+          "meanDifference192vs96": -1.2350557270890405e-05
+        }
+      }
+    },
+    {
+      "id": "b07-e120",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9684445454338008,
+        "n": 37188,
+        "mean": 1078.403711695731,
+        "p10p50p90": [
+          489.0,
+          1007.0,
+          1745.0
+        ],
+        "spatialSD": 506.0654349091945
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9204122574013028,
+      "meanElevationUsingFullNativeGridM": 1076.9540486517026,
+      "nativeMinusQ16fullMapElevationM": 4.063135099213696,
+      "nativeMinusQ16PressureFactor": -2.9309975072444594e-05,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8797647693328778,
+        "n": 33782,
+        "mean": 1.667666960783811,
+        "p10p50p90": [
+          0.23749089200848691,
+          0.985988701033412,
+          3.8631527958686815
+        ],
+        "spatialSD": 1.9548249750518658
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0072317087132339,
+          "p10p50p90": [
+            0.8388550411758221,
+            0.9969850399131349,
+            1.188023402144263
+          ],
+          "meanDifference192vs96": 9.68631844315837e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0011053366896625,
+          "p10p50p90": [
+            0.9659396629963238,
+            0.9993876613743035,
+            1.0384053906462531
+          ],
+          "meanDifference192vs96": 4.504080849243586e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004935677164404,
+          "p10p50p90": [
+            0.9999794976444196,
+            1.0000800217229495,
+            1.000989925733674
+          ],
+          "meanDifference192vs96": -8.453832255339577e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e150",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9682280750897996,
+        "n": 37181,
+        "mean": 1535.0720574784277,
+        "p10p50p90": [
+          935.0,
+          1495.0,
+          2163.0
+        ],
+        "spatialSD": 468.19898007692456
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.880123596430858,
+      "meanElevationUsingFullNativeGridM": 1536.1999329370074,
+      "nativeMinusQ16fullMapElevationM": 0.1448587110708104,
+      "nativeMinusQ16PressureFactor": 0.00022696271537359092,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8833281958545556,
+        "n": 33922,
+        "mean": 1.2975283288947561,
+        "p10p50p90": [
+          0.2107594166165216,
+          0.711468297170731,
+          3.042918418553575
+        ],
+        "spatialSD": 1.7511766667531976
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0090438512282944,
+          "p10p50p90": [
+            0.9089727009307633,
+            1.0037520460852476,
+            1.115075557698127
+          ],
+          "meanDifference192vs96": -8.438114717179701e-06
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0016808817170804,
+          "p10p50p90": [
+            0.9809446646854468,
+            1.0008141392546954,
+            1.023926105270977
+          ],
+          "meanDifference192vs96": 4.107292488897407e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0003384821442316,
+          "p10p50p90": [
+            0.99996642523171,
+            1.0000351587548493,
+            1.000566473382755
+          ],
+          "meanDifference192vs96": -1.1485202571215325e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e180",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9681757798106955,
+        "n": 37181,
+        "mean": 1403.9612471316045,
+        "p10p50p90": [
+          856.0,
+          1446.0,
+          1966.0
+        ],
+        "spatialSD": 474.68704327575085
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.8915365873411232,
+      "meanElevationUsingFullNativeGridM": 1403.905780317513,
+      "nativeMinusQ16fullMapElevationM": 4.546917210197989,
+      "nativeMinusQ16PressureFactor": -0.00010835577976386901,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8814511801790581,
+        "n": 33855,
+        "mean": 1.4610273921516936,
+        "p10p50p90": [
+          0.19706312198738166,
+          0.7659223233661643,
+          3.5610530470557022
+        ],
+        "spatialSD": 1.9401581669415322
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0093338996737138,
+          "p10p50p90": [
+            0.8838134183408239,
+            1.004751219149226,
+            1.132349349110925
+          ],
+          "meanDifference192vs96": -5.0100995985236096e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0016896663014352,
+          "p10p50p90": [
+            0.9758954516022171,
+            1.0010128741868836,
+            1.0275270138845556
+          ],
+          "meanDifference192vs96": 4.215787458194953e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004189383299105,
+          "p10p50p90": [
+            0.999970154833861,
+            1.000041188813648,
+            1.0007782568993022
+          ],
+          "meanDifference192vs96": 3.671603166832682e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e210",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9674283366685084,
+        "n": 37150,
+        "mean": 1889.5101883757775,
+        "p10p50p90": [
+          1478.0,
+          1818.0,
+          2567.0
+        ],
+        "spatialSD": 524.8622491729024
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.8505097092824747,
+      "meanElevationUsingFullNativeGridM": 1891.4568011963374,
+      "nativeMinusQ16fullMapElevationM": -1.666239817201813,
+      "nativeMinusQ16PressureFactor": 0.000409603645146972,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8768025381400011,
+        "n": 33672,
+        "mean": 1.4337829449834265,
+        "p10p50p90": [
+          0.16809764030121935,
+          0.6930701246442285,
+          3.6931554249763745
+        ],
+        "spatialSD": 1.9770679014480244
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 0.9969398581913901,
+          "p10p50p90": [
+            0.8680563632107411,
+            0.9950757467623018,
+            1.1208080455922091
+          ],
+          "meanDifference192vs96": 6.31217789768268e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 0.9989029293982872,
+          "p10p50p90": [
+            0.9719043881248869,
+            0.9989965852901744,
+            1.0249222303326344
+          ],
+          "meanDifference192vs96": 3.771567049226654e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004274963883817,
+          "p10p50p90": [
+            0.9999775006790979,
+            1.0000462365466334,
+            1.0008013361023294
+          ],
+          "meanDifference192vs96": 2.0132831237251736e-05
+        }
+      }
+    },
+    {
+      "id": "b07-e240",
+      "nativeMeasuredElevation": {
+        "coverage": 0.96804346648271,
+        "n": 37173,
+        "mean": 2044.761584669499,
+        "p10p50p90": [
+          1442.0,
+          2001.0,
+          2917.0
+        ],
+        "spatialSD": 618.7075883044345
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.8384520607015115,
+      "meanElevationUsingFullNativeGridM": 2043.896238697158,
+      "nativeMinusQ16fullMapElevationM": -4.0780122057244625,
+      "nativeMinusQ16PressureFactor": 0.0005868570851214061,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8785702662108709,
+        "n": 33738,
+        "mean": 1.2412864871197264,
+        "p10p50p90": [
+          0.12089811499122115,
+          0.5207358418849741,
+          3.1898502896276315
+        ],
+        "spatialSD": 2.0001538510291343
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 0.9968080527074794,
+          "p10p50p90": [
+            0.8975205989726405,
+            0.9918423117917567,
+            1.0858021288776982
+          ],
+          "meanDifference192vs96": 1.5385310586313317e-05
+        },
+        "equinox": {
+          "meanLocalRatio": 0.998974701455502,
+          "p10p50p90": [
+            0.9782488423757307,
+            0.9983163985845385,
+            1.0174477847100531
+          ],
+          "meanDifference192vs96": 3.0418131366949375e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0004130716242077,
+          "p10p50p90": [
+            0.9999821083028687,
+            1.0000326307387306,
+            1.0006041757567397
+          ],
+          "meanDifference192vs96": 4.617172777443557e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e270",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9701348253450388,
+        "n": 37252,
+        "mean": 1324.5544893299561,
+        "p10p50p90": [
+          145.0,
+          1444.0,
+          2333.0
+        ],
+        "spatialSD": 843.9614710774227
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.9004835120199919,
+      "meanElevationUsingFullNativeGridM": 1325.046410545561,
+      "nativeMinusQ16fullMapElevationM": 2.537524414950667,
+      "nativeMinusQ16PressureFactor": 0.00018590667340423472,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8861296384625318,
+        "n": 34026,
+        "mean": 2.016711006947098,
+        "p10p50p90": [
+          0.27586494897906444,
+          1.1543413109546001,
+          4.891694698770694
+        ],
+        "spatialSD": 2.4307751805807265
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0046762722069447,
+          "p10p50p90": [
+            0.8195739262180902,
+            0.9951253917539673,
+            1.1947764882256122
+          ],
+          "meanDifference192vs96": 9.82018896600323e-06
+        },
+        "equinox": {
+          "meanLocalRatio": 1.000346620863431,
+          "p10p50p90": [
+            0.9616790711528607,
+            0.9990230328943651,
+            1.0404306130311072
+          ],
+          "meanDifference192vs96": 5.1581518599963516e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0007295184467921,
+          "p10p50p90": [
+            0.9999858498110131,
+            1.000109374088856,
+            1.0014071229330475
+          ],
+          "meanDifference192vs96": 1.8656845680586898e-05
+        }
+      }
+    },
+    {
+      "id": "b07-e300",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9636597516289475,
+        "n": 37003,
+        "mean": -1845.6593989382798,
+        "p10p50p90": [
+          -2942.0,
+          -2528.0,
+          65.0
+        ],
+        "spatialSD": 1330.0573503024723
+      },
+      "normalizedPressureUsingFullNativeGrid": 1.23116251346794,
+      "meanElevationUsingFullNativeGridM": -1850.5387678440834,
+      "nativeMinusQ16fullMapElevationM": 13.651333556932514,
+      "nativeMinusQ16PressureFactor": -0.0005562862936250301,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8665165383488557,
+        "n": 33271,
+        "mean": 2.7652893355640047,
+        "p10p50p90": [
+          0.2521936653833624,
+          1.181767788961064,
+          8.005309262979726
+        ],
+        "spatialSD": 3.7029441014844138
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0429636046725872,
+          "p10p50p90": [
+            0.8101962568578968,
+            1.0049149947098293,
+            1.3184167720802287
+          ],
+          "meanDifference192vs96": 0.00027965946106633943
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0078167737068917,
+          "p10p50p90": [
+            0.9601081930887344,
+            1.00111081458644,
+            1.068203045306712
+          ],
+          "meanDifference192vs96": 5.004378293849143e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0016918119449032,
+          "p10p50p90": [
+            0.9999791560598806,
+            1.0001090164219144,
+            1.003890052086754
+          ],
+          "meanDifference192vs96": -2.4705445076378396e-06
+        }
+      }
+    },
+    {
+      "id": "b07-e330",
+      "nativeMeasuredElevation": {
+        "coverage": 0.9661216534482754,
+        "n": 37099,
+        "mean": 848.3488256192231,
+        "p10p50p90": [
+          148.0,
+          834.0,
+          1693.0
+        ],
+        "spatialSD": 768.3258250110256
+      },
+      "normalizedPressureUsingFullNativeGrid": 0.942754551397798,
+      "meanElevationUsingFullNativeGridM": 847.3858462726909,
+      "nativeMinusQ16fullMapElevationM": 1.4520727051167341,
+      "nativeMinusQ16PressureFactor": 0.00021511821818653853,
+      "directFivePixelSlopeDeg": {
+        "coverage": 0.8773550406919178,
+        "n": 33693,
+        "mean": 1.6371390767632534,
+        "p10p50p90": [
+          0.18734457605766433,
+          0.8255604532201456,
+          4.2509241417235275
+        ],
+        "spatialSD": 2.191231316154329
+      },
+      "beamGeometryByDeclination": {
+        "northSummerLs90": {
+          "meanLocalRatio": 1.0123308344693507,
+          "p10p50p90": [
+            0.86045550174507,
+            1.002533015986941,
+            1.1708220473868778
+          ],
+          "meanDifference192vs96": 0.00026005392409644834
+        },
+        "equinox": {
+          "meanLocalRatio": 1.0020706085429192,
+          "p10p50p90": [
+            0.9708369038696656,
+            1.0005503466624401,
+            1.0357244705628845
+          ],
+          "meanDifference192vs96": 4.2474782067314365e-05
+        },
+        "southSummerLs270": {
+          "meanLocalRatio": 1.0005641134949896,
+          "p10p50p90": [
+            0.9999744049886536,
+            1.0000522050248475,
+            1.0011024960040165
+          ],
+          "meanDifference192vs96": -1.947643486266415e-06
+        }
+      }
+    }
+  ]
+}

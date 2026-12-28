@@ -1,0 +1,2102 @@
+{
+  "schema": "q17-bare-sector-forcing-v1",
+  "referenceCommit": "89031eaaf1c5effceced02040c4daa9eef529b58",
+  "longitudeConvention": "east-positive [0,360), half-open, planetocentric; row 0 north; PDS/encoded MOLA west edge -180E, OMEGA west edge 0E",
+  "fields": {
+    "pFactorRelative": "multiply existing Q15 zonal pressure; altitude sensitivity H=10300m not observed local pressure",
+    "bareAlbedo": "coverage-qualified OMEGA A45-like surface bolometric figure mean, remaining area unknown; different albedo for any frost",
+    "tesNumericLambert": "independent PDS TES Lambert numeric product; coverage means finite raster pixels, source interpolation/clear fraction unknown",
+    "thermalInertia": "surface apparent nightside TES TI J m^-2 K^-1 s^-0.5 only on noninterpolated support; not a subsurface measurement",
+    "commonDayMinusNight": "day minus night apparent TI on intersection, not a layer property or error sigma"
+  },
+  "sectors": [
+    {
+      "id": "b06-e000",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 15,
+      "lonEast": [
+        0,
+        30
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1534.003421583097,
+      "zP10P50P90M": [
+        1250.0,
+        1500.0,
+        1875.0
+      ],
+      "pFactorRelative": 0.9569378449043632,
+      "pFactorRelativeP10P50P90": [
+        0.9253684342187427,
+        0.9596798434784093,
+        0.9832580290666606
+      ],
+      "bareAlbedo": 0.14099476933046545,
+      "bareAlbedoCoverage": 0.9965837437066034,
+      "omegaFigureAreaFraction": 0.9965837437066034,
+      "omegaSpatialSD": 0.018538010387361407,
+      "omegaConditionalRange": [
+        0.10069829460556114,
+        0.1815476107219707
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14043870121731175,
+        "p10p50p90": [
+          0.12321563065052032,
+          0.14156855642795563,
+          0.1548234522342682
+        ],
+        "spatialSD": 0.01232913369002112
+      },
+      "thermalInertia": 296.15641552655626,
+      "thermalInertiaCoverage": 0.7924612218610048,
+      "thermalInertiaP10P50P90": [
+        247.0,
+        295.0,
+        340.0
+      ],
+      "night": {
+        "coverage": 0.7924612218610048,
+        "n": 47430,
+        "mean": 296.15641552655626,
+        "p10p50p90": [
+          247.0,
+          295.0,
+          340.0
+        ],
+        "spatialSD": 45.69063243756432
+      },
+      "day": {
+        "coverage": 0.8455823081703993,
+        "n": 50717,
+        "mean": 281.8202769779472,
+        "p10p50p90": [
+          227.0,
+          272.0,
+          339.0
+        ],
+        "spatialSD": 71.79450504897919
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6705864937393874,
+        "n": 40120,
+        "mean": -14.96526432578093,
+        "p10p50p90": [
+          -88.0,
+          -21.0,
+          62.0
+        ],
+        "spatialSD": 81.3518076565763
+      }
+    },
+    {
+      "id": "b06-e030",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 45,
+      "lonEast": [
+        30,
+        60
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 514.2496059742809,
+      "zP10P50P90M": [
+        -375.0,
+        625.0,
+        1250.0
+      ],
+      "pFactorRelative": 1.058308830421787,
+      "pFactorRelativeP10P50P90": [
+        0.9832580290666606,
+        1.0447691059834858,
+        1.1512902712507562
+      ],
+      "bareAlbedo": 0.2047501046268633,
+      "bareAlbedoCoverage": 0.9895898786467745,
+      "omegaFigureAreaFraction": 0.9895898786467745,
+      "omegaSpatialSD": 0.02439956296305509,
+      "omegaConditionalRange": [
+        0.1476043245934487,
+        0.26155337929339684
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.18204224223618343,
+        "p10p50p90": [
+          0.16094107925891876,
+          0.18541166186332703,
+          0.19968615472316742
+        ],
+        "spatialSD": 0.015341990522394558
+      },
+      "thermalInertia": 232.4492626351846,
+      "thermalInertiaCoverage": 0.7795392957724003,
+      "thermalInertiaP10P50P90": [
+        171.0,
+        232.0,
+        292.0
+      ],
+      "night": {
+        "coverage": 0.7795392957724003,
+        "n": 46654,
+        "mean": 232.4492626351846,
+        "p10p50p90": [
+          171.0,
+          232.0,
+          292.0
+        ],
+        "spatialSD": 48.338265876920836
+      },
+      "day": {
+        "coverage": 0.8537511420345875,
+        "n": 51184,
+        "mean": 247.78737920966148,
+        "p10p50p90": [
+          173.0,
+          245.0,
+          324.0
+        ],
+        "spatialSD": 66.08535576992054
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6662706300963855,
+        "n": 39840,
+        "mean": 15.222468059786818,
+        "p10p50p90": [
+          -45.0,
+          10.0,
+          81.0
+        ],
+        "spatialSD": 59.13899077930162
+      }
+    },
+    {
+      "id": "b06-e060",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 75,
+      "lonEast": [
+        60,
+        90
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": -613.4403051378381,
+      "zP10P50P90M": [
+        -2000.0,
+        -625.0,
+        625.0
+      ],
+      "pFactorRelative": 1.1840269045347271,
+      "pFactorRelativeP10P50P90": [
+        1.0447691059834858,
+        1.1795760958056505,
+        1.3480381034211508
+      ],
+      "bareAlbedo": 0.19874726474671617,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.01825404801695118,
+      "omegaConditionalRange": [
+        0.14406044856003714,
+        0.2534340809333952
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.18006076229321036,
+        "p10p50p90": [
+          0.16501951217651367,
+          0.17827440798282623,
+          0.1986665427684784
+        ],
+        "spatialSD": 0.012613125944510096
+      },
+      "thermalInertia": 187.6194966886006,
+      "thermalInertiaCoverage": 0.7727293362180889,
+      "thermalInertiaP10P50P90": [
+        142.0,
+        183.0,
+        237.0
+      ],
+      "night": {
+        "coverage": 0.7727293362180889,
+        "n": 46211,
+        "mean": 187.6194966886006,
+        "p10p50p90": [
+          142.0,
+          183.0,
+          237.0
+        ],
+        "spatialSD": 43.42868119511317
+      },
+      "day": {
+        "coverage": 0.8366463127906307,
+        "n": 50177,
+        "mean": 207.66054007412777,
+        "p10p50p90": [
+          145.0,
+          201.0,
+          281.0
+        ],
+        "spatialSD": 56.97714509917473
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6470770674749425,
+        "n": 38677,
+        "mean": 20.18309457148027,
+        "p10p50p90": [
+          -55.0,
+          17.0,
+          101.0
+        ],
+        "spatialSD": 66.35310050906422
+      }
+    },
+    {
+      "id": "b06-e090",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 105,
+      "lonEast": [
+        90,
+        120
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1488.3457758033107,
+      "zP10P50P90M": [
+        250.0,
+        1750.0,
+        2500.0
+      ],
+      "pFactorRelative": 0.9641883192403076,
+      "pFactorRelativeP10P50P90": [
+        0.8708871056575869,
+        0.9366670545807516,
+        1.0835077305698326
+      ],
+      "bareAlbedo": 0.19135472531833017,
+      "bareAlbedoCoverage": 0.9903758927134433,
+      "omegaFigureAreaFraction": 0.9903758927134433,
+      "omegaSpatialSD": 0.021327711546451616,
+      "omegaConditionalRange": [
+        0.13800743316516087,
+        0.24419340664791273
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.17720374158266436,
+        "p10p50p90": [
+          0.16298030316829681,
+          0.1772547960281372,
+          0.1915293037891388
+        ],
+        "spatialSD": 0.012359421641992729
+      },
+      "thermalInertia": 182.45170460744282,
+      "thermalInertiaCoverage": 0.7773121615350099,
+      "thermalInertiaP10P50P90": [
+        142.0,
+        177.0,
+        228.0
+      ],
+      "night": {
+        "coverage": 0.7773121615350099,
+        "n": 46513,
+        "mean": 182.45170460744282,
+        "p10p50p90": [
+          142.0,
+          177.0,
+          228.0
+        ],
+        "spatialSD": 41.18714364595731
+      },
+      "day": {
+        "coverage": 0.8455790135827529,
+        "n": 50708,
+        "mean": 219.07730033509264,
+        "p10p50p90": [
+          157.0,
+          218.0,
+          285.0
+        ],
+        "spatialSD": 55.13128346938766
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6575900727634537,
+        "n": 39327,
+        "mean": 37.438965268359844,
+        "p10p50p90": [
+          -27.0,
+          38.0,
+          103.0
+        ],
+        "spatialSD": 59.266222579723674
+      }
+    },
+    {
+      "id": "b06-e120",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 135,
+      "lonEast": [
+        120,
+        150
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1127.074871030567,
+      "zP10P50P90M": [
+        625.0,
+        1125.0,
+        1875.0
+      ],
+      "pFactorRelative": 0.996344532956711,
+      "pFactorRelativeP10P50P90": [
+        0.9253684342187427,
+        0.9952634733605333,
+        1.0447691059834858
+      ],
+      "bareAlbedo": 0.14992247995278812,
+      "bareAlbedoCoverage": 0.998897989595403,
+      "omegaFigureAreaFraction": 0.998897989595403,
+      "omegaSpatialSD": 0.021175447435661184,
+      "omegaConditionalRange": [
+        0.10738763909578854,
+        0.19266534372501531
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14700108349404867,
+        "p10p50p90": [
+          0.1293332725763321,
+          0.14564698934555054,
+          0.1660391241312027
+        ],
+        "spatialSD": 0.013654005592365615
+      },
+      "thermalInertia": 207.87937967969373,
+      "thermalInertiaCoverage": 0.7800316836690409,
+      "thermalInertiaP10P50P90": [
+        172.0,
+        206.0,
+        243.0
+      ],
+      "night": {
+        "coverage": 0.7800316836690409,
+        "n": 46683,
+        "mean": 207.87937967969373,
+        "p10p50p90": [
+          172.0,
+          206.0,
+          243.0
+        ],
+        "spatialSD": 31.548115014840782
+      },
+      "day": {
+        "coverage": 0.8286541387345708,
+        "n": 49696,
+        "mean": 207.44941057253126,
+        "p10p50p90": [
+          161.0,
+          204.0,
+          258.0
+        ],
+        "spatialSD": 44.99594101764531
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6459877039714794,
+        "n": 38642,
+        "mean": -0.7235233359819244,
+        "p10p50p90": [
+          -58.0,
+          -2.0,
+          59.0
+        ],
+        "spatialSD": 52.29961706305161
+      }
+    },
+    {
+      "id": "b06-e150",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 165,
+      "lonEast": [
+        150,
+        180
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1811.3619898945528,
+      "zP10P50P90M": [
+        1250.0,
+        1875.0,
+        2250.0
+      ],
+      "pFactorRelative": 0.9318371496625903,
+      "pFactorRelativeP10P50P90": [
+        0.8922837599096793,
+        0.9253684342187427,
+        0.9832580290666606
+      ],
+      "bareAlbedo": 0.15728542301733175,
+      "bareAlbedoCoverage": 0.9848243372769588,
+      "omegaFigureAreaFraction": 0.9848243372769588,
+      "omegaSpatialSD": 0.02683330009042738,
+      "omegaConditionalRange": [
+        0.1124849111678303,
+        0.2016067787716647
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14422218828493388,
+        "p10p50p90": [
+          0.13137248158454895,
+          0.14360776543617249,
+          0.15686266124248505
+        ],
+        "spatialSD": 0.010493131155527177
+      },
+      "thermalInertia": 222.09286541923387,
+      "thermalInertiaCoverage": 0.7835283315296061,
+      "thermalInertiaP10P50P90": [
+        184.0,
+        220.0,
+        260.0
+      ],
+      "night": {
+        "coverage": 0.7835283315296061,
+        "n": 46899,
+        "mean": 222.09286541923387,
+        "p10p50p90": [
+          184.0,
+          220.0,
+          260.0
+        ],
+        "spatialSD": 33.60061005314046
+      },
+      "day": {
+        "coverage": 0.8449105882624014,
+        "n": 50666,
+        "mean": 217.22949667349582,
+        "p10p50p90": [
+          170.0,
+          212.0,
+          270.0
+        ],
+        "spatialSD": 48.01798496974362
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6620666928948943,
+        "n": 39606,
+        "mean": -4.538648510243986,
+        "p10p50p90": [
+          -60.0,
+          -7.0,
+          54.0
+        ],
+        "spatialSD": 52.51962226108916
+      }
+    },
+    {
+      "id": "b06-e180",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 195,
+      "lonEast": [
+        180,
+        210
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1730.4203623073856,
+      "zP10P50P90M": [
+        1000.0,
+        1875.0,
+        2375.0
+      ],
+      "pFactorRelative": 0.9398416476937256,
+      "pFactorRelativeP10P50P90": [
+        0.8815205165468413,
+        0.9253684342187427,
+        1.00741550246575
+      ],
+      "bareAlbedo": 0.15300241722519725,
+      "bareAlbedoCoverage": 0.9848516964880941,
+      "omegaFigureAreaFraction": 0.9848516964880941,
+      "omegaSpatialSD": 0.02302305966532298,
+      "omegaConditionalRange": [
+        0.10969372349338595,
+        0.19625302153149657
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1440311656624349,
+        "p10p50p90": [
+          0.13239209353923798,
+          0.14360776543617249,
+          0.15584304928779602
+        ],
+        "spatialSD": 0.009690429442690763
+      },
+      "thermalInertia": 253.98566057288411,
+      "thermalInertiaCoverage": 0.7889260523583533,
+      "thermalInertiaP10P50P90": [
+        208.0,
+        254.0,
+        296.0
+      ],
+      "night": {
+        "coverage": 0.7889260523583533,
+        "n": 47212,
+        "mean": 253.98566057288411,
+        "p10p50p90": [
+          208.0,
+          254.0,
+          296.0
+        ],
+        "spatialSD": 37.90197611004597
+      },
+      "day": {
+        "coverage": 0.8298674022854424,
+        "n": 49772,
+        "mean": 247.71348520070885,
+        "p10p50p90": [
+          192.0,
+          243.0,
+          306.0
+        ],
+        "spatialSD": 52.94140066524143
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.655423382320029,
+        "n": 39211,
+        "mean": -6.789262767674584,
+        "p10p50p90": [
+          -70.0,
+          -11.0,
+          60.0
+        ],
+        "spatialSD": 59.68172494846246
+      }
+    },
+    {
+      "id": "b06-e210",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 225,
+      "lonEast": [
+        210,
+        240
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1803.684922894949,
+      "zP10P50P90M": [
+        1250.0,
+        1750.0,
+        2375.0
+      ],
+      "pFactorRelative": 0.9326297200034528,
+      "pFactorRelativeP10P50P90": [
+        0.8815205165468413,
+        0.9366670545807516,
+        0.9832580290666606
+      ],
+      "bareAlbedo": 0.14308659035124308,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.020465712169721186,
+      "omegaConditionalRange": [
+        0.10231494276343231,
+        0.18401363312881575
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.142926385329314,
+        "p10p50p90": [
+          0.1293332725763321,
+          0.14360776543617249,
+          0.15584304928779602
+        ],
+        "spatialSD": 0.01088694430080592
+      },
+      "thermalInertia": 254.74754157700067,
+      "thermalInertiaCoverage": 0.8018696218106536,
+      "thermalInertiaP10P50P90": [
+        211.0,
+        255.0,
+        296.0
+      ],
+      "night": {
+        "coverage": 0.8018696218106536,
+        "n": 47997,
+        "mean": 254.74754157700067,
+        "p10p50p90": [
+          211.0,
+          255.0,
+          296.0
+        ],
+        "spatialSD": 37.15172272097869
+      },
+      "day": {
+        "coverage": 0.843897695133316,
+        "n": 50610,
+        "mean": 247.0554908432848,
+        "p10p50p90": [
+          195.0,
+          241.0,
+          303.0
+        ],
+        "spatialSD": 50.61545135634624
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6796261414838198,
+        "n": 40660,
+        "mean": -7.591849629125902,
+        "p10p50p90": [
+          -72.0,
+          -11.0,
+          60.0
+        ],
+        "spatialSD": 59.4595449964149
+      }
+    },
+    {
+      "id": "b06-e240",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 255,
+      "lonEast": [
+        240,
+        270
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1680.039460060111,
+      "zP10P50P90M": [
+        1125.0,
+        1625.0,
+        2375.0
+      ],
+      "pFactorRelative": 0.9442996631687764,
+      "pFactorRelativeP10P50P90": [
+        0.8815205165468413,
+        0.9481036295318346,
+        0.9952634733605333
+      ],
+      "bareAlbedo": 0.14604378819006658,
+      "bareAlbedoCoverage": 0.9955090939868698,
+      "omegaFigureAreaFraction": 0.9955090939868698,
+      "omegaSpatialSD": 0.02416388118435174,
+      "omegaConditionalRange": [
+        0.10453284114254993,
+        0.187899718411095
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1451379580000344,
+        "p10p50p90": [
+          0.1293332725763321,
+          0.14666658639907837,
+          0.15788227319717407
+        ],
+        "spatialSD": 0.011356356491932314
+      },
+      "thermalInertia": 258.888285199129,
+      "thermalInertiaCoverage": 0.7945845373819668,
+      "thermalInertiaP10P50P90": [
+        212.0,
+        259.0,
+        303.0
+      ],
+      "night": {
+        "coverage": 0.7945845373819668,
+        "n": 47551,
+        "mean": 258.888285199129,
+        "p10p50p90": [
+          212.0,
+          259.0,
+          303.0
+        ],
+        "spatialSD": 42.445024640863274
+      },
+      "day": {
+        "coverage": 0.8487427473914838,
+        "n": 50905,
+        "mean": 247.82314933841064,
+        "p10p50p90": [
+          197.0,
+          243.0,
+          298.0
+        ],
+        "spatialSD": 56.02102139883556
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6737300514009941,
+        "n": 40302,
+        "mean": -11.006842115796598,
+        "p10p50p90": [
+          -76.0,
+          -14.0,
+          56.0
+        ],
+        "spatialSD": 69.11013507081759
+      }
+    },
+    {
+      "id": "b06-e270",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 285,
+      "lonEast": [
+        270,
+        300
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1184.8433615916,
+      "zP10P50P90M": [
+        625.0,
+        1000.0,
+        2125.0
+      ],
+      "pFactorRelative": 0.9909492583376208,
+      "pFactorRelativeP10P50P90": [
+        0.903178420982614,
+        1.00741550246575,
+        1.0447691059834858
+      ],
+      "bareAlbedo": 0.16135229090361441,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.015703883030785744,
+      "omegaConditionalRange": [
+        0.1160142181777108,
+        0.20669036362951804
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.15761878313722197,
+        "p10p50p90": [
+          0.14666658639907837,
+          0.15686266124248505,
+          0.1701175421476364
+        ],
+        "spatialSD": 0.009439934735697287
+      },
+      "thermalInertia": 242.34713018512457,
+      "thermalInertiaCoverage": 0.7929192354004817,
+      "thermalInertiaP10P50P90": [
+        191.0,
+        241.0,
+        293.0
+      ],
+      "night": {
+        "coverage": 0.7929192354004817,
+        "n": 47449,
+        "mean": 242.34713018512457,
+        "p10p50p90": [
+          191.0,
+          241.0,
+          293.0
+        ],
+        "spatialSD": 43.652938637941
+      },
+      "day": {
+        "coverage": 0.8601206687120662,
+        "n": 51579,
+        "mean": 252.25277646388972,
+        "p10p50p90": [
+          183.0,
+          243.0,
+          321.0
+        ],
+        "spatialSD": 71.3464731108213
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6810476069539564,
+        "n": 40729,
+        "mean": 10.8118382421417,
+        "p10p50p90": [
+          -61.0,
+          4.0,
+          85.0
+        ],
+        "spatialSD": 75.72482380316102
+      }
+    },
+    {
+      "id": "b06-e300",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 315,
+      "lonEast": [
+        300,
+        330
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 120.62772947015141,
+      "zP10P50P90M": [
+        -2125.0,
+        250.0,
+        1875.0
+      ],
+      "pFactorRelative": 1.1077025302738064,
+      "pFactorRelativeP10P50P90": [
+        0.9253684342187427,
+        1.0835077305698326,
+        1.3644974618786683
+      ],
+      "bareAlbedo": 0.18457037855987637,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.016146412151781347,
+      "omegaConditionalRange": [
+        0.13342778391990728,
+        0.23571297319984547
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1646092407228371,
+        "p10p50p90": [
+          0.1476861983537674,
+          0.16501951217651367,
+          0.1803136169910431
+        ],
+        "spatialSD": 0.013525902007216437
+      },
+      "thermalInertia": 299.016451381041,
+      "thermalInertiaCoverage": 0.7749898060162306,
+      "thermalInertiaP10P50P90": [
+        191.0,
+        275.0,
+        427.0
+      ],
+      "night": {
+        "coverage": 0.7749898060162306,
+        "n": 46354,
+        "mean": 299.016451381041,
+        "p10p50p90": [
+          191.0,
+          275.0,
+          427.0
+        ],
+        "spatialSD": 117.12611464822835
+      },
+      "day": {
+        "coverage": 0.8449418132772557,
+        "n": 50679,
+        "mean": 298.08819547588405,
+        "p10p50p90": [
+          176.0,
+          269.0,
+          422.0
+        ],
+        "spatialSD": 190.4455839417794
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.6562118498352185,
+        "n": 39237,
+        "mean": 1.7539161478564356,
+        "p10p50p90": [
+          -152.0,
+          -6.0,
+          135.0
+        ],
+        "spatialSD": 210.76560420205377
+      }
+    },
+    {
+      "id": "b06-e330",
+      "bandIndex": 6,
+      "latDeg": -57.5,
+      "lonEastDeg": 345,
+      "lonEast": [
+        330,
+        360
+      ],
+      "lat": [
+        -60,
+        -55
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.0019530566456436166,
+      "zMeanM": 1174.0400358005854,
+      "zP10P50P90M": [
+        0.0,
+        1500.0,
+        1750.0
+      ],
+      "pFactorRelative": 0.9929335988021326,
+      "pFactorRelativeP10P50P90": [
+        0.9366670545807516,
+        0.9596798434784093,
+        1.1101282191955848
+      ],
+      "bareAlbedo": 0.15681311662761876,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.016681687110833333,
+      "omegaConditionalRange": [
+        0.11260983747071407,
+        0.2012070206419361
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1487439975792858,
+        "p10p50p90": [
+          0.13239209353923798,
+          0.14972540736198425,
+          0.16298030316829681
+        ],
+        "spatialSD": 0.012388904548253567
+      },
+      "thermalInertia": 267.8003254328153,
+      "thermalInertiaCoverage": 0.77552623595451,
+      "thermalInertiaP10P50P90": [
+        205.0,
+        268.0,
+        320.0
+      ],
+      "night": {
+        "coverage": 0.77552623595451,
+        "n": 46405,
+        "mean": 267.8003254328153,
+        "p10p50p90": [
+          205.0,
+          268.0,
+          320.0
+        ],
+        "spatialSD": 52.22134487405611
+      },
+      "day": {
+        "coverage": 0.8443165797725463,
+        "n": 50638,
+        "mean": 279.17740437114537,
+        "p10p50p90": [
+          208.0,
+          262.0,
+          344.0
+        ],
+        "spatialSD": 147.45954350802535
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.65404662289925,
+        "n": 39120,
+        "mean": 10.776000361641742,
+        "p10p50p90": [
+          -75.0,
+          -3.0,
+          91.0
+        ],
+        "spatialSD": 150.6515301342157
+      }
+    },
+    {
+      "id": "b07-e000",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 15,
+      "lonEast": [
+        0,
+        30
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1524.4401930257022,
+      "zP10P50P90M": [
+        1125.0,
+        1500.0,
+        2000.0
+      ],
+      "pFactorRelative": 0.8807492551733874,
+      "pFactorRelativeP10P50P90": [
+        0.8403803538270241,
+        0.8821819090670975,
+        0.914892020417535
+      ],
+      "bareAlbedo": 0.14652107789173996,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.01625978631815197,
+      "omegaConditionalRange": [
+        0.10489080841880496,
+        0.18815134736467495
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14862899004332353,
+        "p10p50p90": [
+          0.13647052645683289,
+          0.14972540736198425,
+          0.16094107925891876
+        ],
+        "spatialSD": 0.010487757807896842
+      },
+      "thermalInertia": 284.4685123611498,
+      "thermalInertiaCoverage": 0.8603487236998026,
+      "thermalInertiaP10P50P90": [
+        239.0,
+        283.0,
+        327.0
+      ],
+      "night": {
+        "coverage": 0.8603487236998026,
+        "n": 51608,
+        "mean": 284.4685123611498,
+        "p10p50p90": [
+          239.0,
+          283.0,
+          327.0
+        ],
+        "spatialSD": 41.21321021646505
+      },
+      "day": {
+        "coverage": 0.8775404197959668,
+        "n": 52673,
+        "mean": 261.86595443163003,
+        "p10p50p90": [
+          209.0,
+          256.0,
+          324.0
+        ],
+        "spatialSD": 50.009331387652225
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7528078113187031,
+        "n": 45177,
+        "mean": -22.879092426672415,
+        "p10p50p90": [
+          -85.0,
+          -27.0,
+          48.0
+        ],
+        "spatialSD": 60.01322083601136
+      }
+    },
+    {
+      "id": "b07-e030",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 45,
+      "lonEast": [
+        30,
+        60
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": -1129.1531902315435,
+      "zP10P50P90M": [
+        -4125.0,
+        -875.0,
+        1125.0
+      ],
+      "pFactorRelative": 1.1596725464853888,
+      "pFactorRelativeP10P50P90": [
+        0.914892020417535,
+        1.1109611328792928,
+        1.5231179347325554
+      ],
+      "bareAlbedo": 0.20010512233382036,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.025998091625408327,
+      "omegaConditionalRange": [
+        0.14507884175036526,
+        0.25513140291727543
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.18282435514698497,
+        "p10p50p90": [
+          0.1589018702507019,
+          0.18541166186332703,
+          0.20172536373138428
+        ],
+        "spatialSD": 0.016270530219193568
+      },
+      "thermalInertia": 261.4526342859029,
+      "thermalInertiaCoverage": 0.8642914748336213,
+      "thermalInertiaP10P50P90": [
+        207.0,
+        255.0,
+        315.0
+      ],
+      "night": {
+        "coverage": 0.8642914748336213,
+        "n": 51822,
+        "mean": 261.4526342859029,
+        "p10p50p90": [
+          207.0,
+          255.0,
+          315.0
+        ],
+        "spatialSD": 54.23866033981095
+      },
+      "day": {
+        "coverage": 0.8749413241426216,
+        "n": 52533,
+        "mean": 254.58777161288114,
+        "p10p50p90": [
+          170.0,
+          254.0,
+          334.0
+        ],
+        "spatialSD": 73.93768785706719
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7527736734891948,
+        "n": 45171,
+        "mean": -6.417440024186189,
+        "p10p50p90": [
+          -87.0,
+          -6.0,
+          74.0
+        ],
+        "spatialSD": 74.91657987970963
+      }
+    },
+    {
+      "id": "b07-e060",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 75,
+      "lonEast": [
+        60,
+        90
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": -4301.786911213177,
+      "zP10P50P90M": [
+        -6125.0,
+        -4750.0,
+        -1500.0
+      ],
+      "pFactorRelative": 1.5699834878484387,
+      "pFactorRelativeP10P50P90": [
+        1.180461115260325,
+        1.618401798852803,
+        1.8495350145331935
+      ],
+      "bareAlbedo": 0.2057376188764868,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.024079749249664543,
+      "omegaConditionalRange": [
+        0.1493032141573651,
+        0.26217202359560854
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.18214292569802543,
+        "p10p50p90": [
+          0.16399990022182465,
+          0.18133322894573212,
+          0.20070576667785645
+        ],
+        "spatialSD": 0.014028165541695902
+      },
+      "thermalInertia": 230.0675555286805,
+      "thermalInertiaCoverage": 0.8819910851351481,
+      "thermalInertiaP10P50P90": [
+        169.0,
+        222.0,
+        293.0
+      ],
+      "night": {
+        "coverage": 0.8819910851351481,
+        "n": 52879,
+        "mean": 230.0675555286805,
+        "p10p50p90": [
+          169.0,
+          222.0,
+          293.0
+        ],
+        "spatialSD": 63.057350727696225
+      },
+      "day": {
+        "coverage": 0.8519171551463482,
+        "n": 51172,
+        "mean": 164.64948776165315,
+        "p10p50p90": [
+          89.0,
+          157.0,
+          250.0
+        ],
+        "spatialSD": 69.07142221016232
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7499331490854695,
+        "n": 45017,
+        "mean": -65.23943384936379,
+        "p10p50p90": [
+          -159.0,
+          -67.0,
+          38.0
+        ],
+        "spatialSD": 90.5128739904843
+      }
+    },
+    {
+      "id": "b07-e090",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 105,
+      "lonEast": [
+        90,
+        120
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 951.8323441324816,
+      "zP10P50P90M": [
+        -750.0,
+        1125.0,
+        2000.0
+      ],
+      "pFactorRelative": 0.9350904187385574,
+      "pFactorRelativeP10P50P90": [
+        0.8403803538270241,
+        0.914892020417535,
+        1.0975600764249598
+      ],
+      "bareAlbedo": 0.20639907984877595,
+      "bareAlbedoCoverage": 0.9754914850914448,
+      "omegaFigureAreaFraction": 0.9754914850914448,
+      "omegaSpatialSD": 0.02452008806893963,
+      "omegaConditionalRange": [
+        0.14845846846836605,
+        0.26344094273673796
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.19225565289263347,
+        "p10p50p90": [
+          0.17419597506523132,
+          0.19254890084266663,
+          0.2098822295665741
+        ],
+        "spatialSD": 0.014037595511013988
+      },
+      "thermalInertia": 178.80347737131473,
+      "thermalInertiaCoverage": 0.8523529011639404,
+      "thermalInertiaP10P50P90": [
+        141.0,
+        172.0,
+        220.0
+      ],
+      "night": {
+        "coverage": 0.8523529011639404,
+        "n": 51114,
+        "mean": 178.80347737131473,
+        "p10p50p90": [
+          141.0,
+          172.0,
+          220.0
+        ],
+        "spatialSD": 41.602665534606004
+      },
+      "day": {
+        "coverage": 0.8640891564078577,
+        "n": 51866,
+        "mean": 191.00601686245417,
+        "p10p50p90": [
+          130.0,
+          187.0,
+          253.0
+        ],
+        "spatialSD": 53.1413406954379
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7338200104100565,
+        "n": 44024,
+        "mean": 12.816719134576239,
+        "p10p50p90": [
+          -52.0,
+          13.0,
+          77.0
+        ],
+        "spatialSD": 61.04974061603089
+      }
+    },
+    {
+      "id": "b07-e120",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 135,
+      "lonEast": [
+        120,
+        150
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1072.8909135524889,
+      "zP10P50P90M": [
+        500.0,
+        1000.0,
+        1750.0
+      ],
+      "pFactorRelative": 0.9204415673763753,
+      "pFactorRelativeP10P50P90": [
+        0.861027493685078,
+        0.9260627252186516,
+        0.972126227283775
+      ],
+      "bareAlbedo": 0.16044183660609113,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.019215613507166895,
+      "omegaConditionalRange": [
+        0.11533137745456834,
+        0.2055522957576139
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.15518467130671576,
+        "p10p50p90": [
+          0.13749012351036072,
+          0.15584304928779602,
+          0.1731763631105423
+        ],
+        "spatialSD": 0.01381972276020928
+      },
+      "thermalInertia": 206.99169717826734,
+      "thermalInertiaCoverage": 0.8625143335064855,
+      "thermalInertiaP10P50P90": [
+        170.0,
+        205.0,
+        245.0
+      ],
+      "night": {
+        "coverage": 0.8625143335064855,
+        "n": 51724,
+        "mean": 206.99169717826734,
+        "p10p50p90": [
+          170.0,
+          205.0,
+          245.0
+        ],
+        "spatialSD": 32.34946403565923
+      },
+      "day": {
+        "coverage": 0.8608295116255389,
+        "n": 51680,
+        "mean": 196.9058576111479,
+        "p10p50p90": [
+          146.0,
+          193.0,
+          250.0
+        ],
+        "spatialSD": 47.01811729491547
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7401900551918849,
+        "n": 44418,
+        "mean": -9.507243401201327,
+        "p10p50p90": [
+          -66.0,
+          -11.0,
+          48.0
+        ],
+        "spatialSD": 51.317959217319476
+      }
+    },
+    {
+      "id": "b07-e150",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 165,
+      "lonEast": [
+        150,
+        180
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1536.0550742259366,
+      "zP10P50P90M": [
+        1000.0,
+        1500.0,
+        2125.0
+      ],
+      "pFactorRelative": 0.8798966337154844,
+      "pFactorRelativeP10P50P90": [
+        0.8302431994015039,
+        0.8821819090670975,
+        0.9260627252186516
+      ],
+      "bareAlbedo": 0.17922474723016238,
+      "bareAlbedoCoverage": 0.9859813084112149,
+      "omegaFigureAreaFraction": 0.9859813084112149,
+      "omegaSpatialSD": 0.017843173146554984,
+      "omegaConditionalRange": [
+        0.1294185604226218,
+        0.22903093403770297
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.15904216567082555,
+        "p10p50p90": [
+          0.1446273773908615,
+          0.15992148220539093,
+          0.17215676605701447
+        ],
+        "spatialSD": 0.010882397221731746
+      },
+      "thermalInertia": 238.64707938356477,
+      "thermalInertiaCoverage": 0.8598932856136622,
+      "thermalInertiaP10P50P90": [
+        202.0,
+        237.0,
+        276.0
+      ],
+      "night": {
+        "coverage": 0.8598932856136622,
+        "n": 51575,
+        "mean": 238.64707938356477,
+        "p10p50p90": [
+          202.0,
+          237.0,
+          276.0
+        ],
+        "spatialSD": 31.213505814277966
+      },
+      "day": {
+        "coverage": 0.8635633270948958,
+        "n": 51843,
+        "mean": 238.67125067420338,
+        "p10p50p90": [
+          179.0,
+          232.0,
+          306.0
+        ],
+        "spatialSD": 55.16691971841797
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7395611976750638,
+        "n": 44383,
+        "mean": 0.4367733590422045,
+        "p10p50p90": [
+          -62.0,
+          -5.0,
+          71.0
+        ],
+        "spatialSD": 57.96308773469835
+      }
+    },
+    {
+      "id": "b07-e180",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 195,
+      "lonEast": [
+        180,
+        210
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1399.358863107315,
+      "zP10P50P90M": [
+        875.0,
+        1375.0,
+        1875.0
+      ],
+      "pFactorRelative": 0.891644943120887,
+      "pFactorRelativeP10P50P90": [
+        0.8506412815034675,
+        0.8929532279409648,
+        0.9373698227775678
+      ],
+      "bareAlbedo": 0.16982916289237698,
+      "bareAlbedoCoverage": 0.9579084508784134,
+      "omegaFigureAreaFraction": 0.9579084508784134,
+      "omegaSpatialSD": 0.03287991305373368,
+      "omegaConditionalRange": [
+        0.11961037267292798,
+        0.2183820088455936
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1509714866649496,
+        "p10p50p90": [
+          0.13647052645683289,
+          0.15074501931667328,
+          0.16705872118473053
+        ],
+        "spatialSD": 0.012122742411876766
+      },
+      "thermalInertia": 269.8002133660898,
+      "thermalInertiaCoverage": 0.8673169709023019,
+      "thermalInertiaP10P50P90": [
+        227.0,
+        269.0,
+        311.0
+      ],
+      "night": {
+        "coverage": 0.8673169709023019,
+        "n": 52017,
+        "mean": 269.8002133660898,
+        "p10p50p90": [
+          227.0,
+          269.0,
+          311.0
+        ],
+        "spatialSD": 36.76975798292351
+      },
+      "day": {
+        "coverage": 0.8633248460993204,
+        "n": 51824,
+        "mean": 254.4253216171028,
+        "p10p50p90": [
+          192.0,
+          249.0,
+          322.0
+        ],
+        "spatialSD": 62.09571951485786
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7468824258400727,
+        "n": 44820,
+        "mean": -15.021599625902955,
+        "p10p50p90": [
+          -84.0,
+          -20.0,
+          58.0
+        ],
+        "spatialSD": 67.88094028995111
+      }
+    },
+    {
+      "id": "b07-e210",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 225,
+      "lonEast": [
+        210,
+        240
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1893.1230410135393,
+      "zP10P50P90M": [
+        1500.0,
+        1750.0,
+        2500.0
+      ],
+      "pFactorRelative": 0.8501001056373277,
+      "pFactorRelativeP10P50P90": [
+        0.800559535215677,
+        0.861027493685078,
+        0.8821819090670975
+      ],
+      "bareAlbedo": 0.1523069203925524,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.020866142491355183,
+      "omegaConditionalRange": [
+        0.10923019029441429,
+        0.1953836504906905
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14304448460065983,
+        "p10p50p90": [
+          0.12831366062164307,
+          0.1446273773908615,
+          0.1548234522342682
+        ],
+        "spatialSD": 0.009998395029731731
+      },
+      "thermalInertia": 267.51105899336966,
+      "thermalInertiaCoverage": 0.8687389591553188,
+      "thermalInertiaP10P50P90": [
+        227.0,
+        268.0,
+        304.0
+      ],
+      "night": {
+        "coverage": 0.8687389591553188,
+        "n": 52101,
+        "mean": 267.51105899336966,
+        "p10p50p90": [
+          227.0,
+          268.0,
+          304.0
+        ],
+        "spatialSD": 35.112605763027084
+      },
+      "day": {
+        "coverage": 0.8720926364517645,
+        "n": 52356,
+        "mean": 249.84302955526456,
+        "p10p50p90": [
+          193.0,
+          244.0,
+          311.0
+        ],
+        "spatialSD": 58.765873214581895
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.754274662489447,
+        "n": 45266,
+        "mean": -16.72248217721794,
+        "p10p50p90": [
+          -79.0,
+          -22.0,
+          52.0
+        ],
+        "spatialSD": 65.21146947165332
+      }
+    },
+    {
+      "id": "b07-e240",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 255,
+      "lonEast": [
+        240,
+        270
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 2047.9742509028824,
+      "zP10P50P90M": [
+        1500.0,
+        2000.0,
+        2875.0
+      ],
+      "pFactorRelative": 0.83786520361639,
+      "pFactorRelativeP10P50P90": [
+        0.7719371503274491,
+        0.8403803538270241,
+        0.8821819090670975
+      ],
+      "bareAlbedo": 0.14056324643204643,
+      "bareAlbedoCoverage": 0.9658857573612751,
+      "omegaFigureAreaFraction": 0.9658857573612751,
+      "omegaSpatialSD": 0.03060956344388502,
+      "omegaConditionalRange": [
+        0.09848693617889384,
+        0.18123227008997844
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14051199816237886,
+        "p10p50p90": [
+          0.1262744516134262,
+          0.14258816838264465,
+          0.1517646312713623
+        ],
+        "spatialSD": 0.009889149777213913
+      },
+      "thermalInertia": 267.69332235934485,
+      "thermalInertiaCoverage": 0.8698551725201858,
+      "thermalInertiaP10P50P90": [
+        225.0,
+        267.0,
+        309.0
+      ],
+      "night": {
+        "coverage": 0.8698551725201858,
+        "n": 52169,
+        "mean": 267.69332235934485,
+        "p10p50p90": [
+          225.0,
+          267.0,
+          309.0
+        ],
+        "spatialSD": 37.54033629122301
+      },
+      "day": {
+        "coverage": 0.8792002244319163,
+        "n": 52769,
+        "mean": 244.7934090060708,
+        "p10p50p90": [
+          192.0,
+          239.0,
+          304.0
+        ],
+        "spatialSD": 51.15201284974206
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7631779684676182,
+        "n": 45788,
+        "mean": -22.72365912510544,
+        "p10p50p90": [
+          -88.0,
+          -25.0,
+          45.0
+        ],
+        "spatialSD": 59.76769223881218
+      }
+    },
+    {
+      "id": "b07-e270",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 285,
+      "lonEast": [
+        270,
+        300
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 1322.5088861306103,
+      "zP10P50P90M": [
+        125.0,
+        1500.0,
+        2250.0
+      ],
+      "pFactorRelative": 0.9002976053465876,
+      "pFactorRelativeP10P50P90": [
+        0.8202283252022871,
+        0.8821819090670975,
+        1.008171352233979
+      ],
+      "bareAlbedo": 0.15119545707138987,
+      "bareAlbedoCoverage": 0.9979366410326259,
+      "omegaFigureAreaFraction": 0.9979366410326259,
+      "omegaSpatialSD": 0.019647233793316454,
+      "omegaConditionalRange": [
+        0.1083965928035424,
+        0.19440206777538657
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.14660942901583704,
+        "p10p50p90": [
+          0.13239209353923798,
+          0.14666658639907837,
+          0.16094107925891876
+        ],
+        "spatialSD": 0.011328766503995297
+      },
+      "thermalInertia": 279.5101804450134,
+      "thermalInertiaCoverage": 0.8665314702115549,
+      "thermalInertiaP10P50P90": [
+        230.0,
+        274.0,
+        331.0
+      ],
+      "night": {
+        "coverage": 0.8665314702115549,
+        "n": 51972,
+        "mean": 279.5101804450134,
+        "p10p50p90": [
+          230.0,
+          274.0,
+          331.0
+        ],
+        "spatialSD": 50.675993798390785
+      },
+      "day": {
+        "coverage": 0.8793350976802229,
+        "n": 52800,
+        "mean": 267.1562299969943,
+        "p10p50p90": [
+          194.0,
+          251.0,
+          339.0
+        ],
+        "spatialSD": 149.29488634277726
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7600710452888961,
+        "n": 45627,
+        "mean": -13.020440277944225,
+        "p10p50p90": [
+          -95.0,
+          -22.0,
+          63.0
+        ],
+        "spatialSD": 145.68521417990198
+      }
+    },
+    {
+      "id": "b07-e300",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 315,
+      "lonEast": [
+        300,
+        330
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": -1864.190101401016,
+      "zP10P50P90M": [
+        -3000.0,
+        -2500.0,
+        0.0
+      ],
+      "pFactorRelative": 1.231718799761565,
+      "pFactorRelativeP10P50P90": [
+        1.0204809847517144,
+        1.3008169841600503,
+        1.36552122524918
+      ],
+      "bareAlbedo": 0.18017317250201467,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.017743101052488438,
+      "omegaConditionalRange": [
+        0.130129879376511,
+        0.23021646562751835
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1624843110793189,
+        "p10p50p90": [
+          0.14972540736198425,
+          0.16298030316829681,
+          0.17419597506523132
+        ],
+        "spatialSD": 0.010463848480630433
+      },
+      "thermalInertia": 342.78350822026135,
+      "thermalInertiaCoverage": 0.8691026088215223,
+      "thermalInertiaP10P50P90": [
+        250.0,
+        334.0,
+        436.0
+      ],
+      "night": {
+        "coverage": 0.8691026088215223,
+        "n": 52130,
+        "mean": 342.78350822026135,
+        "p10p50p90": [
+          250.0,
+          334.0,
+          436.0
+        ],
+        "spatialSD": 89.94283632101688
+      },
+      "day": {
+        "coverage": 0.8685226625258992,
+        "n": 52149,
+        "mean": 318.41192634117573,
+        "p10p50p90": [
+          195.0,
+          291.0,
+          437.0
+        ],
+        "spatialSD": 184.4036123790051
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7529580819619137,
+        "n": 45198,
+        "mean": -25.153674501880996,
+        "p10p50p90": [
+          -152.0,
+          -45.0,
+          101.0
+        ],
+        "spatialSD": 189.6062608832728
+      }
+    },
+    {
+      "id": "b07-e330",
+      "bandIndex": 7,
+      "latDeg": -52.5,
+      "lonEastDeg": 345,
+      "lonEast": [
+        330,
+        360
+      ],
+      "lat": [
+        -55,
+        -50
+      ],
+      "bandWeight": 0.08333333333333333,
+      "globalAreaFraction": 0.002212816715417241,
+      "zMeanM": 845.9337735675741,
+      "zP10P50P90M": [
+        250.0,
+        875.0,
+        1625.0
+      ],
+      "pFactorRelative": 0.9425394331796114,
+      "pFactorRelativeP10P50P90": [
+        0.8715405200783038,
+        0.9373698227775678,
+        0.9960102056312051
+      ],
+      "bareAlbedo": 0.16875240815869852,
+      "bareAlbedoCoverage": 1.0,
+      "omegaFigureAreaFraction": 1.0,
+      "omegaSpatialSD": 0.013448941213502012,
+      "omegaConditionalRange": [
+        0.12156430611902388,
+        0.21594051019837315
+      ],
+      "tesNumericLambert": {
+        "coverage": 1.0,
+        "n": 9600,
+        "mean": 0.1587599972034393,
+        "p10p50p90": [
+          0.15074501931667328,
+          0.15788227319717407,
+          0.16909794509410858
+        ],
+        "spatialSD": 0.008300820639495665
+      },
+      "thermalInertia": 270.5963084649002,
+      "thermalInertiaCoverage": 0.8563298818060743,
+      "thermalInertiaP10P50P90": [
+        219.0,
+        267.0,
+        321.0
+      ],
+      "night": {
+        "coverage": 0.8563298818060743,
+        "n": 51365,
+        "mean": 270.5963084649002,
+        "p10p50p90": [
+          219.0,
+          267.0,
+          321.0
+        ],
+        "spatialSD": 47.31502601906111
+      },
+      "day": {
+        "coverage": 0.8644734509885713,
+        "n": 51904,
+        "mean": 271.58192506169047,
+        "p10p50p90": [
+          204.0,
+          260.0,
+          343.0
+        ],
+        "spatialSD": 102.31723921264556
+      },
+      "commonDayMinusNight": {
+        "coverage": 0.7379793169296671,
+        "n": 44302,
+        "mean": 1.0580073531912517,
+        "p10p50p90": [
+          -77.0,
+          -7.0,
+          83.0
+        ],
+        "spatialSD": 107.12051692324671
+      }
+    }
+  ]
+}

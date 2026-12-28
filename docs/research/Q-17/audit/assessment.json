@@ -1,0 +1,1865 @@
+{
+  "fullCasesInputRawSHA": "d7435bc23139c97ca30ac5c9878c3c89390c0a5d9a2ed6807885a26c5853c3ee",
+  "boundaryRawSHA": "d954ab3032bb974683d0cd8e92a1c204f9971f448ae93cfc45ef76056d748998",
+  "planetTime": "days of research replay, not archive ages",
+  "conservation": {
+    "I0": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 5.13048901140678e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 4.992723452446057e-7,
+      "minGaseousStockGlobalKgM2": 135.7624085,
+      "maxAbsPressureDepartureFromPrescribedMbar": 4.993186033530606e-7,
+      "passedRoundedOutputConsistency": true
+    },
+    "C0": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 5.097996469416444e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 4.997435398834682e-7,
+      "minGaseousStockGlobalKgM2": 134.8331186,
+      "maxAbsPressureDepartureFromPrescribedMbar": 0.04058915342860381,
+      "passedRoundedOutputConsistency": true
+    },
+    "C1": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 5.008778813930803e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 4.99916919416421e-7,
+      "minGaseousStockGlobalKgM2": 134.7030935,
+      "maxAbsPressureDepartureFromPrescribedMbar": 0.04543840538860344,
+      "passedRoundedOutputConsistency": true
+    },
+    "C2": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 4.9989210992862354e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 4.982459520519456e-7,
+      "minGaseousStockGlobalKgM2": 140.0631239,
+      "maxAbsPressureDepartureFromPrescribedMbar": 0.17156593194139713,
+      "passedRoundedOutputConsistency": true
+    },
+    "C3": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 5.030619831813965e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 5.001966458806351e-7,
+      "minGaseousStockGlobalKgM2": 139.9071171,
+      "maxAbsPressureDepartureFromPrescribedMbar": 0.1659759525113964,
+      "passedRoundedOutputConsistency": true
+    },
+    "Cmean": {
+      "fixedWholeStockGlobalKgM2": 196.02221622312356,
+      "maxAbsEndDayResidualGlobalKgM2": 4.9989210992862354e-8,
+      "maxAbsProjectedPressureDifferenceUsingQ15RoundedCSVMbar": 5.001585057229363e-7,
+      "minGaseousStockGlobalKgM2": 139.9713787,
+      "maxAbsPressureDepartureFromPrescribedMbar": 0.17207985120139657,
+      "passedRoundedOutputConsistency": true
+    }
+  },
+  "verification": {
+    "Q15SourceSHA": "3487edbb3cb79a45beabb4d70c19ca62adefeb16d7a908dde56989ea361b17a0",
+    "modelEndUse": "Instantaneous 86400-s/model-day end, not 15 LT optical detection. 20-day window nearest nominal phase, rounded Ls from original Q15; exact Odyssey acquisition dates/footprint not convolved. All pressure and global moments candidate outputs are conditional replacements within fixed Q15 exterior. C30 longitude-blind within each belt.",
+    "metrics": {
+      "Q15": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 289.473322980679,
+          "ls": 140.614686,
+          "day": 247
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 288.78363742896875,
+          "ls": 140.614686,
+          "day": 247
+        },
+        "distanceToBroadObservedPeakInterval": 97.26363742896874,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 287.85355560527915,
+            "model20Day": 286.86466293881944,
+            "mean20AbsoluteError": 122.86466293881944,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 286.9600710285647,
+            "model20Day": 286.59184566630967,
+            "mean20AbsoluteError": 115.59184566630967,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 8.639893627239436,
+            "mean20days": 8.620910115968687
+          },
+          "annualPeak": {
+            "value": 8.661319400725267,
+            "ls": 156.415639,
+            "day": 278
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.265086,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.023188995293182954,
+            "correlation": 0.9938214141737196,
+            "modelRelativeRange": 0.2637516885453707,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": false
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.160546684522318,
+            "B": 2.1330831115108158,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.428355856864559,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.849770534577715
+          },
+          {
+            "harmonic": 2,
+            "A": 0.18413576815690205,
+            "B": 0.216310102914633,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.28407048726974704,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 16.318746754965673
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true
+      },
+      "I0": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 289.4733227931499,
+          "ls": 140.614686,
+          "day": 247
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 288.7836373978717,
+          "ls": 140.614686,
+          "day": 247
+        },
+        "distanceToBroadObservedPeakInterval": 97.26363739787169,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 287.8535556833386,
+            "model20Day": 286.86466295022814,
+            "mean20AbsoluteError": 122.86466295022814,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 286.9600709098584,
+            "model20Day": 286.59184563412725,
+            "mean20AbsoluteError": 115.59184563412725,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 8.639893629449597,
+            "mean20days": 8.620910115507405
+          },
+          "annualPeak": {
+            "value": 8.661319400566917,
+            "ls": 156.415639,
+            "day": 278
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.265085999947743,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 9.273231071915689e-10,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.023188995292159724,
+            "correlation": 0.9938214141682505,
+            "modelRelativeRange": 0.263751688631398,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": false
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1605466845189665,
+            "B": 2.1330831115079585,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.4283558568604477,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.8497705346148905
+          },
+          {
+            "harmonic": 2,
+            "A": 0.18413576815520835,
+            "B": 0.21631010292647962,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.2840704872776699,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 16.318746756774658
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 0,
+          "areaWeightedMeanOfSectorMaximaKgM2": 292.4291238393363,
+          "peakOfAreaMeanKgM2": 289.4733227931499
+        }
+      },
+      "C0": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 307.15018057124496,
+          "ls": 141.61018,
+          "day": 249
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 306.4509466032879,
+          "ls": 141.112041,
+          "day": 248
+        },
+        "distanceToBroadObservedPeakInterval": 114.93094660328788,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 305.99125610658155,
+            "model20Day": 305.0288014498365,
+            "mean20AbsoluteError": 141.02880144983652,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 303.93468234406146,
+            "model20Day": 303.59411802670473,
+            "mean20AbsoluteError": 132.59411802670473,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 8.78236651494885,
+            "mean20days": 8.763565917118422
+          },
+          "annualPeak": {
+            "value": 8.801086895444715,
+            "ls": 156.939139,
+            "day": 279
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.230609342681466,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0.04058902615411597,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.02510828068652965,
+            "correlation": 0.9945173930708786,
+            "modelRelativeRange": 0.2688558029579191,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": false
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1638086605032938,
+            "B": 2.1378372034519435,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.4340908994377544,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.835805141297328
+          },
+          {
+            "harmonic": 2,
+            "A": 0.18562388521719442,
+            "B": 0.2148780260203828,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.28395209601188454,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 15.902788360709451
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 0,
+          "areaWeightedMeanOfSectorMaximaKgM2": 310.0611271351685,
+          "peakOfAreaMeanKgM2": 307.15018057124496
+        }
+      },
+      "C1": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 309.7486112813442,
+          "ls": 141.61018,
+          "day": 249
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 309.0491229046564,
+          "ls": 141.112041,
+          "day": 248
+        },
+        "distanceToBroadObservedPeakInterval": 117.52912290465636,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 308.591684323501,
+            "model20Day": 307.62884801904,
+            "mean20AbsoluteError": 143.62884801904,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 306.52935915384694,
+            "model20Day": 306.1887203668925,
+            "mean20AbsoluteError": 135.18872036689248,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 8.801172588900714,
+            "mean20days": 8.782372455426167
+          },
+          "annualPeak": {
+            "value": 8.819882259531386,
+            "ls": 156.939139,
+            "day": 279
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.225785413359778,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0.04543827572354164,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.025250059448969738,
+            "correlation": 0.994714771859221,
+            "modelRelativeRange": 0.26905323854304475,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": false
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1646034668419423,
+            "B": 2.138285298150767,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.434864524212381,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.824420098224891
+          },
+          {
+            "harmonic": 2,
+            "A": 0.18561809658348405,
+            "B": 0.2148485628300263,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.28392601629544867,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 15.899785592119656
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 5.231585199999998,
+          "areaWeightedMeanOfSectorMaximaKgM2": 312.7615560283656,
+          "peakOfAreaMeanKgM2": 309.7486112813442
+        }
+      },
+      "C2": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 207.29361689930784,
+          "ls": 138.139527,
+          "day": 242
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 206.6720784991948,
+          "ls": 137.646788,
+          "day": 241
+        },
+        "distanceToBroadObservedPeakInterval": 15.1520784991948,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 203.2141294225721,
+            "model20Day": 202.1284261880649,
+            "mean20AbsoluteError": 38.12842618806491,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 206.68792490749217,
+            "model20Day": 206.21859359967098,
+            "mean20AbsoluteError": 35.21859359967098,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 7.985732315769251,
+            "mean20days": 7.965990687514115
+          },
+          "annualPeak": {
+            "value": 8.018547067922537,
+            "ls": 155.371322,
+            "day": 276
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.424642563099177,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0.17156567132738143,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.016389069633528108,
+            "correlation": 0.9885997725194738,
+            "modelRelativeRange": 0.23935492133270353,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": true
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1442604788251503,
+            "B": 2.113547193526357,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.403417105428082,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.968237768785912
+          },
+          {
+            "harmonic": 2,
+            "A": 0.17979682288344445,
+            "B": 0.2241173285984186,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.2873246848028763,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 17.986985802968547
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 136.0717594,
+          "areaWeightedMeanOfSectorMaximaKgM2": 210.85379069788218,
+          "peakOfAreaMeanKgM2": 207.29361689930784
+        }
+      },
+      "C3": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 210.38527382114435,
+          "ls": 138.139527,
+          "day": 242
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 209.7627957392836,
+          "ls": 137.646788,
+          "day": 241
+        },
+        "distanceToBroadObservedPeakInterval": 18.242795739283594,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 206.3265417776841,
+            "model20Day": 205.24122552918408,
+            "mean20AbsoluteError": 41.24122552918408,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 209.77022797442027,
+            "model20Day": 209.30133648667066,
+            "mean20AbsoluteError": 38.301336486670664,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 8.008542563185493,
+            "mean20days": 7.988628948718576
+          },
+          "annualPeak": {
+            "value": 8.041226990819819,
+            "ls": 155.371322,
+            "day": 276
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.4188547107118215,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0.1659756910453698,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.016467943834508687,
+            "correlation": 0.9889638396658831,
+            "modelRelativeRange": 0.24008565093498402,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": true
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1450361247707654,
+            "B": 2.1140836475544704,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.404258179956401,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.958069265953213
+          },
+          {
+            "harmonic": 2,
+            "A": 0.17973193085032635,
+            "B": 0.22388378971423123,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.2871019300945095,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 17.967922657948634
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 138.0412467,
+          "areaWeightedMeanOfSectorMaximaKgM2": 213.95904822256398,
+          "peakOfAreaMeanKgM2": 210.38527382114435
+        }
+      },
+      "Cmean": {
+        "areaM2": 7217195176519.886,
+        "spatialYearMinimumKgM2": 0,
+        "peakOfAreaMeanAnomalyKgM2": {
+          "value": 209.1073568734224,
+          "ls": 138.139527,
+          "day": 242
+        },
+        "peak20DayAreaMeanAnomalyKgM2": {
+          "value": 208.48573945159166,
+          "ls": 137.646788,
+          "day": 241
+        },
+        "distanceToBroadObservedPeakInterval": 16.965739451591645,
+        "matchedPublishedPeakBins": [
+          {
+            "orbit": "FOY",
+            "ls": 145,
+            "target": 164,
+            "modelNearest": 205.0418819603479,
+            "model20Day": 203.95699690478432,
+            "mean20AbsoluteError": 39.95699690478432,
+            "within12pct20": false
+          },
+          {
+            "orbit": "SOY",
+            "ls": 135,
+            "target": 171,
+            "modelNearest": 208.49720406807302,
+            "model20Day": 208.02833096439252,
+            "mean20AbsoluteError": 37.028330964392524,
+            "within12pct20": false
+          }
+        ],
+        "southern50IntegratedE15": {
+          "nearestLs160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 7.9994876970731426,
+            "mean20days": 7.9797023717846285
+          },
+          "annualPeak": {
+            "value": 8.0319959421073,
+            "ls": 155.371322,
+            "day": 276
+          },
+          "unchanged60InteriorAt160": {
+            "target": 160,
+            "midLs": 160.099115,
+            "day": 285,
+            "value": 6.813395072116718,
+            "mean20days": 6.810989933580833
+          },
+          "unchanged60InteriorAt166": {
+            "target": 166,
+            "midLs": 165.978289,
+            "day": 296,
+            "value": 6.889405186064491,
+            "mean20days": 6.88273077417814
+          },
+          "upperTarget7p2AllowsFringeKgM2": 53.56719867311422
+        },
+        "projectedDryPressureMbar": {
+          "min": 5.421238817675499,
+          "max": 7.032303,
+          "maxAbsoluteDeltaFromPrescribed": 0.1720803177161958,
+          "viking1Year2": {
+            "n": 17,
+            "normalizedRMSE": 0.01643674905567059,
+            "correlation": 0.9888171533253182,
+            "modelRelativeRange": 0.239756236805854,
+            "obsRelativeRange": 0.19396972187444783,
+            "modelMinimumLs": 145,
+            "obsMinimumLs": 155,
+            "pass": true
+          }
+        },
+        "projectedC30_times1e9": [
+          {
+            "harmonic": 1,
+            "A": 1.1446918666745758,
+            "B": 2.1135862166395247,
+            "obsA": 1.67,
+            "obsB": 2.35,
+            "amplitude": 2.40365683174606,
+            "obsAmplitude": 2.8829498781629903,
+            "phaseErrorDeg": 6.959637872773669
+          },
+          {
+            "harmonic": 2,
+            "A": 0.17956953427128275,
+            "B": 0.2239812184139308,
+            "obsA": 0.32,
+            "obsB": 0.21,
+            "amplitude": 0.2870763031679807,
+            "obsAmplitude": 0.3827531841800928,
+            "phaseErrorDeg": 18.00537062098033
+          }
+        ],
+        "originalExternalAtmosphereNotRecoupled": true,
+        "actualPressureFitNotChanged": true,
+        "distribution": {
+          "maxIntraBeltLonSpreadKgM2": 5.346360000000001,
+          "areaWeightedMeanOfSectorMaximaKgM2": 212.55304323398127,
+          "peakOfAreaMeanKgM2": 209.1073568734224
+        }
+      }
+    },
+    "attribution": {
+      "C0minusQ15": {
+        "peak20DayDelta": 17.667309174319143,
+        "matchedFOYAbsoluteErrorDelta": 18.164138511017086,
+        "matchedSOYAbsoluteErrorDelta": 17.002272360395068,
+        "vikingProjectedRMSEDelta": 0.0019192853933466952
+      },
+      "C1minusC0": {
+        "peak20DayDelta": 2.5981763013684827,
+        "matchedFOYAbsoluteErrorDelta": 2.600046569203471,
+        "matchedSOYAbsoluteErrorDelta": 2.5946023401877483,
+        "vikingProjectedRMSEDelta": 0.00014177876244008888
+      },
+      "C2minusC0": {
+        "peak20DayDelta": -99.77886810409308,
+        "matchedFOYAbsoluteErrorDelta": -102.90037526177161,
+        "matchedSOYAbsoluteErrorDelta": -97.37552442703375,
+        "vikingProjectedRMSEDelta": -0.008719211053001542
+      },
+      "C3minusC1": {
+        "peak20DayDelta": -99.28632716537277,
+        "matchedFOYAbsoluteErrorDelta": -102.38762248985591,
+        "matchedSOYAbsoluteErrorDelta": -96.88738388022182,
+        "vikingProjectedRMSEDelta": -0.008782115614461052
+      },
+      "CmeanMinusC1": {
+        "peak20DayDelta": -100.56338345306472,
+        "matchedFOYAbsoluteErrorDelta": -103.67185111425567,
+        "matchedSOYAbsoluteErrorDelta": -98.16038940249996,
+        "vikingProjectedRMSEDelta": -0.008813310393299148
+      },
+      "C3minusCmean": {
+        "peak20DayDelta": 1.2770562876919485,
+        "matchedFOYAbsoluteErrorDelta": 1.2842286243997592,
+        "matchedSOYAbsoluteErrorDelta": 1.2730055222781402,
+        "vikingProjectedRMSEDelta": 0.00003119477883809646
+      },
+      "C3minusC2": {
+        "peak20DayDelta": 3.090717240088793,
+        "matchedFOYAbsoluteErrorDelta": 3.112799341119171,
+        "matchedSOYAbsoluteErrorDelta": 3.0827428869996822,
+        "vikingProjectedRMSEDelta": 0.00007887420098057901
+      },
+      "C3minusC0": {
+        "peak20DayDelta": -96.68815086400429,
+        "matchedFOYAbsoluteErrorDelta": -99.78757592065244,
+        "matchedSOYAbsoluteErrorDelta": -94.29278154003407,
+        "vikingProjectedRMSEDelta": -0.008640336852020963
+      }
+    }
+  },
+  "opticalObservedSHA": "15e4ba6262d8398b48d25a8b294280b36cd35f213a822e111e492d2cb3a95a14",
+  "optical": {
+    "primaryAtLeast30of150OneDegreeCells": {
+      "comparison": "CRISM retrieved visible CO2 occurrence probability vs time-fraction of sector afternoon frost mass > fixed threshold. Different measures; cells get equal weight and only observed support. Within-latitude/season removes common-mode seasonality; rotation rank descriptive only (12 circular arrangements, not 864 independent tests).",
+      "minimumSubcells": 30,
+      "counts": {
+        "totalPotential": 864,
+        "validObservedRows": 212
+      },
+      "byThreshold": {
+        "0": {
+          "C1": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.41990816545782456,
+            "RMSE": 0.4970723315961416,
+            "meanModelMinusObserved": 0.4132770455521643,
+            "withinBeltSeasonMAE": 0.0585272936906052,
+            "withinBeltSeasonRMSE": 0.08863258813465202,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08863258813465202,
+              0.08814478968282595,
+              0.0878210468840971,
+              0.08749743126234409,
+              0.0880236650305107,
+              0.08821100051762075,
+              0.08823395484323808,
+              0.08812506189237955,
+              0.08818505663755534,
+              0.08863082030362206,
+              0.08895598600043168,
+              0.08872675797685614
+            ],
+            "countShift0StrictlyBetterThanOf11": 2
+          },
+          "Cmean": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.33712504212221966,
+            "RMSE": 0.4181325910753679,
+            "meanModelMinusObserved": 0.2979864490090119,
+            "withinBeltSeasonMAE": 0.05873362653263553,
+            "withinBeltSeasonRMSE": 0.08888380900819794,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08888380900819794,
+              0.08886998630134155,
+              0.08955223398494352,
+              0.0902805745005299,
+              0.08984824072939127,
+              0.08870053929724424,
+              0.08719928086197234,
+              0.08576447912371063,
+              0.0863887802815814,
+              0.08729750945949963,
+              0.08824808515899923,
+              0.08901063717444553
+            ],
+            "countShift0StrictlyBetterThanOf11": 4
+          },
+          "C3": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.3321902935771981,
+            "RMSE": 0.41698494106117656,
+            "meanModelMinusObserved": 0.2978073513851892,
+            "withinBeltSeasonMAE": 0.0806120429252198,
+            "withinBeltSeasonRMSE": 0.14090325053876196,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.14090325053876196,
+              0.13298268134570387,
+              0.12132768727381396,
+              0.1028126465399643,
+              0.09231013663010576,
+              0.11085440727074179,
+              0.12861027439625414,
+              0.13683178718111627,
+              0.1388371271388414,
+              0.1347905203059493,
+              0.14078505679803843,
+              0.14659807901740307
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "1": {
+          "C1": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.419058415180355,
+            "RMSE": 0.4965332674116377,
+            "meanModelMinusObserved": 0.4124272952746948,
+            "withinBeltSeasonMAE": 0.05820104825476746,
+            "withinBeltSeasonRMSE": 0.08843122785137048,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08843122785137048,
+              0.0884452016328322,
+              0.08818507243128461,
+              0.08820763531128858,
+              0.0886543868383659,
+              0.08773030142233236,
+              0.0880278863604756,
+              0.08793768547582102,
+              0.08800299824715407,
+              0.08821193042506642,
+              0.08871131077867682,
+              0.08856792046343068
+            ],
+            "countShift0StrictlyBetterThanOf11": 4
+          },
+          "Cmean": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.3360459941508299,
+            "RMSE": 0.41688501257214616,
+            "meanModelMinusObserved": 0.29690740103762203,
+            "withinBeltSeasonMAE": 0.05908138169827928,
+            "withinBeltSeasonRMSE": 0.08901286541232242,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08901286541232242,
+              0.08925011769420306,
+              0.08915850302859367,
+              0.0893298734407722,
+              0.09011229365004447,
+              0.09009006085835422,
+              0.08840068104684526,
+              0.08681721646200659,
+              0.08651194670582603,
+              0.08645138513511591,
+              0.08706540309148879,
+              0.08813553222281838
+            ],
+            "countShift0StrictlyBetterThanOf11": 5
+          },
+          "C3": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.33221043886021695,
+            "RMSE": 0.4169864508014398,
+            "meanModelMinusObserved": 0.29751254006443445,
+            "withinBeltSeasonMAE": 0.08086988120904816,
+            "withinBeltSeasonRMSE": 0.14171905014521807,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.14171905014521807,
+              0.13377803101403632,
+              0.12221217444436848,
+              0.10386652339257813,
+              0.0932427157851275,
+              0.11146103793357175,
+              0.12900257699138737,
+              0.13705608514960277,
+              0.13915087414004815,
+              0.1347973319717987,
+              0.1410720618531137,
+              0.14717893444765676
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "10": {
+          "C1": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.41314478904827956,
+            "RMSE": 0.493374751276512,
+            "meanModelMinusObserved": 0.40639233412042175,
+            "withinBeltSeasonMAE": 0.057433148729432594,
+            "withinBeltSeasonRMSE": 0.08785626730594565,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08785626730594565,
+              0.08770916447251828,
+              0.08794782895055463,
+              0.08832822267043289,
+              0.08932351379599525,
+              0.08914178618318795,
+              0.08899413364785795,
+              0.08858262019189327,
+              0.0880377657792784,
+              0.08820947347232837,
+              0.08834642744083825,
+              0.08821408438344404
+            ],
+            "countShift0StrictlyBetterThanOf11": 10
+          },
+          "Cmean": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.32702996014702634,
+            "RMSE": 0.4063205726000135,
+            "meanModelMinusObserved": 0.28789136703381873,
+            "withinBeltSeasonMAE": 0.05870882722607948,
+            "withinBeltSeasonRMSE": 0.08879085939900976,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08879085939900976,
+              0.08946253549106954,
+              0.09035264792592038,
+              0.09098033833307302,
+              0.09058267629085684,
+              0.08927869419645508,
+              0.08742111272463643,
+              0.08569526538709099,
+              0.08594307174026457,
+              0.08678826445125057,
+              0.08744999584399238,
+              0.08811608610760302
+            ],
+            "countShift0StrictlyBetterThanOf11": 5
+          },
+          "C3": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.3228774695921479,
+            "RMSE": 0.40902448201505415,
+            "meanModelMinusObserved": 0.28610443854827855,
+            "withinBeltSeasonMAE": 0.08144007969649629,
+            "withinBeltSeasonRMSE": 0.1463992020475665,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.1463992020475665,
+              0.13685139256372386,
+              0.12441341136510194,
+              0.10716278368499446,
+              0.09758605994799001,
+              0.11505490874995891,
+              0.13212427613460512,
+              0.14068353230059336,
+              0.1422927118471329,
+              0.13786875030965362,
+              0.145143625377529,
+              0.1521758070408161
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "0.1": {
+          "C1": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.41990816545782456,
+            "RMSE": 0.4970723315961416,
+            "meanModelMinusObserved": 0.4132770455521643,
+            "withinBeltSeasonMAE": 0.0585272936906052,
+            "withinBeltSeasonRMSE": 0.08863258813465202,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08863258813465202,
+              0.08814478968282595,
+              0.0878210468840971,
+              0.08749743126234409,
+              0.0880236650305107,
+              0.08821100051762075,
+              0.08823395484323808,
+              0.08812506189237955,
+              0.08818505663755534,
+              0.08863082030362206,
+              0.08895598600043168,
+              0.08872675797685614
+            ],
+            "countShift0StrictlyBetterThanOf11": 2
+          },
+          "Cmean": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.3365855181365247,
+            "RMSE": 0.4175461509338026,
+            "meanModelMinusObserved": 0.297446925023317,
+            "withinBeltSeasonMAE": 0.0591433977038014,
+            "withinBeltSeasonRMSE": 0.08914502667889555,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.08914502667889555,
+              0.0890195525622391,
+              0.0890395075056375,
+              0.08987099927963035,
+              0.09055060792300404,
+              0.08941428487736372,
+              0.08770948209153345,
+              0.08633302911411345,
+              0.08597599894099553,
+              0.08689299433294245,
+              0.08749999209655637,
+              0.08890865798818107
+            ],
+            "countShift0StrictlyBetterThanOf11": 3
+          },
+          "C3": {
+            "n": 212,
+            "nWithin": 202,
+            "nClusters": 26,
+            "MAE": 0.3321902935771981,
+            "RMSE": 0.41698494106117656,
+            "meanModelMinusObserved": 0.2978073513851892,
+            "withinBeltSeasonMAE": 0.0806120429252198,
+            "withinBeltSeasonRMSE": 0.14090325053876196,
+            "rigidRotationCommonRows": 212,
+            "withinRmseAtShift0To11": [
+              0.14090325053876196,
+              0.13298268134570387,
+              0.12132768727381396,
+              0.1028126465399643,
+              0.09231013663010576,
+              0.11085440727074179,
+              0.12861027439625414,
+              0.13683178718111627,
+              0.1388371271388414,
+              0.1347905203059493,
+              0.14078505679803843,
+              0.14659807901740307
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        }
+      }
+    },
+    "allValidAsSensitivity": {
+      "comparison": "CRISM retrieved visible CO2 occurrence probability vs time-fraction of sector afternoon frost mass > fixed threshold. Different measures; cells get equal weight and only observed support. Within-latitude/season removes common-mode seasonality; rotation rank descriptive only (12 circular arrangements, not 864 independent tests).",
+      "minimumSubcells": 0,
+      "counts": {
+        "totalPotential": 864,
+        "validObservedRows": 587
+      },
+      "byThreshold": {
+        "0": {
+          "C1": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.31615622758463385,
+            "RMSE": 0.4612329710169917,
+            "meanModelMinusObserved": 0.2862838014176829,
+            "withinBeltSeasonMAE": 0.042256711525125196,
+            "withinBeltSeasonRMSE": 0.07698816253394702,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07698816253394702,
+              0.07677804897002112,
+              0.07658783708178074,
+              0.07640813315180192,
+              0.07664166876286758,
+              0.0767341740080187,
+              0.07685595835977038,
+              0.07693386784588344,
+              0.07699926264961184,
+              0.07710301476051204,
+              0.07717125127035683,
+              0.07705307078703373
+            ],
+            "countShift0StrictlyBetterThanOf11": 4
+          },
+          "Cmean": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.2631469750776439,
+            "RMSE": 0.4113368500788086,
+            "meanModelMinusObserved": 0.21931682335703034,
+            "withinBeltSeasonMAE": 0.04214262454696651,
+            "withinBeltSeasonRMSE": 0.07685614965477229,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07685614965477229,
+              0.07704783704527132,
+              0.07732776833083459,
+              0.07785224363917354,
+              0.07721404228266872,
+              0.0769468779948066,
+              0.07633527674769898,
+              0.0757560057399197,
+              0.0760289731799811,
+              0.0767029188536019,
+              0.07680973252783983,
+              0.07710223972754777
+            ],
+            "countShift0StrictlyBetterThanOf11": 6
+          },
+          "C3": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.262722707723032,
+            "RMSE": 0.4124714228409801,
+            "meanModelMinusObserved": 0.2207099452123046,
+            "withinBeltSeasonMAE": 0.052181196310505266,
+            "withinBeltSeasonRMSE": 0.10664956405434867,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.10664956405434867,
+              0.10224223203111159,
+              0.09452412950814869,
+              0.08499003946005661,
+              0.08042563088968677,
+              0.08736664561182522,
+              0.09493371942252593,
+              0.10124575274320087,
+              0.10044672714525801,
+              0.09962388180935831,
+              0.1069930882376383,
+              0.10651822853555505
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "1": {
+          "C1": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.3110520293310718,
+            "RMSE": 0.4576687231000677,
+            "meanModelMinusObserved": 0.281179603164121,
+            "withinBeltSeasonMAE": 0.04213006135010999,
+            "withinBeltSeasonRMSE": 0.07690906032297551,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07690906032297551,
+              0.07692189250391153,
+              0.07675893554240763,
+              0.07672571402037184,
+              0.07684982913924349,
+              0.07658869905538847,
+              0.07664243123208418,
+              0.0767340810177064,
+              0.07680547782002184,
+              0.07693292245551131,
+              0.07704961874736388,
+              0.07699883012892404
+            ],
+            "countShift0StrictlyBetterThanOf11": 4
+          },
+          "Cmean": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.2610019064080912,
+            "RMSE": 0.4089388828816825,
+            "meanModelMinusObserved": 0.21717175468747751,
+            "withinBeltSeasonMAE": 0.04227997372411934,
+            "withinBeltSeasonRMSE": 0.07696109577070406,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07696109577070406,
+              0.07721537352064872,
+              0.07739958980979134,
+              0.07720134501606209,
+              0.07736711074313442,
+              0.07746646724367322,
+              0.07677242131547227,
+              0.07612822743592193,
+              0.07637338108663079,
+              0.07634903172950913,
+              0.07637299060111057,
+              0.07652545000807055
+            ],
+            "countShift0StrictlyBetterThanOf11": 5
+          },
+          "C3": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.2614765808454077,
+            "RMSE": 0.41061452159581746,
+            "meanModelMinusObserved": 0.21859929107124543,
+            "withinBeltSeasonMAE": 0.05198119593142216,
+            "withinBeltSeasonRMSE": 0.10681593569849705,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.10681593569849705,
+              0.10281231011224388,
+              0.09473201127837129,
+              0.08525325371315752,
+              0.08046278216523274,
+              0.08754136495326872,
+              0.09512453779104349,
+              0.10015882983891697,
+              0.10059558074024215,
+              0.10106455679437122,
+              0.10730424967815717,
+              0.10661110218122231
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "10": {
+          "C1": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.29875617487335016,
+            "RMSE": 0.4460709149698453,
+            "meanModelMinusObserved": 0.26732661885170433,
+            "withinBeltSeasonMAE": 0.04170121887298367,
+            "withinBeltSeasonRMSE": 0.0765958010573048,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.0765958010573048,
+              0.07653592765127425,
+              0.07658876941785901,
+              0.07678302470846723,
+              0.07715329425533149,
+              0.0772100630454919,
+              0.07719756766756815,
+              0.0771622185869234,
+              0.07684943902556564,
+              0.07683365782185028,
+              0.07681475759268036,
+              0.07676960027502973
+            ],
+            "countShift0StrictlyBetterThanOf11": 9
+          },
+          "Cmean": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.25373843411576213,
+            "RMSE": 0.3999090996533732,
+            "meanModelMinusObserved": 0.206406073390698,
+            "withinBeltSeasonMAE": 0.04232832310027858,
+            "withinBeltSeasonRMSE": 0.07732179305153905,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07732179305153905,
+              0.0776182959026771,
+              0.07798346651509787,
+              0.07798495602839614,
+              0.07775717980660458,
+              0.07696071748623336,
+              0.0764722580100989,
+              0.07548217181180121,
+              0.07587147460739337,
+              0.0762142473318515,
+              0.07640418166489005,
+              0.0764863000711352
+            ],
+            "countShift0StrictlyBetterThanOf11": 4
+          },
+          "C3": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.2513674580357313,
+            "RMSE": 0.39914676402026283,
+            "meanModelMinusObserved": 0.20596944784612253,
+            "withinBeltSeasonMAE": 0.05294525750909365,
+            "withinBeltSeasonRMSE": 0.10993032044611122,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.10993032044611122,
+              0.1088552787219605,
+              0.09701342991083836,
+              0.08833682556438174,
+              0.08363823630574707,
+              0.0897659815193456,
+              0.10047766834761113,
+              0.10450999330608172,
+              0.10334584980952236,
+              0.10951867815894835,
+              0.11005008696041975,
+              0.10869138654524566
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "0.1": {
+          "C1": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.315274939650535,
+            "RMSE": 0.4604717744567251,
+            "meanModelMinusObserved": 0.28540251348358403,
+            "withinBeltSeasonMAE": 0.04244253882728057,
+            "withinBeltSeasonRMSE": 0.07705276474406357,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.07705276474406357,
+              0.0768101009031059,
+              0.07659847051293948,
+              0.07645211381100529,
+              0.07668962721795064,
+              0.07674256604169802,
+              0.07684095495407163,
+              0.07687022739643533,
+              0.07699781335837465,
+              0.0770965933913595,
+              0.07716015951543768,
+              0.07710201804586571
+            ],
+            "countShift0StrictlyBetterThanOf11": 3
+          },
+          "Cmean": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.26272286152683383,
+            "RMSE": 0.41082050758511973,
+            "meanModelMinusObserved": 0.21889270980622025,
+            "withinBeltSeasonMAE": 0.04228809691353155,
+            "withinBeltSeasonRMSE": 0.0769047624260428,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.0769047624260428,
+              0.07707009923742598,
+              0.07737810223843561,
+              0.07771861258063767,
+              0.07781309666833842,
+              0.07730610817136381,
+              0.07660963072441515,
+              0.07605254197919893,
+              0.07616002130053094,
+              0.07623030666786326,
+              0.07622640156645084,
+              0.07677241616337903
+            ],
+            "countShift0StrictlyBetterThanOf11": 5
+          },
+          "C3": {
+            "n": 587,
+            "nWithin": 569,
+            "nClusters": 70,
+            "MAE": 0.26257120379403015,
+            "RMSE": 0.4121189763713666,
+            "meanModelMinusObserved": 0.22040357060032306,
+            "withinBeltSeasonMAE": 0.052056853624842185,
+            "withinBeltSeasonRMSE": 0.10656606585860452,
+            "rigidRotationCommonRows": 587,
+            "withinRmseAtShift0To11": [
+              0.10656606585860452,
+              0.10169071918264648,
+              0.09429321048621353,
+              0.08518083128343291,
+              0.0806037291434101,
+              0.08729132544465078,
+              0.09493136882835106,
+              0.10063622865682954,
+              0.10035023677129444,
+              0.0999046576054212,
+              0.10697028499866647,
+              0.10666797436286708
+            ],
+            "countShift0StrictlyBetterThanOf11": 2
+          }
+        }
+      }
+    }
+  },
+  "opticalNativeFourSeasons": {
+    "sourceSHA": "4b2adc5cd47567c8b96fcd60e45d6f6b2bd32a78454c510767b53063f209e984",
+    "fixedSeasons": [
+      20,
+      80,
+      140,
+      200
+    ],
+    "availableCells": 96,
+    "summary": {
+      "comparison": "CRISM retrieved visible CO2 occurrence probability vs time-fraction of sector afternoon frost mass > fixed threshold. Different measures; cells get equal weight and only observed support. Within-latitude/season removes common-mode seasonality; rotation rank descriptive only (12 circular arrangements, not 864 independent tests).",
+      "minimumSubcells": 30,
+      "counts": {
+        "totalPotential": 864,
+        "validObservedRows": 40
+      },
+      "byThreshold": {
+        "0": {
+          "C1": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.355013620882353,
+            "RMSE": 0.4584294033044289,
+            "meanModelMinusObserved": 0.355013620882353,
+            "withinBeltSeasonMAE": 0.04277746742225097,
+            "withinBeltSeasonRMSE": 0.05744293141640715,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.05744293141640715,
+              0.05363066569925315,
+              0.05174136495104182,
+              0.05438443814396836,
+              0.055027323267285905,
+              0.056755886078933865,
+              0.05705915945618179,
+              0.055947027346117194,
+              0.055970224669480546,
+              0.059254191898665196,
+              0.060055247742644445,
+              0.05742901427305359
+            ],
+            "countShift0StrictlyBetterThanOf11": 2
+          },
+          "Cmean": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30932243800000003,
+            "RMSE": 0.43275120233256786,
+            "meanModelMinusObserved": 0.2557489150000001,
+            "withinBeltSeasonMAE": 0.04202331960927964,
+            "withinBeltSeasonRMSE": 0.055570630205158365,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 0
+          },
+          "C3": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30868173200000004,
+            "RMSE": 0.4326586586100908,
+            "meanModelMinusObserved": 0.25887391500000007,
+            "withinBeltSeasonMAE": 0.04602373153235655,
+            "withinBeltSeasonRMSE": 0.061761015749406685,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.061761015749406685,
+              0.05808995777760205,
+              0.05590582444990952,
+              0.058646446017649054,
+              0.05252401882546638,
+              0.05529221779282996,
+              0.06121927007027217,
+              0.055570630205158365,
+              0.06474343736459376,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "1": {
+          "C1": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.3535430326470589,
+            "RMSE": 0.45725322144292985,
+            "meanModelMinusObserved": 0.3535430326470589,
+            "withinBeltSeasonMAE": 0.04225776793507148,
+            "withinBeltSeasonRMSE": 0.05724645586011619,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.05724645586011619,
+              0.05633837555992594,
+              0.05334391490120628,
+              0.05303006660774762,
+              0.055027323267285905,
+              0.05343931609584125,
+              0.05705915945618179,
+              0.055947027346117194,
+              0.055970224669480546,
+              0.05735735336472515,
+              0.06002981983414305,
+              0.05841409215446804
+            ],
+            "countShift0StrictlyBetterThanOf11": 3
+          },
+          "Cmean": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30932243800000003,
+            "RMSE": 0.43275120233256786,
+            "meanModelMinusObserved": 0.2557489150000001,
+            "withinBeltSeasonMAE": 0.04202331960927964,
+            "withinBeltSeasonRMSE": 0.055570630205158365,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 0
+          },
+          "C3": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30868173200000004,
+            "RMSE": 0.4326586586100908,
+            "meanModelMinusObserved": 0.25887391500000007,
+            "withinBeltSeasonMAE": 0.04602373153235655,
+            "withinBeltSeasonRMSE": 0.061761015749406685,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.061761015749406685,
+              0.05808995777760205,
+              0.05590582444990952,
+              0.058646446017649054,
+              0.05252401882546638,
+              0.05529221779282996,
+              0.06121927007027217,
+              0.055570630205158365,
+              0.06474343736459376,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "10": {
+          "C1": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.34444376794117654,
+            "RMSE": 0.45023938070274855,
+            "meanModelMinusObserved": 0.34444376794117654,
+            "withinBeltSeasonMAE": 0.04117490331968687,
+            "withinBeltSeasonRMSE": 0.05432460284130601,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.05432460284130601,
+              0.051957011089861845,
+              0.05308316234813245,
+              0.05460591034797199,
+              0.058406972484832904,
+              0.05705217941046356,
+              0.05730832273287362,
+              0.05585941462601742,
+              0.05777448117586103,
+              0.0590048301954831,
+              0.058648240954482275,
+              0.057243812656848934
+            ],
+            "countShift0StrictlyBetterThanOf11": 9
+          },
+          "Cmean": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30932243800000003,
+            "RMSE": 0.43275120233256786,
+            "meanModelMinusObserved": 0.2557489150000001,
+            "withinBeltSeasonMAE": 0.04202331960927964,
+            "withinBeltSeasonRMSE": 0.055570630205158365,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 0
+          },
+          "C3": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.307759938,
+            "RMSE": 0.43259207429781127,
+            "meanModelMinusObserved": 0.2573114150000001,
+            "withinBeltSeasonMAE": 0.044020526404151425,
+            "withinBeltSeasonRMSE": 0.057996713523608266,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.057996713523608266,
+              0.0560680733006053,
+              0.05494668188391639,
+              0.0563569876908868,
+              0.05325216918707846,
+              0.05463535412683921,
+              0.05770881007531447,
+              0.055570630205158365,
+              0.059600869014065506,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        },
+        "0.1": {
+          "C1": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.355013620882353,
+            "RMSE": 0.4584294033044289,
+            "meanModelMinusObserved": 0.355013620882353,
+            "withinBeltSeasonMAE": 0.04277746742225097,
+            "withinBeltSeasonRMSE": 0.05744293141640715,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.05744293141640715,
+              0.05363066569925315,
+              0.05174136495104182,
+              0.05438443814396836,
+              0.055027323267285905,
+              0.056755886078933865,
+              0.05705915945618179,
+              0.055947027346117194,
+              0.055970224669480546,
+              0.059254191898665196,
+              0.060055247742644445,
+              0.05742901427305359
+            ],
+            "countShift0StrictlyBetterThanOf11": 2
+          },
+          "Cmean": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30932243800000003,
+            "RMSE": 0.43275120233256786,
+            "meanModelMinusObserved": 0.2557489150000001,
+            "withinBeltSeasonMAE": 0.04202331960927964,
+            "withinBeltSeasonRMSE": 0.055570630205158365,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 0
+          },
+          "C3": {
+            "n": 40,
+            "nWithin": 39,
+            "nClusters": 5,
+            "MAE": 0.30868173200000004,
+            "RMSE": 0.4326586586100908,
+            "meanModelMinusObserved": 0.25887391500000007,
+            "withinBeltSeasonMAE": 0.04602373153235655,
+            "withinBeltSeasonRMSE": 0.061761015749406685,
+            "rigidRotationCommonRows": 40,
+            "withinRmseAtShift0To11": [
+              0.061761015749406685,
+              0.05808995777760205,
+              0.05590582444990952,
+              0.058646446017649054,
+              0.05252401882546638,
+              0.05529221779282996,
+              0.06121927007027217,
+              0.055570630205158365,
+              0.06474343736459376,
+              0.055570630205158365,
+              0.055570630205158365,
+              0.055570630205158365
+            ],
+            "countShift0StrictlyBetterThanOf11": 1
+          }
+        }
+      }
+    }
+  }
+}
