@@ -1,0 +1,213 @@
+{
+  "method": "Angle-matched observation rows, same Q12 measured-optics fallback and frozen surface frost state all cases; Lambert near-nadir proxy vs modeled directional-hemispherical reflectance, NOT identical flux observation; response-weighted W/m² proxy uses PDS calibration, not bolometric.",
+  "archiveSHA256": "6e88aadadc58d59ff0cdbbe01828d97cefdf0f24fcf6b26f4d5b769ff2fd8ee8",
+  "reducerSHA256": "f4f265071f989f77840b13726e90f88afa9d1e5579113653c847401bed7b6ee7",
+  "sourceHashes": {
+    "docs/research/Q-12/carbon/observedOptics.csv.gz": "6cfe89be24dc66c1f8be0eead8ba7e54664630a53a60ad5928aeaecfba9cea35",
+    "docs/research/Q-12/dust/observed-dust.json": "d45902d5f8391978fcd8b31c2951d3a258e92ef17ef987e2e6379883e72ad70e",
+    "docs/research/Q-12/energy/column.mjs": "817d017955b97d4d963377fe666a37c6a1a55e6bb72950033e60eaaff8c5a42a",
+    "docs/research/Q-12/dust/dust.mjs": "3f8dfee3ae473ed165a0848b720ddffcaec1bdcd26917bdac892219bbfe22b56"
+  },
+  "reference": {
+    "rowCount": 1136,
+    "cells": 625,
+    "bands": 57,
+    "meanKnownFraction": 0.8947368421052632,
+    "scores": {
+      "fixedMu": {
+        "bias": 0.04275455183459393,
+        "rmse": 0.06446627436480096,
+        "fluxWeightedRatioBias": 0.040077431517247235,
+        "responseWeightedReflectedProxyRMSE": 6.924734433803596,
+        "withinCellRangePlus05": 0.8596491228070176,
+        "fluxWeightedWithinCellRangePlus05": 0.9106837514848293
+      },
+      "trueMuSymmetric": {
+        "bias": 0.03909578083930288,
+        "rmse": 0.06459455739805303,
+        "fluxWeightedRatioBias": 0.034046662132561675,
+        "responseWeightedReflectedProxyRMSE": 6.403431544167452,
+        "withinCellRangePlus05": 0.8771929824561403,
+        "fluxWeightedWithinCellRangePlus05": 0.9209710920303156
+      },
+      "directional": {
+        "bias": 0.042803577036693366,
+        "rmse": 0.07618279151769534,
+        "fluxWeightedRatioBias": 0.031950873812839266,
+        "responseWeightedReflectedProxyRMSE": 6.623766063046499,
+        "withinCellRangePlus05": 0.8596491228070176,
+        "fluxWeightedWithinCellRangePlus05": 0.9127614451794348
+      },
+      "directionalAngular": {
+        "bias": 0.04281205325550438,
+        "rmse": 0.07872740233741866,
+        "fluxWeightedRatioBias": 0.03079705273754154,
+        "responseWeightedReflectedProxyRMSE": 6.878432007603199,
+        "withinCellRangePlus05": 0.8245614035087719,
+        "fluxWeightedWithinCellRangePlus05": 0.8887371243934786
+      }
+    }
+  },
+  "holdout": {
+    "rowCount": 649,
+    "cells": 598,
+    "bands": 58,
+    "meanKnownFraction": 0.8793103448275862,
+    "scores": {
+      "fixedMu": {
+        "bias": 0.10057286981901846,
+        "rmse": 0.11025162470508514,
+        "fluxWeightedRatioBias": 0.1039959247388622,
+        "responseWeightedReflectedProxyRMSE": 19.658608652851914,
+        "withinCellRangePlus05": 0.6379310344827587,
+        "fluxWeightedWithinCellRangePlus05": 0.6069032101874486
+      },
+      "trueMuSymmetric": {
+        "bias": 0.09128830565006599,
+        "rmse": 0.10100077218545678,
+        "fluxWeightedRatioBias": 0.09055941329327549,
+        "responseWeightedReflectedProxyRMSE": 17.12042163360383,
+        "withinCellRangePlus05": 0.6551724137931034,
+        "fluxWeightedWithinCellRangePlus05": 0.654987030070218
+      },
+      "directional": {
+        "bias": 0.09344045839309185,
+        "rmse": 0.10788889428217599,
+        "fluxWeightedRatioBias": 0.08415457298252477,
+        "responseWeightedReflectedProxyRMSE": 15.741010417020174,
+        "withinCellRangePlus05": 0.6206896551724138,
+        "fluxWeightedWithinCellRangePlus05": 0.6663454304549703
+      },
+      "directionalAngular": {
+        "bias": 0.0931542599904422,
+        "rmse": 0.10839241619077553,
+        "fluxWeightedRatioBias": 0.08313368320141803,
+        "responseWeightedReflectedProxyRMSE": 15.638525981591455,
+        "withinCellRangePlus05": 0.6206896551724138,
+        "fluxWeightedWithinCellRangePlus05": 0.6663454304549703
+      }
+    }
+  },
+  "holdoutKnownDust": {
+    "rowCount": 567,
+    "cells": 523,
+    "bands": 51,
+    "meanKnownFraction": 1,
+    "scores": {
+      "fixedMu": {
+        "bias": 0.1040329611205896,
+        "rmse": 0.11263808748613037,
+        "fluxWeightedRatioBias": 0.10631087385172554,
+        "responseWeightedReflectedProxyRMSE": 20.712100280444034,
+        "withinCellRangePlus05": 0.6078431372549019,
+        "fluxWeightedWithinCellRangePlus05": 0.5840701601574877
+      },
+      "trueMuSymmetric": {
+        "bias": 0.09235243809777845,
+        "rmse": 0.10199419031858639,
+        "fluxWeightedRatioBias": 0.09144471467603642,
+        "responseWeightedReflectedProxyRMSE": 17.970495502248404,
+        "withinCellRangePlus05": 0.6274509803921569,
+        "fluxWeightedWithinCellRangePlus05": 0.635839619035767
+      },
+      "directional": {
+        "bias": 0.08772581160854026,
+        "rmse": 0.10120887070161887,
+        "fluxWeightedRatioBias": 0.08115648593513901,
+        "responseWeightedReflectedProxyRMSE": 16.09344915886235,
+        "withinCellRangePlus05": 0.6078431372549019,
+        "fluxWeightedWithinCellRangePlus05": 0.6559609339030082
+      },
+      "directionalAngular": {
+        "bias": 0.0872115560247871,
+        "rmse": 0.10166569952632742,
+        "fluxWeightedRatioBias": 0.07994504839128538,
+        "responseWeightedReflectedProxyRMSE": 15.971802900903903,
+        "withinCellRangePlus05": 0.6078431372549019,
+        "fluxWeightedWithinCellRangePlus05": 0.6559609339030082
+      }
+    }
+  },
+  "heldoutByProduct": {
+    "1332": {
+      "rowCount": 338,
+      "cells": 308,
+      "bands": 28,
+      "meanKnownFraction": 0.8214285714285714,
+      "scores": {
+        "fixedMu": {
+          "bias": 0.1014461935832449,
+          "rmse": 0.11005943542354317,
+          "fluxWeightedRatioBias": 0.10631776471222036,
+          "responseWeightedReflectedProxyRMSE": 19.46429415619943,
+          "withinCellRangePlus05": 0.6785714285714286,
+          "fluxWeightedWithinCellRangePlus05": 0.6226287098543103
+        },
+        "trueMuSymmetric": {
+          "bias": 0.09388411225707728,
+          "rmse": 0.10129559801183796,
+          "fluxWeightedRatioBias": 0.09489468561945355,
+          "responseWeightedReflectedProxyRMSE": 17.116704206164282,
+          "withinCellRangePlus05": 0.6785714285714286,
+          "fluxWeightedWithinCellRangePlus05": 0.6743204880415048
+        },
+        "directional": {
+          "bias": 0.09988019653215216,
+          "rmse": 0.11015706402050432,
+          "fluxWeightedRatioBias": 0.09333503266379593,
+          "responseWeightedReflectedProxyRMSE": 16.2274720791632,
+          "withinCellRangePlus05": 0.6785714285714286,
+          "fluxWeightedWithinCellRangePlus05": 0.7230923353484304
+        },
+        "directionalAngular": {
+          "bias": 0.10035847891615192,
+          "rmse": 0.11062955454631328,
+          "fluxWeightedRatioBias": 0.09359708140123035,
+          "responseWeightedReflectedProxyRMSE": 16.243947774986335,
+          "withinCellRangePlus05": 0.6785714285714286,
+          "fluxWeightedWithinCellRangePlus05": 0.7230923353484304
+        }
+      }
+    },
+    "1357": {
+      "rowCount": 311,
+      "cells": 290,
+      "bands": 30,
+      "meanKnownFraction": 0.9333333333333333,
+      "scores": {
+        "fixedMu": {
+          "bias": 0.09975776763907375,
+          "rmse": 0.11043069959412867,
+          "fluxWeightedRatioBias": 0.10194597703690553,
+          "responseWeightedReflectedProxyRMSE": 19.83825172543641,
+          "withinCellRangePlus05": 0.6,
+          "fluxWeightedWithinCellRangePlus05": 0.5930191991125692
+        },
+        "trueMuSymmetric": {
+          "bias": 0.08886555281685544,
+          "rmse": 0.10072482282854787,
+          "fluxWeightedRatioBias": 0.08673181033855878,
+          "responseWeightedReflectedProxyRMSE": 17.123890504438968,
+          "withinCellRangePlus05": 0.6333333333333333,
+          "fluxWeightedWithinCellRangePlus05": 0.6379175600835365
+        },
+        "directional": {
+          "bias": 0.08743003612996891,
+          "rmse": 0.10572804396905641,
+          "fluxWeightedRatioBias": 0.07604916415053349,
+          "responseWeightedReflectedProxyRMSE": 15.273006598556151,
+          "withinCellRangePlus05": 0.5666666666666667,
+          "fluxWeightedWithinCellRangePlus05": 0.6162437056960276
+        },
+        "directionalAngular": {
+          "bias": 0.0864303223264465,
+          "rmse": 0.1062619354848934,
+          "fluxWeightedRatioBias": 0.07389557060947244,
+          "responseWeightedReflectedProxyRMSE": 15.051510668367367,
+          "withinCellRangePlus05": 0.5666666666666667,
+          "fluxWeightedWithinCellRangePlus05": 0.6162437056960276
+        }
+      }
+    }
+  }
+}

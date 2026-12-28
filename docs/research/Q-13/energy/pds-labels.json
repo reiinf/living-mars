@@ -1,0 +1,76 @@
+{
+  "source": "Attached PDS3 TABLE label per original public TES record. Byte numbers 1-based. No Ls field in these labels; season not inferred. Metadata check, not independent climate truth.",
+  "records": [
+    {
+      "PRODUCT_ID": "\"TES0021R\"",
+      "START_TIME": "1997-10-16T00:33:40",
+      "STOP_TIME": "1997-10-16T21:28:56",
+      "RECORD_BYTES": "1868",
+      "FILE_RECORDS": "10847",
+      "LABEL_RECORDS": "5",
+      "DATA_SET_ID": "\"MGS-M-TES-3-SAMPLER-V1.0\"",
+      "SOFTWARE_VERSION": "\"Vanilla 1.0\"",
+      "labelSHA256": "383e711d077de146fe673c45470c10883de801bc9bdbe7a6817ae12ef7f39889"
+    },
+    {
+      "PRODUCT_ID": "\"TES0034R\"",
+      "START_TIME": "1997-11-04T05:04:36",
+      "STOP_TIME": "1997-11-05T15:56:08",
+      "RECORD_BYTES": "1868",
+      "FILE_RECORDS": "14345",
+      "LABEL_RECORDS": "5",
+      "DATA_SET_ID": "\"MGS-M-TES-3-SAMPLER-V1.0\"",
+      "SOFTWARE_VERSION": "\"Vanilla 1.0\"",
+      "labelSHA256": "a5ba47a94d665a500f240aa15f7cb1711905d5b190a44af497fd3c412501a598"
+    }
+  ],
+  "offsets": {
+    "sequence": [
+      16,
+      5
+    ],
+    "detector": [
+      30,
+      1
+    ],
+    "westLongitude": [
+      32,
+      7
+    ],
+    "latitude": [
+      40,
+      7
+    ],
+    "emissionAngle": [
+      56,
+      7
+    ],
+    "incidenceAngle": [
+      64,
+      7
+    ],
+    "targetAltitude": [
+      118,
+      5
+    ],
+    "localTime": [
+      130,
+      5
+    ],
+    "bolometricBrightnessTemperature": [
+      136,
+      7
+    ],
+    "surfaceTemperature": [
+      144,
+      7
+    ],
+    "CAL_RADIANCE": [
+      152,
+      1715,
+      "143 \u00d7 12 bytes",
+      "WATT CM-2 STERADIAN-1 CM"
+    ]
+  },
+  "channelLabel": "PDS_VERSION_ID                    = PDS3\nRECORD_TYPE                       = FIXED_LENGTH\nRECORD_BYTES                      = 16\nFILE_RECORDS                      = 143\n^TABLE                            = \"TESWAVEN.TAB\"\nSPACECRAFT_NAME                   = \"MARS GLOBAL SURVEYOR\"\nMISSION_PHASE_NAME                = \"ASSESSMENT\"\nTARGET_NAME                       = \"MARS\"\nINSTRUMENT_ID                     = \"TES\"\nDATA_SET_ID                       = \"MGS-M-TES-3-SAMPLER-V1.0\"\nPRODUCER_ID                       = \"MGS_TES_TEAM\"\nPRODUCT_CREATION_TIME             = 1998-03-02\nDESCRIPTION                       = \"The TES calibrated radiance data \n    ('single scans') cover a spectral range of 148.1323 to 1650.6176 cm-1.\n    The data set includes 143 spectral values over this range resulting in\n    a spectral resolution of 10.5809 cm-1.\"\n\nOBJECT                            = TABLE\n    ROWS                          = 143\n    COLUMNS                       = 2\n    ROW_BYTES                     = 16\n    INTERCHANGE_FORMAT            = ASCII\n\n    OBJECT                        = COLUMN\n      NAME                        = CHANNEL_NUMBER\n      DATA_TYPE                   = ASCII_INTEGER\n      START_BYTE                  = 1\n      BYTES                       = 3\n      FORMAT                      = I3\n      DESCRIPTION                 = \"Channel number.  Possible values are \n    1 through 143.\"\n    END_OBJECT                    = COLUMN\n\n    OBJECT                        = COLUMN\n      NAME                        = WAVE_NUMBER\n      DATA_TYPE                   = ASCII_REAL\n      START_BYTE                  = 5\n      BYTES                       = 10\n      FORMAT                      = \"F10.4\"\n      DESCRIPTION                 = \"Wave number is equal to 1/wavelength.\n    Wave number values in this file are for the center of the channel. The \n    units are inverse centimeters.\"\n    END_OBJECT                    = COLUMN\nEND_OBJECT                        = TABLE\nEND\n"
+}
