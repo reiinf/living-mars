@@ -1,6 +1,14 @@
 // climate-v4 joins a finite 1-m² H₂O column to the existing regional forcing.
 // Nothing in these three columns represents a whole-planet mass or a population.
-import {initialHydrology, stepHydrology, diagnoseHydrology} from './hydrology.js';
+import {initialHydrology, stepHydrology, stepHydrologyTimed, diagnoseHydrology} from './hydrology.js';
+const DAY_SECONDS=86400;
+/** Explicit divisor of one Earth day; no rounding of elapsed time. The
+ * experimental path intentionally uses a resolved, fixed daily boundary. */
+export function validateHydrologyStepSeconds(seconds){
+  if(!(Number.isInteger(seconds)&&seconds>0&&seconds<=DAY_SECONDS&&DAY_SECONDS % seconds===0&&seconds>=900))
+    throw Error('Экспериментальный шаг должен делить 86400 секунд и быть не короче 900 секунд');
+  return seconds;
+}
 
 // Bilinear values at the three fixed coordinates, from the bundled 0.5°
 // MOLA grid, rounded to the centimetre for exact replay. See integration tests.
@@ -27,14 +35,34 @@ export function openingColumn(old,geo,day,meanTemperatureC){
     throw Error('Нужен отдельный переход масс: предыдущая область уже не сухая и безжизненная');
   return {...initialHydrology(geo.id,undefined,localT(meanTemperatureC,geo,day)),liquidEndpoints:0};
 }
-export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter,meanMolarMass,liquidus){
+export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperatureAfter,pAfter,meanMolarMass,liquidus,experimentalSeconds){
   const opening=openingColumn(old,geo,day,meanTemperatureBefore),local=localT(meanTemperatureAfter,geo,day+1);
   const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(pAfter,meanTemperatureAfter,altitudeM,meanMolarMass);
-  const x=stepHydrology(opening,{siteId:geo.id,localTempC:local,pressureMbar:localPressureMbar,liquidus});
+  const conditions={siteId:geo.id,localTempC:local,pressureMbar:localPressureMbar,liquidus};
+  // Keep the canonical IV/V/VI/VII/VIII branch and shape unchanged.
+  const seconds=experimentalSeconds===undefined?DAY_SECONDS:validateHydrologyStepSeconds(experimentalSeconds);
+  let x,substeps;
+  if(seconds===DAY_SECONDS)x=stepHydrology(opening,conditions);
+  else {
+    let a=opening, boundaryHeatMJ=0, latentHeatMJ=0,sensibleHeatMJ=0;
+    substeps=[opening];
+    let flows;
+    for(let i=0;i<DAY_SECONDS/seconds;i++){
+      const b=stepHydrologyTimed(a,conditions,seconds);
+      if(i===0)flows=Object.fromEntries(Object.keys(b.flows).map(k=>[k,0]));
+      for(const k of Object.keys(b.flows))flows[k]+=b.flows[k];
+      boundaryHeatMJ+=b.diagnostics.boundaryHeatMJ;
+      sensibleHeatMJ+=b.diagnostics.sensibleHeatMJ;
+      latentHeatMJ+=b.diagnostics.latentHeatMJ;
+      a=b.state;x=b;
+      substeps.push(a);
+    }
+    x={...x,flows,diagnostics:{...x.diagnostics,boundaryHeatMJ,sensibleHeatMJ,latentHeatMJ}};
+  }
   const water=x.coverage,liquidEndpoints=x.state.liquid>=LIQUID_REPORT_FLOOR?opening.liquidEndpoints+1:0;
   return {opening,column:{...x.state,liquidEndpoints},local,localPressureMbar,
     diagnostics:{...x.diagnostics,altitudeM,localPressureMbar,localTempC:local},flows:x.flows,
-    water,waterGain:Math.max(0,water-old.water),waterLoss:Math.max(0,old.water-water),
+    ...(substeps?{substeps,experimentalSeconds:seconds}:{}),water,waterGain:Math.max(0,water-old.water),waterLoss:Math.max(0,old.water-water),
     // Removed legacy spontaneous seed. No abiogenesis/biology model has been
     // validated yet. Surface wetness or abiotic H₂O phase changes cannot
     // release O₂, advance biological complexity or cause a settlement.
@@ -44,13 +72,22 @@ export function localWaterStep(old,geo,day,meanTemperatureBefore,meanTemperature
 // The step ledger is explicitly separate: never report the solution that may
 // form at day's end as a solution measured while the selected frame is dry.
 export function observeWater(x,geo,f,day,meanTemperatureC,referencePressureMbar,meanMolarMass,liquidus){
-  const mix=(key)=>x.opening[key]+(x.column[key]-x.opening[key])*f;
+  // For a timed candidate, the sampled phase stocks come from bracketing
+  // substep endpoints, never from an advance with the *next* day's conditions.
+  // This piecewise linear interpolation is not independent subdaily physics.
+  let a=x.opening,b=x.column,g=f;
+  if(x.substeps){
+    const n=x.substeps.length-1,z=Math.min(n,Math.max(0,f*n)),i=Math.min(n-1,Math.floor(z));
+    a=x.substeps[i];b=x.substeps[i+1];g=z-i;
+  }
+  const mix=(key)=>a[key]+(b[key]-a[key])*g;
   const stock={ice:mix('ice'),liquid:mix('liquid'),vapor:mix('vapor'),groundTempC:mix('groundTempC')};
   const altitudeM=COLUMN_HEIGHT_M[geo.id],localPressureMbar=nearSurfacePressure(referencePressureMbar,meanTemperatureC,altitudeM,meanMolarMass);
   const localTempC=localT(meanTemperatureC,geo,day+f);
   const instant=diagnoseHydrology(stock,{siteId:geo.id,localTempC,pressureMbar:localPressureMbar,liquidus});
   const {sensibleHeatMJ,latentHeatMJ,boundaryHeatMJ}=x.diagnostics;
   return {...stock,coverage:instant.coverage,flows:{...x.flows},energy:{sensibleHeatMJ,latentHeatMJ,boundaryHeatMJ},
+    ...(x.substeps?{experimentalBoundary:{scope:'held-daily-endpoint',stepSeconds:x.experimentalSeconds,temperatureC:x.local,pressureMbar:x.localPressureMbar}}:{}),
     diagnostics:{...instant,altitudeM,localPressureMbar,localTempC},readiness:{
       waterPresent:stock.liquid>=LIQUID_REPORT_FLOOR,liquidEndpoints:x.opening.liquidEndpoints,
       chemistryAssessed:false,energyAssessed:false,replicatorObserved:false,seedEnabled:false,ready:null

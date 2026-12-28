@@ -1,0 +1,5811 @@
+{
+  "scope": "Numerical verification, no new forcing; no pressure or water/heat source changed. Not a physical validation.",
+  "baseHead": "480cb8af97021f72783ec83c651c8dc3b34334a1",
+  "sha": {
+    "base": "43a83c2d7dab8721b777276834381db0e3eb90db26ba7da3d8222c0b9a5de3a3",
+    "candidate": "d9e14f92c287728721fb2a7d48f3c75a255bf14d8fab94b119b6fc620be0aa48",
+    "world": "8b0f7ed92293e302c4043274cfc7cd7d2d667757f5d4dbbe24f16b58eb96214b"
+  },
+  "oracle": [
+    {
+      "kind": "fixed-phase root, finite donor, insulated",
+      "input": {
+        "ice": 8,
+        "liquid": 0,
+        "vapor": 0,
+        "groundTempC": -55
+      },
+      "f": {
+        "siteId": "valles",
+        "localTempC": -55,
+        "pressureMbar": 40,
+        "liquidus": "bodnar-1993"
+      },
+      "target": 0.0003329152590437088,
+      "truth": {
+        "vapor": 0.00009987457771311266,
+        "ice": 7.999900125422287,
+        "liquid": 0,
+        "groundTempC": -55.000471740922066
+      },
+      "actual": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 7.999900125422287,
+            "liquid": 0,
+            "vapor": 0.00009987457771313865,
+            "groundTempC": -55.000471740922066
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.00009987457771313865,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 7.999900125422287,
+            "liquid": 0,
+            "vapor": 0.00009987457771313852,
+            "groundTempC": -55.000471740922066
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.00009987457771313852,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 7.999900125422286,
+            "liquid": 0,
+            "vapor": 0.0000998745777131343,
+            "groundTempC": -55.000471740922066
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.0000998745777131343,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 8.881784197001252e-16,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 7.999900125422286,
+            "liquid": 0,
+            "vapor": 0.0000998745777131356,
+            "groundTempC": -55.000471740922066
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.0000998745777131356,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 8.881784197001252e-16,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 0.75,
+          "state": {
+            "ice": 7.999900125422288,
+            "liquid": 0,
+            "vapor": 0.0000998745777131312,
+            "groundTempC": -55.000471740922066
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.0000998745777131312,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 1.7763568394002505e-15,
+          "maxH": 7.105427357601002e-15
+        }
+      ]
+    },
+    {
+      "kind": "fixed-phase root, finite donor, insulated",
+      "input": {
+        "ice": 7.95,
+        "liquid": 0,
+        "vapor": 0.05,
+        "groundTempC": -55
+      },
+      "f": {
+        "siteId": "valles",
+        "localTempC": -55,
+        "pressureMbar": 40,
+        "liquidus": "bodnar-1993"
+      },
+      "target": 0.0003432091402588688,
+      "truth": {
+        "vapor": 0.03510296274207766,
+        "ice": 7.964897037257923,
+        "liquid": 0,
+        "groundTempC": -54.929636327351744
+      },
+      "actual": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 7.964897037257923,
+            "liquid": 0,
+            "vapor": 0.035102962742077665,
+            "groundTempC": -54.929636327351744
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.014897037257922338,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 0
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 7.964897037257923,
+            "liquid": 0,
+            "vapor": 0.035102962742077665,
+            "groundTempC": -54.929636327351744
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.014897037257922338,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 0
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 7.964897037257923,
+            "liquid": 0,
+            "vapor": 0.035102962742077665,
+            "groundTempC": -54.929636327351744
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.014897037257922338,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 0
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 7.964897037257922,
+            "liquid": 0,
+            "vapor": 0.035102962742077665,
+            "groundTempC": -54.929636327351744
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.014897037257922338,
+            "condensation": 0
+          },
+          "maxM": 8.881784197001252e-16,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 0.75,
+          "state": {
+            "ice": 7.964897037257921,
+            "liquid": 0,
+            "vapor": 0.03510296274207767,
+            "groundTempC": -54.929636327351744
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.01489703725792234,
+            "condensation": 0
+          },
+          "maxM": 2.6645352591003757e-15,
+          "maxH": 7.105427357601002e-15
+        }
+      ]
+    },
+    {
+      "kind": "fixed-phase root, finite donor, insulated",
+      "input": {
+        "ice": 0.0001,
+        "liquid": 0,
+        "vapor": 0,
+        "groundTempC": -45
+      },
+      "f": {
+        "siteId": "valles",
+        "localTempC": -45,
+        "pressureMbar": 60,
+        "liquidus": "bodnar-1993"
+      },
+      "target": 0.0001,
+      "truth": {
+        "vapor": 0.00003000000000000001,
+        "ice": 0.00007,
+        "liquid": 0,
+        "groundTempC": -45.0001417
+      },
+      "actual": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 0.00007000000000000001,
+            "liquid": 0,
+            "vapor": 0.00003,
+            "groundTempC": -45.0001417
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.00003,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 0
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 0.00007000000000000001,
+            "liquid": 0,
+            "vapor": 0.000029999999999999997,
+            "groundTempC": -45.00014169999999
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.000029999999999999997,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 3.552713678800501e-15
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 0.00007000000000000001,
+            "liquid": 0,
+            "vapor": 0.000029999999999999997,
+            "groundTempC": -45.00014170000001
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.000029999999999999997,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 0,
+          "maxH": 3.552713678800501e-15
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 0.00007,
+            "liquid": 0,
+            "vapor": 0.000029999999999999997,
+            "groundTempC": -45.00014169999999
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.000029999999999999997,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 1.3552527156068805e-20,
+          "maxH": 7.105427357601002e-15
+        },
+        {
+          "h": 0.75,
+          "state": {
+            "ice": 0.00007000000000000001,
+            "liquid": 0,
+            "vapor": 0.000030000000000000004,
+            "groundTempC": -45.000141699999986
+          },
+          "heat": 0,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0.000030000000000000004,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0
+          },
+          "maxM": 1.3552527156068805e-20,
+          "maxH": 1.0658141036401503e-14
+        }
+      ]
+    },
+    {
+      "kind": "no phase, fixed boundary",
+      "truth": {
+        "ice": 8,
+        "liquid": 0,
+        "vapor": 0,
+        "groundTempC": -73.20073556557179
+      }
+    },
+    {
+      "kind": "instantaneous fusion even dt=1 microsecond",
+      "truth": {
+        "ice": 6.502994011976048,
+        "liquid": 1.497005988023952,
+        "vapor": 0,
+        "groundTempC": 0
+      }
+    },
+    {
+      "kind": "deliberately wrong use: old daily routine per substep (warm pure ice)",
+      "actual": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 7.999183382716398,
+            "liquid": 0,
+            "vapor": 0.0008166172836023567,
+            "groundTempC": -40.00385715563622
+          }
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 7.998611750617876,
+            "liquid": 0,
+            "vapor": 0.0013882493821239905,
+            "groundTempC": -40.00655716458157
+          }
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 7.997931508420635,
+            "liquid": 0,
+            "vapor": 0.0020684915793647562,
+            "groundTempC": -40.00977017522654
+          }
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 7.99743486359243,
+            "liquid": 0,
+            "vapor": 0.0025651364075702492,
+            "groundTempC": -40.012115994298426
+          }
+        }
+      ]
+    }
+  ],
+  "continuousNormalPhaseOracle": [
+    {
+      "input": {
+        "ice": 8,
+        "liquid": 0,
+        "vapor": 0,
+        "groundTempC": -55
+      },
+      "forcing": {
+        "siteId": "valles",
+        "localTempC": -25,
+        "pressureMbar": 40,
+        "liquidus": "bodnar-1993"
+      },
+      "reference": {
+        "ice": 7.999847065335337,
+        "liquid": 0,
+        "vapor": 0.00015293466466251355,
+        "groundTempC": -49.17271438727936
+      },
+      "timeRefinements": {
+        "120s-60s": {
+          "ice": 0,
+          "liquid": 0,
+          "vapor": 8.402566836762659e-19,
+          "groundTempC": 8.526512829121202e-14
+        },
+        "60s-30s": {
+          "ice": 0,
+          "liquid": 0,
+          "vapor": 2.168404344971009e-18,
+          "groundTempC": 1.6342482922482304e-13
+        }
+      },
+      "compare": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 7.9997921646979995,
+            "liquid": 0,
+            "vapor": 0.00020783530200050234,
+            "groundTempC": -49.17304073161417
+          },
+          "absErrors": {
+            "ice": 0.00005490063733759598,
+            "liquid": 0,
+            "vapor": 0.00005490063733798879,
+            "groundTempC": 0.00032634433480893676
+          }
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 7.999819578528183,
+            "liquid": 0,
+            "vapor": 0.00018042147181684444,
+            "groundTempC": -49.17287237383676
+          },
+          "absErrors": {
+            "ice": 0.000027486807153920267,
+            "liquid": 0,
+            "vapor": 0.000027486807154330882,
+            "groundTempC": 0.00015798655739729384
+          }
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 7.999833343222566,
+            "liquid": 0,
+            "vapor": 0.00016665677743344417,
+            "groundTempC": -49.172791930557175
+          },
+          "absErrors": {
+            "ice": 0.000013722112771397121,
+            "liquid": 0,
+            "vapor": 0.000013722112770930616,
+            "groundTempC": 0.00007754327781128723
+          }
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 7.999840213656562,
+            "liquid": 0,
+            "vapor": 0.00015978634343840134,
+            "groundTempC": -49.17275277750548
+          },
+          "absErrors": {
+            "ice": 0.000006851678775454673,
+            "liquid": 0,
+            "vapor": 0.000006851678775887784,
+            "groundTempC": 0.000038390226116291615
+          }
+        },
+        {
+          "h": 1.5,
+          "state": {
+            "ice": 7.999843642363219,
+            "liquid": 0,
+            "vapor": 0.00015635763678106086,
+            "groundTempC": -49.17273348469158
+          },
+          "absErrors": {
+            "ice": 0.000003422972118194423,
+            "liquid": 0,
+            "vapor": 0.0000034229721185473035,
+            "groundTempC": 0.000019097412213398002
+          }
+        },
+        {
+          "h": 0.75,
+          "state": {
+            "ice": 7.999845354632456,
+            "liquid": 0,
+            "vapor": 0.00015464536754336789,
+            "groundTempC": -49.172723911267816
+          },
+          "absErrors": {
+            "ice": 0.000001710702880686199,
+            "liquid": 0,
+            "vapor": 0.0000017107028808543317,
+            "groundTempC": 0.0000095239884529974
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "ice": 7.95,
+        "liquid": 0,
+        "vapor": 0.05,
+        "groundTempC": -25
+      },
+      "forcing": {
+        "siteId": "valles",
+        "localTempC": -60,
+        "pressureMbar": 40,
+        "liquidus": "bodnar-1993"
+      },
+      "reference": {
+        "ice": 7.962834093790086,
+        "liquid": 0,
+        "vapor": 0.03716590620991434,
+        "groundTempC": -31.744954437199233
+      },
+      "timeRefinements": {
+        "120s-60s": {
+          "ice": 0,
+          "liquid": 0,
+          "vapor": 1.3877787807814457e-17,
+          "groundTempC": 1.7763568394002505e-14
+        },
+        "60s-30s": {
+          "ice": 0,
+          "liquid": 0,
+          "vapor": 0,
+          "groundTempC": 4.618527782440651e-14
+        }
+      },
+      "compare": [
+        {
+          "h": 24,
+          "state": {
+            "ice": 7.963459269836583,
+            "liquid": 0,
+            "vapor": 0.036540730163417134,
+            "groundTempC": -31.73569181656675
+          },
+          "absErrors": {
+            "ice": 0.0006251760464968115,
+            "liquid": 0,
+            "vapor": 0.000625176046497207,
+            "groundTempC": 0.009262620632483731
+          }
+        },
+        {
+          "h": 12,
+          "state": {
+            "ice": 7.96317904709047,
+            "liquid": 0,
+            "vapor": 0.036820952909529726,
+            "groundTempC": -31.740396709695872
+          },
+          "absErrors": {
+            "ice": 0.00034495330038453176,
+            "liquid": 0,
+            "vapor": 0.000344953300384615,
+            "groundTempC": 0.004557727503360809
+          }
+        },
+        {
+          "h": 6,
+          "state": {
+            "ice": 7.963015483969876,
+            "liquid": 0,
+            "vapor": 0.03698451603012365,
+            "groundTempC": -31.742688443775467
+          },
+          "absErrors": {
+            "ice": 0.00018139017979024175,
+            "liquid": 0,
+            "vapor": 0.00018139017979069277,
+            "groundTempC": 0.0022659934237658774
+          }
+        },
+        {
+          "h": 3,
+          "state": {
+            "ice": 7.962927126899756,
+            "liquid": 0,
+            "vapor": 0.03707287310024482,
+            "groundTempC": -31.743823937247587
+          },
+          "absErrors": {
+            "ice": 0.00009303310967023748,
+            "liquid": 0,
+            "vapor": 0.00009303310966952277,
+            "groundTempC": 0.0011304999516461578
+          }
+        },
+        {
+          "h": 1.5,
+          "state": {
+            "ice": 7.9628812089939,
+            "liquid": 0,
+            "vapor": 0.037118791006102055,
+            "groundTempC": -31.74438971928801
+          },
+          "absErrors": {
+            "ice": 0.00004711520381395218,
+            "liquid": 0,
+            "vapor": 0.00004711520381228684,
+            "groundTempC": 0.0005647179112244771
+          }
+        },
+        {
+          "h": 0.75,
+          "state": {
+            "ice": 7.96285780285011,
+            "liquid": 0,
+            "vapor": 0.03714219714989042,
+            "groundTempC": -31.744672199613845
+          },
+          "absErrors": {
+            "ice": 0.00002370906002369111,
+            "liquid": 0,
+            "vapor": 0.000023709060023920092,
+            "groundTempC": 0.00028223758538814536
+          }
+        }
+      ]
+    }
+  ],
+  "fast": {
+    "satIceMbar": 0.38151172363618546,
+    "rows": [
+      {
+        "pressure": 0.38151168548501313,
+        "mult": 0.9999999,
+        "doses": [
+          {
+            "seconds": 86400,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          },
+          {
+            "seconds": 43200,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          },
+          {
+            "seconds": 21600,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          },
+          {
+            "seconds": 10800,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          },
+          {
+            "seconds": 36,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          },
+          {
+            "seconds": 0.000001,
+            "vapor": 0.9873317419304053,
+            "T": -34.66349692771795
+          }
+        ]
+      },
+      {
+        "pressure": 0.38151172363618546,
+        "mult": 1,
+        "doses": [
+          {
+            "seconds": 86400,
+            "vapor": 0.29619948941925633,
+            "T": -31.399048921690287
+          },
+          {
+            "seconds": 43200,
+            "vapor": 0.161270722474539,
+            "T": -30.76173537915474
+          },
+          {
+            "seconds": 21600,
+            "vapor": 0.0842280576914666,
+            "T": -30.397837192496027
+          },
+          {
+            "seconds": 10800,
+            "vapor": 0.04305268704467245,
+            "T": -30.20335219180767
+          },
+          {
+            "seconds": 36,
+            "vapor": 0.0001467209532440239,
+            "T": -30.000693011969155
+          },
+          {
+            "seconds": 0.000001,
+            "vapor": 4.075884887464365e-12,
+            "T": -30.000000000019252
+          }
+        ]
+      },
+      {
+        "pressure": 0.38151176178735785,
+        "mult": 1.0000001,
+        "doses": [
+          {
+            "seconds": 86400,
+            "vapor": 0.2961994562593944,
+            "T": -31.399048765065206
+          },
+          {
+            "seconds": 43200,
+            "vapor": 0.16127070442010244,
+            "T": -30.761735293877617
+          },
+          {
+            "seconds": 21600,
+            "vapor": 0.08422804826204196,
+            "T": -30.397837147957713
+          },
+          {
+            "seconds": 10800,
+            "vapor": 0.04305268222487631,
+            "T": -30.203352169042166
+          },
+          {
+            "seconds": 36,
+            "vapor": 0.00014672093681845016,
+            "T": -30.000693011891574
+          },
+          {
+            "seconds": 0.000001,
+            "vapor": 4.0758844311645235e-12,
+            "T": -30.000000000019252
+          }
+        ]
+      }
+    ],
+    "zeroPressure": {
+      "state": {
+        "ice": 0,
+        "liquid": 0,
+        "vapor": 8,
+        "groundTempC": -67.78666666666666
+      },
+      "flows": {
+        "melt": 0,
+        "freeze": 0,
+        "sublimation": 8,
+        "evaporation": 0,
+        "deposition": 0,
+        "condensation": 0
+      },
+      "diagnostics": {
+        "groundTempC": -67.78666666666666,
+        "localPressureMbar": 0,
+        "meltPointC": 0,
+        "waterActivity": null,
+        "availableLiquidFraction": 0,
+        "poreRetainedKgM2": 0,
+        "exposedLiquidKgM2": 0,
+        "coverage": 0,
+        "bulkCanRetainLiquid": false,
+        "vaporPartialMbar": 0,
+        "saltTotal": 0,
+        "saltDissolved": 0,
+        "reason": "При таком давлении устойчивая жидкая фаза этого состава невозможна.",
+        "sensibleHeatMJ": -22.671999999999997,
+        "boundaryHeatMJ": 0,
+        "latentHeatMJ": 22.672
+      },
+      "coverage": 0
+    }
+  },
+  "replay": {
+    "days": 687,
+    "hours": [
+      24,
+      12,
+      6,
+      3,
+      1.5,
+      0.75
+    ],
+    "probe": "diagnostic fast-branch attempts per substep, verified byte-identical result of instrumented and actual candidate calls",
+    "boundaries": "VIII integer days only, repeated endpoint T/P inside each day",
+    "singleDay": [
+      {
+        "site": "valles",
+        "day": 0,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": -44.86027769499808,
+          "pressureMbar": 11.119539337156615,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 7.998868888625233,
+          "liquid": 0,
+          "vapor": 0.0011311113747673512,
+          "groundTempC": -45.76970553804908
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 7.998868888625233,
+              "liquid": 0,
+              "vapor": 0.0011311113747673512,
+              "groundTempC": -45.76970553804908
+            },
+            "heat": 0.13078625942811298,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011311113747673512,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.247402347028583e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 7.998875166080588,
+              "liquid": 0,
+              "vapor": 0.0011248339194112828,
+              "groundTempC": -45.76938173939356
+            },
+            "heat": 0.1309627483129467,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011248339194112828,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.3600232051658168e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 7.99887853241043,
+              "liquid": 0,
+              "vapor": 0.0011214675895700214,
+              "groundTempC": -45.7692298872152
+            },
+            "heat": 0.13104431944119302,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011214675895700214,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.733924198139448e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 7.998880275541616,
+              "liquid": 0,
+              "vapor": 0.001119724458383421,
+              "groundTempC": -45.769156312101124
+            },
+            "heat": 0.1310835244758532,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.001119724458383421,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 4.274358644806853e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 7.998881162499329,
+              "liquid": 0,
+              "vapor": 0.0011188375006704237,
+              "groundTempC": -45.769120093039554
+            },
+            "heat": 0.1311027422746344,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011188375006704237,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 7.382983113757291e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 7.998881609877405,
+              "liquid": 0,
+              "vapor": 0.0011183901225975763,
+              "groundTempC": -45.76910212327759
+            },
+            "heat": 0.13111225626237327,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011183901225975763,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 2.335631688055173e-14
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 7,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": -36.83663256637322,
+          "pressureMbar": 24.083938099917912,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 7.997076771416941,
+          "liquid": 0,
+          "vapor": 0.002923228583059481,
+          "groundTempC": -40.674224642145234
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 7.997076771416941,
+              "liquid": 0,
+              "vapor": 0.002923228583059481,
+              "groundTempC": -40.674224642145234
+            },
+            "heat": 0.5550858277956213,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00009618204489985018,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.55351295663786e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 7.99709774064652,
+              "liquid": 0,
+              "vapor": 0.0029022593534801956,
+              "groundTempC": -40.674112394954626
+            },
+            "heat": 0.5550937493133572,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00007521281532056453,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.3306690738754696e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 7.997108873518257,
+              "liquid": 0,
+              "vapor": 0.0028911264817440925,
+              "groundTempC": -40.67405644009128
+            },
+            "heat": 0.5550957716728712,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00006407994358446198,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 7.216449660063518e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 7.9971146086127485,
+              "liquid": 0,
+              "vapor": 0.0028853913872520466,
+              "groundTempC": -40.674028471395026
+            },
+            "heat": 0.5550962996328205,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00005834484909241562,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 8.1601392309949e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 7.9971175191607955,
+              "liquid": 0,
+              "vapor": 0.00288248083920506,
+              "groundTempC": -40.674014485127806
+            },
+            "heat": 0.5550964428999924,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000055434301045428594,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 5.995204332975845e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 7.997118985290191,
+              "liquid": 0,
+              "vapor": 0.002881014709807277,
+              "groundTempC": -40.67400749100679
+            },
+            "heat": 0.555096484361876,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00005396817164764667,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.3988810110276972e-14
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 30,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": -26.905943558552657,
+          "pressureMbar": 58.71307727791757,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 7.994920630126029,
+          "liquid": 0,
+          "vapor": 0.0050793698739709,
+          "groundTempC": -27.967795507257215
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 7.994920630126029,
+              "liquid": 0,
+              "vapor": 0.0050793698739709,
+              "groundTempC": -27.967795507257215
+            },
+            "heat": 0.1536053364440845,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000005388890491751284,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 5.828670879282072e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 7.994929237069313,
+              "liquid": 0,
+              "vapor": 0.0050707629306878535,
+              "groundTempC": -27.967758409175566
+            },
+            "heat": 0.1536032032158099,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000004134778229771104,
+              "evaporation": 0,
+              "deposition": 0.000007352831021066178,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.6645352591003757e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 7.994933843863745,
+              "liquid": 0,
+              "vapor": 0.005066156136256173,
+              "groundTempC": -27.96773948422565
+            },
+            "heat": 0.15360150253034255,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0000024047918344256168,
+              "evaporation": 0,
+              "deposition": 0.00001022963905740253,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 2.9698465908722937e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 7.994936227301856,
+              "liquid": 0,
+              "vapor": 0.005063772698145196,
+              "groundTempC": -27.967729911051194
+            },
+            "heat": 0.15360049177141016,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0000019349685330476615,
+              "evaporation": 0,
+              "deposition": 0.000012143253867001206,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.497202527569243e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 7.994937439580397,
+              "liquid": 0,
+              "vapor": 0.005062560419603469,
+              "groundTempC": -27.96772509464792
+            },
+            "heat": 0.15359994601597682,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0000017037912942381675,
+              "evaporation": 0,
+              "deposition": 0.000013124355169918265,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 8.520961713998076e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 7.994938050929678,
+              "liquid": 0,
+              "vapor": 0.005061949070319882,
+              "groundTempC": -27.967722678721316
+            },
+            "heat": 0.1535996630080816,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0000015848396099113442,
+              "evaporation": 0,
+              "deposition": 0.000013616752769180316,
+              "condensation": 0
+            },
+            "maxM": 2.6645352591003757e-15,
+            "maxH": 7.93809462606987e-15
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 67,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": -7.330980639433969,
+          "pressureMbar": 100.49441890913248,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 7.0707502234526505,
+          "liquid": 0.9096594176146561,
+          "vapor": 0.019590358932692765,
+          "groundTempC": -7.964394142420783
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 7.0707502234526505,
+              "liquid": 0.9096594176146561,
+              "vapor": 0.019590358932692765,
+              "groundTempC": -7.964394142420783
+            },
+            "heat": 0.0903019692322231,
+            "flows": {
+              "melt": 0.01473178129730135,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00023593046940060923,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 4.3021142204224816e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 7.070711109231588,
+              "liquid": 0.9097148939750034,
+              "vapor": 0.019573996793407867,
+              "groundTempC": -7.963862919843828
+            },
+            "heat": 0.09059286158001811,
+            "flows": {
+              "melt": 0.014770895518363747,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00021956833011571532,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 1.5265566588595902e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 7.070693185813234,
+              "liquid": 0.9097416295022293,
+              "vapor": 0.01956518468453647,
+              "groundTempC": -7.963606935321718
+            },
+            "heat": 0.09073040844283595,
+            "flows": {
+              "melt": 0.014788818936718129,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00021075622124431292,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 2.3592239273284576e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 7.07068462847753,
+              "liquid": 0.9097547591984857,
+              "vapor": 0.019560612323983567,
+              "groundTempC": -7.963481228603826
+            },
+            "heat": 0.09079725972231541,
+            "flows": {
+              "melt": 0.014797376272421836,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00020618386069141622,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.6653345369377348e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 7.07068045045396,
+              "liquid": 0.9097612660983535,
+              "vapor": 0.019558283447684326,
+              "groundTempC": -7.963418931548884
+            },
+            "heat": 0.0908302112244096,
+            "flows": {
+              "melt": 0.014801554295990393,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00020385498439217655,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 2.6645352591003757e-15,
+            "maxH": 6.265821195228227e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 7.0706783865508,
+              "liquid": 0.9097645052569229,
+              "vapor": 0.019557108192277108,
+              "groundTempC": -7.963387920216062
+            },
+            "heat": 0.09084656922923422,
+            "flows": {
+              "melt": 0.014803618199152546,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00020267972898495068,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 3.5318969970887792e-15
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 180,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": 13.144263868697713,
+          "pressureMbar": 173.4524128206029,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 7.947996375102587,
+          "vapor": 0.0520036248974142,
+          "groundTempC": 11.684700640744655
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 7.947996375102587,
+              "vapor": 0.0520036248974142,
+              "groundTempC": 11.684700640744655
+            },
+            "heat": 0.2106442187948146,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000826671464761237,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 9.43689570931383e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948083078501704,
+              "vapor": 0.051916921498297006,
+              "groundTempC": 11.685209642643228
+            },
+            "heat": 0.2107328614361653,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0007399680656440494,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.2628786905111156e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948129521974074,
+              "vapor": 0.05187047802592668,
+              "groundTempC": 11.685461378538031
+            },
+            "heat": 0.21076779429212175,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006935245932737239,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.2212453270876722e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948153557928413,
+              "vapor": 0.051846442071588464,
+              "groundTempC": 11.685586786325354
+            },
+            "heat": 0.2107829490786713,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006694886389355,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 3.4139358007223564e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 7.9481657848394205,
+              "vapor": 0.05183421516058127,
+              "groundTempC": 11.685649404014985
+            },
+            "heat": 0.21078995241493112,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006572617279283065,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.8596235662471372e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948171951214927,
+              "vapor": 0.051828048785076464,
+              "groundTempC": 11.685680694912302
+            },
+            "heat": 0.2107933110145575,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006510953524235158,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.6237011735142914e-15
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 365,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": 17.079991388496666,
+          "pressureMbar": 225.20480098122553,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 7.9482377658681465,
+          "vapor": 0.05176223413185597,
+          "groundTempC": 15.707237367695406
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 7.9482377658681465,
+              "vapor": 0.05176223413185597,
+              "groundTempC": 15.707237367695406
+            },
+            "heat": 0.19796890180770305,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0010213989817960906,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.996003610813204e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948317370633039,
+              "vapor": 0.051682629366962864,
+              "groundTempC": 15.707765620970005
+            },
+            "heat": 0.1980868418602305,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000941794216902981,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.7755575615628914e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948360031663151,
+              "vapor": 0.051639968336850355,
+              "groundTempC": 15.708025157525373
+            },
+            "heat": 0.19813591121816979,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0008991331867904727,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.060851489460447e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948382115154946,
+              "vapor": 0.05161788484505651,
+              "groundTempC": 15.708154021935277
+            },
+            "heat": 0.19815802113462622,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0008770496949966296,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.5959455978986625e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948393350142269,
+              "vapor": 0.05160664985773213,
+              "groundTempC": 15.708218258428204
+            },
+            "heat": 0.19816847556207445,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0008658147076722424,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.941291737419306e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 7.948399016584313,
+              "vapor": 0.05160098341569006,
+              "groundTempC": 15.70825033151849
+            },
+            "heat": 0.19817355331113465,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0008601482656301737,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 5.856426454897701e-15
+          }
+        ]
+      },
+      {
+        "site": "valles",
+        "day": 686,
+        "forcing": {
+          "siteId": "valles",
+          "localTempC": 6.644324150660918,
+          "pressureMbar": 257.1362357530839,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 7.977094382028792,
+          "vapor": 0.022905617971212728,
+          "groundTempC": 6.04128452057229
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977094382028792,
+              "vapor": 0.022905617971212728,
+              "groundTempC": 6.04128452057229
+            },
+            "heat": 0.08703583478340522,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003330350949812679,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 8.465450562766819e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977110226752023,
+              "vapor": 0.02288977324798149,
+              "groundTempC": 6.041419797523303
+            },
+            "heat": 0.08707738914593496,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003171903717500323,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 5.065392549852277e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977118727700525,
+              "vapor": 0.022881272299480667,
+              "groundTempC": 6.041485499050249
+            },
+            "heat": 0.08709555769085019,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003086894232492064,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 5.412337245047638e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977123131064227,
+              "vapor": 0.022876868935777846,
+              "groundTempC": 6.041517932055963
+            },
+            "heat": 0.08710400908502103,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00030428605954638585,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.1639994523804376e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977125372047594,
+              "vapor": 0.02287462795241243,
+              "groundTempC": 6.041534052313833
+            },
+            "heat": 0.08710807878133066,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003020450761809702,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.3739009929736312e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 7.977126502502708,
+              "vapor": 0.022873497497295454,
+              "groundTempC": 6.041542089399522
+            },
+            "heat": 0.08711007489495012,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003009146210639998,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 1.7208456881689926e-15
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 0,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": -42.5907215523324,
+          "pressureMbar": 13.425848982523036,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 23.998839456346747,
+          "liquid": 0,
+          "vapor": 0.0011605436532528975,
+          "groundTempC": -43.45265241151441
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 23.998839456346747,
+              "liquid": 0,
+              "vapor": 0.0011605436532528975,
+              "groundTempC": -43.45265241151441
+            },
+            "heat": 0.09819023856110104,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011605436532528975,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 5.9396931817445875e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 23.998842636255514,
+              "liquid": 0,
+              "vapor": 0.0011573637444883859,
+              "groundTempC": -43.45254193457821
+            },
+            "heat": 0.09828617978905418,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011573637444883859,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.199040866595169e-14
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 23.99884429967813,
+              "liquid": 0,
+              "vapor": 0.0011557003218702361,
+              "groundTempC": -43.45248885491534
+            },
+            "heat": 0.09833189132907143,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011557003218702361,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 7.882583474838611e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 23.99884515032982,
+              "liquid": 0,
+              "vapor": 0.0011548496701787752,
+              "groundTempC": -43.45246283444542
+            },
+            "heat": 0.0983542000286059,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011548496701787752,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 6.5503158452884236e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 23.99884558046414,
+              "liquid": 0,
+              "vapor": 0.0011544195358632377,
+              "groundTempC": -43.45244995156614
+            },
+            "heat": 0.09836521976325838,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011544195358632377,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.5237811012980274e-14
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 23.998845796742696,
+              "liquid": 0,
+              "vapor": 0.0011542032573079813,
+              "groundTempC": -43.452443541658376
+            },
+            "heat": 0.09837069624221223,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0011542032573079813,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.0658141036401503e-14,
+            "maxH": 1.2795320358804929e-14
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 7,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": -34.653413650890876,
+          "pressureMbar": 28.88480865440052,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 23.996733595108154,
+          "liquid": 0,
+          "vapor": 0.0032664048918404965,
+          "groundTempC": -40.239934510116456
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 23.996733595108154,
+              "liquid": 0,
+              "vapor": 0.0032664048918404965,
+              "groundTempC": -40.239934510116456
+            },
+            "heat": 0.6389504349915068,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00007790322917067548,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 6.772360450213455e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 23.996746925951847,
+              "liquid": 0,
+              "vapor": 0.003253074048149818,
+              "groundTempC": -40.23989041117942
+            },
+            "heat": 0.6389545493706743,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0000645723854799963,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 7.993605777301127e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 23.996753844109765,
+              "liquid": 0,
+              "vapor": 0.003246155890230243,
+              "groundTempC": -40.23986828275629
+            },
+            "heat": 0.6389559653130967,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00005765422756042137,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.884981308350689e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 23.99675736745962,
+              "liquid": 0,
+              "vapor": 0.003242632540378417,
+              "groundTempC": -40.239857195254366
+            },
+            "heat": 0.6389565132664548,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00005413087770859598,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.2795320358804929e-14
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 23.996759145335158,
+              "liquid": 0,
+              "vapor": 0.0032408546648341812,
+              "groundTempC": -40.23985164524536
+            },
+            "heat": 0.6389567472757227,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00005235300216435999,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 2.1538326677728037e-14
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 23.99676003833949,
+              "liquid": 0,
+              "vapor": 0.0032399616604998375,
+              "groundTempC": -40.23984886862248
+            },
+            "heat": 0.6389568542931559,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000051459997830015524,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 2.3703261575747092e-14
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 30,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": -21.162504151569017,
+          "pressureMbar": 69.55878117174673,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 23.992678082715383,
+          "liquid": 0,
+          "vapor": 0.007321917284611975,
+          "groundTempC": -24.42358503838399
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 23.992678082715383,
+              "liquid": 0,
+              "vapor": 0.007321917284611975,
+              "groundTempC": -24.42358503838399
+            },
+            "heat": 0.37294065132149856,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00016525653623694064,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.1102230246251565e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 23.992693503929107,
+              "liquid": 0,
+              "vapor": 0.007306496070887139,
+              "groundTempC": -24.423527447580668
+            },
+            "heat": 0.3729516588649642,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0001498353225121042,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.1102230246251565e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 23.992701538376927,
+              "liquid": 0,
+              "vapor": 0.007298461623069254,
+              "groundTempC": -24.423498624471527
+            },
+            "heat": 0.37295627119352737,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00014180087469422005,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.886579864025407e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 23.992705638695636,
+              "liquid": 0,
+              "vapor": 0.007294361304355854,
+              "groundTempC": -24.423484197952444
+            },
+            "heat": 0.37295835608342814,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00013770055598082034,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 5.2735593669694936e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 23.992707709898532,
+              "liquid": 0,
+              "vapor": 0.007292290101458574,
+              "groundTempC": -24.42347697994819
+            },
+            "heat": 0.3729593433984574,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00013562935308353941,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 5.10702591327572e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 23.992708750794772,
+              "liquid": 0,
+              "vapor": 0.0072912492052123355,
+              "groundTempC": -24.423473369634515
+            },
+            "heat": 0.3729598232964798,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00013458845683730067,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.0658141036401503e-14,
+            "maxH": 1.1907141939104804e-14
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 67,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": -1.6482409803796818,
+          "pressureMbar": 117.68153845319311,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 21.544757090724374,
+          "liquid": 2.431725962354686,
+          "vapor": 0.02351694692093842,
+          "groundTempC": -5.828103726930092
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 21.544757090724374,
+              "liquid": 2.431725962354686,
+              "vapor": 0.02351694692093842,
+              "groundTempC": -5.828103726930092
+            },
+            "heat": 0.47136109493102696,
+            "flows": {
+              "melt": 0.16070340688129559,
+              "freeze": 0.000026736305666741345,
+              "sublimation": 0,
+              "evaporation": 0.0008750922318175332,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.3322676295501878e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 21.544198054216032,
+              "liquid": 2.432335700916458,
+              "vapor": 0.02346624486750998,
+              "groundTempC": -5.826552878137892
+            },
+            "heat": 0.472894364343833,
+            "flows": {
+              "melt": 0.16124858891109817,
+              "freeze": 0.000012881827125443834,
+              "sublimation": 0,
+              "evaporation": 0.0008243901783890975,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.3877787807814457e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 21.54392088502177,
+              "liquid": 2.432639440545119,
+              "vapor": 0.02343967443310955,
+              "groundTempC": -5.8257806378036765
+            },
+            "heat": 0.4736541410862183,
+            "flows": {
+              "melt": 0.16151920456037772,
+              "freeze": 0.00000632828214497394,
+              "sublimation": 0,
+              "evaporation": 0.0007978197439886649,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 8.881784197001252e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 21.543782897154255,
+              "liquid": 2.432791026965132,
+              "vapor": 0.023426075880613732,
+              "groundTempC": -5.825395315436283
+            },
+            "heat": 0.47403228890175125,
+            "flows": {
+              "melt": 0.1616554920355071,
+              "freeze": 0.000004627889757191639,
+              "sublimation": 0,
+              "evaporation": 0.0007842211914928439,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 2.1649348980190553e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 21.543714053572593,
+              "liquid": 2.4328667492296634,
+              "vapor": 0.02341919719773543,
+              "groundTempC": -5.825202853860022
+            },
+            "heat": 0.4742209244482749,
+            "flows": {
+              "melt": 0.1617235022955299,
+              "freeze": 0.000003794568126380682,
+              "sublimation": 0,
+              "evaporation": 0.0007773425086145426,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.0658141036401503e-14,
+            "maxH": 3.6637359812630166e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 21.543679669515193,
+              "liquid": 2.432904592615015,
+              "vapor": 0.02341573786979286,
+              "groundTempC": -5.8251066729894525
+            },
+            "heat": 0.4743151322306375,
+            "flows": {
+              "melt": 0.16175747391235218,
+              "freeze": 0.0000033821275402523554,
+              "sublimation": 0,
+              "evaporation": 0.0007738831806719761,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 2.886579864025407e-15
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 180,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": 15.348712796662465,
+          "pressureMbar": 200.53278731938778,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 23.9237180376391,
+          "vapor": 0.07628196236090155,
+          "groundTempC": 14.904063275270156
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 23.9237180376391,
+              "vapor": 0.07628196236090155,
+              "groundTempC": 14.904063275270156
+            },
+            "heat": 0.050973876908390635,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003840589221444703
+            },
+            "maxM": 0,
+            "maxH": 3.5388358909926865e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 23.9237322150039,
+              "vapor": 0.07626778499610433,
+              "groundTempC": 14.90406859735634
+            },
+            "heat": 0.05094348947826932,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003982362869416841
+            },
+            "maxM": 0,
+            "maxH": 2.525757381022231e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 23.923739623765808,
+              "vapor": 0.07626037623419622,
+              "groundTempC": 14.904072246335428
+            },
+            "heat": 0.0509284341036348,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0004056450488498036
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.9376861226660935e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 23.923743410848815,
+              "vapor": 0.07625658915118924,
+              "groundTempC": 14.904074318764719
+            },
+            "heat": 0.05092093520394608,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0004094321318567739
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 3.635980405647388e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 23.923745325409197,
+              "vapor": 0.07625467459080922,
+              "groundTempC": 14.904075417117438
+            },
+            "heat": 0.05091719223807849,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00041134669223679814
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 5.377642775528102e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 23.92374628798754,
+              "vapor": 0.07625371201246499,
+              "groundTempC": 14.904075981849562
+            },
+            "heat": 0.05091532228773555,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00041230927058100945
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 5.7870375158586285e-15
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 365,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": 19.15699055449438,
+          "pressureMbar": 260.10827181065554,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 23.929647145452055,
+          "vapor": 0.07035285454794046,
+          "groundTempC": 18.05699046087756
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 23.929647145452055,
+              "vapor": 0.07035285454794046,
+              "groundTempC": 18.05699046087756
+            },
+            "heat": 0.1258098363260314,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000021113512512744395,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.718447854656915e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 23.9296791233609,
+              "vapor": 0.07032087663909897,
+              "groundTempC": 18.057070978845164
+            },
+            "heat": 0.12580638362315366,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000014129483886824264,
+              "deposition": 0,
+              "condensation": 0.00002499388021557159
+            },
+            "maxM": 0,
+            "maxH": 4.038436252074007e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 23.929695835976606,
+              "vapor": 0.0703041640233885,
+              "groundTempC": 18.05711195761963
+            },
+            "heat": 0.12580353191961666,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00000791549849386834,
+              "deposition": 0,
+              "condensation": 0.000035492510533083946
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 3.573530360512223e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 23.929704378986887,
+              "vapor": 0.07029562101310487,
+              "groundTempC": 18.057132640763825
+            },
+            "heat": 0.12580182338088805,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000006066553689572005,
+              "deposition": 0,
+              "condensation": 0.00004218657601241934
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 9.922618282587337e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 23.929708697907625,
+              "vapor": 0.07029130209237426,
+              "groundTempC": 18.057143032535116
+            },
+            "heat": 0.1258008982617968,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000005131801015161725,
+              "deposition": 0,
+              "condensation": 0.00004557074406860979
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 6.286637876939949e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 23.92971086931543,
+              "vapor": 0.0702891306845622,
+              "groundTempC": 18.05714824119271
+            },
+            "heat": 0.12580041796697947,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.000004661834273577788,
+              "deposition": 0,
+              "condensation": 0.0000472721851390832
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 8.631984016460592e-15
+          }
+        ]
+      },
+      {
+        "site": "hellas",
+        "day": 686,
+        "forcing": {
+          "siteId": "hellas",
+          "localTempC": 10.022478489420504,
+          "pressureMbar": 298.91494314451836,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 0,
+          "liquid": 23.97082353430061,
+          "vapor": 0.029176465699392123,
+          "groundTempC": 8.160348408449481
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0,
+              "liquid": 23.97082353430061,
+              "vapor": 0.029176465699392123,
+              "groundTempC": 8.160348408449481
+            },
+            "heat": 0.212883608931542,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00034468912145863646,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 6.661338147750939e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0,
+              "liquid": 23.970847554490273,
+              "vapor": 0.029152445509731086,
+              "groundTempC": 8.16043427942095
+            },
+            "heat": 0.21290513588028465,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003206689317975992,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.067790383364354e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0,
+              "liquid": 23.970860101229107,
+              "vapor": 0.029139898770893596,
+              "groundTempC": 8.16047717822168
+            },
+            "heat": 0.21291452289388282,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00030812219296010815,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.27675647831893e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0,
+              "liquid": 23.970866512926907,
+              "vapor": 0.02913348707309911,
+              "groundTempC": 8.160498632997118
+            },
+            "heat": 0.21291887568606252,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00030171049516562303,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 3.6637359812630166e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0,
+              "liquid": 23.970869753889982,
+              "vapor": 0.029130246110012595,
+              "groundTempC": 8.160509363554118
+            },
+            "heat": 0.2129209673074957,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0002984695320791053,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.0658141036401503e-14,
+            "maxH": 3.95516952522712e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0,
+              "liquid": 23.9708713832173,
+              "vapor": 0.02912861678270408,
+              "groundTempC": 8.160514729853606
+            },
+            "heat": 0.21292199197374456,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0002968402047705866,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 6.328271240363392e-15
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 0,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -72.63501433367978,
+          "pressureMbar": 1.275338666660197,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.9998225817156787,
+          "liquid": 0,
+          "vapor": 0.00017741828432123478,
+          "groundTempC": -73.37825681327165
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.9998225817156787,
+              "liquid": 0,
+              "vapor": 0.00017741828432123478,
+              "groundTempC": -73.37825681327165
+            },
+            "heat": 0.13633625182057665,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00017741828432123478,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.942890293094024e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.9998244335183197,
+              "liquid": 0,
+              "vapor": 0.0001755664816802438,
+              "groundTempC": -73.37812625703405
+            },
+            "heat": 0.13638322630692476,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0001755664816802438,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.3576253716537394e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.9998254521599461,
+              "liquid": 0,
+              "vapor": 0.00017454784005391924,
+              "groundTempC": -73.37806687537305
+            },
+            "heat": 0.13640409214096424,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00017454784005391924,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 7.355227538141662e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.9998259866250918,
+              "liquid": 0,
+              "vapor": 0.00017401337490809162,
+              "groundTempC": -73.37803851784179
+            },
+            "heat": 0.1364139204792342,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00017401337490809162,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 8.520961713998076e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.9998262604060044,
+              "liquid": 0,
+              "vapor": 0.00017373959399553105,
+              "groundTempC": -73.37802465599613
+            },
+            "heat": 0.13641868932240656,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00017373959399553105,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 1.0505485370515544e-14
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.999826398967474,
+              "liquid": 0,
+              "vapor": 0.0001736010325262148,
+              "groundTempC": -73.37801780232226
+            },
+            "heat": 0.1364210381087385,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.0001736010325262148,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 1.1199374760906267e-14
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 7,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -65.9602039191293,
+          "pressureMbar": 2.9835573875614716,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.9995455678210277,
+          "liquid": 0,
+          "vapor": 0.0004544321789720872,
+          "groundTempC": -67.7752717244663
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.9995455678210277,
+              "liquid": 0,
+              "vapor": 0.0004544321789720872,
+              "groundTempC": -67.7752717244663
+            },
+            "heat": 0.33348578140032586,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000018569203439123255,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.829470157119431e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.9995497497196921,
+              "liquid": 0,
+              "vapor": 0.0004502502803077075,
+              "groundTempC": -67.77523588677602
+            },
+            "heat": 0.3334882649756289,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000014387304774743525,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.942890293094024e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.9995520323683105,
+              "liquid": 0,
+              "vapor": 0.0004479676316893114,
+              "groundTempC": -67.7752183873345
+            },
+            "heat": 0.3334887957260452,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000012104656156347446,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.733124920302089e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.9995532252274397,
+              "liquid": 0,
+              "vapor": 0.0004467747725598974,
+              "groundTempC": -67.7752097130478
+            },
+            "heat": 0.33348888487795236,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000010911797026933426,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 8.743006318923108e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.9995538350172322,
+              "liquid": 0,
+              "vapor": 0.0004461649827679119,
+              "groundTempC": -67.77520539121011
+            },
+            "heat": 0.33348888546875577,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000010314365554120543,
+              "evaporation": 0,
+              "deposition": 1.2358319172678646e-8,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 1.5154544286133387e-14
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.9995541433133808,
+              "liquid": 0,
+              "vapor": 0.0004458566866188956,
+              "groundTempC": -67.77520323368086
+            },
+            "heat": 0.3334888747691599,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000010032844311269779,
+              "evaporation": 0,
+              "deposition": 3.9133225338102346e-8,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 1.759703494030873e-14
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 30,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -57.615850318467245,
+          "pressureMbar": 8.373771787263735,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.999405070220497,
+          "liquid": 0,
+          "vapor": 0.0005949297795030198,
+          "groundTempC": -58.66029651605674
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.999405070220497,
+              "liquid": 0,
+              "vapor": 0.0005949297795030198,
+              "groundTempC": -58.66029651605674
+            },
+            "heat": 0.1918942857416438,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000013569971703014891,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.107825191113079e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.9994079068939279,
+              "liquid": 0,
+              "vapor": 0.0005920931060721422,
+              "groundTempC": -58.66027154632064
+            },
+            "heat": 0.19189623450358068,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000010733298272137234,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.3861802251067274e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.9994094646138683,
+              "liquid": 0,
+              "vapor": 0.000590535386131703,
+              "groundTempC": -58.66025934060976
+            },
+            "heat": 0.19189670220961624,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000009175578331698153,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.0539125955565396e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.9994102812301962,
+              "liquid": 0,
+              "vapor": 0.0005897187698037844,
+              "groundTempC": -58.660253283387625
+            },
+            "heat": 0.19189681080779397,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.00000835896200377963,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 7.216449660063518e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.999410699366158,
+              "liquid": 0,
+              "vapor": 0.0005893006338422049,
+              "groundTempC": -58.660250263222544
+            },
+            "heat": 0.19189683387651496,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000007940826042199945,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.9960036108132044e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.9994109109413174,
+              "liquid": 0,
+              "vapor": 0.000589089058682993,
+              "groundTempC": -58.660248754884066
+            },
+            "heat": 0.19189683760790022,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0.000007729250882988031,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 1.2462253451417382e-14
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 67,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -39.57358384416975,
+          "pressureMbar": 16.381657517458805,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.9965980882463172,
+          "liquid": 0,
+          "vapor": 0.003401911753682571,
+          "groundTempC": -39.52133278725005
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.9965980882463172,
+              "liquid": 0,
+              "vapor": 0.003401911753682571,
+              "groundTempC": -39.52133278725005
+            },
+            "heat": -0.009544979458946223,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.000042939596096609394,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.4988010832439613e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.996597439355999,
+              "liquid": 0,
+              "vapor": 0.0034025606440007098,
+              "groundTempC": -39.52136549841308
+            },
+            "heat": -0.009556224968995785,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.000042290705778470474,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.2100377083944522e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.996597079832449,
+              "liquid": 0,
+              "vapor": 0.0034029201675506754,
+              "groundTempC": -39.52138045297176
+            },
+            "heat": -0.009561187902725796,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00004193118222850463,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.875372245332187e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.996596890510873,
+              "liquid": 0,
+              "vapor": 0.003403109489126592,
+              "groundTempC": -39.521387615724734
+            },
+            "heat": -0.009563516466574587,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.0000417418606525876,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 6.387251838546604e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.9965967933535045,
+              "liquid": 0,
+              "vapor": 0.003403206646495294,
+              "groundTempC": -39.52139112266182
+            },
+            "heat": -0.009564643897411577,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.000041644703283886195,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 1.2033776752851111e-14
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.996596744136823,
+              "liquid": 0,
+              "vapor": 0.0034032558631766083,
+              "groundTempC": -39.52139285802867
+            },
+            "heat": -0.009565198564094124,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00004159548660257159,
+              "condensation": 0
+            },
+            "maxM": 2.220446049250313e-16,
+            "maxH": 8.675352103360012e-15
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 180,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -14.664887482316189,
+          "pressureMbar": 32.75613075393187,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.876387712761291,
+          "liquid": 0.10528285179380734,
+          "vapor": 0.018329435444901843,
+          "groundTempC": -15.678052803966459
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.876387712761291,
+              "liquid": 0.10528285179380734,
+              "vapor": 0.018329435444901843,
+              "groundTempC": -15.678052803966459
+            },
+            "heat": 0.18482665375558419,
+            "flows": {
+              "melt": 0.003157394928445717,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0007429048697122362,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.0269562977782698e-15
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.8764396629857847,
+              "liquid": 0.10528832654697656,
+              "vapor": 0.018272010467239058,
+              "groundTempC": -15.677050920441827
+            },
+            "heat": 0.18506649334629827,
+            "flows": {
+              "melt": 0.0031054447039521593,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006854798920494508,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 6.106226635438361e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.8764691251308738,
+              "liquid": 0.10529092914043597,
+              "vapor": 0.01823994572869033,
+              "groundTempC": -15.676574689355508
+            },
+            "heat": 0.18516698357799571,
+            "flows": {
+              "melt": 0.0030759825588628498,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006534151535007244,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.304512053934559e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.8764847845627104,
+              "liquid": 0.10529220117063304,
+              "vapor": 0.018223014266656744,
+              "groundTempC": -15.676341939711685
+            },
+            "heat": 0.18521252453020434,
+            "flows": {
+              "melt": 0.0030603231270263237,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006364836914671409,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 3.1363800445660672e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.876492854053548,
+              "liquid": 0.10529283041527646,
+              "vapor": 0.018214315531175956,
+              "groundTempC": -15.676226806289455
+            },
+            "heat": 0.18523413585045953,
+            "flows": {
+              "melt": 0.003052253636188912,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006277849559863436,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 2.9698465908722937e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.8764969497433648,
+              "liquid": 0.10529314341280557,
+              "vapor": 0.018209906843829473,
+              "groundTempC": -15.676169537503037
+            },
+            "heat": 0.18524465368625967,
+            "flows": {
+              "melt": 0.0030481579463715602,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0006233762686398688,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 3.1086244689504383e-15
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 365,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -11.749618844746733,
+          "pressureMbar": 43.01435202346566,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.8495487171776726,
+          "liquid": 0.13040476781301522,
+          "vapor": 0.02004651500931231,
+          "groundTempC": -12.135198262918037
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.8495487171776726,
+              "liquid": 0.13040476781301522,
+              "vapor": 0.02004651500931231,
+              "groundTempC": -12.135198262918037
+            },
+            "heat": 0.07005424297704332,
+            "flows": {
+              "melt": 0.0019779754330366828,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0004272353704389792,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.3306690738754696e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.8495667156649986,
+              "liquid": 0.1304096739091479,
+              "vapor": 0.020023610425853444,
+              "groundTempC": -12.134665557783011
+            },
+            "heat": 0.07020405207763947,
+            "flows": {
+              "melt": 0.001959976945710512,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0004043307869801141,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.8041124150158794e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.849577223246737,
+              "liquid": 0.13041197791546835,
+              "vapor": 0.020010798837794986,
+              "groundTempC": -12.134415404725686
+            },
+            "heat": 0.07026857479812329,
+            "flows": {
+              "melt": 0.0019494693639724725,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003915191989216559,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 8.604228440844963e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.849582876011603,
+              "liquid": 0.1304130970030802,
+              "vapor": 0.020004026985317242,
+              "groundTempC": -12.134293905748729
+            },
+            "heat": 0.07029835673424865,
+            "flows": {
+              "melt": 0.0019438165991065848,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00038474734644390927,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 2.761679773755077e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.8495858051595446,
+              "liquid": 0.1304136488468622,
+              "vapor": 0.0200005459935932,
+              "groundTempC": -12.13423399316624
+            },
+            "heat": 0.07031264095251712,
+            "flows": {
+              "melt": 0.0019408874511645247,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.0003812663547198667,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 2.0539125955565396e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.8495872958213815,
+              "liquid": 0.13041392290902268,
+              "vapor": 0.01999878126959523,
+              "groundTempC": -12.134204239007307
+            },
+            "heat": 0.07031963292504317,
+            "flows": {
+              "melt": 0.001939396789327058,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0.00037950163072190957,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 6.661338147750939e-16,
+            "maxH": 1.9307472287621863e-15
+          }
+        ]
+      },
+      {
+        "site": "olympus",
+        "day": 686,
+        "forcing": {
+          "siteId": "olympus",
+          "localTempC": -24.27091207084253,
+          "pressureMbar": 45.59727586219847,
+          "liquidus": "bodnar-1993"
+        },
+        "canonical": {
+          "ice": 1.993562806005082,
+          "liquid": 0,
+          "vapor": 0.0064371939949200265,
+          "groundTempC": -23.81467819438627
+        },
+        "oneDay": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.993562806005082,
+              "liquid": 0,
+              "vapor": 0.0064371939949200265,
+              "groundTempC": -23.81467819438627
+            },
+            "heat": -0.0837332703010154,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00007489749612300978,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 4.440892098500626e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.993553215323955,
+              "liquid": 0,
+              "vapor": 0.006446784676046996,
+              "groundTempC": -23.814782279417965
+            },
+            "heat": -0.08374772432337935,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00006530681499604071,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 4.996003610813204e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.9935478990135582,
+              "liquid": 0,
+              "vapor": 0.006452100986443743,
+              "groundTempC": -23.81483260385493
+            },
+            "heat": -0.08375278767450141,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00005999050459929338,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 1.762479051592436e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.993545098459885,
+              "liquid": 0,
+              "vapor": 0.006454901540117113,
+              "groundTempC": -23.814857456170884
+            },
+            "heat": -0.08375479183177134,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.0000571899509259231,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 1.349614864309956e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.993543660941943,
+              "liquid": 0,
+              "vapor": 0.006456339058058984,
+              "groundTempC": -23.814869819625084
+            },
+            "heat": -0.0837556632876046,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.000055752432984052344,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 3.760880495917718e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.99354293265937,
+              "liquid": 0,
+              "vapor": 0.006457067340631722,
+              "groundTempC": -23.814875987516178
+            },
+            "heat": -0.08375606649122755,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0.00005502415041131534,
+              "condensation": 0
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 4.1494585545365226e-15
+          }
+        ]
+      }
+    ],
+    "sites": {
+      "valles": {
+        "initial": {
+          "ice": 8,
+          "liquid": 0,
+          "vapor": 0,
+          "groundTempC": -45.98234002103578
+        },
+        "runs": {
+          "3": {
+            "maxM": 1.4210854715202004e-14,
+            "maxH": 5.684341886080802e-14,
+            "heat": 33.943487636410126,
+            "flows": {
+              "melt": 8.013914364127281,
+              "freeze": 0.02065682856500197,
+              "sublimation": 0.006751861621381148,
+              "evaporation": 0.21949204853134996,
+              "deposition": 0.000009397183655769627,
+              "condensation": 0.20346141988918717
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.07685714861714393,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.98196382804932,
+                "day": 672
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 3026,
+              "fast": 0,
+              "peakRatio": 0.10994426667268865,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.678527804247114,
+                "P": 196.18901391751433,
+                "pEq": 21.569857264399023,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.977226906920118,
+              "vapor": 0.022773093079887816,
+              "groundTempC": 6.041918151814817
+            }
+          },
+          "6": {
+            "maxM": 2.4868995751603507e-14,
+            "maxH": 4.263256414560601e-14,
+            "heat": 33.94348581871318,
+            "flows": {
+              "melt": 8.013703736973142,
+              "freeze": 0.02047181335332629,
+              "sublimation": 0.00677723131426914,
+              "evaporation": 0.21951942678345934,
+              "deposition": 0.000009154934087867263,
+              "condensation": 0.20349412517475096
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.07687052695881431,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.981962404469771,
+                "day": 672
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 1514,
+              "fast": 0,
+              "peakRatio": 0.10994528774812987,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.678673326533666,
+                "P": 196.18901391751433,
+                "pEq": 21.57005758818297,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.977206622011091,
+              "vapor": 0.022793377988889897,
+              "groundTempC": 6.041830601865855
+            }
+          },
+          "12": {
+            "maxM": 1.2434497875801753e-14,
+            "maxH": 4.973799150320701e-14,
+            "heat": 33.94347702918874,
+            "flows": {
+              "melt": 8.014449943695418,
+              "freeze": 0.021190725267435734,
+              "sublimation": 0.0067459590821447235,
+              "evaporation": 0.21967971838753303,
+              "deposition": 0.000005177510122830976,
+              "condensation": 0.20358794759405047
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.07689630715347819,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.9819659403206575,
+                "day": 671
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 758,
+              "fast": 0,
+              "peakRatio": 0.10994721617553607,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.678948087786015,
+                "P": 196.18901391751433,
+                "pEq": 21.570435924454202,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.977167447634496,
+              "vapor": 0.02283255236550459,
+              "groundTempC": 6.041652726089196
+            }
+          },
+          "24": {
+            "maxM": 5.329070518200751e-15,
+            "maxH": 5.684341886080802e-14,
+            "heat": 33.94343876989283,
+            "flows": {
+              "melt": 8.013629881668123,
+              "freeze": 0.0204603493934995,
+              "sublimation": 0.006830467725378721,
+              "evaporation": 0.21991745967681142,
+              "deposition": 0,
+              "condensation": 0.20384230943097756
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.0769441652841647,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.981974033400184,
+                "day": 671
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 380,
+              "fast": 0,
+              "peakRatio": 0.10995061332832307,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.679431796901547,
+                "P": 196.18901391751433,
+                "pEq": 21.57110240850961,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.977094382028792,
+              "vapor": 0.022905617971212728,
+              "groundTempC": 6.04128452057229
+            }
+          },
+          "1.5": {
+            "maxM": 3.8191672047105385e-14,
+            "maxH": 7.815970093361102e-14,
+            "heat": 33.9434879013908,
+            "flows": {
+              "melt": 8.013724228570222,
+              "freeze": 0.02047307535597958,
+              "sublimation": 0.006758472613258764,
+              "evaporation": 0.21946350443811632,
+              "deposition": 0.000009625827498649245,
+              "condensation": 0.2034495799097982
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.07685033404657667,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.981964550523145,
+                "day": 672
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 6062,
+              "fast": 0,
+              "peakRatio": 0.10994374195881883,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.678453013198634,
+                "P": 196.18901391751433,
+                "pEq": 21.569754321302312,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.9772372286859,
+              "vapor": 0.02276277131407839,
+              "groundTempC": 6.04196160080686
+            }
+          },
+          "0.75": {
+            "maxM": 3.552713678800501e-14,
+            "maxH": 1.4921397450962104e-13,
+            "heat": 33.94348787292686,
+            "flows": {
+              "melt": 8.013805805276327,
+              "freeze": 0.020548042206837862,
+              "sublimation": 0.006751910135186563,
+              "evaporation": 0.2194598634907515,
+              "deposition": 0.000009673204694653938,
+              "condensation": 0.20344453544196595
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.07684689498392638,
+                "day": 244
+              },
+              "liquidMax": {
+                "value": 7.981964914461611,
+                "day": 672
+              },
+              "condensed_liquid_first": 46,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 642,
+              "exposed_first": 82,
+              "exposed_last": 687,
+              "exposed_n": 606,
+              "wet_2_5pct_first": 88,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 600
+            },
+            "probe": {
+              "attempts": 12125,
+              "fast": 0,
+              "peakRatio": 0.10994347606063143,
+              "peak": {
+                "fromDay": 241,
+                "siteId": "valles",
+                "T": 18.67841511058329,
+                "P": 196.18901391751433,
+                "pEq": 21.569702154999124,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 7.977242435020705,
+              "vapor": 0.02275756497927762,
+              "groundTempC": 6.041983246428461
+            }
+          }
+        },
+        "differences": {
+          "24-12": {
+            "ice": {
+              "abs": 0.2186645696531988,
+              "signed": 0.2186645696531988,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.21875488877074112,
+              "signed": -0.21875488877074112,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.0003905537640184892,
+              "signed": 0.0003905537640184892,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.15937463361484663,
+              "signed": -0.15937463361484663,
+              "day": 100
+            }
+          },
+          "12-6": {
+            "ice": {
+              "abs": 0.11469933082588746,
+              "signed": 0.11469933082588746,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.11475097213737762,
+              "signed": -0.11475097213737762,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00020921027721886032,
+              "signed": 0.00020921027721886032,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.07254620650729736,
+              "signed": -0.07254620650729736,
+              "day": 100
+            }
+          },
+          "6-3": {
+            "ice": {
+              "abs": 0.05876988347525014,
+              "signed": 0.05876988347525014,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.0587974570545331,
+              "signed": -0.0587974570545331,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.0001082718149018197,
+              "signed": 0.0001082718149018197,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.03462225173326522,
+              "signed": -0.03462225173326522,
+              "day": 100
+            }
+          },
+          "3-1.5": {
+            "ice": {
+              "abs": 0.02975034497454665,
+              "signed": 0.02975034497454665,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.029764588001963688,
+              "signed": -0.029764588001963688,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.000055076444601606656,
+              "signed": 0.000055076444601606656,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.016914268511639498,
+              "signed": -0.016914268511639498,
+              "day": 100
+            }
+          },
+          "1.5-0.75": {
+            "ice": {
+              "abs": 0.014967861817442252,
+              "signed": 0.014967861817442252,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.014975099730531127,
+              "signed": -0.014975099730531127,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00002777640115178559,
+              "signed": 0.00002777640115178559,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.008299550723532709,
+              "signed": -0.008299550723532709,
+              "day": 100
+            }
+          }
+        },
+        "againstFinest": {
+          "3": {
+            "ice": {
+              "abs": 0.0447182067919889,
+              "signed": 0.0447182067919889,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.044739687732494815,
+              "signed": -0.044739687732494815,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00008285284575339225,
+              "signed": 0.00008285284575339225,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.025213819235172207,
+              "signed": -0.025213819235172207,
+              "day": 100
+            }
+          },
+          "6": {
+            "ice": {
+              "abs": 0.10348809026723904,
+              "signed": 0.10348809026723904,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.10353714478702791,
+              "signed": -0.10353714478702791,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00019112466065521194,
+              "signed": 0.00019112466065521194,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.05983607096843743,
+              "signed": -0.05983607096843743,
+              "day": 100
+            }
+          },
+          "12": {
+            "ice": {
+              "abs": 0.2181874210931265,
+              "signed": 0.2181874210931265,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.21828811692440553,
+              "signed": -0.21828811692440553,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00040033493787407226,
+              "signed": 0.00040033493787407226,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.13238227747573478,
+              "signed": -0.13238227747573478,
+              "day": 100
+            }
+          },
+          "24": {
+            "ice": {
+              "abs": 0.4368519907463253,
+              "signed": 0.4368519907463253,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.43704300569514665,
+              "signed": -0.43704300569514665,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.0007908887018925614,
+              "signed": 0.0007908887018925614,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.29175691109058144,
+              "signed": -0.29175691109058144,
+              "day": 100
+            }
+          },
+          "1.5": {
+            "ice": {
+              "abs": 0.014967861817442252,
+              "signed": 0.014967861817442252,
+              "day": 99
+            },
+            "liquid": {
+              "abs": 0.014975099730531127,
+              "signed": -0.014975099730531127,
+              "day": 99
+            },
+            "vapor": {
+              "abs": 0.00002777640115178559,
+              "signed": 0.00002777640115178559,
+              "day": 190
+            },
+            "groundTempC": {
+              "abs": 0.008299550723532709,
+              "signed": -0.008299550723532709,
+              "day": 100
+            }
+          }
+        }
+      },
+      "hellas": {
+        "initial": {
+          "ice": 24,
+          "liquid": 0,
+          "vapor": 0,
+          "groundTempC": -43.552548472406805
+        },
+        "runs": {
+          "3": {
+            "maxM": 1.2079226507921703e-13,
+            "maxH": 1.1368683772161603e-13,
+            "heat": 57.21619895895744,
+            "flows": {
+              "melt": 24.009340136561583,
+              "freeze": 0.017776811081323313,
+              "sublimation": 0.00843667451974048,
+              "evaporation": 0.22615439386466746,
+              "deposition": 0,
+              "condensation": 0.20555862744809975
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.10562437669989677,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.972279672084692,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 3110,
+              "fast": 0,
+              "peakRatio": 0.11711117855396169,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09468538772311,
+                "P": 228.9567342041228,
+                "pEq": 26.813392980510972,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.970967559063606,
+              "vapor": 0.029032440936307927,
+              "groundTempC": 8.160733481926535
+            }
+          },
+          "6": {
+            "maxM": 3.907985046680551e-14,
+            "maxH": 5.684341886080802e-14,
+            "heat": 57.216199470106766,
+            "flows": {
+              "melt": 24.00928843108439,
+              "freeze": 0.01774177953836248,
+              "sublimation": 0.008453348453976113,
+              "evaporation": 0.2261844386559273,
+              "deposition": 0,
+              "condensation": 0.20558386371531645
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.105640323970134,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.972280188547497,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 1555,
+              "fast": 0,
+              "peakRatio": 0.11711210767167238,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09481290594259,
+                "P": 228.9567342041228,
+                "pEq": 26.8136057082677,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.97094607660541,
+              "vapor": 0.029053923394586654,
+              "groundTempC": 8.160677487193528
+            }
+          },
+          "12": {
+            "maxM": 3.197442310920451e-14,
+            "maxH": 9.237055564881302e-14,
+            "heat": 57.21619915797521,
+            "flows": {
+              "melt": 24.009048562599567,
+              "freeze": 0.017534573378613916,
+              "sublimation": 0.008486010779074231,
+              "evaporation": 0.22627545841605212,
+              "deposition": 0,
+              "condensation": 0.20566550429920075
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.10567151537542009,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.97228118050131,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 777,
+              "fast": 0,
+              "peakRatio": 0.11711391743626726,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09506127707651,
+                "P": 228.9567342041228,
+                "pEq": 26.814020066059026,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.970904035104077,
+              "vapor": 0.02909596489592567,
+              "groundTempC": 8.160566523104064
+            }
+          },
+          "24": {
+            "maxM": 2.1316282072803006e-14,
+            "maxH": 2.2737367544323206e-13,
+            "heat": 57.21619320106215,
+            "flows": {
+              "melt": 24.00862093781883,
+              "freeze": 0.0171696051803103,
+              "sublimation": 0.008548667361487804,
+              "evaporation": 0.22655405506898757,
+              "deposition": 0,
+              "condensation": 0.2059262567310831
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.10573116481783208,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.972283009632815,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 391,
+              "fast": 0,
+              "peakRatio": 0.11711733914244608,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09553081907721,
+                "P": 228.9567342041228,
+                "pEq": 26.814803488731133,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.97082353430061,
+              "vapor": 0.029176465699392123,
+              "groundTempC": 8.160348408449481
+            }
+          },
+          "1.5": {
+            "maxM": 1.5987211554602254e-13,
+            "maxH": 1.4210854715202004e-13,
+            "heat": 57.21619853648265,
+            "flows": {
+              "melt": 24.00939267640566,
+              "freeze": 0.01782092709087238,
+              "sublimation": 0.008428250685245213,
+              "evaporation": 0.22614256307878203,
+              "deposition": 0,
+              "condensation": 0.20554923126232444
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.10561631391180888,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.9722794085823,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 6214,
+              "fast": 0,
+              "peakRatio": 0.1171107079886705,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09462080261827,
+                "P": 228.9567342041228,
+                "pEq": 26.813285241418672,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.970978417498454,
+              "vapor": 0.029021582501703194,
+              "groundTempC": 8.160761612044233
+            }
+          },
+          "0.75": {
+            "maxM": 1.6697754290362354e-13,
+            "maxH": 1.5631940186722204e-13,
+            "heat": 57.21619828350741,
+            "flows": {
+              "melt": 24.009405676175056,
+              "freeze": 0.01782969307833077,
+              "sublimation": 0.008424016903324706,
+              "evaporation": 0.2261373160274637,
+              "deposition": 0,
+              "condensation": 0.2055452091724102
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.10561226007044827,
+                "day": 252
+              },
+              "liquidMax": {
+                "value": 23.972279275493957,
+                "day": 680
+              },
+              "condensed_liquid_first": 42,
+              "condensed_liquid_last": 687,
+              "condensed_liquid_n": 646,
+              "exposed_first": 67,
+              "exposed_last": 687,
+              "exposed_n": 621,
+              "wet_2_5pct_first": 70,
+              "wet_2_5pct_last": 687,
+              "wet_2_5pct_n": 618
+            },
+            "probe": {
+              "attempts": 12428,
+              "fast": 0,
+              "peakRatio": 0.11711047121047682,
+              "peak": {
+                "fromDay": 248,
+                "siteId": "hellas",
+                "T": 22.09458830439562,
+                "P": 228.9567342041228,
+                "pEq": 26.813231029456716,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 0,
+              "liquid": 23.97098387624176,
+              "vapor": 0.029016123758378445,
+              "groundTempC": 8.160775710868299
+            }
+          }
+        },
+        "differences": {
+          "24-12": {
+            "ice": {
+              "abs": 0.452040895029997,
+              "signed": 0.452040895029997,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.4520696460810214,
+              "signed": -0.4520696460810214,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.000450206710474077,
+              "signed": 0.000450206710474077,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.18153018362020593,
+              "signed": -0.18153018362020593,
+              "day": 103
+            }
+          },
+          "12-6": {
+            "ice": {
+              "abs": 0.23220938153219173,
+              "signed": 0.23220938153219173,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.23222542331514262,
+              "signed": -0.23222542331514262,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.0002350923507508651,
+              "signed": 0.0002350923507508651,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.08600900424556238,
+              "signed": -0.08600900424556238,
+              "day": 103
+            }
+          },
+          "6-3": {
+            "ice": {
+              "abs": 0.11768750168057274,
+              "signed": 0.11768750168057274,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.11769596281650507,
+              "signed": -0.11769596281650507,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.00012011158520329468,
+              "signed": 0.00012011158520329468,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.041858368392138745,
+              "signed": -0.041858368392138745,
+              "day": 103
+            }
+          },
+          "3-1.5": {
+            "ice": {
+              "abs": 0.05924703127203479,
+              "signed": 0.05924703127203479,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.05925137434987704,
+              "signed": -0.05925137434987704,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.00006070964497865983,
+              "signed": 0.00006070964497865983,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.020532019975379512,
+              "signed": -0.020532019975379512,
+              "day": 103
+            }
+          },
+          "1.5-0.75": {
+            "ice": {
+              "abs": 0.029725061750065507,
+              "signed": 0.029725061750065507,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.02972726178290941,
+              "signed": -0.02972726178290941,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.000030517413773370472,
+              "signed": 0.000030517413773370472,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.010226760573917415,
+              "signed": -0.010226760573917415,
+              "day": 103
+            }
+          }
+        },
+        "againstFinest": {
+          "3": {
+            "ice": {
+              "abs": 0.0889720930221003,
+              "signed": 0.0889720930221003,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.08897863613278645,
+              "signed": -0.08897863613278645,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.0000912270587520303,
+              "signed": 0.0000912270587520303,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.030758780549296927,
+              "signed": -0.030758780549296927,
+              "day": 103
+            }
+          },
+          "6": {
+            "ice": {
+              "abs": 0.20665959470267303,
+              "signed": 0.20665959470267303,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.20667459894929152,
+              "signed": -0.20667459894929152,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.00021133864395532498,
+              "signed": 0.00021133864395532498,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.07261714894143567,
+              "signed": -0.07261714894143567,
+              "day": 103
+            }
+          },
+          "12": {
+            "ice": {
+              "abs": 0.43886897623486476,
+              "signed": 0.43886897623486476,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.43890002226443414,
+              "signed": -0.43890002226443414,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.0004464309947061901,
+              "signed": 0.0004464309947061901,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.15862615318699805,
+              "signed": -0.15862615318699805,
+              "day": 103
+            }
+          },
+          "24": {
+            "ice": {
+              "abs": 0.8909098712648618,
+              "signed": 0.8909098712648618,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.8909696683454555,
+              "signed": -0.8909696683454555,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.0008966377051802671,
+              "signed": 0.0008966377051802671,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.340156336807204,
+              "signed": -0.340156336807204,
+              "day": 103
+            }
+          },
+          "1.5": {
+            "ice": {
+              "abs": 0.029725061750065507,
+              "signed": 0.029725061750065507,
+              "day": 102
+            },
+            "liquid": {
+              "abs": 0.02972726178290941,
+              "signed": -0.02972726178290941,
+              "day": 102
+            },
+            "vapor": {
+              "abs": 0.000030517413773370472,
+              "signed": 0.000030517413773370472,
+              "day": 153
+            },
+            "groundTempC": {
+              "abs": 0.010226760573917415,
+              "signed": -0.010226760573917415,
+              "day": 103
+            }
+          }
+        }
+      },
+      "olympus": {
+        "initial": {
+          "ice": 2,
+          "liquid": 0,
+          "vapor": 0,
+          "groundTempC": -73.71784043427867
+        },
+        "runs": {
+          "3": {
+            "maxM": 6.439293542825908e-15,
+            "maxH": 6.039613253960852e-14,
+            "heat": 19.97949535406956,
+            "flows": {
+              "melt": 0.6272650468384917,
+              "freeze": 0.6283718230117402,
+              "sublimation": 0.022394863566394436,
+              "evaporation": 0.07647432635347913,
+              "deposition": 0.014823086082082463,
+              "condensation": 0.07758110252672691
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.026360267471095152,
+                "day": 237
+              },
+              "liquidMax": {
+                "value": 0.14651372301300866,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 2993,
+              "fast": 0,
+              "peakRatio": 0.06317623902752956,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.13829186619473,
+                "P": 37.203220554465524,
+                "pEq": 2.3503595543428144,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.99353499868893,
+              "liquid": 0,
+              "vapor": 0.006465001311064092,
+              "groundTempC": -23.814906583393665
+            }
+          },
+          "6": {
+            "maxM": 3.774758283725532e-15,
+            "maxH": 5.3290705182007514e-14,
+            "heat": 19.979495909037247,
+            "flows": {
+              "melt": 0.627107843997508,
+              "freeze": 0.6283064001732122,
+              "sublimation": 0.022464790463445117,
+              "evaporation": 0.07641330244040682,
+              "deposition": 0.014805629898814262,
+              "condensation": 0.07761185861611082
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.026362219100138112,
+                "day": 237
+              },
+              "liquidMax": {
+                "value": 0.14651097011979788,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 1493,
+              "fast": 0,
+              "peakRatio": 0.06317641898910581,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.138260021381168,
+                "P": 37.203220554465524,
+                "pEq": 2.3503662494930273,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.9935393956110696,
+              "liquid": 0,
+              "vapor": 0.006460604388926828,
+              "groundTempC": -23.814874043781117
+            }
+          },
+          "12": {
+            "maxM": 1.3322676295501878e-15,
+            "maxH": 3.197442310920451e-14,
+            "heat": 19.979498248099542,
+            "flows": {
+              "melt": 0.6280495254565398,
+              "freeze": 0.6291729316246857,
+              "sublimation": 0.022388979831680124,
+              "evaporation": 0.07651759751906499,
+              "deposition": 0.014813316867873873,
+              "condensation": 0.07764100368721082
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.0263658815807665,
+                "day": 237
+              },
+              "liquidMax": {
+                "value": 0.1465052241704504,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 744,
+              "fast": 0,
+              "peakRatio": 0.06317666094914909,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.13821720585854,
+                "P": 37.203220554465524,
+                "pEq": 2.350375251185883,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.993547743204339,
+              "liquid": 0,
+              "vapor": 0.0064522567956604646,
+              "groundTempC": -23.81480905342701
+            }
+          },
+          "24": {
+            "maxM": 2.220446049250313e-15,
+            "maxH": 3.907985046680551e-14,
+            "heat": 19.97950790373859,
+            "flows": {
+              "melt": 0.6293696723155073,
+              "freeze": 0.6306503415907515,
+              "sublimation": 0.022505993656359805,
+              "evaporation": 0.07652205819286513,
+              "deposition": 0.014788130386195553,
+              "condensation": 0.07780272746810939
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.02637874222838014,
+                "day": 236
+              },
+              "liquidMax": {
+                "value": 0.14649267875463742,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 371,
+              "fast": 0,
+              "peakRatio": 0.0631766701672015,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.138215574700705,
+                "P": 37.203220554465524,
+                "pEq": 2.35037559412712,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.993562806005082,
+              "liquid": 0,
+              "vapor": 0.0064371939949200265,
+              "groundTempC": -23.81467819438627
+            }
+          },
+          "1.5": {
+            "maxM": 1.554312234475219e-14,
+            "maxH": 8.881784197001252e-14,
+            "heat": 19.979495229768087,
+            "flows": {
+              "melt": 0.6275415937315173,
+              "freeze": 0.6286837167338555,
+              "sublimation": 0.022412708469284462,
+              "evaporation": 0.0764536454895482,
+              "deposition": 0.014803327337922627,
+              "condensation": 0.0775957684918864
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.02635926048230354,
+                "day": 237
+              },
+              "liquidMax": {
+                "value": 0.1465150708244198,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 5978,
+              "fast": 0,
+              "peakRatio": 0.06317613430182825,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.1383103978023,
+                "P": 37.203220554465524,
+                "pEq": 2.3503556582094514,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.9935327418709896,
+              "liquid": 0,
+              "vapor": 0.0064672581290235965,
+              "groundTempC": -23.814922883702405
+            }
+          },
+          "0.75": {
+            "maxM": 1.021405182655144e-14,
+            "maxH": 1.3855583347321954e-13,
+            "heat": 19.979495205886604,
+            "flows": {
+              "melt": 0.627459168363272,
+              "freeze": 0.628579232212324,
+              "sublimation": 0.022402741184278735,
+              "evaporation": 0.0764627209114697,
+              "deposition": 0.014814275873326668,
+              "condensation": 0.07758278476052219
+            },
+            "stats": {
+              "vaporMax": {
+                "value": 0.026358749053076735,
+                "day": 237
+              },
+              "liquidMax": {
+                "value": 0.14651573774067098,
+                "day": 279
+              },
+              "condensed_liquid_first": 136,
+              "condensed_liquid_last": 600,
+              "condensed_liquid_n": 425
+            },
+            "probe": {
+              "attempts": 11959,
+              "fast": 0,
+              "peakRatio": 0.06317607825006379,
+              "peak": {
+                "fromDay": 234,
+                "siteId": "olympus",
+                "T": -11.13832031638482,
+                "P": 37.203220554465524,
+                "pEq": 2.350353572903295,
+                "isLiquid": true
+              }
+            },
+            "s": {
+              "ice": 1.9935315985381001,
+              "liquid": 0,
+              "vapor": 0.006468401461899617,
+              "groundTempC": -23.814931043919973
+            }
+          }
+        },
+        "differences": {
+          "24-12": {
+            "ice": {
+              "abs": 0.0011085694427381831,
+              "signed": -0.0011085694427381831,
+              "day": 560
+            },
+            "liquid": {
+              "abs": 0.0011747933856592063,
+              "signed": 0.0011747933856592063,
+              "day": 560
+            },
+            "vapor": {
+              "abs": 0.00015856497167844943,
+              "signed": 0.00015856497167844943,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.012985792444229816,
+              "signed": -0.012985792444229816,
+              "day": 136
+            }
+          },
+          "12-6": {
+            "ice": {
+              "abs": 0.000508463515200841,
+              "signed": -0.000508463515200841,
+              "day": 560
+            },
+            "liquid": {
+              "abs": 0.0005450502061185442,
+              "signed": 0.0005450502061185442,
+              "day": 560
+            },
+            "vapor": {
+              "abs": 0.00008808303189145397,
+              "signed": 0.00008808303189145397,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.005359567122791731,
+              "signed": -0.005359567122791731,
+              "day": 536
+            }
+          },
+          "6-3": {
+            "ice": {
+              "abs": 0.0005112195511374207,
+              "signed": 0.0005112195511374207,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0005247011572587362,
+              "signed": -0.0005247011572587362,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.000046413824306985874,
+              "signed": 0.000046413824306985874,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.0020298533622487014,
+              "signed": 0.0020298533622487014,
+              "day": 601
+            }
+          },
+          "3-1.5": {
+            "ice": {
+              "abs": 0.0005634644094612007,
+              "signed": 0.0005634644094612007,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0005706337407599404,
+              "signed": -0.0005706337407599404,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.000023823151652366953,
+              "signed": 0.000023823151652366953,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.0008656337582486628,
+              "signed": 0.0008656337582486628,
+              "day": 561
+            }
+          },
+          "1.5-0.75": {
+            "ice": {
+              "abs": 0.00028451821167774227,
+              "signed": 0.00028451821167774227,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0002881477529130122,
+              "signed": -0.0002881477529130122,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.000014853751189862485,
+              "signed": 0.000014853751189862485,
+              "day": 136
+            },
+            "groundTempC": {
+              "abs": 0.00043345214117707087,
+              "signed": -0.00043345214117707087,
+              "day": 136
+            }
+          }
+        },
+        "againstFinest": {
+          "3": {
+            "ice": {
+              "abs": 0.000847982621138943,
+              "signed": 0.000847982621138943,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0008587814936729526,
+              "signed": -0.0008587814936729526,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.00003589179061619374,
+              "signed": 0.00003589179061619374,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.0012367186772941352,
+              "signed": -0.0012367186772941352,
+              "day": 136
+            }
+          },
+          "6": {
+            "ice": {
+              "abs": 0.0013592021722763636,
+              "signed": 0.0013592021722763636,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0013834826509316889,
+              "signed": -0.0013834826509316889,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.00008230561492317962,
+              "signed": 0.00008230561492317962,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.0031021433149938105,
+              "signed": 0.0031021433149938105,
+              "day": 601
+            }
+          },
+          "12": {
+            "ice": {
+              "abs": 0.0015849336329332164,
+              "signed": 0.0015849336329332164,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0016345323390143524,
+              "signed": -0.0016345323390143524,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.0001703886468146336,
+              "signed": 0.0001703886468146336,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.008060233623012891,
+              "signed": 0.008060233623012891,
+              "day": 601
+            }
+          },
+          "24": {
+            "ice": {
+              "abs": 0.0025741895941739923,
+              "signed": -0.0025741895941739923,
+              "day": 560
+            },
+            "liquid": {
+              "abs": 0.0027105817716194663,
+              "signed": 0.0027105817716194663,
+              "day": 560
+            },
+            "vapor": {
+              "abs": 0.000328953618493083,
+              "signed": 0.000328953618493083,
+              "day": 227
+            },
+            "groundTempC": {
+              "abs": 0.02029105378530005,
+              "signed": -0.02029105378530005,
+              "day": 536
+            }
+          },
+          "1.5": {
+            "ice": {
+              "abs": 0.00028451821167774227,
+              "signed": 0.00028451821167774227,
+              "day": 585
+            },
+            "liquid": {
+              "abs": 0.0002881477529130122,
+              "signed": -0.0002881477529130122,
+              "day": 585
+            },
+            "vapor": {
+              "abs": 0.000014853751189862485,
+              "signed": 0.000014853751189862485,
+              "day": 136
+            },
+            "groundTempC": {
+              "abs": 0.00043345214117707087,
+              "signed": -0.00043345214117707087,
+              "day": 136
+            }
+          }
+        }
+      }
+    },
+    "worstDayRestarts": [
+      {
+        "id": "valles",
+        "selectedBy": "largest cumulative 24 vs 0.75-hour liquid discrepancy",
+        "fromAge": 98,
+        "toAge": 99,
+        "a": {
+          "ice": 1.828835228937666,
+          "liquid": 6.143429208979281,
+          "vapor": 0.027735562083054655,
+          "groundTempC": -1.1063068757210002
+        },
+        "f": {
+          "siteId": "valles",
+          "localTempC": 3.706579377718062,
+          "pressureMbar": 126.70635396534944,
+          "liquidus": "bodnar-1993"
+        },
+        "restarts": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 0.5073894265447265,
+              "liquid": 7.464339025981863,
+              "vapor": 0.02827154747341281,
+              "groundTempC": -0.9091710830379431
+            },
+            "heat": 0.5609843370849713,
+            "flows": {
+              "melt": 1.3246369413832095,
+              "freeze": 0.003191138990270126,
+              "sublimation": 0,
+              "evaporation": 0.0005359853903581532,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.3306690738754696e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 0.44970062903857944,
+              "liquid": 7.52205428270689,
+              "vapor": 0.02824508825453211,
+              "groundTempC": -0.9021474714429807
+            },
+            "heat": 0.5844004143618002,
+            "flows": {
+              "melt": 1.3821116271436704,
+              "freeze": 0.0029770272445839296,
+              "sublimation": 0,
+              "evaporation": 0.0005095261714774559,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 4.440892098500626e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0.4195464739551946,
+              "liquid": 7.552223884959691,
+              "vapor": 0.028229641085115696,
+              "groundTempC": -0.8985190322992107
+            },
+            "heat": 0.5966103477223715,
+            "flows": {
+              "melt": 1.412145671408238,
+              "freeze": 0.002856916425766798,
+              "sublimation": 0,
+              "evaporation": 0.0004940790020610395,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 3.3306690738754696e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0.4041230914565572,
+              "liquid": 7.567655612486199,
+              "vapor": 0.028221296057246097,
+              "groundTempC": -0.8966743508944219
+            },
+            "heat": 0.6028477037501159,
+            "flows": {
+              "melt": 1.4275054332534935,
+              "freeze": 0.0027932957723848517,
+              "sublimation": 0,
+              "evaporation": 0.0004857339741914458,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 2.498001805406602e-16
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0.39632229591479184,
+              "liquid": 7.575460745270277,
+              "vapor": 0.02821695881493402,
+              "groundTempC": -0.8957442211633595
+            },
+            "heat": 0.6060004041939226,
+            "flows": {
+              "melt": 1.43527348331882,
+              "freeze": 0.002760550295946018,
+              "sublimation": 0,
+              "evaporation": 0.00048139673187935284,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 1.7763568394002505e-15,
+            "maxH": 6.661338147750939e-16
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0.39239929476130353,
+              "liquid": 7.57938595746662,
+              "vapor": 0.02821474777207586,
+              "groundTempC": -0.8952771866488217
+            },
+            "heat": 0.6075853796807654,
+            "flows": {
+              "melt": 1.4391798720119517,
+              "freeze": 0.0027439378355893496,
+              "sublimation": 0,
+              "evaporation": 0.0004791856890212052,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 2.6645352591003757e-15,
+            "maxH": 1.2212453270876722e-15
+          }
+        ]
+      },
+      {
+        "id": "hellas",
+        "selectedBy": "largest cumulative 24 vs 0.75-hour liquid discrepancy",
+        "fromAge": 101,
+        "toAge": 102,
+        "a": {
+          "ice": 3.510833703822083,
+          "liquid": 20.456883259579953,
+          "vapor": 0.03228303659797109,
+          "groundTempC": -0.6622576216516309
+        },
+        "f": {
+          "siteId": "hellas",
+          "localTempC": 7.938617571072575,
+          "pressureMbar": 150.17966780593804,
+          "liquidus": "bodnar-1993"
+        },
+        "restarts": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.0833218871987427,
+              "liquid": 22.884306240599813,
+              "vapor": 0.03237187220145317,
+              "groundTempC": -0.5917013883549779
+            },
+            "heat": 0.8780394573927214,
+            "flows": {
+              "melt": 2.4281249077355795,
+              "freeze": 0.0006130911122390614,
+              "sublimation": 0,
+              "evaporation": 0.00008883560348207909,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.1102230246251565e-16
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.0192699681521233,
+              "liquid": 22.94836693257062,
+              "vapor": 0.03236309927726126,
+              "groundTempC": -0.5900424424797958
+            },
+            "heat": 0.9009868646252355,
+            "flows": {
+              "melt": 2.4921141887157034,
+              "freeze": 0.0005504530457436374,
+              "sublimation": 0,
+              "evaporation": 0.00008006267929016763,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 1.4432899320127035e-15
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 0.9863835458972225,
+              "liquid": 22.981258190178018,
+              "vapor": 0.03235826392476698,
+              "groundTempC": -0.5891942843821055
+            },
+            "heat": 0.9127645914699425,
+            "flows": {
+              "melt": 2.5249663102815916,
+              "freeze": 0.00051615235673097,
+              "sublimation": 0,
+              "evaporation": 0.00007522732679589033,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 0,
+            "maxH": 8.881784197001252e-16
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 0.9697192562672363,
+              "liquid": 22.99792501869623,
+              "vapor": 0.03235572503653787,
+              "groundTempC": -0.5887654315793589
+            },
+            "heat": 0.9187315271483942,
+            "flows": {
+              "melt": 2.5416126462277617,
+              "freeze": 0.0004981986729148957,
+              "sublimation": 0,
+              "evaporation": 0.00007268843856677914,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 2.4424906541753444e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 0.9613310729752413,
+              "liquid": 23.006314502946474,
+              "vapor": 0.03235442407829346,
+              "groundTempC": -0.5885497985972723
+            },
+            "heat": 0.9217347793052919,
+            "flows": {
+              "melt": 2.5499916439734207,
+              "freeze": 0.0004890131265788966,
+              "sublimation": 0,
+              "evaporation": 0.00007138748032237175,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 7.105427357601002e-15,
+            "maxH": 1.7763568394002505e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 0.9571228741070996,
+              "liquid": 23.01052336032953,
+              "vapor": 0.03235376556338379,
+              "groundTempC": -0.5884416787973274
+            },
+            "heat": 0.9232413852499247,
+            "flows": {
+              "melt": 2.5541951968658623,
+              "freeze": 0.0004843671508787395,
+              "sublimation": 0,
+              "evaporation": 0.00007072896541269498,
+              "deposition": 0,
+              "condensation": 0
+            },
+            "maxM": 3.552713678800501e-15,
+            "maxH": 1.5543122344752192e-15
+          }
+        ]
+      },
+      {
+        "id": "olympus",
+        "selectedBy": "largest cumulative 24 vs 0.75-hour liquid discrepancy",
+        "fromAge": 559,
+        "toAge": 560,
+        "a": {
+          "ice": 1.9067565839788045,
+          "liquid": 0.08409654028983232,
+          "vapor": 0.009146875731363784,
+          "groundTempC": -20.802676620224823
+        },
+        "f": {
+          "siteId": "olympus",
+          "localTempC": -22.18241770373054,
+          "pressureMbar": 45.545771283992835,
+          "liquidus": "bodnar-1993"
+        },
+        "restarts": [
+          {
+            "h": 24,
+            "state": {
+              "ice": 1.9484662436025726,
+              "liquid": 0.04273079498683163,
+              "vapor": 0.008802961410596537,
+              "groundTempC": -21.200000000000006
+            },
+            "heat": -0.1737201640263297,
+            "flows": {
+              "melt": 0.002574208987782531,
+              "freeze": 0.04428386861155047,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00034391432076724714
+            },
+            "maxM": 0,
+            "maxH": 2.7755575615628914e-17
+          },
+          {
+            "h": 12,
+            "state": {
+              "ice": 1.9490115546731335,
+              "liquid": 0.0421608769593355,
+              "vapor": 0.00882756836753176,
+              "groundTempC": -21.200000000000006
+            },
+            "heat": -0.1738407805315586,
+            "flows": {
+              "melt": 0.0011914689803285347,
+              "freeze": 0.043446439674657375,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003193073638320256
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 9.298117831235686e-16
+          },
+          {
+            "h": 6,
+            "state": {
+              "ice": 1.9492624713552567,
+              "liquid": 0.04189678500861636,
+              "vapor": 0.00884074363612772,
+              "groundTempC": -21.200000000000003
+            },
+            "heat": -0.17389164853190078,
+            "flows": {
+              "melt": 0.0005744471492748135,
+              "freeze": 0.043080334525726835,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003061320952360646
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 6.439293542825908e-15
+          },
+          {
+            "h": 3,
+            "state": {
+              "ice": 1.9493830017762646,
+              "liquid": 0.0417694211343535,
+              "vapor": 0.008847577089382809,
+              "groundTempC": -21.2
+            },
+            "heat": -0.17391482205937592,
+            "flows": {
+              "melt": 0.0002822099958973423,
+              "freeze": 0.04290862779335715,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00029929864198097503
+            },
+            "maxM": 0,
+            "maxH": 3.1086244689504383e-15
+          },
+          {
+            "h": 1.5,
+            "state": {
+              "ice": 1.9497698572673359,
+              "liquid": 0.04137939193702847,
+              "vapor": 0.008850750795635798,
+              "groundTempC": -21.200000000000003
+            },
+            "heat": -0.17403609752775834,
+            "flows": {
+              "melt": 0.000283585027159812,
+              "freeze": 0.04329685831569165,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00029612493572799063
+            },
+            "maxM": 8.881784197001252e-16,
+            "maxH": 5.329070518200751e-15
+          },
+          {
+            "h": 0.75,
+            "state": {
+              "ice": 1.9499656032912314,
+              "liquid": 0.04118197694138036,
+              "vapor": 0.008852419767389715,
+              "groundTempC": -21.200000000000003
+            },
+            "heat": -0.17409730427035655,
+            "flows": {
+              "melt": 0.0002838417071048885,
+              "freeze": 0.04349286101953094,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00029445596397406545
+            },
+            "maxM": 4.440892098500626e-16,
+            "maxH": 4.093947403305265e-15
+          }
+        ]
+      }
+    ]
+  },
+  "canonical24hTail": {
+    "fromAge": 687,
+    "toAge": 36525,
+    "scope": "fast-branch audit, only original 24h; no conclusions about fine runs in this tail",
+    "sites": {
+      "valles": {
+        "fast": 0,
+        "attempts": 17767,
+        "peakRatio": 0.03659934148122269,
+        "peak": {
+          "fromDay": 689,
+          "siteId": "valles",
+          "T": 6.204647361255038,
+          "P": 257.2910362803077,
+          "pEq": 9.416682496880638,
+          "isLiquid": true
+        }
+      },
+      "hellas": {
+        "fast": 0,
+        "attempts": 17707,
+        "peakRatio": 0.03943524968542579,
+        "peak": {
+          "fromDay": 695,
+          "siteId": "hellas",
+          "T": 9.467297429893986,
+          "P": 299.5335521556621,
+          "pEq": 11.812180418421043,
+          "isLiquid": true
+        }
+      },
+      "olympus": {
+        "fast": 0,
+        "attempts": 17786,
+        "peakRatio": 0.013826644081994592,
+        "peak": {
+          "fromDay": 726,
+          "siteId": "olympus",
+          "T": -25.092813879191713,
+          "P": 45.47478977672969,
+          "pEq": 0.6287637329463678,
+          "isLiquid": false
+        }
+      }
+    }
+  }
+}

@@ -56,7 +56,11 @@ async function run(){
   await click('compare-b-open');v=await get();assert.equal(v.m,c.modelAtUtc(now));assert.equal(v.endUtc,now);passed++;
   // Repeated fully rendered archive seeks over 1000 model days. Avoid timing network or navigation; assert only a generous regression ceiling.
   const timings=await page.evaluate(()=>{const inDay=document.querySelector('#archive-day'),sample=[];for(const d of [5,99,211,593,999,73,340,780,998,4,91,1000]){const before=performance.now();inDay.value=d;inDay.dispatchEvent(new Event('change',{bubbles:true}));sample.push(performance.now()-before);}return sample;});
-  assert(Math.max(...timings)<2000,JSON.stringify(timings));assert.equal((await get()).m,e+999*DAY);passed++;
+  assert(Math.max(...timings)<2000,JSON.stringify(timings));
+  // Archive segments may now be recovered asynchronously; wait for the actual
+  // final selected frame, not merely a completed DOM dispatch. Never accept a stale panel.
+  await page.waitForFunction(t=>Number(document.querySelector('#interval').dataset.endModelMs)===t&&document.querySelector('#mode-label').textContent!=='ЗАГРУЗКА',e+999*DAY);
+  assert.equal((await get()).m,e+999*DAY);passed++;
   await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},e+1200000);
   v=await get();assert.doesNotMatch(v.water,/Нет двух сопоставимых/);assert(!v.empty);assert.equal(v.m,e+30*1200000);
   await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();},e);
@@ -67,6 +71,7 @@ async function run(){
    // A saved endpoint at the finite horizon is not a moving live clock.
    const horizon=e+36525*DAY,cap=c.firstUtc(horizon);
    await page.evaluate(ts=>{window.testObserverNow=ts;document.querySelector('#origin').click();document.querySelector('#archive-now').click();},cap+2*DAY);
+   await page.waitForFunction(t=>Number(document.querySelector('#interval').dataset.endModelMs)===t&&document.querySelector('#mode-label').textContent==='СЕЙЧАС',horizon,{timeout:60000});
    v=await get();assert(v.empty);assert.match(v.info,/предел расчёта/);
    await click('compare-shortcut');await click('compare-b-capture');await click('compare-b-open');
    v=await get();assert(!v.empty);assert.equal(v.m,horizon);assert.equal(v.endUtc,cap);assert.equal(v.a,horizon-30*DAY);

@@ -1,0 +1,46 @@
+{
+  "base": "480cb8af97021f72783ec83c651c8dc3b34334a1",
+  "version": "0.9.20",
+  "canonical": "climate-v8",
+  "node": {
+    "passed": 395,
+    "failed": 0,
+    "skipped": 0,
+    "baselineSnapshots": 136,
+    "baselineWindowObjects": 36,
+    "hostileCases": 22,
+    "nativeCheckpointsRoundTripped": 288
+  },
+  "separate": {
+    "hydrology-study": "all summaries and common-forcing SHA reproduced",
+    "thermal": "byte exact; SHA256SUMS passed",
+    "chromium-producer": "1 grouped suite passed"
+  },
+  "browser": {
+    "version": "151.0.7922.34",
+    "checkpointBrowser": "full application, 22 raw/22 interval comparisons, 5 cold page scenarios and async race",
+    "producerConsumer": "135 exact full observations, 36 observation objects; three fallback groups each 9 full +36 observation objects",
+    "oldSuitePassed": [
+      "atmosphere-v8-browser",
+      "clock-browser (60 cases)",
+      "observation-window-browser (31 groups, now waits for fully rendered target)",
+      "time-labels-browser (423 cases)",
+      "surface-observer-browser (186 cases)",
+      "region-weather-browser (501 cases)",
+      "ground-section-browser (155 cases)",
+      "regional-atlas-browser (157 cases)",
+      "cycle-browser (74 cases)",
+      "journal-polar-browser (three widths)",
+      "selective-escape-browser (18 cases)"
+    ],
+    "omnibusBrowserSmoke": "not executed; targeted real suites above were executed",
+    "slowNetwork": "4 exact visible telemetries, 80ms latency/250000 B/s download"
+  },
+  "publication": {
+    "worldAndClockUnchanged": true,
+    "actualLastCompletedDay": 76,
+    "bootstrapBytes": 7334,
+    "workflowActive": false,
+    "publicPush": false
+  }
+}

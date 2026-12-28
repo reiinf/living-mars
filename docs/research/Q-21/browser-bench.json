@@ -1,0 +1,117 @@
+{
+  "benchmark": "Synthetic observer dates on local HTTP loopback; no physical future snapshots stored in report; actual Chrome-produced test cache held in process memory only.",
+  "browserVersion": "151.0.7922.34",
+  "baselineHead": "480cb8af97021f72783ec83c651c8dc3b34334a1",
+  "nodeTests": 382,
+  "results": [
+    {
+      "syntheticModelDay": 1000,
+      "archiveTotalBytes": 38841,
+      "baseline": {
+        "pageMs": 814,
+        "heapBytes": 4546348,
+        "all": 789501,
+        "shards": 0,
+        "index": 0,
+        "requests": 50,
+        "replayed": null,
+        "frames": null,
+        "hits": 0,
+        "mode": "baseline",
+        "ready": "true"
+      },
+      "cached": {
+        "pageMs": 759,
+        "heapBytes": 3595056,
+        "all": 890586,
+        "shards": 4332,
+        "index": 3373,
+        "requests": 67,
+        "replayed": 105,
+        "frames": 107,
+        "hits": 1,
+        "exactSamples": 11,
+        "exactIntervals": 11,
+        "mode": "static",
+        "ready": "true"
+      }
+    },
+    {
+      "syntheticModelDay": 36525,
+      "archiveTotalBytes": 1364489,
+      "baseline": {
+        "pageMs": 1666,
+        "heapBytes": 48641456,
+        "all": 789501,
+        "shards": 0,
+        "index": 0,
+        "requests": 50,
+        "replayed": null,
+        "frames": null,
+        "hits": 0,
+        "mode": "baseline",
+        "ready": "true"
+      },
+      "cached": {
+        "pageMs": 728,
+        "heapBytes": 3679716,
+        "all": 949483,
+        "shards": 9158,
+        "index": 57444,
+        "requests": 68,
+        "replayed": 46,
+        "frames": 49,
+        "hits": 2,
+        "exactSamples": 11,
+        "exactIntervals": 11,
+        "mode": "static",
+        "ready": "true"
+      }
+    },
+    {
+      "fallback": "wrong",
+      "syntheticModelDay": 1000,
+      "pageMs": 834,
+      "heapBytes": 3700736,
+      "all": 886254,
+      "shards": 0,
+      "index": 3373,
+      "requests": 66,
+      "replayed": 1001,
+      "frames": 107,
+      "hits": 0,
+      "mode": "local",
+      "ready": "true"
+    },
+    {
+      "fallback": "missing",
+      "syntheticModelDay": 1000,
+      "pageMs": 712,
+      "heapBytes": 3629700,
+      "all": 807458,
+      "shards": 0,
+      "index": 0,
+      "requests": 52,
+      "replayed": 1001,
+      "frames": 107,
+      "hits": 0,
+      "mode": "local",
+      "ready": "true"
+    },
+    {
+      "fallback": "corrupt",
+      "syntheticModelDay": 1000,
+      "pageMs": 862,
+      "heapBytes": 3703900,
+      "all": 886268,
+      "shards": 14,
+      "index": 3373,
+      "requests": 68,
+      "replayed": 1001,
+      "frames": 107,
+      "hits": 0,
+      "mode": "static",
+      "ready": "true"
+    }
+  ]
+}

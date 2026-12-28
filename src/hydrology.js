@@ -96,11 +96,34 @@ export function diagnoseHydrology(state,{siteId,localTempC,pressureMbar,liquidus
  * No conversion of arbitrary geological °C-equivalents to joules.
  */
 export function stepHydrology(old,{siteId,localTempC,pressureMbar,liquidus},overrides){
+  return stepHydrologyAtSeconds(old,{siteId,localTempC,pressureMbar,liquidus},SEC_DAY,overrides);
+}
+/** Empirical vapor response fraction per elapsed physical time, not measured kinetics.
+ * The old fraction is per Earth day, not per Martian sol. A frozen target and
+ * unchanged daily parameters give exactly the same relaxation over 24h.
+ * The actual phase/enthalpy target is nonlinear, so this is not a semigroup
+ * guarantee for the whole column. No new response at dt=0. */
+export function vaporExchangeFractionForSeconds(fday,seconds){
+  if(!(nn(fday)&&fday<=1&&nn(seconds)&&seconds<=SEC_DAY))throw Error('Некорректная длительность или доля обмена');
+  if(seconds===0||fday===0)return 0;
+  if(fday===1||seconds===SEC_DAY)return fday;
+  return -Math.expm1(Math.log1p(-fday)*seconds/SEC_DAY);
+}
+/** Timed local candidate with explicit prescribed boundary T/P throughout dt;
+ * no implied hourly insolation, atmosphere or water source. Not canonical.
+ * Fast pressure-infeasibility exchange remains an algebraic phase adjustment
+ * with bounded latent heat and stock, not a resolved boiling/sublimation rate.
+ */
+export function stepHydrologyTimed(old,conditions,seconds,overrides){
+  if(!(Number.isFinite(seconds)&&seconds>0&&seconds<=SEC_DAY))throw Error('Допустимый шаг – до 86400 секунд');
+  return stepHydrologyAtSeconds(old,conditions,seconds,overrides);
+}
+function stepHydrologyAtSeconds(old,{siteId,localTempC,pressureMbar,liquidus},seconds,overrides){
   const binary=useBinary(liquidus),p=spec(siteId,overrides),S=p.saltKgM2,C=p.heatCapacityMJ,P=pressureMbar;
   if(!old||![old.ice,old.liquid,old.vapor,P].every(nn)||!validT(old.groundTempC)||!validT(localTempC))throw Error('Некорректное состояние водной колонки');
   let {ice,liquid,vapor}=old;
   const total=ice+liquid+vapor,flows={melt:0,freeze:0,sublimation:0,evaporation:0,deposition:0,condensation:0};
-  const coupling=-Math.expm1(-p.conductanceWPerK*SEC_DAY*1e-6/C);
+  const coupling=-Math.expm1(-p.conductanceWPerK*seconds*1e-6/C);
   const boundaryHeatMJ=C*(localTempC-old.groundTempC)*coupling;
   let T=old.groundTempC+boundaryHeatMJ/C;
   const cap=liquidPressureCeiling(P,S,binary);
@@ -150,7 +173,7 @@ export function stepHydrology(old,{siteId,localTempC,pressureMbar,liquidus},over
       for(let k=0;k<29;k++){const mid=(lo+hi)*.5,r=residual(mid);if(r<0){lo=mid;rLo=r;}else{hi=mid;rHi=r;}}
       hi=clamp(rHi>rLo?lo-rLo*(hi-lo)/(rHi-rLo):(lo+hi)*.5,lo,hi);
     }
-    const frac=dir>0&&P<pEq?1:p.vaporExchangeFraction;
+    const frac=dir>0&&P<pEq?1:vaporExchangeFractionForSeconds(p.vaporExchangeFraction,seconds);
     const m=Math.min(stockLimited,hi*frac),d=dir*m;
     if(!m)return false;
     if(isLiquid){liquid-=d;if(dir>0)flows.evaporation+=m;else flows.condensation+=m;}

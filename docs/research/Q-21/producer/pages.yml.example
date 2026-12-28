@@ -1,0 +1,96 @@
+# INACTIVE: example only; do not install or activate until the owner approves
+# Pages Settings > Build and deployment > Source: GitHub Actions.
+# This candidate uses the exact Node+Playwright versions tested locally. Resolve action tags
+# to reviewed immutable SHAs, and verify bundled Chromium compatibility before activation.
+name: Living Mars static checkpoints and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-mars-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0' # pin the version verified with math probe; recheck on rollout
+      - name: Install explicit Chromium runtime for browser-compatible shards
+        run: |
+          npm install --prefix "$RUNNER_TEMP/q21-tools" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/q21-tools/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/q21-tools/node_modules" >> "$GITHUB_ENV"
+          echo "MARS_CHECKPOINT_CHROMIUM=auto" >> "$GITHUB_ENV"
+      - name: Identify the physics/clock before reusing checkpoints
+        id: bind
+        run: |
+          echo "key=$(node scripts/produce-checkpoints.mjs id .)" >> "$GITHUB_OUTPUT"
+      - name: Restore optional same-model checkpoint cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/mars-cache
+          key: mars-static-v1-${{ steps.bind.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            mars-static-v1-${{ steps.bind.outputs.key }}-
+      - name: Tests and checkpoint build
+        run: |
+          env -u MARS_CHECKPOINT_CHROMIUM npm test
+          Q21_TEST_CHROMIUM=auto node --test docs/research/Q-21/producer/chromium-producer.test.mjs
+          node scripts/produce-checkpoints.mjs build . "$RUNNER_TEMP/mars-cache"
+          # The deployed archive is a fresh staging tree; omit old rolling tips.
+          mkdir -p "$RUNNER_TEMP/site"
+          # Staged website from public tracked content only; archive commit, not .git/keys/temp.
+          git archive HEAD index.html style.css .nojekyll src assets data docs README.md CHANGELOG.md GDD.md package.json | tar -xf - -C "$RUNNER_TEMP/site"
+          # Repo-pinned bootstrap checkpoints may be old; stage a new active index instead.
+          if [ -e "$RUNNER_TEMP/site/data/checkpoints" ]; then
+            mv "$RUNNER_TEMP/site/data/checkpoints" "$RUNNER_TEMP/repo-pinned-checkpoints"
+          fi
+          node scripts/produce-checkpoints.mjs stage . "$RUNNER_TEMP/mars-cache" "$RUNNER_TEMP/site/data/checkpoints"
+          # Save only active refs, not historical orphaned rolling tips or temporary locks.
+          mv "$RUNNER_TEMP/mars-cache" "$RUNNER_TEMP/unpruned-cache"
+          node scripts/produce-checkpoints.mjs stage . "$RUNNER_TEMP/unpruned-cache" "$RUNNER_TEMP/mars-cache"
+      - name: Save active refs for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/mars-cache
+          key: mars-static-v1-${{ steps.bind.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale source commit
+        env:
+          CHECKOUT_SHA: ${{ github.sha }}
+        run: |
+          CURRENT="$(git ls-remote https://github.com/reiinf/living-mars.git refs/heads/main | cut -f1)"
+          test -n "$CURRENT" && test "$CURRENT" = "$CHECKOUT_SHA"
+      - name: Deploy exact tested artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,187 @@
+{
+  "tests": 22,
+  "failures": [],
+  "fixture": {
+    "static random-order 128/36525 exact, capacity bounded": {
+      "pass": true,
+      "cache": {
+        "mode": "static",
+        "indexError": null,
+        "fetches": 12,
+        "shardBytes": 52664,
+        "identityBytes": 137683,
+        "hits": 12,
+        "misses": 0,
+        "rejected": 0,
+        "replayed": 947,
+        "segments": 8,
+        "seeds": 13,
+        "retainedFrames": 477
+      },
+      "network": 26,
+      "bytes": 190347,
+      "cases": 21
+    },
+    "missing manifest": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "cache file unavailable",
+      "replayed": 1001
+    },
+    "stale world digest": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint index identity",
+      "replayed": 1001
+    },
+    "stale clock digest": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint index identity",
+      "replayed": 1001
+    },
+    "stale runtime": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint source or runtime mismatch",
+      "replayed": 1001
+    },
+    "future index": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint chronology",
+      "replayed": 1001
+    },
+    "invalid manifest path": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint path",
+      "replayed": 1001
+    },
+    "duplicate descriptor": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint path",
+      "replayed": 1001
+    },
+    "changed engine bytes": {
+      "pass": true,
+      "mode": "local",
+      "rejected": 0,
+      "error": "checkpoint source or runtime mismatch",
+      "replayed": 1001
+    },
+    "missing shard": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "truncated shard": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "corrupt unchanged-length shard digest": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed malformed raw frame shape": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed impossible water ledger": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed future note": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed cp wrong source": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed impossible manufactured biology": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rehashed impossible negative absolute temp": {
+      "pass": true,
+      "mode": "static",
+      "rejected": 1,
+      "error": null,
+      "replayed": 233
+    },
+    "rollback does not use or expose future snapshots": {
+      "pass": true,
+      "mode": "static"
+    },
+    "checkpoint options cannot cross canonical/experimental boundary": {
+      "pass": true
+    },
+    "cache cold local fallback capped history exact": {
+      "pass": true,
+      "cache": {
+        "mode": "local",
+        "indexError": "cache file unavailable",
+        "fetches": 0,
+        "shardBytes": 0,
+        "identityBytes": 0,
+        "hits": 0,
+        "misses": 2,
+        "rejected": 0,
+        "replayed": 36636,
+        "segments": 3,
+        "seeds": 286,
+        "retainedFrames": 159
+      }
+    },
+    "range abuse does not retain unbounded frames": {
+      "pass": true,
+      "rejected": true,
+      "cache": {
+        "mode": "static",
+        "indexError": null,
+        "fetches": 0,
+        "shardBytes": 0,
+        "identityBytes": 137683,
+        "hits": 0,
+        "misses": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "segments": 1,
+        "seeds": 1,
+        "retainedFrames": 1
+      }
+    }
+  }
+}

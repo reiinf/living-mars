@@ -1,6 +1,7 @@
-import {createWorld,DAY,STAGES,SITES} from './world.js';
+import {DAY,STAGES,SITES} from './world.js';
 import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
 import {createTimeline} from './timeline.js';
+import {createCheckpointWorld} from './checkpoint-cache.js';
 import {createObservationClock} from './observation-clock.js';
 import {createJournalRenderer} from './journal-navigation.js';
 import {causeView,signed} from './causes.js';
@@ -688,7 +689,45 @@ function openJournalSnapshot(ms,key){
  selectedJournalKey=key;seekSnapshot(ms);
  $('journal-announcement').textContent='Открыт архивный снимок: '+timestamp(ms)+'. Показания на странице относятся к этому моменту.';
 }
+// The visible view and its two historical instruments must be ready before
+// paint. A previous asynchronous archive request must never overwrite a later
+// click. Keep the current rendered snapshot pinned while reading another shard.
+let preparingView=null,queuedView=null;
+function viewRanges(v){
+ const head=Math.max(world.epoch,modelNow());
+ return [[Math.max(world.epoch,v.ms-64*DAY),v.ms],[head,head]];
+}
 function showState(v=timeline.view(modelNow(),performance.now())){
+ const ranges=viewRanges(v);
+ if(preparingView){queuedView=v;return null;}
+ const pending=world.prepare(ranges);
+ if(pending){
+  queuedView=v;preparingView=pending;
+  $('timeline').setAttribute('aria-busy','true');$('archive-dock').setAttribute('aria-busy','true');$('mode-label').textContent='ЗАГРУЗКА';
+  pending.then(()=>{
+   preparingView=null;
+   const next=queuedView;queuedView=null;
+   // Re-read the current timeline, not a stale v, including clock rollback
+   // and animation advancing during an asynchronous fetch.
+   if(next)showState(timeline.view(modelNow(),performance.now()));
+  }).catch(()=>{
+   preparingView=null;queuedView=null;
+   $('timeline').setAttribute('aria-busy','false');$('archive-dock').setAttribute('aria-busy','false');
+   fallback('Не удалось восстановить историю. Обновите страницу.');
+  });
+  return null;
+ }
+ queuedView=null;world.pin(ranges);
+ $('timeline').setAttribute('aria-busy','false');$('archive-dock').setAttribute('aria-busy','false');
+ const sample=renderState(v);
+ const cache=world.cacheStats;
+ document.documentElement.dataset.checkpointMode=cache.mode;
+ document.documentElement.dataset.checkpointReplayed=String(cache.replayed);
+ document.documentElement.dataset.checkpointFrames=String(cache.retainedFrames);
+ document.documentElement.dataset.checkpointHits=String(cache.hits);
+ return sample;
+}
+function renderState(v){
  // Only publication/availability dates use real UTC; all planetary sampling uses v.ms.
  v={...v,utcMs:observationClock.asOfUtc(v.ms)};
  const anchor=dockAnchor();
@@ -735,8 +774,15 @@ function installTimeline(){
 }
 async function main(){
  const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const spec=await r.json();world=createWorld(spec);$('history-revision').hidden=!['resolved-genesis-v1','nacl-genesis-v1','co2-dry-reference-genesis-v1'].includes(spec.historyRevision);if(spec.historyRevision==='co2-dry-reference-genesis-v1')$('history-revision').textContent='Архив по модели VIII: уточнён отклик на CO₂ в диапазоне 6–100 мбар. Вне диапазона сохранён прежний наклон. Глобальное связывание O₂ больше не зависит от трёх точек наблюдения. Эпоха и исходные запасы сохранены.';else if(spec.historyRevision==='nacl-genesis-v1')$('history-revision').textContent='Архив с начала пересчитан по модели VII: уточнена температура плавления модельного раствора NaCl. Исходная эпоха и запасы сохранены.';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');observationClock=createObservationClock(world.epoch,await c.json());waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
- installTimeline();installHydrology();cycleUI=installCyclePanel(SITES);installPolarLab();intervalUI=installInterval(world,observationClock);const s=showState();comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
+ const worldBytes=new Uint8Array(await r.arrayBuffer()),spec=JSON.parse(new TextDecoder().decode(worldBytes));$('history-revision').hidden=!['resolved-genesis-v1','nacl-genesis-v1','co2-dry-reference-genesis-v1'].includes(spec.historyRevision);if(spec.historyRevision==='co2-dry-reference-genesis-v1')$('history-revision').textContent='Архив по модели VIII: уточнён отклик на CO₂ в диапазоне 6–100 мбар. Вне диапазона сохранён прежний наклон. Глобальное связывание O₂ больше не зависит от трёх точек наблюдения. Эпоха и исходные запасы сохранены.';else if(spec.historyRevision==='nacl-genesis-v1')$('history-revision').textContent='Архив с начала пересчитан по модели VII: уточнена температура плавления модельного раствора NaCl. Исходная эпоха и запасы сохранены.';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');const clockBytes=new Uint8Array(await c.arrayBuffer()),clockPolicy=JSON.parse(new TextDecoder().decode(clockBytes));
+ world=await createCheckpointWorld({spec,worldBytes,clockPolicy,clockBytes});observationClock=createObservationClock(world.epoch,clockPolicy);waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ // Prime the actual first view (including the rolling 24-hour and surface
+ // windows) before exposing timeline handlers. Normally one or two shards.
+ const warm=world.prepare(viewRanges(timeline.view(modelNow(),performance.now())));if(warm)await warm;
+ // The wall clock may cross a stride while a fetch is in progress. Initial
+ // rendering cannot be null; recapture and prepare until it is ready.
+ let initial=timeline.view(modelNow(),performance.now());for(let retry=world.prepare(viewRanges(initial));retry;retry=world.prepare(viewRanges(initial))){await retry;initial=timeline.view(modelNow(),performance.now());}
+ installTimeline();installHydrology();cycleUI=installCyclePanel(SITES);installPolarLab();intervalUI=installInterval(world,observationClock);let s=showState(initial);while(!s){if(preparingView)await preparingView;s=showState();}comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
