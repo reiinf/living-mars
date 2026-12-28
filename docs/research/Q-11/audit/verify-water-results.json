@@ -1,0 +1,47 @@
+{
+  "sourceSHA": "83eaa7e8bff57cd64bdcf10132ff83b462200325c4b150bb193ef5a97026fc45",
+  "twoEqualHemispheres": {
+    "actual": [
+      1271685701062.9683,
+      728314298937.0316
+    ],
+    "analyticEuler": [
+      1271685701062.9683,
+      728314298937.0317
+    ],
+    "exactContinuous": [
+      1383839635287.3906,
+      616160364712.6094
+    ],
+    "steps": 2,
+    "relativeAgainstEuler": 6.103515625e-17,
+    "relativeAgainstContinuous": 0.05607696711221118,
+    "dailySteps100RelativeAgainstContinuous": 0.0008834398111275025
+  },
+  "nonuniformDryBalanced": {
+    "relativeInvariant": 0,
+    "plainTotalResidualKg": 0
+  },
+  "nonuniformFront": {
+    "minKg": 631188211652.5651,
+    "plainTotalResidualKg": 0.0009765625,
+    "faceLatentMaxMismatchJ": 2048,
+    "latentRelativeClosure": 1.4453069865913903e-16,
+    "latentRelativePerCellMismatch": 1.4453069865913903e-16,
+    "independentlyDerivedFluxLatentsMatch": true
+  },
+  "iceVapor": {
+    "T": 205,
+    "satP": 0.34397868679681776,
+    "satWaterKgM2": 0.030842991844196685,
+    "fluxAtSat": 9.08812151012148e-19,
+    "sublimate": 0.0016967333519079504,
+    "condense": -0.01690700186834496,
+    "emptyIce": 0,
+    "invalidWarm": {
+      "accepted": true,
+      "kgM2": 1
+    },
+    "classification": "The ice-only function may be iterated outside bounds during a solver; the final physical state must be rejected if above triple with accessible water, or a liquid phase is required."
+  }
+}

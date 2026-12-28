@@ -1,0 +1,323 @@
+{
+  "source": {
+    "carbon": "b41b90cb21e3193764618fa56865d371ecaa020c8bbce9bcfeb005d1ea458024",
+    "water": "83eaa7e8bff57cd64bdcf10132ff83b462200325c4b150bb193ef5a97026fc45",
+    "pfs": "a6513ca27377ecbd842bd78a4c82cec120a0e6ccc96cafb614997ebb35ea87c5",
+    "version": "Q11 independent fixed-point prototype"
+  },
+  "scope": "One shared CO2/H2O latent budget with dilute vapor; no H2O opacity, sensible transport, liquid, water albedo feedback, atmospheric escape, natural source heat or canonical edits. 198 mbar branch is synthetic closed already-dense dry gas; does not read later VIII events. Northern Q10 source 596893 km² spans 80–90 N by belt area, no patch exceeds its latitude belt.",
+  "tests": [
+    {
+      "pressure": 6.36,
+      "modern": true,
+      "years": 3,
+      "coupled": false,
+      "dt": 1,
+      "initialDryMbarEq": 7.500724722309291,
+      "initialWaterKg": 0,
+      "reports": {
+        "1": {
+          "avgAirKg": 0,
+          "avgOLR": 112.10268254867461,
+          "pressure": [
+            5.84285187894364,
+            7.500724722309291
+          ],
+          "surfaceT": [
+            144.45808810074212,
+            248.1012896466039
+          ],
+          "eqN": 0,
+          "eqS": 0,
+          "PFS": null
+        },
+        "2": {
+          "avgAirKg": 0,
+          "avgOLR": 112.17241892973864,
+          "pressure": [
+            5.722558752310495,
+            7.257184278687513
+          ],
+          "surfaceT": [
+            144.31533146248927,
+            247.9167044958508
+          ],
+          "eqN": 0,
+          "eqS": 0,
+          "PFS": null
+        },
+        "3": {
+          "avgAirKg": 0,
+          "avgOLR": 112.188668359404,
+          "pressure": [
+            5.702440879246686,
+            7.248248400043351
+          ],
+          "surfaceT": [
+            144.29117935425668,
+            247.85071923403984
+          ],
+          "eqN": 0,
+          "eqS": 0,
+          "PFS": null
+        }
+      },
+      "maxStepEnergyJm2": 0.000018330571037949994,
+      "maxCumEnergyJm2": 0.0013766512274742126,
+      "maxDryMassMbarEq": 1.865174681370263e-14,
+      "maxWaterKg": 0,
+      "maxN": 1,
+      "maxFluxConvergenceWm2": 0,
+      "maxGlobalWaterLatentWm2": 0,
+      "maxLocalWaterLatentWm2": 0,
+      "maxLatentTransportRelativeResidual": 0
+    },
+    {
+      "pressure": 6.36,
+      "modern": true,
+      "years": 3,
+      "coupled": true,
+      "dt": 1,
+      "initialDryMbarEq": 7.500724722309291,
+      "initialWaterKg": 7027262718824.87,
+      "reports": {
+        "1": {
+          "avgAirKg": 2549308530287.3994,
+          "avgOLR": 112.10268103488866,
+          "pressure": [
+            5.843183826953285,
+            7.500724722309291
+          ],
+          "surfaceT": [
+            144.45847811727438,
+            248.10127684043937
+          ],
+          "eqN": 2104667173547.01,
+          "eqS": 1943809131377.54,
+          "PFS": {
+            "pairCount": 207,
+            "areaEqualLsWeightedRmsePrUm": 17.560226104015417,
+            "constantBaselineRmsePrUm": 6.163715291997537,
+            "poles": [
+              {
+                "band": [
+                  -90,
+                  -70
+                ],
+                "coveredBins": 18,
+                "observedPeakPrUm": 15.071756179470858,
+                "modelPeakPrUm": 40.48778427793469,
+                "observedPeakLs": 322.5,
+                "modelPeakLs": 247.5
+              },
+              {
+                "band": [
+                  70,
+                  90
+                ],
+                "coveredBins": 26,
+                "observedPeakPrUm": 54.648762009119345,
+                "modelPeakPrUm": 135.93055326199456,
+                "observedPeakLs": 107.5,
+                "modelPeakLs": 107.5
+              }
+            ]
+          }
+        },
+        "2": {
+          "avgAirKg": 3459443083420.392,
+          "avgOLR": 112.17261519006153,
+          "pressure": [
+            5.723015526426731,
+            7.258018474466065
+          ],
+          "surfaceT": [
+            144.31587885518877,
+            247.91717963412765
+          ],
+          "eqN": 2700176514129.2905,
+          "eqS": 2836431831280.8174,
+          "PFS": {
+            "pairCount": 207,
+            "areaEqualLsWeightedRmsePrUm": 24.711603431326154,
+            "constantBaselineRmsePrUm": 6.163715291997537,
+            "poles": [
+              {
+                "band": [
+                  -90,
+                  -70
+                ],
+                "coveredBins": 18,
+                "observedPeakPrUm": 15.071756179470858,
+                "modelPeakPrUm": 67.71710898883651,
+                "observedPeakLs": 322.5,
+                "modelPeakLs": 247.5
+              },
+              {
+                "band": [
+                  70,
+                  90
+                ],
+                "coveredBins": 26,
+                "observedPeakPrUm": 54.648762009119345,
+                "modelPeakPrUm": 149.45413732716816,
+                "observedPeakLs": 107.5,
+                "modelPeakLs": 67.5
+              }
+            ]
+          }
+        },
+        "3": {
+          "avgAirKg": 3487426103324.0176,
+          "avgOLR": 112.18987644315602,
+          "pressure": [
+            5.7029335385431805,
+            7.249258784356108
+          ],
+          "surfaceT": [
+            144.29177176390448,
+            247.85123973955493
+          ],
+          "eqN": 2812810301954.2744,
+          "eqS": 2834892399098.6084,
+          "PFS": {
+            "pairCount": 207,
+            "areaEqualLsWeightedRmsePrUm": 24.40144655939388,
+            "constantBaselineRmsePrUm": 6.163715291997537,
+            "poles": [
+              {
+                "band": [
+                  -90,
+                  -70
+                ],
+                "coveredBins": 18,
+                "observedPeakPrUm": 15.071756179470858,
+                "modelPeakPrUm": 70.67169984697989,
+                "observedPeakLs": 322.5,
+                "modelPeakLs": 247.5
+              },
+              {
+                "band": [
+                  70,
+                  90
+                ],
+                "coveredBins": 26,
+                "observedPeakPrUm": 54.648762009119345,
+                "modelPeakPrUm": 160.2664813711965,
+                "observedPeakLs": 107.5,
+                "modelPeakLs": 72.5
+              }
+            ]
+          }
+        }
+      },
+      "maxStepEnergyJm2": 0.0016967738774837926,
+      "maxCumEnergyJm2": 0.6641865484416485,
+      "maxDryMassMbarEq": 9.769962616701378e-15,
+      "maxWaterKg": 0.0078125,
+      "maxN": 14,
+      "maxFluxConvergenceWm2": 9.992542773784585e-8,
+      "maxGlobalWaterLatentWm2": 0.023513631346494222,
+      "maxLocalWaterLatentWm2": 4.4896460769035365,
+      "maxLatentTransportRelativeResidual": 2.570892544545925e-17
+    },
+    {
+      "pressure": 198,
+      "modern": false,
+      "years": 1,
+      "coupled": true,
+      "dt": 1,
+      "initialDryMbarEq": 198,
+      "initialWaterKg": 7027262718824.87,
+      "reports": {
+        "1": {
+          "avgAirKg": 3566801087899.5337,
+          "avgOLR": 112.53660384513883,
+          "pressure": [
+            196.70179655722282,
+            198
+          ],
+          "surfaceT": [
+            172.23376851782257,
+            245.0171954479551
+          ],
+          "eqN": 2599572678458.841,
+          "eqS": 2543756460863.1646,
+          "PFS": null
+        }
+      },
+      "maxStepEnergyJm2": 0.0012944800546392798,
+      "maxCumEnergyJm2": 0.2137347310781479,
+      "maxDryMassMbarEq": 1.7053025658242404e-13,
+      "maxWaterKg": 0.0087890625,
+      "maxN": 14,
+      "maxFluxConvergenceWm2": 9.995717494687417e-8,
+      "maxGlobalWaterLatentWm2": 0.021378663592224012,
+      "maxLocalWaterLatentWm2": 3.214775352320015,
+      "maxLatentTransportRelativeResidual": 2.5708925445459266e-17
+    },
+    {
+      "pressure": 6.36,
+      "modern": true,
+      "years": 1,
+      "coupled": true,
+      "dt": 0.5,
+      "initialDryMbarEq": 7.500724722309291,
+      "initialWaterKg": 7027262718824.87,
+      "reports": {
+        "1": {
+          "avgAirKg": 2547527684256.1763,
+          "avgOLR": 112.10398591137418,
+          "pressure": [
+            5.841991697748082,
+            7.500724722309291
+          ],
+          "surfaceT": [
+            144.45707733733593,
+            248.1014796827674
+          ],
+          "eqN": 2096104987370.2622,
+          "eqS": 1935368499697.161,
+          "PFS": {
+            "pairCount": 207,
+            "areaEqualLsWeightedRmsePrUm": 17.51940351538177,
+            "constantBaselineRmsePrUm": 6.163715291997537,
+            "poles": [
+              {
+                "band": [
+                  -90,
+                  -70
+                ],
+                "coveredBins": 18,
+                "observedPeakPrUm": 15.071756179470858,
+                "modelPeakPrUm": 40.892301135258656,
+                "observedPeakLs": 322.5,
+                "modelPeakLs": 247.5
+              },
+              {
+                "band": [
+                  70,
+                  90
+                ],
+                "coveredBins": 26,
+                "observedPeakPrUm": 54.648762009119345,
+                "modelPeakPrUm": 136.46557975133408,
+                "observedPeakLs": 107.5,
+                "modelPeakLs": 107.5
+              }
+            ]
+          }
+        }
+      },
+      "maxStepEnergyJm2": 0.0006690758891636506,
+      "maxCumEnergyJm2": 0.1540153445675969,
+      "maxDryMassMbarEq": 1.4210854715202004e-14,
+      "maxWaterKg": 0.0068359375,
+      "maxN": 14,
+      "maxFluxConvergenceWm2": 9.999979756758481e-8,
+      "maxGlobalWaterLatentWm2": 0.01961816983284187,
+      "maxLocalWaterLatentWm2": 3.2265287037276935,
+      "maxLatentTransportRelativeResidual": 1.9281694084094425e-17
+    }
+  ]
+}
