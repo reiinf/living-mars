@@ -1,0 +1,840 @@
+{
+  "q10": {
+    "cfg": {
+      "legacy": true
+    },
+    "capsPeak": [
+      {
+        "peakE15": 3.1670735378753396,
+        "ls": 333.7967384641123,
+        "portionEquatorward": 0.532837825995515
+      },
+      {
+        "peakE15": 5.695555971853689,
+        "ls": 151.22938842965857,
+        "portionEquatorward": 0.5653380642460335
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9055781401765549,
+      "modelMinimum": 155,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.19283077595130227,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": true,
+      "mola": true,
+      "pressure": false
+    },
+    "trop": null,
+    "viking": {},
+    "ro": [],
+    "flux": null,
+    "pressureRange": [
+      6.0371028422114055,
+      7.36571412461123
+    ]
+  },
+  "sameD": {
+    "cfg": {
+      "D0": 0.015,
+      "Dpower": 1
+    },
+    "capsPeak": [
+      {
+        "peakE15": 4.012253416410094,
+        "ls": 338.64981275482694,
+        "portionEquatorward": 0.6177664697916698
+      },
+      {
+        "peakE15": 7.230761483421572,
+        "ls": 149.69050209900558,
+        "portionEquatorward": 0.6573150484568272
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9309706963619703,
+      "modelMinimum": 145,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.23982312803012337,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": true,
+      "mola": true,
+      "pressure": true,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        205.54724305645254,
+        210.76961607799268,
+        219.64862163424456,
+        215.8209251463546
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 5.254953567736891,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 3.851648675420204,
+        "bias": 3.8490757072866018,
+        "modelRange": [
+          215.85581449657016,
+          217.24443691800306
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 4.841434632238667,
+        "bias": 4.568270130603561,
+        "modelRange": [
+          166.91625315179556,
+          220.63089960146146
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 6.073590426509546,
+        "bias": 4.130978709207963,
+        "modelRange": [
+          166.91625315179556,
+          220.85153849180136
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 223.7988352359573,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 215.8407982590459,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -3.558024958909627,
+        1.6867606192731146
+      ],
+      "globalMeanLatentWm2": 0.00030396181201385394,
+      "olr": 112.20890846865018,
+      "absorbed": 112.25016608226738,
+      "maxStepClosureJm2": 0.000017096870578825474,
+      "maxEnergyClosure": 0.0000015664845705032349,
+      "maxPhaseSensibleFlux": 1.9916277568116092e-10,
+      "maxTransport": 6.088879400678593e-16,
+      "maxMass": 1.7763568394002505e-15
+    },
+    "pressureRange": [
+      5.642591685042295,
+      7.227867491529699
+    ]
+  },
+  "zeroD": {
+    "cfg": {
+      "D0": 0
+    },
+    "capsPeak": [
+      {
+        "peakE15": 4.97506926602355,
+        "ls": 334.8817700013444,
+        "portionEquatorward": 0.6589349355300976
+      },
+      {
+        "peakE15": 8.534046618650471,
+        "ls": 153.81151165178517,
+        "portionEquatorward": 0.6727285475529579
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9392879971039674,
+      "modelMinimum": 155,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.2774094308254255,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": false,
+      "mola": true,
+      "pressure": true,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        207.2986945104787,
+        213.23851960424324,
+        221.5734559338689,
+        217.66911166426908
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 6.189168686563345,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 5.964407019886422,
+        "bias": 5.961338608248255,
+        "modelRange": [
+          217.91754538651998,
+          219.40723182997655
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 5.06316077375236,
+        "bias": 1.9328948835813407,
+        "modelRange": [
+          157.56148884702134,
+          221.4881203114591
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 4.289489862568225,
+        "bias": 2.4700608313858883,
+        "modelRange": [
+          157.56148884702134,
+          221.62419072155697
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 225.44486104743498,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 215.6896844857054,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -3.845076920421911,
+        1.8796947552209695
+      ],
+      "globalMeanLatentWm2": 0.00042161804233071707,
+      "olr": 112.06123691868616,
+      "absorbed": 112.09700661269297,
+      "maxStepClosureJm2": 0.00001738250648486428,
+      "maxEnergyClosure": 0.0000017439015209674835,
+      "maxPhaseSensibleFlux": 1.9922962867131855e-10,
+      "maxTransport": 0,
+      "maxMass": 1.7763568394002505e-15
+    },
+    "pressureRange": [
+      5.307678526545736,
+      7.0854618207433635
+    ]
+  },
+  "estm": {
+    "cfg": {
+      "D0": 0.114913,
+      "Dpower": 0.4
+    },
+    "capsPeak": [
+      {
+        "peakE15": 2.122141760815561,
+        "ls": 328.86722706574824,
+        "portionEquatorward": 0.5949503645423445
+      },
+      {
+        "peakE15": 4.816544028823618,
+        "ls": 149.17925006217405,
+        "portionEquatorward": 0.6204263472504349
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9212901831092327,
+      "modelMinimum": 145,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.1650819058537074,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": false,
+      "mola": true,
+      "pressure": false,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        201.74861347934046,
+        205.80492903340527,
+        215.17340639481617,
+        211.59417344869635
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 5.475612565468583,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 2.5723675032465243,
+        "bias": -2.5713790039276745,
+        "modelRange": [
+          209.64742730658324,
+          210.61191468556143
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 14.520764700688712,
+        "bias": 12.540156273312334,
+        "modelRange": [
+          184.61651178613778,
+          215.43321032768205
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 15.130832270608561,
+        "bias": 9.128768849843938,
+        "modelRange": [
+          184.61651178613778,
+          215.56727981870262
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 218.4286484016401,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 213.26925889893002,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -2.868186840375961,
+        1.213075228195633
+      ],
+      "globalMeanLatentWm2": 0.00015723309392809816,
+      "olr": 112.45044319127896,
+      "absorbed": 112.50198026667327,
+      "maxStepClosureJm2": 0.000017467551515437663,
+      "maxEnergyClosure": 0.000001727064955048263,
+      "maxPhaseSensibleFlux": 1.998141398434211e-10,
+      "maxTransport": 2.3696322681843185e-15,
+      "maxMass": 1.7763568394002505e-15
+    },
+    "pressureRange": [
+      6.2629879215687145,
+      7.424119217249149
+    ]
+  },
+  "fixedKappa": {
+    "cfg": {
+      "D0": 0.114913,
+      "Dpower": 1
+    },
+    "capsPeak": [
+      {
+        "peakE15": 2.0377228262654494,
+        "ls": 328.31475042021736,
+        "portionEquatorward": 0.5930219245824636
+      },
+      {
+        "peakE15": 4.756562112866865,
+        "ls": 149.69050209900558,
+        "portionEquatorward": 0.6186817847572536
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9226342327653517,
+      "modelMinimum": 145,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.16324557314324736,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": false,
+      "mola": true,
+      "pressure": false,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        201.6048382719949,
+        205.77861229780297,
+        215.0298426121925,
+        211.46102047680426
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 5.492771799585338,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 2.6652458844856346,
+        "bias": -2.6647933217292774,
+        "modelRange": [
+          209.53182059925712,
+          210.54069275728435
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 15.04129241956527,
+        "bias": 12.9528887304226,
+        "modelRange": [
+          185.48662918672548,
+          215.39806216462182
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 15.587435439949537,
+        "bias": 9.387443264672424,
+        "modelRange": [
+          185.48662918672548,
+          215.4967757662111
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 218.24926895566728,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 212.98101255458124,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -2.828633262869421,
+        1.1990924778182335
+      ],
+      "globalMeanLatentWm2": 0.00015768212200405324,
+      "olr": 112.45763176936072,
+      "absorbed": 112.50948689721288,
+      "maxStepClosureJm2": 0.000017382248188368976,
+      "maxEnergyClosure": 0.000001639360561966896,
+      "maxPhaseSensibleFlux": 1.993836432762075e-10,
+      "maxTransport": 2.9837243786801082e-15,
+      "maxMass": 8.881784197001252e-16
+    },
+    "pressureRange": [
+      6.278401841656269,
+      7.42922849627349
+    ]
+  },
+  "lowOpacity": {
+    "cfg": {
+      "D0": 0.015,
+      "Dpower": 1,
+      "tauHi": 0.265
+    },
+    "capsPeak": [
+      {
+        "peakE15": 4.012253416410094,
+        "ls": 338.64981275482694,
+        "portionEquatorward": 0.6177664697916698
+      },
+      {
+        "peakE15": 7.230761483421572,
+        "ls": 149.69050209900558,
+        "portionEquatorward": 0.6573150484568272
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9309706963619703,
+      "modelMinimum": 145,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.23982312803012337,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": true,
+      "mola": true,
+      "pressure": true,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        205.54724305645254,
+        210.76961607799268,
+        219.64862163424456,
+        215.8209251463546
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 5.254953567736891,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 3.851648675420204,
+        "bias": 3.8490757072866018,
+        "modelRange": [
+          215.85581449657016,
+          217.24443691800306
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 4.841434632238667,
+        "bias": 4.568270130603561,
+        "modelRange": [
+          166.91625315179556,
+          220.63089960146146
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 6.073590426509546,
+        "bias": 4.130978709207963,
+        "modelRange": [
+          166.91625315179556,
+          220.85153849180136
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 223.7988352359573,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 215.8407982590459,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -3.558024958909627,
+        1.6867606192731146
+      ],
+      "globalMeanLatentWm2": 0.00030396181201385394,
+      "olr": 112.20890846865018,
+      "absorbed": 112.25016608226738,
+      "maxStepClosureJm2": 0.000017096870578825474,
+      "maxEnergyClosure": 0.0000015664845705032349,
+      "maxPhaseSensibleFlux": 1.9916277568116092e-10,
+      "maxTransport": 6.088879400678593e-16,
+      "maxMass": 1.7763568394002505e-15
+    },
+    "pressureRange": [
+      5.642591685042295,
+      7.227867491529699
+    ]
+  },
+  "weakD": {
+    "cfg": {
+      "D0": 0.0075,
+      "Dpower": 1,
+      "tauHi": 0.265
+    },
+    "capsPeak": [
+      {
+        "peakE15": 4.3722734066137,
+        "ls": 340.2507168000161,
+        "portionEquatorward": 0.6215701536419834
+      },
+      {
+        "peakE15": 7.73184911206522,
+        "ls": 151.22938842965857,
+        "portionEquatorward": 0.6615224135723018
+      }
+    ],
+    "pressureHold": {
+      "validBins": 28,
+      "corr": 0.9347161291713677,
+      "modelMinimum": 155,
+      "measuredMinimum": 155,
+      "modelRelativeRange": 0.25476464133580395,
+      "obsRelativeRange": 0.2816392554213504
+    },
+    "pass": {
+      "south": false,
+      "north": true,
+      "mola": true,
+      "pressure": true,
+      "olr": true
+    },
+    "trop": {
+      "model": [
+        206.33760564219932,
+        211.81282055264913,
+        220.51619230174032,
+        216.64285717180834
+      ],
+      "observedPsHalf": [
+        207,
+        214.5,
+        211.1,
+        211.2
+      ],
+      "RMSE": 5.611351693744799,
+      "note": "reported tropic ps/2 (Mendoza et al Fig 6), diagnostic versus whole-column T"
+    },
+    "viking": {
+      "VL11": {
+        "n": 2,
+        "rmse": 4.806434649667576,
+        "bias": 4.803796768508306,
+        "modelRange": [
+          216.7920778990417,
+          218.21761563797494
+        ],
+        "dataRange": [
+          212.1475,
+          213.2546
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL21": {
+        "n": 24,
+        "rmse": 4.264173860081862,
+        "bias": 3.32805144178876,
+        "modelRange": [
+          163.38762680068348,
+          221.14641108601546
+        ],
+        "dataRange": [
+          164.2212,
+          217.6928
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      },
+      "VL22": {
+        "n": 33,
+        "rmse": 4.880650475818029,
+        "bias": 3.36647449751647,
+        "modelRange": [
+          163.38762680068348,
+          221.34518303284355
+        ],
+        "dataRange": [
+          159.4324,
+          220.7946
+        ],
+        "note": "layer-wide vs local mast proxy, not identical T observation"
+      }
+    },
+    "ro": [
+      {
+        "file": "3135c15a.tps",
+        "ls": 100.4,
+        "lat": 71.057,
+        "localTime": 13.2,
+        "psPa": 770.51,
+        "observedColT": 175.2535549661912,
+        "modelColT": 224.42814325092164,
+        "coverage": 0.9349974692087059
+      },
+      {
+        "file": "5091l4ba.tps",
+        "ls": 63.4,
+        "lat": 71.481,
+        "localTime": 10.6,
+        "psPa": 774.67,
+        "observedColT": 173.96331347141358,
+        "modelColT": 215.57388975962283,
+        "coverage": 0.9400806795151484
+      }
+    ],
+    "flux": {
+      "globalNetLatentWm2": [
+        -3.7061219949780666,
+        1.767143151563974
+      ],
+      "globalMeanLatentWm2": 0.0003187864682636544,
+      "olr": 112.15713023254911,
+      "absorbed": 112.19624758945685,
+      "maxStepClosureJm2": 0.000017384130842401646,
+      "maxEnergyClosure": 0.0000017613638192415237,
+      "maxPhaseSensibleFlux": 1.9915100384765294e-10,
+      "maxTransport": 4.0917789989602937e-16,
+      "maxMass": 1.7763568394002505e-15
+    },
+    "pressureRange": [
+      5.513824129995243,
+      7.174359212832416
+    ]
+  }
+}

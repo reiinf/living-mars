@@ -1,0 +1,119 @@
+--- a/docs/research/Q-11-global-coupled-climate.md
++++ b/docs/research/Q-11-global-coupled-climate.md
+@@ -11,7 +11,7 @@
+ | Вопрос | Что узнали | Решение |
+ |---|---|---|
+ | [Перенос тепла](Q-11/energy/README.md) | При 198 мбар разница годовых температур экватора и полюсов меняется от 65,1 K при отсутствии переноса до 17,72 K и 3,24 K при альтернативных физически мотивированных законах давления. Заданные варианты не проходят независимую проверку сезонного излучения TES. | Не выбирать благоприятный для оттепели вариант. |
+-| [Сезонный CO₂](Q-11/carbon/README.md) | Двухслойный вариант при неизменном D улучшает размах давления с 19,28% до 23,98% против Viking 2 28,16%; корреляция .906→.931. Но южная масса льда 7,231×10¹⁵ кг против 6,6±0,6×10¹⁵; две радиозатменные колонки дают среднюю температуру 174–175 K, расчёт 216–224 K. Условный густой климат в конце 36 525 суток сохраняет обратимый цикл 196,718–198,000 мбар без дополнительных газов; тёплая ошибка атмосферы не позволяет считать цикл каноническим. | Уточнить вертикальное температурное строение, излучение пыли и облаков до подключения. |
++| [Сезонный CO₂](Q-11/carbon/README.md) | Двухслойный вариант при неизменном D улучшает размах давления с 19,28% до 23,98% против Viking 2 28,16%; корреляция .906→.931. Но южная масса льда 7,231×10¹⁵ кг против 6,6±0,6×10¹⁵; **Исправление Q12:** две локальные осенние радиозатменные колонки 174–175 K, правильное сопоставление 178,67 K (расхождения +3,42/+4,71 K); прежние 216–224 K ошибочны из-за перепутанных индексов метаданных. [Erratum](Q-12/audit/erratum/README.md). Условный густой климат в конце 36 525 суток сохраняет обратимый цикл 196,718–198,000 мбар без дополнительных газов; независимые несоответствия южной массы и сезонного OLR не позволяют считать цикл каноническим. | Уточнить вертикальное температурное строение, излучение пыли и облаков до подключения. |
+ | [Межширотная вода](Q-11/water/README.md) | Новый перенос уменьшил PFS RMSE на третьем году исходного стенда с 7,38 до 6,61 прец. мкм, но фаза южного максимума неверна. На новом температурном поле после исправления геометрии северной площади все варианты хуже неподвижного контроля 6,16; даже без переноса 14,05, сезонный 24,03 на третьем году. Суммарная масса не увеличилась. | Не переносить скорости в живую планету. |
+ | [Глубинный газ](Q-11/degas/README.md) | 17 отдельных 100-летних сценариев конечного источника с проводимостью канала и противодавлением. Одна из условных оценок даёт 6,40 мбар, другая 45,43; крайние высокие значения получены уже вне применимости простого закона Darcy. Неизвестны связный объём, химическая форма, p,T, проницаемость и энергетика высвобождения. | Не менять 198-мбар сценарный клапан только ради результата. |
+ | [Совместная проверка](Q-11/audit/README.md) | Независимый сопряжённый численный контроль теплообмена, льда CO₂ и воды. Ошибка геометрии площади обнаружена и исправлена; область действия ледовой модели ограничена точкой тройного состояния. Балансы проверяются, но физическое согласие с современным Марсом не достигнуто. | NO-GO для включения всей модели. |
+--- a/docs/research/Q-11/README.md
++++ b/docs/research/Q-11/README.md
+@@ -2,7 +2,7 @@
+ 
+ **Исследование, не новая глава.** Все расчёты с фиксацией опубликованного VIII от commit `07918cf526273149ae6f79199d6674e51861ac09`. Не изменены живой двигатель, данные мира и часы. Контроль VII используется только как прежний научный опыт Q10, его числа не выдаются за новую VIII. Нет источников от людей, повторных ударов, запланированного таяния или жизни.
+ 
+-- [carbon](carbon/README.md): двухслойный сухой климат и конечный полярный CO₂ с одной чувствительной/скрытой энергетикой. Современное давление улучшилось, но независимые южная масса и профили температуры не прошли критерии. В позднем условном сценарии с прежним **фиксированным** расходом VIII сезонный обмен сохраняется; при отключении дополнительного потока недр его поддерживает Солнце. Долгосрочный механизм возможен, но не присоединён к истории.
++- [carbon](carbon/README.md): двухслойный сухой климат и конечный полярный CO₂ с одной чувствительной/скрытой энергетикой. Современное давление улучшилось, но независимые южная масса и сезонно-широтный OLR не прошли критерии. В двух радиозатменных профилях прежнее сопоставление исправлено ([Q12 erratum](../Q-12/audit/erratum/README.md)); исходный JSON сохранён. В позднем условном сценарии с прежним **фиксированным** расходом VIII сезонный обмен сохраняется; при отключении дополнительного потока недр его поддерживает Солнце. Долгосрочный механизм возможен, но не присоединён к истории.
+ - [energy](energy/README.md): физические масштабы переноса широт, различие локального потока и переноса на сфере. Совпадение годового среднего OLR не означает совпадения сезонов. Зональный TES контроль не прошёл.
+ - [water](water/README.md): консервативный перенос H₂O по массам и площади, независимые PFS окна. Исправили геометрическую ошибку слишком крупного ледяного участка; ни транспорт сам по себе, ни односторонне подставленные температуры не доказывают современный цикл.
+ - [degas](degas/README.md): отдельные пределы глубинного запаса и истечения. Плотность, объём, площадь проводящей среды и давление не определяются нарисованным кратером. Ветка клапана не выбрана ради потепления.
+--- a/docs/research/Q-11/SHA256SUMS
++++ b/docs/research/Q-11/SHA256SUMS
+@@ -1,5 +1,5 @@
+-60b626b923deaf0a509b864bd025b0f42c6bab841de14c56b8b245591f337afb  docs/research/Q-11/README.md
+-6807ca7c2e037bedb7656893ed1e6e1128b056198dc04032f9229eef8dc724a9  docs/research/Q-11/audit/README.md
++07b371887aba2475dad8bdc65c86a1a17de292a0ddc78fc3dfa49d1dad156730  docs/research/Q-11/README.md
++89c1d5207981e198687b095b28caf1a83ea9c0abc25498356e6ad54c7eae0238  docs/research/Q-11/audit/README.md
+ bdd882dd673bd69bc0ab42998521ac0eb2e40693d7be4fc799240b05e06d2a7f  docs/research/Q-11/audit/audit.test.mjs
+ c76520985d57c2bec37b769657d638a5a9f37e77bbff296404d1ca0bcff61ed0  docs/research/Q-11/audit/frozen-v8-sha256.json
+ b85f7d7c6ef9c76c8650978af6a857f2d8dd127545b123d2675248c3bf75738b  docs/research/Q-11/audit/independent-results.json
+@@ -12,15 +12,15 @@
+ c88855b5a3bd1f508a063b51931ac36c092742c50222a1dcc6c40ce3af2150fa  docs/research/Q-11/audit/verify-water.mjs
+ 4cb4e3633d7d858e20e14c36bdec07f29b38d305884c1b80f0e3479b176ffdbf  docs/research/Q-11/carbon/3135c15a.tps
+ 444d8712859701afa0ca7f6f8fdbb2e67dc177f6ed803986c60158e301dd1572  docs/research/Q-11/carbon/5091l4ba.tps
+-2ef187d85aca05b1b8cf6e562bf374971986e6634633f8e25e6bd02a98f2357e  docs/research/Q-11/carbon/PROTOCOL.md
+-0f2a04429ccaa110a9a6957764844ed28590f4b4b956dea31b19b76d50e28424  docs/research/Q-11/carbon/README.md
+-01881212652c575df6814e47f47ea1e7a8348e0e5290e8f43e28f7a8cf90732c  docs/research/Q-11/carbon/carbon.test.mjs
++da411db7be71b78d4aaa5076cc0ac334ec095e3a71cddfad08081db0c83458e0  docs/research/Q-11/carbon/PROTOCOL.md
++7357f1f265709444ffe315fdbe9c45535287ef7d5da50eda5dc7b53f472a8ebf  docs/research/Q-11/carbon/README.md
++b64a38e9dc20c659f0d83e5fcd2f3dbe5037c08a6a7e9fa4e617022909bd8077  docs/research/Q-11/carbon/carbon.test.mjs
+ 1b58ae4aacf8879ec7a85dba75ad0301bb68121dbe3378b269d43e9891d2ae13  docs/research/Q-11/carbon/modern-joint.csv.gz
+ b1a786c64658594086e849c65db2ead1adf33f6d1a59c83c24af0b2f99ce74e2  docs/research/Q-11/carbon/modern.json
+ f3d47cd3c04ccf41179c45509221c74e965542a233ec2397a6ddcff1d7349934  docs/research/Q-11/carbon/preprocess-viking.py
+ 467100d63710f92ee74eb29b77a052cf1d407ae8fc6a4f11e0db3072f2d6096e  docs/research/Q-11/carbon/regional-olr.json
+ 2b279fbee5a37949aa5fb2913262d572631b2ae524f0de85d78b3e841663255e  docs/research/Q-11/carbon/regional-olr.mjs
+-d94b286ab79c9404f5882c28fb3dc03b48fca37ae580fb5e550b03378c3d5232  docs/research/Q-11/carbon/run.mjs
++036540d1e19284c787c728ed35d7469ea1235fac6e98b9cf9ed9082b5074c114  docs/research/Q-11/carbon/run.mjs
+ b41b90cb21e3193764618fa56865d371ecaa020c8bbce9bcfeb005d1ea458024  docs/research/Q-11/carbon/twolayer.mjs
+ c76520985d57c2bec37b769657d638a5a9f37e77bbff296404d1ca0bcff61ed0  docs/research/Q-11/carbon/v8-sha256.json
+ 2d65957566ab8a19ccefdc60d40f49dde39bb612c189743617d53bc8e7335f19  docs/research/Q-11/carbon/viking-temperature.json
+--- a/docs/research/Q-11/audit/README.md
++++ b/docs/research/Q-11/audit/README.md
+@@ -62,7 +62,7 @@
+ 
+ ## Интерпретация
+ 
+-Q11 давление Viking-2 у двухслойной номинальной ветви улучшилось: относительный размах 23,98% против наблюдаемого 28,16%; корреляция .931. Но южная масса 7,231×10¹⁵ кг чуть выходит за допуск, локализованные профили радиозатмений средней по давлению T~173–175 K вместо 216–224 K (не идентичные пространственно-сезонные выборки). Слишком слабый/сильный перенос может дать удовлетворительное давление и не пройти температурные или полярные данные. Независимая Energy ветвь тоже не проходит пространственный радиационный holdout; водный перенос/фазовая геометрия улучшают отдельные характеристики, но пока не устраняют многолетний дрейф либо ошибку юга. Считать модель готовой к глобальной воде было бы неверно. Не выдавать относительный максимум за точную дату. Не обещать озёра, новые газы или организм. Точный VII не смешивается с VIII; Q10 контроль явно помечен как отдельный старый стенд.
++Q11 давление Viking-2 у двухслойной номинальной ветви улучшилось: относительный размах 23,98% против наблюдаемого 28,16%; корреляция .931. Но южная масса 7,231×10¹⁵ кг чуть выходит за допуск, **Исправление Q12:** локализованные профили радиозатмений Т~174–175 K при правильном Ls осени дают модель 178,67 K (ошибки +3,42/+4,71 K); первоначальные 216–224 K возникли из неверных метаданных TPS. [Erratum](../../Q-12/audit/erratum/README.md) сохраняет оба результата и точный повтор. Это не проверка всей широтной/суточной атмосферы. Слишком слабый/сильный перенос может дать удовлетворительное давление и не пройти температурные или полярные данные. Независимая Energy ветвь тоже не проходит пространственный радиационный holdout; водный перенос/фазовая геометрия улучшают отдельные характеристики, но пока не устраняют многолетний дрейф либо ошибку юга. Считать модель готовой к глобальной воде было бы неверно. Не выдавать относительный максимум за точную дату. Не обещать озёра, новые газы или организм. Точный VII не смешивается с VIII; Q10 контроль явно помечен как отдельный старый стенд.
+ 
+ ## Повторение
+ 
+--- a/docs/research/Q-11/carbon/PROTOCOL.md
++++ b/docs/research/Q-11/carbon/PROTOCOL.md
+@@ -1,3 +1,5 @@
+ # Q11-C — заранее объявленные проверки
+ До расчётов: сравним Q10 (без изменений) с отдельным атмосферным теплоёмкостным слоем; перенос тепла только по атмосфере, а не «перенос» температуры грунта. Cp=735 Дж/кг/К, столб C=100P/g*Cp; общая оптика от Q10/VIII и отдельно масштаб эффекта. Номинальная теплопроводность Dref=.015 W/(m² K), альтернативная .065 (независимое исследование Q11-energy), D∝P^1 или P^.4, без подбора по heldout. H=rho Cp 0.0015×5 м/с, density=100P/(189*200). Грейный 2-поточный слой с longwave absorptance a=2(1−1/(1+.75 τ)), чтобы при чистом излучательном равновесии воспроизвести серую Q10/VIII-границу. Часть поглощённого солнца (0.08) атмосферная, не доп. источник. Изменяем только физику обмена; прежние грунтовые параметры заморожены.
+ Критерии: ранее определённые четыре порога CO₂ (GRS/HEND, Viking 2, MOLA) без ослабления, независимая широкополосная глобальная годовая OLR 111,7±2,4 W/m² (Creecy). Дополнительные наземные Viking-измерения среднесуточного воздуха (по широте, не высоте/местной погоде), без подгонки; их сравнение — диагностический proxy, не проверка всей толщи. Независимые температуры средней массы атмосферы по PDS если доступны; иначе строгий запрет на go. Енергия: C_air переменная, явный sensible ledger phase и source, A-weighted суммарный остаток <0.1 Дж/м²/шаг, масса <1e-8 mbar. Земные сутки 86400 s, орбиты одинаковые с Q10. Модель VIII — неизменённый dry ledger / no-impact source zero; выданные в VIII газ/тепло фиксированы; клапан не реагирует на инеевое давление; поток тепла в W/m² не доказан, показывать лишь объявленные альтернативы. Общий механизм H₂O принимает per-band W/m² (condensation+, evaporation−), не запускается как второй тепловой баланс без совместного состояния. Не обещать точные phase dates; проверка сетки/шага.
++
++**Позднейшее исправление Q12 (не изменение критериев задним числом):** в двух исходных радиозатменных профилях Ls и LTST сверены с меткой NASA PDS; [подробности](../../Q-12/audit/erratum/README.md). Прежнее ошибочное сопоставление углов DSN недействительно, протокол и прочие результаты Q11 не пересчитаны.
+--- a/docs/research/Q-11/carbon/README.md
++++ b/docs/research/Q-11/carbon/README.md
+@@ -31,7 +31,7 @@
+ Реальные независимые тепловые проверки:
+ - [Creecy et al. 2022](https://doi.org/10.1073/pnas.2121084119): среднегодовой глобальный выход ИК 112,209 против 111,7±2,4 Вт/м² — проходит. На 22 неиспользованных осенних/зимних широтных точках оцифрованного TES Fig.1 — RMSE **11,42 Вт/м²** при заранее выбранном Q11-energy пороге 10. Значит глобальное совпадение недостаточно. Данные и метод оцифровки в ../energy/modern-control.json.
+ - Из [открытых первичных Viking PDS](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/surface_met.html) построены средние дневные температуры после фильтра качества; в каждой сутке ≥22 из 25 временных бинов, затем медианы по Ls. Viking 2, год 2: 33 бина, модельный воздух против приземного измерительного датчика RMSE 6,07 К, тёплое смещение 4,13 К. Это лишь proxy: измеритель на мачте и средний атмосферный столб — разные величины.
+-- Две сертифицированные [радиозатменные колонки Mars Global Surveyor](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/tp.html), близких 71° N, весна/лето: интеграл Tdp/p_s ≈175,25 и 173,96 К. Однослойная модель даёт 223,80 и 215,84 К соответственно. Не глобальная климатология, отдельные местные часы/долготы; но ошибка ≥40 К при охвате 93–94% массы измеренной колонки — серьёзный независимый контрпример. В пакет входят исходные профили и SHA-256. Никакой подгонки по этим двум значениям.
++- **Исправление Q12:** две сертифицированные [радиозатменные колонки Mars Global Surveyor](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/tp.html), близких 71° N, обе в северную осень (Ls 185,26°/185,49°, истинное местное солнечное время 13,951/13,287 ч), интеграл Tdp/p_s ≈175,25 и 173,96 К. Однослойная модель sameD даёт 178,67249 K для обеих, ошибки +3,42/+4,71 K. Прежние числа 223,80 и 215,84 K и вывод ≥40 K недействительны: перепутаны колонки PDS TPS. Измерено 93–94% массы; это две локальные колонки, а не глобальная или суточная климатология. [Erratum с исходным и повторным расчётом](../../Q-12/audit/erratum/README.md). Остальные результаты и решение NO-GO остаются неизменными.
+ - Сопоставление тропического среднего воздуха с температурой на p_s/2 из опубликованной обработки профилей (Mendoza et al., [Fig.6](https://www.scielo.org.mx/j/atm/a/fdgHPXGgYbSphc4Dj4sSdtM/?format=pdf&ilang=en&lang=en#page=15)): 205,55/210,77/219,65/215,82 против 207,0/214,5/211,1/211,2 К. Разные вертикальные определения, RMSE ≈5,25 K — дополнительная диагностика, не независимая валидация слоя по всей планете.
+ - Первичные массы/геометрия: [Litvak/HEND](https://doi.org/10.1029/2006JE002832), [Kelly/GRS](https://doi.org/10.1029/2006JE002678), [MOLA](https://doi.org/10.1126/science.1066556); pressure — суточные измерения [Viking](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/sol_avg_sur_press_data.html), сохранённый Q10 файл с проверкой SHA.
+ 
+@@ -61,9 +61,11 @@
+ Run from this directory, Node.js (no NPM dependencies):
+ ```sh
+ node --test carbon.test.mjs
+-node run.mjs modern modern-joint.csv > modern.json
++node run.mjs modern modern-joint.csv > modern-corrected-local.json
+ node regional-olr.mjs modern-joint.csv > regional-olr.json
+ node run.mjs world > world.json
+ ```
++**Примечание к историческим файлам:** `modern.json` оставлен точно как опубликованный результат Q11 (неверные только два RO сопоставления во всех ветвях). Исправленный полный результат находится в [Q12 erratum](../../Q-12/audit/erratum/README.md), тест сверяет новые значения. Не перезаписывайте старый JSON.
++
+ Default: published tree's immutable docs/research/frozen-v8 (root assets/mola-height.bin and Q10 pressure input, sibling Q11 energy report). Override for exact source checkout: MARS_ROOT=/path/to/0.9.19, Q11_OLR=/path/to/modern-control.json if needed. SHA-256 pinned. The CSV is generated, optional to include: model day and middle-step solar longitude; groups of 3 values per latitude bin — ground K, air K, CO₂ kg/m². Temperature input viking-temperature.json is a compact aggregation; regenerate by obtaining raw vl_tbin.dat from the recorded URL, checking its SHA-256 and running preprocess-viking.py. No missing observations filled. Raw Viking mast file not duplicated in compact package.
+ 
+--- a/docs/research/Q-11/carbon/carbon.test.mjs
++++ b/docs/research/Q-11/carbon/carbon.test.mjs
+@@ -10,7 +10,7 @@
+ });
+ test('with phase disabled, no dry CO2 appears on land even if very cold',()=>{let s=init2(mola,canonicalQ,{phase:false});for(let i=0;i<365;i++)step2(s);assert.deepEqual(caps(s),[0,0]);assert.equal(sumQ(s.q),sumQ(canonicalQ));});
+ test('modern observations discriminate redistribution: D=0 matches P but fails caps; unchanged sameD improves P yet fails independent holdout',()=>{
+- const m=read('modern.json');assert.equal(m.q10.pass.pressure,false);assert.equal(m.sameD.pass.pressure,true);assert.equal(m.sameD.pass.south,false);assert.equal(m.sameD.pass.olr,true);assert.ok(m.sameD.ro.every(r=>r.modelColT-r.observedColT>40));assert.equal(m.zeroD.pass.pressure,true);assert.equal(m.zeroD.pass.south,false);assert.equal(m.estm.pass.pressure,false);
++ const original=read('modern.json'),m=JSON.parse(fs.readFileSync(new URL('../../Q-12/audit/erratum/modern-corrected.json',import.meta.url)));assert.deepEqual(original.sameD.ro.map(r=>r.ls),[100.4,63.4]);assert.equal(m.q10.pass.pressure,false);assert.equal(m.sameD.pass.pressure,true);assert.equal(m.sameD.pass.south,false);assert.equal(m.sameD.pass.olr,true);assert.deepEqual(m.sameD.ro.map(r=>r.ls),[185.26,185.49]);assert.deepEqual(m.sameD.ro.map(r=>r.localTime),[13.951,13.287]);assert.ok(m.sameD.ro.every(r=>Math.abs(r.modelColT-178.67249021192305)<1e-8));assert.equal(m.zeroD.pass.pressure,true);assert.equal(m.zeroD.pass.south,false);assert.equal(m.estm.pass.pressure,false);
+ });
+ test('VIII not retuned; external-source closure and no pressure-linked polar pumping in all runs',()=>{
+  const a=read('world.json');assert.equal(a.meta.endHeat,1585);assert.ok(a.dry.maxSourceClosureMbar<1e-10);assert.ok(a.sameD.lastYear.swing>1);assert.ok(a.noImpact.lastYear.swing>.2);assert.equal(a.noImpact.sourceIntegratedMbar,0);assert.equal(a.noImpact.heatInjectedJm2,0);
+--- a/docs/research/Q-11/carbon/run.mjs
++++ b/docs/research/Q-11/carbon/run.mjs
+@@ -50,7 +50,9 @@
+  const ro=[];if(!legacy)for(const file of ['3135c15a.tps','5091l4ba.tps']){
+     const raw=fs.readFileSync(new URL('./'+file,import.meta.url));if(hash(raw)!==({'3135c15a.tps':'4cb4e3633d7d858e20e14c36bdec07f29b38d305884c1b80f0e3479b176ffdbf','5091l4ba.tps':'444d8712859701afa0ca7f6f8fdbb2e67dc177f6ed803986c60158e301dd1572'}[file]))throw Error('RO input differs');const lines=raw.toString().trim().split(/\r?\n/).filter(z=>z.trim()),h=lines[0].split(','),z=lines.slice(1).map(l=>l.split(',').map(Number)),ps=+h[16],pHead=z[0][4],last=z.at(-1),d=[...z.map(r=>[r[4],r[6]])];
+     let E=(ps-pHead)*d[0][1]+last[4]*last[6];for(let i=1;i<d.length;i++)E+=(d[i-1][0]-d[i][0])*(d[i-1][1]+d[i][1])/2;
+-    ro.push({file,ls:+h[22],lat:+h[7],localTime:+h[23],psPa:ps,observedColT:E/ps,modelColT:nearest(+h[22]).air[iLat(+h[7])],coverage:(pHead-last[4])/ps});
++    // PDS TPS label: Ls column 14, LTST column 21 (0-based 13 and 20).
++    // Columns 23/24 are Sun-Earth-spacecraft and DSN elevation angles.
++    ro.push({file,ls:+h[13],lat:+h[7],localTime:+h[20],psPa:ps,observedColT:E/ps,modelColT:nearest(+h[13]).air[iLat(+h[7])],coverage:(pHead-last[4])/ps});
+  }
+  if(outPath)fs.writeFileSync(outPath,'model_day,midstep_Ls_deg,'+s.bands.flatMap(b=>['groundK','airK','CO2iceKgM2'].map(k=>k+'_'+b.lo+'_'+b.hi)).join(',')+'\n'+rows.map((r,j)=>[j+1,r.ls,...s.bands.flatMap((b,i)=>[r.ground[i],r.air[i],r.ice[i]])].map(x=>Number(x).toFixed(6)).join(',')).join('\n')+'\n');
+  if(!legacy)pass.olr=Math.abs(olr-111.7)<=2.4;

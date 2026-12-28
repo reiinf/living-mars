@@ -1,0 +1,77 @@
+PDS_VERSION_ID       = PDS3                                                   
+RECORD_TYPE          = FIXED_LENGTH                                           
+RECORD_BYTES         = 116                                                    
+FILE_RECORDS         = 21244                                                  
+DATA_SET_ID            = "MGS-M-RSS-5-TPS-V1.0"                               
+^INDEX_TABLE         = "INDEX.TAB"                                            
+                                                                              
+OBJECT                   = INDEX_TABLE                                        
+  INTERCHANGE_FORMAT     = ASCII                                              
+  ROWS                   = 21244                                              
+  ROW_BYTES              = 116                                                
+  COLUMNS                = 6                                                  
+  INDEX_TYPE             = SINGLE                                             
+  INDEXED_FILE_NAME      = {"OCS/*.LBL","TPS/*/*.LBL"}                        
+  DESCRIPTION            = "INDEX.TAB lists all data files in this            
+                            volume.  Rows in this table contain 120           
+                            bytes of table data followed by one               
+                            <CR><LF> pair."                                   
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = VOLUME_ID                                        
+    DATA_TYPE              = "CHARACTER"                                      
+    START_BYTE             = 2                                                
+    BYTES                  = 9                                                
+    COLUMN_NUMBER          = 1                                                
+    DESCRIPTION            = "The volume containing this data file."          
+  END_OBJECT               = COLUMN                                           
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = FILE_SPECIFICATION_NAME                          
+    DATA_TYPE              = "CHARACTER"                                      
+    START_BYTE             = 14                                               
+    BYTES                  = 25                                               
+    COLUMN_NUMBER          = 2                                                
+    DESCRIPTION            = "Pathname to the detached label which identifies 
+                              this data file."                                
+  END_OBJECT               = COLUMN                                           
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = PRODUCT_ID                                       
+    DATA_TYPE              = "CHARACTER"                                      
+    START_BYTE             = 42                                               
+    BYTES                  = 12                                               
+    COLUMN_NUMBER          = 3                                                
+    DESCRIPTION            = "The name of the data file, which is unique      
+                              within this data set."                          
+  END_OBJECT               = COLUMN                                           
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = START_TIME                                       
+    DATA_TYPE              = "TIME"                                           
+    START_BYTE             = 56                                               
+    BYTES                  = 19                                               
+    COLUMN_NUMBER          = 4                                                
+    DESCRIPTION            = "Earliest valid time within the data file."      
+  END_OBJECT               = COLUMN                                           
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = STOP_TIME                                        
+    DATA_TYPE              = "TIME"                                           
+    START_BYTE             = 76                                               
+    BYTES                  = 19                                               
+    COLUMN_NUMBER          = 5                                                
+    DESCRIPTION            = "Latest valid time within the data file."        
+  END_OBJECT               = COLUMN                                           
+                                                                              
+  OBJECT                   = COLUMN                                           
+    NAME                   = PRODUCT_CREATION_TIME                            
+    DATA_TYPE              = "TIME"                                           
+    START_BYTE             = 96                                               
+    BYTES                  = 19                                               
+    COLUMN_NUMBER          = 6                                                
+    DESCRIPTION            = "Time at which the data file was created."       
+  END_OBJECT               = COLUMN                                           
+                                                                              
+END_OBJECT             = INDEX_TABLE                                          
+END                                                                           

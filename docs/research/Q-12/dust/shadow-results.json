@@ -1,0 +1,746 @@
+{
+  "reference": "dd2184e3734dcb47de5152408c1cabcce8b8e88b",
+  "checks": {
+    "docs/research/Q-11/carbon/twolayer.mjs": "b41b90cb21e3193764618fa56865d371ecaa020c8bbce9bcfeb005d1ea458024",
+    "docs/research/Q-11/carbon/3135c15a.tps": "4cb4e3633d7d858e20e14c36bdec07f29b38d305884c1b80f0e3479b176ffdbf",
+    "docs/research/Q-11/carbon/5091l4ba.tps": "444d8712859701afa0ca7f6f8fdbb2e67dc177f6ed803986c60158e301dd1572",
+    "docs/research/Q-11/energy/modern-control.json": "cad0007baa194e2565b757f2da715d00cc2a1a18780e4ad5c3ea527061d66daa",
+    "docs/research/Q-10/carbon/vl_avep.dat": "6307b96c1a211b36b5d9001a5efeeb1b6ab4407e06f95aa18d667c38c52acd30",
+    "docs/research/frozen-v8/src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "assets/mola-height.bin": "991d406ae23768199d91be16dc2c49b1921428329a4f45ec2bf5418a5a4a8616"
+  },
+  "observedSHA256": "d45902d5f8391978fcd8b31c2951d3a258e92ef17ef987e2e6379883e72ad70e",
+  "scope": "modern only; Q11 one-air-layer dust-only shadow (retains old surface-LW treatment); no atmospheric profile, no fit, no canon; corrected RO Ls/LT from documented header positions 13/20; fixed μ and gray are sensitivity",
+  "rows": {
+    "Q11": {
+      "cfg": {},
+      "capsPeak": [
+        {
+          "peakE15": 4.012253416410094,
+          "ls": 338.64981275482694,
+          "portionEquatorward": 0.6177664697916698
+        },
+        {
+          "peakE15": 7.230761483421572,
+          "ls": 149.69050209900558,
+          "portionEquatorward": 0.6573150484568272
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9309706963619703,
+        "modelMinimum": 145,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.23982312803012337,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 178.67249021192305,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 178.67249021192305,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 4.114940083881107,
+      "OLRholdout": 11.42182451059122,
+      "olr": 112.20890846865018,
+      "absorbed": 112.25016608226738,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": true,
+        "olrAnnual": true,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017096870578825474,
+      "maxLocal": 0.0000015664845705032349,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.642591685042295,
+        7.227867491529699
+      ],
+      "annualGround": 209.04352659605695
+    },
+    "clear": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 4.187286229618516,
+          "ls": 338.64981275482694,
+          "portionEquatorward": 0.6199951135884575
+        },
+        {
+          "peakE15": 7.430034530881553,
+          "ls": 149.69050209900558,
+          "portionEquatorward": 0.6571560315477923
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.929724630510244,
+        "modelMinimum": 145,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.24677735698974443,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 167.11345524557564,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 167.11345524557564,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 7.522691711603141,
+      "OLRholdout": 11.187396089777348,
+      "olr": 112.19925047008674,
+      "absorbed": 112.25013203101625,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": true,
+        "olrAnnual": true,
+        "olrRegional": false
+      },
+      "maxClosure": 0.0000173316802829504,
+      "maxLocal": 0.0000017259735614061356,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.5913832703032575,
+        7.213987829823794
+      ],
+      "annualGround": 210.64506130047468
+    },
+    "low": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.2,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.837463452692649,
+          "ls": 337.57790246932757,
+          "portionEquatorward": 0.6151481948471643
+        },
+        {
+          "peakE15": 6.642168701925805,
+          "ls": 147.6505726979716,
+          "portionEquatorward": 0.6482499336352587
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9237265152120626,
+        "modelMinimum": 145,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.22099284940117914,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 164.17624212623315,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 164.17624212623315,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 10.452120006724742,
+      "OLRholdout": 12.4584088742874,
+      "olr": 108.88249960007217,
+      "absorbed": 108.9367241038531,
+      "pass": {
+        "south": true,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.00001705082831904292,
+      "maxLocal": 0.0000016957055777311325,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.793845974829273,
+        7.264353928612534
+      ],
+      "annualGround": 211.01754853744913
+    },
+    "middle": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.5,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.382300091847631,
+          "ls": 335.96303594733195,
+          "portionEquatorward": 0.6086331748519228
+        },
+        {
+          "peakE15": 5.780744093050938,
+          "ls": 152.77604479505703,
+          "portionEquatorward": 0.6233439905864094
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9156602876190043,
+        "modelMinimum": 155,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.18980953458158675,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 162.52958622839662,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 162.52958622839662,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 12.09606339079127,
+      "OLRholdout": 15.039463492572585,
+      "olr": 104.74573399239135,
+      "absorbed": 104.80348837405842,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017244172340724617,
+      "maxLocal": 0.000001657404936850071,
+      "maxMassErrorMbarEq": 8.881784197001252e-16,
+      "pressureRange": [
+        6.015211529278123,
+        7.321951009230339
+      ],
+      "annualGround": 211.39379995320678
+    },
+    "high": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.7,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.123862738777465,
+          "ls": 334.8817700013444,
+          "portionEquatorward": 0.60473909600055
+        },
+        {
+          "peakE15": 5.32022970290846,
+          "ls": 151.74407255333625,
+          "portionEquatorward": 0.6176916958761662
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9107658698284793,
+        "modelMinimum": 155,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.17691934464185105,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 162.1294064086484,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 162.1294064086484,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 12.495691892220611,
+      "OLRholdout": 16.77206889246355,
+      "olr": 102.45238488108923,
+      "absorbed": 102.51174939072637,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017086858861148357,
+      "maxLocal": 0.0000016332351151504554,
+      "maxMassErrorMbarEq": 8.881784197001252e-16,
+      "pressureRange": [
+        6.13355273088219,
+        7.35088192865984
+      ],
+      "annualGround": 211.54867432080695
+    },
+    "lowLW": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.5,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 0.5
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.8158966111784713,
+          "ls": 338.1143230794564,
+          "portionEquatorward": 0.6170929468149728
+        },
+        {
+          "peakE15": 6.55402306457899,
+          "ls": 148.15928910732214,
+          "portionEquatorward": 0.6506246469439109
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9235529870001327,
+        "modelMinimum": 145,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.21724859922565995,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 165.95949852548816,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 165.95949852548816,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 8.672961974192921,
+      "OLRholdout": 14.38171010832896,
+      "olr": 104.708002898526,
+      "absorbed": 104.74416364292196,
+      "pass": {
+        "south": true,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.00001701555447652936,
+      "maxLocal": 0.000001602107658982277,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.8164972987902,
+        7.2651025613401785
+      ],
+      "annualGround": 208.14600114924977
+    },
+    "noLW": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.5,
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 0
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 4.168458929115419,
+          "ls": 331.615334733347,
+          "portionEquatorward": 0.6465524730470542
+        },
+        {
+          "peakE15": 7.356315267836386,
+          "ls": 150.2026067603524,
+          "portionEquatorward": 0.6639264060857659
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9318905934689413,
+        "modelMinimum": 155,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.24364720152951527,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 179.2260119440248,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 179.2260119440248,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 4.662424779788059,
+      "OLRholdout": 13.798486664747786,
+      "olr": 104.67468513041544,
+      "absorbed": 104.68964993013556,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": true,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017355043382849544,
+      "maxLocal": 0.0000016605481505393982,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.610327360557196,
+        7.214058829485465
+      ],
+      "annualGround": 204.89957825887788
+    },
+    "verticalMu1": {
+      "cfg": {
+        "dust": {
+          "tauVis": 0.5,
+          "mu": 1,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.2957366416911653,
+          "ls": 334.8817700013444,
+          "portionEquatorward": 0.6049825573847758
+        },
+        {
+          "peakE15": 5.710338995645392,
+          "ls": 152.25962353096315,
+          "portionEquatorward": 0.619137336437441
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.914665007777041,
+        "modelMinimum": 155,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.1893326182357701,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 161.51602200357095,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 161.51602200357095,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 13.108296548074152,
+      "OLRholdout": 13.675422089893255,
+      "olr": 108.17647015723915,
+      "absorbed": 108.25384756985532,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017374033632222563,
+      "maxLocal": 0.0000019079307094216347,
+      "maxMassErrorMbarEq": 8.881784197001252e-16,
+      "pressureRange": [
+        6.033303958102019,
+        7.334473452446297
+      ],
+      "annualGround": 214.4521928749303
+    },
+    "observedFallbackLow": {
+      "cfg": {
+        "dust": {
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1,
+          "missingTau": 0.2,
+          "count": {
+            "areaTime": 8243.99999999236,
+            "observedAreaTime": 7054.168001468386
+          }
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.8207681440862076,
+          "ls": 337.57790246932757,
+          "portionEquatorward": 0.6138714700290684
+        },
+        {
+          "peakE15": 6.626763496796727,
+          "ls": 147.6505726979716,
+          "portionEquatorward": 0.6478139802629768
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9234210964236719,
+        "modelMinimum": 145,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.22058192542199154,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 163.3030955602457,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 163.3030955602457,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 11.323730081707511,
+      "OLRholdout": 14.802291579928031,
+      "olr": 105.77601648300738,
+      "absorbed": 105.83138575744701,
+      "pass": {
+        "south": true,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017095579096348956,
+      "maxLocal": 0.0000017740530893206596,
+      "maxMassErrorMbarEq": 1.7763568394002505e-15,
+      "pressureRange": [
+        5.797804744685247,
+        7.267442262024625
+      ],
+      "annualGround": 211.17161926823374
+    },
+    "observedFallbackHigh": {
+      "cfg": {
+        "dust": {
+          "mu": 0.5,
+          "omega": 0.93,
+          "g": 0.65,
+          "grayFactor": 1,
+          "missingTau": 0.7,
+          "count": {
+            "areaTime": 8243.99999999236,
+            "observedAreaTime": 7054.168001468386
+          }
+        }
+      },
+      "capsPeak": [
+        {
+          "peakE15": 3.1222420249498795,
+          "ls": 334.8817700013444,
+          "portionEquatorward": 0.6045455272050557
+        },
+        {
+          "peakE15": 5.351719405062585,
+          "ls": 151.74407255333625,
+          "portionEquatorward": 0.6193441357665439
+        }
+      ],
+      "pressureHold": {
+        "validBins": 28,
+        "corr": 0.9119106533772454,
+        "modelMinimum": 155,
+        "measuredMinimum": 155,
+        "modelRelativeRange": 0.17815873955191988,
+        "obsRelativeRange": 0.2816392554213504
+      },
+      "ro": [
+        {
+          "file": "3135c15a.tps",
+          "ls": 185.26,
+          "lat": 71.057,
+          "localTime": 13.951,
+          "psPa": 770.51,
+          "observedColT": 175.2535549661912,
+          "modelColT": 162.27112050132,
+          "coverage": 0.9349974692087059
+        },
+        {
+          "file": "5091l4ba.tps",
+          "ls": 185.49,
+          "lat": 71.481,
+          "localTime": 13.287,
+          "psPa": 774.67,
+          "observedColT": 173.96331347141358,
+          "modelColT": 162.27112050132,
+          "coverage": 0.9400806795151484
+        }
+      ],
+      "rmseRO": 12.354168953931715,
+      "OLRholdout": 15.84817057641799,
+      "olr": 105.72686612652105,
+      "absorbed": 105.78548752833244,
+      "pass": {
+        "south": false,
+        "north": true,
+        "mola": true,
+        "pressure": false,
+        "olrAnnual": false,
+        "olrRegional": false
+      },
+      "maxClosure": 0.000017105376173276454,
+      "maxLocal": 0.0000016585108824074268,
+      "maxMassErrorMbarEq": 8.881784197001252e-16,
+      "pressureRange": [
+        6.125460629373912,
+        7.350675648744533
+      ],
+      "annualGround": 211.41137639568794
+    }
+  }
+}

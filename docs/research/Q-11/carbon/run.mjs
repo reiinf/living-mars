@@ -50,7 +50,9 @@ export function modern(cfg={},outPath=null){
  const ro=[];if(!legacy)for(const file of ['3135c15a.tps','5091l4ba.tps']){
     const raw=fs.readFileSync(new URL('./'+file,import.meta.url));if(hash(raw)!==({'3135c15a.tps':'4cb4e3633d7d858e20e14c36bdec07f29b38d305884c1b80f0e3479b176ffdbf','5091l4ba.tps':'444d8712859701afa0ca7f6f8fdbb2e67dc177f6ed803986c60158e301dd1572'}[file]))throw Error('RO input differs');const lines=raw.toString().trim().split(/\r?\n/).filter(z=>z.trim()),h=lines[0].split(','),z=lines.slice(1).map(l=>l.split(',').map(Number)),ps=+h[16],pHead=z[0][4],last=z.at(-1),d=[...z.map(r=>[r[4],r[6]])];
     let E=(ps-pHead)*d[0][1]+last[4]*last[6];for(let i=1;i<d.length;i++)E+=(d[i-1][0]-d[i][0])*(d[i-1][1]+d[i][1])/2;
-    ro.push({file,ls:+h[22],lat:+h[7],localTime:+h[23],psPa:ps,observedColT:E/ps,modelColT:nearest(+h[22]).air[iLat(+h[7])],coverage:(pHead-last[4])/ps});
+    // PDS TPS label: Ls column 14, LTST column 21 (0-based 13 and 20).
+    // Columns 23/24 are Sun-Earth-spacecraft and DSN elevation angles.
+    ro.push({file,ls:+h[13],lat:+h[7],localTime:+h[20],psPa:ps,observedColT:E/ps,modelColT:nearest(+h[13]).air[iLat(+h[7])],coverage:(pHead-last[4])/ps});
  }
  if(outPath)fs.writeFileSync(outPath,'model_day,midstep_Ls_deg,'+s.bands.flatMap(b=>['groundK','airK','CO2iceKgM2'].map(k=>k+'_'+b.lo+'_'+b.hi)).join(',')+'\n'+rows.map((r,j)=>[j+1,r.ls,...s.bands.flatMap((b,i)=>[r.ground[i],r.air[i],r.ice[i]])].map(x=>Number(x).toFixed(6)).join(',')).join('\n')+'\n');
  if(!legacy)pass.olr=Math.abs(olr-111.7)<=2.4;

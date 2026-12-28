@@ -1,0 +1,4309 @@
+{
+  "schema": "q12-cloud-conservative-lab-v1",
+  "notes": "No canonical atmosphere feedback. Isolated fixed parcel with nuclei/capacity hypotheses; one slab optical sensitivity not spectrum or equilibrium climate. Water Q10 air amount is conditional. CO2 modern cloud transfer coefficient bracketing is not measured broadband. Inputs selected before comparing fluxes.",
+  "massBudgets": {
+    "water": [
+      {
+        "tauVis": 0.1,
+        "iceKgM2": 0.00019562666666666668,
+        "fractionOfQ10InitialVapor": 0.01956266666666667,
+        "latentJ": 554.4059733333333,
+        "settle5kmAt100Pa": {
+          "eta": 0.00001,
+          "lambda": 0.00002311213504007155,
+          "velocity": 0.008198878333846775,
+          "timeSec": 609839.5166274025
+        }
+      },
+      {
+        "tauVis": 0.5,
+        "iceKgM2": 0.0009781333333333333,
+        "fractionOfQ10InitialVapor": 0.09781333333333334,
+        "latentJ": 2772.0298666666667,
+        "settle5kmAt100Pa": {
+          "eta": 0.00001,
+          "lambda": 0.00002311213504007155,
+          "velocity": 0.008198878333846775,
+          "timeSec": 609839.5166274025
+        }
+      },
+      {
+        "tauVis": 1,
+        "iceKgM2": 0.0019562666666666667,
+        "fractionOfQ10InitialVapor": 0.19562666666666667,
+        "latentJ": 5544.0597333333335,
+        "settle5kmAt100Pa": {
+          "eta": 0.00001,
+          "lambda": 0.00002311213504007155,
+          "velocity": 0.008198878333846775,
+          "timeSec": 609839.5166274025
+        }
+      }
+    ],
+    "co2": [
+      {
+        "tauVis": 0.04,
+        "iceKgM2": 0.0015008627450980394,
+        "massEquivalentPa": 0.0055682007843137265,
+        "latentJ": 885.5090196078432,
+        "settling5kmAt200Pa": {
+          "eta": 0.000008386849917614466,
+          "lambda": 0.000008547452723684355,
+          "velocity": 0.3847861476875255,
+          "timeSec": 12994.230769607553
+        },
+        "latentMaintenanceWm2": 0.06814632087949189
+      },
+      {
+        "tauVis": 0.19,
+        "iceKgM2": 0.0071290980392156875,
+        "massEquivalentPa": 0.0264489537254902,
+        "latentJ": 4206.167843137256,
+        "settling5kmAt200Pa": {
+          "eta": 0.000008386849917614466,
+          "lambda": 0.000008547452723684355,
+          "velocity": 0.3847861476875255,
+          "timeSec": 12994.230769607553
+        },
+        "latentMaintenanceWm2": 0.3236950241775865
+      },
+      {
+        "tauVis": 0.34,
+        "iceKgM2": 0.012757333333333336,
+        "massEquivalentPa": 0.04732970666666667,
+        "latentJ": 7526.826666666668,
+        "settling5kmAt200Pa": {
+          "eta": 0.000008386849917614466,
+          "lambda": 0.000008547452723684355,
+          "velocity": 0.3847861476875255,
+          "timeSec": 12994.230769607553
+        },
+        "latentMaintenanceWm2": 0.5792437274756811
+      }
+    ]
+  },
+  "phases": {
+    "warm": {
+      "opening": {
+        "H": 5000,
+        "T": 205,
+        "otherKg": 0.6,
+        "otherCv": 740,
+        "vapor": {
+          "h2o": 0.002,
+          "co2": 12.910063925244895
+        },
+        "cloud": {
+          "h2o": 0,
+          "co2": 0
+        }
+      },
+      "cases": {
+        "zero": {
+          "state": {
+            "H": 5000,
+            "T": 204.9999999999999,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 12.910063925244895
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 583893.1283799058,
+              "co2": 12677.87107925483
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 209.68966420789354,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.002,
+                "co2": 12.910063925244895
+              },
+              "cloud": {
+                "h2o": 0,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": 0
+          }
+        },
+        "heatOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 205.46896642078923,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 12.910063925244895
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": -1.862645149230957e-9,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 584595.0630637349,
+              "co2": 12696.018529759613
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 210.1586306286825,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.002,
+                "co2": 12.910063925244895
+              },
+              "cloud": {
+                "h2o": 0,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "energyResidual": -1.862645149230957e-9,
+            "latentInternalJ": 0
+          }
+        },
+        "coolOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 204.53103357921077,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 12.910063925244895
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 583190.4180752186,
+              "co2": 12659.7074766556
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 209.22069778710397,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.002,
+                "co2": 12.910063925244895
+              },
+              "cloud": {
+                "h2o": 0,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "energyResidual": -1.862645149230957e-9,
+            "latentInternalJ": 0
+          }
+        },
+        "coolTenHours": {
+          "state": {
+            "H": 5000,
+            "T": 200.31033579210646,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 12.910063925244895
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": -1.862645149230957e-9,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 576830.6840843897,
+              "co2": 12495.499789410278
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 204.99999999999972,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.002,
+                "co2": 12.910063925244895
+              },
+              "cloud": {
+                "h2o": 0,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": 0
+          }
+        },
+        "noNuclei": {
+          "state": {
+            "H": 5000,
+            "T": 204.9999999999999,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 12.910063925244895
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 583893.1283799058,
+              "co2": 12677.87107925483
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 209.68966420789354,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.002,
+                "co2": 12.910063925244895
+              },
+              "cloud": {
+                "h2o": 0,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": 0
+          }
+        }
+      }
+    },
+    "tropical": {
+      "opening": {
+        "H": 5000,
+        "T": 180,
+        "otherKg": 0.6,
+        "otherCv": 740,
+        "vapor": {
+          "h2o": 0.002,
+          "co2": 14.703128359306683
+        },
+        "cloud": {
+          "h2o": 0,
+          "co2": 0
+        }
+      },
+      "cases": {
+        "zero": {
+          "state": {
+            "H": 5000,
+            "T": 180.52056962458477,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.00035730980012026967,
+              "co2": 14.703128359306683
+            },
+            "cloud": {
+              "h2o": 0.0016426901998797304,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0.0016426901998797304,
+            "co2": 0
+          },
+          "energyResidual": -1.862645149230957e-9,
+          "latentInternalJ": 4518.842045383064,
+          "tauVis": {
+            "water": 0.8397066861435373,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0.000009653820875827297,
+              "co2": 0
+            },
+            "thermalJ": 2.614069865337077,
+            "energyResidual": -1.1832148594237424e-9,
+            "times": {
+              "h2o": 610772.7548973566,
+              "co2": 12250.840958686224
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 184.5486601447347,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.0007329756682237649,
+                "co2": 14.703128359306683
+              },
+              "cloud": {
+                "h2o": 0.0012670243317762352,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -0.0003756658681034952,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": -1033.2751743750675
+          }
+        },
+        "heatOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 180.92659993652933,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.0003847067386284715,
+              "co2": 14.703128359306683
+            },
+            "cloud": {
+              "h2o": 0.0016152932613715284,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0.0016152932613715284,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 4443.417354169535,
+          "tauVis": {
+            "water": 0.8257019806629269,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0.000009481560863259217,
+              "co2": 0
+            },
+            "thermalJ": 2.573199853621131,
+            "energyResidual": -3.2008262706995083e-10,
+            "times": {
+              "h2o": 611499.7592860707,
+              "co2": 12268.27821193015
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 184.94670889627793,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.0007855714963356554,
+                "co2": 14.703128359306683
+              },
+              "cloud": {
+                "h2o": 0.0012144285036643446,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -0.0004008647577071838,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": -1102.5707756575246
+          }
+        },
+        "coolOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 180.11396733998583,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.0003317184924209378,
+              "co2": 14.703128359306683
+            },
+            "cloud": {
+              "h2o": 0.0016682815075790623,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0.0016682815075790623,
+            "co2": 0
+          },
+          "energyResidual": -1.862645149230957e-9,
+          "latentInternalJ": 4589.301686858745,
+          "tauVis": {
+            "water": 0.8527883933235392,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0.000009815895300877744,
+              "co2": 0
+            },
+            "thermalJ": 2.651969768452522,
+            "energyResidual": -3.455844499455907e-10,
+            "times": {
+              "h2o": 610043.9393956497,
+              "co2": 12233.364161739544
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 184.1495995152884,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.0006835746774035827,
+                "co2": 14.703128359306683
+              },
+              "cloud": {
+                "h2o": 0.0013164253225964174,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -0.00035185618498264487,
+              "co2": 0
+            },
+            "energyResidual": -1.862645149230957e-9,
+            "latentInternalJ": -967.7988848076185
+          }
+        },
+        "coolTenHours": {
+          "state": {
+            "H": 5000,
+            "T": 176.4338666436024,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.00016667738548853321,
+              "co2": 14.703128359306683
+            },
+            "cloud": {
+              "h2o": 0.0018333226145114667,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0.0018333226145114667,
+            "co2": 0
+          },
+          "energyResidual": -1.862645149230957e-9,
+          "latentInternalJ": 5043.9230618049805,
+          "tauVis": {
+            "water": 0.9371537356076881,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0.000010905186753101505,
+              "co2": 0
+            },
+            "thermalJ": 2.8860663979804357,
+            "energyResidual": 1.5342394021899963e-9,
+            "times": {
+              "h2o": 603411.2671990911,
+              "co2": 12074.494504563947
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 180.52056962458454,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.0003573098001202542,
+                "co2": 14.703128359306683
+              },
+              "cloud": {
+                "h2o": 0.0016426901998797458,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -0.00019063241463172093,
+              "co2": 0
+            },
+            "energyResidual": -1.862645149230957e-9,
+            "latentInternalJ": -524.4067143724292
+          }
+        },
+        "noNuclei": {
+          "state": {
+            "H": 5000,
+            "T": 179.9999999999999,
+            "otherKg": 0.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.002,
+              "co2": 14.703128359306683
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 609839.5166274022,
+              "co2": 12228.462860601236
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 184.54866014473487,
+              "otherKg": 0.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 0.0007329756682237843,
+                "co2": 14.703128359306683
+              },
+              "cloud": {
+                "h2o": 0.0012670243317762157,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0.0012670243317762157,
+              "co2": 0
+            },
+            "energyResidual": 0,
+            "latentInternalJ": 3484.9713495739925
+          }
+        }
+      }
+    },
+    "polar": {
+      "opening": {
+        "H": 5000,
+        "T": 140,
+        "otherKg": 1.6,
+        "otherCv": 740,
+        "vapor": {
+          "h2o": 0.00005,
+          "co2": 37.80804435250291
+        },
+        "cloud": {
+          "h2o": 0,
+          "co2": 0
+        }
+      },
+      "cases": {
+        "zero": {
+          "state": {
+            "H": 5000,
+            "T": 140.54444890415488,
+            "otherKg": 1.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 3.0758373362179515e-8,
+              "co2": 37.78683600599994
+            },
+            "cloud": {
+              "h2o": 0.00004996924162663782,
+              "co2": 0.02120834650297354
+            }
+          },
+          "condensed": {
+            "h2o": 0.00004996924162663782,
+            "co2": 0.02120834650297354
+          },
+          "energyResidual": 1.862645149230957e-8,
+          "latentInternalJ": 12172.012943087288,
+          "tauVis": {
+            "water": 0.02554316468101034,
+            "co2": 0.5652308066741484
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 1.622155830657846e-7,
+              "co2": 0.005120846978699334
+            },
+            "thermalJ": 611.7848218118222,
+            "energyResidual": 2.412434696452692e-10,
+            "times": {
+              "h2o": 1107150.8678425313,
+              "co2": 13026.851853070497
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 141.61641941323666,
+              "otherKg": 1.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 4.234418371793065e-8,
+                "co2": 37.80804435250291
+              },
+              "cloud": {
+                "h2o": 0.000049957655816282075,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -1.1585810355747069e-8,
+              "co2": -0.02120834650297354
+            },
+            "energyResidual": 3.725290298461914e-9,
+            "latentInternalJ": -12027.812663960685
+          }
+        },
+        "heatOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 140.5455190967396,
+            "otherKg": 1.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 3.076826550719165e-8,
+              "co2": 37.793138163653595
+            },
+            "cloud": {
+              "h2o": 0.00004996923173449281,
+              "co2": 0.014906188849316493
+            }
+          },
+          "condensed": {
+            "h2o": 0.00004996923173449281,
+            "co2": 0.014906188849316493
+          },
+          "energyResidual": 1.862645149230957e-8,
+          "latentInternalJ": 8595.938784232352,
+          "tauVis": {
+            "water": 0.02554315962436587,
+            "co2": 0.39726987422404947
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 1.6219645116720716e-7,
+              "co2": 0.003599066109587297
+            },
+            "thermalJ": 429.9919164167527,
+            "energyResidual": -2.40243025473319e-9,
+            "times": {
+              "h2o": 1107281.4549236833,
+              "co2": 13027.258963058732
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 141.77744557825946,
+              "otherKg": 1.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 4.440867752775668e-8,
+                "co2": 37.80804435250291
+              },
+              "cloud": {
+                "h2o": 0.00004995559132247225,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -1.3640412020561534e-8,
+              "co2": -0.014906188849316493
+            },
+            "energyResidual": 0,
+            "latentInternalJ": -8453.011900155763
+          }
+        },
+        "coolOneHour": {
+          "state": {
+            "H": 5000,
+            "T": 140.54337855360632,
+            "otherKg": 1.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 3.074848278838188e-8,
+              "co2": 37.78053386146595
+            },
+            "cloud": {
+              "h2o": 0.00004996925151721162,
+              "co2": 0.027510491036963458
+            }
+          },
+          "condensed": {
+            "h2o": 0.00004996925151721162,
+            "co2": 0.027510491036963458
+          },
+          "energyResidual": -2.2351741790771484e-8,
+          "latentInternalJ": 15748.083570449715,
+          "tauVis": {
+            "water": 0.025543169736851633,
+            "co2": 0.733191389467567
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 1.6223472131247397e-7,
+              "co2": 0.006642707304683056
+            },
+            "thermalJ": 793.5844497652231,
+            "energyResidual": -8.819824870442972e-10,
+            "times": {
+              "h2o": 1107020.2681387374,
+              "co2": 13026.444642322935
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 141.4553932369264,
+              "otherKg": 1.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 4.0371313812449256e-8,
+                "co2": 37.80804435250291
+              },
+              "cloud": {
+                "h2o": 0.000049959628686187555,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": -9.622831024066114e-9,
+              "co2": -0.027510491036963458
+            },
+            "energyResidual": 0,
+            "latentInternalJ": -15603.194830179464
+          }
+        },
+        "coolTenHours": {
+          "state": {
+            "H": 5000,
+            "T": 140.5337382821579,
+            "otherKg": 1.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 3.0659538329678103e-8,
+              "co2": 37.723815151618034
+            },
+            "cloud": {
+              "h2o": 0.000049969340461670326,
+              "co2": 0.08422920088487729
+            }
+          },
+          "condensed": {
+            "h2o": 0.000049969340461670326,
+            "co2": 0.08422920088487729
+          },
+          "energyResidual": 7.450580596923828e-9,
+          "latentInternalJ": 47932.56011550826,
+          "tauVis": {
+            "water": 0.025543215203280224,
+            "co2": 2.2448208847871767
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 1.6240725171953923e-7,
+              "co2": 0.020343031788976985
+            },
+            "thermalJ": 2430.0841950503664,
+            "energyResidual": 9.75887815002352e-10,
+            "times": {
+              "h2o": 1105844.3024908986,
+              "co2": 13022.775204806378
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 140.54444890415488,
+              "otherKg": 1.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 3.0758373362179515e-8,
+                "co2": 37.78683600599994
+              },
+              "cloud": {
+                "h2o": 0.00004996924162663782,
+                "co2": 0.02120834650297354
+              }
+            },
+            "condensed": {
+              "h2o": -9.88350325043766e-11,
+              "co2": -0.06302085438190375
+            },
+            "energyResidual": 1.1175870895385742e-8,
+            "latentInternalJ": -35760.28550158453
+          }
+        },
+        "noNuclei": {
+          "state": {
+            "H": 5000,
+            "T": 139.9999999999999,
+            "otherKg": 1.6,
+            "otherCv": 740,
+            "vapor": {
+              "h2o": 0.00005,
+              "co2": 37.80804435250291
+            },
+            "cloud": {
+              "h2o": 0,
+              "co2": 0
+            }
+          },
+          "condensed": {
+            "h2o": 0,
+            "co2": 0
+          },
+          "energyResidual": 0,
+          "latentInternalJ": 0,
+          "tauVis": {
+            "water": 0,
+            "co2": 0
+          },
+          "oneHourSediment": {
+            "mass": {
+              "h2o": 0,
+              "co2": 0
+            },
+            "thermalJ": 0,
+            "energyResidual": 0,
+            "times": {
+              "h2o": 1105153.4528020145,
+              "co2": 12994.230769607548
+            }
+          },
+          "reheat36kJ": {
+            "state": {
+              "H": 5000,
+              "T": 141.6164194132358,
+              "otherKg": 1.6,
+              "otherCv": 740,
+              "vapor": {
+                "h2o": 4.234418371792008e-8,
+                "co2": 37.80804435250291
+              },
+              "cloud": {
+                "h2o": 0.00004995765581628208,
+                "co2": 0
+              }
+            },
+            "condensed": {
+              "h2o": 0.00004995765581628208,
+              "co2": 0
+            },
+            "energyResidual": -3.725290298461914e-9,
+            "latentInternalJ": 137.60238884749967
+          }
+        }
+      }
+    }
+  },
+  "water": [
+    {
+      "id": "night-low-cloud",
+      "tau": 0.1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.01793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.02460021463516,
+        "cloudLW": -1.240910477170537,
+        "downGround": 20.958030610649445,
+        "upGround": 57.9826308252846,
+        "upTop": 58.26551069180569,
+        "ground": -37.02460021463516,
+        "cloud": -1.240910477170537,
+        "netTop": -38.26551069180569,
+        "closure": 6.8833827526759706e-15
+      },
+      "deltaGround": 0.9197093862234738,
+      "deltaCloud": -1.240910477170537,
+      "deltaTOA": -0.3212010909470564,
+      "deltaDownIR": 0.9580306106494447
+    },
+    {
+      "id": "night-low-cloud",
+      "tau": 0.1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.03534005868229078,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -36.90153431682738,
+        "cloudLW": -1.2301155161998263,
+        "downGround": 21.086224254199212,
+        "upGround": 57.987758571026596,
+        "upTop": 58.131649833027204,
+        "ground": -36.90153431682738,
+        "cloud": -1.2301155161998263,
+        "netTop": -38.131649833027204,
+        "closure": 2.4424906541753444e-15
+      },
+      "deltaGround": 1.0427752840312507,
+      "deltaCloud": -1.2301155161998263,
+      "deltaTOA": -0.1873402321685731,
+      "deltaDownIR": 1.0862242541992124
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 0.1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.01793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.56840401476967,
+        "cloudLW": -0.10838865390245787,
+        "downGround": 20.391568318842666,
+        "upGround": 57.959972333612335,
+        "upTop": 57.67679266867212,
+        "ground": -37.56840401476967,
+        "cloud": -0.10838865390245787,
+        "netTop": -37.67679266867212,
+        "closure": 5.981326545168031e-15
+      },
+      "deltaGround": 0.37590558608896174,
+      "deltaCloud": -0.10838865390245787,
+      "deltaTOA": 0.26751693218650985,
+      "deltaDownIR": 0.3915683188426655
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 0.1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.03534005868229078,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.440724517658396,
+        "cloudLW": -0.10735990092443606,
+        "downGround": 20.524567795000234,
+        "upGround": 57.96529231265863,
+        "upTop": 57.54808441858283,
+        "ground": -37.440724517658396,
+        "cloud": -0.10735990092443606,
+        "netTop": -37.54808441858283,
+        "closure": -8.326672684688674e-17
+      },
+      "deltaGround": 0.5035850832002353,
+      "deltaCloud": -0.10735990092443606,
+      "deltaTOA": 0.39622518227579917,
+      "deltaDownIR": 0.5245677950002339
+    },
+    {
+      "id": "night-no-background",
+      "tau": 0.1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.01793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -56.128555233363954,
+        "cloudLW": -1.0996482611427931,
+        "downGround": 1.0580774661402823,
+        "upGround": 57.18663269950424,
+        "upTop": 57.228203494506744,
+        "ground": -56.128555233363954,
+        "cloud": -1.0996482611427931,
+        "netTop": -57.228203494506744,
+        "closure": 3.774758283725532e-15
+      },
+      "deltaGround": 1.0157543674946723,
+      "deltaCloud": -1.0996482611427931,
+      "deltaTOA": -0.08389389364811706,
+      "deltaDownIR": 1.0580774661402823
+    },
+    {
+      "id": "night-no-background",
+      "tau": 0.1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.03534005868229078,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -55.940084016065086,
+        "cloudLW": -1.090023862087918,
+        "downGround": 1.2544016508266007,
+        "upGround": 57.19448566689169,
+        "upTop": 57.030107878153004,
+        "ground": -55.940084016065086,
+        "cloud": -1.090023862087918,
+        "netTop": -57.030107878153004,
+        "closure": 0
+      },
+      "deltaGround": 1.2042255847935408,
+      "deltaCloud": -1.090023862087918,
+      "deltaTOA": 0.1142017227056229,
+      "deltaDownIR": 1.2544016508266007
+    },
+    {
+      "id": "day",
+      "tau": 0.1,
+      "branch": "greyAbsOnly",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.01793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 305.19604583470203,
+        "cloudSW": 0.9348057481064684,
+        "refSW": 93.86914841719151,
+        "sfcSW": 396.3585010840286,
+        "groundLW": -185.68636875500715,
+        "cloudLW": 1.5556196117748395,
+        "downGround": 10.880324969944335,
+        "upGround": 196.56669372495148,
+        "upTop": 194.1307491432323,
+        "ground": 119.50967707969488,
+        "cloud": 2.490425359881308,
+        "netTop": 122.00010243957618,
+        "closure": -7.993605777301127e-15
+      },
+      "deltaGround": -1.9588421941514014,
+      "deltaCloud": 2.490425359881308,
+      "deltaTOA": 0.5315831657298986,
+      "deltaDownIR": 0.8803249699443345
+    },
+    {
+      "id": "day",
+      "tau": 0.1,
+      "branch": "greyExtScat",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 0.1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.03534005868229078,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 305.19604583470203,
+        "cloudSW": 0.9348057481064684,
+        "refSW": 93.86914841719151,
+        "sfcSW": 396.3585010840286,
+        "groundLW": -185.0501977811955,
+        "cloudLW": 1.542667308276243,
+        "downGround": 11.543003067664815,
+        "upGround": 196.5932008488603,
+        "upTop": 193.50753047291923,
+        "ground": 120.14584805350654,
+        "cloud": 2.4774730563827116,
+        "netTop": 122.62332110988925,
+        "closure": -5.329070518200751e-15
+      },
+      "deltaGround": -1.3226712203397426,
+      "deltaCloud": 2.4774730563827116,
+      "deltaTOA": 1.1548018360429637,
+      "deltaDownIR": 1.5430030676648148
+    },
+    {
+      "id": "night-low-cloud",
+      "tau": 0.5,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.08967563386638865,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -33.5063631345635,
+        "cloudLW": -5.975289863399899,
+        "downGround": 24.622860902390755,
+        "upGround": 58.129224036954255,
+        "upTop": 59.48165299796341,
+        "ground": -33.5063631345635,
+        "cloud": -5.975289863399899,
+        "netTop": -39.48165299796341,
+        "closure": -8.881784197001252e-15
+      },
+      "deltaGround": 4.437946466295131,
+      "deltaCloud": -5.975289863399899,
+      "deltaTOA": -1.5373433971047774,
+      "deltaDownIR": 4.622860902390755
+    },
+    {
+      "id": "night-low-cloud",
+      "tau": 0.5,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.17670029341145388,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -33.07759617359725,
+        "cloudLW": -5.724924547463016,
+        "downGround": 25.06949315339726,
+        "upGround": 58.14708932699451,
+        "upTop": 58.802520721060255,
+        "ground": -33.07759617359725,
+        "cloud": -5.724924547463016,
+        "netTop": -38.802520721060255,
+        "closure": 1.1546319456101628e-14
+      },
+      "deltaGround": 4.866713427261381,
+      "deltaCloud": -5.724924547463016,
+      "deltaTOA": -0.8582111202016236,
+      "deltaDownIR": 5.069493153397261
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 0.5,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.08967563386638865,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -36.13042263565726,
+        "cloudLW": -0.5178772222386384,
+        "downGround": 21.88946558875142,
+        "upGround": 58.01988822440868,
+        "upTop": 56.6482998578959,
+        "ground": -36.13042263565726,
+        "cloud": -0.5178772222386384,
+        "netTop": -36.6482998578959,
+        "closure": -1.1102230246251565e-16
+      },
+      "deltaGround": 1.8138869652013696,
+      "deltaCloud": -0.5178772222386384,
+      "deltaTOA": 1.296009742962731,
+      "deltaDownIR": 1.8894655887514205
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 0.5,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.17670029341145388,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -35.59403881509112,
+        "cloudLW": -0.4944682806636057,
+        "downGround": 22.448198735174486,
+        "upGround": 58.042237550265604,
+        "upTop": 56.088507095754714,
+        "ground": -35.59403881509112,
+        "cloud": -0.4944682806636057,
+        "netTop": -36.088507095754714,
+        "closure": 8.992806499463768e-15
+      },
+      "deltaGround": 2.3502707857675134,
+      "deltaCloud": -0.4944682806636057,
+      "deltaTOA": 1.8558025051039166,
+      "deltaDownIR": 2.4481987351744863
+    },
+    {
+      "id": "night-no-background",
+      "tau": 0.5,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.08967563386638865,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -52.24290968761308,
+        "cloudLW": -5.292333054617212,
+        "downGround": 5.105624909630779,
+        "upGround": 57.348534597243855,
+        "upTop": 57.53524274223029,
+        "ground": -52.24290968761308,
+        "cloud": -5.292333054617212,
+        "netTop": -57.53524274223029,
+        "closure": 2.6645352591003757e-15
+      },
+      "deltaGround": 4.901399913245548,
+      "deltaCloud": -5.292333054617212,
+      "deltaTOA": -0.39093314137166146,
+      "deltaDownIR": 5.105624909630779
+    },
+    {
+      "id": "night-no-background",
+      "tau": 0.5,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.17670029341145388,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -51.52409505155524,
+        "cloudLW": -5.069422451005826,
+        "downGround": 5.854390155524352,
+        "upGround": 57.37848520707959,
+        "upTop": 56.59351750256106,
+        "ground": -51.52409505155524,
+        "cloud": -5.069422451005826,
+        "netTop": -56.59351750256106,
+        "closure": 5.329070518200751e-15
+      },
+      "deltaGround": 5.620214549303384,
+      "deltaCloud": -5.069422451005826,
+      "deltaTOA": 0.5507920982975634,
+      "deltaDownIR": 5.854390155524352
+    },
+    {
+      "id": "day",
+      "tau": 0.5,
+      "branch": "greyAbsOnly",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.08967563386638865,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 296.3278221687987,
+        "cloudSW": 3.84430173321936,
+        "refSW": 99.82787609798193,
+        "sfcSW": 384.84132749194634,
+        "groundLW": -182.4534950687775,
+        "cloudLW": 7.518008183788291,
+        "downGround": 14.247901726433568,
+        "upGround": 196.70139679521105,
+        "upTop": 184.93548688498922,
+        "ground": 113.87432710002122,
+        "cloud": 11.362309917007652,
+        "netTop": 125.23663701702887,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": -7.594192173825064,
+      "deltaCloud": 11.362309917007652,
+      "deltaTOA": 3.768117743182586,
+      "deltaDownIR": 4.247901726433568
+    },
+    {
+      "id": "day",
+      "tau": 0.5,
+      "branch": "greyExtScat",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 0.5,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.17670029341145388,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 296.3278221687987,
+        "cloudSW": 3.84430173321936,
+        "refSW": 99.82787609798193,
+        "sfcSW": 384.84132749194634,
+        "groundLW": -179.61821790894118,
+        "cloudLW": 7.214561230554723,
+        "downGround": 17.201315434596378,
+        "upGround": 196.81953334353756,
+        "upTop": 182.40365667838645,
+        "ground": 116.70960425985754,
+        "cloud": 11.058862963774082,
+        "netTop": 127.76846722363163,
+        "closure": 7.105427357601002e-15
+      },
+      "deltaGround": -4.758915013988741,
+      "deltaCloud": 11.058862963774082,
+      "deltaTOA": 6.2999479497853486,
+      "deltaDownIR": 7.201315434596378
+    },
+    {
+      "id": "night-low-cloud",
+      "tau": 1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.1793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -29.449069625261327,
+        "cloudLW": -11.410308684402262,
+        "downGround": 28.84920830791385,
+        "upGround": 58.29827793317518,
+        "upTop": 60.85937830966358,
+        "ground": -29.449069625261327,
+        "cloud": -11.410308684402262,
+        "netTop": -40.85937830966358,
+        "closure": 5.329070518200751e-15
+      },
+      "deltaGround": 8.495239975597304,
+      "deltaCloud": -11.410308684402262,
+      "deltaTOA": -2.9150687088049523,
+      "deltaDownIR": 8.849208307913852
+    },
+    {
+      "id": "night-low-cloud",
+      "tau": 1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 190,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.35340058682290776,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -28.99410933874844,
+        "cloudLW": -10.496881830249619,
+        "downGround": 29.323125273031447,
+        "upGround": 58.31723461177989,
+        "upTop": 59.49099116899805,
+        "ground": -28.99410933874844,
+        "cloud": -10.496881830249619,
+        "netTop": -39.49099116899805,
+        "closure": 8.881784197001252e-15
+      },
+      "deltaGround": 8.95020026211019,
+      "deltaCloud": -10.496881830249619,
+      "deltaTOA": -1.5466815681394195,
+      "deltaDownIR": 9.323125273031447
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.1793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -34.47211696063114,
+        "cloudLW": -0.9799901865607384,
+        "downGround": 23.616867333570294,
+        "upGround": 58.08898429420144,
+        "upTop": 55.45210714719188,
+        "ground": -34.47211696063114,
+        "cloud": -0.9799901865607384,
+        "netTop": -35.45210714719188,
+        "closure": -2.55351295663786e-15
+      },
+      "deltaGround": 3.4721926402274903,
+      "deltaCloud": -0.9799901865607384,
+      "deltaTOA": 2.4922024536667493,
+      "deltaDownIR": 3.616867333570294
+    },
+    {
+      "id": "night-cold-cloud",
+      "tau": 1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 165,
+      "SW": 0,
+      "downLW": 20,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.35340058682290776,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -37.94430960085863,
+        "cloudLW": 0,
+        "downGround": 20,
+        "upGround": 57.94430960085863,
+        "upTop": 57.94430960085863,
+        "ground": -37.94430960085863,
+        "cloud": 0,
+        "netTop": -37.94430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -33.622009856440876,
+        "cloudLW": -0.8964336283599256,
+        "downGround": 24.50239556710183,
+        "upGround": 58.124405423542704,
+        "upTop": 54.5184434848008,
+        "ground": -33.622009856440876,
+        "cloud": -0.8964336283599256,
+        "netTop": -34.5184434848008,
+        "closure": 3.219646771412954e-15
+      },
+      "deltaGround": 4.322299744417755,
+      "deltaCloud": -0.8964336283599256,
+      "deltaTOA": 3.4258661160578328,
+      "deltaDownIR": 4.5023955671018285
+    },
+    {
+      "id": "night-no-background",
+      "tau": 1,
+      "branch": "greyAbsOnly",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.1793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -47.76191420793868,
+        "cloudLW": -10.100075244325408,
+        "downGround": 9.77332853429161,
+        "upGround": 57.53524274223029,
+        "upTop": 57.86198945226408,
+        "ground": -47.76191420793868,
+        "cloud": -10.100075244325408,
+        "netTop": -57.86198945226408,
+        "closure": 5.329070518200751e-15
+      },
+      "deltaGround": 9.382395392919946,
+      "deltaCloud": -10.100075244325408,
+      "deltaTOA": -0.7176798514054568,
+      "deltaDownIR": 9.77332853429161
+    },
+    {
+      "id": "night-no-background",
+      "tau": 1,
+      "branch": "greyExtScat",
+      "Ts": 180,
+      "Tc": 180,
+      "SW": 0,
+      "downLW": 0,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.35340058682290776,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -57.14430960085863,
+        "cloudLW": 0,
+        "downGround": 0,
+        "upGround": 57.14430960085863,
+        "upTop": 57.14430960085863,
+        "ground": -57.14430960085863,
+        "cloud": 0,
+        "netTop": -57.14430960085863,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -46.808372117768144,
+        "cloudLW": -9.288068650034381,
+        "downGround": 10.766601544885926,
+        "upGround": 57.574973662654074,
+        "upTop": 56.09644076780253,
+        "ground": -46.808372117768144,
+        "cloud": -9.288068650034381,
+        "netTop": -56.09644076780253,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 10.335937483090483,
+      "deltaCloud": -9.288068650034381,
+      "deltaTOA": 1.0478688330561,
+      "deltaDownIR": 10.766601544885926
+    },
+    {
+      "id": "day",
+      "tau": 1,
+      "branch": "greyAbsOnly",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.1793512677327773,
+          "ssa": 0,
+          "g": 0
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 289.1459613137966,
+        "cloudSW": 6.148867705153154,
+        "refSW": 104.70517098105033,
+        "sfcSW": 375.5142354724631,
+        "groundLW": -178.725287695309,
+        "cloudLW": 14.416684625067045,
+        "downGround": 18.13145107379658,
+        "upGround": 196.85673876910556,
+        "upTop": 174.30860307024193,
+        "ground": 110.4206736184876,
+        "cloud": 20.5655523302202,
+        "netTop": 130.98622594870773,
+        "closure": -7.105427357601002e-14
+      },
+      "deltaGround": -11.047845655358685,
+      "deltaCloud": 20.5655523302202,
+      "deltaTOA": 9.517706674861444,
+      "deltaDownIR": 8.13145107379658
+    },
+    {
+      "id": "day",
+      "tau": 1,
+      "branch": "greyExtScat",
+      "Ts": 245,
+      "Tc": 180,
+      "SW": 400,
+      "downLW": 10,
+      "optics": {
+        "sw": {
+          "tau": 1,
+          "ssa": 0.98,
+          "g": 0.8
+        },
+        "lw": {
+          "tau": 0.35340058682290776,
+          "ssa": 0.4924986702904038,
+          "g": 0.5798886477020445
+        }
+      },
+      "clear": {
+        "groundSW": 308,
+        "cloudSW": 0,
+        "refSW": 92,
+        "sfcSW": 400,
+        "groundLW": -186.53148072615372,
+        "cloudLW": 0,
+        "downGround": 10,
+        "upGround": 196.53148072615372,
+        "upTop": 196.53148072615372,
+        "ground": 121.46851927384628,
+        "cloud": 0,
+        "netTop": 121.46851927384628,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 289.1459613137966,
+        "cloudSW": 6.148867705153154,
+        "refSW": 104.70517098105033,
+        "sfcSW": 375.5142354724631,
+        "groundLW": -173.81754397942586,
+        "cloudLW": 13.297103062916234,
+        "downGround": 23.243684111174833,
+        "upGround": 197.0612280906007,
+        "upTop": 170.52044091650964,
+        "ground": 115.32841733437073,
+        "cloud": 19.445970768069387,
+        "netTop": 134.77438810244,
+        "closure": -9.947598300641403e-14
+      },
+      "deltaGround": -6.1401019394755565,
+      "deltaCloud": 19.445970768069387,
+      "deltaTOA": 13.30586882859373,
+      "deltaDownIR": 13.243684111174833
+    }
+  ],
+  "co2": [
+    {
+      "tau": 0.04,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.859484984392818,
+        "cloudLW": -0.2187466067022337,
+        "downGround": 4.396781713092701,
+        "upGround": 20.25626669748552,
+        "upTop": 20.078231591095054,
+        "ground": -15.859484984392818,
+        "cloud": -0.2187466067022337,
+        "netTop": -16.078231591095054,
+        "closure": -2.6367796834847468e-15
+      },
+      "deltaGround": 0.3372644561287963,
+      "deltaCloud": -0.2187466067022337,
+      "deltaTOA": 0.11851784942655996,
+      "deltaDownIR": 0.39678171309270116
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.14804306079897,
+        "cloudLW": 0,
+        "downGround": 4.057301623203115,
+        "upGround": 20.205344684002082,
+        "upTop": 20.148043060798965,
+        "ground": -16.14804306079897,
+        "cloud": 0,
+        "netTop": -16.148043060798965,
+        "closure": 3.552713678800501e-15
+      },
+      "deltaGround": 0.048706379722645465,
+      "deltaCloud": 0,
+      "deltaTOA": 0.04870637972264902,
+      "deltaDownIR": 0.057301623203114715
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.952699495071824,
+        "cloudLW": 0,
+        "downGround": 4.287117582882109,
+        "upGround": 20.239817077953933,
+        "upTop": 19.952699495071826,
+        "ground": -15.952699495071824,
+        "cloud": 0,
+        "netTop": -15.952699495071826,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.24404994544978997,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2440499454497882,
+      "deltaDownIR": 0.2871175828821091
+    },
+    {
+      "tau": 0.04,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.09030694713332,
+        "cloudLW": -0.044037384759040385,
+        "downGround": 4.125226462809756,
+        "upGround": 20.215533409943077,
+        "upTop": 20.13434433189236,
+        "ground": -16.09030694713332,
+        "cloud": -0.044037384759040385,
+        "netTop": -16.13434433189236,
+        "closure": 3.191891195797325e-16
+      },
+      "deltaGround": 0.10644249338829326,
+      "deltaCloud": -0.044037384759040385,
+      "deltaTOA": 0.06240510862925319,
+      "deltaDownIR": 0.12522646280975636
+    },
+    {
+      "tau": 0.04,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.698876831765048,
+        "cloudLW": -0.5956459557426667,
+        "downGround": 4.585732480890077,
+        "upGround": 20.284609312655125,
+        "upTop": 20.294522787507713,
+        "ground": -15.698876831765048,
+        "cloud": -0.5956459557426667,
+        "netTop": -16.294522787507713,
+        "closure": 1.887379141862766e-15
+      },
+      "deltaGround": 0.49787260875656614,
+      "deltaCloud": -0.5956459557426667,
+      "deltaTOA": -0.09777334698609863,
+      "deltaDownIR": 0.5857324808900772
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.14804306079897,
+        "cloudLW": 0,
+        "downGround": 4.057301623203115,
+        "upGround": 20.205344684002082,
+        "upTop": 20.148043060798965,
+        "ground": -16.14804306079897,
+        "cloud": 0,
+        "netTop": -16.148043060798965,
+        "closure": 3.552713678800501e-15
+      },
+      "deltaGround": 0.048706379722645465,
+      "deltaCloud": 0,
+      "deltaTOA": 0.04870637972264902,
+      "deltaDownIR": 0.057301623203114715
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.952699495071824,
+        "cloudLW": 0,
+        "downGround": 4.287117582882109,
+        "upGround": 20.239817077953933,
+        "upTop": 19.952699495071826,
+        "ground": -15.952699495071824,
+        "cloud": 0,
+        "netTop": -15.952699495071826,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.24404994544978997,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2440499454497882,
+      "deltaDownIR": 0.2871175828821091
+    },
+    {
+      "tau": 0.04,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.05817168108485,
+        "cloudLW": -0.11957758739882648,
+        "downGround": 4.163032658160898,
+        "upGround": 20.221204339245748,
+        "upTop": 20.17774926848368,
+        "ground": -16.05817168108485,
+        "cloud": -0.11957758739882648,
+        "netTop": -16.17774926848368,
+        "closure": -3.1363800445660672e-15
+      },
+      "deltaGround": 0.13857775943676387,
+      "deltaCloud": -0.11957758739882648,
+      "deltaTOA": 0.01900017203793425,
+      "deltaDownIR": 0.16303265816089763
+    },
+    {
+      "tau": 0.04,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.563597237038998,
+        "cloudLW": -0.9131067468450367,
+        "downGround": 4.7448849452736654,
+        "upGround": 20.308482182312662,
+        "upTop": 20.476703983884033,
+        "ground": -15.563597237038998,
+        "cloud": -0.9131067468450367,
+        "netTop": -16.476703983884033,
+        "closure": 1.9984014443252818e-15
+      },
+      "deltaGround": 0.6331522034826165,
+      "deltaCloud": -0.9131067468450367,
+      "deltaTOA": -0.2799545433624182,
+      "deltaDownIR": 0.7448849452736654
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.14804306079897,
+        "cloudLW": 0,
+        "downGround": 4.057301623203115,
+        "upGround": 20.205344684002082,
+        "upTop": 20.148043060798965,
+        "ground": -16.14804306079897,
+        "cloud": 0,
+        "netTop": -16.148043060798965,
+        "closure": 3.552713678800501e-15
+      },
+      "deltaGround": 0.048706379722645465,
+      "deltaCloud": 0,
+      "deltaTOA": 0.04870637972264902,
+      "deltaDownIR": 0.057301623203114715
+    },
+    {
+      "tau": 0.04,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.952699495071824,
+        "cloudLW": 0,
+        "downGround": 4.287117582882109,
+        "upGround": 20.239817077953933,
+        "upTop": 19.952699495071826,
+        "ground": -15.952699495071824,
+        "cloud": 0,
+        "netTop": -15.952699495071826,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.24404994544978997,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2440499454497882,
+      "deltaDownIR": 0.2871175828821091
+    },
+    {
+      "tau": 0.04,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.04,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.036000000000000004,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.03110427699406,
+        "cloudLW": -0.18320479331232678,
+        "downGround": 4.194876662973589,
+        "upGround": 20.22598093996765,
+        "upTop": 20.214309070306385,
+        "ground": -16.03110427699406,
+        "cloud": -0.18320479331232678,
+        "netTop": -16.214309070306385,
+        "closure": 2.581268532253489e-15
+      },
+      "deltaGround": 0.16564516352755376,
+      "deltaCloud": -0.18320479331232678,
+      "deltaTOA": -0.017559629784770436,
+      "deltaDownIR": 0.19487666297358874
+    },
+    {
+      "tau": 0.19,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -14.697565715312457,
+        "cloudLW": -0.940128113437933,
+        "downGround": 5.763745559069593,
+        "upGround": 20.46131127438205,
+        "upTop": 19.63769382875039,
+        "ground": -14.697565715312457,
+        "cloud": -0.940128113437933,
+        "netTop": -15.63769382875039,
+        "closure": 5.551115123125783e-16
+      },
+      "deltaGround": 1.499183725209157,
+      "deltaCloud": -0.940128113437933,
+      "deltaTOA": 0.5590556117712246,
+      "deltaDownIR": 1.7637455590695934
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.979846788944815,
+        "cloudLW": 0,
+        "downGround": 4.255179590090349,
+        "upGround": 20.235026379035165,
+        "upTop": 19.979846788944815,
+        "ground": -15.979846788944815,
+        "cloud": 0,
+        "netTop": -15.979846788944815,
+        "closure": 0
+      },
+      "deltaGround": 0.2169026515767989,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2169026515767989,
+      "deltaDownIR": 0.2551795900903491
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.101886450799832,
+        "cloudLW": 0,
+        "downGround": 5.288074105555036,
+        "upGround": 20.38996055635487,
+        "upTop": 19.101886450799835,
+        "ground": -15.101886450799832,
+        "cloud": 0,
+        "netTop": -15.101886450799835,
+        "closure": -3.552713678800501e-15
+      },
+      "deltaGround": 1.0948629897217828,
+      "deltaCloud": 0,
+      "deltaTOA": 1.0948629897217792,
+      "deltaDownIR": 1.2880741055550358
+    },
+    {
+      "tau": 0.19,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.722905947532373,
+        "cloudLW": -0.19371367084134794,
+        "downGround": 4.557462932928514,
+        "upGround": 20.280368880460887,
+        "upTop": 19.916619618373723,
+        "ground": -15.722905947532373,
+        "cloud": -0.19371367084134794,
+        "netTop": -15.916619618373723,
+        "closure": -1.4432899320127035e-15
+      },
+      "deltaGround": 0.473843492989241,
+      "deltaCloud": -0.19371367084134794,
+      "deltaTOA": 0.2801298221478916,
+      "deltaDownIR": 0.5574629329285141
+    },
+    {
+      "tau": 0.19,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -13.98364189624417,
+        "cloudLW": -2.6001464955029148,
+        "downGround": 6.603655934444051,
+        "upGround": 20.58729783068822,
+        "upTop": 20.583788391747085,
+        "ground": -13.98364189624417,
+        "cloud": -2.6001464955029148,
+        "netTop": -16.583788391747085,
+        "closure": 8.881784197001252e-16
+      },
+      "deltaGround": 2.2131075442774435,
+      "deltaCloud": -2.6001464955029148,
+      "deltaTOA": -0.3870389512254704,
+      "deltaDownIR": 2.603655934444051
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.979846788944815,
+        "cloudLW": 0,
+        "downGround": 4.255179590090349,
+        "upGround": 20.235026379035165,
+        "upTop": 19.979846788944815,
+        "ground": -15.979846788944815,
+        "cloud": 0,
+        "netTop": -15.979846788944815,
+        "closure": 0
+      },
+      "deltaGround": 0.2169026515767989,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2169026515767989,
+      "deltaDownIR": 0.2551795900903491
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.101886450799832,
+        "cloudLW": 0,
+        "downGround": 5.288074105555036,
+        "upGround": 20.38996055635487,
+        "upTop": 19.101886450799835,
+        "ground": -15.101886450799832,
+        "cloud": 0,
+        "netTop": -15.101886450799835,
+        "closure": -3.552713678800501e-15
+      },
+      "deltaGround": 1.0948629897217828,
+      "deltaCloud": 0,
+      "deltaTOA": 1.0948629897217792,
+      "deltaDownIR": 1.2880741055550358
+    },
+    {
+      "tau": 0.19,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.579851362583877,
+        "cloudLW": -0.5288842294180763,
+        "downGround": 4.725762444632628,
+        "upGround": 20.305613807216506,
+        "upTop": 20.108735592001956,
+        "ground": -15.579851362583877,
+        "cloud": -0.5288842294180763,
+        "netTop": -16.108735592001956,
+        "closure": -2.55351295663786e-15
+      },
+      "deltaGround": 0.6168980779377371,
+      "deltaCloud": -0.5288842294180763,
+      "deltaTOA": 0.08801384851965821,
+      "deltaDownIR": 0.7257624446326281
+    },
+    {
+      "tau": 0.19,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -13.38230676269919,
+        "cloudLW": -3.9983732373546,
+        "downGround": 7.311109032732261,
+        "upGround": 20.693415795431452,
+        "upTop": 21.38068000005379,
+        "ground": -13.38230676269919,
+        "cloud": -3.9983732373546,
+        "netTop": -17.38068000005379,
+        "closure": 8.881784197001252e-16
+      },
+      "deltaGround": 2.8144426778224236,
+      "deltaCloud": -3.9983732373546,
+      "deltaTOA": -1.1839305595321754,
+      "deltaDownIR": 3.3111090327322614
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.979846788944815,
+        "cloudLW": 0,
+        "downGround": 4.255179590090349,
+        "upGround": 20.235026379035165,
+        "upTop": 19.979846788944815,
+        "ground": -15.979846788944815,
+        "cloud": 0,
+        "netTop": -15.979846788944815,
+        "closure": 0
+      },
+      "deltaGround": 0.2169026515767989,
+      "deltaCloud": 0,
+      "deltaTOA": 0.2169026515767989,
+      "deltaDownIR": 0.2551795900903491
+    },
+    {
+      "tau": 0.19,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.101886450799832,
+        "cloudLW": 0,
+        "downGround": 5.288074105555036,
+        "upGround": 20.38996055635487,
+        "upTop": 19.101886450799835,
+        "ground": -15.101886450799832,
+        "cloud": 0,
+        "netTop": -15.101886450799835,
+        "closure": -3.552713678800501e-15
+      },
+      "deltaGround": 1.0948629897217828,
+      "deltaCloud": 0,
+      "deltaTOA": 1.0948629897217792,
+      "deltaDownIR": 1.2880741055550358
+    },
+    {
+      "tau": 0.19,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.19,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.171,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.459357066628757,
+        "cloudLW": -0.811197029774165,
+        "downGround": 4.867520439873948,
+        "upGround": 20.326877506502704,
+        "upTop": 20.270554096402922,
+        "ground": -15.459357066628757,
+        "cloud": -0.811197029774165,
+        "netTop": -16.270554096402922,
+        "closure": -3.3306690738754696e-16
+      },
+      "deltaGround": 0.7373923738928578,
+      "deltaCloud": -0.811197029774165,
+      "deltaTOA": -0.07380465588130747,
+      "deltaDownIR": 0.8675204398739478
+    },
+    {
+      "tau": 0.34,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -13.682378361820017,
+        "cloudLW": -1.529518806636211,
+        "downGround": 6.958083622001876,
+        "upGround": 20.640461983821893,
+        "upTop": 19.21189716845623,
+        "ground": -13.682378361820017,
+        "cloud": -1.529518806636211,
+        "netTop": -15.211897168456229,
+        "closure": -4.440892098500626e-16
+      },
+      "deltaGround": 2.514371078701597,
+      "deltaCloud": -1.529518806636211,
+      "deltaTOA": 0.9848522720653854,
+      "deltaDownIR": 2.958083622001876
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.832385884614554,
+        "cloudLW": 0,
+        "downGround": 4.428663006949483,
+        "upGround": 20.261048891564037,
+        "upTop": 19.832385884614556,
+        "ground": -15.832385884614554,
+        "cloud": 0,
+        "netTop": -15.832385884614556,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.36436355590705993,
+      "deltaCloud": 0,
+      "deltaTOA": 0.36436355590705816,
+      "deltaDownIR": 0.428663006949483
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -14.345535129441148,
+        "cloudLW": 0,
+        "downGround": 6.177899189506432,
+        "upGround": 20.52343431894758,
+        "upTop": 18.34553512944115,
+        "ground": -14.345535129441148,
+        "cloud": 0,
+        "netTop": -14.34553512944115,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 1.8512143110804669,
+      "deltaCloud": 0,
+      "deltaTOA": 1.851214311080465,
+      "deltaDownIR": 2.177899189506432
+    },
+    {
+      "tau": 0.34,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 128,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.401019813636978,
+        "cloudLW": -0.32189400425864245,
+        "downGround": 4.936152502217219,
+        "upGround": 20.337172315854197,
+        "upTop": 19.72291381789562,
+        "ground": -15.401019813636978,
+        "cloud": -0.32189400425864245,
+        "netTop": -15.72291381789562,
+        "closure": 6.661338147750939e-16
+      },
+      "deltaGround": 0.7957296268846363,
+      "deltaCloud": -0.32189400425864245,
+      "deltaTOA": 0.47383562262599455,
+      "deltaDownIR": 0.9361525022172188
+    },
+    {
+      "tau": 0.34,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -12.485013840796379,
+        "cloudLW": -4.291145683904122,
+        "downGround": 8.366747764382628,
+        "upGround": 20.851761605179007,
+        "upTop": 20.7761595247005,
+        "ground": -12.485013840796379,
+        "cloud": -4.291145683904122,
+        "netTop": -16.7761595247005,
+        "closure": 8.881784197001252e-16
+      },
+      "deltaGround": 3.7117355997252357,
+      "deltaCloud": -4.291145683904122,
+      "deltaTOA": -0.5794100841788854,
+      "deltaDownIR": 4.3667477643826285
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.832385884614554,
+        "cloudLW": 0,
+        "downGround": 4.428663006949483,
+        "upGround": 20.261048891564037,
+        "upTop": 19.832385884614556,
+        "ground": -15.832385884614554,
+        "cloud": 0,
+        "netTop": -15.832385884614556,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.36436355590705993,
+      "deltaCloud": 0,
+      "deltaTOA": 0.36436355590705816,
+      "deltaDownIR": 0.428663006949483
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -14.345535129441148,
+        "cloudLW": 0,
+        "downGround": 6.177899189506432,
+        "upGround": 20.52343431894758,
+        "upTop": 18.34553512944115,
+        "ground": -14.345535129441148,
+        "cloud": 0,
+        "netTop": -14.34553512944115,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 1.8512143110804669,
+      "deltaCloud": 0,
+      "deltaTOA": 1.851214311080465,
+      "deltaDownIR": 2.177899189506432
+    },
+    {
+      "tau": 0.34,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 138,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.160786966316252,
+        "cloudLW": -0.883124534399182,
+        "downGround": 5.218779381418073,
+        "upGround": 20.379566347734325,
+        "upTop": 20.043911500715435,
+        "ground": -15.160786966316252,
+        "cloud": -0.883124534399182,
+        "netTop": -16.043911500715435,
+        "closure": -1.1102230246251565e-15
+      },
+      "deltaGround": 1.0359624742053626,
+      "deltaCloud": -0.883124534399182,
+      "deltaTOA": 0.15283793980617943,
+      "deltaDownIR": 1.2187793814180727
+    },
+    {
+      "tau": 0.34,
+      "branch": "absOnly",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -11.47647856725496,
+        "cloudLW": -6.617252787615218,
+        "downGround": 9.553259850901943,
+        "upGround": 21.029738418156903,
+        "upTop": 22.09373135487018,
+        "ground": -11.47647856725496,
+        "cloud": -6.617252787615218,
+        "netTop": -18.09373135487018,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 4.720270873266655,
+      "deltaCloud": -6.617252787615218,
+      "deltaTOA": -1.8969819143485651,
+      "deltaDownIR": 5.553259850901943
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterForward",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -15.832385884614554,
+        "cloudLW": 0,
+        "downGround": 4.428663006949483,
+        "upGround": 20.261048891564037,
+        "upTop": 19.832385884614556,
+        "ground": -15.832385884614554,
+        "cloud": 0,
+        "netTop": -15.832385884614556,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 0.36436355590705993,
+      "deltaCloud": 0,
+      "deltaTOA": 0.36436355590705816,
+      "deltaDownIR": 0.428663006949483
+    },
+    {
+      "tau": 0.34,
+      "branch": "scatterIso",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 1,
+        "g": 0
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -14.345535129441148,
+        "cloudLW": 0,
+        "downGround": 6.177899189506432,
+        "upGround": 20.52343431894758,
+        "upTop": 18.34553512944115,
+        "ground": -14.345535129441148,
+        "cloud": 0,
+        "netTop": -14.34553512944115,
+        "closure": -1.7763568394002505e-15
+      },
+      "deltaGround": 1.8512143110804669,
+      "deltaCloud": 0,
+      "deltaTOA": 1.851214311080465,
+      "deltaDownIR": 2.177899189506432
+    },
+    {
+      "tau": 0.34,
+      "branch": "mixed",
+      "Ts": 142,
+      "Tc": 145,
+      "SW": 0,
+      "downLW": 4,
+      "eps": 0.85,
+      "albedo": 0.6,
+      "sw": {
+        "tau": 0.34,
+        "ssa": 0.999,
+        "g": 0.8
+      },
+      "lw": {
+        "tau": 0.30600000000000005,
+        "ssa": 0.8,
+        "g": 0.8
+      },
+      "clear": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -16.196749440521614,
+        "cloudLW": 0,
+        "downGround": 4,
+        "upGround": 20.196749440521614,
+        "upTop": 20.196749440521614,
+        "ground": -16.196749440521614,
+        "cloud": 0,
+        "netTop": -16.196749440521614,
+        "closure": 0
+      },
+      "active": {
+        "groundSW": 0,
+        "cloudSW": 0,
+        "refSW": 0,
+        "sfcSW": 0,
+        "groundLW": -14.958439814607503,
+        "cloudLW": -1.3558467307702475,
+        "downGround": 5.4568348540166,
+        "upGround": 20.415274668624104,
+        "upTop": 20.31428654537775,
+        "ground": -14.958439814607503,
+        "cloud": -1.3558467307702475,
+        "netTop": -16.31428654537775,
+        "closure": 0
+      },
+      "deltaGround": 1.2383096259141109,
+      "deltaCloud": -1.3558467307702475,
+      "deltaTOA": -0.11753710485613666,
+      "deltaDownIR": 1.4568348540166003
+    }
+  ]
+}

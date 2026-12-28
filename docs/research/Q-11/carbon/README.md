@@ -31,7 +31,7 @@
 Реальные независимые тепловые проверки:
 - [Creecy et al. 2022](https://doi.org/10.1073/pnas.2121084119): среднегодовой глобальный выход ИК 112,209 против 111,7±2,4 Вт/м² — проходит. На 22 неиспользованных осенних/зимних широтных точках оцифрованного TES Fig.1 — RMSE **11,42 Вт/м²** при заранее выбранном Q11-energy пороге 10. Значит глобальное совпадение недостаточно. Данные и метод оцифровки в ../energy/modern-control.json.
 - Из [открытых первичных Viking PDS](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/surface_met.html) построены средние дневные температуры после фильтра качества; в каждой сутке ≥22 из 25 временных бинов, затем медианы по Ls. Viking 2, год 2: 33 бина, модельный воздух против приземного измерительного датчика RMSE 6,07 К, тёплое смещение 4,13 К. Это лишь proxy: измеритель на мачте и средний атмосферный столб — разные величины.
-- Две сертифицированные [радиозатменные колонки Mars Global Surveyor](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/tp.html), близких 71° N, весна/лето: интеграл Tdp/p_s ≈175,25 и 173,96 К. Однослойная модель даёт 223,80 и 215,84 К соответственно. Не глобальная климатология, отдельные местные часы/долготы; но ошибка ≥40 К при охвате 93–94% массы измеренной колонки — серьёзный независимый контрпример. В пакет входят исходные профили и SHA-256. Никакой подгонки по этим двум значениям.
+- **Исправление Q12:** две сертифицированные [радиозатменные колонки Mars Global Surveyor](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/tp.html), близких 71° N, обе в северную осень (Ls 185,26°/185,49°, истинное местное солнечное время 13,951/13,287 ч), интеграл Tdp/p_s ≈175,25 и 173,96 К. Однослойная модель sameD даёт 178,67249 K для обеих, ошибки +3,42/+4,71 K. Прежние числа 223,80 и 215,84 K и вывод ≥40 K недействительны: перепутаны колонки PDS TPS. Измерено 93–94% массы; это две локальные колонки, а не глобальная или суточная климатология. [Erratum с исходным и повторным расчётом](../../Q-12/audit/erratum/README.md). Остальные результаты и решение NO-GO остаются неизменными.
 - Сопоставление тропического среднего воздуха с температурой на p_s/2 из опубликованной обработки профилей (Mendoza et al., [Fig.6](https://www.scielo.org.mx/j/atm/a/fdgHPXGgYbSphc4Dj4sSdtM/?format=pdf&ilang=en&lang=en#page=15)): 205,55/210,77/219,65/215,82 против 207,0/214,5/211,1/211,2 К. Разные вертикальные определения, RMSE ≈5,25 K — дополнительная диагностика, не независимая валидация слоя по всей планете.
 - Первичные массы/геометрия: [Litvak/HEND](https://doi.org/10.1029/2006JE002832), [Kelly/GRS](https://doi.org/10.1029/2006JE002678), [MOLA](https://doi.org/10.1126/science.1066556); pressure — суточные измерения [Viking](https://atmos.nmsu.edu/data_and_services/atmospheres_data/MARS/viking/sol_avg_sur_press_data.html), сохранённый Q10 файл с проверкой SHA.
 
@@ -61,9 +61,11 @@
 Run from this directory, Node.js (no NPM dependencies):
 ```sh
 node --test carbon.test.mjs
-node run.mjs modern modern-joint.csv > modern.json
+node run.mjs modern modern-joint.csv > modern-corrected-local.json
 node regional-olr.mjs modern-joint.csv > regional-olr.json
 node run.mjs world > world.json
 ```
+**Примечание к историческим файлам:** `modern.json` оставлен точно как опубликованный результат Q11 (неверные только два RO сопоставления во всех ветвях). Исправленный полный результат находится в [Q12 erratum](../../Q-12/audit/erratum/README.md), тест сверяет новые значения. Не перезаписывайте старый JSON.
+
 Default: published tree's immutable docs/research/frozen-v8 (root assets/mola-height.bin and Q10 pressure input, sibling Q11 energy report). Override for exact source checkout: MARS_ROOT=/path/to/0.9.19, Q11_OLR=/path/to/modern-control.json if needed. SHA-256 pinned. The CSV is generated, optional to include: model day and middle-step solar longitude; groups of 3 values per latitude bin — ground K, air K, CO₂ kg/m². Temperature input viking-temperature.json is a compact aggregation; regenerate by obtaining raw vl_tbin.dat from the recorded URL, checking its SHA-256 and running preprocess-viking.py. No missing observations filled. Raw Viking mast file not duplicated in compact package.
 
