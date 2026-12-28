@@ -1,0 +1,210 @@
+{
+  "schema": "q19-phoenix-RMC-pressure-check-v1",
+  "role": "Diagnostic paired correction subset; primary RML fixture unchanged",
+  "selectedGroups": [
+    50,
+    60,
+    70,
+    80,
+    100,
+    110
+  ],
+  "sources": [
+    {
+      "file": "MS050RMC_00900650592_15AFM1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS050/MS050RMC_00900650592_15AFM1.TAB",
+      "sha256": "e11a68ba8d5a6c55dfe4ae4fcafd928fdd338830f7f8ee45cea6497b970cbf60",
+      "bytes": 4469760
+    },
+    {
+      "file": "MS050RMC_00900650592_15AFM1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS050/MS050RMC_00900650592_15AFM1.xml",
+      "sha256": "806434da85d66f2fd049ec7b0e17569dc36e35b552e4ef7341ba9fb92107b3dd",
+      "bytes": 8182
+    },
+    {
+      "file": "MS060RMC_00901534209_16CBM1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS060/MS060RMC_00901534209_16CBM1.TAB",
+      "sha256": "a365b83b3e51676f438176aa354b37b280e35792895bc608ed8d882435ce7e66",
+      "bytes": 4395264
+    },
+    {
+      "file": "MS060RMC_00901534209_16CBM1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS060/MS060RMC_00901534209_16CBM1.xml",
+      "sha256": "49a0134bf8f73c2b436ea8df93dfd11b02058b2ada30bc1f060fb13613819d21",
+      "bytes": 8182
+    },
+    {
+      "file": "MS070RMC_00902428899_17FFM1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS070/MS070RMC_00902428899_17FFM1.TAB",
+      "sha256": "c06fe94db14dd63b1559e1a1fb0f47e26ddf5b6cff1bf675eef8cf9b6142849b",
+      "bytes": 4271104
+    },
+    {
+      "file": "MS070RMC_00902428899_17FFM1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS070/MS070RMC_00902428899_17FFM1.xml",
+      "sha256": "601009580b92cceacbc556dea1337868b4e4438aa8b98c23536b1ae59e5c47b8",
+      "bytes": 8182
+    },
+    {
+      "file": "MS082RMC_00903482677_1982M1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS082/MS082RMC_00903482677_1982M1.TAB",
+      "sha256": "5c92463bcb0898e27c4d60c0183bbb908f3131376e753926b91b528dc216cce7",
+      "bytes": 4569088
+    },
+    {
+      "file": "MS082RMC_00903482677_1982M1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS082/MS082RMC_00903482677_1982M1.xml",
+      "sha256": "19f055c1145c98615741851f9065a7dada3c7dd76a67b53b43d7dd875296727e",
+      "bytes": 8182
+    },
+    {
+      "file": "MS100RMC_00905086235_1BB3M1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS100/MS100RMC_00905086235_1BB3M1.TAB",
+      "sha256": "01fa651bbc088816f6cd3e8f0da2a568d2d414700026d72d45d3bea4b29767eb",
+      "bytes": 4097280
+    },
+    {
+      "file": "MS100RMC_00905086235_1BB3M1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS100/MS100RMC_00905086235_1BB3M1.xml",
+      "sha256": "7ef71f7ea6b28837e7fa76f52551d792cf38032ff33c2204cf392bfabec4225b",
+      "bytes": 8182
+    },
+    {
+      "file": "MS110RMC_00905970893_1CCCM1.TAB",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS110/MS110RMC_00905970893_1CCCM1.TAB",
+      "sha256": "9da6aad63ac325a53abbf3dee23ad6f76864f67fe68c4b397f252aff529a8862",
+      "bytes": 4295936
+    },
+    {
+      "file": "MS110RMC_00905970893_1CCCM1.xml",
+      "url": "https://atmos.nmsu.edu/PDS/data/PDS4/PHX/met_bundle/data_reduced/RDR/MS110/MS110RMC_00905970893_1CCCM1.xml",
+      "sha256": "98af8972b20a0ca306741b513bd37c623b70b9e019088e79fe3f9a694a1fb07c",
+      "bytes": 8182
+    }
+  ],
+  "comparison": [
+    {
+      "session": "MS050RMC_00900650592_15AFM1.TAB",
+      "rmcRows": 46080,
+      "rmlRows": 180,
+      "pairedComplete512sBlocks": 149,
+      "missingOrInvalidBlocks": 31,
+      "correctedMinusUncorrectedPa": {
+        "n": 149,
+        "median": 0.10385546874999818,
+        "min": -3.268320703124914,
+        "max": 1.40461718749998,
+        "p10": -1.1870901562499738,
+        "p90": 1.06649898437504
+      },
+      "comparedDurationS": [
+        2046.0,
+        91646.0
+      ]
+    },
+    {
+      "session": "MS060RMC_00901534209_16CBM1.TAB",
+      "rmcRows": 45312,
+      "rmlRows": 177,
+      "pairedComplete512sBlocks": 149,
+      "missingOrInvalidBlocks": 28,
+      "correctedMinusUncorrectedPa": {
+        "n": 149,
+        "median": 0.10559335937500691,
+        "min": -2.52195976562507,
+        "max": 1.2288589843749378,
+        "p10": -0.9160615625000901,
+        "p90": 0.8852571093749705
+      },
+      "comparedDurationS": [
+        2046.0,
+        90110.0
+      ]
+    },
+    {
+      "session": "MS070RMC_00902428899_17FFM1.TAB",
+      "rmcRows": 44032,
+      "rmlRows": 172,
+      "pairedComplete512sBlocks": 154,
+      "missingOrInvalidBlocks": 18,
+      "correctedMinusUncorrectedPa": {
+        "n": 154,
+        "median": 0.01417636718747417,
+        "min": -1.9321249999999281,
+        "max": 1.6639253906250815,
+        "p10": -1.2697339843750455,
+        "p90": 1.2939196484375206
+      },
+      "comparedDurationS": [
+        2046.0,
+        87550.0
+      ]
+    },
+    {
+      "session": "MS082RMC_00903482677_1982M1.TAB",
+      "rmcRows": 47104,
+      "rmlRows": 184,
+      "pairedComplete512sBlocks": 156,
+      "missingOrInvalidBlocks": 28,
+      "correctedMinusUncorrectedPa": {
+        "n": 156,
+        "median": 0.03554609375004247,
+        "min": -2.561026562499933,
+        "max": 0.9196726562500999,
+        "p10": -0.8938351562499633,
+        "p90": 0.7770042968749635
+      },
+      "comparedDurationS": [
+        2046.0,
+        93694.0
+      ]
+    },
+    {
+      "session": "MS100RMC_00905086235_1BB3M1.TAB",
+      "rmcRows": 42240,
+      "rmlRows": 165,
+      "pairedComplete512sBlocks": 148,
+      "missingOrInvalidBlocks": 17,
+      "correctedMinusUncorrectedPa": {
+        "n": 148,
+        "median": -0.03883476562498345,
+        "min": -1.4840222656250717,
+        "max": 1.5281203125000502,
+        "p10": -0.9901665234375059,
+        "p90": 0.8832799218750212
+      },
+      "comparedDurationS": [
+        2046.0,
+        83966.0
+      ]
+    },
+    {
+      "session": "MS110RMC_00905970893_1CCCM1.TAB",
+      "rmcRows": 44288,
+      "rmlRows": 173,
+      "pairedComplete512sBlocks": 141,
+      "missingOrInvalidBlocks": 32,
+      "correctedMinusUncorrectedPa": {
+        "n": 141,
+        "median": -0.06847148437498163,
+        "min": -3.391974218749965,
+        "max": 1.0723355468750242,
+        "p10": -0.9379238281248945,
+        "p90": 0.8345382812499338
+      },
+      "comparedDurationS": [
+        2046.0,
+        88062.0
+      ]
+    }
+  ],
+  "allPa": {
+    "n": 897,
+    "median": 0.04055625000000873,
+    "min": -3.391974218749965,
+    "max": 1.6639253906250815,
+    "p10": -0.9992349218750177,
+    "p90": 0.9393617187499785
+  }
+}

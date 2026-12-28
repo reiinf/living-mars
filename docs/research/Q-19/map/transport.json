@@ -1,0 +1,956 @@
+{
+  "schema": "q19-transport-identifiability-v1",
+  "role": "observational constraints / conditional transport null ONLY; never new gas or forced climate",
+  "sourceFacts": {
+    "Fischer2019": {
+      "doi": "10.1029/2019JE006080",
+      "pRangePa": [
+        0.005,
+        1.4
+      ],
+      "sol55DayNightApproxPa": [
+        0.01,
+        1.0
+      ],
+      "sensorHeightSol55M": 0.03,
+      "sol55_56MorningHeightM": 0.8,
+      "otherHeightsVary": true,
+      "sourceUsesTECP": true
+    },
+    "Tamppari2010": {
+      "doi": "10.1029/2009JE003415",
+      "conditionalDiurnalExchangeLayerM": [
+        500,
+        1000
+      ],
+      "reportedColumnChangeGm2": 15,
+      "ssiDaytimeMaxPWCApproxGm2": 50,
+      "warning": "Layer estimated from column difference and previous near-surface TECP, not a direct height measurement"
+    },
+    "TamppariLemmon2020": {
+      "doi": "10.1016/j.icarus.2020.113624",
+      "afternoonObservations": 16,
+      "lowerLayerUpToM": 2500,
+      "columnFractionLowerApprox": [
+        0.25,
+        1.0
+      ],
+      "warning": "Two-layer SSI spectral inversion and CRISM; lower height and fraction not universal."
+    },
+    "Leung2024": {
+      "doi": "10.1016/j.icarus.2023.115820",
+      "seasonalMaximumPossibleWellMixedLayerRangeM": [
+        3500,
+        13500
+      ],
+      "lateSeasonMeanMaximumM": 7000,
+      "warning": "Maximum uniform-layer height constrained by recalibrated TECP and orbital data, not same as diurnal exchange depth"
+    },
+    "Polkko2023": {
+      "doi": "10.1029/2022JE007447",
+      "sensorHeightM": 1.5,
+      "airMastHeightM": 1.45,
+      "observedSubhourVariabilityAnd40mTemp": true,
+      "drySeasonPWCClimatologyGm2": [
+        5,
+        6
+      ],
+      "wetSeasonPWCClimatologyGm2": 14.4,
+      "warning": "Daytime humidity sensor retrieval generally unreliable; SCM daytime VMR is model, not observation. Paper P750hPa dry line apparent typo; 750Pa used only as labeled scaling context."
+    },
+    "Hudson2007": {
+      "doi": "10.1029/2006JE002815",
+      "co2BinaryDReferenceCm2s": [
+        0.1387,
+        0.1654
+      ],
+      "referenceTempK": 273.15,
+      "referencePressurePa": 101300,
+      "porousDCompactExtremeM2s": 1e-07,
+      "porousDUnconsolidatedRangeM2s": [
+        4e-05,
+        0.00136
+      ],
+      "warning": "Unconsolidated simulants only; no mapped pore connectivity, retardation, moisture capacity. Low-T binary gas coefficients extrapolations."
+    }
+  },
+  "metActual": {
+    "windBinCount": 294,
+    "windP10P50P90MS": [
+      3.1585262582655,
+      4.390533622608185,
+      6.22324583338785
+    ],
+    "airStatsK": {
+      "n": 4266,
+      "median": 221.318125,
+      "min": 181.4086,
+      "max": 247.6043,
+      "p10": 192.946,
+      "p90": 240.47305
+    },
+    "pressureStatsPa": {
+      "n": 4266,
+      "median": 772.256125,
+      "min": 732.2455,
+      "max": 803.2541,
+      "p10": 740.705125,
+      "p90": 791.3652
+    },
+    "p50Pa": 772.256125,
+    "t50K": 221.318125
+  },
+  "moleculeDiffusion": {
+    "allMetBins": 4266,
+    "molecularLowerM2s": {
+      "n": 4266,
+      "median": 0.0011992483659209864,
+      "min": 0.0008398963890175655,
+      "max": 0.001499822412932019,
+      "p10": 0.0009125702433792812,
+      "p90": 0.0014005980774695536
+    },
+    "molecularUpperM2s": {
+      "n": 4266,
+      "median": 0.0015890810667065231,
+      "min": 0.0012290128531292713,
+      "max": 0.0018916763848066981,
+      "p10": 0.001295448076441913,
+      "p90": 0.0017867512774330375
+    }
+  },
+  "molecularDiffusionTransit": [
+    {
+      "distanceM": 0.03,
+      "molecularTimeSec": [
+        0.23788424046218848,
+        0.5357803722985035
+      ]
+    },
+    {
+      "distanceM": 0.8,
+      "molecularTimeSec": [
+        169.16212655088964,
+        380.9993758567137
+      ]
+    },
+    {
+      "distanceM": 1.5,
+      "molecularTimeSec": [
+        594.7106011554713,
+        1339.4509307462588
+      ]
+    },
+    {
+      "distanceM": 2.0,
+      "molecularTimeSec": [
+        1057.26329094306,
+        2381.2460991044604
+      ]
+    },
+    {
+      "distanceM": 10.0,
+      "molecularTimeSec": [
+        26431.5822735765,
+        59531.152477611504
+      ]
+    },
+    {
+      "distanceM": 100.0,
+      "molecularTimeSec": [
+        2643158.22735765,
+        5953115.247761151
+      ]
+    },
+    {
+      "distanceM": 500.0,
+      "molecularTimeSec": [
+        66078955.68394125,
+        148827881.19402876
+      ]
+    },
+    {
+      "distanceM": 1000.0,
+      "molecularTimeSec": [
+        264315822.735765,
+        595311524.7761151
+      ]
+    }
+  ],
+  "conditionalHorizontalTransit": [
+    {
+      "fetchM": 10,
+      "tauSecForU10U50U90": [
+        3.166033517635369,
+        2.2776274730039594,
+        1.6068785112665454
+      ],
+      "meaning": "conditional transport transit over assumed L; not measured fetch or eddy time"
+    },
+    {
+      "fetchM": 100,
+      "tauSecForU10U50U90": [
+        31.660335176353687,
+        22.776274730039592,
+        16.068785112665456
+      ],
+      "meaning": "conditional transport transit over assumed L; not measured fetch or eddy time"
+    },
+    {
+      "fetchM": 1000,
+      "tauSecForU10U50U90": [
+        316.60335176353686,
+        227.76274730039594,
+        160.68785112665455
+      ],
+      "meaning": "conditional transport transit over assumed L; not measured fetch or eddy time"
+    },
+    {
+      "fetchM": 10000,
+      "tauSecForU10U50U90": [
+        3166.0335176353688,
+        2277.6274730039595,
+        1606.8785112665455
+      ],
+      "meaning": "conditional transport transit over assumed L; not measured fetch or eddy time"
+    }
+  ],
+  "porousDiffusion": [
+    {
+      "dtSec": 1200,
+      "poreDiffusionFreeTracerRmsM": [
+        0.015491933384829668,
+        0.30983866769659335,
+        1.8066543665017945
+      ],
+      "warning": "no sorptive retardation or mass capacity implied"
+    },
+    {
+      "dtSec": 21600,
+      "poreDiffusionFreeTracerRmsM": [
+        0.06572670690061994,
+        1.3145341380123987,
+        7.66498532288223
+      ],
+      "warning": "no sorptive retardation or mass capacity implied"
+    },
+    {
+      "dtSec": 88775.244,
+      "poreDiffusionFreeTracerRmsM": [
+        0.1332480724063204,
+        2.664961448126408,
+        15.539262005642353
+      ],
+      "warning": "no sorptive retardation or mass capacity implied"
+    }
+  ],
+  "waterColumns": [
+    {
+      "site": "Phoenix",
+      "condition": "published sol55 illustrative endpoints, different local times",
+      "tempK": 221.318125,
+      "pTotalPa": 772.256125,
+      "pHiPa": 1.0,
+      "pLoPa": 0.01,
+      "columnBudgetGm2": [
+        15.0,
+        50.0
+      ],
+      "note": "15 g/m\u00b2 is reported diurnal column change, 50 seasonal max; not same-day fixed column stocks",
+      "fullAtmUniformVMRGm2": 112.04131564250328,
+      "maxLocalUniformHydrostaticHeightMByBudget": [
+        1644.8958581375032,
+        6764.336012020678
+      ],
+      "conditionalHeights": [
+        {
+          "Hm": 0.03,
+          "localFlatMassGm2": 0.00029370484035423514,
+          "localHydrostaticMassGm2": 0.0002937044553959839,
+          "flatMassReductionGm2": 0.0002907677919506928,
+          "flatEquivalentNetFluxMgM2h": 0.048461298658448795,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 0.8,
+          "localFlatMassGm2": 0.007832129076112937,
+          "localHydrostaticMassGm2": 0.007831855334162554,
+          "flatMassReductionGm2": 0.007753807785351808,
+          "flatEquivalentNetFluxMgM2h": 1.2923012975586345,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1.5,
+          "localFlatMassGm2": 0.014685242017711759,
+          "localHydrostaticMassGm2": 0.014684279663288414,
+          "flatMassReductionGm2": 0.01453838959753464,
+          "flatEquivalentNetFluxMgM2h": 2.42306493292244,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2.0,
+          "localFlatMassGm2": 0.019580322690282346,
+          "localHydrostaticMassGm2": 0.019578611862889055,
+          "flatMassReductionGm2": 0.01938451946337952,
+          "flatEquivalentNetFluxMgM2h": 3.230753243896587,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 10.0,
+          "localFlatMassGm2": 0.09790161345141173,
+          "localHydrostaticMassGm2": 0.09785885273067878,
+          "flatMassReductionGm2": 0.0969225973168976,
+          "flatEquivalentNetFluxMgM2h": 16.153766219482936,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 100.0,
+          "localFlatMassGm2": 0.9790161345141172,
+          "localHydrostaticMassGm2": 0.9747512480954612,
+          "flatMassReductionGm2": 0.969225973168976,
+          "flatEquivalentNetFluxMgM2h": 161.53766219482932,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 500.0,
+          "localFlatMassGm2": 4.895080672570587,
+          "localHydrostaticMassGm2": 4.789688168204232,
+          "flatMassReductionGm2": 4.846129865844881,
+          "flatEquivalentNetFluxMgM2h": 807.6883109741467,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1000.0,
+          "localFlatMassGm2": 9.790161345141174,
+          "localHydrostaticMassGm2": 9.374620504891498,
+          "flatMassReductionGm2": 9.692259731689761,
+          "flatEquivalentNetFluxMgM2h": 1615.3766219482934,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2500.0,
+          "localFlatMassGm2": 24.47540336285293,
+          "localHydrostaticMassGm2": 21.986559254034745,
+          "flatMassReductionGm2": 24.230649329224402,
+          "flatEquivalentNetFluxMgM2h": 4038.441554870734,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 4000.0,
+          "localFlatMassGm2": 39.160645380564695,
+          "localHydrostaticMassGm2": 33.04920298789636,
+          "flatMassReductionGm2": 38.769038926759045,
+          "flatEquivalentNetFluxMgM2h": 6461.506487793174,
+          "compatibleWithLargestColumnBudget": true
+        }
+      ]
+    },
+    {
+      "site": "Jezero dry context",
+      "condition": "TES climatology PWC 5\u20136; day 70 ppm from published SCM, not daytime sensor",
+      "tempK": 200.0,
+      "pTotalPa": 750.0,
+      "pHiPa": 0.0525,
+      "pLoPa": null,
+      "columnBudgetGm2": [
+        5.0,
+        6.0
+      ],
+      "fullAtmUniformVMRGm2": 5.882169071231421,
+      "maxLocalUniformHydrostaticHeightMByBudget": [
+        19621.703769605483,
+        null
+      ],
+      "conditionalHeights": [
+        {
+          "Hm": 0.03,
+          "localFlatMassGm2": 1.7063078699788706e-05,
+          "localHydrostaticMassGm2": 1.7063053951403402e-05,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 0.8,
+          "localFlatMassGm2": 0.00045501543199436565,
+          "localHydrostaticMassGm2": 0.00045499783357935534,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1.5,
+          "localFlatMassGm2": 0.0008531539349894355,
+          "localHydrostaticMassGm2": 0.0008530920669575146,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2.0,
+          "localFlatMassGm2": 0.001137538579985914,
+          "localHydrostaticMassGm2": 0.001137428594146066,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 10.0,
+          "localFlatMassGm2": 0.00568769289992957,
+          "localHydrostaticMassGm2": 0.005684943962770033,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 100.0,
+          "localFlatMassGm2": 0.05687692899929571,
+          "localHydrostaticMassGm2": 0.05660283083899178,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 500.0,
+          "localFlatMassGm2": 0.28438464499647853,
+          "localHydrostaticMassGm2": 0.2776195485178246,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1000.0,
+          "localFlatMassGm2": 0.5687692899929571,
+          "localHydrostaticMassGm2": 0.5421363431389297,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2500.0,
+          "localFlatMassGm2": 1.4219232249823925,
+          "localHydrostaticMassGm2": 1.2631097271091276,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 4000.0,
+          "localFlatMassGm2": 2.2750771599718282,
+          "localHydrostaticMassGm2": 1.8867423929861769,
+          "flatMassReductionGm2": null,
+          "flatEquivalentNetFluxMgM2h": null,
+          "compatibleWithLargestColumnBudget": true
+        }
+      ]
+    },
+    {
+      "site": "Jezero wet context",
+      "condition": "CRISM seasonal PWC14.4; SCM hypothetical daytime 270 to dawn50 ppm, not measured day",
+      "tempK": 200.0,
+      "pTotalPa": 626.0,
+      "pHiPa": 0.16902,
+      "pLoPa": 0.0313,
+      "columnBudgetGm2": [
+        14.4
+      ],
+      "fullAtmUniformVMRGm2": 18.937223169895905,
+      "maxLocalUniformHydrostaticHeightMByBudget": [
+        14776.689415184062
+      ],
+      "conditionalHeights": [
+        {
+          "Hm": 0.03,
+          "localFlatMassGm2": 5.493336308263405e-05,
+          "localHydrostaticMassGm2": 5.493328340697531e-05,
+          "flatMassReductionGm2": 4.476051806733145e-05,
+          "flatEquivalentNetFluxMgM2h": 0.0074600863445552406,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 0.8,
+          "localFlatMassGm2": 0.001464889682203575,
+          "localHydrostaticMassGm2": 0.0014648330253634791,
+          "flatMassReductionGm2": 0.0011936138151288386,
+          "flatEquivalentNetFluxMgM2h": 0.19893563585480645,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1.5,
+          "localFlatMassGm2": 0.0027466681541317033,
+          "localHydrostaticMassGm2": 0.002746468974422079,
+          "flatMassReductionGm2": 0.002238025903366573,
+          "flatEquivalentNetFluxMgM2h": 0.37300431722776217,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2.0,
+          "localFlatMassGm2": 0.003662224205508937,
+          "localHydrostaticMassGm2": 0.003661870113953678,
+          "flatMassReductionGm2": 0.002984034537822097,
+          "flatEquivalentNetFluxMgM2h": 0.4973390896370162,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 10.0,
+          "localFlatMassGm2": 0.018311121027544685,
+          "localHydrostaticMassGm2": 0.018302271020712215,
+          "flatMassReductionGm2": 0.014920172689110483,
+          "flatEquivalentNetFluxMgM2h": 2.4866954481850803,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 100.0,
+          "localFlatMassGm2": 0.18311121027544686,
+          "localHydrostaticMassGm2": 0.18222877082678843,
+          "flatMassReductionGm2": 0.14920172689110486,
+          "flatEquivalentNetFluxMgM2h": 24.86695448185081,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 500.0,
+          "localFlatMassGm2": 0.9155560513772343,
+          "localHydrostaticMassGm2": 0.8937763064853852,
+          "flatMassReductionGm2": 0.7460086344555242,
+          "flatEquivalentNetFluxMgM2h": 124.33477240925403,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 1000.0,
+          "localFlatMassGm2": 1.8311121027544686,
+          "localHydrostaticMassGm2": 1.7453692327112744,
+          "flatMassReductionGm2": 1.4920172689110485,
+          "flatEquivalentNetFluxMgM2h": 248.66954481850806,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 2500.0,
+          "localFlatMassGm2": 4.577780256886172,
+          "localHydrostaticMassGm2": 4.066491544304473,
+          "flatMassReductionGm2": 3.7300431722776213,
+          "flatEquivalentNetFluxMgM2h": 621.6738620462702,
+          "compatibleWithLargestColumnBudget": true
+        },
+        {
+          "Hm": 4000.0,
+          "localFlatMassGm2": 7.324448411017874,
+          "localHydrostaticMassGm2": 6.074232366905213,
+          "flatMassReductionGm2": 5.968069075644194,
+          "flatEquivalentNetFluxMgM2h": 994.6781792740322,
+          "compatibleWithLargestColumnBudget": true
+        }
+      ]
+    }
+  ],
+  "finiteTransportNull": [
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.5000030721061767,
+      "finalAdjacentPPa": 0.4999969278938233,
+      "localMassChangeGm2": -0.049243791805511625,
+      "adjacentMassChangeGm2": 0.049243791805511625,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.5676676416183063,
+      "finalAdjacentPPa": 0.43233235838169365,
+      "localMassChangeGm2": -0.04257963091216217,
+      "adjacentMassChangeGm2": 0.04257963091216217,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.10341259818053765,
+      "finalLocalPPa": 0.5250029185008679,
+      "finalAdjacentPPa": 0.524997081499132,
+      "localMassChangeGm2": -0.046781602215236036,
+      "adjacentMassChangeGm2": 0.046781602215236036,
+      "residualKgM2": 5.082197683525802e-21,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.10341259818053765,
+      "finalLocalPPa": 0.589284259537391,
+      "finalAdjacentPPa": 0.4607157404626089,
+      "localMassChangeGm2": -0.040450649366554056,
+      "adjacentMassChangeGm2": 0.040450649366554056,
+      "residualKgM2": 5.082197683525802e-21,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.19697637748673838,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.19697637748673838,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.23637165298408605,
+      "finalLocalPPa": 1.1999987711575293,
+      "finalAdjacentPPa": 1.2000012288424706,
+      "localMassChangeGm2": 0.019697516722204655,
+      "adjacentMassChangeGm2": -0.019697516722204655,
+      "residualKgM2": 2.710505431213761e-20,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 10.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.23637165298408605,
+      "finalLocalPPa": 1.1729329433526776,
+      "finalAdjacentPPa": 1.2270670566473227,
+      "localMassChangeGm2": 0.01703185236486488,
+      "adjacentMassChangeGm2": -0.017031852364864868,
+      "residualKgM2": 2.710505431213761e-20,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.09214578912504359,
+      "finalAdjacentPPa": 0.09078542108749564,
+      "localMassChangeGm2": -0.0894129168721152,
+      "adjacentMassChangeGm2": 0.0894129168721152,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.39351916699825407,
+      "finalAdjacentPPa": 0.06064808330017459,
+      "localMassChangeGm2": -0.059731198749911715,
+      "adjacentMassChangeGm2": 0.059731198749911715,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.1477322831150538,
+      "finalLocalPPa": 0.1375384996687914,
+      "finalAdjacentPPa": 0.13624615003312085,
+      "localMassChangeGm2": -0.08494227102850943,
+      "adjacentMassChangeGm2": 0.08494227102850943,
+      "residualKgM2": 6.776263578034403e-21,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.1477322831150538,
+      "finalLocalPPa": 0.42384320864834135,
+      "finalAdjacentPPa": 0.10761567913516588,
+      "localMassChangeGm2": -0.05674463881241613,
+      "adjacentMassChangeGm2": 0.056744638812416134,
+      "residualKgM2": 6.776263578034403e-21,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 1.0833700761770608,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 1.0833700761770608,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 1.4773228311505375,
+      "finalLocalPPa": 1.3631416843499826,
+      "finalAdjacentPPa": 1.3636858315650016,
+      "localMassChangeGm2": 0.035765166748846076,
+      "adjacentMassChangeGm2": -0.03576516674884617,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 100.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 1.4773228311505375,
+      "finalLocalPPa": 1.2425923332006985,
+      "finalAdjacentPPa": 1.3757407666799302,
+      "localMassChangeGm2": 0.0238924794999647,
+      "adjacentMassChangeGm2": -0.023892479499964658,
+      "residualKgM2": 2.168404344971009e-19,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.012309656662472027,
+      "finalAdjacentPPa": 0.009976670134722504,
+      "localMassChangeGm2": -0.09727583295462956,
+      "adjacentMassChangeGm2": 0.09727583295462956,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.09848818874336919,
+      "finalLocalPPa": 0.3705403697172788,
+      "finalAdjacentPPa": 0.006358178083663851,
+      "localMassChangeGm2": -0.06199433887361604,
+      "adjacentMassChangeGm2": 0.06199433887361604,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.5860047230230466,
+      "finalLocalPPa": 0.06169417382934848,
+      "finalAdjacentPPa": 0.05947783662798637,
+      "localMassChangeGm2": -0.09241204130689808,
+      "adjacentMassChangeGm2": 0.0924120413068981,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 0.05,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 0.5860047230230466,
+      "finalLocalPPa": 0.40201335123141496,
+      "finalAdjacentPPa": 0.05604026917948065,
+      "localMassChangeGm2": -0.05889462192993522,
+      "adjacentMassChangeGm2": 0.05889462192993521,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 9.848818874336917,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.0,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 9.848818874336917,
+      "finalLocalPPa": 1.0,
+      "finalAdjacentPPa": 1.0,
+      "localMassChangeGm2": 0.0,
+      "adjacentMassChangeGm2": 0.0,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 3600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 13.748951148574337,
+      "finalLocalPPa": 1.3950761373350111,
+      "finalAdjacentPPa": 1.3960093319461109,
+      "localMassChangeGm2": 0.038910333181851824,
+      "adjacentMassChangeGm2": -0.03891033318185154,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    },
+    {
+      "localHeightM": 10.0,
+      "adjacentEquivalentHeightM": 990.0,
+      "initialLocalPPa": 1.0,
+      "initialAdjacentPPa": 1.4,
+      "tauSec": 21600.0,
+      "dtSec": 21600,
+      "initWaterGm2": 13.748951148574337,
+      "finalLocalPPa": 1.2517838521130886,
+      "finalAdjacentPPa": 1.3974567287665345,
+      "localMassChangeGm2": 0.02479773554944641,
+      "adjacentMassChangeGm2": -0.024797735549446018,
+      "residualKgM2": 0.0,
+      "columnBudgetCompatibilityGm2": {
+        "Phoenix50g": true
+      }
+    }
+  ],
+  "ambiguity": "m1_dot = exchange*(q2-q1) - surfaceFlux; observed p1(t) at known H,T and fixed carrier only constrains net local vapor change. Unknown q2, effective H, fetch, turbulent exchange, and saturation permit multiple flux partitions; no unique sorption mass or depth without independent flux or vertical profile. Transport toy extremes not achieved/weather predicted, no irreversible evaporation."
+}

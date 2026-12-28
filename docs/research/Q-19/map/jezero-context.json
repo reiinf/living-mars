@@ -1,0 +1,35 @@
+{
+  "schema": "q19-jezero-primary-wind-context-v1",
+  "windStudy": {
+    "doi": "10.1029/2022JE007523",
+    "authorPDF": "https://ajax.ehu.es/grupo/Protegido/Articprot/2022.JGR.Planets.Viudez.Winds_Mars%202020_Landing_Site_2.pdf",
+    "coverageNote": "MEDA 1.5 m, full wind observations through sol 315; statistics over observational cadence, not simultaneous humidity forcing.",
+    "middayMeanMS": 4.67,
+    "afternoonMeanMS": 6.08,
+    "otherLocalTimeGroupMeanBelowMS": 3.1,
+    "tenMinuteSDWindDayMeanMS": 1.85,
+    "tenMinuteSDWindDaySpreadMS": 0.57,
+    "tenMinuteSDWindNightMeanMS": 0.57,
+    "tenMinuteSDWindNightSpreadMS": 0.29,
+    "calmNote": "After ~01 LTST mean winds decrease toward sunrise; intermittent turbulence and waves remain. Wind standard deviation not a measured vertical moisture exchange coefficient."
+  },
+  "surfaceLayer": {
+    "doi": "10.1038/s41561-022-01084-0",
+    "definition": "Atmospheric surface layer, in direct interaction with surface, is distinct from full planetary boundary layer.",
+    "characteristicDepth": {
+      "day": "few metres",
+      "night": "tens of metres"
+    },
+    "temperatureObservationHeightsM": [0.85, 1.45, 40],
+    "firstMeterTypicalExtremaGradientKm": {
+      "noon": -35,
+      "evening": 8
+    },
+    "note": "The atmospheric surface layer characteristic sizes cited by mission authors are context, not an actual retrieved exchange depth H at the specific humidity sites or sols."
+  },
+  "nocturnalTurbulence": {
+    "doi": "10.1029/2022JE007607",
+    "note": "MEDA detects coincident wind and multi-height air-T fluctuations during night; MRAMS/MCD attribution to bore/shear and low-level jet ∼1–2 km is modeling, not observed vertical vapor flux. Crater diameter ∼45 km is geometry, not local fetch."
+  },
+  "role": "Ranges inform independent transport sensitivities; no new wind forcing to fill null bins or fit sorption."
+}

@@ -1,0 +1,78 @@
+{
+  "fieldSemantics": {
+    "Board Temperature": {
+      "index": 2,
+      "unit": "K"
+    },
+    "Frost Point Temperature": {
+      "index": 3,
+      "unit": "K"
+    },
+    "LTST": {
+      "index": 1,
+      "unit": null
+    },
+    "Relative Humidity at TECP Board": {
+      "index": 7,
+      "unit": "percent"
+    },
+    "Sol Number": {
+      "index": 0,
+      "unit": null
+    },
+    "Uncertainty in Water Vapor Pressure": {
+      "index": 5,
+      "unit": "Pa"
+    },
+    "Volume Mixing Ratio": {
+      "index": 6,
+      "unit": "ppm"
+    },
+    "Water Vapor Pressure": {
+      "index": 4,
+      "unit": "Pa"
+    }
+  },
+  "fixtureSHA256": "2d0a66f3851e5073d5467604263eeddc1ec726a1d92a53178e67a48c6224e6a5",
+  "labelSHA256": "46caabfd19099c48fe21c5bc584edb110b59be2f79ec0981cf214b46bf8d6822",
+  "maxGroupedMedianDelta": 5.000000000837668e-09,
+  "pFromIndependentFrostPointFormulaRelDifference": {
+    "maxAbs": 0.008777861898371597,
+    "median": 0.0005764954456457527
+  },
+  "records": 105938,
+  "rhFromIndependentBoardFormulaRelDifference": {
+    "maxAbs": 0.007924843445492047,
+    "median": -0.0009480642777913717
+  },
+  "sourceSHA256": "a466922d56e3d0edbcc2ce84da7551da57482547424d5e2de851317e48367322",
+  "sourceVaporPressureRelativeUncertainty": [
+    0.16731396798218923,
+    0.2928130271004645
+  ],
+  "splitBins20MinCounts": {
+    "development": 374,
+    "developmentEvening": 94,
+    "developmentMorning": 41,
+    "holdout": 195,
+    "holdoutEvening": 71,
+    "holdoutMorning": 22
+  },
+  "splitRawCounts": {
+    "development": 33697,
+    "holdout": 16129,
+    "missingVMR": 1111,
+    "outside": 56112
+  },
+  "splitSolCounts": {
+    "development": 25,
+    "holdout": 21
+  },
+  "totalPressureImpliedFromAuthorVMRPa": [
+    725.2033371209857,
+    775.2003764925632,
+    857.9665725737079
+  ],
+  "verifiedGroupedRows": 569,
+  "warning": "Pressure and RH, frostpoint and VMR are linked by the published calibration/inversion; consistency does not verify four independent observations. Author P implied from p/VMR is not independent raw barometer. Board T not ambient/ground T."
+}

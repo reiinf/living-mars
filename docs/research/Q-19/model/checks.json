@@ -1,0 +1,188 @@
+{
+  "nCases": 264,
+  "nSegmentsGeometry": 109,
+  "nInputRows": 5491,
+  "nHumidityRows": 856,
+  "nModeledCaseSegments": 28638,
+  "nIncompatibleGeometry": 138,
+  "maxMassResidualKgM2": [
+    "ZQ97_H1000_d10_frost",
+    2.498001805406602e-16
+  ],
+  "maxEnthalpyResidualJm2": [
+    "J97_H1000_d50_frost",
+    7.480593922082335e-11
+  ],
+  "casesExceedingDryColumnAtLeastOnce": 36,
+  "casesPressureGuardAtLeastOnce": 9,
+  "casesIceAboveTripleAtLeastOnce": 0,
+  "sourceSHA": [
+    {
+      "file": "phoenix-joined.json",
+      "sha": "e1d6ab9223e1c6125ff8e96b83a0d97af211a6439a3d7a1a95329540073b838d"
+    },
+    {
+      "file": "meda.json",
+      "sha": "e2304162a665fe7b2c029298aa8b1e57f3437a9bf8fb577af55fbc969d8729b2"
+    }
+  ],
+  "rawSHAs": {
+    "case-summaries.json.gz": "82504a7c1bd257782b844c9a1a8639f9368fa9233141f71db3d4de5ff222a231",
+    "predictions.json.gz": "bb94687fc8fe6b51526b8921fe28da1c06deb7f37b4621e14c89a2887e658675",
+    "core-ledger.json.gz": "023456ded709afe324d482b2113dd60906c14e3f49d1a8e70a2d95635ead5185",
+    "scores.json.gz": "b5c2a2125f352eb643640bc99e354651c1844836e594c507049ba286bd0a25de"
+  },
+  "compressedSHAs": {
+    "case-summaries.json.gz": "01b1d01af80f9c057fa4359ec5262423608afeb02eb9de73d3ac1601f1cee408",
+    "predictions.json.gz": "1469fa77a9318cb2e7cd99a4971fe1f8ea15a42e7f35d1ed066c968118a1518c",
+    "core-ledger.json.gz": "e2d7bbf556d30f8c7253141c735a457031089ff6090b681cb928dd933f76bb9b",
+    "scores.json.gz": "5a647b07576dd1fb21fcf81f61a2803b33d1399e9cc34dec514158098897dec8"
+  },
+  "refinement": {
+    "J97_combined": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.0025199924979999455,
+        "rmsPa": 0.0003686930285533279
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 5.904818000002088e-06,
+        "rmsPa": 1.8448596380255732e-06
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.002338600917000111,
+        "rmsPa": 0.00035482737569038727
+      }
+    },
+    "J97_frost": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.0021436181920000408,
+        "rmsPa": 0.00020178249521617434
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.0007289241369999866,
+        "rmsPa": 0.00013791555540032906
+      }
+    },
+    "J97_transport": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      }
+    },
+    "ZQ97_combined": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.007471545587999895,
+        "rmsPa": 0.000910265827564697
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 3.441779399999956e-05,
+        "rmsPa": 9.98729878799238e-06
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.007471545587999895,
+        "rmsPa": 0.0009362251684133903
+      }
+    },
+    "ZQ97_frost": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.0021436181920000408,
+        "rmsPa": 0.0002017824952151733
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.0007289241369999866,
+        "rmsPa": 0.00013791555540032906
+      }
+    },
+    "ZQ97_transport": {
+      "all": {
+        "N": 726,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "JezeroWetMeasured": {
+        "N": 124,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      },
+      "PhoenixHeld": {
+        "N": 173,
+        "maxAbsPa": 0.0,
+        "rmsPa": 0.0
+      }
+    }
+  },
+  "openings": {
+    "J97": {
+      "Phoenix": {
+        "N": 43,
+        "medianAdsKgM2": 0.009288138606063985,
+        "medianGasAPlusBKgM2": 0.0031054762198140405,
+        "medianAdsToGasRatio": 3.0597868770402123,
+        "nSegmentsWithFrostCondensation": 18,
+        "medianGrossFrostCondKgM2PerIndependentSegment": 0,
+        "maxGrossFrostCondKgM2PerIndependentSegment": 0.007271640131
+      },
+      "Jezero": {
+        "N": 36,
+        "medianAdsKgM2": 0.007002872584829199,
+        "medianGasAPlusBKgM2": 0.0004107002550592403,
+        "medianAdsToGasRatio": 18.012845824179653,
+        "nSegmentsWithFrostCondensation": 0,
+        "medianGrossFrostCondKgM2PerIndependentSegment": 0.0,
+        "maxGrossFrostCondKgM2PerIndependentSegment": 0
+      }
+    },
+    "ZQ97": {
+      "Phoenix": {
+        "N": 43,
+        "medianAdsKgM2": 0.0015385820114799857,
+        "medianGasAPlusBKgM2": 0.0031054762198140405,
+        "medianAdsToGasRatio": 0.49980884854885693,
+        "nSegmentsWithFrostCondensation": 24,
+        "medianGrossFrostCondKgM2PerIndependentSegment": 0.000116964759,
+        "maxGrossFrostCondKgM2PerIndependentSegment": 0.003451896758
+      },
+      "Jezero": {
+        "N": 36,
+        "medianAdsKgM2": 0.0011855722725825522,
+        "medianGasAPlusBKgM2": 0.0004107002550592403,
+        "medianAdsToGasRatio": 3.0684543005313376,
+        "nSegmentsWithFrostCondensation": 0,
+        "medianGrossFrostCondKgM2PerIndependentSegment": 0.0,
+        "maxGrossFrostCondKgM2PerIndependentSegment": 0
+      }
+    }
+  },
+  "exampleLedgerRawSHA": "eaee7918c810c8328a604693423ac106e02bc7a0747294cd7e7878f23edb6928"
+}

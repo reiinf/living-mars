@@ -1,0 +1,30 @@
+{
+  "schema": "Q19.thermal.1",
+  "meaning": "Weak equilibrium empirical inputs from primary published re-derivation; distinct fixed-T mineral laboratory controls. No measured polar capacity, active depth or universal prior.",
+  "weakFreundlich": {
+    "monolayerMassKgPerM2": 2.84e-7,
+    "qEquation": "qkgPerDryKg=AsM2PerKg*monolayerMass*(K0PerPa*pPa*exp(epsK/TK))^nu",
+    "domain": {"pPartialPa": ">=0, much less than 100, subsaturated relative to exposed ice at soil T", "x_KpExp_epsOverT": "<=1 (conservative monolayer-scale branch), no multilayer or deliquescence extension", "temperatureK": "support limited by original analog ranges and observed modern Mars conditions; low-T extrapolation uncertain"},
+    "J97": {"AsM2PerKg": 100000, "K0PerPa": 1.57e-8, "epsK": 2573.9, "nu": 0.48},
+    "ZQ97": {"AsM2PerKg": 17000, "K0PerPa": 7.54e-9, "epsK": 2697.2, "nu": 0.4734},
+    "heatJPerKgWaterEquation": "R*epsK/0.01801528; positive gas-to-adsorbed heat release, negative for desorption; not an addition to gas-to-ice latent heat",
+    "source": "https://doi.org/10.1016/j.icarus.2020.114270"
+  },
+  "fixed243KLangmuir": {
+    "qEquation": "adsorbedKgPerBulkM3=CkgPerM3*alphaPerPa*pPa/(1+alphaPerPa*pPa)",
+    "tauEquation": "tauS=1/(kdPerS*(1+alphaPerPa*pPa))",
+    "JSC-Mars1": {"CkgPerM3": 55.9, "alphaPerPa": 0.81, "kdPerS": 0.009, "kdSigmaPerS": 0.0012},
+    "ferrihydrite": {"CkgPerM3": 83.8, "alphaPerPa": 0.45, "kdPerS": 0.0303, "kdSigmaPerS": 0.0071},
+    "meaning": "Small subset of reported empirical fits; constant T only, not a general law for warming/cooling; capacity refers to laboratory bulk sample, not measured Mars mineral abundance. Use no heat of adsorption for these samples unless separately constrained.",
+    "source": "https://doi.org/10.1029/2009JE003539"
+  },
+  "weakKineticSensitivitySeconds": [0, 500, 2000, 10000],
+  "molarMassH2OKg": 0.01801528,
+  "universalGasConstant": 8.31446261815324,
+  "gasToIceHeatJPerKgApprox": 2836500,
+  "saturationReference": "https://doi.org/10.1256/qj.04.94",
+  "vaporDiffusionPrior": {"JSCAt200K600PaM2PerS": 0.00037, "JSCStdM2PerS": 0.00005, "packedDustM2PerS": 0.000038, "packedDustSigmaM2PerS": 0.000026, "source": "https://doi.org/10.1029/2006JE002815", "meaning": "Vapor transport, not adsorbed-solid migration; extrapolation to 200K from laboratory temperatures"},
+  "unknownActualMarsSolidActiveDepthM": null,
+  "unknownActualMarsAccessibleSurfaceFraction": null,
+  "noLiquidWaterInference": true
+}
