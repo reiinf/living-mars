@@ -1,0 +1,4161 @@
+{
+  "schema": "q18-sector-substrate-v1",
+  "parentCommit": "91337681219bddf02c92e4769820753b45eaf316",
+  "sourceDOI": "10.22002/D1.1316",
+  "sourceHashes": {
+    "d_m.ascii": {
+      "md5": "080dd616a822fa74f20f4c923a1d79f1",
+      "sha256": "1101d38a45c88f7531fcfa0e7af163d94e8fb337d53e0b7f766f81762ae5b1ff"
+    },
+    "TI_SI.ascii": {
+      "md5": "267810eb52f6c053dd2adefe4dc2010a",
+      "sha256": "20e842167fcb4daa811cc83ba69a666d47a73338274d8a65f85e69b5b7e4d2fb"
+    },
+    "Lat.ascii": {
+      "md5": "9b70d4b2f0297594ce7e02494cf8564b",
+      "sha256": "e85e1881c73691ae5dd58f7e1e5dbb805e900776c72a8b82b6efed14b545f0e3"
+    },
+    "Lon.ascii": {
+      "md5": "c60b8ff5f8b0bc603c92967862ad7431",
+      "sha256": "d0ad069f1f456b3291cc57f7116e75696ffdcaff69b40c38189e9807c23de86a"
+    },
+    "Notes.txt": {
+      "md5": "931c03a665d02755470be11becf7841b",
+      "sha256": "472a30fe9ce97f8e476eeceb5d42ac5e4ddb9cd55fb33f48a2741302cf3c75ca"
+    }
+  },
+  "definition": "Areas are horizontal-area fractions of full sector. Valid d≥0,d<.79m and 20≤I≤450; near bound and excluded, unknown distinct. Thresholds not fractions of total physical ice; Q17 dry veneer remains unmeasured.",
+  "depthEdgesM": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.6,
+    0.79
+  ],
+  "upperInertiaEdges": [
+    20,
+    150,
+    225,
+    300,
+    450.0001
+  ],
+  "bands": [
+    {
+      "lat": [
+        -60,
+        -55
+      ],
+      "globalAreaFraction": 0.0234366797477234,
+      "supportFraction": 0.5092169330923167,
+      "censoredFraction": 0.014629405683631155,
+      "unknownFraction": 0.47615366122405206,
+      "cells": 3687,
+      "depthQuantilesM": [
+        0.2765375853447075,
+        0.4746367287556132,
+        0.6935540944018104
+      ],
+      "upperInertiaQuantiles": [
+        205.2878666762501,
+        242.95465618957246,
+        285.8742964513592
+      ],
+      "depthMeanM": 0.47962912939714475,
+      "upperInertiaMean": 244.09007029905922,
+      "depthThresholds": {
+        "0.03": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.06": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.12": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.3": {
+          "validAreaBelowFraction": 0.06864610959632719,
+          "withinValidAreaFraction": 0.13480720128346996
+        },
+        "0.5": {
+          "validAreaBelowFraction": 0.2878997525548544,
+          "withinValidAreaFraction": 0.5653774135249752
+        }
+      },
+      "validButWeakDepthAbove50cmFraction": 0.22131718053746227,
+      "nearUpperBoundFraction": 0.014629405683631155
+    },
+    {
+      "lat": [
+        -55,
+        -50
+      ],
+      "globalAreaFraction": 0.026553800585006893,
+      "supportFraction": 0.3730126198539175,
+      "censoredFraction": 0.018841750543979872,
+      "unknownFraction": 0.6081456296021027,
+      "cells": 2698,
+      "depthQuantilesM": [
+        0.37342382477460584,
+        0.553618130134759,
+        0.7297449051274629
+      ],
+      "upperInertiaQuantiles": [
+        197.60196896996638,
+        240.7546209516787,
+        281.30110607664756
+      ],
+      "depthMeanM": 0.5517074999326048,
+      "upperInertiaMean": 240.2746427416795,
+      "depthThresholds": {
+        "0.03": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.06": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.12": {
+          "validAreaBelowFraction": 0.0,
+          "withinValidAreaFraction": 0.0
+        },
+        "0.3": {
+          "validAreaBelowFraction": 0.010174460396830433,
+          "withinValidAreaFraction": 0.027276450863284587
+        },
+        "0.5": {
+          "validAreaBelowFraction": 0.1332527499438639,
+          "withinValidAreaFraction": 0.3572338919687209
+        }
+      },
+      "validButWeakDepthAbove50cmFraction": 0.23975986991005357,
+      "nearUpperBoundFraction": 0.018841750543979872
+    }
+  ],
+  "sectors": [
+    {
+      "id": "b06-e000",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        0,
+        30
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.0,
+        "censoredFraction": 0.0,
+        "unknownFraction": 1.0,
+        "cells": 0,
+        "bins": [],
+        "depthQuantilesM": null,
+        "upperInertiaQuantiles": null,
+        "depthMeanM": null,
+        "upperInertiaMean": null,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.0,
+        "nearUpperBoundFraction": 0.0
+      },
+      "q17NightTES": {
+        "upperApparentMean": 296.15641552655626,
+        "coverage": 0.7924612218610048
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e030",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        30,
+        60
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.47403880023832773,
+        "censoredFraction": 0.016897282560650165,
+        "unknownFraction": 0.5090639172010221,
+        "cells": 286,
+        "bins": [
+          {
+            "depthM": 0.35633683447821524,
+            "upperInertia": 190.96687566403511,
+            "areaFraction": 0.03658074811030178,
+            "n": 23,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.34728104383653374,
+            "upperInertia": 255.34256554321095,
+            "areaFraction": 0.02267114865936569,
+            "n": 14,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.47515517470000007,
+            "upperInertia": 130.1664429,
+            "areaFraction": 0.0017686465498264817,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.4912831086081405,
+            "upperInertia": 207.4019256393323,
+            "areaFraction": 0.10514268529908087,
+            "n": 64,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5050769734434223,
+            "upperInertia": 249.11625026780118,
+            "areaFraction": 0.13868835770205074,
+            "n": 83,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5491648854644974,
+            "upperInertia": 316.32509425333103,
+            "areaFraction": 0.0033318100006774674,
+            "n": 2,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6991677820331056,
+            "upperInertia": 212.6876022333152,
+            "areaFraction": 0.05628547193874239,
+            "n": 34,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6770626646266018,
+            "upperInertia": 246.59889651011682,
+            "areaFraction": 0.10134062010093389,
+            "n": 60,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6597932132360192,
+            "upperInertia": 328.59494186682343,
+            "areaFraction": 0.008229311877348417,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3896372409110359,
+          0.5373442801963373,
+          0.7195654173270888
+        ],
+        "upperInertiaQuantiles": [
+          196.55034459251388,
+          229.82756802925954,
+          272.73537613790756
+        ],
+        "depthMeanM": 0.5456897765911705,
+        "upperInertiaMean": 232.21919885887428,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.006415486400921683,
+            "withinValidAreaFraction": 0.013533673610042539
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.18993471129943315,
+            "withinValidAreaFraction": 0.40067334404681976
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.28410408893889455,
+        "nearUpperBoundFraction": 0.016897282560650165
+      },
+      "q17NightTES": {
+        "upperApparentMean": 232.4492626351846,
+        "coverage": 0.7795392957724003
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e060",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        60,
+        90
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.9580486936606176,
+        "censoredFraction": 0.005283624059603011,
+        "unknownFraction": 0.03666768227977942,
+        "cells": 575,
+        "bins": [
+          {
+            "depthM": 0.1709235847555201,
+            "upperInertia": 206.16270681527143,
+            "areaFraction": 0.022966860031963188,
+            "n": 14,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.17151863000194265,
+            "upperInertia": 253.87553287688183,
+            "areaFraction": 0.016233710948027592,
+            "n": 10,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.29958302082308796,
+            "upperInertia": 206.65028696971982,
+            "areaFraction": 0.195100334319356,
+            "n": 119,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3108632778260915,
+            "upperInertia": 250.1145713303129,
+            "areaFraction": 0.19935769580066856,
+            "n": 119,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3261733159802237,
+            "upperInertia": 312.3322488147343,
+            "areaFraction": 0.02016010074337702,
+            "n": 12,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.4973845669051527,
+            "upperInertia": 144.31241591201885,
+            "areaFraction": 0.0034020868070755972,
+            "n": 2,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.4908413825809273,
+            "upperInertia": 210.10300923337581,
+            "areaFraction": 0.1277587964847046,
+            "n": 78,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.4859825496007627,
+            "upperInertia": 248.2922148239945,
+            "areaFraction": 0.21445987915386477,
+            "n": 127,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.46127907360807563,
+            "upperInertia": 318.0264351028585,
+            "areaFraction": 0.008685710866678608,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6693736579956981,
+            "upperInertia": 211.41334829906702,
+            "areaFraction": 0.07159461926096196,
+            "n": 43,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6594481716089853,
+            "upperInertia": 253.29416998222734,
+            "areaFraction": 0.0747916061442867,
+            "n": 44,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.68961334225,
+            "upperInertia": 305.7180481,
+            "areaFraction": 0.0035372930996529633,
+            "n": 2,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.24225883829055572,
+          0.40968221444725766,
+          0.6305492638467204
+        ],
+        "upperInertiaQuantiles": [
+          200.1742794752495,
+          228.80484067401332,
+          271.9520578676151
+        ],
+        "depthMeanM": 0.42380229285420934,
+        "upperInertiaMean": 233.64045394148604,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.23197741179365156,
+            "withinValidAreaFraction": 0.24213530411203504
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.6720385449205863,
+            "withinValidAreaFraction": 0.7014659582205448
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.2860101487400313,
+        "nearUpperBoundFraction": 0.005283624059603011
+      },
+      "q17NightTES": {
+        "upperApparentMean": 187.6194966886006,
+        "coverage": 0.7727293362180889
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e090",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        90,
+        120
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.9982986974798479,
+        "censoredFraction": 0.001701302520152063,
+        "unknownFraction": 0.0,
+        "cells": 599,
+        "bins": [
+          {
+            "depthM": 0.1741896359413541,
+            "upperInertia": 207.027918190859,
+            "areaFraction": 0.03264747230297231,
+            "n": 20,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.17546807754009514,
+            "upperInertia": 245.60370979799674,
+            "areaFraction": 0.03926426210155799,
+            "n": 24,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.2976660807746315,
+            "upperInertia": 127.43457284760535,
+            "areaFraction": 0.009885558056154205,
+            "n": 6,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.2872230565569277,
+            "upperInertia": 203.70323375989489,
+            "areaFraction": 0.2178393741234214,
+            "n": 133,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.29744576892226093,
+            "upperInertia": 256.06527238495306,
+            "areaFraction": 0.3495791504002447,
+            "n": 210,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3292452457126725,
+            "upperInertia": 313.05251931474004,
+            "areaFraction": 0.035235930566880035,
+            "n": 21,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.5137960911,
+            "upperInertia": 134.4315338,
+            "areaFraction": 0.0016327925027122948,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.470072432415611,
+            "upperInertia": 202.02665804069292,
+            "areaFraction": 0.07034388500509034,
+            "n": 42,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.4854857113921047,
+            "upperInertia": 259.88428910767294,
+            "areaFraction": 0.1763016579512381,
+            "n": 104,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.46797751512073316,
+            "upperInertia": 321.0411527607284,
+            "areaFraction": 0.02771458992239786,
+            "n": 16,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6203268227724578,
+            "upperInertia": 217.60825585784343,
+            "areaFraction": 0.0033566748829221135,
+            "n": 2,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6680701545165296,
+            "upperInertia": 252.35176172205533,
+            "areaFraction": 0.02583330487390842,
+            "n": 15,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6870574691664788,
+            "upperInertia": 318.34022047848856,
+            "areaFraction": 0.008664044790348229,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.21233150028846723,
+          0.3305456349783753,
+          0.5224065875845292
+        ],
+        "upperInertiaQuantiles": [
+          197.47138019130952,
+          240.84398640691117,
+          291.7112839119092
+        ],
+        "depthMeanM": 0.3520293487447647,
+        "upperInertiaMean": 242.14850637838944,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.4061875862024328,
+            "withinValidAreaFraction": 0.40687981185173516
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.8705467303872076,
+            "withinValidAreaFraction": 0.8720303177644694
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.12775196709264033,
+        "nearUpperBoundFraction": 0.001701302520152063
+      },
+      "q17NightTES": {
+        "upperApparentMean": 182.45170460744282,
+        "coverage": 0.7773121615350099
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e120",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        120,
+        150
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.8422410507250002,
+        "censoredFraction": 0.005261308469726576,
+        "unknownFraction": 0.15249764080527325,
+        "cells": 507,
+        "bins": [
+          {
+            "depthM": 0.18011173848340153,
+            "upperInertia": 255.0347780648942,
+            "areaFraction": 0.004712821443392473,
+            "n": 3,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.29895880809958847,
+            "upperInertia": 123.8563148918786,
+            "areaFraction": 0.0062991951673813445,
+            "n": 4,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.3350950645216674,
+            "upperInertia": 206.6871002190865,
+            "areaFraction": 0.0811540801642289,
+            "n": 50,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.33732482718546414,
+            "upperInertia": 254.849034984836,
+            "areaFraction": 0.11594043880381887,
+            "n": 70,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3242118166304179,
+            "upperInertia": 324.3561091640054,
+            "areaFraction": 0.016346993771344787,
+            "n": 10,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.45865903801437247,
+            "upperInertia": 139.39865259170367,
+            "areaFraction": 0.00324225038881605,
+            "n": 2,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.4959198600594702,
+            "upperInertia": 207.65877877493276,
+            "areaFraction": 0.1252363453349351,
+            "n": 75,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.49645673672355756,
+            "upperInertia": 256.56446839762515,
+            "areaFraction": 0.29678532201805385,
+            "n": 178,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.46871739122303235,
+            "upperInertia": 319.51235889627833,
+            "areaFraction": 0.024667542621252456,
+            "n": 15,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6651711754858514,
+            "upperInertia": 207.71762671428047,
+            "areaFraction": 0.05213653459551341,
+            "n": 31,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6735654751217014,
+            "upperInertia": 253.7620228498261,
+            "areaFraction": 0.10746509573308814,
+            "n": 64,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6464461793408581,
+            "upperInertia": 311.55581616414935,
+            "areaFraction": 0.008254430683174795,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3191008433517548,
+          0.4768156323536783,
+          0.6653677467183983
+        ],
+        "upperInertiaQuantiles": [
+          202.75065817795885,
+          241.10226161497158,
+          288.9480005552426
+        ],
+        "depthMeanM": 0.4858868410598243,
+        "upperInertiaMean": 243.11529840970795,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0510645120457386,
+            "withinValidAreaFraction": 0.06062933171184463
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.48888696860954994,
+            "withinValidAreaFraction": 0.5804596774150542
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.3533540821154502,
+        "nearUpperBoundFraction": 0.005261308469726576
+      },
+      "q17NightTES": {
+        "upperApparentMean": 207.87937967969373,
+        "coverage": 0.7800316836690409
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e150",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        150,
+        180
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.9387859067477407,
+        "censoredFraction": 0.011975173000243828,
+        "unknownFraction": 0.04923892025201556,
+        "cells": 564,
+        "bins": [
+          {
+            "depthM": 0.199645251,
+            "upperInertia": 269.3316956,
+            "areaFraction": 0.001563163450850986,
+            "n": 1,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3449282871670849,
+            "upperInertia": 206.64671475448446,
+            "areaFraction": 0.07236813858275645,
+            "n": 44,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.33317205364132707,
+            "upperInertia": 261.1633522035892,
+            "areaFraction": 0.16329477523545496,
+            "n": 101,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3277323255855254,
+            "upperInertia": 321.5878150554088,
+            "areaFraction": 0.019406708831694257,
+            "n": 12,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.48766622992193154,
+            "upperInertia": 209.29479838782052,
+            "areaFraction": 0.08870671177406715,
+            "n": 53,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5007756080431968,
+            "upperInertia": 253.4717437412962,
+            "areaFraction": 0.361605492662315,
+            "n": 217,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5158200974253002,
+            "upperInertia": 316.25641529859854,
+            "areaFraction": 0.010045686646143364,
+            "n": 6,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6821169216997799,
+            "upperInertia": 215.32878478887673,
+            "areaFraction": 0.04787567317297685,
+            "n": 28,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6770325861803296,
+            "upperInertia": 248.0042487240826,
+            "areaFraction": 0.16745877024625805,
+            "n": 98,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6713609212315935,
+            "upperInertia": 314.8924330086793,
+            "areaFraction": 0.0064607861452235646,
+            "n": 4,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3291782123774625,
+          0.4858197689746752,
+          0.6792255421457538
+        ],
+        "upperInertiaQuantiles": [
+          211.99349155798606,
+          244.52356258558078,
+          285.0440633260341
+        ],
+        "depthMeanM": 0.4963144099186623,
+        "upperInertiaMean": 246.63430560120017,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.05943285780967803,
+            "withinValidAreaFraction": 0.06330821264197793
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.49106497879961947,
+            "withinValidAreaFraction": 0.523085162729837
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.44772092794812113,
+        "nearUpperBoundFraction": 0.011975173000243828
+      },
+      "q17NightTES": {
+        "upperApparentMean": 222.09286541923387,
+        "coverage": 0.7835283315296061
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e180",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        180,
+        210
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.6661397281771979,
+        "censoredFraction": 0.028824347355329388,
+        "unknownFraction": 0.30503592446747274,
+        "cells": 403,
+        "bins": [
+          {
+            "depthM": 0.35779901219138355,
+            "upperInertia": 208.36931279103837,
+            "areaFraction": 0.017724075988168518,
+            "n": 11,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3353901473197928,
+            "upperInertia": 260.7194192287758,
+            "areaFraction": 0.1357002369160869,
+            "n": 84,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3341634571666666,
+            "upperInertia": 303.6181335333333,
+            "areaFraction": 0.0046894903525529575,
+            "n": 3,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.4869679592537594,
+            "upperInertia": 207.5639110504944,
+            "areaFraction": 0.036573132571909986,
+            "n": 22,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.49856937904935744,
+            "upperInertia": 257.79645632008015,
+            "areaFraction": 0.26642748003849054,
+            "n": 161,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.48606245481803045,
+            "upperInertia": 309.14664375141473,
+            "areaFraction": 0.014941138372413638,
+            "n": 9,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.65777860814274,
+            "upperInertia": 211.31133188989207,
+            "areaFraction": 0.025807792237126953,
+            "n": 15,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6936994174099902,
+            "upperInertia": 257.41957653415994,
+            "areaFraction": 0.157632792266783,
+            "n": 94,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7112274847097664,
+            "upperInertia": 313.6662059518661,
+            "areaFraction": 0.006643589433665391,
+            "n": 4,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.33710775680252053,
+          0.5079325632418518,
+          0.7166544098825457
+        ],
+        "upperInertiaQuantiles": [
+          221.24177252938927,
+          253.57498941493677,
+          286.8781732367777
+        ],
+        "depthMeanM": 0.513971420392122,
+        "upperInertiaMean": 254.4602703351376,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.04154441697969313,
+            "withinValidAreaFraction": 0.06236591997503867
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.32301232722208156,
+            "withinValidAreaFraction": 0.4849017609352943
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.34312740095511635,
+        "nearUpperBoundFraction": 0.028824347355329388
+      },
+      "q17NightTES": {
+        "upperApparentMean": 253.98566057288411,
+        "coverage": 0.7889260523583533
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e210",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        210,
+        240
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.45410818595216584,
+        "censoredFraction": 0.023493273181431636,
+        "unknownFraction": 0.5223985408664025,
+        "cells": 278,
+        "bins": [
+          {
+            "depthM": 0.35237535223664496,
+            "upperInertia": 215.7999989696211,
+            "areaFraction": 0.015977776358856787,
+            "n": 10,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3460670744276563,
+            "upperInertia": 253.6792607775538,
+            "areaFraction": 0.06640278644213127,
+            "n": 41,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.35909722060508725,
+            "upperInertia": 313.012968966463,
+            "areaFraction": 0.004712821443392473,
+            "n": 3,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.47436587650531215,
+            "upperInertia": 211.60868440629025,
+            "areaFraction": 0.03556810129528965,
+            "n": 22,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.49980413426617104,
+            "upperInertia": 252.99749517879823,
+            "areaFraction": 0.15889330634358784,
+            "n": 97,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5002829569789858,
+            "upperInertia": 321.003208590475,
+            "areaFraction": 0.004897512397297074,
+            "n": 3,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6484909322791848,
+            "upperInertia": 212.83195445493118,
+            "areaFraction": 0.016276886560757965,
+            "n": 10,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6917336169446751,
+            "upperInertia": 247.62547925178146,
+            "areaFraction": 0.14487330134353288,
+            "n": 88,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6675088065701261,
+            "upperInertia": 321.7221861976467,
+            "areaFraction": 0.00650569376731992,
+            "n": 4,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3600310682124307,
+          0.5266218223131683,
+          0.7312918492506513
+        ],
+        "upperInertiaQuantiles": [
+          220.0674100814896,
+          243.74004876074378,
+          282.26578725692724
+        ],
+        "depthMeanM": 0.5376517802429788,
+        "upperInertiaMean": 247.73396452694655,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.01119707531110468,
+            "withinValidAreaFraction": 0.02465728576908794
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.19283222442261413,
+            "withinValidAreaFraction": 0.42463939296378683
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.26127596152955174,
+        "nearUpperBoundFraction": 0.023493273181431636
+      },
+      "q17NightTES": {
+        "upperApparentMean": 254.74754157700067,
+        "coverage": 0.8018696218106536
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e240",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        240,
+        270
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.4235071648303505,
+        "censoredFraction": 0.04220626194632773,
+        "unknownFraction": 0.5342865732233217,
+        "cells": 256,
+        "bins": [
+          {
+            "depthM": 0.3540493334500421,
+            "upperInertia": 257.1925334981302,
+            "areaFraction": 0.039219436462442615,
+            "n": 24,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.35333609316710185,
+            "upperInertia": 322.3826813849838,
+            "areaFraction": 0.0034251849003618814,
+            "n": 2,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.5198028871884668,
+            "upperInertia": 205.14345753920844,
+            "areaFraction": 0.00965650218372405,
+            "n": 6,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.509626092220704,
+            "upperInertia": 258.7734756534522,
+            "areaFraction": 0.16343171022519112,
+            "n": 99,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5384081965937965,
+            "upperInertia": 325.85845662536514,
+            "areaFraction": 0.01013813911570726,
+            "n": 6,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.7122770356874714,
+            "upperInertia": 218.73433496504637,
+            "areaFraction": 0.0066665266935498155,
+            "n": 4,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.7000835462520745,
+            "upperInertia": 253.90984824050605,
+            "areaFraction": 0.18259992222846677,
+            "n": 110,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.688945663501943,
+            "upperInertia": 311.41685280933183,
+            "areaFraction": 0.008369743020907006,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3924926086245124,
+          0.5827410415360269,
+          0.7556602968937091
+        ],
+        "upperInertiaQuantiles": [
+          231.8956642703253,
+          256.01264499568845,
+          285.52537541753384
+        ],
+        "depthMeanM": 0.5837274766244385,
+        "upperInertiaMean": 257.8377173742955,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.003126326901701972,
+            "withinValidAreaFraction": 0.007381992942089476
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.1184655751213643,
+            "withinValidAreaFraction": 0.27972507895780113
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.3050415897089862,
+        "nearUpperBoundFraction": 0.04220626194632773
+      },
+      "q17NightTES": {
+        "upperApparentMean": 258.888285199129,
+        "coverage": 0.7945845373819668
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e270",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        270,
+        300
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.24866420468673964,
+        "censoredFraction": 0.013424910116495142,
+        "unknownFraction": 0.7379108851967652,
+        "cells": 153,
+        "bins": [
+          {
+            "depthM": 0.3238104461668118,
+            "upperInertia": 199.97497738690927,
+            "areaFraction": 0.0031959559535632807,
+            "n": 2,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.319352934361661,
+            "upperInertia": 258.74334755610414,
+            "areaFraction": 0.024187242051187406,
+            "n": 15,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5145058334380289,
+            "upperInertia": 196.22087296495943,
+            "areaFraction": 0.02237241835804076,
+            "n": 14,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5086243112987645,
+            "upperInertia": 255.52632809206847,
+            "areaFraction": 0.08428644841366711,
+            "n": 52,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.666150393754007,
+            "upperInertia": 204.88418607038088,
+            "areaFraction": 0.016231172002258973,
+            "n": 10,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6970484851230945,
+            "upperInertia": 259.9723505025267,
+            "areaFraction": 0.09839096790802208,
+            "n": 60,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.382101569634519,
+          0.5769810870273483,
+          0.7469779930897749
+        ],
+        "upperInertiaQuantiles": [
+          205.71230055936343,
+          250.7388400168847,
+          283.2468862329064
+        ],
+        "depthMeanM": 0.5732055568914786,
+        "upperInertiaMean": 248.24314004228486,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.009588354666601056,
+            "withinValidAreaFraction": 0.03855944879030821
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.0744233849679353,
+            "withinValidAreaFraction": 0.29929271509621513
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.17424081971880434,
+        "nearUpperBoundFraction": 0.013424910116495142
+      },
+      "q17NightTES": {
+        "upperApparentMean": 242.34713018512457,
+        "coverage": 0.7929192354004817
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e300",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        300,
+        330
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.04630638729386644,
+        "censoredFraction": 0.0,
+        "unknownFraction": 0.9536936127061335,
+        "cells": 29,
+        "bins": [
+          {
+            "depthM": 0.3858015942818712,
+            "upperInertia": 199.847395695026,
+            "areaFraction": 0.0031496579925414862,
+            "n": 2,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.326700614341271,
+            "upperInertia": 245.0224344853033,
+            "areaFraction": 0.009656621281085217,
+            "n": 6,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.4866752909449772,
+            "upperInertia": 189.11755931025783,
+            "areaFraction": 0.004712821443392473,
+            "n": 3,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.49289324277847746,
+            "upperInertia": 247.7795515700482,
+            "areaFraction": 0.00790902079991136,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.47214606940720366,
+            "upperInertia": 313.35175708307196,
+            "areaFraction": 0.008070991812358314,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.7071229219,
+            "upperInertia": 194.0791168,
+            "areaFraction": 0.0015864945416905005,
+            "n": 1,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.7088681261636485,
+            "upperInertia": 254.59448199287772,
+            "areaFraction": 0.01122077942288709,
+            "n": 7,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3200825176320915,
+          0.48068901148106313,
+          0.7091778233033501
+        ],
+        "upperInertiaQuantiles": [
+          188.01376276089525,
+          249.87496178831648,
+          309.7636169772379
+        ],
+        "depthMeanM": 0.5063765887732501,
+        "upperInertiaMean": 249.21452185610062,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0032192870444027956,
+            "withinValidAreaFraction": 0.06952144687886738
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.027199797344205877,
+            "withinValidAreaFraction": 0.5873875923766709
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.019106589949660562,
+        "nearUpperBoundFraction": 0.0
+      },
+      "q17NightTES": {
+        "upperApparentMean": 299.016451381041,
+        "coverage": 0.7749898060162306
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b06-e330",
+      "bandIndex": 6,
+      "lat": [
+        -60,
+        -55
+      ],
+      "lonEast": [
+        330,
+        360
+      ],
+      "globalAreaFraction": 0.0019530566456436166,
+      "pq19": {
+        "supportFraction": 0.06046437731594662,
+        "censoredFraction": 0.026485384993614317,
+        "unknownFraction": 0.913050237690439,
+        "cells": 37,
+        "bins": [
+          {
+            "depthM": 0.49524106781257576,
+            "upperInertia": 203.13924203324527,
+            "areaFraction": 0.006391787563655908,
+            "n": 4,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5259842712674009,
+            "upperInertia": 253.9987058141257,
+            "areaFraction": 0.008093958682540594,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5955899954,
+            "upperInertia": 317.303894,
+            "areaFraction": 0.0015864945416905005,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6971161231196901,
+            "upperInertia": 215.17665892411839,
+            "areaFraction": 0.011472612682337676,
+            "n": 7,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.7144810433263179,
+            "upperInertia": 253.36647254940158,
+            "areaFraction": 0.02607185382416866,
+            "n": 16,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7017883196353116,
+            "upperInertia": 318.5015410521062,
+            "areaFraction": 0.006847670021553282,
+            "n": 4,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.4866085506348161,
+          0.6922877075002103,
+          0.7554103679198673
+        ],
+        "upperInertiaQuantiles": [
+          200.43072395087881,
+          236.1043177905802,
+          307.91550437414793
+        ],
+        "depthMeanM": 0.6582201973425951,
+        "upperInertiaMean": 249.94955765383116,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.006391787563655908,
+            "withinValidAreaFraction": 0.10571162471841357
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.05407258975229071,
+        "nearUpperBoundFraction": 0.026485384993614317
+      },
+      "q17NightTES": {
+        "upperApparentMean": 267.8003254328153,
+        "coverage": 0.77552623595451
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e000",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        0,
+        30
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.0,
+        "censoredFraction": 0.0,
+        "unknownFraction": 1.0,
+        "cells": 0,
+        "bins": [],
+        "depthQuantilesM": null,
+        "upperInertiaQuantiles": null,
+        "depthMeanM": null,
+        "upperInertiaMean": null,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.0,
+        "nearUpperBoundFraction": 0.0
+      },
+      "q17NightTES": {
+        "upperApparentMean": 284.4685123611498,
+        "coverage": 0.8603487236998026
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e030",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        30,
+        60
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.3478995364978829,
+        "censoredFraction": 0.018574389450527674,
+        "unknownFraction": 0.6335260740515894,
+        "cells": 210,
+        "bins": [
+          {
+            "depthM": 0.39383473990000006,
+            "upperInertia": 224.5277557,
+            "areaFraction": 0.0017512057740028076,
+            "n": 1,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.35133874059098735,
+            "upperInertia": 250.02459978118756,
+            "areaFraction": 0.013556860247398628,
+            "n": 8,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5481530094377451,
+            "upperInertia": 210.26742663411906,
+            "areaFraction": 0.009981547353356773,
+            "n": 6,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.524784944944814,
+            "upperInertia": 258.3015644096971,
+            "areaFraction": 0.11398817108765337,
+            "n": 69,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5013693085459447,
+            "upperInertia": 313.82790787126515,
+            "areaFraction": 0.00811569756632018,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.7283866292229076,
+            "upperInertia": 208.57809773139405,
+            "areaFraction": 0.04007647904065999,
+            "n": 24,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.7009897068958045,
+            "upperInertia": 255.14470375018243,
+            "areaFraction": 0.1521631017646921,
+            "n": 92,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7353649266886888,
+            "upperInertia": 308.15987473809207,
+            "areaFraction": 0.008266473663799017,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.45304339147251194,
+          0.6414873054478287,
+          0.7690420768066125
+        ],
+        "upperInertiaQuantiles": [
+          220.0166796022207,
+          250.1731044073577,
+          288.11858648468143
+        ],
+        "depthMeanM": 0.6230166485133855,
+        "upperInertiaMean": 251.80221305869014,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0017512057740028076,
+            "withinValidAreaFraction": 0.005033653656544795
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.05632156425434958,
+            "withinValidAreaFraction": 0.16189031127005343
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.2915779722435333,
+        "nearUpperBoundFraction": 0.018574389450527674
+      },
+      "q17NightTES": {
+        "upperApparentMean": 261.4526342859029,
+        "coverage": 0.8642914748336213
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e060",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        60,
+        90
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.7125802842671207,
+        "censoredFraction": 0.019884868455441965,
+        "unknownFraction": 0.2675348472774372,
+        "cells": 431,
+        "bins": [
+          {
+            "depthM": 0.19446474310000003,
+            "upperInertia": 200.31654360000002,
+            "areaFraction": 0.001580604226674663,
+            "n": 1,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3534412118340632,
+            "upperInertia": 208.24244575072342,
+            "areaFraction": 0.04603486605535956,
+            "n": 28,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3466921548350798,
+            "upperInertia": 256.4454599408153,
+            "areaFraction": 0.06338911627892159,
+            "n": 39,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3440699971334508,
+            "upperInertia": 320.6323414142199,
+            "areaFraction": 0.006380665277197959,
+            "n": 4,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.5649122,
+            "upperInertia": 147.7077026,
+            "areaFraction": 0.0017512057740028076,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.4958544026915185,
+            "upperInertia": 206.62908229375154,
+            "areaFraction": 0.1132941571063466,
+            "n": 68,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.4974719283969171,
+            "upperInertia": 251.1890379707808,
+            "areaFraction": 0.20683829817660904,
+            "n": 126,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.48621350195372476,
+            "upperInertia": 314.05421191478456,
+            "areaFraction": 0.014801321829342736,
+            "n": 9,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6341544986,
+            "upperInertia": 149.0764465,
+            "areaFraction": 0.001732764534520295,
+            "n": 1,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.68978364085079,
+            "upperInertia": 202.4978381290017,
+            "areaFraction": 0.08596206495354593,
+            "n": 51,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6739490774548269,
+            "upperInertia": 258.75816677510556,
+            "areaFraction": 0.14955880098678861,
+            "n": 90,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7009760984565835,
+            "upperInertia": 317.7359798554151,
+            "areaFraction": 0.02125641906781104,
+            "n": 13,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.364676774161176,
+          0.5401546218924014,
+          0.7154354104700228
+        ],
+        "upperInertiaQuantiles": [
+          197.65169657715697,
+          237.6495862784908,
+          291.7439285189634
+        ],
+        "depthMeanM": 0.5390252324210832,
+        "upperInertiaMean": 240.80954621080502,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.015864412488083443,
+            "withinValidAreaFraction": 0.022263333463400238
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.30049416590048,
+            "withinValidAreaFraction": 0.42169868088552886
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.41208611836664083,
+        "nearUpperBoundFraction": 0.019884868455441965
+      },
+      "q17NightTES": {
+        "upperApparentMean": 230.0675555286805,
+        "coverage": 0.8819910851351481
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e090",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        90,
+        120
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.9967998780657594,
+        "censoredFraction": 0.0032001219342405354,
+        "unknownFraction": 0.0,
+        "cells": 598,
+        "bins": [
+          {
+            "depthM": 0.18736441929999997,
+            "upperInertia": 191.75903316666668,
+            "areaFraction": 0.004741812680023989,
+            "n": 3,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.18269945362074022,
+            "upperInertia": 276.46686588860035,
+            "areaFraction": 0.0031806651937949307,
+            "n": 2,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.181231916,
+            "upperInertia": 332.5691528,
+            "areaFraction": 0.001619395856728365,
+            "n": 1,
+            "depthEdgesM": [
+              0.1,
+              0.2
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.3499663881151241,
+            "upperInertia": 136.40082960959498,
+            "areaFraction": 0.005104650075946734,
+            "n": 3,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.33947392835320306,
+            "upperInertia": 194.52915400837944,
+            "areaFraction": 0.11936910602635006,
+            "n": 72,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.33229754000715256,
+            "upperInertia": 256.7197918451209,
+            "areaFraction": 0.1358847472089572,
+            "n": 83,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3300630053814084,
+            "upperInertia": 309.7561510309114,
+            "areaFraction": 0.012819085641229773,
+            "n": 8,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.4513184109498617,
+            "upperInertia": 141.81038142963874,
+            "areaFraction": 0.006967940617046205,
+            "n": 4,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              20,
+              150
+            ]
+          },
+          {
+            "depthM": 0.5025888261866878,
+            "upperInertia": 195.04035220202647,
+            "areaFraction": 0.30895349765540003,
+            "n": 183,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5016639871289275,
+            "upperInertia": 255.34052578655755,
+            "areaFraction": 0.25369636547453017,
+            "n": 153,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.4766628651565224,
+            "upperInertia": 320.9715519878532,
+            "areaFraction": 0.02954464493945192,
+            "n": 18,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6400008631885172,
+            "upperInertia": 204.78237615999643,
+            "areaFraction": 0.04570983717253078,
+            "n": 27,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6681011125647031,
+            "upperInertia": 251.2902095892396,
+            "areaFraction": 0.06920812952376927,
+            "n": 41,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.32260224808375537,
+          0.47614887280001406,
+          0.6075708656474408
+        ],
+        "upperInertiaQuantiles": [
+          176.98668240721128,
+          225.6745636008793,
+          281.82849388148213
+        ],
+        "depthMeanM": 0.47022912249733834,
+        "upperInertiaMean": 228.0896276892262,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.07497257119281074,
+            "withinValidAreaFraction": 0.07521326280485836
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.585829675892912,
+            "withinValidAreaFraction": 0.5877104209018217
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.4109702021728474,
+        "nearUpperBoundFraction": 0.0032001219342405354
+      },
+      "q17NightTES": {
+        "upperApparentMean": 178.80347737131473,
+        "coverage": 0.8523529011639404
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e120",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        120,
+        150
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.7192597940789265,
+        "censoredFraction": 0.013445169878716698,
+        "unknownFraction": 0.2672950360423567,
+        "cells": 432,
+        "bins": [
+          {
+            "depthM": 0.3430826072781675,
+            "upperInertia": 205.85058193523608,
+            "areaFraction": 0.0363460506147117,
+            "n": 22,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3395173972467813,
+            "upperInertia": 254.60501310509017,
+            "areaFraction": 0.03756643350388763,
+            "n": 23,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.3802288304606936,
+            "upperInertia": 315.1653213196023,
+            "areaFraction": 0.0031806651937949307,
+            "n": 2,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.5175903965940567,
+            "upperInertia": 203.08003690039826,
+            "areaFraction": 0.17227729047551574,
+            "n": 103,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5048291981602547,
+            "upperInertia": 251.97852953309982,
+            "areaFraction": 0.1618252793709559,
+            "n": 98,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5127250316358235,
+            "upperInertia": 307.9477170565819,
+            "areaFraction": 0.00801927270027013,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6740056499850431,
+            "upperInertia": 205.44917888523992,
+            "areaFraction": 0.14810636630824445,
+            "n": 88,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6802032307973263,
+            "upperInertia": 250.39613810217023,
+            "areaFraction": 0.147119163294679,
+            "n": 88,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7005771628242959,
+            "upperInertia": 323.83804582312115,
+            "areaFraction": 0.004819272616867102,
+            "n": 3,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.39551392841361277,
+          0.5668150360099954,
+          0.7234173673559953
+        ],
+        "upperInertiaQuantiles": [
+          192.18378835294988,
+          225.10715594965845,
+          271.76942275474937
+        ],
+        "depthMeanM": 0.5626341812292741,
+        "upperInertiaMean": 229.5527309579428,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.016268566070357038,
+            "withinValidAreaFraction": 0.022618483897310464
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.20349523917718865,
+            "withinValidAreaFraction": 0.28292313966719307
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.5157645549017379,
+        "nearUpperBoundFraction": 0.013445169878716698
+      },
+      "q17NightTES": {
+        "upperApparentMean": 206.99169717826734,
+        "coverage": 0.8625143335064855
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e150",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        150,
+        180
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.7931400092173386,
+        "censoredFraction": 0.06380599783217064,
+        "unknownFraction": 0.14305399295049076,
+        "cells": 478,
+        "bins": [
+          {
+            "depthM": 0.36720315589154373,
+            "upperInertia": 212.6223261401639,
+            "areaFraction": 0.014930733565724335,
+            "n": 9,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.33636987234211446,
+            "upperInertia": 245.26037639193456,
+            "areaFraction": 0.038002413059462614,
+            "n": 23,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5142965120182378,
+            "upperInertia": 215.5195374847875,
+            "areaFraction": 0.10182581160156084,
+            "n": 61,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5178560792535452,
+            "upperInertia": 244.68286880042268,
+            "areaFraction": 0.25739021497644,
+            "n": 155,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5824285746,
+            "upperInertia": 304.5466309,
+            "areaFraction": 0.001619395856728365,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6782325206541434,
+            "upperInertia": 217.65676015109344,
+            "areaFraction": 0.053327663423261354,
+            "n": 32,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6927212817598483,
+            "upperInertia": 247.68685313901176,
+            "areaFraction": 0.3243671219908317,
+            "n": 196,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.688639164,
+            "upperInertia": 301.9924011,
+            "areaFraction": 0.0016766547433294547,
+            "n": 1,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.42451719616492706,
+          0.5946531095352422,
+          0.7470725958333659
+        ],
+        "upperInertiaQuantiles": [
+          217.56313994406347,
+          237.20816276110307,
+          267.23508926390315
+        ],
+        "depthMeanM": 0.5886572078403595,
+        "upperInertiaMean": 240.01769667518312,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.008361369445052004,
+            "withinValidAreaFraction": 0.010542110280507607
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.18952979331885553,
+            "withinValidAreaFraction": 0.23896133231997882
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.6036102158984831,
+        "nearUpperBoundFraction": 0.06380599783217064
+      },
+      "q17NightTES": {
+        "upperApparentMean": 238.64707938356477,
+        "coverage": 0.8598932856136622
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e180",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        180,
+        210
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.4462261299619327,
+        "censoredFraction": 0.06457738149067481,
+        "unknownFraction": 0.48919648854739256,
+        "cells": 269,
+        "bins": [
+          {
+            "depthM": 0.36183005400394114,
+            "upperInertia": 255.35887330152056,
+            "areaFraction": 0.023861327371711753,
+            "n": 14,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5047356749075284,
+            "upperInertia": 208.47787233653,
+            "areaFraction": 0.019410056592571442,
+            "n": 12,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5011332584177535,
+            "upperInertia": 260.25345255888914,
+            "areaFraction": 0.16905980642655155,
+            "n": 102,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.48626735566686335,
+            "upperInertia": 308.43601992358373,
+            "areaFraction": 0.008303488099492003,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6765396109782107,
+            "upperInertia": 214.70565218496492,
+            "areaFraction": 0.014495486460977532,
+            "n": 9,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.698748737405612,
+            "upperInertia": 258.70265527221284,
+            "areaFraction": 0.20277237169466703,
+            "n": 122,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6735860894997618,
+            "upperInertia": 314.17620460594014,
+            "areaFraction": 0.008323593315961393,
+            "n": 5,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.4248243579242463,
+          0.6031874093913071,
+          0.7590805446704314
+        ],
+        "upperInertiaQuantiles": [
+          230.3126111747884,
+          257.7784176274344,
+          285.68846737213937
+        ],
+        "depthMeanM": 0.5922787767206543,
+        "upperInertiaMean": 257.4576950926147,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.12304439844433436,
+            "withinValidAreaFraction": 0.27574449406365154
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.3231817315175983,
+        "nearUpperBoundFraction": 0.06457738149067481
+      },
+      "q17NightTES": {
+        "upperApparentMean": 269.8002133660898,
+        "coverage": 0.8673169709023019
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e210",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        210,
+        240
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.07145518206712935,
+        "censoredFraction": 0.001638607423072171,
+        "unknownFraction": 0.9269062105097985,
+        "cells": 44,
+        "bins": [
+          {
+            "depthM": 0.3529761057712582,
+            "upperInertia": 252.8399692921045,
+            "areaFraction": 0.008134661023100334,
+            "n": 5,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5495041012499999,
+            "upperInertia": 221.0522919,
+            "areaFraction": 0.0032001219342405354,
+            "n": 2,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.49820764601876155,
+            "upperInertia": 263.73704033473297,
+            "areaFraction": 0.03907047567007744,
+            "n": 24,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.4833700716860237,
+            "upperInertia": 313.62837101714473,
+            "areaFraction": 0.003200000083403028,
+            "n": 2,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6776389389696466,
+            "upperInertia": 256.8787010566659,
+            "areaFraction": 0.014553872756250197,
+            "n": 9,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7698787421928965,
+            "upperInertia": 318.96132942020574,
+            "areaFraction": 0.00329605060005782,
+            "n": 2,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.37380967874615867,
+          0.514162608183842,
+          0.7002035078718422
+        ],
+        "upperInertiaQuantiles": [
+          230.77287725736522,
+          260.07797064789236,
+          292.83484875694325
+        ],
+        "depthMeanM": 0.532384694312072,
+        "upperInertiaMean": 263.9696132156613,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.001580604226674663,
+            "withinValidAreaFraction": 0.02212021830956567
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.03082256942692464,
+            "withinValidAreaFraction": 0.4313552710280416
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.040632612640204714,
+        "nearUpperBoundFraction": 0.001638607423072171
+      },
+      "q17NightTES": {
+        "upperApparentMean": 267.51105899336966,
+        "coverage": 0.8687389591553188
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e240",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        240,
+        270
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.28601203151393334,
+        "censoredFraction": 0.02944921688175604,
+        "unknownFraction": 0.6845387516043107,
+        "cells": 173,
+        "bins": [
+          {
+            "depthM": 0.3940036982519145,
+            "upperInertia": 216.64753440491958,
+            "areaFraction": 0.003295548566912471,
+            "n": 2,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.3518512826458042,
+            "upperInertia": 246.43522421655987,
+            "areaFraction": 0.023371296246752927,
+            "n": 14,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5201458582886931,
+            "upperInertia": 217.69143214075393,
+            "areaFraction": 0.00819141495998876,
+            "n": 5,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5055678252797692,
+            "upperInertia": 253.5440246760715,
+            "areaFraction": 0.11620205369815155,
+            "n": 70,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7058124213082997,
+            "upperInertia": 213.80516232312337,
+            "areaFraction": 0.0032580032798005362,
+            "n": 2,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.6885868816353448,
+            "upperInertia": 253.27953127794996,
+            "areaFraction": 0.12693244534185752,
+            "n": 77,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.6724279773937855,
+            "upperInertia": 309.19866609797197,
+            "areaFraction": 0.0047612694204695934,
+            "n": 3,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.40852487227254997,
+          0.5872566715370088,
+          0.7395367215890525
+        ],
+        "upperInertiaQuantiles": [
+          229.6960804402203,
+          250.039036094096,
+          275.66826802847845
+        ],
+        "depthMeanM": 0.5784218056185016,
+        "upperInertiaMean": 251.86760948186378,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.003294795564984486,
+            "withinValidAreaFraction": 0.011519779596488677
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.08804262579904897,
+            "withinValidAreaFraction": 0.30782839915166255
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.1979694057148844,
+        "nearUpperBoundFraction": 0.02944921688175604
+      },
+      "q17NightTES": {
+        "upperApparentMean": 267.69332235934485,
+        "coverage": 0.8698551725201858
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e270",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        270,
+        300
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.07170717254034858,
+        "censoredFraction": 0.006476966819983718,
+        "unknownFraction": 0.9218158606396677,
+        "cells": 44,
+        "bins": [
+          {
+            "depthM": 0.35909310541131556,
+            "upperInertia": 253.5108596839746,
+            "areaFraction": 0.008364313176434435,
+            "n": 5,
+            "depthEdgesM": [
+              0.2,
+              0.4
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5121640999219207,
+            "upperInertia": 273.72213025486866,
+            "areaFraction": 0.03406148007465156,
+            "n": 21,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.5399575444747133,
+            "upperInertia": 306.5232315243825,
+            "areaFraction": 0.004896362593309055,
+            "n": 3,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          },
+          {
+            "depthM": 0.6888767966115874,
+            "upperInertia": 275.70116601558385,
+            "areaFraction": 0.02276562083922517,
+            "n": 14,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7178426981,
+            "upperInertia": 310.3962402,
+            "areaFraction": 0.001619395856728365,
+            "n": 1,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.3841290121701089,
+          0.5508552055150057,
+          0.7072051817215452
+        ],
+        "upperInertiaQuantiles": [
+          254.42660307805957,
+          272.13393897219174,
+          294.98865430445613
+        ],
+        "depthMeanM": 0.5569546313592957,
+        "upperInertiaMean": 275.06086060186175,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.021452967112272858,
+            "withinValidAreaFraction": 0.2991746341720779
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.050254205428075724,
+        "nearUpperBoundFraction": 0.006476966819983718
+      },
+      "q17NightTES": {
+        "upperApparentMean": 279.5101804450134,
+        "coverage": 0.8665314702115549
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e300",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        300,
+        330
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.0,
+        "censoredFraction": 0.0,
+        "unknownFraction": 1.0,
+        "cells": 0,
+        "bins": [],
+        "depthQuantilesM": null,
+        "upperInertiaQuantiles": null,
+        "depthMeanM": null,
+        "upperInertiaMean": null,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": null
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.0,
+        "nearUpperBoundFraction": 0.0
+      },
+      "q17NightTES": {
+        "upperApparentMean": 342.78350822026135,
+        "coverage": 0.8691026088215223
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    },
+    {
+      "id": "b07-e330",
+      "bandIndex": 7,
+      "lat": [
+        -55,
+        -50
+      ],
+      "lonEast": [
+        330,
+        360
+      ],
+      "globalAreaFraction": 0.002212816715417241,
+      "pq19": {
+        "supportFraction": 0.03107142003663685,
+        "censoredFraction": 0.005048286361174197,
+        "unknownFraction": 0.9638802936021889,
+        "cells": 19,
+        "bins": [
+          {
+            "depthM": 0.5845574141,
+            "upperInertia": 220.4703369,
+            "areaFraction": 0.0016766547433294547,
+            "n": 1,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.5497962748210244,
+            "upperInertia": 252.1693730580299,
+            "areaFraction": 0.00641896362358621,
+            "n": 4,
+            "depthEdgesM": [
+              0.4,
+              0.6
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7040793234065388,
+            "upperInertia": 216.87931932238274,
+            "areaFraction": 0.0049722033102419265,
+            "n": 3,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              150,
+              225
+            ]
+          },
+          {
+            "depthM": 0.7033364232548311,
+            "upperInertia": 264.82673597940504,
+            "areaFraction": 0.016326943616149805,
+            "n": 10,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              225,
+              300
+            ]
+          },
+          {
+            "depthM": 0.7096094489,
+            "upperInertia": 342.6045227,
+            "areaFraction": 0.0016766547433294547,
+            "n": 1,
+            "depthEdgesM": [
+              0.6,
+              0.79
+            ],
+            "inertiaEdges": [
+              300,
+              450.0001
+            ]
+          }
+        ],
+        "depthQuantilesM": [
+          0.5162175161105766,
+          0.6600285027258865,
+          0.7764781219824648
+        ],
+        "upperInertiaQuantiles": [
+          215.71199812079112,
+          255.0191944529583,
+          279.7892819315287
+        ],
+        "depthMeanM": 0.6656648760102126,
+        "upperInertiaMean": 256.3425621774242,
+        "depthThresholds": {
+          "0.03": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.06": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.12": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.3": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          },
+          "0.5": {
+            "validAreaBelowFraction": 0.0,
+            "withinValidAreaFraction": 0.0
+          }
+        },
+        "validButWeakDepthAbove50cmFraction": 0.03107142003663685,
+        "nearUpperBoundFraction": 0.005048286361174197
+      },
+      "q17NightTES": {
+        "upperApparentMean": 270.5963084649002,
+        "coverage": 0.8563298818060743
+      },
+      "dryVeneerDepthM": null,
+      "iceTableInference": "conditional model, not direct detection or a constraint on high-inertia veneer"
+    }
+  ]
+}

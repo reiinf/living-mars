@@ -1,0 +1,173 @@
+{
+  "conservation": {
+    "maxGlobalResidualJm2": {
+      "name": "L1_B1400",
+      "value": 0.0012080270858605643
+    },
+    "maxMassKgGlobalM2": {
+      "name": "L1_B800",
+      "value": 1.0341949518988258e-11
+    },
+    "maxOpeningEnergyPreservedJm2": {
+      "name": "L1_B200",
+      "value": 2.384185791015625e-07
+    },
+    "maxOpeningTemperatureShiftK": {
+      "name": "L24_B800_C0.55",
+      "value": 72.37306237898196
+    },
+    "maxPriorControlMassRoundingKgM2": {
+      "name": "Q17Cmean",
+      "value": 5.0026173425976594e-08
+    },
+    "maxStepJm2": {
+      "name": "L1_B1400",
+      "value": 1.5841214917600155e-06
+    }
+  },
+  "indexSHA256": "f71ae7ff64020f48fc6706702586153fa8c9c8f7db5ab6b909f286ddcc645c7c",
+  "nCases": 46,
+  "nResolved": 44,
+  "openingTemperatureSensitivity": {
+    "OpenT_L12_B800_C1": {
+      "areaMeanGlobalJm2": -3.1654597026117916e-09,
+      "maxAbsoluteJm2": 1.1920928955078125e-07,
+      "maxCells": 52,
+      "maxTemperatureShiftK": 0,
+      "minCells": 52
+    },
+    "OpenT_L24_B800_C1.55": {
+      "areaMeanGlobalJm2": 61941.87060109296,
+      "maxAbsoluteJm2": 1465827.0421839952,
+      "maxCells": 52,
+      "maxTemperatureShiftK": 0,
+      "minCells": 52
+    },
+    "OpenT_L6_B800_C0.55": {
+      "areaMeanGlobalJm2": 33615.096151287864,
+      "maxAbsoluteJm2": 681050.904279232,
+      "maxCells": 52,
+      "maxTemperatureShiftK": 0,
+      "minCells": 52
+    }
+  },
+  "pairSensitivity": {
+    "L12_B800 vs OpenT_L12_B800_C1": {
+      "all": {
+        "biasK": 0.0,
+        "maxAbsK": 0.0,
+        "n": 385104,
+        "rmsK": 0.0
+      },
+      "warmSeason": {
+        "biasK": 0.0,
+        "maxAbsK": 0.0,
+        "n": 115488,
+        "rmsK": 0.0
+      }
+    },
+    "L12_B800 vs Refine_L12_B800": {
+      "all": {
+        "biasK": 0.038612374839004523,
+        "maxAbsK": 8.24,
+        "n": 385104,
+        "rmsK": 0.7962521550959806
+      },
+      "warmSeason": {
+        "biasK": 0.07526894569132724,
+        "maxAbsK": 2.62,
+        "n": 115488,
+        "rmsK": 1.1438646164372102
+      }
+    },
+    "L1_B200 vs Refine_L1_B200": {
+      "all": {
+        "biasK": 0.03352857929286634,
+        "maxAbsK": 19.89,
+        "n": 385104,
+        "rmsK": 0.7778141881225584
+      },
+      "warmSeason": {
+        "biasK": 0.0761421965918537,
+        "maxAbsK": 2.53,
+        "n": 115488,
+        "rmsK": 1.1429472346979475
+      }
+    },
+    "L24_B800_C1.55 vs OpenT_L24_B800_C1.55": {
+      "all": {
+        "biasK": -0.01855511757862811,
+        "maxAbsK": 29.67,
+        "n": 385104,
+        "rmsK": 0.21450919166511367
+      },
+      "warmSeason": {
+        "biasK": -0.0006838805763369355,
+        "maxAbsK": 0.01,
+        "n": 115488,
+        "rmsK": 0.0026151110422636655
+      }
+    },
+    "L48_B1400 vs Refine_L48_B1400": {
+      "all": {
+        "biasK": 0.035946913041671864,
+        "maxAbsK": 13.37,
+        "n": 385104,
+        "rmsK": 0.7804637208696303
+      },
+      "warmSeason": {
+        "biasK": 0.07508269257412027,
+        "maxAbsK": 2.6,
+        "n": 115488,
+        "rmsK": 1.1378003019205214
+      }
+    },
+    "L6_B800_C0.55 vs OpenT_L6_B800_C0.55": {
+      "all": {
+        "biasK": -0.010263513232789064,
+        "maxAbsK": 20.98,
+        "n": 385104,
+        "rmsK": 0.12759053570059817
+      },
+      "warmSeason": {
+        "biasK": -0.0005199674425048489,
+        "maxAbsK": 0.01,
+        "n": 115488,
+        "rmsK": 0.0022802794620503187
+      }
+    },
+    "MeanL12_B800 vs MeanL12_B800_sameP": {
+      "all": {
+        "biasK": -0.002909032365283143,
+        "maxAbsK": 102.63,
+        "n": 385104,
+        "rmsK": 3.2945660580136065
+      },
+      "warmSeason": {
+        "biasK": -0.0002926711000277086,
+        "maxAbsK": 0.5,
+        "n": 115488,
+        "rmsK": 0.08299220494731525
+      }
+    },
+    "MeanL12_B800_sameP vs L12_B800": {
+      "all": {
+        "biasK": 0.04976066205492542,
+        "maxAbsK": 103.77,
+        "n": 385104,
+        "rmsK": 2.9616962792430197
+      },
+      "warmSeason": {
+        "biasK": 0.040310335272928786,
+        "maxAbsK": 8.52,
+        "n": 115488,
+        "rmsK": 2.2895911904400177
+      }
+    }
+  },
+  "warnings": [
+    "Energy-preserving Cv remap can shift imposed opening temperature significantly; temperature-preserving stress cases have explicitly different opening enthalpy and must not be interpreted as matched-energy outcomes.",
+    "Frozen atmosphere; conservation residual does not make boundary flux or seasonal feedback validated.",
+    "No new HEND or other frost scores examined."
+  ]
+}

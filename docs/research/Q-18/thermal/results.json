@@ -1,0 +1,3563 @@
+{
+  "method": "Conditional synthetic identifiability, no observed cap or temperature inversion; same Q17 dry properties and periods.",
+  "reference": {
+    "p": [
+      250.0,
+      1000000.0,
+      0.12,
+      800.0
+    ],
+    "periodsS": {
+      "sol": 88775.244,
+      "year": 59356800.0,
+      "halfSol": 44387.622
+    },
+    "fluxWm2": {
+      "sol": 80.0,
+      "halfSol": 12.0,
+      "year": 20.0
+    },
+    "linearT": 180,
+    "epsilon": 0.96,
+    "H": 0.1,
+    "robin": 1.3698735466857472
+  },
+  "checks": [
+    {
+      "f": "sol",
+      "architecture": "two",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.010559499226809781
+    },
+    {
+      "f": "sol",
+      "architecture": "two",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.004222858378761118
+    },
+    {
+      "f": "sol",
+      "architecture": "q17",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.01325457809716618
+    },
+    {
+      "f": "sol",
+      "architecture": "q17",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.005688036328234003
+    },
+    {
+      "f": "halfSol",
+      "architecture": "two",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.010587612108148117
+    },
+    {
+      "f": "halfSol",
+      "architecture": "two",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.004237705579469937
+    },
+    {
+      "f": "halfSol",
+      "architecture": "q17",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.011547047187619536
+    },
+    {
+      "f": "halfSol",
+      "architecture": "q17",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.004853699896402996
+    },
+    {
+      "f": "year",
+      "architecture": "two",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.007896713787841436
+    },
+    {
+      "f": "year",
+      "architecture": "two",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.0031481414455354633
+    },
+    {
+      "f": "year",
+      "architecture": "q17",
+      "n": 192,
+      "skinFraction": 0.1,
+      "complexRelativeError": 0.003656849833710364
+    },
+    {
+      "f": "year",
+      "architecture": "q17",
+      "n": 384,
+      "skinFraction": 0.025,
+      "complexRelativeError": 0.0013307499936641594
+    }
+  ],
+  "exactFamily": [
+    {
+      "I": 250.0,
+      "Cv": 550000.0,
+      "dM": 0.21818181818181817,
+      "I2": 800.0,
+      "k": 0.11363636363636363,
+      "surfaceMaxAbsDeltaK": 0.0,
+      "capacityJperM2K": 120000.0,
+      "resistanceM2KperW": 1.92,
+      "probeAt5cmSol": {
+        "ampK": 12.935359697736796,
+        "phaseDeg": -65.38638145772268
+      },
+      "probeAt5cmYear": {
+        "ampK": 12.106288416718755,
+        "phaseDeg": -6.607696155940233
+      }
+    },
+    {
+      "I": 250.0,
+      "Cv": 750000.0,
+      "dM": 0.16,
+      "I2": 800.0,
+      "k": 0.08333333333333333,
+      "surfaceMaxAbsDeltaK": 0.0,
+      "capacityJperM2K": 120000.0,
+      "resistanceM2KperW": 1.9200000000000002,
+      "probeAt5cmSol": {
+        "ampK": 10.25069597217305,
+        "phaseDeg": -79.08565764187254
+      },
+      "probeAt5cmYear": {
+        "ampK": 11.780571559141231,
+        "phaseDeg": -7.697182221730688
+      }
+    },
+    {
+      "I": 250.0,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "I2": 800.0,
+      "k": 0.0625,
+      "surfaceMaxAbsDeltaK": 0.0,
+      "capacityJperM2K": 120000.0,
+      "resistanceM2KperW": 1.92,
+      "probeAt5cmSol": {
+        "ampK": 7.696948229562393,
+        "phaseDeg": -95.91128462843447
+      },
+      "probeAt5cmYear": {
+        "ampK": 11.379733543325214,
+        "phaseDeg": -9.131957499303185
+      }
+    },
+    {
+      "I": 250.0,
+      "Cv": 1250000.0,
+      "dM": 0.096,
+      "I2": 800.0,
+      "k": 0.05,
+      "surfaceMaxAbsDeltaK": 0.0,
+      "capacityJperM2K": 120000.0,
+      "resistanceM2KperW": 1.92,
+      "probeAt5cmSol": {
+        "ampK": 5.78900155278819,
+        "phaseDeg": -112.0113385277108
+      },
+      "probeAt5cmYear": {
+        "ampK": 10.986469015789949,
+        "phaseDeg": -10.654751601574779
+      }
+    },
+    {
+      "I": 250.0,
+      "Cv": 1550000.0,
+      "dM": 0.07741935483870968,
+      "I2": 800.0,
+      "k": 0.04032258064516129,
+      "surfaceMaxAbsDeltaK": 0.0,
+      "capacityJperM2K": 120000.0,
+      "resistanceM2KperW": 1.9200000000000002,
+      "probeAt5cmSol": {
+        "ampK": 4.054659415237945,
+        "phaseDeg": -129.74171096279235
+      },
+      "probeAt5cmYear": {
+        "ampK": 10.525507592689573,
+        "phaseDeg": -12.609713258947242
+      }
+    }
+  ],
+  "profileScreen": {
+    "n": 2550,
+    "reference": {
+      "p": [
+        250.0,
+        1000000.0,
+        0.12,
+        800.0
+      ],
+      "responses": {
+        "sol": {
+          "ampK": 24.80134546765543,
+          "phaseDeg": -27.598322708787435
+        },
+        "halfSol": {
+          "ampK": 2.9554480117291786,
+          "phaseDeg": -31.184386514515495
+        },
+        "year": {
+          "ampK": 13.02284041048916,
+          "phaseDeg": -3.8492590747291513
+        }
+      },
+      "equivalentAmplitudeI": 250.58143447539825
+    },
+    "acceptance": {
+      "0.3": {
+        "solOnly": {
+          "count": 92,
+          "I1": [
+            250
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                250,
+                550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682504,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682504
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740484
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                1250000.0,
+                0.03,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740847
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.06,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.1811374289274139
+              },
+              "equivalentAmplitudeI": 249.99999999999991
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.030541514758480326,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.030541514758480326
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.09854053409914569
+              },
+              "equivalentAmplitudeI": 250.68288258740472
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.05616729329022016,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        },
+        "yearOnly": {
+          "count": 133,
+          "I1": [
+            100,
+            125,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                100,
+                1550000.0,
+                0.01,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0531344609665309,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0531344609665309
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.08185960289308153
+              },
+              "equivalentAmplitudeI": 104.04617128098366
+            },
+            {
+              "p": [
+                100,
+                550000.0,
+                0.03,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.025899288742226877,
+              "sampleFrequencyErrorsK": {
+                "year": 0.025899288742226877
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.03985223096207529
+              },
+              "equivalentAmplitudeI": 101.06921948825524
+            },
+            {
+              "p": [
+                225,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.00966018674619873,
+              "sampleFrequencyErrorsK": {
+                "year": 0.00966018674619873
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.01484542535331711
+              },
+              "equivalentAmplitudeI": 224.7613760378784
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                300,
+                750000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.016900095137919208,
+              "sampleFrequencyErrorsK": {
+                "year": 0.016900095137919208
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.025950662192069016
+              },
+              "equivalentAmplitudeI": 300.1873750879488
+            },
+            {
+              "p": [
+                350,
+                550000.0,
+                0.48,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.031150042512838295,
+              "sampleFrequencyErrorsK": {
+                "year": 0.031150042512838295
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.04779849430388088
+              },
+              "equivalentAmplitudeI": 349.97251522989376
+            }
+          ]
+        },
+        "solAndYear": {
+          "count": 7,
+          "I1": [
+            250
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.06,
+            0.12,
+            0.24
+          ],
+          "I2": [
+            800
+          ],
+          "dMRange": [
+            0.06,
+            0.24
+          ],
+          "dExamples": [
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            }
+          ]
+        },
+        "allThree": {
+          "count": 7,
+          "I1": [
+            250
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.06,
+            0.12,
+            0.24
+          ],
+          "I2": [
+            800
+          ],
+          "dMRange": [
+            0.06,
+            0.24
+          ],
+          "dExamples": [
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "halfSol": 0.004559953249794438,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "halfSol": 0.01854094675158469,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "halfSol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "halfSol": 0.0,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "halfSol": 0.0005379672125348271,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "halfSol": 0.0021841327571728154,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            }
+          ]
+        }
+      },
+      "2.0": {
+        "solOnly": {
+          "count": 341,
+          "I1": [
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                250,
+                550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682504,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682504
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740484
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                1250000.0,
+                0.03,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740847
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.06,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.1811374289274139
+              },
+              "equivalentAmplitudeI": 249.99999999999991
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.030541514758480326,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.030541514758480326
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.09854053409914569
+              },
+              "equivalentAmplitudeI": 250.68288258740472
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.05616729329022016,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        },
+        "yearOnly": {
+          "count": 2409,
+          "I1": [
+            100,
+            125,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                100,
+                1550000.0,
+                0.01,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0531344609665309,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0531344609665309
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.08185960289308153
+              },
+              "equivalentAmplitudeI": 104.04617128098366
+            },
+            {
+              "p": [
+                100,
+                550000.0,
+                0.03,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.025899288742226877,
+              "sampleFrequencyErrorsK": {
+                "year": 0.025899288742226877
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.03985223096207529
+              },
+              "equivalentAmplitudeI": 101.06921948825524
+            },
+            {
+              "p": [
+                225,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.00966018674619873,
+              "sampleFrequencyErrorsK": {
+                "year": 0.00966018674619873
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.01484542535331711
+              },
+              "equivalentAmplitudeI": 224.7613760378784
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                300,
+                750000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.016900095137919208,
+              "sampleFrequencyErrorsK": {
+                "year": 0.016900095137919208
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.025950662192069016
+              },
+              "equivalentAmplitudeI": 300.1873750879488
+            },
+            {
+              "p": [
+                350,
+                550000.0,
+                0.48,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.031150042512838295,
+              "sampleFrequencyErrorsK": {
+                "year": 0.031150042512838295
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.04779849430388088
+              },
+              "equivalentAmplitudeI": 349.97251522989376
+            }
+          ]
+        },
+        "solAndYear": {
+          "count": 341,
+          "I1": [
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                275,
+                1550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 1.0416977197489439,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.9915964379819363,
+                "year": 1.0416977197489439
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 3.291354722571888,
+                "year": 1.4881290449714422
+              },
+              "equivalentAmplitudeI": 262.2314296268745
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.03,
+                350
+              ],
+              "maxComplexTemperatureErrorK": 0.7756501384726323,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.6423288881908571,
+                "year": 0.7756501384726323
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 2.0526722019357355,
+                "year": 1.1263465642353767
+              },
+              "equivalentAmplitudeI": 246.84618980311234
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.426085422475166,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016,
+                "year": 0.426085422475166
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234,
+                "year": 0.6572894159970967
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        },
+        "allThree": {
+          "count": 341,
+          "I1": [
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                275,
+                1550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 1.0416977197489439,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.9915964379819363,
+                "halfSol": 0.17099481720403595,
+                "year": 1.0416977197489439
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 3.291354722571888,
+                "halfSol": 0.7284007763851523,
+                "year": 1.4881290449714422
+              },
+              "equivalentAmplitudeI": 262.2314296268745
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.03,
+                350
+              ],
+              "maxComplexTemperatureErrorK": 0.7756501384726323,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.6423288881908571,
+                "halfSol": 0.031502000495171906,
+                "year": 0.7756501384726323
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 2.0526722019357355,
+                "halfSol": 0.126594385006805,
+                "year": 1.1263465642353767
+              },
+              "equivalentAmplitudeI": 246.84618980311234
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "halfSol": 0.004559953249794438,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "halfSol": 0.01854094675158469,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "halfSol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "halfSol": 0.0,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "halfSol": 0.0005379672125348271,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "halfSol": 0.0021841327571728154,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.426085422475166,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016,
+                "halfSol": 0.0007049773103290316,
+                "year": 0.426085422475166
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234,
+                "halfSol": 0.0028624054449578264,
+                "year": 0.6572894159970967
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        }
+      },
+      "5.0": {
+        "solOnly": {
+          "count": 852,
+          "I1": [
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                250,
+                550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682504,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682504
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740484
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                1250000.0,
+                0.03,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18113742892740847
+              },
+              "equivalentAmplitudeI": 250.0
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.06,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 0.05623698844682435,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05623698844682435
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.1811374289274139
+              },
+              "equivalentAmplitudeI": 249.99999999999991
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.030541514758480326,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.030541514758480326
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.09854053409914569
+              },
+              "equivalentAmplitudeI": 250.68288258740472
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.05616729329022016,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        },
+        "yearOnly": {
+          "count": 2550,
+          "I1": [
+            100,
+            125,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                100,
+                1550000.0,
+                0.01,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0531344609665309,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0531344609665309
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.08185960289308153
+              },
+              "equivalentAmplitudeI": 104.04617128098366
+            },
+            {
+              "p": [
+                100,
+                550000.0,
+                0.03,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.025899288742226877,
+              "sampleFrequencyErrorsK": {
+                "year": 0.025899288742226877
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.03985223096207529
+              },
+              "equivalentAmplitudeI": 101.06921948825524
+            },
+            {
+              "p": [
+                225,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.00966018674619873,
+              "sampleFrequencyErrorsK": {
+                "year": 0.00966018674619873
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.01484542535331711
+              },
+              "equivalentAmplitudeI": 224.7613760378784
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                300,
+                750000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.016900095137919208,
+              "sampleFrequencyErrorsK": {
+                "year": 0.016900095137919208
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.025950662192069016
+              },
+              "equivalentAmplitudeI": 300.1873750879488
+            },
+            {
+              "p": [
+                350,
+                550000.0,
+                0.48,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.031150042512838295,
+              "sampleFrequencyErrorsK": {
+                "year": 0.031150042512838295
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "year": 0.04779849430388088
+              },
+              "equivalentAmplitudeI": 349.97251522989376
+            }
+          ]
+        },
+        "solAndYear": {
+          "count": 852,
+          "I1": [
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                275,
+                1550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 1.0416977197489439,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.9915964379819363,
+                "year": 1.0416977197489439
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 3.291354722571888,
+                "year": 1.4881290449714422
+              },
+              "equivalentAmplitudeI": 262.2314296268745
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.03,
+                350
+              ],
+              "maxComplexTemperatureErrorK": 0.7756501384726323,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.6423288881908571,
+                "year": 0.7756501384726323
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 2.0526722019357355,
+                "year": 1.1263465642353767
+              },
+              "equivalentAmplitudeI": 246.84618980311234
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.426085422475166,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016,
+                "year": 0.426085422475166
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234,
+                "year": 0.6572894159970967
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        },
+        "allThree": {
+          "count": 852,
+          "I1": [
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            300,
+            325,
+            350,
+            375,
+            400,
+            425,
+            450,
+            475,
+            500
+          ],
+          "Cv": [
+            550000.0,
+            750000.0,
+            1000000.0,
+            1250000.0,
+            1550000.0
+          ],
+          "dM": [
+            0.01,
+            0.03,
+            0.06,
+            0.12,
+            0.24,
+            0.48
+          ],
+          "I2": [
+            150,
+            250,
+            350,
+            800,
+            1600
+          ],
+          "dMRange": [
+            0.01,
+            0.48
+          ],
+          "dExamples": [
+            {
+              "p": [
+                275,
+                1550000.0,
+                0.01,
+                250
+              ],
+              "maxComplexTemperatureErrorK": 1.0416977197489439,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.9915964379819363,
+                "halfSol": 0.17099481720403595,
+                "year": 1.0416977197489439
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 3.291354722571888,
+                "halfSol": 0.7284007763851523,
+                "year": 1.4881290449714422
+              },
+              "equivalentAmplitudeI": 262.2314296268745
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.03,
+                350
+              ],
+              "maxComplexTemperatureErrorK": 0.7756501384726323,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.6423288881908571,
+                "halfSol": 0.031502000495171906,
+                "year": 0.7756501384726323
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 2.0526722019357355,
+                "halfSol": 0.126594385006805,
+                "year": 1.1263465642353767
+              },
+              "equivalentAmplitudeI": 246.84618980311234
+            },
+            {
+              "p": [
+                250,
+                1550000.0,
+                0.06,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.19556700039508615,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.19556700039508615,
+                "halfSol": 0.004559953249794438,
+                "year": 0.12198683394978346
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.6270322238662958,
+                "halfSol": 0.01854094675158469,
+                "year": 0.1882705726424433
+              },
+              "equivalentAmplitudeI": 248.16259828615955
+            },
+            {
+              "p": [
+                250,
+                1000000.0,
+                0.12,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.0,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.0,
+                "halfSol": 0.0,
+                "year": 0.0
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 7.105427357601002e-15,
+                "halfSol": 0.0,
+                "year": 3.5596458096434965e-15
+              },
+              "equivalentAmplitudeI": 250.58143447539825
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.24,
+                800
+              ],
+              "maxComplexTemperatureErrorK": 0.04928316401067119,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.034134049861229566,
+                "halfSol": 0.0005379672125348271,
+                "year": 0.04928316401067119
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.11007881827764797,
+                "halfSol": 0.0021841327571728154,
+                "year": 0.0755223594052941
+              },
+              "equivalentAmplitudeI": 250.48999308734656
+            },
+            {
+              "p": [
+                250,
+                550000.0,
+                0.48,
+                1600
+              ],
+              "maxComplexTemperatureErrorK": 0.426085422475166,
+              "sampleFrequencyErrorsK": {
+                "sol": 0.05616729329022016,
+                "halfSol": 0.0007049773103290316,
+                "year": 0.426085422475166
+              },
+              "missingBoundaryMagnitudeWm2": {
+                "sol": 0.18091351760032234,
+                "halfSol": 0.0028624054449578264,
+                "year": 0.6572894159970967
+              },
+              "equivalentAmplitudeI": 250.0012746010261
+            }
+          ]
+        }
+      }
+    },
+    "possibleExactMatchWithDifferentUnknownBoundary": {
+      "max5WAllHarmonics": {
+        "count": 156,
+        "I1": [
+          200,
+          225,
+          250,
+          275,
+          300,
+          325,
+          350,
+          375
+        ],
+        "Cv": [
+          550000.0,
+          750000.0,
+          1000000.0,
+          1250000.0,
+          1550000.0
+        ],
+        "dM": [
+          0.01,
+          0.03,
+          0.06,
+          0.12,
+          0.24,
+          0.48
+        ],
+        "I2": [
+          150,
+          250,
+          350,
+          800,
+          1600
+        ],
+        "dMRange": [
+          0.01,
+          0.48
+        ],
+        "dExamples": [
+          {
+            "p": [
+              275,
+              550000.0,
+              0.01,
+              250
+            ],
+            "worstComplexFluxNeededWm2": 1.4890984785250396,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.4066462781541624,
+              "halfSol": 0.08336302772524913,
+              "year": 1.042383762960076
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 1.3235799285255714,
+              "halfSol": 0.34472606422989693,
+              "year": 1.4890984785250396
+            },
+            "equivalentAmplitudeI": 254.22318038301407
+          },
+          {
+            "p": [
+              250,
+              550000.0,
+              0.03,
+              250
+            ],
+            "worstComplexFluxNeededWm2": 1.4896252086253372,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.05623698844682504,
+              "halfSol": 0.0007049187680178054,
+              "year": 1.0427557456238383
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.18113742892741938,
+              "halfSol": 0.002862167732321734,
+              "year": 1.4896252086253372
+            },
+            "equivalentAmplitudeI": 250.0
+          },
+          {
+            "p": [
+              250,
+              1550000.0,
+              0.06,
+              800
+            ],
+            "worstComplexFluxNeededWm2": 0.6270322238662958,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.19556700039508615,
+              "halfSol": 0.004559953249794438,
+              "year": 0.12198683394978346
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.6270322238662958,
+              "halfSol": 0.01854094675158469,
+              "year": 0.1882705726424433
+            },
+            "equivalentAmplitudeI": 248.16259828615955
+          },
+          {
+            "p": [
+              250,
+              1000000.0,
+              0.12,
+              800
+            ],
+            "worstComplexFluxNeededWm2": 7.105427357601002e-15,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.0,
+              "halfSol": 0.0,
+              "year": 0.0
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 7.105427357601002e-15,
+              "halfSol": 0.0,
+              "year": 3.5596458096434965e-15
+            },
+            "equivalentAmplitudeI": 250.58143447539825
+          },
+          {
+            "p": [
+              250,
+              550000.0,
+              0.24,
+              800
+            ],
+            "worstComplexFluxNeededWm2": 0.11007881827764797,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.034134049861229566,
+              "halfSol": 0.0005379672125348271,
+              "year": 0.04928316401067119
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.11007881827764797,
+              "halfSol": 0.0021841327571728154,
+              "year": 0.0755223594052941
+            },
+            "equivalentAmplitudeI": 250.48999308734656
+          },
+          {
+            "p": [
+              250,
+              550000.0,
+              0.48,
+              1600
+            ],
+            "worstComplexFluxNeededWm2": 0.6572894159970967,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.05616729329022016,
+              "halfSol": 0.0007049773103290316,
+              "year": 0.426085422475166
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.18091351760032234,
+              "halfSol": 0.0028624054449578264,
+              "year": 0.6572894159970967
+            },
+            "equivalentAmplitudeI": 250.0012746010261
+          }
+        ]
+      },
+      "plusSlopeStress": {
+        "count": 319,
+        "I1": [
+          200,
+          225,
+          250,
+          275,
+          300,
+          325,
+          350,
+          375
+        ],
+        "Cv": [
+          550000.0,
+          750000.0,
+          1000000.0,
+          1250000.0,
+          1550000.0
+        ],
+        "dM": [
+          0.01,
+          0.03,
+          0.06,
+          0.12,
+          0.24,
+          0.48
+        ],
+        "I2": [
+          150,
+          250,
+          350,
+          800,
+          1600
+        ],
+        "dMRange": [
+          0.01,
+          0.48
+        ],
+        "dExamples": [
+          {
+            "p": [
+              250,
+              750000.0,
+              0.01,
+              250
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 1.2149068505897294,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.05623698844682953,
+              "halfSol": 0.0007049187680178054,
+              "year": 1.0427557456238383
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.18113742892742302,
+              "halfSol": 0.002862167732321734,
+              "year": 1.4896252086253372
+            },
+            "equivalentAmplitudeI": 249.99999999999991
+          },
+          {
+            "p": [
+              250,
+              1250000.0,
+              0.03,
+              250
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 1.214906850589741,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.05623698844682435,
+              "halfSol": 0.0007049187680176134,
+              "year": 1.0427557456238383
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.18113742892740847,
+              "halfSol": 0.002862167732320846,
+              "year": 1.4896252086253372
+            },
+            "equivalentAmplitudeI": 250.0
+          },
+          {
+            "p": [
+              250,
+              1550000.0,
+              0.06,
+              800
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 0.6270322238662958,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.19556700039508615,
+              "halfSol": 0.004559953249794438,
+              "year": 0.12198683394978346
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.6270322238662958,
+              "halfSol": 0.01854094675158469,
+              "year": 0.1882705726424433
+            },
+            "equivalentAmplitudeI": 248.16259828615955
+          },
+          {
+            "p": [
+              250,
+              1000000.0,
+              0.12,
+              800
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 7.105427357601002e-15,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.0,
+              "halfSol": 0.0,
+              "year": 0.0
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 7.105427357601002e-15,
+              "halfSol": 0.0,
+              "year": 3.5596458096434965e-15
+            },
+            "equivalentAmplitudeI": 250.58143447539825
+          },
+          {
+            "p": [
+              250,
+              550000.0,
+              0.24,
+              800
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 0.11007881827764797,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.034134049861229566,
+              "halfSol": 0.0005379672125348271,
+              "year": 0.04928316401067119
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.11007881827764797,
+              "halfSol": 0.0021841327571728154,
+              "year": 0.0755223594052941
+            },
+            "equivalentAmplitudeI": 250.48999308734656
+          },
+          {
+            "p": [
+              250,
+              550000.0,
+              0.48,
+              1600
+            ],
+            "worstComplexFluxNeededWm2AtBestSlope": 0.6572894159970967,
+            "sampleFrequencyErrorsK": {
+              "sol": 0.05616729329022016,
+              "halfSol": 0.0007049773103290316,
+              "year": 0.426085422475166
+            },
+            "missingBoundaryMagnitudeWm2": {
+              "sol": 0.18091351760032234,
+              "halfSol": 0.0028624054449578264,
+              "year": 0.6572894159970967
+            },
+            "equivalentAmplitudeI": 250.0012746010261
+          }
+        ]
+      }
+    }
+  },
+  "temperatureSensitivity": {
+    "145": {
+      "0.3": {
+        "solOnly": {
+          "count": 89,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 45,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 2,
+          "dMRange": [
+            0.12,
+            0.24
+          ]
+        },
+        "allThree": {
+          "count": 2,
+          "dMRange": [
+            0.12,
+            0.24
+          ]
+        }
+      },
+      "2.0": {
+        "solOnly": {
+          "count": 143,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 563,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 29,
+          "dMRange": [
+            0.06,
+            0.48
+          ]
+        },
+        "allThree": {
+          "count": 29,
+          "dMRange": [
+            0.06,
+            0.48
+          ]
+        }
+      },
+      "5.0": {
+        "solOnly": {
+          "count": 541,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 2412,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 541,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "allThree": {
+          "count": 541,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        }
+      }
+    },
+    "220": {
+      "0.3": {
+        "solOnly": {
+          "count": 98,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 998,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 37,
+          "dMRange": [
+            0.06,
+            0.48
+          ]
+        },
+        "allThree": {
+          "count": 37,
+          "dMRange": [
+            0.06,
+            0.48
+          ]
+        }
+      },
+      "2.0": {
+        "solOnly": {
+          "count": 522,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 2550,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 522,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "allThree": {
+          "count": 522,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        }
+      },
+      "5.0": {
+        "solOnly": {
+          "count": 1626,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "yearOnly": {
+          "count": 2550,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "solAndYear": {
+          "count": 1626,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        },
+        "allThree": {
+          "count": 1626,
+          "dMRange": [
+            0.01,
+            0.48
+          ]
+        }
+      }
+    }
+  },
+  "jacobian": {
+    "twoOppositeLocalTimes": {
+      "nObservations": 2,
+      "jacobianRows": [
+        [
+          15.164508855569634,
+          0.060886459607445424,
+          0.060886459252174056,
+          0.023602616927576033
+        ],
+        [
+          -15.164508855569634,
+          -0.060886459607445424,
+          -0.060886459252174056,
+          -0.023602616927576033
+        ]
+      ],
+      "exactNullDirectionLog": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "maxNumericalNullAbsK": 3.552713678800501e-10,
+      "quotientSingulars": [
+        21.446225786187156,
+        0.0,
+        0.0
+      ],
+      "rank": 1,
+      "conditionOnIdentifiedSubspace": 1.0
+    },
+    "twoAmplitudeOnly": {
+      "nObservations": 2,
+      "jacobianRows": [
+        [
+          -15.400206878446452,
+          -0.04197178959941539,
+          -0.041971789066508336,
+          -0.024880401916504976
+        ],
+        [
+          -0.6132618498355669,
+          0.28526603284007024,
+          0.28526603284007024,
+          -1.1049069787993915
+        ]
+      ],
+      "exactNullDirectionLog": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "maxNumericalNullAbsK": 5.329070518200751e-10,
+      "quotientSingulars": [
+        15.412627437993985,
+        1.1751989620449228,
+        0.0
+      ],
+      "rank": 2,
+      "conditionOnIdentifiedSubspace": 13.114908994792685
+    },
+    "complexSol": {
+      "nObservations": 2,
+      "jacobianRows": [
+        [
+          -16.104083060142216,
+          0.17231828799424417,
+          0.17231828852715123,
+          -0.03593408717250668
+        ],
+        [
+          2.435927641553093,
+          0.4202369491501656,
+          0.4202369491501656,
+          -0.015034430767002503
+        ]
+      ],
+      "exactNullDirectionLog": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "maxNumericalNullAbsK": 5.329070518200751e-10,
+      "quotientSingulars": [
+        16.28801712838966,
+        0.6243679785643464,
+        0.0
+      ],
+      "rank": 2,
+      "conditionOnIdentifiedSubspace": 26.08720768454823
+    },
+    "complexSolAndYear": {
+      "nObservations": 4,
+      "jacobianRows": [
+        [
+          -16.104083060142216,
+          0.17231828799424417,
+          0.17231828852715123,
+          -0.03593408717250668
+        ],
+        [
+          2.435927641553093,
+          0.4202369491501656,
+          0.4202369491501656,
+          -0.015034430767002503
+        ],
+        [
+          -0.6782651044368038,
+          0.3127748600562086,
+          0.3127748600562086,
+          -1.1165301894600077
+        ],
+        [
+          -0.9455019513049389,
+          0.3992635026650592,
+          0.3992635026650592,
+          -0.13562075549811148
+        ]
+      ],
+      "exactNullDirectionLog": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "maxNumericalNullAbsK": 5.329070518200751e-10,
+      "quotientSingulars": [
+        16.330286403918382,
+        1.2931855940603723,
+        0.6872287778369569
+      ],
+      "rank": 3,
+      "conditionOnIdentifiedSubspace": 23.76251829167826
+    },
+    "threeComplex": {
+      "nObservations": 6,
+      "jacobianRows": [
+        [
+          -16.104083060142216,
+          0.17231828799424417,
+          0.17231828852715123,
+          -0.03593408717250668
+        ],
+        [
+          2.435927641553093,
+          0.4202369491501656,
+          0.4202369491501656,
+          -0.015034430767002503
+        ],
+        [
+          -2.0682715517139627,
+          0.0020664044919627145,
+          0.0020664044475537935,
+          0.0002450606828574564
+        ],
+        [
+          0.6542757382654862,
+          -0.007781334043777121,
+          -0.0077813340326748906,
+          0.0004222787675089989
+        ],
+        [
+          -0.6782651044368038,
+          0.3127748600562086,
+          0.3127748600562086,
+          -1.1165301894600077
+        ],
+        [
+          -0.9455019513049389,
+          0.3992635026650592,
+          0.3992635026650592,
+          -0.13562075549811148
+        ]
+      ],
+      "exactNullDirectionLog": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "maxNumericalNullAbsK": 5.329070518200751e-10,
+      "quotientSingulars": [
+        16.4737229161787,
+        1.2933814134615569,
+        0.6873412821263558
+      ],
+      "rank": 3,
+      "conditionOnIdentifiedSubspace": 23.967311937405633
+    }
+  },
+  "q17ThreeLayerBridge": [
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 100.00014722246256,
+      "phaseMismatchDeg": 4.115820915573125e-05,
+      "annualAmpK": 13.902745153150985,
+      "annualPhaseDeg": -0.7135545641821687
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 100.00003828252382,
+      "phaseMismatchDeg": 2.5855553260824628e-05,
+      "annualAmpK": 13.921372091146713,
+      "annualPhaseDeg": -0.6907615565011985
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 99.99998275854799,
+      "phaseMismatchDeg": 9.510705988429566e-06,
+      "annualAmpK": 13.942839418709388,
+      "annualPhaseDeg": -0.6661406391245043
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 100.0005132435513,
+      "phaseMismatchDeg": 1.3581853062502672e-05,
+      "annualAmpK": 13.862297126288297,
+      "annualPhaseDeg": -0.7675647608657774
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 100.00003828252382,
+      "phaseMismatchDeg": 2.5855553255825426e-05,
+      "annualAmpK": 13.921372091146713,
+      "annualPhaseDeg": -0.6907615565011995
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 99.99998439797307,
+      "phaseMismatchDeg": -1.860659189009112e-06,
+      "annualAmpK": 13.981946057338954,
+      "annualPhaseDeg": -0.6259132844555214
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 99.99886819416075,
+      "phaseMismatchDeg": -0.0006469749027351367,
+      "annualAmpK": 13.79226359294234,
+      "annualPhaseDeg": -0.8755713696289297
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 100.00003828252382,
+      "phaseMismatchDeg": 2.5855553260824624e-05,
+      "annualAmpK": 13.921372091146713,
+      "annualPhaseDeg": -0.6907615565011991
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 100.00000092035808,
+      "phaseMismatchDeg": -3.1004592303707647e-07,
+      "annualAmpK": 14.032529948915755,
+      "annualPhaseDeg": -0.5830928931859387
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 100.032451927139,
+      "phaseMismatchDeg": 0.016106400482284424,
+      "annualAmpK": 13.60620109292529,
+      "annualPhaseDeg": -1.2539186192362328
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 100.00003828252382,
+      "phaseMismatchDeg": 2.585555325332582e-05,
+      "annualAmpK": 13.921372091146713,
+      "annualPhaseDeg": -0.6907615565011987
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 99.99999995942989,
+      "phaseMismatchDeg": -1.4002869227782582e-09,
+      "annualAmpK": 14.111870064092425,
+      "annualPhaseDeg": -0.5389335297823629
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 99.9999765233711,
+      "phaseMismatchDeg": 1.9694273642554683e-08,
+      "annualAmpK": 13.966526057713391,
+      "annualPhaseDeg": -0.641052660302848
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 99.99999999993153,
+      "phaseMismatchDeg": -4.5442760600121605e-12,
+      "annualAmpK": 14.20088830203088,
+      "annualPhaseDeg": -0.5305234038748302
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 99.99999999999999,
+      "phaseMismatchDeg": -2.4996017931865254e-15,
+      "annualAmpK": 14.313420044006785,
+      "annualPhaseDeg": -0.6254150037311812
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 100.00000000000357,
+      "phaseMismatchDeg": -9.998407172746209e-15,
+      "annualAmpK": 14.229812961412849,
+      "annualPhaseDeg": -0.5402108763457668
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1000000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 99.99999999999999,
+      "phaseMismatchDeg": -2.4996017931865254e-15,
+      "annualAmpK": 14.353102485922152,
+      "annualPhaseDeg": -0.7296407902789861
+    },
+    {
+      "Iintrinsic": 100,
+      "Cv": 1550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 99.99999999999999,
+      "phaseMismatchDeg": -2.4996017931865254e-15,
+      "annualAmpK": 14.371414892802617,
+      "annualPhaseDeg": -0.9148063814555647
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 114.30384492011048,
+      "phaseMismatchDeg": -4.386841157031918,
+      "annualAmpK": 13.886223414661584,
+      "annualPhaseDeg": -0.7505294950597934
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 129.57808460447495,
+      "phaseMismatchDeg": -5.890142943303099,
+      "annualAmpK": 13.892355118057274,
+      "annualPhaseDeg": -0.7550237173434492
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 148.52822119798802,
+      "phaseMismatchDeg": -5.926914483778282,
+      "annualAmpK": 13.899687586678377,
+      "annualPhaseDeg": -0.760582970344586
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 151.71534072230818,
+      "phaseMismatchDeg": -5.788564422947973,
+      "annualAmpK": 13.803968695381094,
+      "annualPhaseDeg": -0.9013598662631442
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 179.55095609155393,
+      "phaseMismatchDeg": -2.5021781370358416,
+      "annualAmpK": 13.826126380734282,
+      "annualPhaseDeg": -0.9004386003487597
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 183.570612295465,
+      "phaseMismatchDeg": -0.046085032729702026,
+      "annualAmpK": 13.851427977602402,
+      "annualPhaseDeg": -0.90161370608537
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 181.92740569161177,
+      "phaseMismatchDeg": -1.8257046458459116,
+      "annualAmpK": 13.639867736152075,
+      "annualPhaseDeg": -1.257569823508631
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 180.79819455379678,
+      "phaseMismatchDeg": 0.2738798255979672,
+      "annualAmpK": 13.700413042039418,
+      "annualPhaseDeg": -1.184264136070114
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 178.8003754431533,
+      "phaseMismatchDeg": 0.004200995154754321,
+      "annualAmpK": 13.764517906660148,
+      "annualPhaseDeg": -1.1227017248649254
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 177.0434188655426,
+      "phaseMismatchDeg": -0.5212767698278236,
+      "annualAmpK": 13.054609176341563,
+      "annualPhaseDeg": -3.5491175083890925
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 179.02080728281393,
+      "phaseMismatchDeg": 0.015084767041309413,
+      "annualAmpK": 13.29341020477265,
+      "annualPhaseDeg": -2.382559153910078
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 179.00087384417566,
+      "phaseMismatchDeg": -3.821462735070604e-05,
+      "annualAmpK": 13.518462313416435,
+      "annualPhaseDeg": -1.689932100882744
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 178.98038575415012,
+      "phaseMismatchDeg": 0.004148804585823922,
+      "annualAmpK": 13.339793016687336,
+      "annualPhaseDeg": -2.2139488613939005
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 178.99997144858574,
+      "phaseMismatchDeg": -1.262211097182212e-06,
+      "annualAmpK": 13.655952272411824,
+      "annualPhaseDeg": -1.403666192145294
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 179.0000000031672,
+      "phaseMismatchDeg": -3.1994269185285637e-10,
+      "annualAmpK": 13.879204789374912,
+      "annualPhaseDeg": -1.1407536130370934
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 178.99999939027026,
+      "phaseMismatchDeg": -1.0214678580593164e-06,
+      "annualAmpK": 13.70670380535807,
+      "annualPhaseDeg": -1.321668419902281
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1000000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 179.00000000000338,
+      "phaseMismatchDeg": 2.880664369798494e-13,
+      "annualAmpK": 13.990887824457165,
+      "annualPhaseDeg": -1.1172309439684764
+    },
+    {
+      "Iintrinsic": 179,
+      "Cv": 1550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 179.00000000000009,
+      "phaseMismatchDeg": 1.5487442848378875e-14,
+      "annualAmpK": 14.13329298178435,
+      "annualPhaseDeg": -1.2676973571008934
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 117.00210611020762,
+      "phaseMismatchDeg": -5.893149572485209,
+      "annualAmpK": 13.882472842629241,
+      "annualPhaseDeg": -0.7590895911312469
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 135.81881556195822,
+      "phaseMismatchDeg": -8.7460916471752,
+      "annualAmpK": 13.88562896576408,
+      "annualPhaseDeg": -0.7704473540744153
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 161.93121660704935,
+      "phaseMismatchDeg": -10.267386493298934,
+      "annualAmpK": 13.8894341467621,
+      "annualPhaseDeg": -0.7842294427083156
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 166.802270742813,
+      "phaseMismatchDeg": -10.355092628684998,
+      "annualAmpK": 13.789921660261852,
+      "annualPhaseDeg": -0.9357265257114886
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 225.07364330327135,
+      "phaseMismatchDeg": -8.073631202943677,
+      "annualAmpK": 13.801679704329102,
+      "annualPhaseDeg": -0.9604002826190349
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 258.1263264402518,
+      "phaseMismatchDeg": -3.022160924301127,
+      "annualAmpK": 13.815456165979215,
+      "annualPhaseDeg": -0.9901593753818805
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 234.44885482101384,
+      "phaseMismatchDeg": -7.111599261214361,
+      "annualAmpK": 13.599103595843703,
+      "annualPhaseDeg": -1.376838347012264
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 260.9738298962001,
+      "phaseMismatchDeg": -0.5565068669518805,
+      "annualAmpK": 13.633031748892229,
+      "annualPhaseDeg": -1.3746733580281496
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 251.49778344711945,
+      "phaseMismatchDeg": 0.38541473969714957,
+      "annualAmpK": 13.671031878326794,
+      "annualPhaseDeg": -1.3776308841582385
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 238.92799772590052,
+      "phaseMismatchDeg": 0.0011021030671448631,
+      "annualAmpK": 12.896330143308099,
+      "annualPhaseDeg": -4.861427863840162
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 250.58143447539825,
+      "phaseMismatchDeg": -0.07375451917294867,
+      "annualAmpK": 13.02284041048916,
+      "annualPhaseDeg": -3.8492590747291513
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 249.97491132437142,
+      "phaseMismatchDeg": 0.0031886028011756957,
+      "annualAmpK": 13.174562617406467,
+      "annualPhaseDeg": -3.03692735636316
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 250.48999308734656,
+      "phaseMismatchDeg": -9.671581534559669e-05,
+      "annualAmpK": 13.051277634532074,
+      "annualPhaseDeg": -3.672361591944229
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 250.00036210018666,
+      "phaseMismatchDeg": -0.0004099698010133388,
+      "annualAmpK": 13.286240485344516,
+      "annualPhaseDeg": -2.598487607239779
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 250.0000006700344,
+      "phaseMismatchDeg": -7.669937896133005e-07,
+      "annualAmpK": 13.50557926762635,
+      "annualPhaseDeg": -2.0087376792203973
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 250.00091492459273,
+      "phaseMismatchDeg": -3.614536537883913e-07,
+      "annualAmpK": 13.331657673668424,
+      "annualPhaseDeg": -2.4493559417745687
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1000000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 249.99999997184574,
+      "phaseMismatchDeg": -3.7128442026605415e-09,
+      "annualAmpK": 13.637653963450484,
+      "annualPhaseDeg": -1.8000224301451206
+    },
+    {
+      "Iintrinsic": 250,
+      "Cv": 1550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 249.99999999999991,
+      "phaseMismatchDeg": -1.0904489549435045e-14,
+      "annualAmpK": 13.844114901377768,
+      "annualPhaseDeg": -1.7061663958718989
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 118.1686092421013,
+      "phaseMismatchDeg": -6.730358199585641,
+      "annualAmpK": 13.880610087014963,
+      "annualPhaseDeg": -0.7633641839592726
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 138.3046057069395,
+      "phaseMismatchDeg": -10.498675210738991,
+      "annualAmpK": 13.882268982684689,
+      "annualPhaseDeg": -0.7782278943243686
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 167.27209114587794,
+      "phaseMismatchDeg": -13.30697093773491,
+      "annualAmpK": 13.884276364080709,
+      "annualPhaseDeg": -0.7963044631055205
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 172.88249036700057,
+      "phaseMismatchDeg": -13.636847935657363,
+      "annualAmpK": 13.782828832478884,
+      "annualPhaseDeg": -0.9534081246476046
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 250.572866887097,
+      "phaseMismatchDeg": -14.160624858185738,
+      "annualAmpK": 13.789104625981205,
+      "annualPhaseDeg": -0.9922853703826707
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 324.962763083638,
+      "phaseMismatchDeg": -9.564283145857639,
+      "annualAmpK": 13.796546595764527,
+      "annualPhaseDeg": -1.0390853115423428
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 266.6871165332509,
+      "phaseMismatchDeg": -13.563955609550971,
+      "annualAmpK": 13.577892594342362,
+      "annualPhaseDeg": -1.442084722952955
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 355.4143103954262,
+      "phaseMismatchDeg": -5.265992305140406,
+      "annualAmpK": 13.596499841920531,
+      "annualPhaseDeg": -1.4870573435285077
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 358.5335876490027,
+      "phaseMismatchDeg": 0.15788232170713495,
+      "annualAmpK": 13.617913460450394,
+      "annualPhaseDeg": -1.5412021534892673
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 330.19421157183274,
+      "phaseMismatchDeg": 2.567279203665134,
+      "annualAmpK": 12.827729257287052,
+      "annualPhaseDeg": -5.74912093280302
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 339.8560421395242,
+      "phaseMismatchDeg": -0.4550339145510242,
+      "annualAmpK": 12.881917661759442,
+      "annualPhaseDeg": -5.091074004251543
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 343.44512717633813,
+      "phaseMismatchDeg": 0.009082481951765043,
+      "annualAmpK": 12.956805731048854,
+      "annualPhaseDeg": -4.452513466570587
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 341.9199977244373,
+      "phaseMismatchDeg": -0.34925946641175026,
+      "annualAmpK": 12.895066185910286,
+      "annualPhaseDeg": -4.962437801091414
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 342.9847275223601,
+      "phaseMismatchDeg": 0.007410256461773364,
+      "annualAmpK": 13.020070996964693,
+      "annualPhaseDeg": -4.040113356553123
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 343.00070109028144,
+      "phaseMismatchDeg": 2.824531529625258e-05,
+      "annualAmpK": 13.168203697669778,
+      "annualPhaseDeg": -3.3367713457441317
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 342.9740288898406,
+      "phaseMismatchDeg": 0.0009558378370911825,
+      "annualAmpK": 13.048000626384773,
+      "annualPhaseDeg": -3.8832777223843693
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1000000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 342.99998724048874,
+      "phaseMismatchDeg": -1.6299408960471096e-06,
+      "annualAmpK": 13.27562134445372,
+      "annualPhaseDeg": -2.98365927866414
+    },
+    {
+      "Iintrinsic": 343,
+      "Cv": 1550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 343.0000000015944,
+      "phaseMismatchDeg": 1.3271127603996002e-10,
+      "annualAmpK": 13.480578011017421,
+      "annualPhaseDeg": -2.583723158893257
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 118.63006349743789,
+      "phaseMismatchDeg": -7.112725800577686,
+      "annualAmpK": 13.87980280883784,
+      "annualPhaseDeg": -0.7652214864427433
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 139.19054096040392,
+      "phaseMismatchDeg": -11.335859703900468,
+      "annualAmpK": 13.88080882897209,
+      "annualPhaseDeg": -0.7816249339216056
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.01,
+      "IapparentAmplitude": 169.00938906546037,
+      "phaseMismatchDeg": -14.846563417051387,
+      "annualAmpK": 13.88202748442067,
+      "annualPhaseDeg": -0.8016074657287824
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 174.84425032555444,
+      "phaseMismatchDeg": -15.31823784326597,
+      "annualAmpK": 13.779730669312595,
+      "annualPhaseDeg": -0.9612015478824909
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 259.6621900634839,
+      "phaseMismatchDeg": -17.94206749158018,
+      "annualAmpK": 13.78356267983021,
+      "annualPhaseDeg": -1.0065670033638385
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.03,
+      "IapparentAmplitude": 358.3314125759158,
+      "phaseMismatchDeg": -15.319245161225382,
+      "annualAmpK": 13.788124949333858,
+      "annualPhaseDeg": -1.0614210056443278
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 278.82104586056425,
+      "phaseMismatchDeg": -17.79623561122515,
+      "annualAmpK": 13.568494519772583,
+      "annualPhaseDeg": -1.4717204883077029
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 417.8305770686191,
+      "phaseMismatchDeg": -11.249048233614705,
+      "annualAmpK": 13.579990574619005,
+      "annualPhaseDeg": -1.5401084522545316
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.06,
+      "IapparentAmplitude": 467.6332193168672,
+      "phaseMismatchDeg": -2.608741099039738,
+      "annualAmpK": 13.593353216186562,
+      "annualPhaseDeg": -1.6219011233735043
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 434.55163274371733,
+      "phaseMismatchDeg": 4.237015612318799,
+      "annualAmpK": 12.803274226991908,
+      "annualPhaseDeg": -6.1947282606926795
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 426.206943534162,
+      "phaseMismatchDeg": -0.13333918214442755,
+      "annualAmpK": 12.828304912461647,
+      "annualPhaseDeg": -5.794947865457811
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.12,
+      "IapparentAmplitude": 436.25631407658585,
+      "phaseMismatchDeg": -0.15599544426616135,
+      "annualAmpK": 12.864564168078727,
+      "annualPhaseDeg": -5.370992287850389
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 429.1207168008946,
+      "phaseMismatchDeg": -0.3226993717975247,
+      "annualAmpK": 12.83450767791449,
+      "annualPhaseDeg": -5.712778996807061
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 436.3749812610412,
+      "phaseMismatchDeg": 0.010044728195600768,
+      "annualAmpK": 12.897151600595187,
+      "annualPhaseDeg": -5.0715927296033145
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.24,
+      "IapparentAmplitude": 435.9911160724862,
+      "phaseMismatchDeg": -0.000692063250449108,
+      "annualAmpK": 12.981407573245273,
+      "annualPhaseDeg": -4.490978211491266
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 436.1473206840662,
+      "phaseMismatchDeg": 0.015804301742132067,
+      "annualAmpK": 12.912159010874486,
+      "annualPhaseDeg": -4.950957506891265
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1000000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 436.00050919215744,
+      "phaseMismatchDeg": 2.7740072786634232e-05,
+      "annualAmpK": 13.050200981999918,
+      "annualPhaseDeg": -4.144549133190492
+    },
+    {
+      "Iintrinsic": 436,
+      "Cv": 1550000.0,
+      "dM": 0.48,
+      "IapparentAmplitude": 436.0000001272342,
+      "phaseMismatchDeg": 4.038753604433225e-08,
+      "annualAmpK": 13.202483084080656,
+      "annualPhaseDeg": -3.631366905075432
+    }
+  ],
+  "radiance": [
+    {
+      "Ts": 145,
+      "emissivity": 0.87,
+      "brightnessK": 140.03861774210438,
+      "TbiasK": -4.961382257895622
+    },
+    {
+      "Ts": 145,
+      "emissivity": 0.9,
+      "brightnessK": 141.23054323166804,
+      "TbiasK": -3.7694567683319633
+    },
+    {
+      "Ts": 145,
+      "emissivity": 0.96,
+      "brightnessK": 143.52772811135318,
+      "TbiasK": -1.4722718886468158
+    },
+    {
+      "Ts": 145,
+      "emissivity": 1.0,
+      "brightnessK": 145.0,
+      "TbiasK": 0.0
+    },
+    {
+      "Ts": 180,
+      "emissivity": 0.87,
+      "brightnessK": 173.84104271433648,
+      "TbiasK": -6.158957285663519
+    },
+    {
+      "Ts": 180,
+      "emissivity": 0.9,
+      "brightnessK": 175.3206743565534,
+      "TbiasK": -4.679325643446589
+    },
+    {
+      "Ts": 180,
+      "emissivity": 0.96,
+      "brightnessK": 178.17235213823156,
+      "TbiasK": -1.8276478617684404
+    },
+    {
+      "Ts": 180,
+      "emissivity": 1.0,
+      "brightnessK": 180.0,
+      "TbiasK": 0.0
+    },
+    {
+      "Ts": 220,
+      "emissivity": 0.87,
+      "brightnessK": 212.4723855397446,
+      "TbiasK": -7.527614460255393
+    },
+    {
+      "Ts": 220,
+      "emissivity": 0.9,
+      "brightnessK": 214.2808242135653,
+      "TbiasK": -5.719175786434704
+    },
+    {
+      "Ts": 220,
+      "emissivity": 0.96,
+      "brightnessK": 217.76620816894967,
+      "TbiasK": -2.2337918310503255
+    },
+    {
+      "Ts": 220,
+      "emissivity": 1.0,
+      "brightnessK": 220.0,
+      "TbiasK": 0.0
+    },
+    {
+      "equalAreaExamples": [
+        {
+          "T1": 150,
+          "T2": 210,
+          "arithmeticK": 180.0,
+          "bolometricK": 187.10310155045028
+        },
+        {
+          "T1": 145,
+          "T2": 240,
+          "arithmeticK": 192.5,
+          "bolometricK": 208.22553844674445
+        },
+        {
+          "T1": 180,
+          "T2": 200,
+          "arithmeticK": 190.0,
+          "bolometricK": 190.78496031478193
+        }
+      ]
+    }
+  ],
+  "boundary": {
+    "boundaryReference": {
+      "sol": {
+        "refAmpK": 24.80134546765543,
+        "refLagDeg": 27.598322708787435,
+        "perturbedSlopePeakDifferenceK": 0.3897860548387336,
+        "deltaF1WTempAmpK": 0.31001681834569284
+      },
+      "halfSol": {
+        "refAmpK": 2.9554480117291786,
+        "refLagDeg": 31.184386514515495,
+        "perturbedSlopePeakDifferenceK": 0.03678120522066347,
+        "deltaF1WTempAmpK": 0.24628733431076488
+      },
+      "year": {
+        "refAmpK": 13.02284041048916,
+        "refLagDeg": 3.8492590747291513,
+        "perturbedSlopePeakDifferenceK": 0.43821983141434895,
+        "deltaF1WTempAmpK": 0.651142020524458
+      }
+    },
+    "otherDepthForTwoLayer": [
+      250.0,
+      1000000.0,
+      0.06,
+      800.0
+    ],
+    "correctionThatWouldMimicReference": {
+      "sol": {
+        "neededFComplex": [
+          -2.6688920526198103,
+          -1.8178662886955301
+        ],
+        "neededFAbsWm2": 3.2291829666516025,
+        "temperatureErrorKIfNoCorrection": 1.0353655218279765
+      },
+      "halfSol": {
+        "neededFComplex": [
+          -0.1287255829649041,
+          0.10033076091439597
+        ],
+        "neededFAbsWm2": 0.16320703813045592,
+        "temperatureErrorKIfNoCorrection": 0.040630236778030356
+      },
+      "year": {
+        "neededFComplex": [
+          0.21289193943530904,
+          0.4059567541353326
+        ],
+        "neededFAbsWm2": 0.45839269639101166,
+        "temperatureErrorKIfNoCorrection": 0.2952754777184726
+      }
+    },
+    "latentUpperEquivalentKgM2per1W100EarthDays": 14.64406779661017
+  }
+}

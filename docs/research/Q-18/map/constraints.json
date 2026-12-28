@@ -1,0 +1,170 @@
+{
+  "schema": "q18-primary-constraints-v1",
+  "role": "site analogs + comparative inverse solutions, not uniform spatial priors",
+  "literature": [
+    {
+      "doi": "10.1029/2021JE006861",
+      "name": "Grott et al. InSight HP3 thermal measurements",
+      "kWmK": 0.039,
+      "kUncertainty": 0.002,
+      "probedDepthM": [
+        0.03,
+        0.37
+      ],
+      "soilBulkDensityAnalogKgM3": 1211.0,
+      "specificHeatAssumedJkgK": 630.0,
+      "comment": "Density and cp used here from published InSight analyses; local and conditional; not new independent Cv measurements for south."
+    },
+    {
+      "doi": "10.1029/2009JE003420",
+      "name": "Zent et al. Phoenix TECP",
+      "kWmK": 0.085,
+      "CvJm3K": 1050000.0,
+      "comment": "Independent in-situ heating experiment in northern polar soil"
+    },
+    {
+      "doi": "10.1029/2011JE003805",
+      "name": "Piqueux and Christensen T-dependent substrate response",
+      "modelTempK": [
+        150,
+        315
+      ],
+      "basaltSpecificHeatRatioApprox": 1.75,
+      "co2GasConductivitySlipRegimeWmK": [
+        0.006,
+        0.019
+      ],
+      "cementedIIncreaseFraction": [
+        0.1,
+        0.2
+      ],
+      "looseIChangeMagnitudeApprox": 0.8,
+      "comment": "Ratios are theoretical/laboratory-informed across conditions; not actual sector temperatures or bounds at fixed grain size. Do not equate pure gas k to bulk k. No universal extrapolation to denser Mars."
+    },
+    {
+      "doi": "10.1029/2008JE003308",
+      "name": "Unconsolidated substrate",
+      "comment": "Gas conduction depends on pore pressure, grain size, porosity, temperature, composition; cannot solve all with I alone."
+    },
+    {
+      "doi": "10.1029/2008JE003309",
+      "name": "Cemented substrate",
+      "cementVolumeFractionPercent": [
+        0.01,
+        1.0
+      ],
+      "conductivityFactorApprox": [
+        3.0,
+        8.0
+      ],
+      "comment": "Different cementation geometry; sensitivity result, not a sector-specific measurement."
+    },
+    {
+      "doi": "10.1016/j.icarus.2007.05.013",
+      "name": "Putzig and Mellon ATI heterogeneity",
+      "comment": "Observed multiannual ATI variation can arise from upper dry layers, lower high-I layers, laterally mixed dust/sand/rock and slope aspects. Absolute ATI not unique true I."
+    },
+    {
+      "doi": "10.3847/PSJ/ae7b38",
+      "name": "Sizemore et al. 2026 three-map thermal detectability, Table 4",
+      "comment": "All southern 50\u201360\u00b0 spot comparisons below; no-data and inverse-model depth distinct from true local thickness. SWIM and BF use related TES data; not three statistically independent instruments."
+    }
+  ],
+  "analogCvRangeJm3K": [
+    762930.0,
+    1050000.0
+  ],
+  "nightSectorApparentIRange": [
+    178.80347737131473,
+    342.78350822026135
+  ],
+  "conditionalKRangeWmK": [
+    0.030448270019118342,
+    0.15401220755218695
+  ],
+  "homogeneousDiurnalSkinRangeM": [
+    0.028625801973515785,
+    0.07552769444280523
+  ],
+  "solPeriodS": 88775.244,
+  "homogeneousOneWayAttenuationRanges": {
+    "0.03": [
+      0.35063637084778027,
+      0.6721960143372383
+    ],
+    "0.06": [
+      0.1229458645613021,
+      0.4518474816908687
+    ],
+    "0.12": [
+      0.01511568561272604,
+      0.20416614671037994
+    ]
+  },
+  "iceScarpComparisons": [
+    {
+      "tableRow": 12,
+      "latGraphic": -57.31,
+      "lonEast": 47.2,
+      "depthCm": {
+        "SWIM23": 35.0,
+        "BF08": 51.0,
+        "PQ19": 55.0
+      },
+      "neutronWEHwtPercent": 40,
+      "neutronDepthCm": 20,
+      "localDepthUpperCm": 100,
+      "localDepthExactCm": null,
+      "crossMethodDepthRatio": 1.5714285714285714,
+      "crossMethodSpreadCm": 20.0
+    },
+    {
+      "tableRow": 13,
+      "latGraphic": -57.51,
+      "lonEast": 89.8,
+      "depthCm": {
+        "SWIM23": 8.8,
+        "BF08": 18.0,
+        "PQ19": 37.0
+      },
+      "neutronWEHwtPercent": 76,
+      "neutronDepthCm": 8.4,
+      "localDepthUpperCm": 100,
+      "localDepthExactCm": null,
+      "crossMethodDepthRatio": 4.204545454545454,
+      "crossMethodSpreadCm": 28.2
+    },
+    {
+      "tableRow": 14,
+      "latGraphic": -57.66,
+      "lonEast": 125.17,
+      "depthCm": {
+        "SWIM23": 19.0,
+        "BF08": 37.0,
+        "PQ19": 68.0
+      },
+      "neutronWEHwtPercent": 61,
+      "neutronDepthCm": 16,
+      "localDepthUpperCm": null,
+      "localDepthExactCm": 21,
+      "crossMethodDepthRatio": 3.5789473684210527,
+      "crossMethodSpreadCm": 49.0
+    }
+  ],
+  "identifiability": {
+    "dryVeneerDepthRangeM": null,
+    "reason": "No direct sector-specific depth measurement for high-I over low-I dry veneer. 3/6/12cm are sensitivity cases only. PQ19, SWIM, BF08 assume distinct ice-consistent deeper boundary. No interpretation as identical interface.",
+    "allowedDiagnoses": [
+      "homogeneous dry sector columns with apparent upper I; conditional not validated",
+      "high-over-low dry-layer family, thickness not observed",
+      "low-over-high dry/pore-ice/rock conditional interface with independent support and temperature response",
+      "lateral dry mixtures and unresolved slopes as explicit alternatives"
+    ],
+    "forbiddenInference": [
+      "new water mass",
+      "known all-surface ice depth",
+      "depth selection by seasonal dry-ice mass agreement",
+      "SWIM score as probability or composition purity"
+    ]
+  }
+}
