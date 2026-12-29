@@ -1,0 +1,4658 @@
+{
+  "base": "df74fe9340eb11ff10cd803f8b3b972c44eb26d5",
+  "history": "coupled-water-genesis-v1",
+  "horizon": 36525,
+  "caveat": "Independent fixed-snapshot experiments only (no summation over days); existing exposed water split, native pore retained stock stays unchanged as external background; area, depth, Δθ, k,Pc all assumed geometry/material; no field inference. Single-phase warm fluid.",
+  "scenarioInputs": {
+    "reference1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "reference1d": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 86400
+    },
+    "slow1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-15,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "slow1d": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-15,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 86400
+    },
+    "fast1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-11,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "weakSuction1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 100,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "strongSuction1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 5000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "noSuction1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 0,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "up1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": -1,
+      "seconds": 3600
+    },
+    "biggerReceiver1d": {
+      "areaM2": 1,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "seconds": 86400
+    },
+    "noContact1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "connected": false,
+      "seconds": 3600
+    },
+    "pureFluidCoefficient1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 3.71,
+      "directionDownCos": 1,
+      "pureFluidCoefficients": true,
+      "seconds": 3600
+    },
+    "earthG1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 9.81,
+      "directionDownCos": 1,
+      "seconds": 3600
+    },
+    "zeroG1h": {
+      "areaM2": 0.2,
+      "pondAreaM2": 1,
+      "depthM": 0.1,
+      "deltaTheta": 0.25,
+      "permeabilityM2": 1e-13,
+      "capillaryPa": 1000,
+      "gravityMS2": 0,
+      "directionDownCos": 1,
+      "seconds": 3600
+    }
+  },
+  "native": {
+    "valles": {
+      "phaseCounts": {
+        "no-liquid": 35274,
+        "no-exposed-donor": 371,
+        "outside-warm-fluid-interval": 202,
+        "conditional-warm-exposed": 679
+      },
+      "sourceWater": {
+        "n": 679,
+        "min": 6.923162309345538,
+        "max": 6.985672453823515,
+        "minAge": 244,
+        "maxAge": 824,
+        "mean": 6.958460461504095
+      },
+      "sourceTemp": {
+        "n": 679,
+        "min": 0.007085871860806522,
+        "max": 19.077065797495777,
+        "minAge": 829,
+        "maxAge": 287,
+        "mean": 10.304940274331157
+      },
+      "saltM": {
+        "n": 679,
+        "min": 0.2571340237434757,
+        "max": 0.25916269415900534,
+        "minAge": 824,
+        "maxAge": 244,
+        "mean": 0.25801443091650333
+      },
+      "outputs": {
+        "reference1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 2.1111298192854813,
+            "max": 2.7690488941305067,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 2.4503441943605466
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.03172609554310169,
+            "max": 0.041921044831425607,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.03695258598626129
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.3022339365310761,
+            "max": 0.3997778444582503,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.3521999128828243
+          },
+          "front": {
+            "n": 679,
+            "min": 0.04237954901063655,
+            "max": 0.05574627374612198,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.04926790318502521
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18899142227839164,
+            "max": 0.38010643349924944,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22727951386193276
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 107,
+            "mean": 2.2237162201623165e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "reference1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 4.96723584923582,
+            "max": 4.981482504109762,
+            "minAge": 287,
+            "maxAge": 829,
+            "mean": 4.973804881727439
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.07485259474544517,
+            "max": 0.07523716638432676,
+            "minAge": 772,
+            "maxAge": 245,
+            "mean": 0.07499672061305858
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.7130772214766433,
+            "max": 0.7175378619883827,
+            "minAge": 771,
+            "maxAge": 245,
+            "mean": 0.7147883281478337
+          },
+          "front": {
+            "n": 679,
+            "min": 0.10000000000000002,
+            "max": 0.10000000000000002,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0.10000000000000062
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18899142227839164,
+            "max": 0.38010643349924944,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22727951386193276
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "slow1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 0.20250843140143465,
+            "max": 0.26243740539006816,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.23352727904177376
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.003043300219737346,
+            "max": 0.003973079081456461,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.0035217014391987884
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.028991547485177384,
+            "max": 0.03788906019480083,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.03356576397282248
+          },
+          "front": {
+            "n": 679,
+            "min": 0.004065224182446965,
+            "max": 0.005283369128334074,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.004695409605073323
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18899142227839164,
+            "max": 0.38010643349924944,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22727951386193276
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 106,
+            "mean": 2.3545230566424527e-17
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "slow1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 1.0102418474331913,
+            "max": 1.316155569017155,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 1.1683057850138916
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.01518193200650861,
+            "max": 0.01992547575842777,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.01761865231912637
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.14462842010421695,
+            "max": 0.19001825409031634,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.16792558332084595
+          },
+          "front": {
+            "n": 679,
+            "min": 0.020279943703500596,
+            "max": 0.026496740017280192,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.02349053374998164
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18899142227839164,
+            "max": 0.38010643349924944,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22727951386193276
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 120,
+            "mean": 1.3342297320973898e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "fast1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 4.96723584923582,
+            "max": 4.981482504109762,
+            "minAge": 287,
+            "maxAge": 829,
+            "mean": 4.973804881727439
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.07485259474544517,
+            "max": 0.07523716638432676,
+            "minAge": 772,
+            "maxAge": 245,
+            "mean": 0.07499672061305858
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.7130772214766433,
+            "max": 0.7175378619883827,
+            "minAge": 771,
+            "maxAge": 245,
+            "mean": 0.7147883281478337
+          },
+          "front": {
+            "n": 679,
+            "min": 0.10000000000000002,
+            "max": 0.10000000000000002,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0.10000000000000062
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18899142227839164,
+            "max": 0.38010643349924944,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22727951386193276
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "weakSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 0.8045023567922851,
+            "max": 1.0789697390156756,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 0.9451270589745339
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.012090075372475721,
+            "max": 0.01633459923524184,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.014253224657550845
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.11517430715092396,
+            "max": 0.15577404853848187,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.13584957510262266
+          },
+          "front": {
+            "n": 679,
+            "min": 0.016149858122126583,
+            "max": 0.02172172687188657,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 0.019003310003013647
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.024069896651965423,
+            "max": 0.050209825988562266,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.029183574950656526
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 107,
+            "mean": 8.633251207688994e-17
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "strongSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 4.5555524106867535,
+            "max": 4.9767096193793385,
+            "minAge": 829,
+            "maxAge": 585,
+            "mean": 4.916333334315155
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.06846092064673302,
+            "max": 0.07523716638432676,
+            "minAge": 829,
+            "maxAge": 245,
+            "mean": 0.07413240304823099
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.6521827912134214,
+            "max": 0.7175378619883827,
+            "minAge": 829,
+            "maxAge": 245,
+            "mean": 0.7065536685918402
+          },
+          "front": {
+            "n": 679,
+            "min": 0.09144973222185139,
+            "max": 0.10000000000000002,
+            "minAge": 829,
+            "maxAge": 137,
+            "mean": 0.09884589114982496
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.8052069213410157,
+            "max": 1.4287406102397655,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.9388930303258055
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "noSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 0.4232510918977831,
+            "max": 0.5870528697943346,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 0.506526636292756
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.0063606247505972715,
+            "max": 0.008887268575900555,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.007638938047394394
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.06059354686612235,
+            "max": 0.08475297046345691,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.0728080262610002
+          },
+          "front": {
+            "n": 679,
+            "min": 0.008496488576414706,
+            "max": 0.011818498365545414,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 0.010184611408061038
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.005032313887929938,
+            "max": 0.010526868014282586,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.0060884735947607455
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 106,
+            "mean": 3.2701709120034067e-17
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "up1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 1.9126598664276433,
+            "max": 2.4367156762992774,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 2.1855305876192808
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.02874348564896747,
+            "max": 0.03688979509597771,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.03295852707572234
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.2738205464176896,
+            "max": 0.3517975953433548,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.31413130603434747
+          },
+          "front": {
+            "n": 679,
+            "min": 0.0383953946410468,
+            "max": 0.049055757654139255,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.04394314773451561
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18407654279867194,
+            "max": 0.3614399420234175,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.2200568507302399
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 110,
+            "mean": 1.9228604962580032e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "biggerReceiver1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 6.923162309345538,
+            "max": 6.985672453823515,
+            "minAge": 244,
+            "maxAge": 824,
+            "mean": 6.958460461504095
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.10485453215334772,
+            "max": 0.10497308765243128,
+            "minAge": 244,
+            "maxAge": 824,
+            "mean": 0.10492163665723947
+          },
+          "fraction": {
+            "n": 679,
+            "min": 1,
+            "max": 1,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 1
+          },
+          "front": {
+            "n": 679,
+            "min": 0.027873093615684092,
+            "max": 0.028047453203713223,
+            "minAge": 245,
+            "maxAge": 771,
+            "mean": 0.02798039973790268
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.9424431135093277,
+            "max": 1.8908033582313601,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 1.1326820656732781
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "noContact1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "salt": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "front": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 0,
+            "minAge": 100,
+            "maxAge": 100,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "pureFluidCoefficient1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 2.095809113696262,
+            "max": 2.7670873989496445,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 2.441521464502035
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.03149585571375959,
+            "max": 0.04189134946288667,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.03681966388853065
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.3000405909971522,
+            "max": 0.3994946561342801,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.350933192704442
+          },
+          "front": {
+            "n": 679,
+            "min": 0.042551664826137495,
+            "max": 0.05630703038195984,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.04963271406936456
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.18683430948029478,
+            "max": 0.3757120129084157,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.22475660309523657
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 110,
+            "mean": 1.818215027073894e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "earthG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 2.31452434272483,
+            "max": 3.0961727446687695,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 2.715215579929114
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.034782711969354625,
+            "max": 0.046873382824348275,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.040947431805632026
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.33135233887960724,
+            "max": 0.4470055558810143,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.3902759042042687
+          },
+          "front": {
+            "n": 679,
+            "min": 0.046462560910639134,
+            "max": 0.06233188594263005,
+            "minAge": 829,
+            "maxAge": 286,
+            "mean": 0.05459377593834217
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.20080310860711845,
+            "max": 0.4111427307951835,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.24252590153131606
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 106,
+            "mean": 1.5827627214096488e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        },
+        "zeroG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 679,
+          "water": {
+            "n": 679,
+            "min": 1.9896340767849863,
+            "max": 2.5751606507133262,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 2.2928119182190727
+          },
+          "salt": {
+            "n": 679,
+            "min": 0.029900255417383892,
+            "max": 0.03898574175252125,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.0345766610272758
+          },
+          "fraction": {
+            "n": 679,
+            "min": 0.284840341787519,
+            "max": 0.3717854806601903,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.3295543220137005
+          },
+          "front": {
+            "n": 679,
+            "min": 0.039940601520602005,
+            "max": 0.05184293093531083,
+            "minAge": 829,
+            "maxAge": 287,
+            "mean": 0.046100345150994065
+          },
+          "sealedMax": {
+            "n": 679,
+            "min": 0.1820173617824479,
+            "max": 0.36222310643673133,
+            "minAge": 829,
+            "maxAge": 100,
+            "mean": 0.21833742676110407
+          },
+          "waterClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.7763568394002505e-15,
+            "minAge": 100,
+            "maxAge": 116,
+            "mean": 2.341442372994439e-16
+          },
+          "saltClosure": {
+            "n": 679,
+            "min": 0,
+            "max": 1.3877787807814457e-17,
+            "minAge": 102,
+            "maxAge": 100,
+            "mean": 7.848410188808176e-18
+          }
+        }
+      }
+    },
+    "hellas": {
+      "phaseCounts": {
+        "no-liquid": 35164,
+        "no-exposed-donor": 384,
+        "outside-warm-fluid-interval": 206,
+        "conditional-warm-exposed": 772
+      },
+      "sourceWater": {
+        "n": 772,
+        "min": 21.69439667904835,
+        "max": 21.784049720043093,
+        "minAge": 252,
+        "maxAge": 863,
+        "mean": 21.74485816258921
+      },
+      "sourceTemp": {
+        "n": 772,
+        "min": 0.10687155904524223,
+        "max": 22.43183787354805,
+        "minAge": 849,
+        "maxAge": 294,
+        "mean": 12.794382390673974
+      },
+      "saltM": {
+        "n": 772,
+        "min": 0.17122947244668957,
+        "max": 0.17187193448994478,
+        "minAge": 863,
+        "maxAge": 252,
+        "mean": 0.1715099344721444
+      },
+      "outputs": {
+        "reference1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 2.173452070955317,
+            "max": 2.993111765593126,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 2.616429995568113
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.02175066662805682,
+            "max": 0.030057124372653433,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.02622695643280684
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.09978118057507267,
+            "max": 0.1379353193050947,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.12033623714021512
+          },
+          "front": {
+            "n": 772,
+            "min": 0.0435770174973518,
+            "max": 0.060195503820396866,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.052554154901455624
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16971316754344476,
+            "max": 0.3402156617570186,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.2024335142290868
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 125,
+            "mean": 2.5310783981091653e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "reference1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 4.972317823808844,
+            "max": 4.9876108916526904,
+            "minAge": 294,
+            "maxAge": 849,
+            "mean": 4.978925375228261
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.0498747626566277,
+            "max": 0.0499515230863811,
+            "minAge": 602,
+            "maxAge": 211,
+            "mean": 0.04990392731043048
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.228822332046436,
+            "max": 0.22923364558877524,
+            "minAge": 601,
+            "maxAge": 210,
+            "mean": 0.22897034781066541
+          },
+          "front": {
+            "n": 772,
+            "min": 0.10000000000000002,
+            "max": 0.10000000000000002,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0.09999999999999985
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16971316754344476,
+            "max": 0.3402156617570186,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.2024335142290868
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 150,
+            "mean": 4.371862687643103e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "slow1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 0.20871606600564233,
+            "max": 0.2833830334238954,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.24924012035027646
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.002088711148625812,
+            "max": 0.0028457604485858335,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.0024983597849409294
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.009581962146454867,
+            "max": 0.01305949535540495,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.0114631331296751
+          },
+          "front": {
+            "n": 772,
+            "min": 0.004184690236260238,
+            "max": 0.005699213997684913,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.005006271877159328
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16971316754344476,
+            "max": 0.3402156617570186,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.2024335142290868
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 258,
+            "mean": 1.8407842895339384e-17
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "slow1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 1.0407075040331384,
+            "max": 1.4218405555368434,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 1.247169216583588
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.010414806141822327,
+            "max": 0.014278263480543549,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.012501530335087739
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.0477779219396914,
+            "max": 0.06552445962205607,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.05736032618569902
+          },
+          "front": {
+            "n": 772,
+            "min": 0.02086585194075335,
+            "max": 0.028595126174933445,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.025050852097842292
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16971316754344476,
+            "max": 0.3402156617570186,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.2024335142290868
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 119,
+            "mean": 1.4726274316271507e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "fast1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 4.972317823808844,
+            "max": 4.9876108916526904,
+            "minAge": 294,
+            "maxAge": 849,
+            "mean": 4.978925375228261
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.0498747626566277,
+            "max": 0.0499515230863811,
+            "minAge": 602,
+            "maxAge": 211,
+            "mean": 0.04990392731043048
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.228822332046436,
+            "max": 0.22923364558877524,
+            "minAge": 601,
+            "maxAge": 210,
+            "mean": 0.22897034781066541
+          },
+          "front": {
+            "n": 772,
+            "min": 0.10000000000000002,
+            "max": 0.10000000000000002,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0.09999999999999985
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16971316754344476,
+            "max": 0.3402156617570186,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.2024335142290868
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 150,
+            "mean": 4.371862687643103e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "weakSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 0.9486132269005225,
+            "max": 1.333552194360691,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 1.1555362488347332
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.009493179229947083,
+            "max": 0.013391663025781212,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.011583101677801286
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.043549958590832605,
+            "max": 0.061455756465111686,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.05314637602028586
+          },
+          "front": {
+            "n": 772,
+            "min": 0.01901939119765999,
+            "max": 0.026819528469706252,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.023210453366285053
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.029337417961492435,
+            "max": 0.060630741113459626,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.03522056662436423
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 128,
+            "mean": 1.1504901809587113e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "strongSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 4.59862267341307,
+            "max": 4.983656947862168,
+            "minAge": 849,
+            "maxAge": 713,
+            "mean": 4.944219414686211
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.04602038851202596,
+            "max": 0.0499515230863811,
+            "minAge": 849,
+            "maxAge": 211,
+            "mean": 0.04955657037418209
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.21111852683770838,
+            "max": 0.22923364558877524,
+            "minAge": 849,
+            "maxAge": 210,
+            "mean": 0.2273768295925951
+          },
+          "front": {
+            "n": 772,
+            "min": 0.09220091088319192,
+            "max": 0.10000000000000002,
+            "minAge": 849,
+            "maxAge": 111,
+            "mean": 0.09930395535468228
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.7074600829424859,
+            "max": 1.27217937151475,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.8224570028935778
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 107,
+            "mean": 4.417882294881452e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "noSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 0.6691344445944688,
+            "max": 0.9553827594075871,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.8224586199258881
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.006696315243485975,
+            "max": 0.009594048158543186,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.00824436549755042
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.030719345384844367,
+            "max": 0.044028100618338846,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.037827375899124306
+          },
+          "front": {
+            "n": 772,
+            "min": 0.01341593117687545,
+            "max": 0.01921403243439002,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.01652021490431106
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.013227692227617277,
+            "max": 0.027425429540019062,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.015877479754824352
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 115,
+            "mean": 5.522352868601815e-17
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "up1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 1.9743404466064138,
+            "max": 2.6273531569713615,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 2.3310573199938567
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.0197580712444925,
+            "max": 0.026384140250881254,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.023366168351741105
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.0906401494894314,
+            "max": 0.12107960711660157,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.10721007655767345
+          },
+          "front": {
+            "n": 772,
+            "min": 0.03958489323837767,
+            "max": 0.05283960619715141,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.046821719734051914
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.1659418100743365,
+            "max": 0.3258761619529655,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.19696997007120254
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 119,
+            "mean": 1.8407842895339382e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "biggerReceiver1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 21.69439667904835,
+            "max": 21.784049720043093,
+            "minAge": 252,
+            "maxAge": 863,
+            "mean": 21.74485816258921
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.21790276912649678,
+            "max": 0.21798536918647402,
+            "minAge": 252,
+            "maxAge": 863,
+            "mean": 0.2179493107447851
+          },
+          "fraction": {
+            "n": 772,
+            "min": 1,
+            "max": 1,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 1
+          },
+          "front": {
+            "n": 772,
+            "min": 0.0872472273807407,
+            "max": 0.08740405633109843,
+            "minAge": 210,
+            "maxAge": 601,
+            "mean": 0.08734757712825626
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.8466430392867333,
+            "max": 1.6936467470141454,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 1.009368722692528
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "noContact1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "salt": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "front": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 0,
+            "minAge": 103,
+            "maxAge": 103,
+            "mean": 0
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "pureFluidCoefficient1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 2.1628217807855283,
+            "max": 2.9944247627932477,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 2.6118772619676167
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.021644284757146293,
+            "max": 0.03007030962039415,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.02618135917677138
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.0992931537548949,
+            "max": 0.1379958278000087,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.12012704298047733
+          },
+          "front": {
+            "n": 772,
+            "min": 0.04369552400038673,
+            "max": 0.0606499431079,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.05284702964099042
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.16841182212614128,
+            "max": 0.3375806459001316,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.20094120907989693
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 7.105427357601002e-15,
+            "minAge": 103,
+            "maxAge": 147,
+            "mean": 2.3009803619174227e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "earthG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 2.4600480809552607,
+            "max": 3.4624562853504344,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 2.9986018485000145
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.024618755763190166,
+            "max": 0.03477032845882734,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.030058012302097373
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.11293853914214255,
+            "max": 0.1595647108102902,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.13791422433100173
+          },
+          "front": {
+            "n": 772,
+            "min": 0.04932317565254377,
+            "max": 0.06963465345620565,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.060230848222549045
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.1933575674238054,
+            "max": 0.3923005449727921,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.23126392021303674
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 115,
+            "mean": 2.208941147440726e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        },
+        "zeroG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 772,
+          "water": {
+            "n": 772,
+            "min": 1.997748762581177,
+            "max": 2.708430512721735,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 2.3836028219526906
+          },
+          "salt": {
+            "n": 772,
+            "min": 0.019992328297544285,
+            "max": 0.027198327075980293,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.023893003169190786
+          },
+          "fraction": {
+            "n": 772,
+            "min": 0.09171480369250733,
+            "max": 0.12481599647646378,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.10962739092063419
+          },
+          "front": {
+            "n": 772,
+            "min": 0.04005422247201816,
+            "max": 0.0544701808833099,
+            "minAge": 849,
+            "maxAge": 294,
+            "mean": 0.04787736259496601
+          },
+          "sealedMax": {
+            "n": 772,
+            "min": 0.1556265192891894,
+            "max": 0.3096891697492357,
+            "minAge": 887,
+            "maxAge": 103,
+            "mean": 0.18532844258724948
+          },
+          "waterClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 3.552713678800501e-15,
+            "minAge": 103,
+            "maxAge": 111,
+            "mean": 2.5770980053475134e-16
+          },
+          "saltClosure": {
+            "n": 772,
+            "min": 0,
+            "max": 2.7755575615628914e-17,
+            "minAge": 103,
+            "maxAge": 104,
+            "mean": 1.474065544353349e-17
+          }
+        }
+      }
+    },
+    "olympus": {
+      "phaseCounts": {
+        "no-liquid": 36101,
+        "no-exposed-donor": 425
+      },
+      "sourceWater": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "minAge": null,
+        "maxAge": null,
+        "mean": null
+      },
+      "sourceTemp": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "minAge": null,
+        "maxAge": null,
+        "mean": null
+      },
+      "saltM": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "minAge": null,
+        "maxAge": null,
+        "mean": null
+      },
+      "outputs": {
+        "reference1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "reference1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "slow1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "slow1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "fast1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "weakSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "strongSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "noSuction1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "up1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "biggerReceiver1d": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "noContact1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "pureFluidCoefficient1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "earthG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        },
+        "zeroG1h": {
+          "unsupportedCount": 0,
+          "admissibleCount": 0,
+          "water": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "salt": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "fraction": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "front": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "sealedMax": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "waterClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          },
+          "saltClosure": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "minAge": null,
+            "maxAge": null,
+            "mean": null
+          }
+        }
+      }
+    }
+  },
+  "exampleAge": 103,
+  "example": [
+    {
+      "row": {
+        "age": 103,
+        "site": "valles",
+        "groundC": 2.4158330176165053,
+        "saltMolal": 0.25772878539182864,
+        "waterKg": 7.9672438886765455,
+        "exposedWaterKg": 6.9672438886765455,
+        "dissolvedSaltKg": 0.12,
+        "drySaltKg": 0,
+        "iceKg": 0,
+        "vaporKg": 0.032756111323455434,
+        "ambientPa": 12981.396463821824,
+        "waterVaporPartialPa": 641.0762765532584,
+        "canRetain": true
+      },
+      "classification": "conditional-warm-exposed",
+      "outcomes": {
+        "reference1h": {
+          "transferWaterKg": 2.1842640837575984,
+          "transferSaltKg": 0.03289866529923081,
+          "frontM": 0.04386372372042511,
+          "donorRemainingKg": 4.782979804918947,
+          "saltRemainingKg": 0.0720396644824707,
+          "donorFraction": 0.31350475434160635,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1182.525598211496,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": -1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.37361389969882364,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.7656012324387887,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.36696844849,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "reference1d": {
+          "transferWaterKg": 4.979659496488434,
+          "transferSaltKg": 0.07500198913552698,
+          "frontM": 0.10000000000000002,
+          "donorRemainingKg": 1.9875843921881113,
+          "saltRemainingKg": 0.029936340646174536,
+          "donorFraction": 0.7147244414081132,
+          "frontLimitM": 0.1,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1382.540884152113,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.37361389969882364,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.7656012324387887,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.36696844849,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "slow1h": {
+          "transferWaterKg": 0.20923864372018044,
+          "transferSaltKg": 0.0031514834486374055,
+          "frontM": 0.004201866490424331,
+          "donorRemainingKg": 6.758005244956365,
+          "saltRemainingKg": 0.10178684633306412,
+          "donorFraction": 0.030031766802399985,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1041.20917609461,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.37361389969882364,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.7656012324387887,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.36696844849,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "slow1d": {
+          "transferWaterKg": 1.044440167531698,
+          "transferSaltKg": 0.015731013366106838,
+          "frontM": 0.02097412821636135,
+          "donorRemainingKg": 5.922803721144847,
+          "saltRemainingKg": 0.08920731641559468,
+          "donorFraction": 0.1499072207346101,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1100.9692625719663,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.37361389969882364,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.7656012324387887,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.36696844849,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "fast1h": {
+          "transferWaterKg": 4.979659496488434,
+          "transferSaltKg": 0.07500198913552698,
+          "frontM": 0.10000000000000002,
+          "donorRemainingKg": 1.9875843921881113,
+          "saltRemainingKg": 0.029936340646174536,
+          "donorFraction": 0.7147244414081132,
+          "frontLimitM": 0.1,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1382.540884152113,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.37361389969882364,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.7656012324387887,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.36696844849,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "weakSuction1h": {
+          "transferWaterKg": 0.8343811688318818,
+          "transferSaltKg": 0.012567174001304218,
+          "frontM": 0.016755787607973444,
+          "donorRemainingKg": 6.132862719844663,
+          "saltRemainingKg": 0.0923711557803973,
+          "donorFraction": 0.11975770938461805,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 12881.396463821824
+          },
+          "pressureBeforePa": 126.2377960304801,
+          "pressureAfterPa": 185.93918471679137,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.0492848497572028,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.10137187165525964,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 13111.160674495412,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "strongSuction1h": {
+          "transferWaterKg": 4.70961165404418,
+          "transferSaltKg": 0.07093461758946862,
+          "frontM": 0.09457698176683192,
+          "donorRemainingKg": 2.257632234632365,
+          "saltRemainingKg": 0.0340037121922329,
+          "donorFraction": 0.6759648046336424,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 7981.396463821824
+          },
+          "pressureBeforePa": 5026.23779603048,
+          "pressureAfterPa": 5363.218502717936,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 1.4099061166645057,
+          "sealedTwiceGasStaticMaximumWaterKg": 2.8605004967384766,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 18108.515435298814,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "noSuction1h": {
+          "transferWaterKg": 0.44048590612553434,
+          "transferSaltKg": 0.006634453453871174,
+          "frontM": 0.008845703334458051,
+          "donorRemainingKg": 6.526757982551011,
+          "saltRemainingKg": 0.09830387632783034,
+          "donorFraction": 0.06322240374582414,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 12981.396463821824
+          },
+          "pressureBeforePa": 26.237796030480098,
+          "pressureAfterPa": 57.755310177232396,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.010326791539639701,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.021250725601736704,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 13008.37315931291,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "up1h": {
+          "transferWaterKg": 1.9724400841378729,
+          "transferSaltKg": 0.02970824207263752,
+          "frontM": 0.03960993890302745,
+          "donorRemainingKg": 4.994803804538673,
+          "saltRemainingKg": 0.075230087709064,
+          "donorFraction": 0.2831019145667578,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 870.2504199354191,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.3555415755199883,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.693374513214164,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 13979.516803761207,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "biggerReceiver1d": {
+          "transferWaterKg": 6.9672438886765455,
+          "transferSaltKg": 0.10493832978170152,
+          "frontM": 0.027982812453701787,
+          "donorRemainingKg": 0,
+          "saltRemainingKg": 0,
+          "donorFraction": 1,
+          "frontLimitM": 0.027982812453701787,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1104.9511841219203,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 1.8586557480527621,
+          "sealedTwiceGasStaticMaximumWaterKg": 3.78882683837612,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14028.632676667114,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "noContact1h": {
+          "transferWaterKg": 0,
+          "transferSaltKg": 0,
+          "frontM": 0,
+          "donorRemainingKg": 6.9672438886765455,
+          "saltRemainingKg": 0.10493832978170152,
+          "donorFraction": 0,
+          "frontLimitM": 0,
+          "reason": "disconnected-receiver",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1026.23779603048,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0,
+          "sealedTwiceGasStaticMaximumWaterKg": 0,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 12981.396463821824,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "pureFluidCoefficient1h": {
+          "transferWaterKg": 2.1701808499111133,
+          "transferSaltKg": 0.03268654827542787,
+          "frontM": 0.044074986189857904,
+          "donorRemainingKg": 4.797063038765432,
+          "saltRemainingKg": 0.07225178150627365,
+          "donorFraction": 0.31148340500010074,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1026.23779603048,
+          "pressureAfterPa": 1181.5179189286494,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.36932614960718885,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.756602648144458,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14034.06017265255,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "earthG1h": {
+          "transferWaterKg": 2.4000157484313944,
+          "transferSaltKg": 0.03614824572159644,
+          "frontM": 0.048196382706967064,
+          "donorRemainingKg": 4.567228140245151,
+          "saltRemainingKg": 0.06879008406010509,
+          "donorFraction": 0.34447132708128675,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1069.3781075630754,
+          "pressureAfterPa": 1523.4547144332514,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.40387707131415757,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.8637749595961212,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 14127.187040867593,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        },
+        "zeroG1h": {
+          "transferWaterKg": 2.0555057848216864,
+          "transferSaltKg": 0.03095935026278901,
+          "frontM": 0.04127803891553613,
+          "donorRemainingKg": 4.911738103854859,
+          "saltRemainingKg": 0.07397897951891251,
+          "donorFraction": 0.2950242330632892,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 12981.396463821824,
+            "frontLiquidPa": 11981.396463821824
+          },
+          "pressureBeforePa": 1000,
+          "pressureAfterPa": 1000,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 1.3877787807814457e-17,
+          "sealedStaticMaximumWaterKg": 0.356163242303712,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.712326484607424,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 13981.396463821822,
+          "waterMassBefore": 6.9672438886765455,
+          "saltBefore": 0.10493832978170152,
+          "fluid": {
+            "densityKgM3": 1010.9322971247921,
+            "viscosityPaS": 0.0016902633527469363,
+            "molarityMolL": 0.25668013821181723,
+            "relativeViscosity": 1.0102433125157637,
+            "pureViscosityPaS": 0.0016731250103875956,
+            "pureDensityKgM3": 999.5998132353097
+          }
+        }
+      }
+    },
+    {
+      "row": {
+        "age": 103,
+        "site": "hellas",
+        "groundC": 0.3525782373575537,
+        "saltMolal": 0.17134846566921577,
+        "waterKg": 23.967393957446856,
+        "exposedWaterKg": 21.767393957446856,
+        "dissolvedSaltKg": 0.24,
+        "drySaltKg": 0,
+        "iceKg": 0,
+        "vaporKg": 0.03260604255314954,
+        "ambientPa": 15104.649434912513,
+        "waterVaporPartialPa": 584.0229516424026,
+        "canRetain": true
+      },
+      "classification": "conditional-warm-exposed",
+      "outcomes": {
+        "reference1h": {
+          "transferWaterKg": 2.1810108113144255,
+          "transferSaltKg": 0.021839779312044245,
+          "frontM": 0.04373010549819019,
+          "donorRemainingKg": 19.58638314613243,
+          "saltRemainingKg": 0.19613029115379602,
+          "donorFraction": 0.10019622999326838,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1236.844638676816,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3402156617570186,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6948868237066914,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.437081729733,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "reference1d": {
+          "transferWaterKg": 4.987435512600555,
+          "transferSaltKg": 0.04994220586307093,
+          "frontM": 0.10000000000000002,
+          "donorRemainingKg": 16.7799584448463,
+          "saltRemainingKg": 0.16802786460276933,
+          "donorFraction": 0.2291241442292315,
+          "frontLimitM": 0.1,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1436.650455918057,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3402156617570186,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6948868237066914,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.437081729733,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "slow1h": {
+          "transferWaterKg": 0.20941358932900186,
+          "transferSaltKg": 0.0020969848256424434,
+          "frontM": 0.004198822998310993,
+          "donorRemainingKg": 21.557980368117853,
+          "saltRemainingKg": 0.21587308564019783,
+          "donorFraction": 0.00962051726258022,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1096.4750809157172,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3402156617570186,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6948868237066914,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.437081729733,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "slow1d": {
+          "transferWaterKg": 1.0442474718761297,
+          "transferSaltKg": 0.010456681009843446,
+          "frontM": 0.0209375633877948,
+          "donorRemainingKg": 20.723146485570727,
+          "saltRemainingKg": 0.20751338945599682,
+          "donorFraction": 0.04797301293473772,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1155.9117962804885,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3402156617570186,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6948868237066914,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.437081729733,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "fast1h": {
+          "transferWaterKg": 4.987435512600555,
+          "transferSaltKg": 0.04994220586307093,
+          "frontM": 0.10000000000000002,
+          "donorRemainingKg": 16.7799584448463,
+          "saltRemainingKg": 0.16802786460276933,
+          "donorFraction": 0.2291241442292315,
+          "frontLimitM": 0.1,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1436.650455918057,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3402156617570186,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6948868237066914,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.437081729733,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "weakSuction1h": {
+          "transferWaterKg": 0.951999936401597,
+          "transferSaltKg": 0.009532950688841694,
+          "frontM": 0.01908796482674127,
+          "donorRemainingKg": 20.815394021045257,
+          "saltRemainingKg": 0.20843711977699858,
+          "donorFraction": 0.043735136060047634,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 15004.649434912513
+          },
+          "pressureBeforePa": 181.5657005435561,
+          "pressureAfterPa": 249.3441537545611,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.060630741113459626,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.12417610872746045,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 15290.5317931496,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "strongSuction1h": {
+          "transferWaterKg": 4.6143353165070184,
+          "transferSaltKg": 0.04620612812256103,
+          "frontM": 0.09251919758860212,
+          "donorRemainingKg": 17.15305864093984,
+          "saltRemainingKg": 0.17176394234327924,
+          "donorFraction": 0.21198381972263636,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 10104.649434912513
+          },
+          "pressureBeforePa": 5081.565700543556,
+          "pressureAfterPa": 5410.087266975495,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 1.27217937151475,
+          "sealedTwiceGasStaticMaximumWaterKg": 2.578279350252809,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 20276.78903857432,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "noSuction1h": {
+          "transferWaterKg": 0.6715289808312659,
+          "transferSaltKg": 0.006724425512663132,
+          "frontM": 0.01346441430941162,
+          "donorRemainingKg": 21.09586497661559,
+          "saltRemainingKg": 0.21124564495317713,
+          "donorFraction": 0.03085022406191756,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 15104.649434912513
+          },
+          "pressureBeforePa": 81.5657005435561,
+          "pressureAfterPa": 129.37578315673966,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.027425429540019062,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.05618817395767499,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 15188.167712469778,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "up1h": {
+          "transferWaterKg": 1.9805620084582678,
+          "transferSaltKg": 0.01983256431107705,
+          "frontM": 0.039711029916165486,
+          "donorRemainingKg": 19.78683194898859,
+          "saltRemainingKg": 0.19813750615476322,
+          "donorFraction": 0.09098755746002826,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 925.7149593790966,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3258761619529655,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6375804476906406,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16160.571888159948,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "biggerReceiver1d": {
+          "transferWaterKg": 21.767393957446856,
+          "transferSaltKg": 0.21797007046584027,
+          "frontM": 0.08728892394679556,
+          "donorRemainingKg": 0,
+          "saltRemainingKg": 0,
+          "donorFraction": 1,
+          "frontLimitM": 0.08728892394679556,
+          "reason": "finite-capacity-or-donor",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1326.2628021742246,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 1.6936467470141454,
+          "sealedTwiceGasStaticMaximumWaterKg": 3.443658921655715,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16205.254183078892,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "noContact1h": {
+          "transferWaterKg": 0,
+          "transferSaltKg": 0,
+          "frontM": 0,
+          "donorRemainingKg": 21.767393957446856,
+          "saltRemainingKg": 0.21797007046584027,
+          "donorFraction": 0,
+          "frontLimitM": 0,
+          "reason": "disconnected-receiver",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.5657005435562,
+          "pressureAfterPa": 1081.5657005435562,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0,
+          "sealedTwiceGasStaticMaximumWaterKg": 0,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 15104.649434912513,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "pureFluidCoefficient1h": {
+          "transferWaterKg": 2.170463901781745,
+          "transferSaltKg": 0.02173416673304056,
+          "frontM": 0.04385139121456286,
+          "donorRemainingKg": 19.596930055665112,
+          "saltRemainingKg": 0.1962359037327997,
+          "donorFraction": 0.09971170210015914,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1081.565700543556,
+          "pressureAfterPa": 1236.0937423931632,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3375806459001316,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6893919307682369,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16210.249479512402,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "earthG1h": {
+          "transferWaterKg": 2.469051272119171,
+          "transferSaltKg": 0.024724102518642176,
+          "frontM": 0.0495054275064051,
+          "donorRemainingKg": 19.298342685327686,
+          "saltRemainingKg": 0.1932459679471981,
+          "donorFraction": 0.11342888712107324,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1215.6764211138236,
+          "pressureAfterPa": 1680.4912131925655,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3923005449727921,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.8306273846050037,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16394.178958350694,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        },
+        "zeroG1h": {
+          "transferWaterKg": 2.0044452287784056,
+          "transferSaltKg": 0.020071721429577707,
+          "frontM": 0.04018989766813537,
+          "donorRemainingKg": 19.76294872866845,
+          "saltRemainingKg": 0.19789834903626258,
+          "donorFraction": 0.09208475909871901,
+          "frontLimitM": 0.1,
+          "reason": "elapsed",
+          "gate": {
+            "supported": true,
+            "reason": null,
+            "tension": false,
+            "sourceSurfacePa": 15104.649434912513,
+            "frontLiquidPa": 14104.649434912513
+          },
+          "pressureBeforePa": 1000,
+          "pressureAfterPa": 1000,
+          "totalWaterResidualKg": 0,
+          "totalSaltResidualKg": 0,
+          "sealedStaticMaximumWaterKg": 0.3096891697492357,
+          "sealedTwiceGasStaticMaximumWaterKg": 0.6193783394984714,
+          "sealedNoDynamics": true,
+          "sealedGasPressureAtLimitPa": 16104.649434912513,
+          "waterMassBefore": 21.767393957446856,
+          "saltBefore": 0.21797007046584027,
+          "fluid": {
+            "densityKgM3": 1007.475543692725,
+            "viscosityPaS": 0.001783030150316991,
+            "molarityMolL": 0.17091780422232394,
+            "relativeViscosity": 1.0059709379548754,
+            "pureViscosityPaS": 0.0017724469793748375,
+            "pureDensityKgM3": 999.830567649934
+          }
+        }
+      }
+    },
+    {
+      "row": {
+        "age": 103,
+        "site": "olympus",
+        "groundC": -25.744030747317417,
+        "saltMolal": null,
+        "waterKg": 0,
+        "exposedWaterKg": 0,
+        "dissolvedSaltKg": 0,
+        "drySaltKg": 0.025,
+        "iceKg": 1.9898228166866916,
+        "vaporKg": 0.010177183313307418,
+        "ambientPa": 2277.430236065992,
+        "waterVaporPartialPa": 57.016148121487376,
+        "canRetain": false
+      },
+      "classification": "no-liquid",
+      "outcomes": {
+        "reference1h": null,
+        "reference1d": null,
+        "slow1h": null,
+        "slow1d": null,
+        "fast1h": null,
+        "weakSuction1h": null,
+        "strongSuction1h": null,
+        "noSuction1h": null,
+        "up1h": null,
+        "biggerReceiver1d": null,
+        "noContact1h": null,
+        "pureFluidCoefficient1h": null,
+        "earthG1h": null,
+        "zeroG1h": null
+      }
+    }
+  ],
+  "laboratory": {
+    "source": "https://doi.org/10.1155/2018/8946948",
+    "sourcePDFSHA256": "2079c098e5620850b5768a97a252096a69f4f68320349749dad9589b8f823358",
+    "semantics": "Fig3 plotted marker approximation, h10 only calibration, h20/40 untouched; all capped prediction score and common causal pre-breakthrough score; conditioning variant uses independently tabulated validation K but still training Δθ. Same-input no-capillary-suction baseline retains observed pond head and gravity.",
+    "fit": [
+      {
+        "soil": "B35",
+        "thetaTrain": 0.44,
+        "KTrainMS": 0.001968,
+        "trainPts": 81,
+        "psiM": 0.007806312415186782,
+        "pcPa": 76.57992479298234,
+        "trainScore": {
+          "n": 81,
+          "rmseCm": 0.2842181124899984,
+          "maeCm": 0.22080362690611624,
+          "biasCm": 0.08637327489376366,
+          "maxAbsCm": 0.6891207743123777
+        },
+        "trainNoSuctionScore": {
+          "n": 81,
+          "rmseCm": 0.4103355461747171,
+          "maeCm": 0.3739243586709065,
+          "biasCm": -0.19358263771693368,
+          "maxAbsCm": 0.5992285614719748
+        }
+      },
+      {
+        "soil": "B60",
+        "thetaTrain": 0.41,
+        "KTrainMS": 0.000653,
+        "trainPts": 109,
+        "psiM": 0.050899826403897036,
+        "pcPa": 499.32729702222997,
+        "trainScore": {
+          "n": 109,
+          "rmseCm": 0.09575963983006923,
+          "maeCm": 0.07240171946489178,
+          "biasCm": 0.018200511475044256,
+          "maxAbsCm": 0.3483700786673375
+        },
+        "trainNoSuctionScore": {
+          "n": 109,
+          "rmseCm": 1.634248333817451,
+          "maeCm": 1.5298841230837508,
+          "biasCm": -1.5245455434096438,
+          "maxAbsCm": 2.1604524732574326
+        }
+      },
+      {
+        "soil": "B150",
+        "thetaTrain": 0.4,
+        "KTrainMS": 0.000121,
+        "trainPts": 99,
+        "psiM": 0.1347581320966003,
+        "pcPa": 1321.9772758676493,
+        "trainScore": {
+          "n": 99,
+          "rmseCm": 0.3203149826304897,
+          "maeCm": 0.2524983972262279,
+          "biasCm": 0.10374718880301859,
+          "maxAbsCm": 0.7712694160266724
+        },
+        "trainNoSuctionScore": {
+          "n": 99,
+          "rmseCm": 3.511805695909795,
+          "maeCm": 3.207721038473241,
+          "biasCm": -3.199811461486862,
+          "maxAbsCm": 5.080141568232577
+        }
+      },
+      {
+        "soil": "B320",
+        "thetaTrain": 0.39,
+        "KTrainMS": 0.000008000000000000001,
+        "trainPts": 82,
+        "psiM": 0.5715720313304229,
+        "pcPa": 5607.121627351448,
+        "trainScore": {
+          "n": 82,
+          "rmseCm": 0.11215782005608894,
+          "maeCm": 0.08313815424297069,
+          "biasCm": 0.0366709941558162,
+          "maxAbsCm": 0.30591316878358854
+        },
+        "trainNoSuctionScore": {
+          "n": 82,
+          "rmseCm": 4.355988239219928,
+          "maeCm": 4.06027301396691,
+          "biasCm": -4.058389263752327,
+          "maxAbsCm": 6.109124321049509
+        }
+      }
+    ],
+    "validation": [
+      {
+        "soil": "B35",
+        "headCm": 20,
+        "observations": 73,
+        "observationsAboveTrainCapacity": 0,
+        "trainCapacityCm": 26.400000000000002,
+        "commonPreFrontPts": 72,
+        "commonCutoffSec": 71.06582942722852,
+        "conditionedMeasuredKMS": 0.0018350000000000003,
+        "thetaFromTrain": 0.44,
+        "modelBreakthroughSec": {
+          "strict": 71.06582942722852,
+          "strictNoSuction": 72.15756921821627,
+          "conditioned": 76.2166497617361,
+          "conditionedNoSuction": 77.38751837681178
+        },
+        "all": {
+          "strict": {
+            "n": 73,
+            "rmseCm": 1.42410703321201,
+            "maeCm": 1.4064903872632233,
+            "biasCm": 1.4064903872632233,
+            "maxAbsCm": 1.8281067116002347
+          },
+          "strictNoSuction": {
+            "n": 73,
+            "rmseCm": 1.2280182650807192,
+            "maeCm": 1.214635385028264,
+            "biasCm": 1.214635385028264,
+            "maxAbsCm": 1.5455147601674248
+          },
+          "conditioned": {
+            "n": 73,
+            "rmseCm": 0.7176983357537821,
+            "maeCm": 0.6803910012941855,
+            "biasCm": 0.6803910012941855,
+            "maxAbsCm": 1.194243767605617
+          },
+          "conditionedNoSuction": {
+            "n": 73,
+            "rmseCm": 0.5665541050703102,
+            "maeCm": 0.4912697952516688,
+            "biasCm": 0.4912697952516688,
+            "maxAbsCm": 1.1248059916563329
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 72,
+            "rmseCm": 1.421954950745167,
+            "maeCm": 1.4042009481974347,
+            "biasCm": 1.4042009481974347,
+            "maxAbsCm": 1.8281067116002347
+          },
+          "strictNoSuction": {
+            "n": 72,
+            "rmseCm": 1.2230284069350736,
+            "maeCm": 1.2100398381513313,
+            "biasCm": 1.2100398381513313,
+            "maxAbsCm": 1.541312587537746
+          },
+          "conditioned": {
+            "n": 72,
+            "rmseCm": 0.7198688338844497,
+            "maeCm": 0.6823558881513532,
+            "biasCm": 0.6823558881513532,
+            "maxAbsCm": 1.194243767605617
+          },
+          "conditionedNoSuction": {
+            "n": 72,
+            "rmseCm": 0.5696558194843422,
+            "maeCm": 0.49449147055149784,
+            "biasCm": 0.49449147055149784,
+            "maxAbsCm": 1.1248059916563329
+          }
+        }
+      },
+      {
+        "soil": "B35",
+        "headCm": 40,
+        "observations": 56,
+        "observationsAboveTrainCapacity": 0,
+        "trainCapacityCm": 26.400000000000002,
+        "commonPreFrontPts": 52,
+        "commonCutoffSec": 51.6556753952031,
+        "conditionedMeasuredKMS": 0.0018370000000000003,
+        "thetaFromTrain": 0.44,
+        "modelBreakthroughSec": {
+          "strict": 51.6556753952031,
+          "strictNoSuction": 52.201641864912965,
+          "conditioned": 55.339340869765756,
+          "conditionedNoSuction": 55.92424125756598
+        },
+        "all": {
+          "strict": {
+            "n": 56,
+            "rmseCm": 1.9441621898446295,
+            "maeCm": 1.9036984267367683,
+            "biasCm": 1.9036984267367683,
+            "maxAbsCm": 2.5474344600558645
+          },
+          "strictNoSuction": {
+            "n": 56,
+            "rmseCm": 1.8274061602738307,
+            "maeCm": 1.792161356638063,
+            "biasCm": 1.792161356638063,
+            "maxAbsCm": 2.388558961123408
+          },
+          "conditioned": {
+            "n": 56,
+            "rmseCm": 1.2505537821056396,
+            "maeCm": 1.2424185270305632,
+            "biasCm": 1.2424185270305632,
+            "maxAbsCm": 1.432185729728122
+          },
+          "conditionedNoSuction": {
+            "n": 56,
+            "rmseCm": 1.129001402185687,
+            "maeCm": 1.1228023912898066,
+            "biasCm": 1.1228023912898066,
+            "maxAbsCm": 1.2549752377766907
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 52,
+            "rmseCm": 1.9388652907594117,
+            "maeCm": 1.8975394595626736,
+            "biasCm": 1.8975394595626736,
+            "maxAbsCm": 2.5474344600558645
+          },
+          "strictNoSuction": {
+            "n": 52,
+            "rmseCm": 1.813699956874784,
+            "maeCm": 1.7783624425116946,
+            "biasCm": 1.7783624425116946,
+            "maxAbsCm": 2.369174919151721
+          },
+          "conditioned": {
+            "n": 52,
+            "rmseCm": 1.2370523936889515,
+            "maeCm": 1.2292032161625497,
+            "biasCm": 1.2292032161625497,
+            "maxAbsCm": 1.410958383905708
+          },
+          "conditionedNoSuction": {
+            "n": 52,
+            "rmseCm": 1.1201806826013294,
+            "maeCm": 1.1139578522641167,
+            "biasCm": 1.1139578522641167,
+            "maxAbsCm": 1.242435812217094
+          }
+        }
+      },
+      {
+        "soil": "B60",
+        "headCm": 20,
+        "observations": 90,
+        "observationsAboveTrainCapacity": 0,
+        "trainCapacityCm": 24.599999999999998,
+        "commonPreFrontPts": 90,
+        "commonCutoffSec": 184.33733961342304,
+        "conditionedMeasuredKMS": 0.000642,
+        "thetaFromTrain": 0.41,
+        "modelBreakthroughSec": {
+          "strict": 184.33733961342304,
+          "strictNoSuction": 202.63991177361248,
+          "conditioned": 187.49576755072465,
+          "conditionedNoSuction": 206.11193518406378
+        },
+        "all": {
+          "strict": {
+            "n": 90,
+            "rmseCm": 0.8947961630676979,
+            "maeCm": 0.8732514077250234,
+            "biasCm": 0.8732514077250234,
+            "maxAbsCm": 1.2244600048487584
+          },
+          "strictNoSuction": {
+            "n": 90,
+            "rmseCm": 0.2749531675106165,
+            "maeCm": 0.2494083223738601,
+            "biasCm": -0.19561749271716744,
+            "maxAbsCm": 0.38977532208349075
+          },
+          "conditioned": {
+            "n": 90,
+            "rmseCm": 0.7236303911660494,
+            "maeCm": 0.7131846248203898,
+            "biasCm": 0.7131846248203898,
+            "maxAbsCm": 0.9462190356009863
+          },
+          "conditionedNoSuction": {
+            "n": 90,
+            "rmseCm": 0.43486215606220263,
+            "maeCm": 0.38713280566390107,
+            "biasCm": -0.3470961705313544,
+            "maxAbsCm": 0.6430659463453985
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 90,
+            "rmseCm": 0.8947961630676979,
+            "maeCm": 0.8732514077250234,
+            "biasCm": 0.8732514077250234,
+            "maxAbsCm": 1.2244600048487584
+          },
+          "strictNoSuction": {
+            "n": 90,
+            "rmseCm": 0.2749531675106165,
+            "maeCm": 0.2494083223738601,
+            "biasCm": -0.19561749271716744,
+            "maxAbsCm": 0.38977532208349075
+          },
+          "conditioned": {
+            "n": 90,
+            "rmseCm": 0.7236303911660494,
+            "maeCm": 0.7131846248203898,
+            "biasCm": 0.7131846248203898,
+            "maxAbsCm": 0.9462190356009863
+          },
+          "conditionedNoSuction": {
+            "n": 90,
+            "rmseCm": 0.43486215606220263,
+            "maeCm": 0.38713280566390107,
+            "biasCm": -0.3470961705313544,
+            "maxAbsCm": 0.6430659463453985
+          }
+        }
+      },
+      {
+        "soil": "B60",
+        "headCm": 40,
+        "observations": 63,
+        "observationsAboveTrainCapacity": 0,
+        "trainCapacityCm": 24.599999999999998,
+        "commonPreFrontPts": 63,
+        "commonCutoffSec": 137.16981457915398,
+        "conditionedMeasuredKMS": 0.0006500000000000002,
+        "thetaFromTrain": 0.41,
+        "modelBreakthroughSec": {
+          "strict": 137.16981457915398,
+          "strictNoSuction": 146.597733495618,
+          "conditioned": 137.80290603105774,
+          "conditionedNoSuction": 147.27433841944392
+        },
+        "all": {
+          "strict": {
+            "n": 63,
+            "rmseCm": 0.8330156480913535,
+            "maeCm": 0.830319356165067,
+            "biasCm": 0.830319356165067,
+            "maxAbsCm": 0.9882914680501429
+          },
+          "strictNoSuction": {
+            "n": 63,
+            "rmseCm": 0.26273984551850327,
+            "maeCm": 0.17693628937977868,
+            "biasCm": 0.17112074522223586,
+            "maxAbsCm": 0.6073019352201521
+          },
+          "conditioned": {
+            "n": 63,
+            "rmseCm": 0.7924749405685715,
+            "maeCm": 0.7905035158630338,
+            "biasCm": 0.7905035158630338,
+            "maxAbsCm": 0.9212450474484086
+          },
+          "conditionedNoSuction": {
+            "n": 63,
+            "rmseCm": 0.2532741526843165,
+            "maeCm": 0.17250755820211203,
+            "biasCm": 0.13278657944242575,
+            "maxAbsCm": 0.5979897964420173
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 63,
+            "rmseCm": 0.8330156480913535,
+            "maeCm": 0.830319356165067,
+            "biasCm": 0.830319356165067,
+            "maxAbsCm": 0.9882914680501429
+          },
+          "strictNoSuction": {
+            "n": 63,
+            "rmseCm": 0.26273984551850327,
+            "maeCm": 0.17693628937977868,
+            "biasCm": 0.17112074522223586,
+            "maxAbsCm": 0.6073019352201521
+          },
+          "conditioned": {
+            "n": 63,
+            "rmseCm": 0.7924749405685715,
+            "maeCm": 0.7905035158630338,
+            "biasCm": 0.7905035158630338,
+            "maxAbsCm": 0.9212450474484086
+          },
+          "conditionedNoSuction": {
+            "n": 63,
+            "rmseCm": 0.2532741526843165,
+            "maeCm": 0.17250755820211203,
+            "biasCm": 0.13278657944242575,
+            "maxAbsCm": 0.5979897964420173
+          }
+        }
+      },
+      {
+        "soil": "B150",
+        "headCm": 20,
+        "observations": 84,
+        "observationsAboveTrainCapacity": 0,
+        "trainCapacityCm": 24,
+        "commonPreFrontPts": 84,
+        "commonCutoffSec": 847.0866927445697,
+        "conditionedMeasuredKMS": 0.000116,
+        "thetaFromTrain": 0.4,
+        "modelBreakthroughSec": {
+          "strict": 847.0866927445697,
+          "strictNoSuction": 1066.912819094287,
+          "conditioned": 883.5990501904565,
+          "conditionedNoSuction": 1112.900440606972
+        },
+        "all": {
+          "strict": {
+            "n": 84,
+            "rmseCm": 0.10744258973668416,
+            "maeCm": 0.07199345949301213,
+            "biasCm": 0.06606765152466945,
+            "maxAbsCm": 0.39757329421130994
+          },
+          "strictNoSuction": {
+            "n": 84,
+            "rmseCm": 2.5298240775732306,
+            "maeCm": 2.354908334781032,
+            "biasCm": -2.350207220024647,
+            "maxAbsCm": 3.579844533248391
+          },
+          "conditioned": {
+            "n": 84,
+            "rmseCm": 0.4012926394668043,
+            "maeCm": 0.3514066110364876,
+            "biasCm": -0.3139156105701953,
+            "maxAbsCm": 0.6611238835379609
+          },
+          "conditionedNoSuction": {
+            "n": 84,
+            "rmseCm": 2.894929949596093,
+            "maeCm": 2.6862757709958305,
+            "biasCm": -2.681761968689686,
+            "maxAbsCm": 4.156928398404343
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 84,
+            "rmseCm": 0.10744258973668416,
+            "maeCm": 0.07199345949301213,
+            "biasCm": 0.06606765152466945,
+            "maxAbsCm": 0.39757329421130994
+          },
+          "strictNoSuction": {
+            "n": 84,
+            "rmseCm": 2.5298240775732306,
+            "maeCm": 2.354908334781032,
+            "biasCm": -2.350207220024647,
+            "maxAbsCm": 3.579844533248391
+          },
+          "conditioned": {
+            "n": 84,
+            "rmseCm": 0.4012926394668043,
+            "maeCm": 0.3514066110364876,
+            "biasCm": -0.3139156105701953,
+            "maxAbsCm": 0.6611238835379609
+          },
+          "conditionedNoSuction": {
+            "n": 84,
+            "rmseCm": 2.894929949596093,
+            "maeCm": 2.6862757709958305,
+            "biasCm": -2.681761968689686,
+            "maxAbsCm": 4.156928398404343
+          }
+        }
+      },
+      {
+        "soil": "B150",
+        "headCm": 40,
+        "observations": 68,
+        "observationsAboveTrainCapacity": 12,
+        "trainCapacityCm": 24,
+        "commonPreFrontPts": 56,
+        "commonCutoffSec": 556.8147511455317,
+        "conditionedMeasuredKMS": 0.000142,
+        "thetaFromTrain": 0.4,
+        "modelBreakthroughSec": {
+          "strict": 653.4520220054998,
+          "strictNoSuction": 771.8469661168197,
+          "conditioned": 556.8147511455317,
+          "conditionedNoSuction": 657.700583803769
+        },
+        "all": {
+          "strict": {
+            "n": 68,
+            "rmseCm": 1.5841999078845581,
+            "maeCm": 1.350322297032482,
+            "biasCm": -1.2952977662334952,
+            "maxAbsCm": 3.0122600000000013
+          },
+          "strictNoSuction": {
+            "n": 68,
+            "rmseCm": 3.2959533017547837,
+            "maeCm": 2.9573544451395617,
+            "biasCm": -2.939023891083288,
+            "maxAbsCm": 5.113718936773875
+          },
+          "conditioned": {
+            "n": 68,
+            "rmseCm": 0.8386412014833032,
+            "maeCm": 0.5352666847933717,
+            "biasCm": -0.021467226432048098,
+            "maxAbsCm": 3.0122600000000013
+          },
+          "conditionedNoSuction": {
+            "n": 68,
+            "rmseCm": 1.77237543783456,
+            "maeCm": 1.5723724223140605,
+            "biasCm": -1.541822321852461,
+            "maxAbsCm": 3.0122600000000013
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 56,
+            "rmseCm": 1.297958952388203,
+            "maeCm": 1.1011133050406658,
+            "biasCm": -1.0342978033561823,
+            "maxAbsCm": 2.2352846684292373
+          },
+          "strictNoSuction": {
+            "n": 56,
+            "rmseCm": 2.8585048048770516,
+            "maeCm": 2.5546781212015905,
+            "biasCm": -2.5324195912761156,
+            "maxAbsCm": 4.464168632320234
+          },
+          "conditioned": {
+            "n": 56,
+            "rmseCm": 0.3709619614145185,
+            "maeCm": 0.31233454582052295,
+            "biasCm": 0.31156479647537016,
+            "maxAbsCm": 0.6543049676296449
+          },
+          "conditionedNoSuction": {
+            "n": 56,
+            "rmseCm": 1.5258301656966564,
+            "maeCm": 1.345921492103903,
+            "biasCm": -1.3088249415433892,
+            "maxAbsCm": 2.423662154770035
+          }
+        }
+      },
+      {
+        "soil": "B320",
+        "headCm": 20,
+        "observations": 76,
+        "observationsAboveTrainCapacity": 8,
+        "trainCapacityCm": 11.7,
+        "commonPreFrontPts": 56,
+        "commonCutoffSec": 1651.317420914239,
+        "conditionedMeasuredKMS": 0.000011000000000000003,
+        "thetaFromTrain": 0.39,
+        "modelBreakthroughSec": {
+          "strict": 2270.561453757078,
+          "strictNoSuction": 5691.165364226988,
+          "conditioned": 1651.317420914239,
+          "conditionedNoSuction": 4139.029355801446
+        },
+        "all": {
+          "strict": {
+            "n": 76,
+            "rmseCm": 0.4859002431992486,
+            "maeCm": 0.4239271152982991,
+            "biasCm": -0.4183444653114828,
+            "maxAbsCm": 0.7935766261983694
+          },
+          "strictNoSuction": {
+            "n": 76,
+            "rmseCm": 4.07597590671743,
+            "maeCm": 3.801602799246182,
+            "biasCm": -3.800296223252759,
+            "maxAbsCm": 5.84251506059973
+          },
+          "conditioned": {
+            "n": 76,
+            "rmseCm": 0.8462076307898537,
+            "maeCm": 0.7798766797951927,
+            "biasCm": 0.697980627163613,
+            "maxAbsCm": 1.265712337471948
+          },
+          "conditionedNoSuction": {
+            "n": 76,
+            "rmseCm": 3.15568226520553,
+            "maeCm": 2.954749088193156,
+            "biasCm": -2.952836798630743,
+            "maxAbsCm": 4.451299850510167
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 56,
+            "rmseCm": 0.37455200774078756,
+            "maeCm": 0.32218003070780143,
+            "biasCm": -0.31460357715426496,
+            "maxAbsCm": 0.6158484123800463
+          },
+          "strictNoSuction": {
+            "n": 56,
+            "rmseCm": 3.4494985150591995,
+            "maeCm": 3.2112892997747045,
+            "biasCm": -3.209516089497916,
+            "maxAbsCm": 4.973510130201725
+          },
+          "conditioned": {
+            "n": 56,
+            "rmseCm": 0.9177118026454858,
+            "maeCm": 0.876002815436333,
+            "biasCm": 0.876002815436333,
+            "maxAbsCm": 1.265712337471948
+          },
+          "conditionedNoSuction": {
+            "n": 56,
+            "rmseCm": 2.6965076740605936,
+            "maeCm": 2.518036039065762,
+            "biasCm": -2.515440788945345,
+            "maxAbsCm": 3.8365190199652304
+          }
+        }
+      },
+      {
+        "soil": "B320",
+        "headCm": 40,
+        "observations": 71,
+        "observationsAboveTrainCapacity": 10,
+        "trainCapacityCm": 11.7,
+        "commonPreFrontPts": 51,
+        "commonCutoffSec": 1503.6827273107822,
+        "conditionedMeasuredKMS": 0.00001,
+        "thetaFromTrain": 0.39,
+        "modelBreakthroughSec": {
+          "strict": 1879.6034091384774,
+          "strictNoSuction": 3712.492135259257,
+          "conditioned": 1503.6827273107822,
+          "conditionedNoSuction": 2969.993708207406
+        },
+        "all": {
+          "strict": {
+            "n": 71,
+            "rmseCm": 0.46753222720336435,
+            "maeCm": 0.37580284473895503,
+            "biasCm": 0.12616958643721826,
+            "maxAbsCm": 1.0888800000000032
+          },
+          "strictNoSuction": {
+            "n": 71,
+            "rmseCm": 2.8404820570448712,
+            "maeCm": 2.519779211700648,
+            "biasCm": -2.5101920003484843,
+            "maxAbsCm": 4.391582765389181
+          },
+          "conditioned": {
+            "n": 71,
+            "rmseCm": 1.0765882118905856,
+            "maeCm": 1.019516044634253,
+            "biasCm": 0.845069565761013,
+            "maxAbsCm": 1.2629588874676596
+          },
+          "conditionedNoSuction": {
+            "n": 71,
+            "rmseCm": 2.0744940009308577,
+            "maeCm": 1.8221505577420438,
+            "biasCm": -1.796310956373553,
+            "maxAbsCm": 3.2417567869233537
+          }
+        },
+        "commonPre": {
+          "strict": {
+            "n": 51,
+            "rmseCm": 0.44675023557434035,
+            "maeCm": 0.3588945384041078,
+            "biasCm": 0.33992982656664317,
+            "maxAbsCm": 0.844263982286976
+          },
+          "strictNoSuction": {
+            "n": 51,
+            "rmseCm": 2.2148425231830426,
+            "maeCm": 1.9359841774299957,
+            "biasCm": -1.922637275351494,
+            "maxAbsCm": 3.5376752057753604
+          },
+          "conditioned": {
+            "n": 51,
+            "rmseCm": 1.1977657543813551,
+            "maeCm": 1.1888288072359212,
+            "biasCm": 1.1888288072359212,
+            "maxAbsCm": 1.2629588874676596
+          },
+          "conditionedNoSuction": {
+            "n": 51,
+            "rmseCm": 1.5937179379294029,
+            "maeCm": 1.3758340224430323,
+            "biasCm": -1.3398612440672901,
+            "maxAbsCm": 2.6051525234971074
+          }
+        }
+      }
+    ],
+    "aggregates": {
+      "all": {
+        "strict": {
+          "curves": 8,
+          "points": 581,
+          "meanCurveRmseCm": 0.9676445002799432,
+          "pooledRmseCm": 1.082313311126796
+        },
+        "strictNoSuction": {
+          "curves": 8,
+          "points": 581,
+          "meanCurveRmseCm": 2.0419190976842483,
+          "pooledRmseCm": 2.426203789701731
+        },
+        "conditioned": {
+          "curves": 8,
+          "points": 581,
+          "meanCurveRmseCm": 0.8308858916530737,
+          "pooledRmseCm": 0.8399837353076212
+        },
+        "conditionedNoSuction": {
+          "curves": 8,
+          "points": 581,
+          "meanCurveRmseCm": 1.535146683696195,
+          "pooledRmseCm": 1.8992876168244555
+        }
+      },
+      "commonPre": {
+        "strict": {
+          "curves": 8,
+          "points": 524,
+          "meanCurveRmseCm": 0.9144169797629556,
+          "pooledRmseCm": 1.0431373623487592
+        },
+        "strictNoSuction": {
+          "curves": 8,
+          "points": 524,
+          "meanCurveRmseCm": 1.8283864121914377,
+          "pooledRmseCm": 2.049768463704058
+        },
+        "conditioned": {
+          "curves": 8,
+          "points": 524,
+          "meanCurveRmseCm": 0.7950948396520232,
+          "pooledRmseCm": 0.8115841617937364
+        },
+        "conditionedNoSuction": {
+          "curves": 8,
+          "points": 524,
+          "meanCurveRmseCm": 1.3861198172643672,
+          "pooledRmseCm": 1.6810264839796134
+        }
+      }
+    }
+  },
+  "sato": [
+    {
+      "beadDiameterMM": 0.2,
+      "lambdaMMPerSqrtS": 8.57,
+      "lambdaExtrapolated": false,
+      "observedTerrestrialTerminalHeightMM": 63,
+      "C_mm2_s": 36.72245,
+      "Kg_mm_s_per_ms2": 0.05941855573354044,
+      "gravityMS2": 3.7278000000000002,
+      "zeroHeadTerminalMM": 165.78947368421052,
+      "tubeLengthMM": 136,
+      "maxWithinTubeMM": 136,
+      "zeroHeadRiseRateAt20MM": 1.6146220079365081,
+      "capillaryOnlyRiseRateAt20MM": 1.8361225,
+      "caveat": "fixed zero head control only; low-g actual reservoir head varies and trajectory not available; no quantitative flight fit"
+    },
+    {
+      "beadDiameterMM": 0.4,
+      "lambdaMMPerSqrtS": 10.6,
+      "lambdaExtrapolated": false,
+      "observedTerrestrialTerminalHeightMM": 20.5,
+      "C_mm2_s": 56.18,
+      "Kg_mm_s_per_ms2": 0.2793565550334402,
+      "gravityMS2": 3.7278000000000002,
+      "zeroHeadTerminalMM": 53.94736842105264,
+      "tubeLengthMM": 136,
+      "maxWithinTubeMM": 53.94736842105264,
+      "zeroHeadRiseRateAt20MM": 1.7676146341463417,
+      "capillaryOnlyRiseRateAt20MM": 2.809,
+      "caveat": "fixed zero head control only; low-g actual reservoir head varies and trajectory not available; no quantitative flight fit"
+    },
+    {
+      "beadDiameterMM": 0.6,
+      "lambdaMMPerSqrtS": 12.82,
+      "lambdaExtrapolated": true,
+      "observedTerrestrialTerminalHeightMM": 7.9,
+      "C_mm2_s": 82.17620000000001,
+      "Kg_mm_s_per_ms2": 1.060351746474148,
+      "gravityMS2": 3.7278000000000002,
+      "zeroHeadTerminalMM": 20.789473684210527,
+      "tubeLengthMM": 136,
+      "maxWithinTubeMM": 20.789473684210527,
+      "zeroHeadRiseRateAt20MM": 0.1560307594936705,
+      "capillaryOnlyRiseRateAt20MM": 4.10881,
+      "caveat": "fixed zero head control only; low-g actual reservoir head varies and trajectory not available; no quantitative flight fit"
+    }
+  ],
+  "observationsSHA256": "55e151566ffe7bbbd0b65b09e1a61b8a890102660067406a5dbec87742af19a5"
+}

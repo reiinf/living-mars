@@ -1,0 +1,363 @@
+{
+  "units": "cm cumulative liquid per unit area; not depth of observed front (source F measured).",
+  "method": "nonnegative static Green-Ampt suction ψ fitted to h10 only; strict transfer to h20/40 uses h10 K and Δθ (heldout Δθ would leak F outcomes); fixed K_s independently measured after the experiment, conditional alternative uses only independent K_s of heldout columns. Finite capacity from train Δθ*column depth, no post-breakthrough flux counted. First 0.1% of x-axis time excluded (start-up/marker center), this exclusion fixed before score.",
+  "marker_count_total": 952,
+  "soils": [
+    {
+      "soil": "B35",
+      "single_trained_head_cm": 10,
+      "train_K_cm_s": 0.1968,
+      "train_theta_derived_from_training_total_F": 0.44,
+      "column_length_cm": 60,
+      "finite_training_capacity_F_cm": 26.4,
+      "fitted_suction_head_cm": 0.7808,
+      "scores": {
+        "10": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 80,
+            "RMSE_cm": 0.28525,
+            "median_abs_cm": 0.159528,
+            "median_abs_pct_capacity": 0.604272,
+            "max_F_observed_cm": 24.49633,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 80,
+            "RMSE_cm": 0.28525,
+            "median_abs_cm": 0.159528,
+            "median_abs_pct_capacity": 0.604272,
+            "max_F_observed_cm": 24.49633,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 80,
+            "RMSE_cm": 0.412426,
+            "median_abs_cm": 0.403158,
+            "median_abs_pct_capacity": 1.527113,
+            "max_F_observed_cm": 24.49633,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "20": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 72,
+            "RMSE_cm": 1.433893,
+            "median_abs_cm": 1.366861,
+            "median_abs_pct_capacity": 5.177503,
+            "max_F_observed_cm": 24.82867,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 72,
+            "RMSE_cm": 0.72251,
+            "median_abs_cm": 0.571861,
+            "median_abs_pct_capacity": 2.166139,
+            "max_F_observed_cm": 24.82867,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 72,
+            "RMSE_cm": 1.236397,
+            "median_abs_cm": 1.206582,
+            "median_abs_pct_capacity": 4.570388,
+            "max_F_observed_cm": 24.82867,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "40": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 55,
+            "RMSE_cm": 1.961031,
+            "median_abs_cm": 1.895619,
+            "median_abs_pct_capacity": 7.180377,
+            "max_F_observed_cm": 24.8699,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 55,
+            "RMSE_cm": 1.260816,
+            "median_abs_cm": 1.238703,
+            "median_abs_pct_capacity": 4.692057,
+            "max_F_observed_cm": 24.8699,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 55,
+            "RMSE_cm": 1.843162,
+            "median_abs_cm": 1.777568,
+            "median_abs_pct_capacity": 6.733213,
+            "max_F_observed_cm": 24.8699,
+            "obs_gt_model_capacity_n": 0
+          }
+        }
+      }
+    },
+    {
+      "soil": "B60",
+      "single_trained_head_cm": 10,
+      "train_K_cm_s": 0.0653,
+      "train_theta_derived_from_training_total_F": 0.41,
+      "column_length_cm": 60,
+      "finite_training_capacity_F_cm": 24.6,
+      "fitted_suction_head_cm": 5.090439,
+      "scores": {
+        "10": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 108,
+            "RMSE_cm": 0.090172,
+            "median_abs_cm": 0.054418,
+            "median_abs_pct_capacity": 0.221213,
+            "max_F_observed_cm": 23.79264,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 108,
+            "RMSE_cm": 0.090172,
+            "median_abs_cm": 0.054418,
+            "median_abs_pct_capacity": 0.221213,
+            "max_F_observed_cm": 23.79264,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 108,
+            "RMSE_cm": 1.641577,
+            "median_abs_cm": 1.735258,
+            "median_abs_pct_capacity": 7.053895,
+            "max_F_observed_cm": 23.79264,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "20": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 89,
+            "RMSE_cm": 0.899188,
+            "median_abs_cm": 0.869345,
+            "median_abs_pct_capacity": 3.533922,
+            "max_F_observed_cm": 22.78961,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 89,
+            "RMSE_cm": 0.726914,
+            "median_abs_cm": 0.705654,
+            "median_abs_pct_capacity": 2.868511,
+            "max_F_observed_cm": 22.78961,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 89,
+            "RMSE_cm": 0.27481,
+            "median_abs_cm": 0.271765,
+            "median_abs_pct_capacity": 1.104734,
+            "max_F_observed_cm": 22.78961,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "40": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 62,
+            "RMSE_cm": 0.836101,
+            "median_abs_cm": 0.824048,
+            "median_abs_pct_capacity": 3.349787,
+            "max_F_observed_cm": 22.08369,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 62,
+            "RMSE_cm": 0.795065,
+            "median_abs_cm": 0.787228,
+            "median_abs_pct_capacity": 3.200114,
+            "max_F_observed_cm": 22.08369,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 62,
+            "RMSE_cm": 0.254407,
+            "median_abs_cm": 0.056964,
+            "median_abs_pct_capacity": 0.231562,
+            "max_F_observed_cm": 22.08369,
+            "obs_gt_model_capacity_n": 0
+          }
+        }
+      }
+    },
+    {
+      "soil": "B150",
+      "single_trained_head_cm": 10,
+      "train_K_cm_s": 0.0121,
+      "train_theta_derived_from_training_total_F": 0.4,
+      "column_length_cm": 60,
+      "finite_training_capacity_F_cm": 24.0,
+      "fitted_suction_head_cm": 13.476485,
+      "scores": {
+        "10": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 98,
+            "RMSE_cm": 0.319753,
+            "median_abs_cm": 0.196667,
+            "median_abs_pct_capacity": 0.819444,
+            "max_F_observed_cm": 23.87177,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 98,
+            "RMSE_cm": 0.319753,
+            "median_abs_cm": 0.196667,
+            "median_abs_pct_capacity": 0.819444,
+            "max_F_observed_cm": 23.87177,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 98,
+            "RMSE_cm": 3.529599,
+            "median_abs_cm": 3.523595,
+            "median_abs_pct_capacity": 14.681647,
+            "max_F_observed_cm": 23.87177,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "20": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 83,
+            "RMSE_cm": 0.102818,
+            "median_abs_cm": 0.04044,
+            "median_abs_pct_capacity": 0.168501,
+            "max_F_observed_cm": 23.63025,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 83,
+            "RMSE_cm": 0.402298,
+            "median_abs_cm": 0.374048,
+            "median_abs_pct_capacity": 1.558534,
+            "max_F_observed_cm": 23.63025,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 83,
+            "RMSE_cm": 2.544926,
+            "median_abs_cm": 2.554091,
+            "median_abs_pct_capacity": 10.642047,
+            "max_F_observed_cm": 23.63025,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "40": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 67,
+            "RMSE_cm": 1.594385,
+            "median_abs_cm": 1.404122,
+            "median_abs_pct_capacity": 5.850507,
+            "max_F_observed_cm": 27.01226,
+            "obs_gt_model_capacity_n": 12
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 67,
+            "RMSE_cm": 0.841484,
+            "median_abs_cm": 0.380971,
+            "median_abs_pct_capacity": 1.587378,
+            "max_F_observed_cm": 27.01226,
+            "obs_gt_model_capacity_n": 12
+          },
+          "no_suction_null_strict": {
+            "n": 67,
+            "RMSE_cm": 3.31992,
+            "median_abs_cm": 3.17686,
+            "median_abs_pct_capacity": 13.236918,
+            "max_F_observed_cm": 27.01226,
+            "obs_gt_model_capacity_n": 12
+          }
+        }
+      }
+    },
+    {
+      "soil": "B320",
+      "single_trained_head_cm": 10,
+      "train_K_cm_s": 0.0008,
+      "train_theta_derived_from_training_total_F": 0.39,
+      "column_length_cm": 30,
+      "finite_training_capacity_F_cm": 11.7,
+      "fitted_suction_head_cm": 57.158953,
+      "scores": {
+        "10": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 81,
+            "RMSE_cm": 0.110046,
+            "median_abs_cm": 0.060996,
+            "median_abs_pct_capacity": 0.521337,
+            "max_F_observed_cm": 11.38313,
+            "obs_gt_model_capacity_n": 0
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 81,
+            "RMSE_cm": 0.110046,
+            "median_abs_cm": 0.060996,
+            "median_abs_pct_capacity": 0.521337,
+            "max_F_observed_cm": 11.38313,
+            "obs_gt_model_capacity_n": 0
+          },
+          "no_suction_null_strict": {
+            "n": 81,
+            "RMSE_cm": 4.382786,
+            "median_abs_cm": 4.359266,
+            "median_abs_pct_capacity": 37.258688,
+            "max_F_observed_cm": 11.38313,
+            "obs_gt_model_capacity_n": 0
+          }
+        },
+        "20": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 75,
+            "RMSE_cm": 0.488621,
+            "median_abs_cm": 0.462588,
+            "median_abs_pct_capacity": 3.953746,
+            "max_F_observed_cm": 12.40674,
+            "obs_gt_model_capacity_n": 8
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 75,
+            "RMSE_cm": 0.851513,
+            "median_abs_cm": 0.836225,
+            "median_abs_pct_capacity": 7.147222,
+            "max_F_observed_cm": 12.40674,
+            "obs_gt_model_capacity_n": 8
+          },
+          "no_suction_null_strict": {
+            "n": 75,
+            "RMSE_cm": 4.103055,
+            "median_abs_cm": 4.088322,
+            "median_abs_pct_capacity": 34.942927,
+            "max_F_observed_cm": 12.40674,
+            "obs_gt_model_capacity_n": 8
+          }
+        },
+        "40": {
+          "strict_uses_h10_K_and_theta": {
+            "n": 70,
+            "RMSE_cm": 0.469718,
+            "median_abs_cm": 0.281855,
+            "median_abs_pct_capacity": 2.409016,
+            "max_F_observed_cm": 12.78888,
+            "obs_gt_model_capacity_n": 10
+          },
+          "conditional_only_independently_measured_heldout_K": {
+            "n": 70,
+            "RMSE_cm": 1.083668,
+            "median_abs_cm": 1.212741,
+            "median_abs_pct_capacity": 10.365307,
+            "max_F_observed_cm": 12.78888,
+            "obs_gt_model_capacity_n": 10
+          },
+          "no_suction_null_strict": {
+            "n": 70,
+            "RMSE_cm": 2.860626,
+            "median_abs_cm": 2.760319,
+            "median_abs_pct_capacity": 23.592471,
+            "max_F_observed_cm": 12.78888,
+            "obs_gt_model_capacity_n": 10
+          }
+        }
+      }
+    }
+  ]
+}
