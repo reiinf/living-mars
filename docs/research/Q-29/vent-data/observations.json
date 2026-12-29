@@ -1,0 +1,13 @@
+{
+  "source": "Culligan et al. (2000), Water Resources Research 36(3), 781–785, DOI 10.1029/1999WR900351",
+  "doi": "https://doi.org/10.1029/1999WR900351",
+  "full_text": "https://citeseerx.ist.psu.edu/document?doi=8f481e86c8947e3ba5b5ecbeea063717b83d599f&repid=rep1&type=pdf",
+  "geometry": {"column_inner_diameter_m":0.114,"fine_sand_length_approx_m":0.3,"bottom_air_gap_m":0.05,"tube_length_m":0.555,"porosity":0.375,"pond_head_m":0.032,"replicates_per_case":6,"pressure_sample_interval_s":0.1},
+  "independent_Ks_m_s":{"central":0.000375,"uncertainty":0.000015,"source":"p.783, separate saturated-column flux experiments"},
+  "training": {"tube_ID_m":0.000158,"bubbling_head_m":0.058,"uncertainty_m":0.002,"source":"Fig. 2 and Eq. 12, p.783, narrow tube; flat peak due to bubbling"},
+  "heldout":[
+    {"tube_ID_m":0.000253,"background_head_strict_upper_m":0.005,"bubbling":false,"source":"Fig. 2 and text, p.783"},
+    {"tube_ID_m":0.000314,"background_head_strict_upper_m":0.0025,"bubbling":false,"source":"Fig. 2 and text, p.783"}
+  ],
+  "note":"Numerical facts transcribed from full text only. Figure-level time series not accessible for digitization (PDF download HTTP429; screenshot unavailable). No inferred graph points represented as observations. Background values are inequalities, not measured plateaus at a stated time. Paper's reported 150 s reductions ~1 cm (medium) and ~0.5 cm (large) are calculated, not raw measurements."
+}
