@@ -16,7 +16,12 @@ let browser;
   const id=s=>page.locator('#'+s),t=s=>id('atlas-'+s).textContent(),loc=s=>page.locator('#regional-atlas '+s),state=()=>page.waitForFunction(()=>document.querySelector('#regional-atlas').dataset.state==='ready');
   const current=()=>id('archive-time').getAttribute('data-model-ms');const selected=await current();
   eq(requests.length,0,'no atlas download above fold');
-  await id('globe-open-atlas').click();await state();
+  eq(await id('globe-open-atlas').count(),0,'no global atlas button');eq(await id('atlas').count(),0,'no duplicate field atlas');
+  eq(await id('region-caption-atlas').isVisible(),false);
+  const layer=name=>page.locator('[data-layer="'+name+'"]');
+  for(const name of ['elevation','thermal','world']){await layer(name).click();eq(await id('region-caption-atlas').isVisible(),false);}
+  await layer('environment').click();await id('inspect-region').selectOption('1');
+  await id('region-caption-atlas').click();await state();
   eq(await current(),selected);eq(await t('site'),'Равнина Эллада');eq(await t('height'),'−6 040 м');eq(await t('width'),'474 км');
   eq(await t('wet'),v8?'11,835 %':'4,085 %');eq(await requests.filter(x=>x.endsWith('viking.webp')).length,0,'relief only');eq(requests.filter(x=>x.endsWith('mola.bin')).length,1);
   eq(await loc('[data-atlas-region="1"]').getAttribute('aria-pressed'),'true');
@@ -61,6 +66,16 @@ let browser;
   await loc('[data-atlas-region="0"]').click();await state();eq(await t('site'),'Долины Маринер');eq(await t('height'),'−4 300 м');eq(await id('surface-site').textContent(),'Долины Маринер');eq(await t('wet'),'0 %');
   await loc('[data-atlas-region="2"]').click();await state();eq(await t('height'),'20 270 м');eq(await t('site'),'Гора Олимп');
   await id('surface-open-atlas').click();eq(await t('site'),'Гора Олимп');eq(await current(),selected);
+  // The card follows the clicked marker, not the former atlas selection.
+  await id('viewport').scrollIntoViewIfNeeded();await id('inspect-region').selectOption('0');await page.waitForFunction(()=>!document.querySelector('.model-point[data-region="0"]').hidden);
+  await page.locator('.model-point[data-region="0"] .point-num').click();
+  await id('region-caption-atlas').click();await state();eq(await t('site'),'Долины Маринер');eq(await current(),selected);
+  // Exit either fullscreen mode before navigating to the requested atlas.
+  await id('viewport').scrollIntoViewIfNeeded();await id('inspect-region').selectOption('2');
+  await id('fullscreen').click();await page.waitForFunction(()=>!document.querySelector('#fullscreen-chrome').hidden);
+  await id('region-caption-atlas').click();await state();await page.waitForFunction(()=>document.querySelector('#fullscreen-chrome').hidden);
+  eq(await t('site'),'Гора Олимп');eq(await current(),selected);
+  eq(await page.evaluate(()=>document.activeElement?.id),'atlas-heading');
   // Return to the wet region, pin the static image/probe, rewind shared archive.
   await loc('[data-atlas-region="1"]').click();await state();await id('atlas-plus').click();
   const dataURL=await c.evaluate(e=>e.toDataURL()),count=requests.length;

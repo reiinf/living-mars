@@ -430,6 +430,13 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .region-caption-reading strong{font:600 11px/1 var(--mono);color:#e9f1e4}
 #region-caption-light{margin-left:auto;color:#d9bd98;font:10px/1 var(--mono)}
 .region-caption[data-preview=true]{border-color:#e1b080}
+.region-caption-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:5px;align-items:center}
+#region-caption-focus{grid-column:1;grid-row:1;min-width:0}
+#region-caption-kind{grid-column:1;grid-row:2;min-width:0}
+#region-caption-atlas{grid-column:2;grid-row:1/3;height:100%;min-height:26px;width:auto;padding:2px 4px;border:1px solid #94826999;border-radius:3px;font:600 10px/1.2 Arial,sans-serif;justify-content:center;gap:3px;color:#ffe0b6;white-space:nowrap}
+#region-caption-atlas:hover{background:#393e30}
+#region-caption-atlas:disabled{visibility:hidden}
+#region-caption-atlas:focus-visible{outline:2px solid #ffe0b6;outline-offset:-2px}
 .model-point{width:32px;height:32px;display:grid;place-items:center;z-index:1}
 .model-point .point-num{width:28px;height:28px;font-size:12px;border-width:2px;box-shadow:0 0 0 3px #201d18b0}
 .model-point .point-label{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);width:98px;height:34px;padding:3px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--tone);background:#22251ef2;pointer-events:auto;gap:2px;color:#fff4db;font:600 11px/1 Arial,sans-serif}

@@ -97,7 +97,12 @@ let browser;
   const before=await meter(1);await page.evaluate(()=>window.observerUtc+=6000);await page.waitForFunction(t=>document.querySelector('.model-point[data-region="1"]').dataset.instant!==t,before.instant);
   const after=await meter(1);ok(+after.instant>+before.instant&&after.surfaceC!==before.surfaceC,'live clock changes the reading');
   await el('fullscreen-exit').click();await page.waitForFunction(()=>document.querySelector('#fullscreen-chrome').hidden);
-  eq(await el('region-caption').isVisible(),true);eq(errors.join('|'),'');eq(outside.join('|'),'');
+  eq(await el('region-caption').isVisible(),true);
+  const archiveBefore=await attr('archive-time','data-model-ms');
+  await el('region-caption-atlas').click();await page.waitForFunction(()=>document.querySelector('#regional-atlas').dataset.state==='ready');
+  eq(await txt('atlas-site'),'Равнина Эллада');eq(await attr('archive-time','data-model-ms'),archiveBefore);
+  eq(await page.evaluate(()=>document.activeElement?.id),'atlas-heading');
+  eq(errors.join('|'),'');eq(outside.join('|'),'');
   await ctx.close();console.log(width+'×'+height+' passed');
  }
  console.log('Region observations: '+passed+' checks across desktop, mobile, portrait/landscape, fullscreen, A/B and actual app entry.');

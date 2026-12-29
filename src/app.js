@@ -28,8 +28,8 @@ import {installRegionalAtlas} from './regional-atlas.js';
 const $=id=>document.getElementById(id);
 const fmt=(x,n)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−');
 const two=x=>String(x).padStart(2,'0');
-const places=[...document.querySelectorAll('.place')];
 const defaultHelp='Наведите или коснитесь точки. Тяните для вращения, приближайте колесом или двумя пальцами.';
+let exitGlobeFullscreen=async()=>{};
 function installFullscreen(){
  const box=$('planet-observer'),btn=$('fullscreen'),path=btn.querySelector('path'),
    chrome=$('fullscreen-chrome'),tools=$('fullscreen-tools'),menu=$('fullscreen-menu');
@@ -96,6 +96,7 @@ function installFullscreen(){
    if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus();}
    else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus();}}
  });
+ return exit;
 }
 // Internal timeline, journal and A/B cursors are model instants, not UTC.
 let observationClock;
@@ -251,6 +252,9 @@ function renderRegionCaption(){
  put('region-caption-step-label',s.hydrology?'Среда за шаг (24ч)':'T расчётного шага');
  put('region-caption-step',info.temperatureText);
  $('region-caption-focus').setAttribute('aria-label','Перейти к району '+info.name);
+ $('region-caption-focus').title='Показать '+info.name+' в центре глобуса';
+ $('region-caption-atlas').setAttribute('aria-label','Подробнее: '+SITES[inspectRegion].name+' — локальный атлас');
+ $('region-caption-atlas').disabled=i!==inspectRegion;
 }
 function placeModelPoints(points){
  if(layer!=='environment')return;
@@ -281,7 +285,7 @@ function clearPole(){
 }
 function selectSite(i,scroll=false){
  if(!SITES[i])return;hoverRegion=null;globe?.clearProbe();activeSite=i;causeRegion=inspectRegion=hydroRegion=i;$('cause-region').value=String(i);$('inspect-region').value=String(i);
- clearPole();setImpactSelection(null);places.forEach((q,j)=>q.setAttribute('aria-pressed',String(j===i)));$('region-detail').hidden=false;showState();
+ clearPole();setImpactSelection(null);showState();
  $('globe-help').textContent=SITES[i].description;globe.focus(i);
  if(scroll&&document.fullscreenElement!==$('planet-observer')&&!$('planet-observer').classList.contains('is-expanded'))$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
@@ -303,7 +307,7 @@ function placeImpact(projection){
 }
 function selectImpact(target=IMPACT_SITE,scroll=false){
  if(!globe)return;activeSite=-1;clearPole();setImpactSelection(target.id);
- places.forEach(b=>b.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
+
  $('globe-help').textContent=defaultHelp;globe.clearProbe();selectLayer('world');globe.focusAt(target,MAX_ZOOM);
  $('globe').focus({preventScroll:true});
  if(scroll&&document.fullscreenElement!==$('planet-observer')&&!$('planet-observer').classList.contains('is-expanded'))$('viewport').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -355,9 +359,9 @@ function installContextMap(){
  return ()=>{resetScenarioUi(true);map.dataset.state='loading';status.hidden=false;status.textContent='Загружаем реальную карту…';requestAnimationFrame(()=>{if($('impact-dialog').open)viewer.open();});};
 }
 function installImpact(){
- const ids=['impact-focus-top','impact-focus','world-impact-focus','atlas-impact','impact-point','fracture-point','impact-plan-open'];
+ const ids=['impact-focus-top','impact-focus','world-impact-focus','impact-point','fracture-point','impact-plan-open'];
  for(const id of ids)$(id).disabled=false;
- for(const id of ['impact-focus','world-impact-focus','atlas-impact'])$(id).onclick=()=>selectImpact(IMPACT_SITE,true);
+ for(const id of ['impact-focus','world-impact-focus'])$(id).onclick=()=>selectImpact(IMPACT_SITE,true);
  $('impact-focus-top').onclick=$('impact-point').onclick=()=>selectImpact(IMPACT_SITE);
  $('fracture-point').onclick=()=>selectImpact(FRACTURE_SITE);
  setImpactSelection(null);
@@ -387,6 +391,14 @@ function installObservation(){
  $('environment-field').disabled=false;$('environment-field').onchange=e=>{environmentField=e.target.value;if(lastView)renderObservation(lastView.s,lastView.v);};
  $('inspect-region').disabled=false;$('inspect-region').value=String(inspectRegion);$('inspect-region').onchange=e=>selectSite(Number(e.target.value));
  $('region-caption-focus').onclick=()=>selectSite(hoverRegion??inspectRegion);
+ $('region-caption-atlas').onclick=async()=>{
+  const i=inspectRegion;
+  if(layer!=='environment'||hoverRegion!==null&&hoverRegion!==i)return;
+  if(hydroRegion!==i)hydroButtons[i]?.click();
+  await exitGlobeFullscreen();
+  if(document.fullscreenElement===$('planet-observer')||$('planet-observer').classList.contains('is-expanded'))return;
+  regionalAtlasUI?.open();
+ };
  modelPoints.forEach((b,i)=>{
   b.disabled=false;b.onclick=()=>selectSite(i);
   b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hoverRegion=i;renderRegionCaption();}});
@@ -396,7 +408,7 @@ function installObservation(){
  });
  for(const key of ['north','south']){
   const b=$('pole-'+key);b.disabled=false;b.onclick=()=>{
-   activeSite=-1;setImpactSelection(null);places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;
+   activeSite=-1;setImpactSelection(null);
    clearPole();poleFocus=key;b.setAttribute('aria-pressed','true');$('pole-note').hidden=false;
    renderPoleContext(key);requestIceContext();
    $('globe-help').textContent=defaultHelp;globe.focusAt(POLAR_TARGETS[key],1.7);
@@ -596,8 +608,8 @@ function installHydrology(){
  groundSectionUI=installGroundSection();
  surfaceObserverUI=installSurfaceObserver({world,seek:seekSnapshot});
  regionalAtlasUI=installRegionalAtlas({selectRegion:i=>hydroButtons[i]?.click()});
- for(const id of ['surface-open-atlas','region-open-atlas','globe-open-atlas']){
-  $(id).addEventListener('click',e=>{e.preventDefault();if(id==='globe-open-atlas'&&activeSite>=0&&hydroRegion!==activeSite)hydroButtons[activeSite]?.click();regionalAtlasUI?.open();});
+ for(const id of ['surface-open-atlas']){
+  $(id).addEventListener('click',e=>{e.preventDefault();regionalAtlasUI?.open();});
  }
  $('ice-context').addEventListener('toggle',()=>{if($('ice-context').open)requestIceContext();});
  setupRows('hydro-flows',flowRows);setupRows('hydro-energy',energyRows);setupRows('hydro-physics',physicsRows);
@@ -745,7 +757,6 @@ function renderState(v){
  $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
  causeView(s,causeRegion,document,waterBasis[SITES[causeRegion].id]);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
  (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp,now:modelNow,toUtc:observationClock.firstUtc})).update(world,v,s,selectedJournalKey);
- if(activeSite>=0){const site=SITES[activeSite],v=s.sites[activeSite];$('region-detail').textContent=site.description+' Влажная площадь '+(s.hydrology?'колонки':'района')+': '+fmt(100*v.water,2)+'%. Живой покров: '+fmt(100*v.life,2)+'%.';}
  cycleUI?.sync(s,v);intervalUI?.sync(v.ms,s,v.mode);comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
 }
 function installTimeline(){
@@ -793,12 +804,11 @@ async function main(){
     onZoom:updateZoomDisplay,
     onDetail:(state,meta={})=>{detailState=state;detailMeta=meta||{};detailLabel();},onViewScale:meta=>{if(Number.isFinite(meta?.maxZoom))currentZoomCap=meta.maxZoom;centralScale=meta?.kmPerCssPixel;updateZoomDisplay(meta?.zoom??currentZoom);},onPoints:placeModelPoints,onImpact:placeImpact,onSun:updateSun,onProbe:renderProbe,
     onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();renderTerrain();}});
-   const clear=()=>{activeSite=-1;clearPole();setImpactSelection(null);places.forEach(p=>p.setAttribute('aria-pressed','false'));$('region-detail').hidden=true;$('globe-help').textContent=defaultHelp;};
+   const clear=()=>{activeSite=-1;clearPole();setImpactSelection(null);$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
-   places.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed','false');b.onclick=()=>selectSite(i,true);});
    installObservation();installImpact();requestTransect();$('probe-clear').onclick=()=>globe.clearProbe();
    $('minus').onclick=()=>globe.zoom(-1);$('plus').onclick=()=>globe.zoom(1);$('rotate').disabled=false;$('rotate').onclick=()=>globe.spin();
-   $('reset').disabled=false;$('reset').onclick=()=>{clear();globe.reset();};installFullscreen();document.documentElement.dataset.ready='true';
+   $('reset').disabled=false;$('reset').onclick=()=>{clear();globe.reset();};exitGlobeFullscreen=installFullscreen();document.documentElement.dataset.ready='true';
  }catch(e){fallback('Глобус не удалось отрисовать. Телеметрия и журнал доступны.');document.documentElement.dataset.ready='limited';}
 }
 function fallback(msg){const p=$('globe-help');p.classList.add('error');p.replaceChildren(document.createTextNode(msg+' '));const a=document.createElement('a');a.href='./assets/mars-viking.jpg';a.textContent='Открыть карту Viking';p.append(a);}
