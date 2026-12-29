@@ -1,0 +1,307 @@
+{
+  "units": "K*=mol neutral CO2/(kg water * atm CO2 partial pressure); salt is mol NaCl/kg water unless source states g/kg solution",
+  "method": "18 geometrically preselected nonstar Harned grid means; only these fit log-bilinear interpolation, same-node repeats not independent. Internal score: 48 remaining cell means (same paper). Separate 1993 and 2018 laboratories never used to fit.",
+  "warm_training_nodes_Kstar": [
+    [
+      0.0,
+      0.0,
+      0.07726
+    ],
+    [
+      0.0,
+      1.0,
+      0.05882
+    ],
+    [
+      0.0,
+      3.0,
+      0.037065
+    ],
+    [
+      10.0,
+      0.0,
+      0.05363
+    ],
+    [
+      10.0,
+      1.0,
+      0.04158
+    ],
+    [
+      10.0,
+      3.0,
+      0.027225
+    ],
+    [
+      20.0,
+      0.0,
+      0.039255
+    ],
+    [
+      20.0,
+      1.0,
+      0.03085
+    ],
+    [
+      20.0,
+      3.0,
+      0.020785
+    ],
+    [
+      30.0,
+      0.0,
+      0.030235
+    ],
+    [
+      30.0,
+      1.0,
+      0.024125
+    ],
+    [
+      30.0,
+      3.0,
+      0.016565
+    ],
+    [
+      40.0,
+      0.0,
+      0.02407
+    ],
+    [
+      40.0,
+      1.0,
+      0.019175
+    ],
+    [
+      40.0,
+      3.0,
+      0.01344
+    ],
+    [
+      50.0,
+      0.0,
+      0.019755
+    ],
+    [
+      50.0,
+      1.0,
+      0.01597
+    ],
+    [
+      50.0,
+      3.0,
+      0.01096
+    ]
+  ],
+  "harned1943": {
+    "rows_including_repeated_series": 109,
+    "source_stars": 11,
+    "unique_cells": 66,
+    "withheld_cells": {
+      "interpolated": {
+        "n": 48,
+        "mean_signed_pct": 0.57018,
+        "median_abs_pct": 0.7079,
+        "max_abs_pct": 2.13718
+      },
+      "freshwater_only": {
+        "n": 48,
+        "mean_signed_pct": 29.35336,
+        "median_abs_pct": 14.11624,
+        "max_abs_pct": 103.31543
+      }
+    }
+  },
+  "he_morse1993": {
+    "rows": 31,
+    "inside_model_T_salt_range": {
+      "interpolated": {
+        "n": 12,
+        "mean_signed_pct": -5.14647,
+        "median_abs_pct": 2.88998,
+        "max_abs_pct": 15.04989
+      },
+      "freshwater_only": {
+        "n": 12,
+        "mean_signed_pct": 38.30757,
+        "median_abs_pct": 27.9855,
+        "max_abs_pct": 88.94471
+      }
+    },
+    "outside_T_or_salt_range_no_prediction": 19,
+    "by_C": {
+      "0.0": {
+        "CO2_partial_atm": 0.966,
+        "interpolated": {
+          "n": 4,
+          "mean_signed_pct": -2.49059,
+          "median_abs_pct": 2.04292,
+          "max_abs_pct": 9.35496
+        },
+        "freshwater_only": {
+          "n": 4,
+          "mean_signed_pct": 49.68166,
+          "median_abs_pct": 46.21709,
+          "max_abs_pct": 88.94471
+        }
+      },
+      "25.0": {
+        "CO2_partial_atm": 0.039,
+        "interpolated": {
+          "n": 4,
+          "mean_signed_pct": -3.92163,
+          "median_abs_pct": 2.88998,
+          "max_abs_pct": 9.54234
+        },
+        "freshwater_only": {
+          "n": 4,
+          "mean_signed_pct": 37.83683,
+          "median_abs_pct": 35.71626,
+          "max_abs_pct": 67.94887
+        }
+      },
+      "50.0": {
+        "CO2_partial_atm": 0.854,
+        "interpolated": {
+          "n": 4,
+          "mean_signed_pct": -9.02718,
+          "median_abs_pct": 9.46076,
+          "max_abs_pct": 15.04989
+        },
+        "freshwater_only": {
+          "n": 4,
+          "mean_signed_pct": 27.40423,
+          "median_abs_pct": 20.80752,
+          "max_abs_pct": 59.15821
+        }
+      }
+    },
+    "CO2_partial_to_total": "0.1032 MPa total per catalogue; per-row pressure explicitly CO2 partial; different p and T are confounded"
+  },
+  "bailey2018": {
+    "rows": 25,
+    "notes": "24 ice-free subzero observations in seven T-salt conditions + one independent warm method check; rows within a condition not independent climate points. Cold comparisons intentionally extrapolated for falsification, never applied.",
+    "grouped": [
+      {
+        "T_C": -10.0,
+        "NaCl_solution_g_per_kg": 151.9,
+        "NaCl_molal": 3.064643,
+        "n": 5,
+        "pCO2_microatm_min_max": [
+          1722,
+          2094
+        ],
+        "Kstar_measured_mean": 0.05968,
+        "Kstar_measured_sample_sd": 0.0090442,
+        "warm_grid_prediction": 0.0496523,
+        "relative_warm_minus_measured_pct": -16.8024,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -5.0,
+        "NaCl_solution_g_per_kg": 151.9,
+        "NaCl_molal": 3.064643,
+        "n": 3,
+        "pCO2_microatm_min_max": [
+          1309,
+          1467
+        ],
+        "Kstar_measured_mean": 0.0505667,
+        "Kstar_measured_sample_sd": 0.0124263,
+        "warm_grid_prediction": 0.0425805,
+        "relative_warm_minus_measured_pct": -15.7934,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -2.0,
+        "NaCl_solution_g_per_kg": 108.8,
+        "NaCl_molal": 2.088925,
+        "n": 3,
+        "pCO2_microatm_min_max": [
+          1656,
+          1876
+        ],
+        "Kstar_measured_mean": 0.0615333,
+        "Kstar_measured_sample_sd": 0.0019553,
+        "warm_grid_prediction": 0.048825,
+        "relative_warm_minus_measured_pct": -20.6527,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -2.0,
+        "NaCl_solution_g_per_kg": 151.9,
+        "NaCl_molal": 3.064643,
+        "n": 3,
+        "pCO2_microatm_min_max": [
+          1732,
+          1867
+        ],
+        "Kstar_measured_mean": 0.0456,
+        "Kstar_measured_sample_sd": 0.0041869,
+        "warm_grid_prediction": 0.0388305,
+        "relative_warm_minus_measured_pct": -14.8454,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -1.0,
+        "NaCl_solution_g_per_kg": 34.9,
+        "NaCl_molal": 0.61876,
+        "n": 4,
+        "pCO2_microatm_min_max": [
+          1642,
+          1983
+        ],
+        "Kstar_measured_mean": 0.0775,
+        "Kstar_measured_sample_sd": 0.004365,
+        "warm_grid_prediction": 0.0676146,
+        "relative_warm_minus_measured_pct": -12.7553,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -1.0,
+        "NaCl_solution_g_per_kg": 108.8,
+        "NaCl_molal": 2.088925,
+        "n": 3,
+        "pCO2_microatm_min_max": [
+          1786,
+          2016
+        ],
+        "Kstar_measured_mean": 0.0523,
+        "Kstar_measured_sample_sd": 0.0037027,
+        "warm_grid_prediction": 0.047259,
+        "relative_warm_minus_measured_pct": -9.6386,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": -1.0,
+        "NaCl_solution_g_per_kg": 151.9,
+        "NaCl_molal": 3.064643,
+        "n": 3,
+        "pCO2_microatm_min_max": [
+          2001,
+          2488
+        ],
+        "Kstar_measured_mean": 0.041,
+        "Kstar_measured_sample_sd": 0.000866,
+        "warm_grid_prediction": 0.0376554,
+        "relative_warm_minus_measured_pct": -8.1575,
+        "within_warm_temperature_salinity_domain": false
+      },
+      {
+        "T_C": 21.8,
+        "NaCl_solution_g_per_kg": 34.9,
+        "NaCl_molal": 0.61876,
+        "n": 1,
+        "pCO2_microatm_min_max": [
+          3075,
+          3075
+        ],
+        "Kstar_measured_mean": 0.03,
+        "Kstar_measured_sample_sd": null,
+        "warm_grid_prediction": 0.0323202,
+        "relative_warm_minus_measured_pct": 7.7339,
+        "within_warm_temperature_salinity_domain": true
+      }
+    ]
+  }
+}

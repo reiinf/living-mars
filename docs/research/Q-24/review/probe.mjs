@@ -1,0 +1,2 @@
+// Invoke the candidate through its public API. Oracle expectations are generated independently in Python.
+import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';import {readFileSync} from 'node:fs';const {solve}=await import(pathToFileURL(resolve(process.argv[2])));const cases=JSON.parse(readFileSync(0,'utf8'));console.log(JSON.stringify(cases.map(c=>solve(c.q,c.k,{law:c.law}))));

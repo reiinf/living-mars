@@ -1,0 +1,525 @@
+{
+  "reference": "finite-carbon.mjs",
+  "testedSolverSHA256": "ce4078a1c6fb98c4e07613a7b6a3017a05dfd8677698ee71b2d7f3d8cf0ce584",
+  "numberOfCases": 300,
+  "caseSeed": 920261229,
+  "numericalFailures": [],
+  "independentNumericTolerance": "1e-19 absolute + 2e-9 relative for amount/pressure; 2e-9 pHm; atoms 1e-11 relative",
+  "maxDifference": {
+    "aqMol": {
+      "maxAbs": 8.881784197001252e-16,
+      "maxRelativeAbove1e_18": 7.340561203163631e-16
+    },
+    "CO2star": {
+      "maxAbs": 8.881784197001252e-16,
+      "maxRelativeAbove1e_18": 6.84225423873467e-15
+    },
+    "HCO3": {
+      "maxAbs": 2.7755575615628914e-17,
+      "maxRelativeAbove1e_18": 2.885556216843418e-15
+    },
+    "CO3": {
+      "maxAbs": 1.3877787807814457e-17,
+      "maxRelativeAbove1e_18": 1.126251466068621e-15
+    },
+    "H": {
+      "maxAbs": 5.551115123125783e-17,
+      "maxRelativeAbove1e_18": 3.6402802265038876e-15
+    },
+    "OH": {
+      "maxAbs": 3.577867169202165e-18,
+      "maxRelativeAbove1e_18": 3.850231621929361e-15
+    },
+    "freeWaterKg": {
+      "maxAbs": 3.552713678800501e-15,
+      "maxRelativeAbove1e_18": 2.129606266497873e-16
+    },
+    "finalGasCO2Mol": {
+      "maxAbs": 1.4210854715202004e-14,
+      "maxRelativeAbove1e_18": 6.880713932263593e-15
+    },
+    "gasCO2PartialAtm": {
+      "maxAbs": 4.440892098500626e-16,
+      "maxRelativeAbove1e_18": 7.044020047596345e-15
+    },
+    "equivalentAqueousPressureAtm": {
+      "maxAbs": 4.440892098500626e-16,
+      "maxRelativeAbove1e_18": 7.044020047596345e-15
+    },
+    "pHm": {
+      "maxAbs": 1.7763568394002505e-15,
+      "maxRelativeAbove1e_18": 2.1419110144320952e-16
+    },
+    "atomH": {
+      "maxRelative": 4.536489361565177e-16
+    },
+    "atomO": {
+      "maxRelative": 4.762496524642661e-16
+    }
+  },
+  "selectedBenchmarks": [
+    {
+      "case": "analytical physical-neutral",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 0.04999999992440035,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.04999999992440035,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.10000000007559964,
+        "finalGasCO2Mol": 0.05000000007559965,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "analytical physical-neutral",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 0.03999999994556826,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.03999999994556826,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.08000000007257566,
+        "finalGasCO2Mol": 0.06000000005443174,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "analytical physical-neutral",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.06666666651546738,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.06666666651546738,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.13333333333333333,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "pure collapse",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 7.672750381836535e-05,
+        "HCO3": 2.3270639807201223e-05,
+        "CO3": 1.8563744334318764e-09,
+        "aqMol": 0.0001,
+        "pHm": 5.631857254526703,
+        "gasCO2PartialAtm": null,
+        "finalGasCO2Mol": 0.0,
+        "phase": "no-gas"
+      }
+    },
+    {
+      "case": "pure collapse",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 7.666096540451076e-05,
+        "HCO3": 2.3260517257243732e-05,
+        "CO3": 1.8563696189286096e-09,
+        "aqMol": 9.992333903137341e-05,
+        "pHm": 5.6320450840545195,
+        "gasCO2PartialAtm": 0.00015332193725317174,
+        "finalGasCO2Mol": 7.666096862658588e-08,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "pure collapse",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.09999984842036942,
+        "HCO3": 0.0008413910623743371,
+        "CO3": 1.8620719036028387e-09,
+        "aqMol": 0.10084124134481566,
+        "pHm": 4.0749985527410875,
+        "gasCO2PartialAtm": 0.2,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles neutral-only lab control",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 0.058658267088872514,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.058658267088872514,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.10782919815045056,
+        "finalGasCO2Mol": 31.139098753302818,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles neutral-only lab control",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 0.058564647537932585,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.058564647537932585,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.10765710099160058,
+        "finalGasCO2Mol": 31.139192372853756,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles neutral-only lab control",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.05867479226809046,
+        "HCO3": 0.0,
+        "CO3": 0.0,
+        "aqMol": 0.05867479226809046,
+        "pHm": 6.9,
+        "gasCO2PartialAtm": 0.10785957574107499,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual baseline",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 0.0586580286777148,
+        "HCO3": 0.0005752831594593597,
+        "CO3": 1.4840066882371316e-09,
+        "aqMol": 0.05923331332118085,
+        "pHm": 4.1415541973593655,
+        "gasCO2PartialAtm": 0.10782889986732988,
+        "finalGasCO2Mol": 31.138523707070508,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual baseline",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 0.05856349265947967,
+        "HCO3": 0.0005748193936198786,
+        "CO3": 1.4840066763294055e-09,
+        "aqMol": 0.059138313537106225,
+        "pHm": 4.141904442563887,
+        "gasCO2PartialAtm": 0.10765511766404126,
+        "finalGasCO2Mol": 31.138618706854583,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual baseline",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.05867471608817563,
+        "HCO3": 0.0005753649841598785,
+        "CO3": 1.484006690335214e-09,
+        "aqMol": 0.0592500825563422,
+        "pHm": 4.1414924310184995,
+        "gasCO2PartialAtm": 0.10785957574107499,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual plus1mM",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 0.05865600155192173,
+        "HCO3": 0.008010377865437917,
+        "CO3": 2.877355690339345e-07,
+        "aqMol": 0.06666666715292868,
+        "pHm": 5.285340548328266,
+        "gasCO2PartialAtm": 0.1078250432575878,
+        "finalGasCO2Mol": 31.13109035323876,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual plus1mM",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 0.058549604724260206,
+        "HCO3": 0.008010302235563349,
+        "CO3": 2.8825300134742775e-07,
+        "aqMol": 0.0665601952128249,
+        "pHm": 5.28612493525446,
+        "gasCO2PartialAtm": 0.10762945809472606,
+        "finalGasCO2Mol": 31.131196825178865,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual plus1mM",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.05867478695793018,
+        "HCO3": 0.008010391218086131,
+        "CO3": 2.8764440614860695e-07,
+        "aqMol": 0.06668546582042245,
+        "pHm": 5.285202205638683,
+        "gasCO2PartialAtm": 0.10785957574107499,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual minus1mM",
+      "law": "piston",
+      "oracle": {
+        "CO2star": 0.058658250091541214,
+        "HCO3": 4.131270175970616e-05,
+        "CO3": 7.653112417241624e-12,
+        "aqMol": 0.05869956280095403,
+        "pHm": 2.9977544949582167,
+        "gasCO2PartialAtm": 0.10782917673020004,
+        "finalGasCO2Mol": 31.139057457590734,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual minus1mM",
+      "law": "rigid",
+      "oracle": {
+        "CO2star": 0.058564564791003845,
+        "HCO3": 4.124705768334527e-05,
+        "CO3": 7.641014569972345e-12,
+        "aqMol": 0.05860581185632821,
+        "pHm": 2.9977580537632917,
+        "gasCO2PartialAtm": 0.10765695867476945,
+        "finalGasCO2Mol": 31.139151208535363,
+        "phase": "gas-present"
+      }
+    },
+    {
+      "case": "IX101-Valles counterfactual minus1mM",
+      "law": "imposed",
+      "oracle": {
+        "CO2star": 0.058674786920169565,
+        "HCO3": 4.132428879014921e-05,
+        "CO3": 7.655247823525673e-12,
+        "aqMol": 0.05871611121661496,
+        "pHm": 2.997753866786015,
+        "gasCO2PartialAtm": 0.10785957574107499,
+        "finalGasCO2Mol": null,
+        "phase": "gas-present"
+      }
+    }
+  ],
+  "IX101VallesK0Conditional": 0.06825789160675375,
+  "empirical": {
+    "saline": [
+      {
+        "T_C": 0,
+        "p_atm": 0.966,
+        "m_NaCl": 0.5,
+        "observed_mmol_per_kgH2O": 63.6,
+        "predicted_mmol_per_kgH2O": 64.60015012329724,
+        "error_pct": 1.5725630869453333
+      },
+      {
+        "T_C": 0,
+        "p_atm": 0.966,
+        "m_NaCl": 1,
+        "observed_mmol_per_kgH2O": 57.8,
+        "predicted_mmol_per_kgH2O": 56.576468153074416,
+        "error_pct": -2.1168371054075763
+      },
+      {
+        "T_C": 0,
+        "p_atm": 0.966,
+        "m_NaCl": 2,
+        "observed_mmol_per_kgH2O": 45.7,
+        "predicted_mmol_per_kgH2O": 44.35154195759906,
+        "error_pct": -2.9506740533937426
+      },
+      {
+        "T_C": 0,
+        "p_atm": 0.966,
+        "m_NaCl": 3,
+        "observed_mmol_per_kgH2O": 39.5,
+        "predicted_mmol_per_kgH2O": 35.720987953150825,
+        "error_pct": -9.567119105947274
+      },
+      {
+        "T_C": 25,
+        "p_atm": 0.039,
+        "m_NaCl": 0.5,
+        "observed_mmol_per_kgH2O": 1.2,
+        "predicted_mmol_per_kgH2O": 1.1845678586076116,
+        "error_pct": -1.2860117826990258
+      },
+      {
+        "T_C": 25,
+        "p_atm": 0.039,
+        "m_NaCl": 1,
+        "observed_mmol_per_kgH2O": 1.1,
+        "predicted_mmol_per_kgH2O": 1.0587143629989373,
+        "error_pct": -3.7532397273693507
+      },
+      {
+        "T_C": 25,
+        "p_atm": 0.039,
+        "m_NaCl": 2,
+        "observed_mmol_per_kgH2O": 0.9,
+        "predicted_mmol_per_kgH2O": 0.864165008874212,
+        "error_pct": -3.9816656806431094
+      },
+      {
+        "T_C": 25,
+        "p_atm": 0.039,
+        "m_NaCl": 3,
+        "observed_mmol_per_kgH2O": 0.8,
+        "predicted_mmol_per_kgH2O": 0.7206537814996833,
+        "error_pct": -9.918277312539592
+      },
+      {
+        "T_C": 50,
+        "p_atm": 0.854,
+        "m_NaCl": 0.5,
+        "observed_mmol_per_kgH2O": 15.5,
+        "predicted_mmol_per_kgH2O": 15.166736418219271,
+        "error_pct": -2.1500876243918055
+      },
+      {
+        "T_C": 50,
+        "p_atm": 0.854,
+        "m_NaCl": 1,
+        "observed_mmol_per_kgH2O": 14.7,
+        "predicted_mmol_per_kgH2O": 13.662313621066572,
+        "error_pct": -7.059091013152575
+      },
+      {
+        "T_C": 50,
+        "p_atm": 0.854,
+        "m_NaCl": 2,
+        "observed_mmol_per_kgH2O": 13.3,
+        "predicted_mmol_per_kgH2O": 11.257082945707305,
+        "error_pct": -15.36027860370448
+      },
+      {
+        "T_C": 50,
+        "p_atm": 0.854,
+        "m_NaCl": 3,
+        "observed_mmol_per_kgH2O": 10.6,
+        "predicted_mmol_per_kgH2O": 9.417205350089981,
+        "error_pct": -11.15844009349074
+      }
+    ],
+    "historical_pure_water": [
+      {
+        "T_C": 0,
+        "pCO2_atm_from_air_ideal": 0.09144899574258816,
+        "measured_mmol_L": 8.05,
+        "pred_bounds_mmol_L": [
+          6.935709056229306,
+          7.019948437479054
+        ],
+        "error_pct_bounds": [
+          -13.842123525101801,
+          -12.795671584111135
+        ]
+      },
+      {
+        "T_C": 10,
+        "pCO2_atm_from_air_ideal": 0.11524333429953791,
+        "measured_mmol_L": 6.86,
+        "pred_bounds_mmol_L": [
+          6.105291814380687,
+          6.179445156255756
+        ],
+        "error_pct_bounds": [
+          -11.001577049844224,
+          -9.920624544376732
+        ]
+      },
+      {
+        "T_C": 20,
+        "pCO2_atm_from_air_ideal": 0.10271534901932303,
+        "measured_mmol_L": 4.68,
+        "pred_bounds_mmol_L": [
+          3.989784013711464,
+          4.038242928857757
+        ],
+        "error_pct_bounds": [
+          -14.74820483522512,
+          -13.712757930389795
+        ]
+      },
+      {
+        "T_C": 30,
+        "pCO2_atm_from_air_ideal": 0.10398038640349534,
+        "measured_mmol_L": 3.59,
+        "pred_bounds_mmol_L": [
+          3.0935064823555063,
+          3.1310794355824965
+        ],
+        "error_pct_bounds": [
+          -13.829902998453857,
+          -12.783302630014026
+        ]
+      },
+      {
+        "T_C": 40,
+        "pCO2_atm_from_air_ideal": 0.10689645902188032,
+        "measured_mmol_L": 3.05,
+        "pred_bounds_mmol_L": [
+          2.533926629668056,
+          2.564703066465644
+        ],
+        "error_pct_bounds": [
+          -16.920438371539138,
+          -15.91137486997889
+        ]
+      },
+      {
+        "T_C": 50,
+        "pCO2_atm_from_air_ideal": 0.11322689761417103,
+        "measured_mmol_L": 2.68,
+        "pred_bounds_mmol_L": [
+          2.2164873636222886,
+          2.2434082627755956
+        ],
+        "error_pct_bounds": [
+          -17.295247626034016,
+          -16.290736463597188
+        ]
+      }
+    ]
+  },
+  "empiricalScores": {
+    "HeMorse0C": {
+      "n": 4,
+      "medianAbsPct": 2.533755579400659,
+      "minPct": -9.567119105947274,
+      "maxPct": 1.5725630869453333,
+      "over5pct": 1
+    },
+    "HeMorse25C": {
+      "n": 4,
+      "medianAbsPct": 3.8674527040062303,
+      "minPct": -9.918277312539592,
+      "maxPct": -1.2860117826990258,
+      "over5pct": 1
+    },
+    "HeMorse50C": {
+      "n": 4,
+      "medianAbsPct": 9.108765553321657,
+      "minPct": -15.36027860370448,
+      "maxPct": -2.1500876243918055,
+      "over5pct": 3
+    },
+    "HantzschVagt": {
+      "n": 6,
+      "minPct": -17.295247626034016,
+      "maxPct": -9.920624544376732,
+      "belowWithinEntireDensityEnvelope": 6
+    }
+  },
+  "notes": "Free-molal negative-log is not measured electrode/activity pH. IX101 Valles uses HD K0 but synthetic K1,K2,Kw for counterfactuals except physical-only control. No canonical pH, flux, minerals or carbon debit."
+}
