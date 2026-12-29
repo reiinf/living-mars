@@ -1,0 +1,2404 @@
+{
+  "source": "Published IX input; exact 0..36525 integer age plus quarter-day from nearest integer wet boundaries. flow residual uses previous integer sample; at integer endpoint current flow is for next day; do not use partial sample flow as previous elapsed flux.",
+  "base": {
+    "historyRevision": "coupled-water-genesis-v1",
+    "dataSHA256": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a"
+  },
+  "daily": {
+    "valles": {
+      "wetIntervals": [
+        {
+          "start": 46,
+          "end": 1248
+        },
+        {
+          "start": 1258,
+          "end": 1287
+        },
+        {
+          "start": 1309,
+          "end": 1327
+        }
+      ],
+      "warmIntervals": [
+        {
+          "start": 100,
+          "end": 750
+        },
+        {
+          "start": 769,
+          "end": 790
+        },
+        {
+          "start": 824,
+          "end": 829
+        }
+      ],
+      "maxLiquid": {
+        "age": 821,
+        "id": "valles",
+        "waterKg": 7.986359426077236,
+        "iceKg": 0,
+        "vaporKg": 0.01364057392277492,
+        "tC": -0.6872962901885815,
+        "salinity": 0.2571119055378735,
+        "pco2Mbar": 229.2128175794075,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00020123511097589118,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 2,
+      "lossOnlyFreeze": 248,
+      "lossOnlyVapor": 338,
+      "lossBoth": 28,
+      "lossNetDespiteMelting": 0,
+      "lossNetDespiteCondensation": 248,
+      "waterClosureAbsMax": 1.5829351718288365e-15,
+      "flowDeltaClosureAbsMax": 1.5543122344752192e-15,
+      "fullSteps": 36525,
+      "warmToUnsupported": [
+        {
+          "from": {
+            "age": 750,
+            "id": "valles",
+            "waterKg": 7.9835724448401475,
+            "iceKg": 0,
+            "vaporKg": 0.01642755515986284,
+            "tC": 0.12697730548958472,
+            "salinity": 0.2572016606019776,
+            "pco2Mbar": 225.58042951677632,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0004349438419800526
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 751,
+            "id": "valles",
+            "waterKg": 7.9840073886821274,
+            "iceKg": 0,
+            "vaporKg": 0.01599261131788279,
+            "tC": -0.21309352617480276,
+            "salinity": 0.2571876490570253,
+            "pco2Mbar": 225.77409896029266,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00041270696323643006
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 790,
+            "id": "valles",
+            "waterKg": 7.983854686478165,
+            "iceKg": 0,
+            "vaporKg": 0.01614531352184861,
+            "tC": 0.15556090842970827,
+            "salinity": 0.2571925681246167,
+            "pco2Mbar": 227.228297923755,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003806381580583157
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 791,
+            "id": "valles",
+            "waterKg": 7.984235324636224,
+            "iceKg": 0,
+            "vaporKg": 0.015764675363790295,
+            "tC": -0.23232155664129284,
+            "salinity": 0.25718030679946574,
+            "pco2Mbar": 227.39741645220474,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00039457383754996537
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 829,
+            "id": "valles",
+            "waterKg": 7.985085273732694,
+            "iceKg": 0,
+            "vaporKg": 0.014914726267316505,
+            "tC": 0.007085871860806522,
+            "salinity": 0.25715293199232203,
+            "pco2Mbar": 229.0298650064269,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00005667960134479506
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 830,
+            "id": "valles",
+            "waterKg": 7.985141953334039,
+            "iceKg": 0,
+            "vaporKg": 0.01485804666597171,
+            "tC": -0.1951879400440208,
+            "salinity": 0.25715110668655355,
+            "pco2Mbar": 229.08253625637292,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00011397301899607482
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": false
+          }
+        }
+      ],
+      "lastWet": {
+        "age": 1327,
+        "id": "valles",
+        "waterKg": 0.09189386987495209,
+        "iceKg": 7.905874518626863,
+        "vaporKg": 0.0022316114982036473,
+        "tC": -21.2,
+        "salinity": 5.1627152642109575,
+        "pco2Mbar": 245.48026297310943,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.09189386987495209,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0000482960240670299,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 46,
+        "id": "valles",
+        "waterKg": 0.40169848501609995,
+        "iceKg": 7.591370107357781,
+        "vaporKg": 0.006931407626121188,
+        "tC": -20.93286432739819,
+        "salinity": 5.111764586980648,
+        "pco2Mbar": 68.21976596214178,
+        "flows": {
+          "melt": 0.012701674956419273,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0003290301674416635,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 1327,
+          "id": "valles",
+          "waterKg": 0.09189386987495209,
+          "iceKg": 7.905874518626863,
+          "vaporKg": 0.0022316114982036473,
+          "tC": -21.2,
+          "salinity": 5.1627152642109575,
+          "pco2Mbar": 245.48026297310943,
+          "flows": {
+            "melt": 0,
+            "freeze": 0.09189386987495209,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.0000482960240670299,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 1328,
+          "id": "valles",
+          "waterKg": 0,
+          "iceKg": 7.9978166845258825,
+          "vaporKg": 0.0021833154741366175,
+          "tC": -21.563269604403896,
+          "salinity": null,
+          "pco2Mbar": 245.51882791611172,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.00005858577835534576,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.09194216589901938,
+        "deltaVaporKg": -0.00004829602406702981
+      },
+      "rowsWithFreezeAndMelt": 179,
+      "rowsWithEvapAndCondense": 0
+    },
+    "hellas": {
+      "wetIntervals": [
+        {
+          "start": 42,
+          "end": 1385
+        },
+        {
+          "start": 1406,
+          "end": 1423
+        }
+      ],
+      "warmIntervals": [
+        {
+          "start": 103,
+          "end": 849
+        },
+        {
+          "start": 863,
+          "end": 887
+        }
+      ],
+      "maxLiquid": {
+        "age": 860,
+        "id": "hellas",
+        "waterKg": 23.984207909110182,
+        "iceKg": 0,
+        "vaporKg": 0.01579209088982204,
+        "tC": -0.42360615824293946,
+        "salinity": 0.17122834309396684,
+        "pco2Mbar": 269.6100720119256,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.000012968637651004801,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 1,
+      "lossOnlyFreeze": 254,
+      "lossOnlyVapor": 375,
+      "lossBoth": 40,
+      "lossNetDespiteMelting": 0,
+      "lossNetDespiteCondensation": 254,
+      "waterClosureAbsMax": 6.699502064222429e-15,
+      "flowDeltaClosureAbsMax": 7.105427357601002e-15,
+      "fullSteps": 36525,
+      "warmToUnsupported": [
+        {
+          "from": {
+            "age": 849,
+            "id": "hellas",
+            "waterKg": 23.982184360106565,
+            "iceKg": 0,
+            "vaporKg": 0.017815639893437363,
+            "tC": 0.10687155904524223,
+            "salinity": 0.1712427908581011,
+            "pco2Mbar": 268.4895680393312,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00033631181326315446
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 850,
+            "id": "hellas",
+            "waterKg": 23.98252067191983,
+            "iceKg": 0,
+            "vaporKg": 0.01747932808017421,
+            "tC": -0.10738513750129511,
+            "salinity": 0.17124038948527256,
+            "pco2Mbar": 268.63979136620355,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003155305005942779
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 887,
+            "id": "hellas",
+            "waterKg": 23.98240820832775,
+            "iceKg": 0,
+            "vaporKg": 0.017591791672244526,
+            "tC": 0.2285808839943396,
+            "salinity": 0.17124119250343248,
+            "pco2Mbar": 270.1911816339499,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00028923929416863986
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 888,
+            "id": "hellas",
+            "waterKg": 23.98269744762192,
+            "iceKg": 0,
+            "vaporKg": 0.017302552378075885,
+            "tC": -0.07492362592023034,
+            "salinity": 0.17123912727779386,
+            "pco2Mbar": 270.32878443112963,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003059848697612988
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": false
+          }
+        }
+      ],
+      "lastWet": {
+        "age": 1423,
+        "id": "hellas",
+        "waterKg": 0.7381065014910804,
+        "iceKg": 23.25949707911464,
+        "vaporKg": 0.002396419394373727,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 293.34798338524416,
+        "flows": {
+          "melt": 0.00021741282661946748,
+          "freeze": 0.7383529606713355,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.000029046353635624435
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 42,
+        "id": "hellas",
+        "waterKg": 0.7978167943082716,
+        "iceKg": 23.19367557743011,
+        "vaporKg": 0.008507628261621623,
+        "tC": -21.12024422762109,
+        "salinity": 5.147517838677282,
+        "pco2Mbar": 75.71494638124197,
+        "flows": {
+          "melt": 0.011872674671173145,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00009569191722487369,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 1423,
+          "id": "hellas",
+          "waterKg": 0.7381065014910804,
+          "iceKg": 23.25949707911464,
+          "vaporKg": 0.002396419394373727,
+          "tC": -21.2,
+          "salinity": 5.162715264210958,
+          "pco2Mbar": 293.34798338524416,
+          "flows": {
+            "melt": 0.00021741282661946748,
+            "freeze": 0.7383529606713355,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0.000029046353635624435
+          },
+          "flowBasisSeconds": 0,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 1424,
+          "id": "hellas",
+          "waterKg": 0,
+          "iceKg": 23.997632626959355,
+          "vaporKg": 0.002367373040738103,
+          "tC": -21.23232071190163,
+          "salinity": null,
+          "pco2Mbar": 293.390533741722,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.000032108474544478506,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.7381355478447134,
+        "deltaVaporKg": -0.000029046353635624276
+      },
+      "rowsWithFreezeAndMelt": 221,
+      "rowsWithEvapAndCondense": 0
+    },
+    "olympus": {
+      "wetIntervals": [
+        {
+          "start": 136,
+          "end": 519
+        },
+        {
+          "start": 536,
+          "end": 560
+        },
+        {
+          "start": 585,
+          "end": 600
+        }
+      ],
+      "warmIntervals": [],
+      "maxLiquid": {
+        "age": 279,
+        "id": "olympus",
+        "waterKg": 0.1465160991081745,
+        "iceKg": 1.8280223618337275,
+        "vaporKg": 0.02546153905809689,
+        "tC": -10.610488076833295,
+        "salinity": 2.919741844707108,
+        "pco2Mbar": 33.2455095908057,
+        "flows": {
+          "melt": 0.00021490306482946364,
+          "freeze": 0.000007263456965778126,
+          "sublimation": 0,
+          "evaporation": 0.00023486737578359962,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 2,
+      "lossOnlyFreeze": 192,
+      "lossOnlyVapor": 4,
+      "lossBoth": 18,
+      "lossNetDespiteMelting": 4,
+      "lossNetDespiteCondensation": 192,
+      "waterClosureAbsMax": 4.0592529337857286e-16,
+      "flowDeltaClosureAbsMax": 4.163336342344337e-16,
+      "fullSteps": 36525,
+      "warmToUnsupported": [],
+      "lastWet": {
+        "age": 600,
+        "id": "olympus",
+        "waterKg": 0.08341510334195404,
+        "iceKg": 1.9077896117267577,
+        "vaporKg": 0.008795284931286222,
+        "tC": -21.02020324343788,
+        "salinity": 5.128437996842139,
+        "pco2Mbar": 39.711698978978234,
+        "flows": {
+          "melt": 0.0016831664243844857,
+          "freeze": 0.0853231408006358,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00022487103429728484
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 136,
+        "id": "olympus",
+        "waterKg": 0.0836933442880482,
+        "iceKg": 1.9036276537944934,
+        "vaporKg": 0.012679001917456918,
+        "tC": -20.930894479475068,
+        "salinity": 5.111388356248074,
+        "pco2Mbar": 23.83447893912527,
+        "flows": {
+          "melt": 0.002278819404562746,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0005836957305770484,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 600,
+          "id": "olympus",
+          "waterKg": 0.08341510334195404,
+          "iceKg": 1.9077896117267577,
+          "vaporKg": 0.008795284931286222,
+          "tC": -21.02020324343788,
+          "salinity": 5.128437996842139,
+          "pco2Mbar": 39.711698978978234,
+          "flows": {
+            "melt": 0.0016831664243844857,
+            "freeze": 0.0853231408006358,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0.00022487103429728484
+          },
+          "flowBasisSeconds": 0,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 601,
+          "id": "olympus",
+          "waterKg": 0,
+          "iceKg": 1.991429586103009,
+          "vaporKg": 0.008570413896988937,
+          "tC": -21.32417531148097,
+          "salinity": null,
+          "pco2Mbar": 39.734874434443675,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.00024370871857130717,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.08363997437625126,
+        "deltaVaporKg": -0.00022487103429728525
+      },
+      "rowsWithFreezeAndMelt": 45,
+      "rowsWithEvapAndCondense": 0
+    }
+  },
+  "quarter": {
+    "valles": {
+      "wetIntervals": [
+        {
+          "start": 45.5,
+          "end": 1248.25
+        },
+        {
+          "start": 1257.25,
+          "end": 1287
+        },
+        {
+          "start": 1308.75,
+          "end": 1327
+        }
+      ],
+      "warmIntervals": [
+        {
+          "start": 100,
+          "end": 750.25
+        },
+        {
+          "start": 768.5,
+          "end": 790.25
+        },
+        {
+          "start": 823.5,
+          "end": 829
+        }
+      ],
+      "maxLiquid": {
+        "age": 820.75,
+        "id": "valles",
+        "waterKg": 7.986389117180584,
+        "iceKg": 0,
+        "vaporKg": 0.013610882819426625,
+        "tC": -0.7935861543409906,
+        "salinity": 0.25711094966957715,
+        "pco2Mbar": 229.21434924914288,
+        "flows": {
+          "melt": 0.4236021248747974,
+          "freeze": 0.0007589679103761071,
+          "sublimation": 0,
+          "evaporation": 0.00012458209586914848,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 64800,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 2,
+      "lossOnlyFreeze": 979,
+      "lossOnlyVapor": 1357,
+      "lossBoth": 114,
+      "lossNetDespiteMelting": 0,
+      "lossNetDespiteCondensation": 979,
+      "waterClosureAbsMax": 2.976785484776201e-15,
+      "flowDeltaClosureAbsMax": 0,
+      "fullSteps": 0,
+      "warmToUnsupported": [
+        {
+          "from": {
+            "age": 750.25,
+            "id": "valles",
+            "waterKg": 7.983683472186094,
+            "iceKg": 0,
+            "vaporKg": 0.0163165278139165,
+            "tC": 0.034964468453340114,
+            "salinity": 0.2571980837545425,
+            "pco2Mbar": 225.62962102789015,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0004349438419800526
+            },
+            "flowBasisSeconds": 21600,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 750.5,
+            "id": "valles",
+            "waterKg": 7.983793348131786,
+            "iceKg": 0,
+            "vaporKg": 0.016206651868224467,
+            "tC": -0.05221631240833746,
+            "salinity": 0.2571945440984605,
+            "pco2Mbar": 225.67842811256338,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0004349438419800526
+            },
+            "flowBasisSeconds": 43200,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 790.25,
+            "id": "valles",
+            "waterKg": 7.983948598652622,
+            "iceKg": 0,
+            "vaporKg": 0.016051401347390803,
+            "tC": 0.05059582409994749,
+            "salinity": 0.25718954286549484,
+            "pco2Mbar": 227.27011986814222,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003806381580583157
+            },
+            "flowBasisSeconds": 21600,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 790.5,
+            "id": "valles",
+            "waterKg": 7.9840439231656894,
+            "iceKg": 0,
+            "vaporKg": 0.015956076834324158,
+            "tC": -0.048846161739363556,
+            "salinity": 0.25718647218249563,
+            "pco2Mbar": 227.31245094076925,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.0003806381580583157
+            },
+            "flowBasisSeconds": 43200,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 829,
+            "id": "valles",
+            "waterKg": 7.985085273732694,
+            "iceKg": 0,
+            "vaporKg": 0.014914726267316505,
+            "tC": 0.007085871860806522,
+            "salinity": 0.25715293199232203,
+            "pco2Mbar": 229.0298650064269,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00005667960134479506
+            },
+            "flowBasisSeconds": 0,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 829.25,
+            "id": "valles",
+            "waterKg": 7.985094031722242,
+            "iceKg": 0,
+            "vaporKg": 0.014905968277768982,
+            "tC": -0.04767112664535297,
+            "salinity": 0.2571526499489696,
+            "pco2Mbar": 229.04111088983282,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00005667960134479506
+            },
+            "flowBasisSeconds": 21600,
+            "wet": true,
+            "warm": false
+          }
+        }
+      ],
+      "lastWet": {
+        "age": 1327,
+        "id": "valles",
+        "waterKg": 0.09189386987495209,
+        "iceKg": 7.905874518626863,
+        "vaporKg": 0.0022316114982036473,
+        "tC": -21.2,
+        "salinity": 5.1627152642109575,
+        "pco2Mbar": 245.48026297310943,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.09189386987495209,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0000482960240670299,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 45.5,
+        "id": "valles",
+        "waterKg": 0.21767817529361055,
+        "iceKg": 7.775534738584435,
+        "vaporKg": 0.006787086121956263,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 67.72865681366815,
+        "flows": {
+          "melt": 0.40422572879716856,
+          "freeze": 0.002229396419432178,
+          "sublimation": 0,
+          "evaporation": 0.00029784736163647365,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 43200,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 1327,
+          "id": "valles",
+          "waterKg": 0.09189386987495209,
+          "iceKg": 7.905874518626863,
+          "vaporKg": 0.0022316114982036473,
+          "tC": -21.2,
+          "salinity": 5.1627152642109575,
+          "pco2Mbar": 245.48026297310943,
+          "flows": {
+            "melt": 0,
+            "freeze": 0.09189386987495209,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.0000482960240670299,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 1327.25,
+          "id": "valles",
+          "waterKg": 0,
+          "iceKg": 7.99777932542112,
+          "vaporKg": 0.002220674578899009,
+          "tC": -21.26053238584666,
+          "salinity": null,
+          "pco2Mbar": 245.48946180504677,
+          "flows": {
+            "melt": 0,
+            "freeze": 0.09189386987495209,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.0000482960240670299,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 21600,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.09190480679425672,
+        "deltaVaporKg": -0.000010936919304638075
+      },
+      "rowsWithFreezeAndMelt": 0,
+      "rowsWithEvapAndCondense": 0
+    },
+    "hellas": {
+      "wetIntervals": [
+        {
+          "start": 41.25,
+          "end": 1385.25
+        },
+        {
+          "start": 1405.25,
+          "end": 1423.75
+        }
+      ],
+      "warmIntervals": [
+        {
+          "start": 102.75,
+          "end": 849.25
+        },
+        {
+          "start": 862.5,
+          "end": 887.5
+        }
+      ],
+      "maxLiquid": {
+        "age": 860.25,
+        "id": "hellas",
+        "waterKg": 23.984208649169393,
+        "iceKg": 0,
+        "vaporKg": 0.01579135083061304,
+        "tC": -0.38214992275090603,
+        "salinity": 0.1712283378105275,
+        "pco2Mbar": 269.6203921889596,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.000012968637651004801,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 21600,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 1,
+      "lossOnlyFreeze": 1011,
+      "lossOnlyVapor": 1509,
+      "lossBoth": 161,
+      "lossNetDespiteMelting": 0,
+      "lossNetDespiteCondensation": 1011,
+      "waterClosureAbsMax": 9.061328076764852e-15,
+      "flowDeltaClosureAbsMax": 0,
+      "fullSteps": 0,
+      "warmToUnsupported": [
+        {
+          "from": {
+            "age": 849.25,
+            "id": "hellas",
+            "waterKg": 23.982270445278502,
+            "iceKg": 0,
+            "vaporKg": 0.01772955472149953,
+            "tC": 0.0510080121753357,
+            "salinity": 0.1712421761763041,
+            "pco2Mbar": 268.5277621129697,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00033631181326315446
+            },
+            "flowBasisSeconds": 21600,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 849.5,
+            "id": "hellas",
+            "waterKg": 23.98235527550158,
+            "iceKg": 0,
+            "vaporKg": 0.017644724498423185,
+            "tC": -0.0032934381410835334,
+            "salinity": 0.17124157045964958,
+            "pco2Mbar": 268.56555787480045,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00033631181326315446
+            },
+            "flowBasisSeconds": 43200,
+            "wet": true,
+            "warm": false
+          }
+        },
+        {
+          "from": {
+            "age": 887.5,
+            "id": "hellas",
+            "waterKg": 23.982550952530367,
+            "iceKg": 0,
+            "vaporKg": 0.017449047469629816,
+            "tC": 0.07251218337380669,
+            "salinity": 0.17124017327543098,
+            "pco2Mbar": 270.25935741441344,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00028923929416863986
+            },
+            "flowBasisSeconds": 43200,
+            "wet": true,
+            "warm": true
+          },
+          "to": {
+            "age": 887.75,
+            "id": "hellas",
+            "waterKg": 23.9826239029251,
+            "iceKg": 0,
+            "vaporKg": 0.01737609707489817,
+            "tC": -0.002253915336744309,
+            "salinity": 0.17123965239671957,
+            "pco2Mbar": 270.2939704675606,
+            "flows": {
+              "melt": 0,
+              "freeze": 0,
+              "sublimation": 0,
+              "evaporation": 0,
+              "deposition": 0,
+              "condensation": 0.00028923929416863986
+            },
+            "flowBasisSeconds": 64800,
+            "wet": true,
+            "warm": false
+          }
+        }
+      ],
+      "lastWet": {
+        "age": 1423.75,
+        "id": "hellas",
+        "waterKg": 0.11514731755141072,
+        "iceKg": 23.88247870976563,
+        "vaporKg": 0.0023739726830600064,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 293.3801333836294,
+        "flows": {
+          "melt": 0.00021741282661946748,
+          "freeze": 0.7383529606713355,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.000029046353635624435
+        },
+        "flowBasisSeconds": 64800,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 41.25,
+        "id": "hellas",
+        "waterKg": 0.24744995757305382,
+        "iceKg": 23.744109639475038,
+        "vaporKg": 0.008440402951914349,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 74.85099632445277,
+        "flows": {
+          "melt": 0.7986022133742269,
+          "freeze": 0.0006928537984797201,
+          "sublimation": 0,
+          "evaporation": 0.00009256526747558719,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 21600,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 1423.75,
+          "id": "hellas",
+          "waterKg": 0.11514731755141072,
+          "iceKg": 23.88247870976563,
+          "vaporKg": 0.0023739726830600064,
+          "tC": -21.2,
+          "salinity": 5.162715264210958,
+          "pco2Mbar": 293.3801333836294,
+          "flows": {
+            "melt": 0.00021741282661946748,
+            "freeze": 0.7383529606713355,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0.000029046353635624435
+          },
+          "flowBasisSeconds": 64800,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 1424,
+          "id": "hellas",
+          "waterKg": 0,
+          "iceKg": 23.997632626959355,
+          "vaporKg": 0.002367373040738103,
+          "tC": -21.23232071190163,
+          "salinity": null,
+          "pco2Mbar": 293.390533741722,
+          "flows": {
+            "melt": 0,
+            "freeze": 0,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0.000032108474544478506,
+            "condensation": 0
+          },
+          "flowBasisSeconds": 0,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.11515391719372658,
+        "deltaVaporKg": -0.000006599642321903493
+      },
+      "rowsWithFreezeAndMelt": 0,
+      "rowsWithEvapAndCondense": 0
+    },
+    "olympus": {
+      "wetIntervals": [
+        {
+          "start": 135.5,
+          "end": 519.25
+        },
+        {
+          "start": 535.25,
+          "end": 560
+        },
+        {
+          "start": 585,
+          "end": 600.5
+        }
+      ],
+      "warmIntervals": [],
+      "maxLiquid": {
+        "age": 279,
+        "id": "olympus",
+        "waterKg": 0.1465160991081745,
+        "iceKg": 1.8280223618337275,
+        "vaporKg": 0.02546153905809689,
+        "tC": -10.610488076833295,
+        "salinity": 2.919741844707108,
+        "pco2Mbar": 33.2455095908057,
+        "flows": {
+          "melt": 0.00021490306482946364,
+          "freeze": 0.000007263456965778126,
+          "sublimation": 0,
+          "evaporation": 0.00023486737578359962,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      "minTraceLiquid": null,
+      "wetReentries": 2,
+      "lossOnlyFreeze": 760,
+      "lossOnlyVapor": 16,
+      "lossBoth": 74,
+      "lossNetDespiteMelting": 16,
+      "lossNetDespiteCondensation": 760,
+      "waterClosureAbsMax": 5.984795992119984e-16,
+      "flowDeltaClosureAbsMax": 0,
+      "fullSteps": 0,
+      "warmToUnsupported": [],
+      "lastWet": {
+        "age": 600.5,
+        "id": "olympus",
+        "waterKg": 0.060882496619679136,
+        "iceKg": 1.930431564895631,
+        "vaporKg": 0.008685938484688077,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 39.72298102903362,
+        "flows": {
+          "melt": 0.0016831664243844857,
+          "freeze": 0.0853231408006358,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00022487103429728484
+        },
+        "flowBasisSeconds": 43200,
+        "wet": true,
+        "warm": false
+      },
+      "firstWet": {
+        "age": 135.5,
+        "id": "olympus",
+        "waterKg": 0.08291790174114524,
+        "iceKg": 1.9046779733500168,
+        "vaporKg": 0.012404124908836472,
+        "tC": -21.181492445730978,
+        "salinity": 5.159189710623306,
+        "pco2Mbar": 23.799643241854266,
+        "flows": {
+          "melt": 0.08426731237582727,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0005739680877790734,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 43200,
+        "wet": true,
+        "warm": false
+      },
+      "fullFreezeAtExit": {
+        "from": {
+          "age": 600.5,
+          "id": "olympus",
+          "waterKg": 0.060882496619679136,
+          "iceKg": 1.930431564895631,
+          "vaporKg": 0.008685938484688077,
+          "tC": -21.2,
+          "salinity": 5.162715264210958,
+          "pco2Mbar": 39.72298102903362,
+          "flows": {
+            "melt": 0.0016831664243844857,
+            "freeze": 0.0853231408006358,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0.00022487103429728484
+          },
+          "flowBasisSeconds": 43200,
+          "wet": true,
+          "warm": false
+        },
+        "to": {
+          "age": 600.75,
+          "id": "olympus",
+          "waterKg": 0,
+          "iceKg": 1.9913710279727719,
+          "vaporKg": 0.008628972027226057,
+          "tC": -21.24014945837765,
+          "salinity": null,
+          "pco2Mbar": 39.72884893471483,
+          "flows": {
+            "melt": 0.0016831664243844857,
+            "freeze": 0.0853231408006358,
+            "sublimation": 0,
+            "evaporation": 0,
+            "deposition": 0,
+            "condensation": 0.00022487103429728484
+          },
+          "flowBasisSeconds": 64800,
+          "wet": false,
+          "warm": false
+        },
+        "deltaIceKg": 0.06093946307714093,
+        "deltaVaporKg": -0.00005696645746201996
+      },
+      "rowsWithFreezeAndMelt": 0,
+      "rowsWithEvapAndCondense": 0
+    }
+  },
+  "events": {
+    "valles": [
+      {
+        "age": 0,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 8,
+        "vaporKg": 0,
+        "tC": -45.98234002103578,
+        "salinity": null,
+        "pco2Mbar": 8.914880901407331,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.0011172835047326846,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.998882716495268,
+        "vaporKg": 0.0011172835047326846,
+        "tC": -45.76909997427644,
+        "salinity": null,
+        "pco2Mbar": 10.455514792236198,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.000654026443671502,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 45,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.993366439735516,
+        "vaporKg": 0.006633560264484715,
+        "tC": -21.468881673375197,
+        "salinity": null,
+        "pco2Mbar": 67.2380037911294,
+        "flows": {
+          "melt": 0.40422572879716856,
+          "freeze": 0.002229396419432178,
+          "sublimation": 0,
+          "evaporation": 0.00029784736163647365,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 46,
+        "id": "valles",
+        "waterKg": 0.40169848501609995,
+        "iceKg": 7.591370107357781,
+        "vaporKg": 0.006931407626121188,
+        "tC": -20.93286432739819,
+        "salinity": 5.111764586980648,
+        "pco2Mbar": 68.21976596214178,
+        "flows": {
+          "melt": 0.012701674956419273,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0003290301674416635,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 100,
+        "id": "valles",
+        "waterKg": 7.971187043562951,
+        "iceKg": 0,
+        "vaporKg": 0.02881295643704974,
+        "tC": 0.09589296049981044,
+        "salinity": 0.2576012931483358,
+        "pco2Mbar": 108.70612826750788,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0011333690775765747,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 750,
+        "id": "valles",
+        "waterKg": 7.9835724448401475,
+        "iceKg": 0,
+        "vaporKg": 0.01642755515986284,
+        "tC": 0.12697730548958472,
+        "salinity": 0.2572016606019776,
+        "pco2Mbar": 225.58042951677632,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.0004349438419800526
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 751,
+        "id": "valles",
+        "waterKg": 7.9840073886821274,
+        "iceKg": 0,
+        "vaporKg": 0.01599261131788279,
+        "tC": -0.21309352617480276,
+        "salinity": 0.2571876490570253,
+        "pco2Mbar": 225.77409896029266,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00041270696323643006
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 769,
+        "id": "valles",
+        "waterKg": 7.985559685345282,
+        "iceKg": 0,
+        "vaporKg": 0.014440314654729563,
+        "tC": 0.2283635063111844,
+        "salinity": 0.2571376548743798,
+        "pco2Mbar": 227.03158366437097,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00030360942085793394,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 790,
+        "id": "valles",
+        "waterKg": 7.983854686478165,
+        "iceKg": 0,
+        "vaporKg": 0.01614531352184861,
+        "tC": 0.15556090842970827,
+        "salinity": 0.2571925681246167,
+        "pco2Mbar": 227.228297923755,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.0003806381580583157
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 791,
+        "id": "valles",
+        "waterKg": 7.984235324636224,
+        "iceKg": 0,
+        "vaporKg": 0.015764675363790295,
+        "tC": -0.23232155664129284,
+        "salinity": 0.25718030679946574,
+        "pco2Mbar": 227.39741645220474,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00039457383754996537
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 824,
+        "id": "valles",
+        "waterKg": 7.985672453823515,
+        "iceKg": 0,
+        "vaporKg": 0.01432754617649578,
+        "tC": 0.1361901389624983,
+        "salinity": 0.2571340237434757,
+        "pco2Mbar": 229.07231131676096,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00021906447343374491,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 829,
+        "id": "valles",
+        "waterKg": 7.985085273732694,
+        "iceKg": 0,
+        "vaporKg": 0.014914726267316505,
+        "tC": 0.007085871860806522,
+        "salinity": 0.25715293199232203,
+        "pco2Mbar": 229.0298650064269,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00005667960134479506
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 830,
+        "id": "valles",
+        "waterKg": 7.985141953334039,
+        "iceKg": 0,
+        "vaporKg": 0.01485804666597171,
+        "tC": -0.1951879400440208,
+        "salinity": 0.25715110668655355,
+        "pco2Mbar": 229.08253625637292,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00011397301899607482
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1248,
+        "id": "valles",
+        "waterKg": 0.12476195124582612,
+        "iceKg": 7.872965534041041,
+        "vaporKg": 0.0022725147131512947,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 243.95760288428266,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.12476195124582612,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00004937624011553289,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1249,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.997776861526983,
+        "vaporKg": 0.002223138473035762,
+        "tC": -21.353219343732196,
+        "salinity": null,
+        "pco2Mbar": 243.99547140343591,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00004651447249203364,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1258,
+        "id": "valles",
+        "waterKg": 0.3573983282761868,
+        "iceKg": 7.640521308819648,
+        "vaporKg": 0.002080362904184249,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 244.21690998395636,
+        "flows": {
+          "melt": 0.04427087165910276,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.000018596731896893714,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1287,
+        "id": "valles",
+        "waterKg": 0.025247572340911555,
+        "iceKg": 7.972453209505601,
+        "vaporKg": 0.002299218153506201,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 244.70710916737434,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.025247572340911555,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00006903057923107635,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1288,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.997769812425744,
+        "vaporKg": 0.0022301875742751246,
+        "tC": -21.603960638423747,
+        "salinity": null,
+        "pco2Mbar": 244.75316923172403,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00007225585999144007,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1309,
+        "id": "valles",
+        "waterKg": 0.13125755951166593,
+        "iceKg": 7.866773647216282,
+        "vaporKg": 0.001968793272071348,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 245.2483901645196,
+        "flows": {
+          "melt": 0.26924447433413,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00004297456343444308,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1327,
+        "id": "valles",
+        "waterKg": 0.09189386987495209,
+        "iceKg": 7.905874518626863,
+        "vaporKg": 0.0022316114982036473,
+        "tC": -21.2,
+        "salinity": 5.1627152642109575,
+        "pco2Mbar": 245.48026297310943,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.09189386987495209,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0000482960240670299,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1328,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.9978166845258825,
+        "vaporKg": 0.0021833154741366175,
+        "tC": -21.563269604403896,
+        "salinity": null,
+        "pco2Mbar": 245.51882791611172,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00005858577835534576,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 36525,
+        "id": "valles",
+        "waterKg": 0,
+        "iceKg": 7.999667571551783,
+        "vaporKg": 0.0003324284482822347,
+        "tC": -39.26461364674746,
+        "salinity": null,
+        "pco2Mbar": 252.9202153265653,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.000006855099117829295,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      }
+    ],
+    "hellas": [
+      {
+        "age": 0,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 24,
+        "vaporKg": 0,
+        "tC": -43.552548472406805,
+        "salinity": null,
+        "pco2Mbar": 10.77903386274689,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.00115374768732526,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 23.998846252312674,
+        "vaporKg": 0.00115374768732526,
+        "tC": -43.452441954678996,
+        "salinity": null,
+        "pco2Mbar": 12.628495649995955,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.0007489345427886977,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 41,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 23.991584937005857,
+        "vaporKg": 0.008415062994146036,
+        "tC": -21.20441882924909,
+        "salinity": null,
+        "pco2Mbar": 74.56299067040192,
+        "flows": {
+          "melt": 0.7986022133742269,
+          "freeze": 0.0006928537984797201,
+          "sublimation": 0,
+          "evaporation": 0.00009256526747558719,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 42,
+        "id": "hellas",
+        "waterKg": 0.7978167943082716,
+        "iceKg": 23.19367557743011,
+        "vaporKg": 0.008507628261621623,
+        "tC": -21.12024422762109,
+        "salinity": 5.147517838677282,
+        "pco2Mbar": 75.71494638124197,
+        "flows": {
+          "melt": 0.011872674671173145,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00009569191722487369,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 103,
+        "id": "hellas",
+        "waterKg": 23.967393957446856,
+        "iceKg": 0,
+        "vaporKg": 0.03260604255314954,
+        "tC": 0.3525782373575537,
+        "salinity": 0.17134846566921577,
+        "pco2Mbar": 129.4250169656503,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0007355635400476019,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 849,
+        "id": "hellas",
+        "waterKg": 23.982184360106565,
+        "iceKg": 0,
+        "vaporKg": 0.017815639893437363,
+        "tC": 0.10687155904524223,
+        "salinity": 0.1712427908581011,
+        "pco2Mbar": 268.4895680393312,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00033631181326315446
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 850,
+        "id": "hellas",
+        "waterKg": 23.98252067191983,
+        "iceKg": 0,
+        "vaporKg": 0.01747932808017421,
+        "tC": -0.10738513750129511,
+        "salinity": 0.17124038948527256,
+        "pco2Mbar": 268.63979136620355,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.0003155305005942779
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 863,
+        "id": "hellas",
+        "waterKg": 23.984049720043092,
+        "iceKg": 0,
+        "vaporKg": 0.015950279956912228,
+        "tC": 0.11610107917399068,
+        "salinity": 0.17122947244668957,
+        "pco2Mbar": 269.6902196483983,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00012570271213111197,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 887,
+        "id": "hellas",
+        "waterKg": 23.98240820832775,
+        "iceKg": 0,
+        "vaporKg": 0.017591791672244526,
+        "tC": 0.2285808839943396,
+        "salinity": 0.17124119250343248,
+        "pco2Mbar": 270.1911816339499,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00028923929416863986
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": true
+      },
+      {
+        "age": 888,
+        "id": "hellas",
+        "waterKg": 23.98269744762192,
+        "iceKg": 0,
+        "vaporKg": 0.017302552378075885,
+        "tC": -0.07492362592023034,
+        "salinity": 0.17123912727779386,
+        "pco2Mbar": 270.32878443112963,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.0003059848697612988
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1385,
+        "id": "hellas",
+        "waterKg": 0.2909791436764017,
+        "iceKg": 23.70652491798376,
+        "vaporKg": 0.0024959383399269374,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 292.1653530094444,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.2909791436764017,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00005157445904342494,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1386,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 23.997555636119206,
+        "vaporKg": 0.0024443638808835126,
+        "tC": -21.40157891028847,
+        "salinity": null,
+        "pco2Mbar": 292.21350590401664,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00005428025837816005,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1406,
+        "id": "hellas",
+        "waterKg": 0.5303655492665418,
+        "iceKg": 23.46747902515403,
+        "vaporKg": 0.0021554255795207073,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 292.92996652164675,
+        "flows": {
+          "melt": 0.2692987319016107,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.000026086940762556903,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1423,
+        "id": "hellas",
+        "waterKg": 0.7381065014910804,
+        "iceKg": 23.25949707911464,
+        "vaporKg": 0.002396419394373727,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 293.34798338524416,
+        "flows": {
+          "melt": 0.00021741282661946748,
+          "freeze": 0.7383529606713355,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.000029046353635624435
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 1424,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 23.997632626959355,
+        "vaporKg": 0.002367373040738103,
+        "tC": -21.23232071190163,
+        "salinity": null,
+        "pco2Mbar": 293.390533741722,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.000032108474544478506,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 36525,
+        "id": "hellas",
+        "waterKg": 0,
+        "iceKg": 23.99929691336625,
+        "vaporKg": 0.0007030866339884877,
+        "tC": -33.388733280346656,
+        "salinity": null,
+        "pco2Mbar": 302.23517993033965,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.000016509731843744163,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      }
+    ],
+    "olympus": [
+      {
+        "age": 0,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 2,
+        "vaporKg": 0,
+        "tC": -73.71784043427867,
+        "salinity": null,
+        "pco2Mbar": 1.0061285719778381,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.000173247717957921,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 1,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.999826752282042,
+        "vaporKg": 0.000173247717957921,
+        "tC": -73.37801587962038,
+        "salinity": null,
+        "pco2Mbar": 1.200779391973836,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0.0000942310522868133,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 135,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.9878949661703207,
+        "vaporKg": 0.012105033829677845,
+        "tC": -21.40394783708619,
+        "salinity": null,
+        "pco2Mbar": 23.766198725528,
+        "flows": {
+          "melt": 0.08426731237582727,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0005739680877790734,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 136,
+        "id": "olympus",
+        "waterKg": 0.0836933442880482,
+        "iceKg": 1.9036276537944934,
+        "vaporKg": 0.012679001917456918,
+        "tC": -20.930894479475068,
+        "salinity": 5.111388356248074,
+        "pco2Mbar": 23.83447893912527,
+        "flows": {
+          "melt": 0.002278819404562746,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.0005836957305770484,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 519,
+        "id": "olympus",
+        "waterKg": 0.08305904602459649,
+        "iceKg": 1.9078229689942932,
+        "vaporKg": 0.009117984981108466,
+        "tC": -21.135483388646357,
+        "salinity": 5.150422572427675,
+        "pco2Mbar": 39.40536701835279,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.08305904602459649,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0003399949043865117,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 520,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.9912220099232762,
+        "vaporKg": 0.008777990076721955,
+        "tC": -21.441926263876805,
+        "salinity": null,
+        "pco2Mbar": 39.44410753650075,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0003207656209325456,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 536,
+        "id": "olympus",
+        "waterKg": 0.08373479912168785,
+        "iceKg": 1.9083209713163658,
+        "vaporKg": 0.007944229561944413,
+        "tC": -20.91764645464209,
+        "salinity": 5.108857846159097,
+        "pco2Mbar": 39.60834052974041,
+        "flows": {
+          "melt": 0.0013951988925331449,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00023039116526655336,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 560,
+        "id": "olympus",
+        "waterKg": 0.03963549436585691,
+        "iceKg": 1.9514080354971395,
+        "vaporKg": 0.008956470137001982,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 39.605786963743824,
+        "flows": {
+          "melt": 0,
+          "freeze": 0.03963549436585691,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.0003377468460683172,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 561,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.9913812767090648,
+        "vaporKg": 0.008618723290933664,
+        "tC": -21.620286352242992,
+        "salinity": null,
+        "pco2Mbar": 39.6423098982762,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00034075289653811284,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 585,
+        "id": "olympus",
+        "waterKg": 0.05265682724359488,
+        "iceKg": 1.9397075674239308,
+        "vaporKg": 0.007635605332472366,
+        "tC": -21.2,
+        "salinity": 5.162715264210958,
+        "pco2Mbar": 39.80126101039323,
+        "flows": {
+          "melt": 0.031399224945526806,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0.00023336586226721162,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 600,
+        "id": "olympus",
+        "waterKg": 0.08341510334195404,
+        "iceKg": 1.9077896117267577,
+        "vaporKg": 0.008795284931286222,
+        "tC": -21.02020324343788,
+        "salinity": 5.128437996842139,
+        "pco2Mbar": 39.711698978978234,
+        "flows": {
+          "melt": 0.0016831664243844857,
+          "freeze": 0.0853231408006358,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0.00022487103429728484
+        },
+        "flowBasisSeconds": 0,
+        "wet": true,
+        "warm": false
+      },
+      {
+        "age": 601,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.991429586103009,
+        "vaporKg": 0.008570413896988937,
+        "tC": -21.32417531148097,
+        "salinity": null,
+        "pco2Mbar": 39.734874434443675,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 0,
+          "evaporation": 0,
+          "deposition": 0.00024370871857130717,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      },
+      {
+        "age": 36525,
+        "id": "olympus",
+        "waterKg": 0,
+        "iceKg": 1.9999682984701053,
+        "vaporKg": 0.00003170152990440676,
+        "tC": -68.98009201006114,
+        "salinity": null,
+        "pco2Mbar": 32.557284177413834,
+        "flows": {
+          "melt": 0,
+          "freeze": 0,
+          "sublimation": 8.278819541005293e-7,
+          "evaporation": 0,
+          "deposition": 0,
+          "condensation": 0
+        },
+        "flowBasisSeconds": 0,
+        "wet": false,
+        "warm": false
+      }
+    ]
+  }
+}
