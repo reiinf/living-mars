@@ -1,0 +1,237 @@
+{
+  "syntheticTests": 53,
+  "description": "Terrain-only geometric screening; no real water predicted. Native source 18m; aggregation excludes any block touching non-predicted or unavailable uncertainty cells. Boundary and unknown terrain treated as open outlets.",
+  "sites": {
+    "valles": {
+      "center": {
+        "lat": -13.9,
+        "lon": -58.6,
+        "window": [
+          399262,
+          341634,
+          1024,
+          1024
+        ]
+      },
+      "sourceFiles": {
+        "dem": {
+          "bytes": 3336615,
+          "sha256": "8b98e78316e4774557f09db9324e07b094dcd5488c990a113dbd0657be8a53ba"
+        },
+        "mask": {
+          "bytes": 6561,
+          "sha256": "cad216ad575f6aa9ab10113f6bec3e6b1f249e409d114b11d749ae98deb83fe4"
+        },
+        "p90": {
+          "bytes": 109652,
+          "sha256": "4a884ba53480a2cc213b014566db616755e90416634f5c262f84d2c358b41046"
+        }
+      },
+      "nativePredictedAndUncertaintyPct": 100.0,
+      "nativeElevationRangeM": [
+        -5205.5439453125,
+        -3090.624755859375
+      ],
+      "nativeP90QuantilesOfGroupsM": [
+        22.134273529052734,
+        33.4117431640625,
+        86.4906234741211
+      ],
+      "nativeMaskCounts": {
+        "0": 1048576
+      },
+      "cases": {
+        "72": {
+          "validCells": 65536,
+          "areaKm2": 329.78976976952816,
+          "depressionAreaAtLeast5mKm2": 6.706272478407301,
+          "depthMaxM": 77.57421875,
+          "geometricCapacityM3": 170802336.17890653,
+          "largest5mComponentPartialCapacityM3": 118182861.32081509,
+          "maxContributingAreaKm2": 88.91052733560433,
+          "componentsAtLeast5m": 5,
+          "tiltStressCapacityM3": {
+            "north": 170787036.4896949,
+            "south": 171016666.2510382,
+            "east": 170717124.12118527,
+            "west": 170993091.66033012
+          }
+        },
+        "144": {
+          "validCells": 16384,
+          "areaKm2": 329.7897697699642,
+          "depressionAreaAtLeast5mKm2": 6.479850591234839,
+          "depthMaxM": 72.88671875,
+          "geometricCapacityM3": 158930551.1664633,
+          "largest5mComponentPartialCapacityM3": 107148570.33194786,
+          "maxContributingAreaKm2": 84.74614147200863,
+          "componentsAtLeast5m": 5,
+          "tiltStressCapacityM3": {
+            "north": 159493468.5130587,
+            "south": 159205248.93197966,
+            "east": 158983874.20414394,
+            "west": 159032068.89386833
+          }
+        },
+        "288": {
+          "validCells": 4096,
+          "areaKm2": 329.7897697699642,
+          "depressionAreaAtLeast5mKm2": 6.11761151809911,
+          "depthMaxM": 67.955078125,
+          "geometricCapacityM3": 151844290.16865462,
+          "largest5mComponentPartialCapacityM3": 98027830.58194193,
+          "maxContributingAreaKm2": 83.3787270275261,
+          "componentsAtLeast5m": 4,
+          "tiltStressCapacityM3": {
+            "north": 153137256.69439366,
+            "south": 151245879.6071316,
+            "east": 153144471.36282942,
+            "west": 149914877.51011777
+          }
+        },
+        "576": {
+          "validCells": 1024,
+          "areaKm2": 329.78976976985825,
+          "depressionAreaAtLeast5mKm2": 6.117371081782138,
+          "depthMaxM": 55.5166015625,
+          "geometricCapacityM3": 155209770.7211463,
+          "largest5mComponentPartialCapacityM3": 85066130.21452545,
+          "maxContributingAreaKm2": 72.75573702788606,
+          "componentsAtLeast5m": 3,
+          "tiltStressCapacityM3": {
+            "north": 158465527.73913798,
+            "south": 153774882.21958345,
+            "east": 156879476.3158921,
+            "west": 154036274.53976777
+          }
+        }
+      },
+      "existingMolaComparison": {
+        "coLocatedCells": 342,
+        "meanDeltaM": -3.8934390419407894,
+        "meanAbsoluteDeltaM": 45.53246927540204,
+        "rmseM": 80.0230761222985,
+        "correlation": 0.9816963764098552,
+        "note": "MESA is aligned to MOLA; this is a registration/coarse-scale consistency check, not independent elevation truth."
+      }
+    },
+    "hellas": {
+      "center": {
+        "lat": -42.4,
+        "lon": 70.5,
+        "window": [
+          824394,
+          435486,
+          1024,
+          1024
+        ]
+      },
+      "sourceFiles": {
+        "dem": {
+          "bytes": 3104978,
+          "sha256": "07deb1fd269217057b4d749379f768726ba28ca6b893af5845172d55d34c04eb"
+        },
+        "mask": {
+          "bytes": 6561,
+          "sha256": "7be90969da9599004ea3946cd67145efbd776fabc55b743d326f2494e928eaad"
+        },
+        "p90": {
+          "bytes": 40831,
+          "sha256": "5474e86447b3cee4ceb065c51ecc3b4e67254790ad5d24f5e797deedb730aa03"
+        }
+      },
+      "nativePredictedAndUncertaintyPct": 100.0,
+      "nativeElevationRangeM": [
+        -6523.36474609375,
+        -5842.91259765625
+      ],
+      "nativeP90QuantilesOfGroupsM": [
+        22.134273529052734,
+        22.134273529052734,
+        22.134273529052734
+      ],
+      "nativeMaskCounts": {
+        "0": 1048576
+      },
+      "cases": {
+        "72": {
+          "validCells": 65536,
+          "areaKm2": 250.8818960477611,
+          "depressionAreaAtLeast5mKm2": 0.0,
+          "depthMaxM": 2.17431640625,
+          "geometricCapacityM3": 119341.11040890863,
+          "largest5mComponentPartialCapacityM3": 0.0,
+          "maxContributingAreaKm2": 133.7128547958047,
+          "componentsAtLeast5m": 0,
+          "tiltStressCapacityM3": {
+            "north": 90995.97675065389,
+            "south": 158006.7036507932,
+            "east": 135069.51884692535,
+            "west": 109277.45541414188
+          }
+        },
+        "144": {
+          "validCells": 16384,
+          "areaKm2": 250.8818960477333,
+          "depressionAreaAtLeast5mKm2": 0.0,
+          "depthMaxM": 1.08447265625,
+          "geometricCapacityM3": 26214.990789457268,
+          "largest5mComponentPartialCapacityM3": 0.0,
+          "maxContributingAreaKm2": 105.02180847982433,
+          "componentsAtLeast5m": 0,
+          "tiltStressCapacityM3": {
+            "north": 19530.01042513375,
+            "south": 43178.70825656128,
+            "east": 28854.52671519908,
+            "west": 28748.007393159947
+          }
+        },
+        "288": {
+          "validCells": 4096,
+          "areaKm2": 250.88189604778196,
+          "depressionAreaAtLeast5mKm2": 0.0,
+          "depthMaxM": 0.0,
+          "geometricCapacityM3": 0.0,
+          "largest5mComponentPartialCapacityM3": 0.0,
+          "maxContributingAreaKm2": 112.73343849382523,
+          "componentsAtLeast5m": 0,
+          "tiltStressCapacityM3": {
+            "north": 0.0,
+            "south": 0.0,
+            "east": 0.0,
+            "west": 0.0
+          }
+        },
+        "576": {
+          "validCells": 1024,
+          "areaKm2": 250.88189604810864,
+          "depressionAreaAtLeast5mKm2": 0.0,
+          "depthMaxM": 0.0,
+          "geometricCapacityM3": 0.0,
+          "largest5mComponentPartialCapacityM3": 0.0,
+          "maxContributingAreaKm2": 80.64981048958924,
+          "componentsAtLeast5m": 0,
+          "tiltStressCapacityM3": {
+            "north": 0.0,
+            "south": 0.0,
+            "east": 0.0,
+            "west": 0.0
+          }
+        }
+      },
+      "existingMolaComparison": {
+        "coLocatedCells": 266,
+        "meanDeltaM": 0.14457163416353383,
+        "meanAbsoluteDeltaM": 2.82468867481203,
+        "rmseM": 4.756167477454379,
+        "correlation": 0.9991277647201289,
+        "note": "MESA is aligned to MOLA; this is a registration/coarse-scale consistency check, not independent elevation truth."
+      }
+    }
+  },
+  "independentThresholdOracle": {
+    "grids": 100,
+    "validCells": 5466,
+    "maxAbsoluteErrorM": 0
+  }
+}
