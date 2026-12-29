@@ -1,12 +1,13 @@
+// Frozen VIII golden scenario on the current production UI; actual IX is verified separately.
 // Production project-subpath page, selected fractional stocks vs complete-step rates.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
- const rel=u.pathname.slice('/living-mars/'.length)||'index.html',f=path.resolve(root,rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
+ const rel=u.pathname.slice('/living-mars/'.length)||'index.html',f=path.resolve(root,rel==='data/world.json'?'docs/research/frozen-v8/data/world.json':rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/living-mars/';
- const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),day=86400000,utc=epoch+70.25*day/30;
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'docs/research/frozen-v8/data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),day=86400000,utc=epoch+70.25*day/30;
  const beforeOpen=v8?66:v7?69:64,beforeLiquid=v8?41:43;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});
  let passed=0;

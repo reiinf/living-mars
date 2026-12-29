@@ -50,7 +50,7 @@ export async function identity(root){
   const worldRaw=fs.readFileSync(path.join(root,'data/world.json')),clockRaw=fs.readFileSync(path.join(root,'data/observation-clock.json'));
   const spec=JSON.parse(worldRaw),policy=JSON.parse(clockRaw),epoch=Date.parse(spec.epoch);
   const {createWorld}=await imp('src/world.js'),{createObservationClock}=await imp('src/observation-clock.js');
-  must(spec.historyRevision==='co2-dry-reference-genesis-v1'&&spec.chapters?.length===1&&spec.chapters[0].engine==='climate-v8','producer Q21 currently supports exact VIII only');
+  must(spec.chapters?.length===1&&((spec.historyRevision==='co2-dry-reference-genesis-v1'&&spec.chapters[0].engine==='climate-v8')||(spec.historyRevision==='coupled-water-genesis-v1'&&spec.chapters[0].engine==='climate-v9')),'producer requires a unified pinned VIII or IX history');
   return {spec,epoch,clock:createObservationClock(epoch,policy),createWorld,binding:{worldSha256:sha(worldRaw),clockSha256:sha(clockRaw),engineSha256:sha(Buffer.from(JSON.stringify(engineFiles))),engineFiles,mathSha256:sha(Buffer.from(mathFingerprintInput(spec),'utf8'))}};
 }
 

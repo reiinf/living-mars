@@ -16,7 +16,7 @@ const full=x.createWorld(x.spec); // same engine genesis replay, checked separat
 const BASE=process.env.Q21_BASELINE_ROOT;
 test.after(()=>fs.rmSync(work,{recursive:true,force:true}));
 test('transitive physics identity includes clock; known dependency digest',()=>{
- assert.deepEqual(discoverEngineFiles(ROOT),x.binding.engineFiles.map(e=>e[0]));assert.equal(x.binding.engineFiles.length,13);
+ assert.deepEqual(discoverEngineFiles(ROOT),x.binding.engineFiles.map(e=>e[0]));assert.equal(x.binding.engineFiles.length,14);
  for(const [,sha256] of x.binding.engineFiles)assert.match(sha256,/^[a-f0-9]{64}$/);
  assert.match(x.binding.mathSha256,/^[a-f0-9]{64}$/);
  assert.deepEqual(daysFor(0),[0]);assert.deepEqual(daysFor(256),[0,128,256]);assert.deepEqual(daysFor(257),[0,128,256,257]);
@@ -88,11 +88,10 @@ test('no future selectable checkpoint, exact floor at tick boundary and cap',asy
  console.log('36525 day cold CI metrics',JSON.stringify({elapsedMs:c.elapsedMs,files:c.index.shards.length+1,bytes:c.bytes,comparisonMs:performance.now()-t}));
 });
 test('baseline exact observations after restore at old/reverse/tail fractional moments', {skip:!BASE}, async()=>{
- const old=await import(pathToFileURL(path.resolve(BASE,'src/world.js')).href);const baseline=old.createWorld(x.spec);
- const manifest=previous(at('cap'),x).index;
+ const old=await import(pathToFileURL(path.resolve(BASE,'src/world.js')).href);const oldSpec=JSON.parse(fs.readFileSync(path.join(ROOT,'docs/research/frozen-v8/data/world.json'))),baseline=old.createWorld(oldSpec),current=x.createWorld(oldSpec);
  for(const age of [36525,0,1000.00001,127.9999,10000.25,1000,93.75,36524.9,129,7000.77]){
-   const date=x.epoch+age*86400000,desc=manifest.shards.filter(s=>s.day<=age).at(-1);
-   const restore=x.createWorld(x.spec,{checkpoint:cp(desc,'cap')});
+   const date=x.epoch+age*86400000,baseDay=Math.floor(age/128)*128;
+   const restore=x.createWorld(oldSpec,{checkpoint:current.checkpoint(baseDay)});
    assert.deepEqual(restore.sample(date),baseline.sample(date),`age ${age}`); // all journal, atmosphere, hydrology, daily terms
  }
 });

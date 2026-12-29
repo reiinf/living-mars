@@ -44,7 +44,7 @@ export function energyDiagnostic(snapshot, location) {
   if (!d || typeof d.engine !== 'string') throw new TypeError('Нужен снимок с суточным климатическим шагом');
   const heat = nonneg('Прямой модельный нагрев', d.heat), gh = finite('Парниковый член', d.greenhouse);
   const cooling = finite('Релаксация', d.cooling), total = finite('Суточное изменение температуры', d.temperature);
-  const resolvedCO2 = d.engine === 'climate-v5' || d.engine === 'climate-v6' || d.engine === 'climate-v7' || d.engine === 'climate-v8';
+  const resolvedCO2 = d.engine === 'climate-v5' || d.engine === 'climate-v6' || d.engine === 'climate-v7' || d.engine === 'climate-v8' || d.engine === 'climate-v9';
   const shortwave = globalShortwave(MEAN_MARS_SOLAR_WM2, MARS_ENERGY_REFERENCE.bondAlbedo);
   return {scope: 'read-only-diagnostic', reference: MARS_ENERGY_REFERENCE,
     shortwave: {...shortwave, localIncomingWm2: location == null ? null :

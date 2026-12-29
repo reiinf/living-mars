@@ -5,7 +5,7 @@ import {initialHydrology,stepHydrology,stepHydrologyTimed,vaporExchangeFractionF
 import {createWorld,SITES,DAY} from '../src/world.js';
 import {createWorld as frozenWorld} from '../docs/research/frozen-v8/src/world.js';
 import {localWaterStep,observeWater,validateHydrologyStepSeconds} from '../src/hydroclimate.js';
-const spec=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const spec=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v8/data/world.json',import.meta.url)));
 const dt=[86400,43200,21600,10800],mass=s=>s.ice+s.liquid+s.vapor;
 const close=(a,b,tol=2e-10)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol,`${a} vs ${b}`);
 const pOf=(id,p={})=>({...HYDROLOGY_SITES[id],...p});

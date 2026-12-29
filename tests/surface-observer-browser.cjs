@@ -1,12 +1,13 @@
+// Frozen VIII golden scenario on the current production UI; actual IX is verified separately.
 // Exercise the actual Pages entry, CSS and shared archive; no app-global test hooks.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
- const f=path.resolve(root,u.pathname.slice('/living-mars/'.length)||'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
+ const f=path.resolve(root,u.pathname.slice('/living-mars/'.length)==='data/world.json'?'docs/research/frozen-v8/data/world.json':u.pathname.slice('/living-mars/'.length)||'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,spec=JSON.parse(fs.readFileSync(path.join(root,'docs/research/frozen-v8/data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch);
  const expected=v8?{initialArea:'1\u00a0180 см²',poreMass:'1,23 кг',dryAge:66.5,openAge:67.25,area:'62,2 см²',share:'0,622 % площадки',outside:'112 г',current:'2,31 кг',exactArea:62.15265477601515,firstMs:1803966823175,full:67,endAge:70,fullOutside:'71,9 г',fullArea:'40 см²',endArea:'317 см²'}:{initialArea:'408 см²',poreMass:'1,14 кг',dryAge:69.9,openAge:70.25,area:'17,1 см²',share:'0,171 % площадки',outside:'30,7 г',current:'2,23 кг',exactArea:17.0655,firstMs:1804262193241,full:70,endAge:75,fullOutside:'5,83 г',fullArea:'3,24 см²',endArea:'252 см²'};
  const url='http://127.0.0.1:'+server.address().port+'/living-mars/#surface-observer',nowAge=80.25,utc=epoch+nowAge*day/30;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});let n=0;

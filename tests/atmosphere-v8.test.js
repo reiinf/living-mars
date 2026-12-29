@@ -3,7 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {createWorld,DAY} from '../src/world.js';
 import {createWorld as frozenWorld} from '../docs/research/frozen-v7/src/world.js';
 import {narrowCO2Target as f,CO2_TARGET_REFERENCE_MBAR as p0} from '../src/co2-response.js';
-const get=p=>fs.readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(get(p)),old=json('docs/research/frozen-v7/data/world.json'),now=json('data/world.json'),sha=b=>createHash('sha256').update(b).digest('hex'),frozen='docs/research/frozen-v7/';
+const get=p=>fs.readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(get(p)),old=json('docs/research/frozen-v7/data/world.json'),now=json('docs/research/frozen-v8/data/world.json'),sha=b=>createHash('sha256').update(b).digest('hex'),frozen='docs/research/frozen-v7/';
 const near=(a,b,e=1e-10)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<e,a+' != '+b),at=(w,d)=>w.sample(w.epoch+d*DAY);
 test('kernel VII is byte-pinned, not a label for regenerated old outputs',()=>{
  const pins=json(frozen+'sha256.json');for(const [file,h] of Object.entries(pins))assert.equal(sha(get(frozen+file)),h,file);

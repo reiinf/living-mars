@@ -4,7 +4,7 @@ export const CHECKPOINT_STRIDE=128;
 export const CHECKPOINT_CAP=36525;
 export const CHECKPOINT_ENGINE_PATHS=Object.freeze([
  'src/airclimate.js','src/atmosphere.js','src/climate.js','src/co2-response.js',
- 'src/geochemistry.js','src/geology.js','src/hydroclimate.js','src/hydrology.js',
+ 'src/geochemistry.js','src/geology.js','src/hydroclimate.js','src/hydrology-coupled.js','src/hydrology.js',
  'src/nacl-liquidus.js','src/observation-clock.js','src/solar.js','src/species-escape.js','src/world.js'
 ]);
 

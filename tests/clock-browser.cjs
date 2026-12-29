@@ -1,3 +1,4 @@
+// Frozen VIII golden scenario on the current production UI; actual IX is verified separately.
 // End-to-end against the UNMODIFIED production clock and climate. The only
 // fake is observers' real UTC. Run: BROWSER_EXECUTABLE=/path/to/chromium node tests/clock-browser.cjs
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
@@ -6,13 +7,13 @@ const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'applic
 const server=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://127.0.0.1').pathname;
  if(!pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
- const name=pathname.slice('/living-mars/'.length)||'index.html',file=path.resolve(root,name);
+ const name=pathname.slice('/living-mars/'.length)||'index.html',file=path.resolve(root,name==='data/world.json'?'docs/research/frozen-v8/data/world.json':name);
  if(req.method!=='GET'||!file.startsWith(root+path.sep)||!(/^(?:(?:src|assets|data)\/|(?:index\.html|style\.css)$)/).test(name)||!types[path.extname(name)]||!fs.existsSync(file))return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(name)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });
 const run=async()=>{
  const {createWorld,DAY}=await import('../src/world.js'),{createObservationClock}=await import('../src/observation-clock.js');
- const spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8';
+ const spec=JSON.parse(fs.readFileSync(path.join(root,'docs/research/frozen-v8/data/world.json'))),v7=spec.chapters[0].engine==='climate-v7',v8=spec.chapters[0].engine==='climate-v8';
  const w=createWorld(spec),e=w.epoch,liquidFullAge=v8?42:44,wetFullAge=v8?70:v7?75:68;
  const c=createObservationClock(e,JSON.parse(fs.readFileSync(path.join(root,'data/observation-clock.json'))));
  assert.equal(c.rateAtModel(e),30,'this is a production-clock acceptance test');

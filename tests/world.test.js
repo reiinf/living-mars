@@ -12,7 +12,7 @@ const core=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!['daily','oxyg
 const noRates=s=>Object.fromEntries(Object.entries(s).filter(([k])=>k!=='daily'));
 const close=(a,b)=>assert(Math.abs(a-b)<1e-10,'balance '+a+' != '+b);
 test('the published world identity, seed and genesis clock never reset',()=>{
- assert.equal(source.worldId,'mars-01');assert.equal(source.seed,241225);assert.equal(source.epoch,'2026-12-25T17:18:24.945Z');assert.deepEqual(source.genesis,legacy.source.genesis);assert.deepEqual(source.chapters.map(({fromDay,engine})=>[fromDay,engine]),[[0,'climate-v8']]);
+ assert.equal(source.worldId,'mars-01');assert.equal(source.seed,241225);assert.equal(source.epoch,'2026-12-25T17:18:24.945Z');assert.deepEqual(source.genesis,legacy.source.genesis);assert.deepEqual(source.chapters.map(({fromDay,engine})=>[fromDay,engine]),[[0,'climate-v9']]);
 });
 test('day zero is one lifeless Mars, modern baseline; pre-genesis clocks cannot go negative',()=>{
  const w=createWorld(source),s=at(w,0);assert.equal(s.temp,-63);assert.equal(s.pressure,6.36);assert.equal(s.wet,0);assert.equal(s.living,0);assert.equal(s.stage,0);assert.equal(s.notes.length,1);assert.deepEqual(at(w,-2),s);assert.equal(s.sites.some(r=>r.settled),false);

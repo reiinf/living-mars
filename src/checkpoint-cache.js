@@ -60,7 +60,7 @@ export async function createCheckpointWorld({spec,worldBytes,clockPolicy,clockBy
    if(result.size>3)throw Error('checkpoint request exceeds view budget');
   }return result;
  };
- const shouldCache=spec.chapters?.[0]?.engine==='climate-v8';
+ const shouldCache=['climate-v8','climate-v9'].includes(spec.chapters?.[0]?.engine);
  // Before the first stride, the original genesis path is already cheaper
  // than loading and verifying an optional static index and all source files.
  if(shouldCache&&latestDay()>=STRIDE)try{

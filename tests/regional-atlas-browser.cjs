@@ -1,11 +1,12 @@
+// Frozen VIII golden scenario on the current production UI; actual IX is verified separately.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(!u.pathname.startsWith('/living-mars/'))return res.writeHead(404).end();
- const f=path.resolve(root,u.pathname.slice('/living-mars/'.length)||'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
+ const f=path.resolve(root,u.pathname.slice('/living-mars/'.length)==='data/world.json'?'docs/research/frozen-v8/data/world.json':u.pathname.slice('/living-mars/'.length)||'index.html');if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!types[path.extname(f)])return res.writeHead(404).end();
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
 let browser;
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,spec=JSON.parse(fs.readFileSync(path.join(root,'data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),url='http://127.0.0.1:'+server.address().port+'/living-mars/',utc=epoch+80.25*day/30;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const day=86400000,spec=JSON.parse(fs.readFileSync(path.join(root,'docs/research/frozen-v8/data/world.json'))),v8=spec.chapters[0].engine==='climate-v8',epoch=Date.parse(spec.epoch),url='http://127.0.0.1:'+server.address().port+'/living-mars/',utc=epoch+80.25*day/30;
  browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage']});let n=0;
  const eq=(x,y,note)=>{assert.equal(x,y,note);n++;},ok=(a,note)=>{assert.ok(a,note);n++;};
  for(const [width,height] of [[1440,900],[390,844],[320,740]]){

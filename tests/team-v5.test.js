@@ -10,7 +10,7 @@ const archived=JSON.parse(fs.readFileSync(new URL('./pre-merged-v5-world.json',i
 const current={...source,chapters:source.chapters.slice(0,2)};
 const unified=JSON.parse(fs.readFileSync(new URL('../docs/research/Q-08/v6-world.json',import.meta.url)));
 const currentVII=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v7/data/world.json',import.meta.url)));
-const canonicalVIII=JSON.parse(fs.readFileSync(new URL('../data/world.json',import.meta.url)));
+const canonicalVIII=JSON.parse(fs.readFileSync(new URL('../docs/research/frozen-v8/data/world.json',import.meta.url)));
 const keys=Object.keys(ATMOSPHERE_SPECIES),reservoirs=['air','deep','bound','escaped'];
 const sum=xs=>xs.reduce((a,b)=>a+b,0),total=(r)=>sum(Object.values(r));
 const near=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol,`expected ${a} ≈ ${b} ±${tol}`);
