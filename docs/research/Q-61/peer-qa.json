@@ -1,0 +1,50 @@
+{
+  "scope": "Independent source and heldout peer QA, Q61 actual Q37 axial, no files outside Q61",
+  "archive_verifier": "passed",
+  "source_review": "Pressure source uses P0L/P0R evaluated at same max(zL,zR), pressure flux and common E include gh/work, terrain J torque is external to atmosphere. z_eff fixed log-mass representation, not true MOLA geometry. Gauge excludes artificial terrain effect. No moist dynamics/entropy guarantee or IX claim.",
+  "results": [
+    {
+      "cells": 320,
+      "stock": -1.1102230246251565e-16,
+      "mean_stock": 0.0,
+      "independently_normalized_mean_max_rel": 3.767998715840622e-16,
+      "gauge_ref_p_max_rel": 1.0164125569054977e-16,
+      "quadrature_torque_Nm": 4.136680842051955e+17,
+      "solver_torque_Nm": 4.136680842049787e+17,
+      "instant_Jrate_Nm": 4.136680842049792e+17,
+      "torque_rel_res": 7.072072083300347e-15,
+      "heldout_120s": {
+        "rmsWindMps": 0.006812593702945343,
+        "maxWindMps": 0.01121170317989217,
+        "densityRelativeL1": 4.970539874422426e-07,
+        "maxTemperatureChangeK": 4.842563134843658e-05
+      },
+      "heldout_E_res": 0.0,
+      "heldout_M_res": -1.3885778701234917e-16
+    },
+    {
+      "cells": 1280,
+      "stock": 0.0,
+      "mean_stock": 0.0,
+      "independently_normalized_mean_max_rel": 3.7380428909582597e-16,
+      "gauge_ref_p_max_rel": 2.0171452168558163e-16,
+      "quadrature_torque_Nm": 5.358920127025836e+17,
+      "solver_torque_Nm": 5.358920127026442e+17,
+      "instant_Jrate_Nm": 5.358920127026437e+17,
+      "torque_rel_res": 1.9496299482887872e-15,
+      "heldout_120s": {
+        "rmsWindMps": 0.006858517804399838,
+        "maxWindMps": 0.011371273243103127,
+        "densityRelativeL1": 3.141101359002054e-07,
+        "maxTemperatureChangeK": 5.778287658131376e-05
+      },
+      "heldout_E_res": 7.617712740437836e-16,
+      "heldout_M_res": -2.777155740246983e-16
+    }
+  ],
+  "hashes": {
+    "README.md": "5ebaab3074aa96b9cfcb80155479f6f950d9727aadc80765d0e5c65429f3016c",
+    "verify.py": "1538eb112a00f7905d2dec0ad360a79085111aaf5a2d791f40f43134e6fbbb90",
+    "results.json": "7d6c4a3802e2a73d1dfff5d72fe48b4463574d6aaf796748d5346804ea24be6e"
+  }
+}
