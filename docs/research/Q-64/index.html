@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q64 — Living Mars: пробный расчёт стока</title><style>
+body{font:16px system-ui,sans-serif;background:#171b20;color:#e8e4de;max-width:760px;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1rem;border:1px solid #a47755;background:#382c28;color:#fff;border-radius:6px;margin:.2rem}button:disabled{opacity:.45}progress{width:100%;margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#222931;padding:1rem}small{color:#c4c0bb}
+</style></head><body>
+<h1>Пробный сток Q64</h1><p>Один условный час на ранее проверенной карте MESA. Вода не добавляется; это не текущая планета IX. Расчёт выполняется в отдельном потоке браузера.</p>
+<button id="valles">Долины Маринера</button><button id="hellas">Эллада</button><button id="cancel" disabled>Остановить</button>
+<progress id="progress" max="3600" value="0"></progress><p id="status" role="status">Готово к запуску.</p>
+<small>Отклик интерфейса измеряется таймером в активной вкладке; это не тест телефона.</small>
+<pre id="result">Результат появится здесь.</pre><script type="module" src="./page.mjs"></script>
+</body></html>
