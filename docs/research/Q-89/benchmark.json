@@ -1,0 +1,118 @@
+{
+  "sourceFiles": {
+    "profile.nc": "d2adfadb24ae527a4719904a5b658d3f75b97be083c567ce6afe08fff51a271f",
+    "modern-dry-moist.nc": "901ef9b142ae9f563504536aa938cac299c5ac4879dcf3024cbc63d76ea9532a",
+    "500hPa-dry-moist.nc": "640eb16d44d2fcc2c88254e1cd07bcc6dcab12150543f9f3aa7cfc928a93f56d"
+  },
+  "sourceDOI": "10.34474/data.jmsj.21118705 CC BY 4.0 Takahashi et al. 2023",
+  "profiles": [
+    {
+      "profile": "6hPa",
+      "pressurePa": 676.2999877929688,
+      "surfaceTK": 250.0,
+      "airMassMeanTK": 237.28351424287627,
+      "reference": {
+        "dry": {
+          "upLW": 221.45719155444618,
+          "downLW": 39.09998134125223,
+          "OLR": 208.04386582966495,
+          "ASR": 233.4284807359085,
+          "surfaceSW": 230.08373516073829,
+          "airSW": 3.344745575170208,
+          "airSWfraction": 0.014328780980904884,
+          "effectiveGrayAlpha": 0.2371262215394022,
+          "effectiveGrayTK": 232.21822872364953
+        },
+        "moist": {
+          "upLW": 221.45721336791,
+          "downLW": 45.45022784686104,
+          "OLR": 207.9304551582554,
+          "ASR": 233.54871704247267,
+          "surfaceSW": 229.7420498446793,
+          "airSW": 3.806667197793388,
+          "airSWfraction": 0.016299242599140954,
+          "effectiveGrayAlpha": 0.26631323116369365,
+          "effectiveGrayTK": 234.22481038941373
+        }
+      },
+      "fullLayerMidpointMaxMbar": 6.742116220208663,
+      "lowTableClampedMassFraction": 0.02968980119938642,
+      "Q13single": {
+        "olr": 214.04652000297622,
+        "down": 31.642765586845044,
+        "up": 221.4990007421876,
+        "surface": -189.8562351553423,
+        "air": -24.190284847633876,
+        "domain": {
+          "pClamped": false,
+          "temperatureClamped": false,
+          "unmodelledCO2Wavenumbers": "0\u2013400 and 1800+ cm^-1 transparent sensitivity",
+          "angular": 1.66,
+          "gasModel": "HITRAN Voigt compact rank samples; no CIA or line mixing"
+        }
+      },
+      "Q13full": {
+        "olr": 207.73002546405382,
+        "down": 38.99573824386209,
+        "up": 221.4990007421876,
+        "surface": -182.5032624983254,
+        "air": -25.226762965728522,
+        "domain": {
+          "pClamped": true,
+          "temperatureClamped": false,
+          "unmodelledCO2Wavenumbers": "0\u2013400 and 1800+ cm^-1 transparent sensitivity",
+          "angular": 1.66,
+          "gasModel": "HITRAN Voigt compact rank samples; no CIA or line mixing"
+        }
+      },
+      "Q83gray": {
+        "alpha": 0.10778852695365293,
+        "up": 221.4990007421875,
+        "down": 19.375572181982683,
+        "olr": 216.9995219124637
+      },
+      "status": "bounded modern fixed-profile comparison, independent model not measurement"
+    },
+    {
+      "profile": "500hPa",
+      "pressurePa": 50000.0,
+      "surfaceTK": 250.0,
+      "airMassMeanTK": 205.06527746327765,
+      "reference": {
+        "dry": {
+          "upLW": 221.45712347876588,
+          "downLW": 118.30711078344336,
+          "OLR": 132.96894451117606,
+          "ASR": 156.80113422489046,
+          "surfaceSW": 138.26866503898643,
+          "airSW": 18.532469185904034,
+          "airSWfraction": 0.11819091282416379,
+          "effectiveGrayAlpha": 0.9337938039769648,
+          "effectiveGrayTK": 217.41376204746567
+        },
+        "moist": {
+          "upLW": 221.45708198835672,
+          "downLW": 181.6175966483532,
+          "OLR": 114.2835323757067,
+          "ASR": 159.3540730820565,
+          "surfaceSW": 129.55902135861567,
+          "airSW": 29.79505172344082,
+          "airSWfraction": 0.18697389496971564,
+          "effectiveGrayAlpha": 1.3040501738218813,
+          "effectiveGrayTK": 222.61938138052676
+        }
+      },
+      "fullLayerMidpointMaxMbar": 500.35273414754755,
+      "lowTableClampedMassFraction": 0.00039967700958251954,
+      "status": "reject Q13 pressure domain; no extrapolation"
+    }
+  ],
+  "parityCases": 32,
+  "parityErrorsWm2": {
+    "surface": 2.8421709430404007e-13,
+    "air": 1.4210854715202004e-13,
+    "olr": 3.410605131648481e-13,
+    "down": 1.1368683772161603e-13,
+    "up": 2.8421709430404007e-13
+  }
+}
