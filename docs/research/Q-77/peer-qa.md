@@ -1,0 +1,11 @@
+# Independent Q77 peer audit
+
+Final exact SHA256 model bbfd1eb9f52d24a8ae7f047b38369ce6151358e366b60668fb54551c5bc34864, run f2fdc34833a275a48424f505a83031177c12a6662ed9bc240d20bc9657234f13, results d0e23da050bcff504a142710ea05d2317c9fa97ad6a12b9a99b52f3f912f228a, NPZ 0ab9eecaf7b104b0f32b4d0b253ece49744bcf61e9c71b22389bcdff7abc2684, verify c3593b6ef5ded0d3702ac88517f5f844d8937f6d33e4035dd60e767dc5d741d6.
+
+All 9 actual cases, all144 NPZ arrays raw SHA/shape/key exact. Independently longdouble direct Q59 dry+GRS W bank3.6822062569911125e14kg, exact dry fields, initial zero atmospheric W and momentum, unknown GRS initial contribution0. Global D/W/E/J rel≤2.968e−17/5.649e−17/4.878e−17/3.078e−17. Per-cell cumulative ground F/thermal/deep/relativeJ residual ≤2.915e−15kg/m² /9.404e−9/2.483e−8J/m² /0. Separate actual atmospheric source ∆E/∆W residual rel≤4.832e−17/5.543e−19; ∆J_air−surface axial source−terrain torque rel≤3.043e−17, terrain wall opposite rel≤6.691e−19. Warm dt300 surface J source9.82329e21, terrain torque1.05618e18; cold surface9.69810e21, terrain−2.83455e18 (distinct; do not conflate). Warm moving run advects water to initially unknown support2.20734e11kg, no dynamics stays0, source-off & GRS0 exact water0.
+
+Actual Q45 source180s + Q66 terrain180s on all320 warm and cold-contact, comparing +800kJ/kg water gauge AND +100km terrain datum. Max canonical state Δσ/W/V/L9.10e−13kg/m², momentum6.74e−11, E7.16e−7J/m², surface E3.73e−9, wall relative4.58e−15; local source D/W0, E≤3.58e−7, J abs4.89e−4 (roundoff vs huge base), global D/W/E/J rel≤8.34e−16. Zero GRS wfrac0, k/settle/contact off actual source180s bitwise q/s unchanged, net water0.
+
+Moving-source heldout actual cold_contact checkpoint: all320 moving, 271 settling, actual ice settled9.518027847e9kg; relative surface angular impulse3.45664329358e11Nms (nonzero), simultaneous evaporation in271. Independent direct ΔJ_air + ΩR²cos²φ ΔF + Δj_s residual max7.136e−4 Nms/m² but relative≤3.378e−16; ΔE_air+Δsurface+Δdeep+g z ΔF residual2.393e−7J/m²; source own momRel2.998e−9 from subtractive roundoff, mass7.97e−13.
+
+GO bounded Q66 one-slab and finite Q45 material coupling. No verified height-resolved precipitation, wet radiation, real accessible stock or IX. Recorded from independent read-only reviewer; coordinator also reran archived verifier and direct guard tests.

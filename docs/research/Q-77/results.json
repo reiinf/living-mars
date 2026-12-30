@@ -1,0 +1,3842 @@
+{
+  "schema": "Q77-actual-Q66-Q45-surface-moist-terrain-v1",
+  "radiusM": 3396190.0,
+  "dryR": 195.69791346979537,
+  "cp": 735.0,
+  "rotation": 7.088e-05,
+  "gravity": 3.71,
+  "CS": 40000.0,
+  "CD": 200000.0,
+  "inputs": {
+    "Q-53/mesh-320.npz": "d8046a1d15a73077cbbad36a2a80cb812218a79b1e30226c0392664f1e6f406a",
+    "Q-59/terrain-320.npz": "a196a4c8d3143a1d1d0068e90a6ab931847de50c517be77e4b6b5410f9bb0e07",
+    "Q-59/results.json": "71f460e639afeee086fe9caa8a4da37504fdd7379bcadb74a36a3d574be7afa4",
+    "Q-66/sphere/core.py": "f2a6a7fdfe4fce09c24f5fa2874177cc4ba1411be7af888f980bf956dd010695",
+    "Q-60/sphere/core.py": "5245f240b3993ae07be55b909759d99f31ed7690a39cb92b94e7b4a54c73016d",
+    "Q-49/sphere/thermo.py": "1339cce71fc1dc1ab5f3076e76a270aa20c02df4cbb095e809d94f8372c82a13",
+    "Q-45/thermo/thermo.py": "0c8d8341e88f29495e0eb8192380fde03bf5c887a02000276d2164a7cf953c47",
+    "Q-45/warm-column/model.py": "11562d6aeadf71928704a0db9026f93a6982312739836007e322c52fa22443ac",
+    "Q-43/coupled/model.py": "d7405b776ca806381d9fda3734b80edd59cf232944eb733221c36ca302a076f6"
+  },
+  "cases": [
+    {
+      "scenario": "warm",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 265.67475068405133,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        9.75165005336566e+22,
+        2.4594461109229713e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        368220625699111.06,
+        9.751650053365658e+22,
+        2.459446110922971e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        5.092055873948089e-16,
+        1.720448940249815e-16,
+        1.3970518896673695e-16
+      ],
+      "maxGlobalResidualRelative": [
+        4.1657336103704746e-16,
+        5.092055873948089e-16,
+        1.720448940249815e-16,
+        1.3970518896673695e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.0009765625
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 12,
+        "entropySkipped": 0,
+        "entropyMin": 3.127321878354155e-05,
+        "maxDonor": 0.07966546914783833,
+        "maxSharedScatterRelative": 4.016467862278141e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 8.348079172382228e-13,
+        "maxSourceThermalJm2": 5.944457370787859e-08
+      },
+      "flows": {
+        "evaporated": 15872151421419.598,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": -2.271611344677051e+17,
+        "G": -5.671738337191766e+17,
+        "relJsource": 0.0,
+        "net": -15872151421419.598,
+        "adv": -5.15845265456453e+19,
+        "potentialSource": 2.6232901817537316e+16,
+        "baseJsource": -9.82329229130973e+21
+      },
+      "terrainTorqueFromQ66": 1.0561829321305258e+18,
+      "terrainWallJ": -1.0561829322316841e+18,
+      "terrainTorqueResidualRelative": 9.577722657026419e-11,
+      "terrainTorqueResidualToTotalJ": 4.113050965041788e-19,
+      "peakIceKg": 0.0,
+      "peakWind": 0.004914553353187838,
+      "initial": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6747506840513,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 15872151421419.598,
+        "vaporKg": 15872151421419.598,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352348474277691.6,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0015857110307454722,
+        "maxWind": 0.004914553353187838,
+        "minTK": 265.67275371883477,
+        "maxTK": 265.674983471269,
+        "surfaceMinTK": 257.125236948161,
+        "surfaceMaxTK": 265.6747511622665,
+        "pressureMinPa": 6516.739864207275,
+        "pressureMaxPa": 17896.63808554639,
+        "atmosJ": 2.4571251176029754e+26,
+        "groundWaterJ": 2.32100388182502e+23,
+        "wallTorqueJ": -1.0561829322316841e+18,
+        "kineticJ": 577940668457.3032,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 3697752364782.2563,
+          "vaporKg": 3697752364782.2563,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364522873334328.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00012912770885914265,
+          "maxWind": 0.00045001831643206637,
+          "minTK": 265.67466698850217,
+          "maxTK": 265.67475347641823,
+          "surfaceMinTK": 263.6143326753879,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.376434089626,
+          "pressureMaxPa": 17896.279913957984,
+          "atmosJ": 2.4570493660857606e+26,
+          "groundWaterJ": 2.396744883688494e+23,
+          "wallTorqueJ": -4647856635904000.0,
+          "kineticJ": 3816379686.100983,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 6774105166338.123,
+          "vaporKg": 6774105166338.123,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361446520532773.1,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0003336458565196455,
+          "maxWind": 0.0011686977886687334,
+          "minTK": 265.6744469970459,
+          "maxTK": 265.6747679019343,
+          "surfaceMinTK": 261.9143994132114,
+          "surfaceMaxTK": 265.67475068823984,
+          "pressureMinPa": 6516.469282492192,
+          "pressureMaxPa": 17896.371791411875,
+          "atmosJ": 2.4570684394586095e+26,
+          "groundWaterJ": 2.377672110211055e+23,
+          "wallTorqueJ": -6.45849665241088e+16,
+          "kineticJ": 25556775324.258934,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 9450734145564.1,
+          "vaporKg": 9450734145564.1,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 358769891553547.1,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0005961079695430017,
+          "maxWind": 0.0020363471832585554,
+          "minTK": 265.6741262487882,
+          "maxTK": 265.6747979372394,
+          "surfaceMinTK": 260.45924271420154,
+          "surfaceMaxTK": 265.67475071378743,
+          "pressureMinPa": 6516.5498638700265,
+          "pressureMaxPa": 17896.451583438633,
+          "atmosJ": 2.4570850728287567e+26,
+          "groundWaterJ": 2.3610403007134774e+23,
+          "wallTorqueJ": -2.206498936460411e+17,
+          "kineticJ": 81621786500.4397,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 11819962432938.273,
+          "vaporKg": 11819962432938.273,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356400663266173.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0008990565469596812,
+          "maxWind": 0.002975797450811645,
+          "minTK": 265.67372747964595,
+          "maxTK": 265.6748472622943,
+          "surfaceMinTK": 259.2356270977476,
+          "surfaceMaxTK": 265.6747507834241,
+          "pressureMinPa": 6516.620710019863,
+          "pressureMaxPa": 17896.5216050278,
+          "atmosJ": 2.457099826307106e+26,
+          "groundWaterJ": 2.3462890841997342e+23,
+          "wallTorqueJ": -4.4683348635182694e+17,
+          "kineticJ": 185743158213.62714,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 13943939446941.025,
+          "vaporKg": 13943939446941.025,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354276686252170.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0012312524540547141,
+          "maxWind": 0.003938555877257785,
+          "minTK": 265.6732662385588,
+          "maxTK": 265.67491049440133,
+          "surfaceMinTK": 258.1215663172953,
+          "surfaceMaxTK": 265.67475092380937,
+          "pressureMinPa": 6516.683604950306,
+          "pressureMaxPa": 17896.58339345826,
+          "atmosJ": 2.457113080034351e+26,
+          "groundWaterJ": 2.3330381743284206e+23,
+          "wallTorqueJ": -7.285708552352563e+17,
+          "kineticJ": 348450891059.827,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 15872151421419.598,
+          "vaporKg": 15872151421419.598,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352348474277691.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0015857110307454722,
+          "maxWind": 0.004914553353187838,
+          "minTK": 265.67275371883477,
+          "maxTK": 265.674983471269,
+          "surfaceMinTK": 257.125236948161,
+          "surfaceMaxTK": 265.6747511622665,
+          "pressureMinPa": 6516.739864207275,
+          "pressureMaxPa": 17896.63808554639,
+          "atmosJ": 2.4571251176029754e+26,
+          "groundWaterJ": 2.32100388182502e+23,
+          "wallTorqueJ": -1.0561829322316841e+18,
+          "kineticJ": 577940668457.3032,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 220733970374.3796,
+      "spatial": {
+        "q0": {
+          "key": "case0_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6217dabfa50fb95cf2977d8252a1fc67a667ff2b334aeed29ded02386a51780c"
+        },
+        "s0": {
+          "key": "case0_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case0_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "aa2ac0795c2abc9409fa35073d03db469a87dfe980a25dab8d4a1df6fe88ae73"
+        },
+        "s": {
+          "key": "case0_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6ca087d0f4286d7e6754b50867d050719a51801f9dfdb4cf8bcf42f1af4b4dad"
+        },
+        "z": {
+          "key": "case0_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3336354370a50a19b12e564bec6e98c557015808da9666dbc3836dd606a8e168"
+        },
+        "wallJ": {
+          "key": "case0_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "619693067350f2287ee2bac0823307e825e93995cbd839f5a5f4c21f3e72aa06"
+        },
+        "support": {
+          "key": "case0_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case0_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "da8a5806931523d68c695af2c35aea99c346f7bddf73eab6b3227ab15a93f523"
+        },
+        "src_deposited": {
+          "key": "case0_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case0_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case0_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case0_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "a7fa073433055fb475f65134db6dbd2a6832c95c087dad3eec395bd44a1ed7e5"
+        },
+        "src_G": {
+          "key": "case0_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "070fdd8092736a4bff2253996200dd5ffcd80ac8fe76b8df02c5c49e19386291"
+        },
+        "src_relJsource": {
+          "key": "case0_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case0_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "0fd3b82fbb0853911097f664d39b4694550b8cc2cd81c3e0aaa81b502234151e"
+        },
+        "src_adv": {
+          "key": "case0_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e1985a07d1f0455338baf22ba829f235d4fece0b55ce0a9872e17149396d117f"
+        }
+      }
+    },
+    {
+      "scenario": "warm",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 150,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 265.67475068405133,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        9.75165005336566e+22,
+        2.4594461109229713e+26
+      ],
+      "finalBook": [
+        4.60903211674461e+17,
+        368220625699111.06,
+        9.75165005336566e+22,
+        2.4594461109229706e+26
+      ],
+      "globalResidualRelative": [
+        2.777155740246983e-16,
+        5.092055873948089e-16,
+        0.0,
+        2.794103779334739e-16
+      ],
+      "maxGlobalResidualRelative": [
+        6.942889350617458e-16,
+        6.789407831930785e-16,
+        5.161346820749444e-16,
+        6.985259448336848e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.0009765625
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 12,
+        "entropySkipped": 0,
+        "entropyMin": 2.591536894672166e-05,
+        "maxDonor": 0.08024065785479398,
+        "maxSharedScatterRelative": 4.161339061695419e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 9.003388312667227e-13,
+        "maxSourceThermalJm2": 5.9582816902548075e-08
+      },
+      "flows": {
+        "evaporated": 15528761807432.998,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": -2.0712937163768963e+17,
+        "G": -5.171019546437956e+17,
+        "relJsource": 0.0,
+        "net": -15528761807432.998,
+        "adv": -5.046073299705351e+19,
+        "potentialSource": 2.566515820063653e+16,
+        "baseJsource": -9.610228227065244e+21
+      },
+      "terrainTorqueFromQ66": 8.821765081277701e+17,
+      "terrainWallJ": -8.821765081755812e+17,
+      "terrainTorqueResidualRelative": 5.4196718635001414e-11,
+      "terrainTorqueResidualToTotalJ": 1.943977214530537e-19,
+      "peakIceKg": 0.0,
+      "peakWind": 0.004562673363093673,
+      "initial": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6747506840513,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 15528761807432.998,
+        "vaporKg": 15528761807432.998,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352691863891678.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0014631125261069546,
+        "maxWind": 0.004562673363093673,
+        "minTK": 265.6728389370132,
+        "maxTK": 265.67496051584715,
+        "surfaceMinTK": 257.31616122146585,
+        "surfaceMaxTK": 265.6747511544366,
+        "pressureMinPa": 6516.730067283421,
+        "pressureMaxPa": 17896.62880631975,
+        "atmosJ": 2.4571229852222683e+26,
+        "groundWaterJ": 2.3231345224674646e+23,
+        "wallTorqueJ": -8.821765081755812e+17,
+        "kineticJ": 492088500846.2073,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 150.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 1860046142957.373,
+          "vaporKg": 1860046142957.373,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 366360579556153.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 3.549154508663451e-05,
+          "maxWind": 0.00012840520848048892,
+          "minTK": 265.6747297561417,
+          "maxTK": 265.6747510994414,
+          "surfaceMinTK": 264.64198357409407,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.321863697575,
+          "pressureMaxPa": 17896.22609342971,
+          "atmosJ": 2.4570381410782546e+26,
+          "groundWaterJ": 2.4079698230125856e+23,
+          "wallTorqueJ": 2170376624799744.0,
+          "kineticJ": 287182745.75614357,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 300.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 3559893895676.059,
+          "vaporKg": 3559893895676.059,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364660731803435.06,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 9.695234285258922e-05,
+          "maxWind": 0.000336286943350488,
+          "minTK": 265.6746717428411,
+          "maxTK": 265.6747523974958,
+          "surfaceMinTK": 263.7018988149433,
+          "surfaceMaxTK": 265.67475068436283,
+          "pressureMinPa": 6516.372149085105,
+          "pressureMaxPa": 17896.275916823608,
+          "atmosJ": 2.457048523158853e+26,
+          "groundWaterJ": 2.3975877392673327e+23,
+          "wallTorqueJ": 2485058314174464.0,
+          "kineticJ": 2149732500.8995233,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 450.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 5109293441811.107,
+          "vaporKg": 5109293441811.107,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 363111332257300.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00017775188879053276,
+          "maxWind": 0.0006261225336494596,
+          "minTK": 265.67458194229573,
+          "maxTK": 265.6747559872577,
+          "surfaceMinTK": 262.84087738271154,
+          "surfaceMaxTK": 265.6747506856471,
+          "pressureMinPa": 6516.418877302847,
+          "pressureMaxPa": 17896.322170175466,
+          "atmosJ": 2.457058120391807e+26,
+          "groundWaterJ": 2.387990580968888e+23,
+          "wallTorqueJ": -4980491581128704.0,
+          "kineticJ": 7242772076.357521,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 6553490196804.527,
+          "vaporKg": 6553490196804.527,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361667135502306.75,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0002764023607112656,
+          "maxWind": 0.0009727976202201755,
+          "minTK": 265.6744645504915,
+          "maxTK": 265.6747632512153,
+          "surfaceMinTK": 262.0501929908906,
+          "surfaceMaxTK": 265.67475068935767,
+          "pressureMinPa": 6516.462466743883,
+          "pressureMaxPa": 17896.365314417366,
+          "atmosJ": 2.4570670796227326e+26,
+          "groundWaterJ": 2.3790315708649605e+23,
+          "wallTorqueJ": -2.7062648350703616e+16,
+          "kineticJ": 17534527156.23552,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 750.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 7904837588820.613,
+          "vaporKg": 7904837588820.613,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 360315788110290.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0003903975664440543,
+          "maxWind": 0.0013622343700488565,
+          "minTK": 265.67432295183426,
+          "maxTK": 265.67477408321446,
+          "surfaceMinTK": 261.31169119151735,
+          "surfaceMaxTK": 265.6747506983457,
+          "pressureMinPa": 6516.503261495435,
+          "pressureMaxPa": 17896.40570091653,
+          "atmosJ": 2.4570754758348333e+26,
+          "groundWaterJ": 2.370635835052241e+23,
+          "wallTorqueJ": -7.469147532505907e+16,
+          "kineticJ": 34998290141.293655,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 9176786001706.582,
+          "vaporKg": 9176786001706.582,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 359043839697404.7,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0005175811312194437,
+          "maxWind": 0.0017830205105785614,
+          "minTK": 265.67415992002714,
+          "maxTK": 265.6747885295877,
+          "surfaceMinTK": 260.6230556601692,
+          "surfaceMaxTK": 265.67475071585756,
+          "pressureMinPa": 6516.541548652614,
+          "pressureMaxPa": 17896.443602895444,
+          "atmosJ": 2.4570833817730968e+26,
+          "groundWaterJ": 2.362730587171046e+23,
+          "wallTorqueJ": -1.4372971787321344e+17,
+          "kineticJ": 61532341520.95095,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1050.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 10378034808653.178,
+          "vaporKg": 10378034808653.178,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 357842590890458.06,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0006559831099332255,
+          "maxWind": 0.0022259576485212417,
+          "minTK": 265.67397776041406,
+          "maxTK": 265.6748071890328,
+          "surfaceMinTK": 259.97839117534295,
+          "surfaceMaxTK": 265.6747507441582,
+          "pressureMinPa": 6516.57757079665,
+          "pressureMaxPa": 17896.47923791027,
+          "atmosJ": 2.4570908508205372e+26,
+          "groundWaterJ": 2.3552624118602615e+23,
+          "wallTorqueJ": -2.3094266317032653e+17,
+          "kineticJ": 98854582329.10751,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 11512937905078.129,
+          "vaporKg": 11512937905078.129,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356707687794033.1,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0008035122012032581,
+          "maxWind": 0.0026836815404532245,
+          "minTK": 265.6737784130743,
+          "maxTK": 265.67483142176496,
+          "surfaceMinTK": 259.41340558051695,
+          "surfaceMaxTK": 265.67475078583055,
+          "pressureMinPa": 6516.611535181264,
+          "pressureMaxPa": 17896.51278391933,
+          "atmosJ": 2.4570979228770525e+26,
+          "groundWaterJ": 2.3481913903867502e+23,
+          "wallTorqueJ": -3.344468438637609e+17,
+          "kineticJ": 148350480173.84888,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1350.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 12589543123001.023,
+          "vaporKg": 12589543123001.023,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 355631082576110.1,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0009588563460085374,
+          "maxWind": 0.0031503408501420077,
+          "minTK": 265.6735635289435,
+          "maxTK": 265.67485944871356,
+          "surfaceMinTK": 258.8452270599876,
+          "surfaceMaxTK": 265.67475084326054,
+          "pressureMinPa": 6516.643620623925,
+          "pressureMaxPa": 17896.544390737425,
+          "atmosJ": 2.4571046396969085e+26,
+          "groundWaterJ": 2.3414757523846664e+23,
+          "wallTorqueJ": -4.526322173660365e+17,
+          "kineticJ": 211302320660.69714,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 13614709177762.35,
+          "vaporKg": 13614709177762.35,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354605916521348.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0011211238684085548,
+          "maxWind": 0.003621324633981723,
+          "minTK": 265.6733345269816,
+          "maxTK": 265.67489063866395,
+          "surfaceMinTK": 258.30820212396685,
+          "surfaceMaxTK": 265.6747509206454,
+          "pressureMinPa": 6516.673982761547,
+          "pressureMaxPa": 17896.57418815503,
+          "atmosJ": 2.4571110371105595e+26,
+          "groundWaterJ": 2.3350796527551264e+23,
+          "wallTorqueJ": -5.840344077408666e+17,
+          "kineticJ": 288912874418.7923,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1650.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 14593094712219.908,
+          "vaporKg": 14593094712219.908,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 353627530986891.3,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0012894738380695417,
+          "maxWind": 0.004093031296014499,
+          "minTK": 265.6730926377436,
+          "maxTK": 265.67492447147026,
+          "surfaceMinTK": 257.7993670883616,
+          "surfaceMaxTK": 265.67475102499054,
+          "pressureMinPa": 6516.7027581168195,
+          "pressureMaxPa": 17896.60229164406,
+          "atmosJ": 2.4571171439110436e+26,
+          "groundWaterJ": 2.3289742870386944e+23,
+          "wallTorqueJ": -7.275111595817042e+17,
+          "kineticJ": 382219538118.6476,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 15528761807432.998,
+          "vaporKg": 15528761807432.998,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352691863891678.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0014631125261069546,
+          "maxWind": 0.004562673363093673,
+          "minTK": 265.6728389370132,
+          "maxTK": 265.67496051584715,
+          "surfaceMinTK": 257.31616122146585,
+          "surfaceMaxTK": 265.6747511544366,
+          "pressureMinPa": 6516.730067283421,
+          "pressureMaxPa": 17896.62880631975,
+          "atmosJ": 2.4571229852222683e+26,
+          "groundWaterJ": 2.3231345224674646e+23,
+          "wallTorqueJ": -8.821765081755812e+17,
+          "kineticJ": 492088500846.2073,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 204167512018.79044,
+      "spatial": {
+        "q0": {
+          "key": "case1_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6217dabfa50fb95cf2977d8252a1fc67a667ff2b334aeed29ded02386a51780c"
+        },
+        "s0": {
+          "key": "case1_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case1_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "9ffd0dac2cf3575422774bccedef033671040a51783fcabd86b40affa04cf732"
+        },
+        "s": {
+          "key": "case1_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "33ecec6a0ca1acea26df613bb272d8e66821aaa836c555da6038bca9f5512cba"
+        },
+        "z": {
+          "key": "case1_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3336354370a50a19b12e564bec6e98c557015808da9666dbc3836dd606a8e168"
+        },
+        "wallJ": {
+          "key": "case1_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "21618e1573fee46806e0cbe5997b3c999169163fd82c057421f33d4e51e6380d"
+        },
+        "support": {
+          "key": "case1_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case1_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "c270d4c52f34bc053d14048739842adfa492140be0ddb78212e37fefa8fc9ff6"
+        },
+        "src_deposited": {
+          "key": "case1_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case1_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case1_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case1_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "32a06e160845eb1ef19b0021cc5a7fab42a629b3ad3753e0036652a62f50aea7"
+        },
+        "src_G": {
+          "key": "case1_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fe17516607e4a03fcdd763aad3a561b2d8874b4d790ca344cca945456ff14db2"
+        },
+        "src_relJsource": {
+          "key": "case1_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case1_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "9e321d369bc0f04e20abc040deca84d31bf6f51f4b1e6d7e9566ba692c855efe"
+        },
+        "src_adv": {
+          "key": "case1_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "860cabe3be60c524b64bef6841f25c3442bef78115aa1d5a2ea328e9988b606b"
+        }
+      }
+    },
+    {
+      "scenario": "warm",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": false,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 265.67475068405133,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        9.75165005336566e+22,
+        2.4594461109229713e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        368220625699111.2,
+        9.75165005336566e+22,
+        2.4594461109229713e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        1.6973519579826963e-16,
+        0.0,
+        0.0
+      ],
+      "maxGlobalResidualRelative": [
+        0.0,
+        1.6973519579826963e-16,
+        0.0,
+        0.0
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.0009765625
+      ],
+      "stats": {
+        "stages": 0,
+        "retries": 0,
+        "entropyChecked": 0,
+        "entropySkipped": 0,
+        "entropyMin": null,
+        "maxDonor": 0.0,
+        "maxSharedScatterRelative": 0.0,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 8.452682997983629e-13,
+        "maxSourceThermalJm2": 5.9560989029705524e-08
+      },
+      "flows": {
+        "evaporated": 15871720671699.713,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": -2.271575394620586e+17,
+        "G": -5.6716481590630234e+17,
+        "relJsource": 0.0,
+        "net": -15871720671699.713,
+        "adv": -5.1583129757299065e+19,
+        "potentialSource": 2.623358584473973e+16,
+        "baseJsource": -9.82314944223633e+21
+      },
+      "terrainTorqueFromQ66": 0.0,
+      "terrainWallJ": 0.0,
+      "terrainTorqueResidualRelative": 0.0,
+      "terrainTorqueResidualToTotalJ": 0.0,
+      "peakIceKg": 0.0,
+      "peakWind": 0.0,
+      "initial": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6747506840513,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 15871720671699.71,
+        "vaporKg": 15871720671699.71,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352348905027411.56,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6727162195462,
+        "maxTK": 265.67475068405133,
+        "surfaceMinTK": 257.1279230810617,
+        "surfaceMaxTK": 265.67475068405133,
+        "pressureMinPa": 6516.741439161168,
+        "pressureMaxPa": 17896.648650446627,
+        "atmosJ": 2.457125105612655e+26,
+        "groundWaterJ": 2.3210053103157536e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 3697752364782.254,
+          "vaporKg": 3697752364782.254,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364522873334328.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.6746656624157,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 263.6143326753879,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.375853371251,
+          "pressureMaxPa": 17896.28044213389,
+          "atmosJ": 2.4570493660392822e+26,
+          "groundWaterJ": 2.396744883688494e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 6774090500113.534,
+          "vaporKg": 6774090500113.534,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361446535198997.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.67444286029286,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 261.9144507817015,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.468126173968,
+          "pressureMaxPa": 17896.37303992233,
+          "atmosJ": 2.4570684387669294e+26,
+          "groundWaterJ": 2.377672156041519e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 9450674466124.78,
+          "vaporKg": 9450674466124.78,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 358769951232986.5,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.6741175141461,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 260.45958441903974,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.548481180351,
+          "pressureMaxPa": 17896.453884528542,
+          "atmosJ": 2.45708507043538e+26,
+          "groundWaterJ": 2.3610404875908716e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 11819824764307.39,
+          "vaporKg": 11819824764307.39,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356400800934803.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.67371195680295,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 259.2366273126243,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.619646725916,
+          "pressureMaxPa": 17896.52562252842,
+          "atmosJ": 2.4570998213938715e+26,
+          "groundWaterJ": 2.346289529099658e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 13943678379999.605,
+          "vaporKg": 13943678379999.605,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354276947319111.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.67324128378016,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 258.1233116026087,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.683511772169,
+          "pressureMaxPa": 17896.59009856016,
+          "atmosJ": 2.457113071893835e+26,
+          "groundWaterJ": 2.3330390291355407e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 15871720671699.71,
+          "vaporKg": 15871720671699.71,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352348905027411.56,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 265.6727162195462,
+          "maxTK": 265.67475068405133,
+          "surfaceMinTK": 257.1279230810617,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.741439161168,
+          "pressureMaxPa": 17896.648650446627,
+          "atmosJ": 2.457125105612655e+26,
+          "groundWaterJ": 2.3210053103157536e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 0.0,
+      "spatial": {
+        "q0": {
+          "key": "case2_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6217dabfa50fb95cf2977d8252a1fc67a667ff2b334aeed29ded02386a51780c"
+        },
+        "s0": {
+          "key": "case2_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case2_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e2fdfea2c14470bc77106198c847c57480e3037b5e07ee4a097fae5fe247cc14"
+        },
+        "s": {
+          "key": "case2_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "93729c87ae3ded6b8f936f0f06887fda7d8a4f23e7be7ef2108aea2cd2f70ca1"
+        },
+        "z": {
+          "key": "case2_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3336354370a50a19b12e564bec6e98c557015808da9666dbc3836dd606a8e168"
+        },
+        "wallJ": {
+          "key": "case2_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "support": {
+          "key": "case2_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case2_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f4a2e62484bc929eb4a63e4074c38629d4b5338fc29b6268de3c0cf0a1dffd9b"
+        },
+        "src_deposited": {
+          "key": "case2_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case2_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case2_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case2_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3ed953a41b1d10e0bd94538dd73dd0615cd0c3b59497f459593154e6f1ba3c62"
+        },
+        "src_G": {
+          "key": "case2_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "88678db16230a345674e2b7d89162e345acabfe579ac900294f7ceaad70f1f5a"
+        },
+        "src_relJsource": {
+          "key": "case2_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case2_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f191c45cd1d6cb685553e4b4f57b99698f9cbe40eeae43286b22627f01079641"
+        },
+        "src_adv": {
+          "key": "case2_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fae4395ecb02ed09a45b8050d75883f69840ea0eee8b52a0061fc5f7e5c5776e"
+        }
+      }
+    },
+    {
+      "scenario": "warm",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": true,
+      "k": 0.0,
+      "settle": 1e-05,
+      "TairInitial": 265.67475068405133,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        9.75165005336566e+22,
+        2.4594461109229713e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        9.75165005336566e+22,
+        2.4594461109229706e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        0.0,
+        0.0,
+        2.794103779334739e-16
+      ],
+      "maxGlobalResidualRelative": [
+        0.0,
+        0.0,
+        0.0,
+        4.1911556690021086e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        0.0,
+        1.1920928955078125e-07,
+        0.0
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 12,
+        "entropySkipped": 0,
+        "entropyMin": -8.645926911428883e-16,
+        "maxDonor": 4.5150932318546876e-17,
+        "maxSharedScatterRelative": 2.2109787633232365e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 0.0,
+        "maxSourceThermalJm2": 0.0
+      },
+      "flows": {
+        "evaporated": 0.0,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": 1395.2143797121066,
+        "G": 3226.8236605974857,
+        "relJsource": 0.0,
+        "net": 0.0,
+        "adv": 0.0,
+        "potentialSource": 0.0,
+        "baseJsource": 0.0
+      },
+      "terrainTorqueFromQ66": -201153644.7715768,
+      "terrainWallJ": 125829120.0,
+      "terrainTorqueResidualRelative": 0.37446263952667996,
+      "terrainTorqueResidualToTotalJ": 3.062662135065415e-19,
+      "peakIceKg": 0.0,
+      "peakWind": 7.768817993802316e-14,
+      "initial": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6747506840513,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 2.5499420213726974e-14,
+        "maxWind": 7.768817993802316e-14,
+        "minTK": 265.6747506840511,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 125829120.0,
+        "kineticJ": 1.463224397800942e-10,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 7.69615420065926e-15,
+          "maxWind": 2.1705872058049073e-14,
+          "minTK": 265.6747506840513,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 1.3381533660154329e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 1.3794548207508427e-14,
+          "maxWind": 3.651361573742253e-14,
+          "minTK": 265.6747506840512,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": -8388608.0,
+          "kineticJ": 4.283549244022092e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 1.7792900820539872e-14,
+          "maxWind": 4.875893499224376e-14,
+          "minTK": 265.67475068405116,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": 92274688.0,
+          "kineticJ": 7.16678113859991e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.0578765028536343e-14,
+          "maxWind": 5.878567853850727e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": -12582912.0,
+          "kineticJ": 9.61917966532324e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.3118982715257204e-14,
+          "maxWind": 6.884332022969165e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": 234881024.0,
+          "kineticJ": 1.2070659823097047e-10,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 368220625699111.25,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.5499420213726974e-14,
+          "maxWind": 7.768817993802316e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.6747506840492,
+          "surfaceMaxTK": 265.6747506840533,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 2.419236804738117e+23,
+          "wallTorqueJ": 125829120.0,
+          "kineticJ": 1.463224397800942e-10,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 0.0,
+      "spatial": {
+        "q0": {
+          "key": "case3_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6217dabfa50fb95cf2977d8252a1fc67a667ff2b334aeed29ded02386a51780c"
+        },
+        "s0": {
+          "key": "case3_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case3_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "0d26d34ff8291e1d76982afffe12ebe5ce7273e754bcdcefbff22e4a4c98be36"
+        },
+        "s": {
+          "key": "case3_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "z": {
+          "key": "case3_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3336354370a50a19b12e564bec6e98c557015808da9666dbc3836dd606a8e168"
+        },
+        "wallJ": {
+          "key": "case3_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "5a960a18c7c37615cc08802bd24af43b272540f593556cd94d7e6b56f2d584a7"
+        },
+        "support": {
+          "key": "case3_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case3_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_deposited": {
+          "key": "case3_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case3_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case3_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case3_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "816603bdea4748468e1ecb2f0a5b5a46141392ca5bd6f1d19cfba99d171cbf96"
+        },
+        "src_G": {
+          "key": "case3_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "11f30b4928c5a8fe516dcf09f15103250f0644abf2501209c12a1766dd695fa5"
+        },
+        "src_relJsource": {
+          "key": "case3_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case3_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_adv": {
+          "key": "case3_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        }
+      }
+    },
+    {
+      "scenario": "warm",
+      "wfrac": 0.0,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 265.67475068405133,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        0.0,
+        9.736278627965761e+22,
+        2.4570268741182324e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        0.0,
+        9.736278627965761e+22,
+        2.4570268741182328e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        0.0,
+        0.0,
+        1.3984274543326222e-16
+      ],
+      "maxGlobalResidualRelative": [
+        0.0,
+        0.0,
+        0.0,
+        4.1952823629978665e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        0.0,
+        1.1920928955078125e-07,
+        0.0
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 12,
+        "entropySkipped": 0,
+        "entropyMin": -8.645926911428883e-16,
+        "maxDonor": 4.5150932318546876e-17,
+        "maxSharedScatterRelative": 2.2109787633232365e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 0.0,
+        "maxSourceThermalJm2": 0.0
+      },
+      "flows": {
+        "evaporated": 0.0,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": 104.48491547311234,
+        "G": 0.0,
+        "relJsource": 0.0,
+        "net": 0.0,
+        "adv": 0.0,
+        "potentialSource": 0.0,
+        "baseJsource": 0.0
+      },
+      "terrainTorqueFromQ66": -201153644.7715768,
+      "terrainWallJ": 125829120.0,
+      "terrainTorqueResidualRelative": 0.37446263952667996,
+      "terrainTorqueResidualToTotalJ": 3.065677692215269e-19,
+      "peakIceKg": 0.0,
+      "peakWind": 7.768817993802316e-14,
+      "initial": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 0.0,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 265.6747506840513,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.67475068405133,
+        "surfaceMaxTK": 265.67475068405133,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 0.0,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.60903211674461e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 0.0,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 2.5499420213726974e-14,
+        "maxWind": 7.768817993802316e-14,
+        "minTK": 265.6747506840511,
+        "maxTK": 265.6747506840514,
+        "surfaceMinTK": 265.67475068405133,
+        "surfaceMaxTK": 265.67475068405133,
+        "pressureMinPa": 6516.267503835574,
+        "pressureMaxPa": 17896.172092598215,
+        "atmosJ": 2.4570268741182328e+26,
+        "groundWaterJ": 0.0,
+        "wallTorqueJ": 125829120.0,
+        "kineticJ": 1.463224397800942e-10,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 7.69615420065926e-15,
+          "maxWind": 2.1705872058049073e-14,
+          "minTK": 265.6747506840513,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 1.3381533660154329e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 1.3794548207508427e-14,
+          "maxWind": 3.651361573742253e-14,
+          "minTK": 265.6747506840512,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": -8388608.0,
+          "kineticJ": 4.283549244022092e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 1.7792900820539872e-14,
+          "maxWind": 4.875893499224376e-14,
+          "minTK": 265.67475068405116,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": 92274688.0,
+          "kineticJ": 7.16678113859991e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.0578765028536343e-14,
+          "maxWind": 5.878567853850727e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": -12582912.0,
+          "kineticJ": 9.61917966532324e-11,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.3118982715257204e-14,
+          "maxWind": 6.884332022969165e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": 234881024.0,
+          "kineticJ": 1.2070659823097047e-10,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.60903211674461e+17,
+          "atmosWaterKg": 0.0,
+          "vaporKg": 0.0,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 2.5499420213726974e-14,
+          "maxWind": 7.768817993802316e-14,
+          "minTK": 265.6747506840511,
+          "maxTK": 265.6747506840514,
+          "surfaceMinTK": 265.67475068405133,
+          "surfaceMaxTK": 265.67475068405133,
+          "pressureMinPa": 6516.267503835574,
+          "pressureMaxPa": 17896.172092598215,
+          "atmosJ": 2.4570268741182328e+26,
+          "groundWaterJ": 0.0,
+          "wallTorqueJ": 125829120.0,
+          "kineticJ": 1.463224397800942e-10,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 0.0,
+      "spatial": {
+        "q0": {
+          "key": "case4_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6217dabfa50fb95cf2977d8252a1fc67a667ff2b334aeed29ded02386a51780c"
+        },
+        "s0": {
+          "key": "case4_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "7361fcd7f734e43176a567aec6a2632baa8713b5ef3657031df67e8a96c25c37"
+        },
+        "q": {
+          "key": "case4_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "0d26d34ff8291e1d76982afffe12ebe5ce7273e754bcdcefbff22e4a4c98be36"
+        },
+        "s": {
+          "key": "case4_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "7361fcd7f734e43176a567aec6a2632baa8713b5ef3657031df67e8a96c25c37"
+        },
+        "z": {
+          "key": "case4_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3336354370a50a19b12e564bec6e98c557015808da9666dbc3836dd606a8e168"
+        },
+        "wallJ": {
+          "key": "case4_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "5a960a18c7c37615cc08802bd24af43b272540f593556cd94d7e6b56f2d584a7"
+        },
+        "support": {
+          "key": "case4_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case4_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_deposited": {
+          "key": "case4_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case4_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case4_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case4_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "69228ea732801e960eccc67ec34de81373f85b6c8587d6578b92b961830b9675"
+        },
+        "src_G": {
+          "key": "case4_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_relJsource": {
+          "key": "case4_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case4_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_adv": {
+          "key": "case4_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        }
+      }
+    },
+    {
+      "scenario": "cold_contact",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 210.0,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "finalBook": [
+        4.609032116744612e+17,
+        368220625699111.3,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "globalResidualRelative": [
+        1.3885778701234915e-16,
+        1.6973519579826963e-16,
+        0.0,
+        0.0
+      ],
+      "maxGlobalResidualRelative": [
+        2.777155740246983e-16,
+        3.3947039159653925e-16,
+        4.2790125589749127e-16,
+        7.029219617583958e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.0009765625
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 6,
+        "entropySkipped": 6,
+        "entropyMin": 2.4839233367447586e-05,
+        "maxDonor": 0.09242118689106528,
+        "maxSharedScatterRelative": 3.5272241216219877e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 2.1315927356546638e-09,
+        "maxSourceMassKgM2": 8.449699273604949e-13,
+        "maxSourceThermalJm2": 1.1333031579852104e-07
+      },
+      "flows": {
+        "evaporated": 15685697882961.479,
+        "deposited": 0.0,
+        "ice_settled": 15204942858.241413,
+        "liquid_settled": 0.0,
+        "H": 2.6688448177294515e+18,
+        "G": -5.868029126366103e+17,
+        "relJsource": 125748532223.06561,
+        "net": -15670492940103.238,
+        "adv": -5.097045718061706e+19,
+        "potentialSource": 2.647256048622959e+16,
+        "baseJsource": -9.698104765336554e+21
+      },
+      "terrainTorqueFromQ66": -2.8345462894484756e+18,
+      "terrainWallJ": 2.8345462896753377e+18,
+      "terrainTorqueResidualRelative": 8.00347063748196e-11,
+      "terrainTorqueResidualToTotalJ": 9.282162548170316e-19,
+      "peakIceKg": 5292553690218.827,
+      "peakWind": 0.013111978464704839,
+      "initial": {
+        "dryKg": 4.609032116744611e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 209.99999999999994,
+        "maxTK": 210.00000000000006,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 5540.117233533711,
+        "pressureMaxPa": 19844.43278496335,
+        "atmosJ": 2.4416456976616242e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.6090321167446106e+17,
+        "atmosWaterKg": 15670492940103.238,
+        "vaporKg": 10377939249884.412,
+        "iceKg": 5292553690218.827,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352550132759008.06,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0035202357654400603,
+        "maxWind": 0.013111978464704839,
+        "minTK": 210.00627770781514,
+        "maxTK": 210.12164234555027,
+        "surfaceMinTK": 256.74992575542177,
+        "surfaceMaxTK": 265.180248562999,
+        "pressureMinPa": 5540.771532236695,
+        "pressureMaxPa": 19844.64834057255,
+        "atmosJ": 2.4417426503638135e+26,
+        "groundWaterJ": 2.3222557570860092e+23,
+        "wallTorqueJ": 2.8345462896753377e+18,
+        "kineticJ": 2789215037200.152,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 3697752364782.255,
+          "vaporKg": 3697752364782.255,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364522873334328.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00013479540465406972,
+          "maxWind": 0.0004876933429907673,
+          "minTK": 210.00102591880335,
+          "maxTK": 210.00554647278796,
+          "surfaceMinTK": 263.5308230849623,
+          "surfaceMaxTK": 265.5912385580253,
+          "pressureMinPa": 5540.230238405832,
+          "pressureMaxPa": 19844.537079287566,
+          "atmosJ": 2.4416681888107113e+26,
+          "groundWaterJ": 2.396744883688494e+23,
+          "wallTorqueJ": 7.719623806523802e+16,
+          "kineticJ": 4052052425.141209,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 6754423875428.711,
+          "vaporKg": 6754423875428.711,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361466201823682.5,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00034973786612639205,
+          "maxWind": 0.0012760933763227896,
+          "minTK": 210.00206024364257,
+          "maxTK": 210.01036810742735,
+          "surfaceMinTK": 261.7608066525738,
+          "surfaceMaxTK": 265.5081678028753,
+          "pressureMinPa": 5540.329609188393,
+          "pressureMaxPa": 19844.621490875554,
+          "atmosJ": 2.4416871395298553e+26,
+          "groundWaterJ": 2.377793287986048e+23,
+          "wallTorqueJ": 1.6485209726569677e+17,
+          "kineticJ": 27387116559.01416,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 9398780051778.809,
+          "vaporKg": 9398247469782.266,
+          "iceKg": 532581996.5441891,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 358821845647332.4,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0006267557792899092,
+          "maxWind": 0.002239007353031547,
+          "minTK": 210.00310744780523,
+          "maxTK": 210.01464841091988,
+          "surfaceMinTK": 260.2432512946625,
+          "surfaceMaxTK": 265.425535824928,
+          "pressureMinPa": 5540.418654404847,
+          "pressureMaxPa": 19844.690308909943,
+          "atmosJ": 2.441703571926027e+26,
+          "groundWaterJ": 2.3613604670475037e+23,
+          "wallTorqueJ": 2.073287846831063e+17,
+          "kineticJ": 88010924831.13167,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 11727592134791.936,
+          "vaporKg": 10174117209467.477,
+          "iceKg": 1553474925324.459,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356493033564319.3,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0011972146782637508,
+          "maxWind": 0.004644837572375369,
+          "minTK": 210.00415715297592,
+          "maxTK": 210.0453667732058,
+          "surfaceMinTK": 258.964413432753,
+          "surfaceMaxTK": 265.3433402527896,
+          "pressureMinPa": 5540.520064282039,
+          "pressureMaxPa": 19844.71974650838,
+          "atmosJ": 2.4417180667919193e+26,
+          "groundWaterJ": 2.3468605564029425e+23,
+          "wallTorqueJ": 7.118040243655148e+17,
+          "kineticJ": 322593080036.2798,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 13801401800781.71,
+          "vaporKg": 10279488749357.977,
+          "iceKg": 3521913051423.733,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354419223898329.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0021969750351678247,
+          "maxWind": 0.008404293139464888,
+          "minTK": 210.0052114522265,
+          "maxTK": 210.08573288342922,
+          "surfaceMinTK": 257.7972096441083,
+          "surfaceMaxTK": 265.26157865931367,
+          "pressureMinPa": 5540.639320674838,
+          "pressureMaxPa": 19844.70523535251,
+          "atmosJ": 2.4417309965044827e+26,
+          "groundWaterJ": 2.3339216895382817e+23,
+          "wallTorqueJ": 1.6272341268703478e+18,
+          "kineticJ": 1086510206437.5612,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 15670492940103.238,
+          "vaporKg": 10377939249884.412,
+          "iceKg": 5292553690218.827,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352550132759008.06,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0035202357654400603,
+          "maxWind": 0.013111978464704839,
+          "minTK": 210.00627770781514,
+          "maxTK": 210.12164234555027,
+          "surfaceMinTK": 256.74992575542177,
+          "surfaceMaxTK": 265.180248562999,
+          "pressureMinPa": 5540.771532236695,
+          "pressureMaxPa": 19844.64834057255,
+          "atmosJ": 2.4417426503638135e+26,
+          "groundWaterJ": 2.3222557570860092e+23,
+          "wallTorqueJ": 2.8345462896753377e+18,
+          "kineticJ": 2789215037200.152,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 197735529412.70288,
+      "spatial": {
+        "q0": {
+          "key": "case5_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "02a477608b59ad2873badff3e2e1416dc8c9c30088b24f986d0980bbced97cba"
+        },
+        "s0": {
+          "key": "case5_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case5_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "3eb64724572a45ca618772bf9d7a0c2e43c6c5709f69ceb3e55f67a69a93b11d"
+        },
+        "s": {
+          "key": "case5_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "6c5bf1784ccb21b083190334e945ea0fd01b430422010851b09b4ce34cfac4bc"
+        },
+        "z": {
+          "key": "case5_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fb3006ec63b109767ab7d8b5bea94a5f15d71ffc270ce10a7b3f5fea76ce1ade"
+        },
+        "wallJ": {
+          "key": "case5_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "9e0545277a322188e8dfa72780cc529a6d089a3bbb9396e1242654312d707f54"
+        },
+        "support": {
+          "key": "case5_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case5_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "ca402ee4c9411e10a31a201fa9019cbc2294e217db4fc9a5635987e30770579d"
+        },
+        "src_deposited": {
+          "key": "case5_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case5_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "5ce9e26ab676008e12447420b4ebca07894868cbed68f1c60d164f57a9625882"
+        },
+        "src_liquid_settled": {
+          "key": "case5_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case5_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "d308c683a799246e7bb3b83f901c3a9b500abb4ad88157eeea78c359bdbb7ae5"
+        },
+        "src_G": {
+          "key": "case5_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "4fa4d9f51da9db0ecc793387afe13cbb03aeee5b9f1a3bb9a1ff9f84a7293d36"
+        },
+        "src_relJsource": {
+          "key": "case5_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "103e6e0c8260d7557b2eb9194176397f53d21f6d9c29783523378b42778af53c"
+        },
+        "src_net": {
+          "key": "case5_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e094e92e259aa6ff6f955094134f6d31af90f24d2bab2891e89f2e85bbada842"
+        },
+        "src_adv": {
+          "key": "case5_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "92cbc0d1eed76b0412fca6fd5177167dd7cf93e6bd89de62ca53850c76df0638"
+        }
+      }
+    },
+    {
+      "scenario": "cold_contact",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 150,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 210.0,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "finalBook": [
+        4.6090321167446086e+17,
+        368220625699111.06,
+        7.84162970721412e+22,
+        2.444064934466362e+26
+      ],
+      "globalResidualRelative": [
+        5.554311480493966e-16,
+        5.092055873948089e-16,
+        4.2790125589749127e-16,
+        1.4058439235167917e-16
+      ],
+      "maxGlobalResidualRelative": [
+        5.554311480493966e-16,
+        5.092055873948089e-16,
+        4.2790125589749127e-16,
+        4.2175317705503745e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.00146484375
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 6,
+        "entropySkipped": 6,
+        "entropyMin": 2.3756429836942008e-05,
+        "maxDonor": 0.09563418116939292,
+        "maxSharedScatterRelative": 3.512269172361522e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 1.656973933061856e-09,
+        "maxSourceMassKgM2": 8.655420130621039e-13,
+        "maxSourceThermalJm2": 1.1511656339280307e-07
+      },
+      "flows": {
+        "evaporated": 15330744526324.852,
+        "deposited": 0.0,
+        "ice_settled": 16655681697.45801,
+        "liquid_settled": 0.0,
+        "H": 2.6881254260241644e+18,
+        "G": -5.39066863379034e+17,
+        "relJsource": 193979561051.65533,
+        "net": -15314088844627.395,
+        "adv": -4.9808414054285664e+19,
+        "potentialSource": 2.5869091498883284e+16,
+        "baseJsource": -9.47694854012766e+21
+      },
+      "terrainTorqueFromQ66": -2.4787875850974863e+18,
+      "terrainWallJ": 2.4787875850910433e+18,
+      "terrainTorqueResidualRelative": 2.599257814076315e-12,
+      "terrainTorqueResidualToTotalJ": 2.636185278525249e-20,
+      "peakIceKg": 4966527114817.422,
+      "peakWind": 0.011136511041364185,
+      "initial": {
+        "dryKg": 4.609032116744611e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 209.99999999999994,
+        "maxTK": 210.00000000000006,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 5540.117233533711,
+        "pressureMaxPa": 19844.43278496335,
+        "atmosJ": 2.4416456976616242e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.609032116744612e+17,
+        "atmosWaterKg": 15314088844627.402,
+        "vaporKg": 10347561729809.973,
+        "iceKg": 4966527114817.422,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352906536854483.75,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0029681532586494407,
+        "maxWind": 0.011136511041364185,
+        "minTK": 210.00626313678117,
+        "maxTK": 210.11573059378182,
+        "surfaceMinTK": 256.9485412490233,
+        "surfaceMaxTK": 265.18089126548244,
+        "pressureMinPa": 5540.730254071859,
+        "pressureMaxPa": 19844.67931867326,
+        "atmosJ": 2.441740442359148e+26,
+        "groundWaterJ": 2.3244673193387803e+23,
+        "wallTorqueJ": 2.4787875850910433e+18,
+        "kineticJ": 1983396569768.9434,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 150.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 1860046142957.3723,
+          "vaporKg": 1860046142957.3723,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 366360579556153.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 3.6769353513319935e-05,
+          "maxWind": 0.00013726890678221048,
+          "minTK": 210.00051174395824,
+          "maxTK": 210.00283876613227,
+          "surfaceMinTK": 264.6002346522624,
+          "surfaceMaxTK": 265.6329946210383,
+          "pressureMinPa": 5540.172660850658,
+          "pressureMaxPa": 19844.485915892332,
+          "atmosJ": 2.4416569644096716e+26,
+          "groundWaterJ": 2.4079698230125856e+23,
+          "wallTorqueJ": 2.3367811004891136e+16,
+          "kineticJ": 299973691.34292805,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 300.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 3554555625196.2266,
+          "vaporKg": 3554555625196.2266,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364666070073915.0,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00010078324014592818,
+          "maxWind": 0.0003625854780527103,
+          "minTK": 210.0010243544817,
+          "maxTK": 210.00548222373217,
+          "surfaceMinTK": 263.62198517427623,
+          "surfaceMaxTK": 265.59134888662845,
+          "pressureMinPa": 5540.22477634561,
+          "pressureMaxPa": 19844.53385330659,
+          "atmosJ": 2.44166731343943e+26,
+          "groundWaterJ": 2.3976203858386966e+23,
+          "wallTorqueJ": 6.41093547893719e+16,
+          "kineticJ": 2262552343.0472784,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 450.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 5094427387985.57,
+          "vaporKg": 5094427387985.57,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 363126198311125.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0001852636935670959,
+          "maxWind": 0.0006777481546300724,
+          "minTK": 210.00153866559592,
+          "maxTK": 210.0079574494824,
+          "surfaceMinTK": 262.72562223777936,
+          "surfaceMaxTK": 265.54981316695245,
+          "pressureMinPa": 5540.274009675385,
+          "pressureMaxPa": 19844.577253882955,
+          "atmosJ": 2.4416768514035815e+26,
+          "groundWaterJ": 2.388081920102667e+23,
+          "wallTorqueJ": 1.1426782310825984e+17,
+          "kineticJ": 7668949083.150822,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 6525736276057.16,
+          "vaporKg": 6525736276057.16,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361694889423054.1,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0002886991040007086,
+          "maxWind": 0.001057070564986194,
+          "minTK": 210.0020553726572,
+          "maxTK": 210.01028621773722,
+          "surfaceMinTK": 261.9019496738657,
+          "surfaceMaxTK": 265.5083871494739,
+          "pressureMinPa": 5540.320701936746,
+          "pressureMaxPa": 19844.61662552166,
+          "atmosJ": 2.4416857302923132e+26,
+          "groundWaterJ": 2.3792025190855456e+23,
+          "wallTorqueJ": 1.654963863164027e+17,
+          "kineticJ": 18653542249.5823,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 750.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 7861318219856.994,
+          "vaporKg": 7861318219856.994,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 360359307479254.06,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0004085313359097377,
+          "maxWind": 0.0014857631673278087,
+          "minTK": 210.00257500995647,
+          "maxTK": 210.01248630435094,
+          "surfaceMinTK": 261.1320312176008,
+          "surfaceMaxTK": 265.4670705097077,
+          "pressureMinPa": 5540.365129438653,
+          "pressureMaxPa": 19844.652363804667,
+          "atmosJ": 2.4416940284224332e+26,
+          "groundWaterJ": 2.3709039986356356e+23,
+          "wallTorqueJ": 2.0452936182556262e+17,
+          "kineticJ": 37377906068.98341,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 9115154555105.992,
+          "vaporKg": 9115154555105.992,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 359105471144005.2,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0005424969378486764,
+          "maxWind": 0.001951643531213343,
+          "minTK": 210.00309798067607,
+          "maxTK": 210.01457241216255,
+          "surfaceMinTK": 260.4134304114573,
+          "surfaceMaxTK": 265.42586292919947,
+          "pressureMinPa": 5540.407520000785,
+          "pressureMaxPa": 19844.684782373133,
+          "atmosJ": 2.4417018216321004e+26,
+          "groundWaterJ": 2.3631104925072976e+23,
+          "wallTorqueJ": 2.341754379561861e+17,
+          "kineticJ": 65933101699.12485,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1050.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 10296317755493.9,
+          "vaporKg": 10025218213080.12,
+          "iceKg": 271099542413.7839,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 357924307943617.3,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0006968784323098812,
+          "maxWind": 0.002541081830074158,
+          "minTK": 210.0036245809879,
+          "maxTK": 210.0206811993601,
+          "surfaceMinTK": 259.7400108323505,
+          "surfaceMaxTK": 265.38476409176076,
+          "pressureMinPa": 5540.449628685962,
+          "pressureMaxPa": 19844.71020041909,
+          "atmosJ": 2.4417091644191115e+26,
+          "groundWaterJ": 2.355766288214416e+23,
+          "wallTorqueJ": 3.759036708495032e+17,
+          "kineticJ": 109181980813.19714,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 11409628032201.902,
+          "vaporKg": 10142904190872.465,
+          "iceKg": 1266723841329.4404,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356810997666909.4,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0009496493051969425,
+          "maxWind": 0.0036209926232911864,
+          "minTK": 210.00415066687734,
+          "maxTK": 210.03976600018953,
+          "surfaceMinTK": 259.14913765694774,
+          "surfaceMaxTK": 265.34377378278583,
+          "pressureMinPa": 5540.496977122246,
+          "pressureMaxPa": 19844.72511298178,
+          "atmosJ": 2.441716097592303e+26,
+          "groundWaterJ": 2.3488308173567077e+23,
+          "wallTorqueJ": 6.056702545420616e+17,
+          "kineticJ": 203047654237.951,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1350.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 12461733040049.492,
+          "vaporKg": 10205238236070.342,
+          "iceKg": 2256494803979.151,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 355758892659061.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.001317262515419883,
+          "maxWind": 0.005078767590694059,
+          "minTK": 210.0046750477333,
+          "maxTK": 210.06042140494756,
+          "surfaceMinTK": 258.5542529407153,
+          "surfaceMaxTK": 265.3028916601069,
+          "pressureMinPa": 5540.549393183728,
+          "pressureMaxPa": 19844.729331453058,
+          "atmosJ": 2.441722657516207e+26,
+          "groundWaterJ": 2.3422674975954602e+23,
+          "wallTorqueJ": 9.452559999864668e+17,
+          "kineticJ": 390795352208.6184,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 13460047461235.363,
+          "vaporKg": 10252096619326.844,
+          "iceKg": 3207950841908.5156,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354760578237875.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0017844226431425075,
+          "maxWind": 0.0068488815143271575,
+          "minTK": 210.00520165114074,
+          "maxTK": 210.07990015836606,
+          "surfaceMinTK": 257.9912105610972,
+          "surfaceMaxTK": 265.262117401265,
+          "pressureMinPa": 5540.606143447127,
+          "pressureMaxPa": 19844.7229985629,
+          "atmosJ": 2.4417288821297346e+26,
+          "groundWaterJ": 2.3360385331293193e+23,
+          "wallTorqueJ": 1.3803498402018755e+18,
+          "kineticJ": 717051531707.7377,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1650.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 14409419375787.555,
+          "vaporKg": 10299570684304.246,
+          "iceKg": 4109848691483.312,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 353811206323323.6,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0023380944911075728,
+          "maxWind": 0.008882219542454368,
+          "minTK": 210.00573085868305,
+          "maxTK": 210.09830609674924,
+          "surfaceMinTK": 257.4568471428727,
+          "surfaceMaxTK": 265.2214507032639,
+          "pressureMinPa": 5540.666607975222,
+          "pressureMaxPa": 19844.706272410516,
+          "atmosJ": 2.4417348016208293e+26,
+          "groundWaterJ": 2.330113885605746e+23,
+          "wallTorqueJ": 1.8959927364697457e+18,
+          "kineticJ": 1230866683969.0278,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.609032116744612e+17,
+          "atmosWaterKg": 15314088844627.402,
+          "vaporKg": 10347561729809.973,
+          "iceKg": 4966527114817.422,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352906536854483.75,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0029681532586494407,
+          "maxWind": 0.011136511041364185,
+          "minTK": 210.00626313678117,
+          "maxTK": 210.11573059378182,
+          "surfaceMinTK": 256.9485412490233,
+          "surfaceMaxTK": 265.18089126548244,
+          "pressureMinPa": 5540.730254071859,
+          "pressureMaxPa": 19844.67931867326,
+          "atmosJ": 2.441740442359148e+26,
+          "groundWaterJ": 2.3244673193387803e+23,
+          "wallTorqueJ": 2.4787875850910433e+18,
+          "kineticJ": 1983396569768.9434,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 182645610426.45972,
+      "spatial": {
+        "q0": {
+          "key": "case6_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "02a477608b59ad2873badff3e2e1416dc8c9c30088b24f986d0980bbced97cba"
+        },
+        "s0": {
+          "key": "case6_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case6_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "dd5b7e97851e4848a209d9c289f9d4f897d06c55d029ee6180635e02a1f85f02"
+        },
+        "s": {
+          "key": "case6_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "495ed127a4455eb544df154473d1b2c4d9d7387993a73926d8f14753d0fea560"
+        },
+        "z": {
+          "key": "case6_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fb3006ec63b109767ab7d8b5bea94a5f15d71ffc270ce10a7b3f5fea76ce1ade"
+        },
+        "wallJ": {
+          "key": "case6_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e2c84859e2ddce14210e5519dfe677fabfd3d5b39fe4b2ecb5cac3d7efd2aa8a"
+        },
+        "support": {
+          "key": "case6_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case6_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "75b1dc9dccc1fc04c858d0142f7d90d4d6d784f8809cb35d637e905d59c6bd46"
+        },
+        "src_deposited": {
+          "key": "case6_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case6_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "50f2f9f423ba2b35b13e7f7e273e6f097979206f4712ccdb01d774b3f8f6af1d"
+        },
+        "src_liquid_settled": {
+          "key": "case6_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case6_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "665d2de4a9cadd99e7b4576edd07e6e6e3424337f11edba87582dac08573de26"
+        },
+        "src_G": {
+          "key": "case6_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "840e332b54bc2628d72212dfbb0d42f1ebe861cac07f692c141a1aa18a13faee"
+        },
+        "src_relJsource": {
+          "key": "case6_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "b352671bb498a19767e24f8a9ecd3d3f83862ba7dbad9f1ab040761c44bdb6a8"
+        },
+        "src_net": {
+          "key": "case6_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "c4afd066d28e5d28fe3016cc081699c99101503b112da26bec5dc2aacca37ed5"
+        },
+        "src_adv": {
+          "key": "case6_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "d9ebffa4ae152c6f4f71c9b026b7ee5024c29d1d08ac4469a03f2b0f08883de3"
+        }
+      }
+    },
+    {
+      "scenario": "cold_contact",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": false,
+      "k": 3e-07,
+      "settle": 1e-05,
+      "TairInitial": 210.0,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        368220625699111.2,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        1.6973519579826963e-16,
+        0.0,
+        0.0
+      ],
+      "maxGlobalResidualRelative": [
+        0.0,
+        1.6973519579826963e-16,
+        0.0,
+        0.0
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        3.5762786865234375e-07,
+        0.0009765625
+      ],
+      "stats": {
+        "stages": 0,
+        "retries": 0,
+        "entropyChecked": 0,
+        "entropySkipped": 0,
+        "entropyMin": null,
+        "maxDonor": 0.0,
+        "maxSharedScatterRelative": 0.0,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 8.252322436508308e-13,
+        "maxSourceThermalJm2": 1.122534740716219e-07
+      },
+      "flows": {
+        "evaporated": 15685594381479.7,
+        "deposited": 0.0,
+        "ice_settled": 16297384176.861042,
+        "liquid_settled": 0.0,
+        "H": 2.668803468248109e+18,
+        "G": -5.867992021239521e+17,
+        "relJsource": 0.0,
+        "net": -15669296997302.838,
+        "adv": -5.096977553228291e+19,
+        "potentialSource": 2.647653519934268e+16,
+        "baseJsource": -9.69770102313311e+21
+      },
+      "terrainTorqueFromQ66": 0.0,
+      "terrainWallJ": 0.0,
+      "terrainTorqueResidualRelative": 0.0,
+      "terrainTorqueResidualToTotalJ": 0.0,
+      "peakIceKg": 5579329416957.574,
+      "peakWind": 0.0,
+      "initial": {
+        "dryKg": 4.609032116744611e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 209.99999999999994,
+        "maxTK": 210.00000000000006,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 5540.117233533711,
+        "pressureMaxPa": 19844.43278496335,
+        "atmosJ": 2.4416456976616242e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.609032116744611e+17,
+        "atmosWaterKg": 15669296997302.84,
+        "vaporKg": 10089967580345.262,
+        "iceKg": 5579329416957.574,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352551328701808.4,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 210.00591646750695,
+        "maxTK": 210.14234120632972,
+        "surfaceMinTK": 256.75075954960215,
+        "surfaceMaxTK": 265.18024697775223,
+        "pressureMinPa": 5540.585010496331,
+        "pressureMaxPa": 19844.903233212222,
+        "atmosJ": 2.4417426746718554e+26,
+        "groundWaterJ": 2.3222597945067862e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 3697752364782.254,
+          "vaporKg": 3697752364782.254,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364522873334328.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.0009898076433,
+          "maxTK": 210.00571556721968,
+          "surfaceMinTK": 263.5308230849623,
+          "surfaceMaxTK": 265.5912385580253,
+          "pressureMinPa": 5540.225583069388,
+          "pressureMaxPa": 19844.541134499024,
+          "atmosJ": 2.4416681895826736e+26,
+          "groundWaterJ": 2.396744883688494e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 6754410883420.709,
+          "vaporKg": 6754410883420.709,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361466214815690.5,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.0019781129779,
+          "maxTK": 210.0108355217438,
+          "surfaceMinTK": 261.7608533647135,
+          "surfaceMaxTK": 265.50816776222854,
+          "pressureMinPa": 5540.317255903103,
+          "pressureMaxPa": 19844.633143509698,
+          "atmosJ": 2.4416871411369057e+26,
+          "groundWaterJ": 2.377793329456778e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 9398727027319.734,
+          "vaporKg": 9398727027319.734,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 358821898671791.44,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.0029649238517,
+          "maxTK": 210.01551555368292,
+          "surfaceMinTK": 260.2435603270969,
+          "surfaceMaxTK": 265.42553574036214,
+          "pressureMinPa": 5540.396629288889,
+          "pressureMaxPa": 19844.713021011685,
+          "atmosJ": 2.4417035738302816e+26,
+          "groundWaterJ": 2.361360636080872e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 11727470687936.998,
+          "vaporKg": 10027508032235.812,
+          "iceKg": 1699962655701.1885,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356493155011174.3,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.0039502480671,
+          "maxTK": 210.05421318514607,
+          "surfaceMinTK": 258.9653607539911,
+          "surfaceMaxTK": 265.343339950988,
+          "pressureMinPa": 5540.466554859539,
+          "pressureMaxPa": 19844.78353390585,
+          "atmosJ": 2.441718073515299e+26,
+          "groundWaterJ": 2.346860951063264e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 13800849553758.062,
+          "vaporKg": 10060198050738.377,
+          "iceKg": 3740651503019.689,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354419776145353.2,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.0049340933814,
+          "maxTK": 210.10042883648674,
+          "surfaceMinTK": 257.7981820139148,
+          "surfaceMaxTK": 265.26157786744295,
+          "pressureMinPa": 5540.5288874741345,
+          "pressureMaxPa": 19844.84648466367,
+          "atmosJ": 2.44173101092693e+26,
+          "groundWaterJ": 2.3339235394320068e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 15669296997302.84,
+          "vaporKg": 10089967580345.262,
+          "iceKg": 5579329416957.574,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352551328701808.4,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0,
+          "maxWind": 0.0,
+          "minTK": 210.00591646750695,
+          "maxTK": 210.14234120632972,
+          "surfaceMinTK": 256.75075954960215,
+          "surfaceMaxTK": 265.18024697775223,
+          "pressureMinPa": 5540.585010496331,
+          "pressureMaxPa": 19844.903233212222,
+          "atmosJ": 2.4417426746718554e+26,
+          "groundWaterJ": 2.3222597945067862e+23,
+          "wallTorqueJ": 0.0,
+          "kineticJ": 0.0,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 0.0,
+      "spatial": {
+        "q0": {
+          "key": "case7_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "02a477608b59ad2873badff3e2e1416dc8c9c30088b24f986d0980bbced97cba"
+        },
+        "s0": {
+          "key": "case7_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case7_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "1cca3b451afbbc6fc1ef6ac1f655889c0e364fa3e14b9e428b49dcc89fdca8bd"
+        },
+        "s": {
+          "key": "case7_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "03b4efc200b96a1bb18f85bec041916d39cd10d8be505a87d13e996325d2ee76"
+        },
+        "z": {
+          "key": "case7_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fb3006ec63b109767ab7d8b5bea94a5f15d71ffc270ce10a7b3f5fea76ce1ade"
+        },
+        "wallJ": {
+          "key": "case7_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "support": {
+          "key": "case7_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case7_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "0403218ede838379c51e0e2f0a05048ff9fd82f38d780eda0fae18089ea7c511"
+        },
+        "src_deposited": {
+          "key": "case7_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case7_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "81b15e2d4ea5d0fc178b99339774ffd32eaa15608cbf778344b73df199b421d0"
+        },
+        "src_liquid_settled": {
+          "key": "case7_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case7_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f15e7983d3195269ed10f1b741d8bd71c04a88b90af6b568727b974181c3660f"
+        },
+        "src_G": {
+          "key": "case7_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "194c4a0cb7105ff88696e0e11ba7d2afe1cc379f81433549555cac0c28787105"
+        },
+        "src_relJsource": {
+          "key": "case7_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case7_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e6fb0b6c183cbd82810f5cb297f6aa73beb53cc4b409d14c0107530536d82036"
+        },
+        "src_adv": {
+          "key": "case7_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "e52227bf58ec8e1c940e346ef062648b2b66a35a4dc95859e3ae5a1f5f703199"
+        }
+      }
+    },
+    {
+      "scenario": "cold_contact",
+      "wfrac": 0.1,
+      "seconds": 1800,
+      "dt": 300,
+      "dynamics": true,
+      "k": 3e-07,
+      "settle": 0.0,
+      "TairInitial": 210.0,
+      "TgroundInitial": 265.67475068405133,
+      "initialBook": [
+        4.609032116744611e+17,
+        368220625699111.25,
+        7.841629707214123e+22,
+        2.4440649344663617e+26
+      ],
+      "finalBook": [
+        4.609032116744611e+17,
+        368220625699111.1,
+        7.841629707214123e+22,
+        2.4440649344663634e+26
+      ],
+      "globalResidualRelative": [
+        0.0,
+        3.3947039159653925e-16,
+        0.0,
+        7.029219617583958e-16
+      ],
+      "maxGlobalResidualRelative": [
+        2.777155740246983e-16,
+        3.3947039159653925e-16,
+        4.2790125589749127e-16,
+        7.029219617583958e-16
+      ],
+      "maxLocalSourceAbsoluteResidual": [
+        0.0,
+        8.881784197001252e-16,
+        2.384185791015625e-07,
+        0.00048828125
+      ],
+      "stats": {
+        "stages": 12,
+        "retries": 0,
+        "entropyChecked": 6,
+        "entropySkipped": 6,
+        "entropyMin": 2.4839233367447586e-05,
+        "maxDonor": 0.09242118689106528,
+        "maxSharedScatterRelative": 3.5764053639711766e-16,
+        "maxTorqueScatterRelative": 0.0,
+        "maxSourceMomRelative": 0.0,
+        "maxSourceMassKgM2": 7.898091902713844e-13,
+        "maxSourceThermalJm2": 5.9560989029705524e-08
+      },
+      "flows": {
+        "evaporated": 15685752200983.355,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0,
+        "H": 2.6688468043851827e+18,
+        "G": -5.867979345208897e+17,
+        "relJsource": 0.0,
+        "net": -15685752200983.355,
+        "adv": -5.0975449259904156e+19,
+        "potentialSource": 2.650444819703796e+16,
+        "baseJsource": -9.707971166273874e+21
+      },
+      "terrainTorqueFromQ66": -2.8343935284361016e+18,
+      "terrainWallJ": 2.8343935282918195e+18,
+      "terrainTorqueResidualRelative": 5.0904050744008286e-11,
+      "terrainTorqueResidualToTotalJ": 5.90336655811899e-19,
+      "peakIceKg": 5307760105082.762,
+      "peakWind": 0.01311205274773319,
+      "initial": {
+        "dryKg": 4.609032116744611e+17,
+        "atmosWaterKg": 0.0,
+        "vaporKg": 0.0,
+        "iceKg": 0.0,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 368220625699111.25,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.0,
+        "maxWind": 0.0,
+        "minTK": 209.99999999999994,
+        "maxTK": 210.00000000000006,
+        "surfaceMinTK": 265.6747506840492,
+        "surfaceMaxTK": 265.6747506840533,
+        "pressureMinPa": 5540.117233533711,
+        "pressureMaxPa": 19844.43278496335,
+        "atmosJ": 2.4416456976616242e+26,
+        "groundWaterJ": 2.419236804738117e+23,
+        "wallTorqueJ": 0.0,
+        "kineticJ": 0.0,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "final": {
+        "dryKg": 4.6090321167446106e+17,
+        "atmosWaterKg": 15685752200983.36,
+        "vaporKg": 10377992095900.594,
+        "iceKg": 5307760105082.762,
+        "liquidKg": 0.0,
+        "surfaceWaterKg": 352534873498127.9,
+        "surfaceLiquidKg": 0.0,
+        "rmsWind": 0.003520273682281397,
+        "maxWind": 0.01311205274773319,
+        "minTK": 210.0062777076676,
+        "maxTK": 210.12164331188512,
+        "surfaceMinTK": 256.74997410208414,
+        "surfaceMaxTK": 265.18024856266265,
+        "pressureMinPa": 5540.771846480436,
+        "pressureMaxPa": 19844.649045193222,
+        "atmosJ": 2.4417427490293515e+26,
+        "groundWaterJ": 2.3221570930753785e+23,
+        "wallTorqueJ": 2.8343935282918195e+18,
+        "kineticJ": 2789278226817.1934,
+        "maxSurfaceLiquidKgM2": 0.0
+      },
+      "history": [
+        {
+          "time": 300.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 3697752364782.255,
+          "vaporKg": 3697752364782.255,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 364522873334328.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00013479540465406972,
+          "maxWind": 0.0004876933429907673,
+          "minTK": 210.00102591880335,
+          "maxTK": 210.00554647278796,
+          "surfaceMinTK": 263.5308230849623,
+          "surfaceMaxTK": 265.5912385580253,
+          "pressureMinPa": 5540.230238405832,
+          "pressureMaxPa": 19844.537079287566,
+          "atmosJ": 2.4416681888107113e+26,
+          "groundWaterJ": 2.396744883688494e+23,
+          "wallTorqueJ": 7.719623806523802e+16,
+          "kineticJ": 4052052425.141209,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 600.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 6754423875428.711,
+          "vaporKg": 6754423875428.711,
+          "iceKg": 0.0,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 361466201823682.5,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00034973786612639205,
+          "maxWind": 0.0012760933763227896,
+          "minTK": 210.00206024364257,
+          "maxTK": 210.01036810742735,
+          "surfaceMinTK": 261.7608066525738,
+          "surfaceMaxTK": 265.5081678028753,
+          "pressureMinPa": 5540.329609188393,
+          "pressureMaxPa": 19844.621490875554,
+          "atmosJ": 2.4416871395298553e+26,
+          "groundWaterJ": 2.377793287986048e+23,
+          "wallTorqueJ": 1.6485209726569677e+17,
+          "kineticJ": 27387116559.01416,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 900.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 9398780051778.809,
+          "vaporKg": 9398247469782.266,
+          "iceKg": 532581996.5441891,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 358821845647332.4,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0006267557792899092,
+          "maxWind": 0.002239007353031547,
+          "minTK": 210.00310744780523,
+          "maxTK": 210.01464841091988,
+          "surfaceMinTK": 260.2432512946625,
+          "surfaceMaxTK": 265.425535824928,
+          "pressureMinPa": 5540.418654404847,
+          "pressureMaxPa": 19844.690308909943,
+          "atmosJ": 2.441703571926027e+26,
+          "groundWaterJ": 2.3613604670475037e+23,
+          "wallTorqueJ": 2.073287846831063e+17,
+          "kineticJ": 88010924831.13167,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1200.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 11727593735707.816,
+          "vaporKg": 10174117209496.156,
+          "iceKg": 1553476526211.6597,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 356493031963403.4,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.00119721467818808,
+          "maxWind": 0.004644837572375369,
+          "minTK": 210.00415715297592,
+          "maxTK": 210.0453667732058,
+          "surfaceMinTK": 258.964413432753,
+          "surfaceMaxTK": 265.3433402527896,
+          "pressureMinPa": 5540.520064282039,
+          "pressureMaxPa": 19844.719746914794,
+          "atmosJ": 2.441718066803161e+26,
+          "groundWaterJ": 2.3468605452820544e+23,
+          "wallTorqueJ": 7.117918979783393e+17,
+          "kineticJ": 322593080495.77026,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1500.0,
+          "dryKg": 4.609032116744611e+17,
+          "atmosWaterKg": 13806071047969.45,
+          "vaporKg": 10279495710535.094,
+          "iceKg": 3526575337434.3574,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 354414554651141.75,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.0021969796997008133,
+          "maxWind": 0.008404294000108203,
+          "minTK": 210.00521145222655,
+          "maxTK": 210.08573313241982,
+          "surfaceMinTK": 257.7972096441083,
+          "surfaceMaxTK": 265.26157865931367,
+          "pressureMinPa": 5540.639402525868,
+          "pressureMaxPa": 19844.705471614783,
+          "atmosJ": 2.441731027061103e+26,
+          "groundWaterJ": 2.3338911323955267e+23,
+          "wallTorqueJ": 1.6272863464165212e+18,
+          "kineticJ": 1086515147569.802,
+          "maxSurfaceLiquidKgM2": 0.0
+        },
+        {
+          "time": 1800.0,
+          "dryKg": 4.6090321167446106e+17,
+          "atmosWaterKg": 15685752200983.36,
+          "vaporKg": 10377992095900.594,
+          "iceKg": 5307760105082.762,
+          "liquidKg": 0.0,
+          "surfaceWaterKg": 352534873498127.9,
+          "surfaceLiquidKg": 0.0,
+          "rmsWind": 0.003520273682281397,
+          "maxWind": 0.01311205274773319,
+          "minTK": 210.0062777076676,
+          "maxTK": 210.12164331188512,
+          "surfaceMinTK": 256.74997410208414,
+          "surfaceMaxTK": 265.18024856266265,
+          "pressureMinPa": 5540.771846480436,
+          "pressureMaxPa": 19844.649045193222,
+          "atmosJ": 2.4417427490293515e+26,
+          "groundWaterJ": 2.3221570930753785e+23,
+          "wallTorqueJ": 2.8343935282918195e+18,
+          "kineticJ": 2789278226817.1934,
+          "maxSurfaceLiquidKgM2": 0.0
+        }
+      ],
+      "unknownFinalWaterKg": 197752711606.28156,
+      "spatial": {
+        "q0": {
+          "key": "case8_q0",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "02a477608b59ad2873badff3e2e1416dc8c9c30088b24f986d0980bbced97cba"
+        },
+        "s0": {
+          "key": "case8_s0",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "f51abc1a17ce2138a16ecc704b15a13abf769e84f2b6b5340a0c81d8e59d3247"
+        },
+        "q": {
+          "key": "case8_q",
+          "shape": [
+            320,
+            8
+          ],
+          "dtype": "<f8",
+          "rawSha256": "13ffd2883e26c74ba858b7eff2851fd5c2a9f7bb52508a0be1e081fd283bd0de"
+        },
+        "s": {
+          "key": "case8_s",
+          "shape": [
+            320,
+            4
+          ],
+          "dtype": "<f8",
+          "rawSha256": "2bb0cff6febd8e49a4e0fbab807f7b2c778e93ab8459e98ceba3ad9dab0f84d4"
+        },
+        "z": {
+          "key": "case8_z",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fb3006ec63b109767ab7d8b5bea94a5f15d71ffc270ce10a7b3f5fea76ce1ade"
+        },
+        "wallJ": {
+          "key": "case8_wallJ",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "52f2086097c6190003549aa5b661f314d79b8ef8bf9fded88fa9ab5430b4e4d0"
+        },
+        "support": {
+          "key": "case8_support",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "73b723000b98d663adf86abc94eb5db56284c02786646e5456e5ac372b1296bf"
+        },
+        "src_evaporated": {
+          "key": "case8_src_evaporated",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "0bf79c747a2f7b7f68de60fe4b15b192aeb07bf812a2b16a5462aaf0ebe3a2db"
+        },
+        "src_deposited": {
+          "key": "case8_src_deposited",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_ice_settled": {
+          "key": "case8_src_ice_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_liquid_settled": {
+          "key": "case8_src_liquid_settled",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_H": {
+          "key": "case8_src_H",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "2a03fac86278c9821443b98fcfce1f82cdcdc750efb8f12f1870bca21624d429"
+        },
+        "src_G": {
+          "key": "case8_src_G",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "437276daae73c0116aa5d3ff7908ef10b006e0ea68f3a5dda814dc4e0154fde8"
+        },
+        "src_relJsource": {
+          "key": "case8_src_relJsource",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "src_net": {
+          "key": "case8_src_net",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "fe924dfcf6111d94c740ee43b9eab888805c92506ee89b031cdca0951eb3382b"
+        },
+        "src_adv": {
+          "key": "case8_src_adv",
+          "shape": [
+            320
+          ],
+          "dtype": "<f8",
+          "rawSha256": "183de36a661411d31eb18f729ba4e3da2f69669df5452a6ec39c01d90692897a"
+        }
+      }
+    }
+  ],
+  "codeSha256": {
+    "model.py": "bbfd1eb9f52d24a8ae7f047b38369ce6151358e366b60668fb54551c5bc34864",
+    "run.py": "f2fdc34833a275a48424f505a83031177c12a6662ed9bc240d20bc9657234f13",
+    "pack.py": "e9bfc22d7064735091477fdb9855577050b497f9acdf3032b4bd116218b98ac8",
+    "verify.py": "c3593b6ef5ded0d3702ac88517f5f844d8937f6d33e4035dd60e767dc5d741d6",
+    "guard.py": "ff7a2a72b5258e82a38368967546548eee14f720da95ba9cd975d9183d90881c"
+  },
+  "spatialArchive": {
+    "file": "spatial.npz",
+    "sha256": "0ab9eecaf7b104b0f32b4d0b253ece49744bcf61e9c71b22389bcdff7abc2684",
+    "bytes": 420556,
+    "arrays": 144,
+    "uncompressedPayloadBytes": 829440,
+    "exactRoundtrip": true
+  }
+}
