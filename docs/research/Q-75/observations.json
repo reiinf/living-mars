@@ -1,0 +1,68 @@
+{
+  "scope": "No-fit observational constraints for finite CO2/inert column transport. Do not equate near-surface and column-integrated enhancement, molar and mass fraction, or pressure derived from a GCM with a local direct measurement.",
+  "MCS_surface": {
+    "doi": "10.1029/2022JE007332",
+    "paper": "Piqueux et al. 2023, Atmospheric CO2 Depletion Near the Surface in the Martian Polar Regions, section 2.3.3–2.3.4, Fig. 4, Appendix C",
+    "referenceCO2MoleFraction": 0.957,
+    "referenceNoncondensableMoleFraction": 0.043,
+    "relativeEnhancementPeakTypical": [
+      6,
+      8
+    ],
+    "northPeakReported": 8.7,
+    "frostPointDepressionK": [
+      0,
+      4
+    ],
+    "peakSouthK": [
+      2.9,
+      3.8
+    ],
+    "peakNorthK": [
+      3.7,
+      4.0
+    ],
+    "pressureErrorTypicalFrostPointK": [
+      0,
+      0.5
+    ],
+    "EFerrorOrder": 1,
+    "method": "MCS atmospherically corrected multispectral brightness + kinetic temperature inversion, CO2 partial pressure via Clapeyron law, reference total pressure median MY24–33 EMARS or WRF; averaged available local times near 3am/3pm; not a direct local pressure/composition sample.",
+    "interpretation": "Surface and column enrichment comparable in South but surface enrichment stronger in North, suggesting poor north vertical mixing. This is inference, not proof of a unique vertical transport profile. Source notes reduced thermal emission due to depletion is not a major energy-balance factor.",
+    "supportCaveat": "Original MCS aggregation 50–90 deg in 10 deg bands; Q75 proxy 60–87 narrower. North peak EF8.7 may be overestimated due unresolved layered topography."
+  },
+  "Odyssey_GRS_argon_column": {
+    "doi": "10.1029/2005JE002597",
+    "paper": "Sprague et al. 2007, Mars atmospheric argon: tracer for understanding Martian atmospheric circulation and dynamics",
+    "southLatRangeDeg": [
+      -90,
+      -75
+    ],
+    "southPeakEnhancement": 6,
+    "season": "Near onset of southern winter; two southern winters in ~1.5 Mars years (June 2002–April 2005), not two complete Mars years.",
+    "north": "No similarly large enhancement in that dataset",
+    "method": "Gamma subsystem orbit 1294 keV argon emission; column-integrated Ar enrichment, not total noncondensable molar ratio or near-surface direct pressure. Distinct from MCS surface inference."
+  },
+  "modern_composition_context": {
+    "doi": "10.1029/2019JE006175",
+    "paper": "Trainer et al. 2019, Seasonal Variations in Atmospheric Composition as Measured in Gale Crater, Mars",
+    "note": "Primary SAM observations at Gale and discussion of prior GRS Ar mass-mixing ratio enhancements up to six south/three north; freeze distillation transports inert to poles in bulk inflow. These are different species and observing supports, not an exact Q75 calibration target."
+  },
+  "Q70_holdout": "../Q-70/observations.json: GRS/HEND cap peaks, Viking local pressure shape, MGS gravity harmonics, radiation, optical uncertainty. Same no-fit stock and forcing; no new observation of a hypothetical future Mars.",
+  "conditional_transport_coefficients": {
+    "kappa_m2_s": [
+      0,
+      100000,
+      1000000,
+      10000000,
+      100000000,
+      1000000000
+    ],
+    "bulk_m2_s": 10000000,
+    "tracer_m2_s": [
+      0,
+      1000000
+    ],
+    "note": "Decade sweep and one fixed pressure-proxy bulk control; no inverse fit. Q11 dry thermal transport scale ~1e7 m2/s is an order-of-magnitude anchor, not measured CO2/inert diffusion or advective coefficient."
+  }
+}

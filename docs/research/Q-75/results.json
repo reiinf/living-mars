@@ -1,0 +1,1056 @@
+{
+  "sourceSha": {
+    "docs/research/Q-75/model.py": "d9c8844a5a6a751b35be29e1d9f913cffa760d8144dabff771744f533b55db9f",
+    "docs/research/Q-70/model.py": "2f264af593515f032ede4b523634b086e473645cadb985f175f9efa3df52e3de",
+    "docs/research/Q-70/forcing.mjs": "b981cf6242d81345a44a570977bac9ddd4844197ffca0461f689ac687749485c",
+    "docs/research/Q-70/results.json": "7e4ab2226a0c9d817f6d30efae15d214978d6cb1b7923af3211d8d2330fc8329",
+    "docs/research/Q-70/observations.json": "1024a1715c26ff51e529d170b674a7008f3fc212f978ed3ab40cacbefc8ff067",
+    "docs/research/Q-11/energy/thermal.mjs": "e765172ae02f35f82f4b57f9840f8e9aa23561ddbcb8c0939cc9484b1ad613ef",
+    "assets/mola-height.bin": "991d406ae23768199d91be16dc2c49b1921428329a4f45ec2bf5418a5a4a8616"
+  },
+  "wellMixedQ70": {
+    "grid": 36,
+    "stepsPerYear": 1374,
+    "years": 3,
+    "H": 0.1,
+    "variableLatent": true,
+    "alphaScale": 1.0,
+    "frostEps": "proxy",
+    "phase": true,
+    "stockKgM2": 196.02221622312382,
+    "CPU": 10.606718432,
+    "solarClosureWm2": 5.327033505864165e-05,
+    "yearEnd": [
+      {
+        "year": 1,
+        "end_temperature_deltaK": 49.607757433466986,
+        "ice_end_deltaKgM2": 101.84073180593546,
+        "gas_end_deltaKgM2": -2.7848370545895307
+      },
+      {
+        "year": 2,
+        "end_temperature_deltaK": 3.7261274712818704e-05,
+        "ice_end_deltaKgM2": 0.0024343119754917097,
+        "gas_end_deltaKgM2": -8.590959564003242e-05
+      },
+      {
+        "year": 3,
+        "end_temperature_deltaK": 7.660219125682488e-10,
+        "ice_end_deltaKgM2": 4.9932339152292116e-08,
+        "gas_end_deltaKgM2": -1.7589343315194128e-09
+      }
+    ],
+    "energyClosureJm2": 6.616028258576989e-08,
+    "energyCumulativeRelative": 3.3508826616921646e-16,
+    "massClosureKgM2": 7.389644451905042e-13,
+    "phaseLocalEnergyClosureJm2": 8.940696716308594e-08,
+    "frostComplementarityK": 0.0,
+    "minGasKgM2": 177.23765843830682,
+    "minTemperatureK": 145.50787678746704,
+    "capPeaks": [
+      {
+        "massE15": 1.3166784909281477,
+        "Ls": 326.1255782226076,
+        "meanDensityKgM2": 18.24015801025115
+      },
+      {
+        "massE15": 2.7119527345065193,
+        "Ls": 141.38809469458897,
+        "meanDensityKgM2": 37.56911556963455
+      }
+    ],
+    "GRSatObservedPhaseE15": {
+      "north": 1.256124029299347,
+      "south": 2.711213184497713
+    },
+    "HENDsouth50_60_at135_145": [
+      27.85381529348248,
+      17.407896589421718
+    ],
+    "gravityHarmonicsE15": {
+      "north": [
+        0.5916294100104916,
+        0.2892383610869471,
+        0.0972507073480627,
+        0.05136350362467738
+      ],
+      "south": [
+        1.2690658361757676,
+        0.5866300500228261,
+        0.13144681853911439,
+        0.07280081467985022
+      ],
+      "globalAir": [
+        0.6775334750402926,
+        0.8752718859452608,
+        0.03661912285107437,
+        0.1217390831463289
+      ]
+    },
+    "pressure": [
+      {
+        "site": "VL2",
+        "year": 2,
+        "bins": 28,
+        "observedRelativeRange": 0.28163925542135043,
+        "modeledRelativeRange": 0.09119425493638371,
+        "observedMinLs": 155,
+        "modeledMinLs": 145,
+        "normalizedRMSE": 0.06804406895441145
+      },
+      {
+        "site": "VL1",
+        "year": 2,
+        "bins": 17,
+        "observedRelativeRange": 0.19396972187444794,
+        "modeledRelativeRange": 0.09178712289499638,
+        "observedMinLs": 155,
+        "modeledMinLs": 145,
+        "normalizedRMSE": 0.04476816584334656
+      }
+    ],
+    "globalPressureRangePa": [
+      680.3817628492579,
+      746.8044846905808
+    ],
+    "OLRannualWm2": 112.64081235978209,
+    "ASRannualWm2": 112.64081235976124,
+    "Q30polar": [
+      {
+        "Ls": 193,
+        "Tkelvin": [
+          145.87439913145016,
+          146.61404397334394
+        ],
+        "iceKgM2": [
+          372.32306427391137,
+          353.0166372449465
+        ]
+      },
+      {
+        "Ls": 245,
+        "Tkelvin": [
+          240.72099891224636,
+          240.30233110482996
+        ],
+        "iceKgM2": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Ls": 257,
+        "Tkelvin": [
+          245.495263859835,
+          245.05961560052762
+        ],
+        "iceKgM2": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "kappa": 0.0,
+      "status": "fail closed",
+      "reason": "finite local thermal/phase guard failed at year 1, Ls 84.1155, minimum gas 1.04444e-05 kg/m2; finite local CO2 donor exhausted outside 85K caloric domain",
+      "CPU": 13.083884594
+    },
+    {
+      "kappa": 100000.0,
+      "status": "fail closed",
+      "reason": "finite local thermal/phase guard failed at year 1, Ls 133.515, minimum gas 1.04444e-05 kg/m2; finite local CO2 donor exhausted outside 85K caloric domain",
+      "CPU": 30.744897049
+    },
+    {
+      "kappa": 1000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 134.30275376051733,
+          "deltaI": 7.993605777301127e-15,
+          "deltaIce": 308.43956059500783,
+          "deltaT": 51.730457917047204
+        },
+        {
+          "year": 2,
+          "deltaC": 0.9733940162655017,
+          "deltaI": 0.0,
+          "deltaIce": 7.205703702763003,
+          "deltaT": 1.2157671755812203
+        },
+        {
+          "year": 3,
+          "deltaC": 0.0027936394739072057,
+          "deltaI": 0.0,
+          "deltaIce": 0.02413081137979134,
+          "deltaT": 0.006685580097496313
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 4.973799150320701e-12,
+      "inertClosureKgM2": 1.7763568394002505e-15,
+      "energyClosureJm2": 4.498724592849612e-08,
+      "energyCumulativeRelative": 7.975100734827352e-15,
+      "phaseEnergyClosureJm2": 4.76837158203125e-06,
+      "phaseMassClosureKgM2": 2.2737367544323206e-13,
+      "exchangeRelativeClosure": 9.78237571639669e-16,
+      "exchangeMinMatrixEntry": 3.48771153535143e-62,
+      "exchangeMaxColumnSumError": 4.440892098500626e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 43.12322928875971,
+      "minInertKgM2": 4.136613552558812,
+      "minSurfaceK": 138.99705221669603,
+      "minAirK": 130.58367650450555,
+      "maxAirK": 238.23486430349766,
+      "capPeaks": [
+        {
+          "massE15": 5.178528897952963,
+          "Ls": 336.8007842152132
+        },
+        {
+          "massE15": 7.846970426000435,
+          "Ls": 154.35880716790427
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.177843306630345,
+        "south": 7.667823525552592
+      },
+      "HENDsouth50_60_at135_145": [
+        216.20421202704352,
+        208.52087751913703
+      ],
+      "globalPressureRangePa": [
+        548.4240701305401,
+        706.5282568868108
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.24520141423799655,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03574950585566959
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.24216081619305932,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.018044754502535537
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.438598774248527,
+          2.16998580054939,
+          0.133343436113056,
+          0.22499847263142492
+        ],
+        "north": [
+          2.5345816875676457,
+          0.9350411477470753,
+          0.24259020977862528,
+          0.11592451094721541
+        ],
+        "south": [
+          3.972738575939116,
+          1.2349703240104442,
+          0.2505009763906111,
+          0.11858595849418857
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 3574,
+          "EFmax": 1.8485712760672135,
+          "EFweighted95": 1.7608212150586235,
+          "depressionMaxK": 0.27343946936946395,
+          "depressionWeighted95K": 0.24703308445797995,
+          "weightedWithin0to4": 0.7728923810602075,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.9657021157265415,
+          "EFfixedWeighted95": 1.864664257660059,
+          "depressionFixedMaxK": 0.29503212651286503,
+          "depressionFixedWeighted95K": 0.26620447628475585
+        },
+        {
+          "pole": "south",
+          "samples": 4379,
+          "EFmax": 2.1521104121562566,
+          "EFweighted95": 2.012322388898914,
+          "depressionMaxK": 0.39234985473731854,
+          "depressionWeighted95K": 0.33640102953906154,
+          "weightedWithin0to4": 0.7734076446041541,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 2.5883702890116016,
+          "EFfixedWeighted95": 2.3721907580384602,
+          "depressionFixedMaxK": 0.4506507827427413,
+          "depressionFixedWeighted95K": 0.3934782829193032
+        }
+      ],
+      "allIcyPeakEF": 2.18930483006964,
+      "allIcyPeakDepressionK": 0.4009717151645589,
+      "OLRannualWm2": 112.09008349990438,
+      "ASRannualWm2": 112.09008945786809,
+      "status": "pass",
+      "CPU": 56.211576487
+    },
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 17.718693255635742,
+          "deltaI": 7.105427357601002e-15,
+          "deltaIce": 217.23469104079783,
+          "deltaT": 51.292784992607494
+        },
+        {
+          "year": 2,
+          "deltaC": 0.0013777932983316532,
+          "deltaI": 0.0,
+          "deltaIce": 0.0004754828051432014,
+          "deltaT": 0.02648948829428832
+        },
+        {
+          "year": 3,
+          "deltaC": 3.352511157572735e-09,
+          "deltaI": 0.0,
+          "deltaIce": 1.3298233625391731e-09,
+          "deltaT": 7.181151318036427e-08
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 2.6062707547680475e-11,
+      "inertClosureKgM2": 3.552713678800501e-15,
+      "energyClosureJm2": 5.344190867617726e-08,
+      "energyCumulativeRelative": 1.648634269552545e-14,
+      "phaseEnergyClosureJm2": 3.933906555175781e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "exchangeRelativeClosure": 9.109799949720539e-16,
+      "exchangeMinMatrixEntry": 4.5205844589305845e-29,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 101.97650569206712,
+      "minInertKgM2": 4.136613552558811,
+      "minSurfaceK": 144.47399506127184,
+      "minAirK": 161.5972623268898,
+      "maxAirK": 234.81983281480436,
+      "capPeaks": [
+        {
+          "massE15": 3.6042806202588746,
+          "Ls": 329.44870725090027
+        },
+        {
+          "massE15": 5.872462139863473,
+          "Ls": 146.9166339472822
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 3.58023991693915,
+        "south": 5.846928002601146
+      },
+      "HENDsouth50_60_at135_145": [
+        141.62876475561131,
+        125.43827593837558
+      ],
+      "globalPressureRangePa": [
+        599.1642181391296,
+        731.2571618006867
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.19353820302690466,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.04521171745235065
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.19499881772894082,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.013335417516376846
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.1598388508142006,
+          1.8564917902869444,
+          0.04401298239382755,
+          0.22247274619950558
+        ],
+        "north": [
+          1.7278567829508418,
+          0.7405733312074835,
+          0.18923210435304977,
+          0.10434734884169238
+        ],
+        "south": [
+          2.887663098024775,
+          1.116124353925958,
+          0.1763854364919779,
+          0.12465636264867028
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 3228,
+          "EFmax": 1.0447981828325188,
+          "EFweighted95": 1.0381508994296296,
+          "depressionMaxK": 0.014144572094807017,
+          "depressionWeighted95K": 0.012180255723363141,
+          "weightedWithin0to4": 0.6809272077485704,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.1065569532129949,
+          "EFfixedWeighted95": 1.0750185356009374,
+          "depressionFixedMaxK": 0.03392969623237718,
+          "depressionFixedWeighted95K": 0.02406552309760129
+        },
+        {
+          "pole": "south",
+          "samples": 4061,
+          "EFmax": 1.0429560616008329,
+          "EFweighted95": 1.0394883972546825,
+          "depressionMaxK": 0.013919868560861914,
+          "depressionWeighted95K": 0.01284885281895495,
+          "weightedWithin0to4": 0.6945493121466958,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.191497427609132,
+          "EFfixedWeighted95": 1.18310261586637,
+          "depressionFixedMaxK": 0.05698330662653461,
+          "depressionFixedWeighted95K": 0.054910842918422895
+        }
+      ],
+      "allIcyPeakEF": 1.0455590390268958,
+      "allIcyPeakDepressionK": 0.014203200201535537,
+      "OLRannualWm2": 112.32256756318931,
+      "ASRannualWm2": 112.32256756320324,
+      "status": "pass",
+      "CPU": 50.123026702000004
+    },
+    {
+      "kappa": 100000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 5.403002574691072,
+          "deltaI": 6.217248937900877e-15,
+          "deltaIce": 119.19194426376853,
+          "deltaT": 49.96035155120657
+        },
+        {
+          "year": 2,
+          "deltaC": 8.307004270591278e-05,
+          "deltaI": 0.0,
+          "deltaIce": 0.00140556914567469,
+          "deltaT": 4.485686713451287e-05
+        },
+        {
+          "year": 3,
+          "deltaC": 9.201244210998993e-10,
+          "deltaI": 0.0,
+          "deltaIce": 1.505190994066652e-08,
+          "deltaT": 4.4917669583810493e-10
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 5.616129783447832e-11,
+      "inertClosureKgM2": 2.6645352591003757e-15,
+      "energyClosureJm2": 5.148467607796192e-08,
+      "energyCumulativeRelative": 4.3427439295530454e-14,
+      "phaseEnergyClosureJm2": 2.592802047729492e-06,
+      "phaseMassClosureKgM2": 5.684341886080802e-14,
+      "exchangeRelativeClosure": 9.208464915626384e-16,
+      "exchangeMinMatrixEntry": 2.3858307726755135e-07,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 117.04798503432342,
+      "minInertKgM2": 4.136613552558807,
+      "minSurfaceK": 145.38926080861208,
+      "minAirK": 189.6539365343522,
+      "maxAirK": 221.13300202611555,
+      "capPeaks": [
+        {
+          "massE15": 1.6809998168732345,
+          "Ls": 328.3448100475317
+        },
+        {
+          "massE15": 3.143268791822633,
+          "Ls": 143.6379446201148
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 1.6285497730491953,
+        "south": 3.1424250938233858
+      },
+      "HENDsouth50_60_at135_145": [
+        38.75301842692833,
+        29.26655978654629
+      ],
+      "globalPressureRangePa": [
+        669.297970119348,
+        745.7467512122437
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.10602209311113668,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.06488865420235977
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.10653904831298495,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.03987406626704865
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          0.7182939926444698,
+          1.035009529721721,
+          0.030386097068488514,
+          0.1417885274381779
+        ],
+        "north": [
+          0.7553911986339781,
+          0.36524398964602034,
+          0.11786219972604518,
+          0.061800191260072246
+        ],
+        "south": [
+          1.473535736977299,
+          0.6703898818058712,
+          0.14647889235733375,
+          0.08257418227853716
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 2757,
+          "EFmax": 1.0023577285195275,
+          "EFweighted95": 1.0011359716544446,
+          "depressionMaxK": 0.0007344129396074095,
+          "depressionWeighted95K": 0.00035352963145883736,
+          "weightedWithin0to4": 0.6988055994853462,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 0.9904374740807013,
+          "EFfixedWeighted95": 0.989999582579451,
+          "depressionFixedMaxK": -0.003073025877483815,
+          "depressionFixedWeighted95K": -0.0032230688080354835
+        },
+        {
+          "pole": "south",
+          "samples": 3668,
+          "EFmax": 1.002043467362665,
+          "EFweighted95": 1.0019073772256986,
+          "depressionMaxK": 0.0006156084903068404,
+          "depressionWeighted95K": 0.0005768142720044191,
+          "weightedWithin0to4": 0.705466885838936,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.04575796144066,
+          "EFfixedWeighted95": 1.044798158087013,
+          "depressionFixedMaxK": 0.013816207012098403,
+          "depressionFixedWeighted95K": 0.01357099969232971
+        }
+      ],
+      "allIcyPeakEF": 1.0023910298313135,
+      "allIcyPeakDepressionK": 0.0007353234422851074,
+      "OLRannualWm2": 112.6067064141021,
+      "ASRannualWm2": 112.60670641409438,
+      "status": "pass",
+      "CPU": 36.30249854099998
+    },
+    {
+      "kappa": 1000000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 4.149258577841579,
+          "deltaI": 2.6645352591003757e-15,
+          "deltaIce": 102.6731047950318,
+          "deltaT": 49.60849059154626
+        },
+        {
+          "year": 2,
+          "deltaC": 0.00013431522097562265,
+          "deltaI": 0.0,
+          "deltaIce": 0.002590994762272203,
+          "deltaT": 3.87150217306953e-05
+        },
+        {
+          "year": 3,
+          "deltaC": 3.917648427886888e-09,
+          "deltaI": 0.0,
+          "deltaIce": 7.73464989833883e-08,
+          "deltaT": 1.039836661220761e-09
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 5.4285465012071654e-12,
+      "inertClosureKgM2": 8.881784197001252e-16,
+      "energyClosureJm2": 4.928733687847853e-08,
+      "energyCumulativeRelative": 3.149829701990635e-15,
+      "phaseEnergyClosureJm2": 2.384185791015625e-06,
+      "phaseMassClosureKgM2": 5.684341886080802e-14,
+      "exchangeRelativeClosure": 9.28782037899743e-16,
+      "exchangeMinMatrixEntry": 0.0011768499800314312,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 118.98484050164843,
+      "minInertKgM2": 4.136613552558812,
+      "minSurfaceK": 145.4989961027629,
+      "minAirK": 195.0,
+      "maxAirK": 214.3956586243308,
+      "capPeaks": [
+        {
+          "massE15": 1.3254150081108338,
+          "Ls": 326.1255782226076
+        },
+        {
+          "massE15": 2.734152993788059,
+          "Ls": 141.38809469458897
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 1.2644362173542416,
+        "south": 2.733410763970939
+      },
+      "HENDsouth50_60_at135_145": [
+        28.036552904843493,
+        17.494773058989647
+      ],
+      "globalPressureRangePa": [
+        679.811269197892,
+        746.7792547222281
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.09197475105893504,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.06783018120925091
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.09256194860578404,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.04450215329041104
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          0.6838916766474641,
+          0.8818821003042879,
+          0.03724662456850739,
+          0.12266425295047155
+        ],
+        "north": [
+          0.5956734932447404,
+          0.29107772674269267,
+          0.0978022127911213,
+          0.051636687580884924
+        ],
+        "south": [
+          1.2794652058400708,
+          0.591409171499754,
+          0.13260675257856375,
+          0.07343716276324709
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 2645,
+          "EFmax": 1.0002143752540165,
+          "EFweighted95": 1.0001173611959948,
+          "depressionMaxK": 6.66430427997966e-05,
+          "depressionWeighted95K": 3.6145898690260075e-05,
+          "weightedWithin0to4": 0.7026085957254437,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 0.9777379210909665,
+          "EFfixedWeighted95": 0.9774227889707835,
+          "depressionFixedMaxK": -0.007161983053549648,
+          "depressionFixedWeighted95K": -0.00728326301641181
+        },
+        {
+          "pole": "south",
+          "samples": 3601,
+          "EFmax": 1.0003965356615139,
+          "EFweighted95": 1.0003655470587816,
+          "depressionMaxK": 0.00012230693803871873,
+          "depressionWeighted95K": 0.00011301462319395515,
+          "weightedWithin0to4": 0.7374234194464153,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.0295048727263028,
+          "EFfixedWeighted95": 1.0287295318643388,
+          "depressionFixedMaxK": 0.008918764850022853,
+          "depressionFixedWeighted95K": 0.008714552456219675
+        }
+      ],
+      "allIcyPeakEF": 1.0004417723599235,
+      "allIcyPeakDepressionK": 0.00013476572755166671,
+      "OLRannualWm2": 112.64077103100101,
+      "ASRannualWm2": 112.64077103096979,
+      "status": "pass",
+      "CPU": 30.099718467999992
+    },
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 2748,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 17.871298758199032,
+          "deltaI": 3.552713678800501e-15,
+          "deltaIce": 218.61748241085456,
+          "deltaT": 51.281867198365376
+        },
+        {
+          "year": 2,
+          "deltaC": 0.0014881945380125217,
+          "deltaI": 0.0,
+          "deltaIce": 0.0004763684870852103,
+          "deltaT": 0.0246703469657632
+        },
+        {
+          "year": 3,
+          "deltaC": 3.539639692462515e-09,
+          "deltaI": 0.0,
+          "deltaIce": 1.284092832065653e-09,
+          "deltaT": 5.616288945020642e-08
+        }
+      ],
+      "substeps": 8244,
+      "retries": 0,
+      "massClosureKgM2": 6.826894605183043e-11,
+      "inertClosureKgM2": 1.7763568394002505e-15,
+      "energyClosureJm2": 5.625770427286625e-08,
+      "energyCumulativeRelative": 5.2206751869163926e-14,
+      "phaseEnergyClosureJm2": 3.874301910400391e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "exchangeRelativeClosure": 1.0427625731643896e-15,
+      "exchangeMinMatrixEntry": 1.4321676464046526e-38,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 101.7601962842561,
+      "minInertKgM2": 4.136613552558812,
+      "minSurfaceK": 144.45998362925687,
+      "minAirK": 162.0724431902762,
+      "maxAirK": 234.6628428716305,
+      "capPeaks": [
+        {
+          "massE15": 3.6261411144177527,
+          "Ls": 329.58642657372707
+        },
+        {
+          "massE15": 5.920753604022316,
+          "Ls": 147.29718577022436
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 3.598556664036745,
+        "south": 5.892622396765619
+      },
+      "HENDsouth50_60_at135_145": [
+        143.70890103119268,
+        127.54132141745717
+      ],
+      "globalPressureRangePa": [
+        597.9232428259925,
+        730.7737156988918
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.19438683271953353,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.04476996961475357
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.19624233092851062,
+          "obMinLs": 155,
+          "modelMinLs": 145,
+          "normalizedRMSE": 0.01307263281464757
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.1754031988892855,
+          1.8622379885868354,
+          0.04784726926453763,
+          0.2219777256929121
+        ],
+        "north": [
+          1.7388115295663935,
+          0.7432737487444854,
+          0.18966648894726618,
+          0.10451189850672529
+        ],
+        "south": [
+          2.914152141354025,
+          1.1191270136733038,
+          0.17640282767435186,
+          0.12432320702953531
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 6468,
+          "EFmax": 1.04518577884025,
+          "EFweighted95": 1.0386262072116872,
+          "depressionMaxK": 0.01427847819658723,
+          "depressionWeighted95K": 0.012339377541138286,
+          "weightedWithin0to4": 0.6762696860185307,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.109062476093475,
+          "EFfixedWeighted95": 1.0760707864997565,
+          "depressionFixedMaxK": 0.034721101707503976,
+          "depressionFixedWeighted95K": 0.024386615372326524
+        },
+        {
+          "pole": "south",
+          "samples": 8143,
+          "EFmax": 1.0430717700235885,
+          "EFweighted95": 1.0396741402478036,
+          "depressionMaxK": 0.013976416992676377,
+          "depressionWeighted95K": 0.012925267827026398,
+          "weightedWithin0to4": 0.6941912318727906,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.1940054654396988,
+          "EFfixedWeighted95": 1.1855952147602642,
+          "depressionFixedMaxK": 0.05772036271073944,
+          "depressionFixedWeighted95K": 0.05564280831601198
+        }
+      ],
+      "allIcyPeakEF": 1.0459104960290948,
+      "allIcyPeakDepressionK": 0.014324389622942135,
+      "OLRannualWm2": 112.31738989300155,
+      "ASRannualWm2": 112.31738989301131,
+      "status": "pass",
+      "CPU": 66.04087544299998
+    },
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": false,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 1.1368683772161603e-13,
+          "deltaI": 7.105427357601002e-15,
+          "deltaIce": 0.0,
+          "deltaT": 73.98195637453342
+        },
+        {
+          "year": 2,
+          "deltaC": 0.0,
+          "deltaI": 0.0,
+          "deltaIce": 0.0,
+          "deltaT": 0.0
+        },
+        {
+          "year": 3,
+          "deltaC": 0.0,
+          "deltaI": 0.0,
+          "deltaIce": 0.0,
+          "deltaT": 0.0
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 5.684341886080802e-14,
+      "inertClosureKgM2": 3.552713678800501e-15,
+      "energyClosureJm2": 5.608308129012585e-08,
+      "energyCumulativeRelative": 2.1043543115426794e-14,
+      "phaseEnergyClosureJm2": 0.0,
+      "phaseMassClosureKgM2": 0.0,
+      "exchangeRelativeClosure": 8.420133129202132e-16,
+      "exchangeMinMatrixEntry": 4.5205844589305845e-29,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 131.77022625588558,
+      "minInertKgM2": 4.136613552558811,
+      "minSurfaceK": 112.73407589831942,
+      "minAirK": 157.1606117722665,
+      "maxAirK": 234.10877379931443,
+      "capPeaks": [
+        {
+          "massE15": 0.0,
+          "Ls": 0.11332937220061012
+        },
+        {
+          "massE15": 0.0,
+          "Ls": 0.11332937220061012
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 0.0,
+        "south": 0.0
+      },
+      "HENDsouth50_60_at135_145": [
+        0.0,
+        0.0
+      ],
+      "globalPressureRangePa": [
+        750.0724722309293,
+        750.0724722309294
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.0,
+          "obMinLs": 155,
+          "modelMinLs": 5,
+          "normalizedRMSE": 0.09381640411350307
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.0,
+          "obMinLs": 155,
+          "modelMinLs": 5,
+          "normalizedRMSE": 0.07691225869605701
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          2.5263741715914674e-15,
+          3.25515861228248e-15,
+          5.140798987244689e-15,
+          4.012646608811613e-15
+        ],
+        "north": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "south": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 0,
+          "EFmax": null,
+          "EFweighted95": null,
+          "depressionMaxK": null,
+          "depressionWeighted95K": null,
+          "weightedWithin0to4": null,
+          "weightedAbove4": null,
+          "EFfixedMax": null,
+          "EFfixedWeighted95": null,
+          "depressionFixedMaxK": null,
+          "depressionFixedWeighted95K": null
+        },
+        {
+          "pole": "south",
+          "samples": 0,
+          "EFmax": null,
+          "EFweighted95": null,
+          "depressionMaxK": null,
+          "depressionWeighted95K": null,
+          "weightedWithin0to4": null,
+          "weightedAbove4": null,
+          "EFfixedMax": null,
+          "EFfixedWeighted95": null,
+          "depressionFixedMaxK": null,
+          "depressionFixedWeighted95K": null
+        }
+      ],
+      "allIcyPeakEF": 0.0,
+      "allIcyPeakDepressionK": 0.0,
+      "OLRannualWm2": 112.86835861872045,
+      "ASRannualWm2": 112.86835861872045,
+      "status": "pass",
+      "CPU": 3.0993332049999935
+    }
+  ]
+}

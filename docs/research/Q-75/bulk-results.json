@@ -1,0 +1,374 @@
+{
+  "modelSha": "d9c8844a5a6a751b35be29e1d9f913cffa760d8144dabff771744f533b55db9f",
+  "bulkSha": "c3fbd4ec17b9c91448d4560a52c31d940b0d6da53057c46371a6e5e96c572daa",
+  "verify": {
+    "randomCases": 96,
+    "records": [
+      {
+        "kappa": 1000000.0,
+        "tracer": 0.0,
+        "maxGross": 0.1471665013146422,
+        "maxResidual": 3.999981790650702e-16,
+        "columnSum": 2.220446049250313e-16,
+        "minCoefficient": 0.0
+      },
+      {
+        "kappa": 1000000.0,
+        "tracer": 1000000.0,
+        "maxGross": 0.15651060200627082,
+        "maxResidual": 5.935016591365888e-16,
+        "columnSum": 4.440892098500626e-16,
+        "minCoefficient": 2.9611188970653717e-30
+      },
+      {
+        "kappa": 10000000.0,
+        "tracer": 0.0,
+        "maxGross": 0.17844015251968526,
+        "maxResidual": 8.195191840108579e-16,
+        "columnSum": 5.551115123125783e-16,
+        "minCoefficient": 0.0
+      },
+      {
+        "kappa": 10000000.0,
+        "tracer": 1000000.0,
+        "maxGross": 0.1479961318498773,
+        "maxResidual": 9.835441653999922e-16,
+        "columnSum": 6.661338147750939e-16,
+        "minCoefficient": 4.2308402049795044e-30
+      },
+      {
+        "kappa": 100000000.0,
+        "tracer": 0.0,
+        "maxGross": 0.16854667433581844,
+        "maxResidual": 2.5972469841776735e-15,
+        "columnSum": 1.5543122344752192e-15,
+        "minCoefficient": 0.0
+      },
+      {
+        "kappa": 100000000.0,
+        "tracer": 1000000.0,
+        "maxGross": 0.16664052167028015,
+        "maxResidual": 2.0486728630796464e-15,
+        "columnSum": 1.5543122344752192e-15,
+        "minCoefficient": 1.3463481912914175e-29
+      }
+    ],
+    "twoCellAnalyticRelative": 2.0211096582489062e-16
+  },
+  "runs": [
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local bulk donor flow down normalized total-column gradient plus symmetric tracer exchange",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 56.55706293340705,
+          "deltaI": 23.726849586375792,
+          "deltaIce": 372.03809952039467,
+          "deltaT": 52.03570933959031
+        },
+        {
+          "year": 2,
+          "deltaC": 8.907266222607007,
+          "deltaI": 8.707197044846733,
+          "deltaIce": 19.796219374765798,
+          "deltaT": 24.67902471263858
+        },
+        {
+          "year": 3,
+          "deltaC": 1.1941287638196911,
+          "deltaI": 0.7516600481503737,
+          "deltaIce": 8.769257210241932,
+          "deltaT": 8.173797688347321
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 3.126388037344441e-13,
+      "inertClosureKgM2": 3.019806626980426e-14,
+      "energyClosureJm2": 4.725006874650717e-08,
+      "energyCumulativeRelative": 1.9435119437814556e-15,
+      "phaseEnergyClosureJm2": 4.410743713378906e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "exchangeRelativeClosure": 2.2923041532994315e-15,
+      "exchangeMinMatrixEntry": 0.0,
+      "exchangeMaxColumnSumError": 5.551115123125783e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 0.0005732052501620521,
+      "minInertKgM2": 0.5593742741797996,
+      "minSurfaceK": 94.18557155077792,
+      "minAirK": 92.62021557881573,
+      "maxAirK": 240.28099438302831,
+      "capPeaks": [
+        {
+          "massE15": 6.341603175270714,
+          "Ls": 339.4803156039229
+        },
+        {
+          "massE15": 9.224820572861258,
+          "Ls": 154.09914683924467
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 6.337056422135704,
+        "south": 9.042625887589507
+      },
+      "HENDsouth50_60_at135_145": [
+        300.52532372193156,
+        301.1354679039126
+      ],
+      "globalPressureRangePa": [
+        513.0166115363922,
+        701.0682038003404
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.3000707290342226,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.036934599044420965
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.28242630782107436,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.029466723226563372
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.554365115776148,
+          2.5326767747553967,
+          0.11478418090788993,
+          0.2664630863765839
+        ],
+        "north": [
+          3.127532930586103,
+          1.102390734641691,
+          0.2796441280126499,
+          0.1357230339878572
+        ],
+        "south": [
+          4.679193430782543,
+          1.4325031515223747,
+          0.3007748073417112,
+          0.1352445588562281
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 3729,
+          "EFmax": 10.379528372250457,
+          "EFweighted95": 5.634000279186615,
+          "depressionMaxK": 4.570916095042179,
+          "depressionWeighted95K": 1.987798025929071,
+          "weightedWithin0to4": 0.8534357618158268,
+          "weightedAbove4": 0.01755767224501533,
+          "EFfixedMax": 11.964103469929926,
+          "EFfixedWeighted95": 6.676617582011104,
+          "depressionFixedMaxK": 4.6220253225861825,
+          "depressionFixedWeighted95K": 2.0464178565168627
+        },
+        {
+          "pole": "south",
+          "samples": 4461,
+          "EFmax": 18.688036657946412,
+          "EFweighted95": 15.48262836587966,
+          "depressionMaxK": 36.39357984945059,
+          "depressionWeighted95K": 11.971685957986361,
+          "weightedWithin0to4": 0.7225740078925031,
+          "weightedAbove4": 0.10877399067697882,
+          "EFfixedMax": 23.24543614343782,
+          "EFfixedWeighted95": 20.29803350802289,
+          "depressionFixedMaxK": 36.48801767675823,
+          "depressionFixedWeighted95K": 12.056006314670617
+        }
+      ],
+      "allIcyPeakEF": 19.304127603386664,
+      "allIcyPeakDepressionK": 49.96656325115693,
+      "OLRannualWm2": 111.93796244609345,
+      "ASRannualWm2": 111.94075427622566,
+      "status": "pass",
+      "bulkKappa": 10000000.0,
+      "tracerKappa": 0.0,
+      "CPU": 72.138689135,
+      "bulkMaxGross": 0.007482161265300304,
+      "bulkMaxColumnError": 1.9984014443252818e-15,
+      "bulkMinCoefficient": 0.0,
+      "bulkMaxTransportResidual": 2.2923041532994315e-15,
+      "bulkAttemptedTransferredCO2KgM2": 8539.67324442979,
+      "bulkAttemptedTransferredInertKgM2": 309.08656981005396,
+      "bulkSubsteps": 164880
+    },
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 36,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local bulk donor flow down normalized total-column gradient plus symmetric tracer exchange",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 39.51410013971548,
+          "deltaI": 4.609227368118649,
+          "deltaIce": 327.39899196580944,
+          "deltaT": 51.78496368807447
+        },
+        {
+          "year": 2,
+          "deltaC": 0.10967329185336894,
+          "deltaI": 0.015353937267962081,
+          "deltaIce": 2.6014488944233563,
+          "deltaT": 0.6501275937690707
+        },
+        {
+          "year": 3,
+          "deltaC": 2.9384099519802476e-05,
+          "deltaI": 4.491050999533286e-06,
+          "deltaIce": 0.000736591686063548,
+          "deltaT": 0.00017419701336507387
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 3.04964942188235e-11,
+      "inertClosureKgM2": 1.1741718708435656e-12,
+      "energyClosureJm2": 4.6056811697781086e-08,
+      "energyCumulativeRelative": 2.3322143325377467e-14,
+      "phaseEnergyClosureJm2": 5.0067901611328125e-06,
+      "phaseMassClosureKgM2": 2.2737367544323206e-13,
+      "exchangeRelativeClosure": 1.9919895798397787e-15,
+      "exchangeMinMatrixEntry": 3.456984091252099e-62,
+      "exchangeMaxColumnSumError": 7.771561172376096e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 85.707538665105,
+      "minInertKgM2": 1.4272464597173642,
+      "minSurfaceK": 143.28193619193763,
+      "minAirK": 135.86203908653772,
+      "maxAirK": 238.60356376757264,
+      "capPeaks": [
+        {
+          "massE15": 5.689646902169209,
+          "Ls": 337.33855404006
+        },
+        {
+          "massE15": 8.742439109312008,
+          "Ls": 154.6186884123572
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.6895577751176765,
+        "south": 8.537973841618998
+      },
+      "HENDsouth50_60_at135_145": [
+        252.72859625272955,
+        247.10300720639268
+      ],
+      "globalPressureRangePa": [
+        525.4126632666744,
+        700.6047716159105
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.27831826030507867,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.036013495873634026
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.27585246853254014,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.026482260301771858
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.6296160961852424,
+          2.3948494523060964,
+          0.13640053673067912,
+          0.22793222470586152
+        ],
+        "north": [
+          2.7824680763784717,
+          1.023286043930247,
+          0.2536297155637105,
+          0.12326298918815248
+        ],
+        "south": [
+          4.411570101230415,
+          1.3716317268628728,
+          0.2532094953365433,
+          0.11428174306331426
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 3614,
+          "EFmax": 1.6243580371007769,
+          "EFweighted95": 1.5728240995869964,
+          "depressionMaxK": 0.20753575703733418,
+          "depressionWeighted95K": 0.19681098279171383,
+          "weightedWithin0to4": 0.7628946776194514,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.7435335392233964,
+          "EFfixedWeighted95": 1.6805037107677323,
+          "depressionFixedMaxK": 0.23888230858949555,
+          "depressionFixedWeighted95K": 0.2197251302958502
+        },
+        {
+          "pole": "south",
+          "samples": 4413,
+          "EFmax": 1.7516719980016113,
+          "EFweighted95": 1.691841400619501,
+          "depressionMaxK": 0.28275960285941437,
+          "depressionWeighted95K": 0.2527237211166723,
+          "weightedWithin0to4": 0.7612152970459709,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 2.2108574610731093,
+          "EFfixedWeighted95": 2.092876637970622,
+          "depressionFixedMaxK": 0.36351578890977976,
+          "depressionFixedWeighted95K": 0.32989314146804133
+        }
+      ],
+      "allIcyPeakEF": 1.767947834770261,
+      "allIcyPeakDepressionK": 0.2862183445724611,
+      "OLRannualWm2": 112.03612500045737,
+      "ASRannualWm2": 112.03612517127074,
+      "status": "pass",
+      "bulkKappa": 10000000.0,
+      "tracerKappa": 1000000.0,
+      "CPU": 61.231316792,
+      "bulkMaxGross": 0.007698161741386338,
+      "bulkMaxColumnError": 2.220446049250313e-15,
+      "bulkMinCoefficient": 3.4437227315768625e-62,
+      "bulkMaxTransportResidual": 1.9919895798397787e-15,
+      "bulkAttemptedTransferredCO2KgM2": 7282.460828073321,
+      "bulkAttemptedTransferredInertKgM2": 269.81084892280256,
+      "bulkSubsteps": 164880
+    }
+  ]
+}
