@@ -1,0 +1,35 @@
+# Q82 · Warm finite molecular carbon: low-pressure evidence and reversal uncertainty
+
+## Independent laboratory evidence
+
+New primary study: [Zheng, Guo & Knapp (1997), Fluid Phase Equilibria 129, 197–209](https://doi.org/10.1016/S0378-3812(96)03177-9), [readable copy of the article including Table 3, p.201](https://www.academia.edu/25486087/Experimental_and_modeling_studies_on_the_solubility_of_CO2_CHC1F2_CHF3_C2H2F4_and_C2H4F2_in_water_and_aqueous_NaCl_solutions_under_low_pressures). `zheng-table3.csv` transcribes all 28 numerical rows, no other refrigerants, no fitted EOS curves. They weighed solvent and final dried salt, degassed before absorption, recorded gas PVT during stirred equilibration. Reported **total** P=49.06–85.84 kPa (not CO₂ partial pressure), salt molar fractions 0/.0121/.0291/.0564, gas mole fraction on salt-free solution basis, measured/derived Henry coefficient in MPa. Source H already accounts for the gas/solution normalization; do not divide the reported dissolved x by total P as though water vapour were absent. Approximate salt-free dissolved x≈m_CO₂ MW in this trace branch; exact x/(1−x) differs <0.1% for source rows. Salt composition conversion assumes conventional formula-unit mole fraction `m=x/(1−x)/MW` (0/.680/1.664/3.318 mol/kg water). Do not double-multiply by salting or water activity.
+
+New alternative is simple interpolation, not the paper's fitted cubic EOS: geometric means for replicate H at actual measured temperatures near 5 and 35°C, interpolate log H versus inverse T at each salt node and linearly in molality. Common strict 5.04–34.93°C, 0–3m, with trace and total-pressure guard inherited/added. Convert to `K=1/(MW*H*1e6)` mol/kg solvent/Pa for use with ideal pCO₂ conditional. Harned–Davis Q24/Q76 is the other independent experimental series (pCO₂=101.325 kPa). Both extrapolate pressure downward to the current fictional model's P; neither claims exact pressure-calibrated fugacity, real pore connectivity, or kinetics. The new source is materially closer in pressure than HD but still not matched to 11–14°C/0.17–0.26m/~10.0–12.8kPa pCO₂ in the nominal paths. High molality results are especially uncertain. The 60–65°C rows are stored but NOT used or predicted; cold, cryogenic or dry carbon rejected.
+
+Holdout: two 30°C pure-water Zheng rows (same research group, not independent replicates) H=182.7/183.7 MPa vs predicted 180.627, errors 1.13/1.67%. There is no intermediate saline T on which to test this interpolation internally. External original [He & Morse (1993), table IUPAC-NIST 62_171](https://srdata.nist.gov/solubility/sol_detail.aspx?sysID=62_171), [article](https://doi.org/10.1016/0016-7037(93)90137-L): 25°C, pCO₂=3951.675Pa, 0.5/1/2/3m, rounded observations. HD relative residuals −1.29/−3.75/−3.98/−9.92%; Zheng +7.70/+9.99/+19.49/+21.08%. Thus do **not** claim Zheng is more accurate merely because it was measured at lower pressure than HD. Nearest external salt=0.5m is above current dilute water. Differences are a conditional model-choice sensitivity, not a statistical confidence interval or defensible correction for all pressures. Temperature and partial pressure do not vary independently in He–Morse. Q24's cool Bailey brine results do not span this region. No new pH, ionic alkalinity, DIC/speciation, minerals or CO₂ ice.
+
+## Same actual Q76 finite experiment, only equilibrium changes
+
+Replay Q76 exact finite initial raw boxes (same Q59 context and Q49 dissolved salt ratio), 1kg and 0.5kg water, 5L scenario pocket, actual Q76 carrier and liquid pair, rest unchanged. Both laws conserve background carrier, molecular carbon gas+aqueous, W/S and total finite E. The Q76 constant solution reference remains −20kJ/mol (conditional Q34 calorimetry), same energy and heat capacity; no extra heat added with the alternative law. An apparent van't Hoff slope from the 5/35°C H table is a conditional thermodynamic derivative, not new calorimetry and not a clean pressure-factor determination; it is recorded separately in `verification.json`, not used to invent a new energy gauge. The four source-salinity slopes correspond to apparent ΔH = −20.385/−20.651/−19.831/−19.251 kJ/mol; near dilute conditions the ideal-gas ΔU≈ΔH+RT would be around −18.1 kJ/mol, a conditional derivative close to the already carried Q76 range, not measured low-pressure calorimetry. Existing Berg–Vanderzee 298K source in Q34 remains the calorimetric anchor. E solves every new finite equilibrium and gas/liquid path carries the existing energy once. Initial equal total dry carrier moles, same raw energy, and same finite molecular carbon stocks between laws at each test. No atmospheric replenishment.
+
+| Scenario | HD | Zheng |
+|---|---:|---:|
+| Valles .89 gas carbon: signed net liquid at 600s, dt15s | −192.483 mg | −216.504 mg |
+| Hellas .89 same | −229.829 mg | −252.248 mg |
+| Valles initial zero-head carbon fraction | .50844265 | .48634268 |
+| Hellas initial zero-head carbon fraction | .44725436 | .42999727 |
+| Valles midpoint between these two roots, 600s dt15 | +4.966 mg | −5.081 mg |
+| Valles midpoint dt7.5 | +5.210 mg | −5.328 mg |
+| Hellas midpoint dt15 | +3.880 mg | −3.946 mg |
+| Hellas midpoint dt7.5 | +4.117 mg | −4.185 mg |
+
+Positive follows original A→B orientation. At Valles midpoint initial gas head is +17.389Pa HD versus −18.179Pa Zheng, while raw initial head stays ~+800Pa. Both converged tests preserve sign under refinement, but dt halving changes magnitudes around 5–6%; no accurate rate claimed. The midpoint is a **deliberately constructed diagnostic** not a prediction of actual carbon fraction. Zero-initial-head fraction is only an initial equilibrium threshold, distinct from a dynamical integrated flux threshold. At .89 both laws agree on qualitative reverse transport, but far from establishing that real local direction. The conditional pressure law matters even when geometry is identical. Closed/cut, orientation mirror, and weak carbon controls distinguish source effects. This is a more informative result than fitting an arbitrary local correction: evidence cannot identify direction near cancellation.
+
+## Reproduction
+
+```
+cd docs/research/Q-82/low-pressure-carbon
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python run.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python verify.py
+```
+Exact initial/final boxes, pressure extents, finite integrated gas/aqueous fluxes, conservation maxima and input SHA recorded in `results.json`; `verification.json` performs additional direct interpolation, source node, equilibrium, inventory and mirror checks. Independent `verify.py` passed 1,858 checks: exact Q76 baseline, exact sign mirror, all-step maxima W=2.22e−15 kg, salt=1.04e−17 kg, molecular C=2.78e−17 mol, background=6.94e−17 mol, combined E exact and direct inverse E=3.78e−10 J. Research entry point is run/verify, not IX UI. No actual low-pressure laboratory run, browser simulation, real local geography, or live IX modification was performed. GO for bounded archival uncertainty result; NO-GO for adopting either law as validated local Martian physics.
