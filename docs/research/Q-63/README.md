@@ -1,0 +1,4 @@
+# Q-63 — warm finite brine, gas path and residue (LM01)
+[Full experiment, evidence and reproduction](warm-residue-path/README.md).
+
+Q63 extends the actual Q44 dry-residue ledger to .2–25°C using the published warm NaCl osmotic/solubility source; reuses actual Q57 finite gas path with explicit Q40 enthalpy reference conversion. Conditional source/recipient experiments show partial redissolution of initially dry salt only when the finite gas path supplies vapor, not in closed/cut controls. Valles benchmark 1.307515mg liquid and .467533mg salt redissolved in 900s; Hellas 1.233782mg liquid. Geometry and near-threshold recipient humidity are artificial, no measured regional permeability, no atmospheric refill, no Henry, no geographical mineral prediction, no canonical IX change. The warm T/P values are archived fictional IX diagnostics separate from earlier conditional salt-water ratios.
