@@ -1,0 +1,84 @@
+{
+  "invalid": [
+    {
+      "field": "cp",
+      "value": "nan",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "R",
+      "value": "inf",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "g",
+      "value": "0.0",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "rotation",
+      "value": "nan",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "drag",
+      "value": "nan",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "drag",
+      "value": "-1.0",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "cfl",
+      "value": "inf",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "cfl",
+      "value": "0.5",
+      "error": "invalid inputs"
+    },
+    {
+      "field": "z",
+      "value": "nonfinite/nonflat",
+      "error": "Q41 entropy operator requires flat sphere"
+    },
+    {
+      "field": "z",
+      "value": "nonfinite/nonflat",
+      "error": "Q41 entropy operator requires flat sphere"
+    }
+  ],
+  "valid_repeats": [
+    {
+      "high_order": false,
+      "case": "steady",
+      "bitwise_equal": true,
+      "stats_equal": true,
+      "steps": 11
+    },
+    {
+      "high_order": false,
+      "case": "perturbed",
+      "bitwise_equal": true,
+      "stats_equal": true,
+      "steps": 11
+    },
+    {
+      "high_order": true,
+      "case": "steady",
+      "bitwise_equal": true,
+      "stats_equal": true,
+      "steps": 11
+    },
+    {
+      "high_order": true,
+      "case": "perturbed",
+      "bitwise_equal": true,
+      "stats_equal": true,
+      "steps": 11
+    }
+  ]
+}
