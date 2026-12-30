@@ -1,0 +1,1423 @@
+{
+  "sourceSha": {
+    "docs/research/Q-81/model.py": "af159d1dcce8206dc5617cc276de1d141d10c6bd84ddc9746beb760df733c73e",
+    "docs/research/Q-75/model.py": "d9c8844a5a6a751b35be29e1d9f913cffa760d8144dabff771744f533b55db9f",
+    "docs/research/Q-75/bulk.py": "c3fbd4ec17b9c91448d4560a52c31d940b0d6da53057c46371a6e5e96c572daa",
+    "docs/research/Q-70/model.py": "2f264af593515f032ede4b523634b086e473645cadb985f175f9efa3df52e3de",
+    "docs/research/Q-70/forcing.mjs": "b981cf6242d81345a44a570977bac9ddd4844197ffca0461f689ac687749485c",
+    "docs/research/Q-62/column.py": "94f32be606dec6c0e828231f33d6d3bb4167b5f70ca0afbca68ce948a0ae0825",
+    "assets/mola-height.bin": "991d406ae23768199d91be16dc2c49b1921428329a4f45ec2bf5418a5a4a8616"
+  },
+  "runs": [
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 18,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 37.11353303000624,
+          "deltaI": 4.32666123927555,
+          "deltaIce": 311.79281808952976,
+          "deltaT": 51.678844069799084
+        },
+        {
+          "year": 2,
+          "deltaC": 0.1307553425524759,
+          "deltaI": 0.012764592954262355,
+          "deltaIce": 2.5507086010334774,
+          "deltaT": 1.9745614442310568
+        },
+        {
+          "year": 3,
+          "deltaC": 3.1233188252599575e-05,
+          "deltaI": 3.5049599063086134e-06,
+          "deltaIce": 0.000663467886312219,
+          "deltaT": 0.000869269003089812
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 2.3163693185779266e-11,
+      "inertClosureKgM2": 1.0960121699099545e-12,
+      "energyClosureJm2": 5.3551048040390015e-08,
+      "energyCumulativeRelative": 1.9033013518411498e-14,
+      "phaseEnergyClosureJm2": 4.708766937255859e-06,
+      "phaseMassClosureKgM2": 2.2737367544323206e-13,
+      "exchangeRelativeClosure": 1.2328738627674175e-15,
+      "exchangeMinMatrixEntry": 8.108260374033684e-36,
+      "exchangeMaxColumnSumError": 4.440892098500626e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 93.44997904419877,
+      "minInertKgM2": 1.6301436481827871,
+      "minSurfaceK": 143.84034514169394,
+      "minAirK": 136.33535952317257,
+      "maxAirK": 238.36330309677055,
+      "capPeaks": [
+        {
+          "massE15": 5.394205835719999,
+          "Ls": 345.03237491492314
+        },
+        {
+          "massE15": 8.715913403746134,
+          "Ls": 154.87879096926588
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.335773726859599,
+        "south": 8.507883281216214
+      },
+      "HENDsouth50_60_at135_145": [
+        250.9985711615231,
+        245.6362956638874
+      ],
+      "globalPressureRangePa": [
+        526.0943105587843,
+        704.6435294020228
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.2804790742210446,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03633385721621586
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.27929801924988173,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.027382252013894638
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.6638842441264738,
+          2.378321035722728,
+          0.10800508861767086,
+          0.2464130837107163
+        ],
+        "north": [
+          2.7059492834295984,
+          0.998511497104482,
+          0.24651155552529486,
+          0.15255405751577378
+        ],
+        "south": [
+          4.36961400378122,
+          1.3801025173893806,
+          0.23021921224185427,
+          0.10401502871271258
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 2236,
+          "EFmax": 1.605325021390434,
+          "EFweighted95": 1.549586115696682,
+          "depressionMaxK": 0.20266374861759573,
+          "depressionWeighted95K": 0.1850753519040749,
+          "weightedWithin0to4": 0.7633905624784048,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 1.7306093112363252,
+          "EFfixedWeighted95": 1.660903309318723,
+          "depressionFixedMaxK": 0.2339244963888234,
+          "depressionFixedWeighted95K": 0.21322513683713615
+        },
+        {
+          "pole": "south",
+          "samples": 2701,
+          "EFmax": 1.7416567141420107,
+          "EFweighted95": 1.677111067436123,
+          "depressionMaxK": 0.27791789087345364,
+          "depressionWeighted95K": 0.252013238924764,
+          "weightedWithin0to4": 0.7572403263197185,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 2.1967677763837314,
+          "EFfixedWeighted95": 2.0877064056781816,
+          "depressionFixedMaxK": 0.35822395180221633,
+          "depressionFixedWeighted95K": 0.3278767110027471
+        }
+      ],
+      "allIcyPeakEF": 1.7416567141420107,
+      "allIcyPeakDepressionK": 0.27791789087345364,
+      "OLRannualWm2": 112.02210613416581,
+      "ASRannualWm2": 112.02210657012077,
+      "status": "matched_one_layer",
+      "tracer": 1000000.0,
+      "CPU": 38.27336884899999
+    },
+    {
+      "kappa": 10000000.0,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "phase": true,
+      "grid": 18,
+      "H": 0.1,
+      "substrate": "Q70 same effective annual slab",
+      "coupling": "conditional local diffusivity on sigma/pFactor and energy, same global-alpha Q70 radiation",
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 47.85907992669112,
+          "deltaI": 12.897840332737292,
+          "deltaIce": 353.6907137738525,
+          "deltaT": 51.938370514467294
+        },
+        {
+          "year": 2,
+          "deltaC": 5.046578067140928,
+          "deltaI": 5.626619852116685,
+          "deltaIce": 39.659573812543215,
+          "deltaT": 8.94741165404119
+        },
+        {
+          "year": 3,
+          "deltaC": 0.6344556707334448,
+          "deltaI": 0.7126536351872694,
+          "deltaIce": 4.142034245975083,
+          "deltaT": 0.027081477399036658
+        }
+      ],
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 5.115907697472721e-13,
+      "inertClosureKgM2": 2.042810365310288e-14,
+      "energyClosureJm2": 4.17057890444994e-08,
+      "energyCumulativeRelative": 5.026323992538248e-16,
+      "phaseEnergyClosureJm2": 4.410743713378906e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "exchangeRelativeClosure": 8.87514622902553e-16,
+      "exchangeMinMatrixEntry": 0.0,
+      "exchangeMaxColumnSumError": 2.220446049250313e-16,
+      "frostComplementarityK": 0.0,
+      "minCO2GasKgM2": 0.3823000434961983,
+      "minInertKgM2": 0.295342583578271,
+      "minSurfaceK": 114.81484183404848,
+      "minAirK": 111.47320202599906,
+      "maxAirK": 239.87571258553717,
+      "capPeaks": [
+        {
+          "massE15": 6.043921393998837,
+          "Ls": 331.3713683529995
+        },
+        {
+          "massE15": 9.35554519444626,
+          "Ls": 155.1391152317417
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.9889084252732765,
+        "south": 9.133205930155848
+      },
+      "HENDsouth50_60_at135_145": [
+        295.6185003170942,
+        295.7762568381777
+      ],
+      "globalPressureRangePa": [
+        509.6573009201024,
+        700.844222705933
+      ],
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.30430530838729314,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.037416383236390655
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.2895962384875622,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.0319366077270163
+        }
+      ],
+      "gravityHarmonicsE15": {
+        "globalAir": [
+          1.6676510563294713,
+          2.5138176607164837,
+          0.08821586285242056,
+          0.2627448346078756
+        ],
+        "north": [
+          3.053592162767992,
+          1.0708102098999004,
+          0.25751824727341766,
+          0.15890899936299033
+        ],
+        "south": [
+          4.7204526326486995,
+          1.4442819843952819,
+          0.2801732569070656,
+          0.10579639792587404
+        ]
+      },
+      "observedDomain": [
+        {
+          "pole": "north",
+          "samples": 2305,
+          "EFmax": 8.8215545560345,
+          "EFweighted95": 5.119177304577677,
+          "depressionMaxK": 3.566220606620874,
+          "depressionWeighted95K": 1.6294424436746555,
+          "weightedWithin0to4": 0.7945080774886166,
+          "weightedAbove4": 0.0,
+          "EFfixedMax": 10.124279399243589,
+          "EFfixedWeighted95": 5.745096725859712,
+          "depressionFixedMaxK": 3.613524296006119,
+          "depressionFixedWeighted95K": 1.6667624920572313
+        },
+        {
+          "pole": "south",
+          "samples": 2733,
+          "EFmax": 18.176610359744384,
+          "EFweighted95": 10.342856375319078,
+          "depressionMaxK": 25.583184477889475,
+          "depressionWeighted95K": 4.5447302064100175,
+          "weightedWithin0to4": 0.772409132020759,
+          "weightedAbove4": 0.06754678695009562,
+          "EFfixedMax": 23.085900205418838,
+          "EFfixedWeighted95": 12.49294037486704,
+          "depressionFixedMaxK": 25.678569980456658,
+          "depressionFixedWeighted95K": 4.611152294872952
+        }
+      ],
+      "allIcyPeakEF": 18.442918670518576,
+      "allIcyPeakDepressionK": 29.64817007737352,
+      "OLRannualWm2": 111.92653398170047,
+      "ASRannualWm2": 111.92593894387531,
+      "status": "matched_one_layer",
+      "tracer": 0.0,
+      "CPU": 37.220836315999996
+    },
+    {
+      "n": 18,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "lowerReferenceMassFraction": 0.08,
+      "bulkVerticalHours": 6.0,
+      "mixVerticalHours": 6.0,
+      "northMixHours": null,
+      "kbulk": 10000000.0,
+      "ktracer": 1000000.0,
+      "phase": true,
+      "substeps": 4171,
+      "retries": 49,
+      "massClosureKgM2": 2.651745489856694e-11,
+      "inertClosureKgM2": 1.1031175972675555e-12,
+      "energyClosureJm2": 4.068715497851372e-08,
+      "energyCumulativeRelative": 1.0052647985076495e-15,
+      "phaseEnergyClosureJm2": 4.291534423828125e-06,
+      "phaseMassClosureKgM2": 2.2737367544323206e-13,
+      "transportRelativeClosure": 7.811492290734727e-16,
+      "transportGrossFraction": 0.584520734731363,
+      "interfaceLedgerJm2": 3.5022367228521034e-09,
+      "interfaceWorkJm2": 27787.89511229075,
+      "interfaceMassPotentialJm2": -31374.473343183592,
+      "radiationClosureWm2": 9.059419880941277e-14,
+      "minCO2GasKgM2": 6.699565509470048,
+      "minInertKgM2": 0.13657160350200195,
+      "minAirK": 135.66551360288517,
+      "maxAirK": 240.4944077448253,
+      "minSurfaceK": 143.76936702950954,
+      "frostResidualK": 2.842170943040401e-14,
+      "gasSurfaceBelowFrostFraction": 0.10383309073265405,
+      "gasUpperBelowBaseFrostFraction": 0.09962801229176775,
+      "worstLowerGasFrostDeficitK": -7.987760130519149,
+      "worstUpperGasFrostDeficitK": -8.666556373065475,
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 33.091239276649276,
+          "deltaI": 3.9838030243101255,
+          "deltaIce": 311.8847714436568,
+          "deltaT": 51.68794607810827
+        },
+        {
+          "year": 2,
+          "deltaC": 0.1021273307829631,
+          "deltaI": 0.011740045147501377,
+          "deltaIce": 2.5773958155882895,
+          "deltaT": 1.0693883378171734
+        },
+        {
+          "year": 3,
+          "deltaC": 2.559351921149755e-05,
+          "deltaI": 3.218206801491874e-06,
+          "deltaIce": 0.0006765793054626101,
+          "deltaT": 0.0002557676399135289
+        }
+      ],
+      "capPeaks": [
+        {
+          "massE15": 5.390699241350092,
+          "Ls": 345.03237491492314
+        },
+        {
+          "massE15": 8.708830903741681,
+          "Ls": 154.87879096926588
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.33197117665073,
+        "south": 8.49977389475441
+      },
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.2805299836440259,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.036409251082401325
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.279415036421452,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.02735474612574409
+        }
+      ],
+      "globalPressureRangePa": [
+        526.2763138965262,
+        705.0704647355296
+      ],
+      "OLRannualWm2": 112.02530396492145,
+      "ASRannualWm2": 112.02530412893077,
+      "surfaceAndColumn": [
+        {
+          "pole": "north",
+          "samples": 2495,
+          "surfacePeakEF": 1.8038732986051282,
+          "surface95": 1.7165091904534246,
+          "columnPeakEF": 1.729179714527717,
+          "column95": 1.6528054977305127,
+          "depMaxK": 0.2577430738067221,
+          "dep95K": 0.2314480618019737,
+          "height95M": 793.1794014203764,
+          "maxSurfaceMinusColumn": 0.07527752860685322,
+          "pairedWithinNorthConstraint": 0.0
+        },
+        {
+          "pole": "south",
+          "samples": 3247,
+          "surfacePeakEF": 2.4169993358882347,
+          "surface95": 2.22073772535119,
+          "columnPeakEF": 2.194588261422282,
+          "column95": 2.045086143827055,
+          "depMaxK": 0.42605166525171967,
+          "dep95K": 0.36944907983571584,
+          "height95M": 855.8018981540338,
+          "maxSurfaceMinusColumn": 0.22373072615827416,
+          "pairedWithinNorthConstraint": 0.0
+        }
+      ],
+      "MCSphaseChecks": [
+        {
+          "lat": 85.0,
+          "LsCenter": 215,
+          "nearSurfaceObservationApprox": 8.7,
+          "icySamples": 33,
+          "surfaceEF": 1.4736706098852481,
+          "columnEF": 1.4185942708533608,
+          "upperEF": 1.4139998838963004,
+          "depK": 0.1506619490719717,
+          "interfaceHeightM": 619.8442347806049
+        },
+        {
+          "lat": 75.0,
+          "LsCenter": 235,
+          "nearSurfaceObservationApprox": 8.5,
+          "icySamples": 32,
+          "surfaceEF": 1.5342794476643897,
+          "columnEF": 1.4833466240678925,
+          "upperEF": 1.479077743918655,
+          "depK": 0.17299879960961917,
+          "interfaceHeightM": 616.6554870490154
+        },
+        {
+          "lat": 65.0,
+          "LsCenter": 245,
+          "nearSurfaceObservationApprox": 8.3,
+          "icySamples": 31,
+          "surfaceEF": 1.4694125217225873,
+          "columnEF": 1.4300347539852098,
+          "upperEF": 1.4267105824928223,
+          "depK": 0.15167804445235333,
+          "interfaceHeightM": 635.4488551114422
+        },
+        {
+          "lat": 55.0,
+          "LsCenter": 265,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 32,
+          "surfaceEF": 1.3628000564462956,
+          "columnEF": 1.3470349072202494,
+          "upperEF": 1.3456813165713952,
+          "depK": 0.11659190958053323,
+          "interfaceHeightM": 661.668654561928
+        },
+        {
+          "lat": -85.0,
+          "LsCenter": 90,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 45,
+          "surfaceEF": 2.0411279112256557,
+          "columnEF": 1.8841841719934602,
+          "upperEF": 1.8716776193661373,
+          "depK": 0.3149426231673488,
+          "interfaceHeightM": 548.7388389566524
+        },
+        {
+          "lat": -75.0,
+          "LsCenter": 80,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 46,
+          "surfaceEF": 1.8466717377572635,
+          "columnEF": 1.7251643192871544,
+          "upperEF": 1.7153549071350787,
+          "depK": 0.2585035697857987,
+          "interfaceHeightM": 561.1641426289286
+        },
+        {
+          "lat": -65.0,
+          "LsCenter": 110,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 44,
+          "surfaceEF": 1.9998675933738566,
+          "columnEF": 1.870164903820279,
+          "upperEF": 1.859681655407052,
+          "depK": 0.30369378870649655,
+          "interfaceHeightM": 573.502056069879
+        },
+        {
+          "lat": -55.0,
+          "LsCenter": 100,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 44,
+          "surfaceEF": 1.6877055752048007,
+          "columnEF": 1.6289767769009067,
+          "upperEF": 1.6240633886128208,
+          "depK": 0.20959825558432693,
+          "interfaceHeightM": 612.0134373376264
+        }
+      ],
+      "GRScolumnN270": 1.6110445245495872,
+      "GRScolumnS90": 1.8495355392683241,
+      "status": "pass",
+      "CPU": 35.011579278
+    },
+    {
+      "n": 18,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "lowerReferenceMassFraction": 0.08,
+      "bulkVerticalHours": 6.0,
+      "mixVerticalHours": 720.0,
+      "northMixHours": null,
+      "kbulk": 10000000.0,
+      "ktracer": 1000000.0,
+      "phase": true,
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 2.509636942704674e-11,
+      "inertClosureKgM2": 1.141309269314661e-12,
+      "energyClosureJm2": 4.3612089939415455e-08,
+      "energyCumulativeRelative": 2.747723782587575e-15,
+      "phaseEnergyClosureJm2": 4.5299530029296875e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "transportRelativeClosure": 8.33992874847321e-16,
+      "transportGrossFraction": 0.2595470373355496,
+      "interfaceLedgerJm2": 3.7950371734041255e-09,
+      "interfaceWorkJm2": 45601.981050645874,
+      "interfaceMassPotentialJm2": -37608.64738630658,
+      "radiationClosureWm2": 8.865130851631875e-14,
+      "minCO2GasKgM2": 5.301286572934329,
+      "minInertKgM2": 0.013037127481514131,
+      "minAirK": 132.05292429077528,
+      "maxAirK": 245.2282862321859,
+      "minSurfaceK": 141.89712297294642,
+      "frostResidualK": 2.842170943040401e-14,
+      "gasSurfaceBelowFrostFraction": 0.11877998813952234,
+      "gasUpperBelowBaseFrostFraction": 0.09871152083670279,
+      "worstLowerGasFrostDeficitK": -3.667253289787908,
+      "worstUpperGasFrostDeficitK": -12.44217864477281,
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 29.893029834332054,
+          "deltaI": 2.347029203667419,
+          "deltaIce": 307.78466965473183,
+          "deltaT": 51.82879703726604
+        },
+        {
+          "year": 2,
+          "deltaC": 0.1384972815980916,
+          "deltaI": 0.013816640612450026,
+          "deltaIce": 3.914170174603953,
+          "deltaT": 1.306161486746646
+        },
+        {
+          "year": 3,
+          "deltaC": 7.26648977718014e-05,
+          "deltaI": 7.185405922260912e-06,
+          "deltaIce": 0.0021024657740582597,
+          "deltaT": 0.0007150779682376651
+        }
+      ],
+      "capPeaks": [
+        {
+          "massE15": 5.26178716627288,
+          "Ls": 345.5559243662508
+        },
+        {
+          "massE15": 8.368379661177876,
+          "Ls": 155.66043042788897
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.19860007535968,
+        "south": 8.138322148695819
+      },
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.2674018732267606,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03622797335916472
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.2655943090128288,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.023613899684238004
+        }
+      ],
+      "globalPressureRangePa": [
+        535.0250978639845,
+        706.9026935981216
+      ],
+      "OLRannualWm2": 112.0312821456591,
+      "ASRannualWm2": 112.03128262097486,
+      "surfaceAndColumn": [
+        {
+          "pole": "north",
+          "samples": 2496,
+          "surfacePeakEF": 5.273806759072898,
+          "surface95": 4.752632774570659,
+          "columnPeakEF": 1.6909288641268423,
+          "column95": 1.6204324182591738,
+          "depMaxK": 1.4829824171231678,
+          "dep95K": 1.2982824647238265,
+          "height95M": 736.8254728201498,
+          "maxSurfaceMinusColumn": 3.5872119238039,
+          "pairedWithinNorthConstraint": 0.0
+        },
+        {
+          "pole": "south",
+          "samples": 3240,
+          "surfacePeakEF": 8.258755256494089,
+          "surface95": 7.324909230938998,
+          "columnPeakEF": 2.0913332599924757,
+          "column95": 1.9638511295355985,
+          "depMaxK": 2.5246175752083957,
+          "dep95K": 2.1681669650714306,
+          "height95M": 774.904579012735,
+          "maxSurfaceMinusColumn": 6.184520590311589,
+          "pairedWithinNorthConstraint": 0.14205423124932245
+        }
+      ],
+      "MCSphaseChecks": [
+        {
+          "lat": 85.0,
+          "LsCenter": 215,
+          "nearSurfaceObservationApprox": 8.7,
+          "icySamples": 33,
+          "surfaceEF": 2.9450403169504042,
+          "columnEF": 1.3998187462320941,
+          "upperEF": 1.2686539340183394,
+          "depK": 0.6389008078450288,
+          "interfaceHeightM": 624.2432144192838
+        },
+        {
+          "lat": 75.0,
+          "LsCenter": 235,
+          "nearSurfaceObservationApprox": 8.5,
+          "icySamples": 32,
+          "surfaceEF": 3.4361248221219447,
+          "columnEF": 1.4614889215615867,
+          "upperEF": 1.292182173054028,
+          "depK": 0.8221625159201924,
+          "interfaceHeightM": 630.2517365435522
+        },
+        {
+          "lat": 65.0,
+          "LsCenter": 245,
+          "nearSurfaceObservationApprox": 8.3,
+          "icySamples": 31,
+          "surfaceEF": 3.0668325238537255,
+          "columnEF": 1.4108200777476598,
+          "upperEF": 1.268357595979171,
+          "depK": 0.6912587489605541,
+          "interfaceHeightM": 640.7596987382007
+        },
+        {
+          "lat": 55.0,
+          "LsCenter": 265,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 32,
+          "surfaceEF": 2.6634289451251028,
+          "columnEF": 1.3319850526894448,
+          "upperEF": 1.2158704371608566,
+          "depK": 0.5495205056046606,
+          "interfaceHeightM": 659.2969134348982
+        },
+        {
+          "lat": -85.0,
+          "LsCenter": 90,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 45,
+          "surfaceEF": 7.062656003316124,
+          "columnEF": 1.82177813814488,
+          "upperEF": 1.380194602849446,
+          "depK": 2.065201808729863,
+          "interfaceHeightM": 588.3623677975569
+        },
+        {
+          "lat": -75.0,
+          "LsCenter": 80,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 46,
+          "surfaceEF": 6.026994822239795,
+          "columnEF": 1.681577240808367,
+          "upperEF": 1.3142644343626377,
+          "depK": 1.689554929380566,
+          "interfaceHeightM": 594.6900144661719
+        },
+        {
+          "lat": -65.0,
+          "LsCenter": 110,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 44,
+          "surfaceEF": 6.287328533672519,
+          "columnEF": 1.8046066064424602,
+          "upperEF": 1.4247949902639938,
+          "depK": 1.7748184604483435,
+          "interfaceHeightM": 599.4840877342926
+        },
+        {
+          "lat": -55.0,
+          "LsCenter": 100,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 44,
+          "surfaceEF": 4.601233752764997,
+          "columnEF": 1.5881054536541954,
+          "upperEF": 1.327406820251107,
+          "depK": 1.1716126914179148,
+          "interfaceHeightM": 624.8934293927028
+        }
+      ],
+      "GRScolumnN270": 1.5810120787769242,
+      "GRScolumnS90": 1.7908588256829518,
+      "status": "pass",
+      "CPU": 34.41851890800001
+    },
+    {
+      "n": 18,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "lowerReferenceMassFraction": 0.08,
+      "bulkVerticalHours": 6.0,
+      "mixVerticalHours": null,
+      "northMixHours": null,
+      "kbulk": 10000000.0,
+      "ktracer": 1000000.0,
+      "phase": true,
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 2.9331204132176936e-11,
+      "inertClosureKgM2": 1.0969003483296547e-12,
+      "energyClosureJm2": 3.731111064553261e-08,
+      "energyCumulativeRelative": 2.0105295970152988e-16,
+      "phaseEnergyClosureJm2": 4.172325134277344e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "transportRelativeClosure": 9.829053946641883e-16,
+      "transportGrossFraction": 0.2584668747940086,
+      "interfaceLedgerJm2": 3.5013272281503305e-09,
+      "interfaceWorkJm2": 58553.79136018363,
+      "interfaceMassPotentialJm2": -34383.6453938812,
+      "radiationClosureWm2": 8.482103908136196e-14,
+      "minCO2GasKgM2": 3.5918522989767543,
+      "minInertKgM2": 0.010309377312508812,
+      "minAirK": 131.07164324372212,
+      "maxAirK": 245.35915279758558,
+      "minSurfaceK": 139.03029846753995,
+      "frostResidualK": 2.842170943040401e-14,
+      "gasSurfaceBelowFrostFraction": 0.11853738746024045,
+      "gasUpperBelowBaseFrostFraction": 0.10566607364278398,
+      "worstLowerGasFrostDeficitK": -3.343822324664984,
+      "worstUpperGasFrostDeficitK": -13.64471856807171,
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 24.73044762531225,
+          "deltaI": 4.524418773848377,
+          "deltaIce": 294.5831132845776,
+          "deltaT": 51.85885693231032
+        },
+        {
+          "year": 2,
+          "deltaC": 1.0483311022357498,
+          "deltaI": 0.41924919723527587,
+          "deltaIce": 16.06928511960254,
+          "deltaT": 4.663871549424698
+        },
+        {
+          "year": 3,
+          "deltaC": 0.15296034719389695,
+          "deltaI": 0.0700265649855325,
+          "deltaIce": 1.8992535796045829,
+          "deltaT": 0.5876366084423523
+        }
+      ],
+      "capPeaks": [
+        {
+          "massE15": 4.953477888716258,
+          "Ls": 345.03237491492314
+        },
+        {
+          "massE15": 7.688158502468726,
+          "Ls": 155.92142212972703
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 4.899674973387679,
+        "south": 7.478468659867374
+      },
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.2457624645007934,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03691211908139342
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.2417569931342221,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.01833003760961849
+        }
+      ],
+      "globalPressureRangePa": [
+        552.5051573368704,
+        711.530433288529
+      ],
+      "OLRannualWm2": 112.07679485306542,
+      "ASRannualWm2": 112.07735575870522,
+      "surfaceAndColumn": [
+        {
+          "pole": "north",
+          "samples": 2448,
+          "surfacePeakEF": 10.254094461350265,
+          "surface95": 9.370243196380768,
+          "columnPeakEF": 1.6151373936700755,
+          "column95": 1.5549052527343874,
+          "depMaxK": 3.67978666763824,
+          "dep95K": 3.2694022883131058,
+          "height95M": 733.9994469423337,
+          "maxSurfaceMinusColumn": 8.639904565305404,
+          "pairedWithinNorthConstraint": 0.513424511777103
+        },
+        {
+          "pole": "south",
+          "samples": 3196,
+          "surfacePeakEF": 14.10812389260233,
+          "surface95": 12.85682780831826,
+          "columnPeakEF": 1.92882413996584,
+          "column95": 1.8345002297684156,
+          "depMaxK": 5.563324383193844,
+          "dep95K": 4.840848076509059,
+          "height95M": 767.9991488081522,
+          "maxSurfaceMinusColumn": 12.179798547209582,
+          "pairedWithinNorthConstraint": 0.2802756243674132
+        }
+      ],
+      "MCSphaseChecks": [
+        {
+          "lat": 85.0,
+          "LsCenter": 215,
+          "nearSurfaceObservationApprox": 8.7,
+          "icySamples": 33,
+          "surfaceEF": 6.710711279287809,
+          "columnEF": 1.3518056847103368,
+          "upperEF": 0.8760455209909948,
+          "depK": 2.0538833859297396,
+          "interfaceHeightM": 645.4676431202755
+        },
+        {
+          "lat": 75.0,
+          "LsCenter": 235,
+          "nearSurfaceObservationApprox": 8.5,
+          "icySamples": 32,
+          "surfaceEF": 7.115654744471242,
+          "columnEF": 1.4089799564964283,
+          "upperEF": 0.897303469915936,
+          "depK": 2.2581589804072424,
+          "interfaceHeightM": 651.7962068686289
+        },
+        {
+          "lat": 65.0,
+          "LsCenter": 245,
+          "nearSurfaceObservationApprox": 8.3,
+          "icySamples": 31,
+          "surfaceEF": 6.626446372722127,
+          "columnEF": 1.365877653578694,
+          "upperEF": 0.8932997978749861,
+          "depK": 2.049148956085417,
+          "interfaceHeightM": 662.3029951210469
+        },
+        {
+          "lat": 55.0,
+          "LsCenter": 265,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 32,
+          "surfaceEF": 6.003140951757526,
+          "columnEF": 1.2953169576006616,
+          "upperEF": 0.8671881620198354,
+          "depK": 1.7866010110114257,
+          "interfaceHeightM": 680.4984962477092
+        },
+        {
+          "lat": -85.0,
+          "LsCenter": 90,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 45,
+          "surfaceEF": 11.716709600241936,
+          "columnEF": 1.7351230483008162,
+          "upperEF": 0.8396113693538025,
+          "depK": 4.2036735165218655,
+          "interfaceHeightM": 616.0089480179543
+        },
+        {
+          "lat": -75.0,
+          "LsCenter": 80,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 46,
+          "surfaceEF": 10.219300764080415,
+          "columnEF": 1.6152058601106165,
+          "upperEF": 0.8481481687775406,
+          "depK": 3.4867086055483267,
+          "interfaceHeightM": 618.480193245738
+        },
+        {
+          "lat": -65.0,
+          "LsCenter": 110,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 44,
+          "surfaceEF": 11.450537689730034,
+          "columnEF": 1.708441427403563,
+          "upperEF": 0.8246264280345066,
+          "depK": 4.0857189332968336,
+          "interfaceHeightM": 629.6679360384184
+        },
+        {
+          "lat": -55.0,
+          "LsCenter": 100,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 44,
+          "surfaceEF": 9.116343985698808,
+          "columnEF": 1.5249298509652751,
+          "upperEF": 0.8290243527665937,
+          "depK": 2.9758891599900723,
+          "interfaceHeightM": 652.4388332309323
+        }
+      ],
+      "GRScolumnN270": 1.5224230707203648,
+      "GRScolumnS90": 1.7081041858483506,
+      "status": "pass",
+      "CPU": 38.36676705100001
+    },
+    {
+      "bulk_hours": null,
+      "mix_hours": null,
+      "status": "fail closed",
+      "reason": "finite two-layer guard failed yr1 Ls99.6051, min lower CO2 2.75702e-08: finite lower CO2 reservoir exhausted outside 85K caloric domain",
+      "CPU": 61.44817067400001
+    },
+    {
+      "n": 18,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "lowerReferenceMassFraction": 0.08,
+      "bulkVerticalHours": 6.0,
+      "mixVerticalHours": 6.0,
+      "northMixHours": 720.0,
+      "kbulk": 10000000.0,
+      "ktracer": 1000000.0,
+      "phase": true,
+      "substeps": 4171,
+      "retries": 49,
+      "massClosureKgM2": 2.651745489856694e-11,
+      "inertClosureKgM2": 1.106670310946356e-12,
+      "energyClosureJm2": 3.7471181713044643e-08,
+      "energyCumulativeRelative": 3.618953274627538e-15,
+      "phaseEnergyClosureJm2": 4.5299530029296875e-06,
+      "phaseMassClosureKgM2": 2.2737367544323206e-13,
+      "transportRelativeClosure": 9.040354339887941e-16,
+      "transportGrossFraction": 0.5845208353992157,
+      "interfaceLedgerJm2": 3.6943674786016345e-09,
+      "interfaceWorkJm2": 35546.886195960295,
+      "interfaceMassPotentialJm2": -33434.46359416717,
+      "radiationClosureWm2": 9.08162434143378e-14,
+      "minCO2GasKgM2": 6.699389964287858,
+      "minInertKgM2": 0.06822156111159278,
+      "minAirK": 135.66421285810713,
+      "maxAirK": 240.4730559321993,
+      "minSurfaceK": 143.76923436039172,
+      "frostResidualK": 2.842170943040401e-14,
+      "gasSurfaceBelowFrostFraction": 0.10968246266645103,
+      "gasUpperBelowBaseFrostFraction": 0.09946627850557982,
+      "worstLowerGasFrostDeficitK": -7.190790266009003,
+      "worstUpperGasFrostDeficitK": -11.344585835343281,
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 30.950237447658594,
+          "deltaI": 2.5501132778065085,
+          "deltaIce": 307.2825473862756,
+          "deltaT": 51.68873653557111
+        },
+        {
+          "year": 2,
+          "deltaC": 0.09545600572960211,
+          "deltaI": 0.010226109344270817,
+          "deltaIce": 2.4933819107563977,
+          "deltaT": 1.1034005161685059
+        },
+        {
+          "year": 3,
+          "deltaC": 3.0506095413329604e-05,
+          "deltaI": 3.2480422196279335e-06,
+          "deltaIce": 0.0008249889068849825,
+          "deltaT": 0.00031765034381692203
+        }
+      ],
+      "capPeaks": [
+        {
+          "massE15": 5.258128175280872,
+          "Ls": 345.5559243662508
+        },
+        {
+          "massE15": 8.71023178749266,
+          "Ls": 154.87879096926588
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.194919002400416,
+        "south": 8.501174091176745
+      },
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.2813735224151913,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03562810300407469
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.28040915751233214,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.027342136539580873
+        }
+      ],
+      "globalPressureRangePa": [
+        526.2403145293086,
+        705.591984226907
+      ],
+      "OLRannualWm2": 112.0253062242863,
+      "ASRannualWm2": 112.02530642539925,
+      "surfaceAndColumn": [
+        {
+          "pole": "north",
+          "samples": 2496,
+          "surfacePeakEF": 5.293407140038266,
+          "surface95": 4.774137103795771,
+          "columnPeakEF": 1.6976657800049455,
+          "column95": 1.627779003475122,
+          "depMaxK": 1.490642410115015,
+          "dep95K": 1.3065460189592997,
+          "height95M": 736.8320244147789,
+          "maxSurfaceMinusColumn": 3.5996828014654842,
+          "pairedWithinNorthConstraint": 0.0
+        },
+        {
+          "pole": "south",
+          "samples": 3247,
+          "surfacePeakEF": 2.415901198702835,
+          "surface95": 2.219831017149841,
+          "columnPeakEF": 2.1935528858970614,
+          "column95": 2.0439404404026456,
+          "depMaxK": 0.42570457970467146,
+          "dep95K": 0.3690879115779277,
+          "height95M": 855.830666000928,
+          "maxSurfaceMinusColumn": 0.22365425676580086,
+          "pairedWithinNorthConstraint": 0.0
+        }
+      ],
+      "MCSphaseChecks": [
+        {
+          "lat": 85.0,
+          "LsCenter": 215,
+          "nearSurfaceObservationApprox": 8.7,
+          "icySamples": 33,
+          "surfaceEF": 3.001527649989246,
+          "columnEF": 1.4191639967767584,
+          "upperEF": 1.2848424865229782,
+          "depK": 0.6576740539741677,
+          "interfaceHeightM": 624.1166931560783
+        },
+        {
+          "lat": 75.0,
+          "LsCenter": 235,
+          "nearSurfaceObservationApprox": 8.5,
+          "icySamples": 32,
+          "surfaceEF": 3.497419375881406,
+          "columnEF": 1.4794353032653556,
+          "upperEF": 1.3063705199916895,
+          "depK": 0.843484762210089,
+          "interfaceHeightM": 630.2691339706707
+        },
+        {
+          "lat": 65.0,
+          "LsCenter": 245,
+          "nearSurfaceObservationApprox": 8.3,
+          "icySamples": 31,
+          "surfaceEF": 3.11765147970874,
+          "columnEF": 1.4259503920269676,
+          "upperEF": 1.2803789512089288,
+          "depK": 0.70869482707281,
+          "interfaceHeightM": 640.8346955871792
+        },
+        {
+          "lat": 55.0,
+          "LsCenter": 265,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 32,
+          "surfaceEF": 2.6898672304177644,
+          "columnEF": 1.3415535701716528,
+          "upperEF": 1.2239455609727565,
+          "depK": 0.5585490788261929,
+          "interfaceHeightM": 659.4916990013692
+        },
+        {
+          "lat": -85.0,
+          "LsCenter": 90,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 45,
+          "surfaceEF": 2.0375241168136435,
+          "columnEF": 1.8808654614781373,
+          "upperEF": 1.868381571971968,
+          "depK": 0.3138269121769958,
+          "interfaceHeightM": 548.7176132766145
+        },
+        {
+          "lat": -75.0,
+          "LsCenter": 80,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 46,
+          "surfaceEF": 1.8424998936945316,
+          "columnEF": 1.7212779227331965,
+          "upperEF": 1.7114914899767428,
+          "depK": 0.25720639981796756,
+          "interfaceHeightM": 561.1378712394392
+        },
+        {
+          "lat": -65.0,
+          "LsCenter": 110,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 44,
+          "surfaceEF": 1.9980235044310815,
+          "columnEF": 1.8684367040018828,
+          "upperEF": 1.8579628458808786,
+          "depK": 0.30312000035055514,
+          "interfaceHeightM": 573.4825227292978
+        },
+        {
+          "lat": -55.0,
+          "LsCenter": 100,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 44,
+          "surfaceEF": 1.6857184817905766,
+          "columnEF": 1.6270544184697955,
+          "upperEF": 1.622146460733135,
+          "depK": 0.2089827428113005,
+          "interfaceHeightM": 611.9817658693687
+        }
+      ],
+      "GRScolumnN270": 1.5934535549942932,
+      "GRScolumnS90": 1.8463064074133835,
+      "status": "pass",
+      "CPU": 31.342561128
+    },
+    {
+      "n": 18,
+      "stepsPerYear": 1374,
+      "years": 3,
+      "lowerReferenceMassFraction": 0.08,
+      "bulkVerticalHours": 6.0,
+      "mixVerticalHours": 6.0,
+      "northMixHours": null,
+      "kbulk": 10000000.0,
+      "ktracer": 0.0,
+      "phase": true,
+      "substeps": 4122,
+      "retries": 0,
+      "massClosureKgM2": 8.526512829121202e-13,
+      "inertClosureKgM2": 1.5987211554602254e-14,
+      "energyClosureJm2": 5.101901479065418e-08,
+      "energyCumulativeRelative": 1.3202477687067129e-14,
+      "phaseEnergyClosureJm2": 3.933906555175781e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13,
+      "transportRelativeClosure": 7.727807163370128e-16,
+      "transportGrossFraction": 0.5846670718521995,
+      "interfaceLedgerJm2": 3.6432084016269073e-09,
+      "interfaceWorkJm2": 27950.767439901178,
+      "interfaceMassPotentialJm2": -36810.14051339722,
+      "radiationClosureWm2": 8.704148513061227e-14,
+      "minCO2GasKgM2": 0.022236413669497742,
+      "minInertKgM2": 0.025260079838562998,
+      "minAirK": 110.06546703942195,
+      "maxAirK": 241.80430320849788,
+      "minSurfaceK": 113.64260835761426,
+      "frostResidualK": 2.2737367544323206e-13,
+      "gasSurfaceBelowFrostFraction": 0.1824357108199903,
+      "gasUpperBelowBaseFrostFraction": 0.18036012723057845,
+      "worstLowerGasFrostDeficitK": -13.650286308276407,
+      "worstUpperGasFrostDeficitK": -14.906213465696368,
+      "yearEnd": [
+        {
+          "year": 1,
+          "deltaC": 42.86610443182738,
+          "deltaI": 11.840343745772625,
+          "deltaIce": 352.8657471869436,
+          "deltaT": 51.9492239140242
+        },
+        {
+          "year": 2,
+          "deltaC": 4.599485277136182,
+          "deltaI": 5.147558442434217,
+          "deltaIce": 25.7135118912052,
+          "deltaT": 21.383204798735193
+        },
+        {
+          "year": 3,
+          "deltaC": 0.5803464376119507,
+          "deltaI": 0.6533053656507573,
+          "deltaIce": 4.367366397513287,
+          "deltaT": 0.5810982801872058
+        }
+      ],
+      "capPeaks": [
+        {
+          "massE15": 6.029737885621718,
+          "Ls": 331.3713683529995
+        },
+        {
+          "massE15": 9.299445989812144,
+          "Ls": 155.1391152317417
+        }
+      ],
+      "GRSatObservedPhaseE15": {
+        "north": 5.974504326412371,
+        "south": 9.080251993028789
+      },
+      "pressureScores": [
+        {
+          "site": "VL2",
+          "bins": 28,
+          "observedRange": 0.28163925542135043,
+          "modeledRange": 0.30177480346708824,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.037349865003931906
+        },
+        {
+          "site": "VL1",
+          "bins": 17,
+          "observedRange": 0.19396972187444794,
+          "modeledRange": 0.28757781751209277,
+          "obMinLs": 155,
+          "modelMinLs": 155,
+          "normalizedRMSE": 0.03134178609722169
+        }
+      ],
+      "globalPressureRangePa": [
+        511.09891651942513,
+        701.3795250368428
+      ],
+      "OLRannualWm2": 111.93011274426661,
+      "ASRannualWm2": 111.92945691572388,
+      "surfaceAndColumn": [
+        {
+          "pole": "north",
+          "samples": 2602,
+          "surfacePeakEF": 10.260429972783488,
+          "surface95": 4.587386972297298,
+          "columnPeakEF": 10.085847055871236,
+          "column95": 4.445788960284567,
+          "depMaxK": 3.6781599698488776,
+          "dep95K": 1.229947833589079,
+          "height95M": 743.5507216001305,
+          "maxSurfaceMinusColumn": 0.4333130930771265,
+          "pairedWithinNorthConstraint": 0.0
+        },
+        {
+          "pole": "south",
+          "samples": 3313,
+          "surfacePeakEF": 23.119003554772927,
+          "surface95": 12.18633463952852,
+          "columnPeakEF": 22.756828701462,
+          "column95": 11.480443724134762,
+          "depMaxK": 26.597131087293917,
+          "dep95K": 4.416956012785064,
+          "height95M": 814.5421430662869,
+          "maxSurfaceMinusColumn": 1.1577653739970977,
+          "pairedWithinNorthConstraint": 0.0
+        }
+      ],
+      "MCSphaseChecks": [
+        {
+          "lat": 85.0,
+          "LsCenter": 215,
+          "nearSurfaceObservationApprox": 8.7,
+          "icySamples": 33,
+          "surfaceEF": 0.8595626354513487,
+          "columnEF": 0.8223622092326444,
+          "upperEF": 0.8192798738100574,
+          "depK": -0.043948448121540196,
+          "interfaceHeightM": 560.3124861613313
+        },
+        {
+          "lat": 75.0,
+          "LsCenter": 235,
+          "nearSurfaceObservationApprox": 8.5,
+          "icySamples": 32,
+          "surfaceEF": 1.3519456206988736,
+          "columnEF": 1.3007835953194578,
+          "upperEF": 1.296518059789181,
+          "depK": 0.11325720143258966,
+          "interfaceHeightM": 570.5004954007184
+        },
+        {
+          "lat": 65.0,
+          "LsCenter": 245,
+          "nearSurfaceObservationApprox": 8.3,
+          "icySamples": 31,
+          "surfaceEF": 1.303354244324243,
+          "columnEF": 1.2621488941415915,
+          "upperEF": 1.2586892327201031,
+          "depK": 0.09753157184637794,
+          "interfaceHeightM": 589.5255574844438
+        },
+        {
+          "lat": 55.0,
+          "LsCenter": 265,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 32,
+          "surfaceEF": 1.0896416482474747,
+          "columnEF": 1.07370072809088,
+          "upperEF": 1.0723366608226939,
+          "depK": 0.02859510868511972,
+          "interfaceHeightM": 615.7437334760812
+        },
+        {
+          "lat": -85.0,
+          "LsCenter": 90,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 45,
+          "surfaceEF": 7.822889416963111,
+          "columnEF": 7.173655907571462,
+          "upperEF": 7.122281872644377,
+          "depK": 2.3688757837106467,
+          "interfaceHeightM": 556.5334427361034
+        },
+        {
+          "lat": -75.0,
+          "LsCenter": 80,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 46,
+          "surfaceEF": 3.877221178698899,
+          "columnEF": 3.591724014870004,
+          "upperEF": 3.5688847920445492,
+          "depK": 0.9164191521959332,
+          "interfaceHeightM": 545.5389380505402
+        },
+        {
+          "lat": -65.0,
+          "LsCenter": 110,
+          "nearSurfaceObservationApprox": 6.5,
+          "icySamples": 44,
+          "surfaceEF": 3.6776377478920907,
+          "columnEF": 3.3947033237850373,
+          "upperEF": 3.3721557904449053,
+          "depK": 0.8408689452496603,
+          "interfaceHeightM": 548.0509260514357
+        },
+        {
+          "lat": -55.0,
+          "LsCenter": 100,
+          "nearSurfaceObservationApprox": 8.0,
+          "icySamples": 44,
+          "surfaceEF": 1.7002269245140822,
+          "columnEF": 1.629315588471866,
+          "upperEF": 1.6234292271353903,
+          "depK": 0.21287109763619777,
+          "interfaceHeightM": 577.9245861455364
+        }
+      ],
+      "GRScolumnN270": 2.506578131521254,
+      "GRScolumnS90": 5.762943439142383,
+      "status": "pass",
+      "CPU": 35.67865157699998
+    }
+  ]
+}
