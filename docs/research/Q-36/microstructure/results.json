@@ -1,0 +1,102 @@
+{
+  "training_ids": [
+    "KS5-4",
+    "KS5-5",
+    "KS3-4",
+    "KS3-9",
+    "KS4-1",
+    "KS6-7"
+  ],
+  "heldout_ids": [
+    "KS5-12",
+    "KS5-14",
+    "KS5-13",
+    "KS5-15",
+    "KS1-17",
+    "KS1-23"
+  ],
+  "fit_exponent": 2.8158617829853254,
+  "model_error": {
+    "parallel": {
+      "train": {
+        "MAE_pp": 9.378333333333337,
+        "max_pp": 12.51000000000001
+      },
+      "heldout": {
+        "MAE_pp": 39.73,
+        "max_pp": 50.21
+      },
+      "all": {
+        "MAE_pp": 24.554166666666664,
+        "max_pp": 50.21
+      }
+    },
+    "coating": {
+      "train": {
+        "MAE_pp": 4.768513000000004,
+        "max_pp": 7.055241000000012
+      },
+      "heldout": {
+        "MAE_pp": 29.495770833333328,
+        "max_pp": 37.791209
+      },
+      "all": {
+        "MAE_pp": 17.132141916666665,
+        "max_pp": 37.791209
+      }
+    },
+    "neck_1pct": {
+      "train": {
+        "MAE_pp": 85.73833333333333,
+        "max_pp": 89.96
+      },
+      "heldout": {
+        "MAE_pp": 48.605,
+        "max_pp": 64.16
+      },
+      "all": {
+        "MAE_pp": 67.17166666666667,
+        "max_pp": 89.96
+      }
+    },
+    "fit_low_saturation": {
+      "train": {
+        "MAE_pp": 3.454406414439267,
+        "max_pp": 5.545103707914745
+      },
+      "heldout": {
+        "MAE_pp": 22.07850035860305,
+        "max_pp": 29.008300381959163
+      },
+      "all": {
+        "MAE_pp": 12.766453386521158,
+        "max_pp": 29.008300381959163
+      }
+    }
+  },
+  "nearest_pair_with_k_loss_difference_ge_5pp": {
+    "a": [
+      "KS5-15",
+      60,
+      13.69,
+      53.19
+    ],
+    "b": [
+      "KS1-17",
+      100,
+      13.38,
+      61.71
+    ],
+    "delta_porosity_loss_pp": 0.3099999999999987,
+    "delta_permeability_loss_pp": 8.520000000000003
+  },
+  "all_measured_positive": true,
+  "all_coating_overpredict": true,
+  "neck_1pct_false_zero_count": 12,
+  "frozen_sand_conditional_volume": {
+    "nonliquid_pore_fraction": 0.86,
+    "fixed_neck_predicts_zero": true,
+    "measured_ct_connection_at_liquid_saturation": 0.14,
+    "note": "geometry observation, not exact bulk k at this specific saturation"
+  }
+}
