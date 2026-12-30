@@ -1,0 +1,52 @@
+{
+  "flow_speed_controls": {
+    "fine": {
+      "speed_m_s": {
+        "cold_lowp": 0.10833333333333334,
+        "warm_lowp": 0.071,
+        "warm_ambient": 0.048
+      },
+      "cold_to_warm_lowp": 1.5258215962441317,
+      "warm_lowp_to_warm_ambient": 1.4791666666666665,
+      "cold_repeats_faster_than_warm_lowp": 2
+    },
+    "medium": {
+      "speed_m_s": {
+        "cold_lowp": 0.10833333333333332,
+        "warm_lowp": 0.048,
+        "warm_ambient": 0.0245
+      },
+      "cold_to_warm_lowp": 2.256944444444444,
+      "warm_lowp_to_warm_ambient": 1.9591836734693877,
+      "cold_repeats_faster_than_warm_lowp": 3
+    },
+    "rock": {
+      "speed_m_s": {
+        "cold_lowp": 0.063,
+        "warm_lowp": 0.033,
+        "warm_ambient": 0.017
+      },
+      "cold_to_warm_lowp": 1.909090909090909,
+      "warm_lowp_to_warm_ambient": 1.9411764705882353,
+      "cold_repeats_faster_than_warm_lowp": 3
+    }
+  },
+  "fine_direction_train_heldout_medium_rock": [
+    true,
+    true
+  ],
+  "author_model_freezing_time_recomputed_s": [
+    14.967201771381124,
+    1.8856457785770278,
+    1.8375266046824241
+  ],
+  "baker_subset_signed_percent_median": 9.79,
+  "baker_subset_interval_median": [
+    10.88,
+    7.81,
+    15.49,
+    -6.02
+  ],
+  "baker_subset_negative_count": 7,
+  "baker_subset_count": 28
+}

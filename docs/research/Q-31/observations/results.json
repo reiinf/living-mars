@@ -1,0 +1,442 @@
+{
+  "min_bins": 12,
+  "strict_within_year_block": [
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 90,
+      "train_sols": 46,
+      "test_sols": 23,
+      "train_sol_range": [
+        17,
+        84
+      ],
+      "test_sol_range": [
+        85,
+        118
+      ],
+      "test_bins": 524,
+      "harmonic_Pa_rmse": 3.6860863548831557,
+      "temperature_only_Pa_rmse": 5.279609305874387,
+      "same_sol_mean_only_Pa_rmse": 5.278256868620528,
+      "one_cycle_Pa_rmse": 4.808796592048099
+    },
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 180,
+      "train_sols": 80,
+      "test_sols": 40,
+      "train_sol_range": [
+        119,
+        217
+      ],
+      "test_sol_range": [
+        218,
+        261
+      ],
+      "test_bins": 939,
+      "harmonic_Pa_rmse": 6.9175166153032865,
+      "temperature_only_Pa_rmse": 10.004245340777567,
+      "same_sol_mean_only_Pa_rmse": 9.942480483321678,
+      "one_cycle_Pa_rmse": 8.012796072783328
+    },
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 270,
+      "train_sols": 92,
+      "test_sols": 47,
+      "train_sol_range": [
+        262,
+        356
+      ],
+      "test_sol_range": [
+        357,
+        415
+      ],
+      "test_bins": 1120,
+      "harmonic_Pa_rmse": 11.018371495558037,
+      "temperature_only_Pa_rmse": 11.77400871870349,
+      "same_sol_mean_only_Pa_rmse": 11.776828746503613,
+      "one_cycle_Pa_rmse": 11.56201037905646
+    }
+  ],
+  "strict_block_pooled_pressure": {
+    "harmonic_Pa_rmse": 8.531915520687951,
+    "temperature_only_Pa_rmse": 10.106831965333509,
+    "same_sol_mean_only_Pa_rmse": 10.085934798385919,
+    "one_cycle_Pa_rmse": 9.273396126010757
+  },
+  "pooled_pressure": {
+    "harmonic_Pa_rmse": 8.702467910857614,
+    "temperature_only_Pa_rmse": 9.079675537767454,
+    "same_sol_mean_only_Pa_rmse": 9.00559314913254,
+    "one_cycle_Pa_rmse": 9.715574596284767
+  },
+  "pooled_wind": {
+    "pt_anomaly_vector_rmse": 3.6468385051419903,
+    "solar_harmonic_vector_rmse": 3.0030077614572757,
+    "zero_anomaly_vector_rmse": 3.9931832244402012
+  },
+  "raw": {
+    "vl_tbin.dat": {
+      "url": "https://pdsatmospheres.nmsu.edu/PDS/data/vl_1001/data/vl_tbin.dat",
+      "bytes": 3836750,
+      "sha256": "0b284e951d0a195e93999bdc81538399b2800593cfcb820f88f2ba37a126f9ff"
+    },
+    "vl_tbin.lbl": {
+      "url": "https://atmos.nmsu.edu/PDS/data/vl_1001/data/vl_tbin.lbl",
+      "bytes": 23360,
+      "sha256": "78e0915d296900a19b80c6f3f01aa3f2910b29462d84924ab93826b0f55cf208"
+    }
+  },
+  "groups": [
+    {
+      "site": "VL1",
+      "year": 1,
+      "ls_min": 90,
+      "n_sols": 34,
+      "n_bins": 516,
+      "sols": [
+        1,
+        40
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 7.846839569201632,
+          "peak_local_hour_relative_24h": 3.6049197046566963
+        },
+        {
+          "amplitude": 3.361502676804357,
+          "peak_local_hour_relative_24h": 10.797629060854664
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 26.89968408936761,
+          "peak_local_hour_relative_24h": 14.111444882062308
+        },
+        {
+          "amplitude": 4.785766913581359,
+          "peak_local_hour_relative_24h": 0.8318977739670916
+        }
+      ],
+      "pressure_rmse": 2.780480593265247,
+      "temperature_rmse": 2.791020259988856
+    },
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 90,
+      "n_sols": 111,
+      "n_bins": 2303,
+      "sols": [
+        1,
+        118
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 2.1843688898061187,
+          "peak_local_hour_relative_24h": 8.141608053383365
+        },
+        {
+          "amplitude": 2.9024406197017045,
+          "peak_local_hour_relative_24h": 9.513505922692874
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 22.707282963561614,
+          "peak_local_hour_relative_24h": 14.661311260882307
+        },
+        {
+          "amplitude": 2.531616268046536,
+          "peak_local_hour_relative_24h": 1.0166124070972427
+        }
+      ],
+      "pressure_rmse": 3.434869672093664,
+      "temperature_rmse": 3.0132850912824956
+    },
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 180,
+      "n_sols": 122,
+      "n_bins": 2860,
+      "sols": [
+        119,
+        261
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 9.175867450902544,
+          "peak_local_hour_relative_24h": 8.752018207335649
+        },
+        {
+          "amplitude": 7.7795364737709285,
+          "peak_local_hour_relative_24h": 8.821288056531483
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 10.458697283889274,
+          "peak_local_hour_relative_24h": 14.374629921189328
+        },
+        {
+          "amplitude": 3.88829405665308,
+          "peak_local_hour_relative_24h": 1.2003035039454275
+        }
+      ],
+      "pressure_rmse": 8.241063826413887,
+      "temperature_rmse": 4.36039694438856
+    },
+    {
+      "site": "VL2",
+      "year": 1,
+      "ls_min": 270,
+      "n_sols": 145,
+      "n_bins": 3469,
+      "sols": [
+        262,
+        415
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 11.329607217516541,
+          "peak_local_hour_relative_24h": 9.816363533552085
+        },
+        {
+          "amplitude": 9.757419441648747,
+          "peak_local_hour_relative_24h": 9.416228213215549
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 8.935246610837096,
+          "peak_local_hour_relative_24h": 15.468856935842602
+        },
+        {
+          "amplitude": 3.183446481657015,
+          "peak_local_hour_relative_24h": 2.146004579140862
+        }
+      ],
+      "pressure_rmse": 8.841727878195035,
+      "temperature_rmse": 4.173930351310939
+    },
+    {
+      "site": "VL2",
+      "year": 2,
+      "ls_min": 0,
+      "n_sols": 130,
+      "n_bins": 3135,
+      "sols": [
+        416,
+        557
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 2.756811122348998,
+          "peak_local_hour_relative_24h": 8.093314958145362
+        },
+        {
+          "amplitude": 3.140289865781823,
+          "peak_local_hour_relative_24h": 10.50919466950782
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 23.3465397871346,
+          "peak_local_hour_relative_24h": 14.895034364502887
+        },
+        {
+          "amplitude": 1.974043532167112,
+          "peak_local_hour_relative_24h": 2.6091059167883466
+        }
+      ],
+      "pressure_rmse": 3.364949839389117,
+      "temperature_rmse": 4.0404359024279435
+    },
+    {
+      "site": "VL2",
+      "year": 2,
+      "ls_min": 90,
+      "n_sols": 74,
+      "n_bins": 927,
+      "sols": [
+        633,
+        782
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 3.1733905021788194,
+          "peak_local_hour_relative_24h": 5.392581638215257
+        },
+        {
+          "amplitude": 1.7642748852159507,
+          "peak_local_hour_relative_24h": 10.02605923873865
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 26.820633302355557,
+          "peak_local_hour_relative_24h": 13.90615388549428
+        },
+        {
+          "amplitude": 0.5436822633170098,
+          "peak_local_hour_relative_24h": 2.8055810060445503
+        }
+      ],
+      "pressure_rmse": 3.2784990030758654,
+      "temperature_rmse": 4.049889547159248
+    },
+    {
+      "site": "VL2",
+      "year": 2,
+      "ls_min": 180,
+      "n_sols": 27,
+      "n_bins": 341,
+      "sols": [
+        790,
+        927
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 4.707521398621663,
+          "peak_local_hour_relative_24h": 11.697955647725333
+        },
+        {
+          "amplitude": 7.799271779943963,
+          "peak_local_hour_relative_24h": 8.931975514808993
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 10.806053419026762,
+          "peak_local_hour_relative_24h": 14.195029934024696
+        },
+        {
+          "amplitude": 4.063399496826975,
+          "peak_local_hour_relative_24h": 1.1541697486049718
+        }
+      ],
+      "pressure_rmse": 9.489710961900693,
+      "temperature_rmse": 5.575143410321849
+    },
+    {
+      "site": "VL2",
+      "year": 2,
+      "ls_min": 270,
+      "n_sols": 40,
+      "n_bins": 509,
+      "sols": [
+        930,
+        1049
+      ],
+      "pressure_Pa": [
+        {
+          "amplitude": 8.489114294615838,
+          "peak_local_hour_relative_24h": 13.771029857840329
+        },
+        {
+          "amplitude": 8.510663300152101,
+          "peak_local_hour_relative_24h": 9.912748572632035
+        }
+      ],
+      "temperature_K": [
+        {
+          "amplitude": 8.925608911206574,
+          "peak_local_hour_relative_24h": 15.823852195561855
+        },
+        {
+          "amplitude": 3.4120367560908265,
+          "peak_local_hour_relative_24h": 2.26296157809834
+        }
+      ],
+      "pressure_rmse": 10.155888574973975,
+      "temperature_rmse": 3.017925364839819
+    }
+  ],
+  "pressure_tests": [
+    {
+      "site": "VL2",
+      "ls_min": 90,
+      "train_sols": 111,
+      "test_sols": 74,
+      "test_bins": 927,
+      "harmonic_Pa_rmse": 3.6458282496718453,
+      "temperature_only_Pa_rmse": 4.049946043578139,
+      "same_sol_mean_only_Pa_rmse": 4.148580565306308,
+      "one_cycle_Pa_rmse": 3.840391836539516,
+      "fit_pressure_Pa_per_K": -0.016643945437002688,
+      "pressure_range_p10_p50_p90_Pa": [
+        8.0,
+        9.0,
+        18.0
+      ]
+    },
+    {
+      "site": "VL2",
+      "ls_min": 180,
+      "train_sols": 122,
+      "test_sols": 27,
+      "test_bins": 341,
+      "harmonic_Pa_rmse": 10.70790535312806,
+      "temperature_only_Pa_rmse": 11.18124510738874,
+      "same_sol_mean_only_Pa_rmse": 11.151016468133635,
+      "one_cycle_Pa_rmse": 12.15611144497224,
+      "fit_pressure_Pa_per_K": -0.11161192735144611,
+      "pressure_range_p10_p50_p90_Pa": [
+        22.799999999999933,
+        34.999999999999886,
+        48.199999999999974
+      ]
+    },
+    {
+      "site": "VL2",
+      "ls_min": 270,
+      "train_sols": 145,
+      "test_sols": 40,
+      "test_bins": 509,
+      "harmonic_Pa_rmse": 12.781748508149818,
+      "temperature_only_Pa_rmse": 13.197916692272333,
+      "same_sol_mean_only_Pa_rmse": 12.980256851922519,
+      "one_cycle_Pa_rmse": 14.271668741418255,
+      "fit_pressure_Pa_per_K": -0.11069277738593104,
+      "pressure_range_p10_p50_p90_Pa": [
+        17.99999999999999,
+        34.99999999999994,
+        62.000000000000014
+      ]
+    }
+  ],
+  "wind_anomaly_tests": [
+    {
+      "site": "VL2",
+      "ls_min": 90,
+      "train_bins": 2303,
+      "test_bins": 927,
+      "pt_anomaly_vector_rmse": 2.0557460332860424,
+      "solar_harmonic_vector_rmse": 1.4366741834091568,
+      "zero_anomaly_vector_rmse": 2.3263154625359657
+    },
+    {
+      "site": "VL2",
+      "ls_min": 180,
+      "train_bins": 2860,
+      "test_bins": 341,
+      "pt_anomaly_vector_rmse": 4.6469383551390955,
+      "solar_harmonic_vector_rmse": 3.8681323377536008,
+      "zero_anomaly_vector_rmse": 4.947931352482521
+    },
+    {
+      "site": "VL2",
+      "ls_min": 270,
+      "train_bins": 3469,
+      "test_bins": 509,
+      "pt_anomaly_vector_rmse": 4.926161202911081,
+      "solar_harmonic_vector_rmse": 4.20719091897937,
+      "zero_anomaly_vector_rmse": 5.423176367694934
+    }
+  ]
+}
