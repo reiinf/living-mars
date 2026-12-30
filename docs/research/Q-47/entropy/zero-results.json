@@ -1,0 +1,608 @@
+[
+  {
+    "case": "dry",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "absent",
+      "ice": "absent",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 1.09446349281761e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.00039809321029209794,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.006818116069100472,
+      "min_dt": 100.0,
+      "total_relative": 7.731346961329965e-17,
+      "water_relative": 0.0,
+      "energy_relative": -6.740040391245508e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "absent",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.72125818786475,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "all_vapour",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "absent",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 1.199567121538687e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0004363432592680712,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.008542437473221613,
+      "min_dt": 100.0,
+      "total_relative": -3.136365729219773e-17,
+      "water_relative": 3.794298208958935e-17,
+      "energy_relative": 3.3661779900610085e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.7113472198734,
+      0.005053744266877,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "mixed_vapour_zero",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "mixed_zero",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 3.148391627097086e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0017895356420665936,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.09102222222222223,
+      "min_dt": 100.0,
+      "total_relative": -3.5472433356677785e-17,
+      "water_relative": 7.589095044399105e-17,
+      "energy_relative": 5.807043708326509e-20,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "mixed_zero",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.72125849782128,
+      2.135582657869188e-24,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "mixed_ice_zero",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 1.5787403367929563e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0006627680901447111,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.052877641684127334,
+      "min_dt": 100.0,
+      "total_relative": -2.5063533993328318e-17,
+      "water_relative": -6.508571459562518e-17,
+      "energy_relative": 8.823654256253547e-18,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "mixed_zero",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.7131790175972,
+      0.0020214950041913034,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "all_ice_then_phase",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "absent",
+      "ice": "interior",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 1.1966264392513098e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.08057944449418587,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0004352711819642347,
+      "sum_phase_delta": 0.08057944449418587,
+      "max_gross_donor": 0.008534329935365872,
+      "min_dt": 100.0,
+      "total_relative": 5.0195547587731306e-17,
+      "water_relative": 4.5474735088646414e-17,
+      "energy_relative": 1.766246280523849e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.7112907732146,
+      0.005053662024817015,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "near_zero_vapour",
+    "n": 80,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 36,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 2.9099318571759833e-05,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.001601857176904917,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.05287758380341355,
+      "min_dt": 100.0,
+      "total_relative": -2.7117922025568345e-17,
+      "water_relative": -1.6200374375330284e-17,
+      "energy_relative": -3.721575298959595e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "interior",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.7144002666253,
+      3.2750087580900627e-18,
+      3.469446951953614e-18,
+      0.0
+    ]
+  },
+  {
+    "case": "dry",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "absent",
+      "ice": "absent",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 6.311445340518731e-07,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.00010036225725296478,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.009865723490362174,
+      "min_dt": 22.698942611775692,
+      "total_relative": -2.6090728009448333e-17,
+      "water_relative": 0.0,
+      "energy_relative": -4.119559170166435e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "absent",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.69462057461521,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "all_vapour",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "absent",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 6.942437271025903e-07,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.00011001130977320286,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.010387027369620447,
+      "min_dt": 22.778217496072102,
+      "total_relative": -2.08862783277736e-17,
+      "water_relative": 2.1174173525650986e-17,
+      "energy_relative": 1.1027134795027441e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.68460785953897,
+      0.005013311029778061,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "mixed_vapour_zero",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "mixed_zero",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 2.8671739371118952e-06,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0007942098632429392,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.12599536100716185,
+      "min_dt": 22.648182843870927,
+      "total_relative": -4.9647710779133963e-17,
+      "water_relative": -5.3053857603420813e-17,
+      "energy_relative": -4.006910945925267e-18,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "mixed_zero",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.69462057462033,
+      6.554429529087287e-91,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "mixed_ice_zero",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 1.0564422726969605e-06,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.00021484793630168207,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.0753088563976504,
+      "min_dt": 22.69991040193281,
+      "total_relative": 3.711594378246981e-17,
+      "water_relative": 4.078515303262975e-17,
+      "energy_relative": -5.851475689970976e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "mixed_zero",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.68501314563798,
+      0.0020053221052097224,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "all_ice_then_phase",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "absent",
+      "ice": "interior",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 6.63207025094677e-07,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.08057944449418589,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.00010974025648392339,
+      "sum_phase_delta": 0.08057944449418589,
+      "max_gross_donor": 0.010380135797541658,
+      "min_dt": 21.813626971801114,
+      "total_relative": 4.8552037161939284e-17,
+      "water_relative": -7.958078640513122e-17,
+      "energy_relative": 4.415615701309622e-18,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.68460797344542,
+      0.00501323936278396,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "near_zero_vapour",
+    "n": 320,
+    "initial": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "mixed_zero",
+      "liquid": "absent"
+    },
+    "status": "pass",
+    "ledger": {
+      "steps": 99,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 2.5481641331987917e-06,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0006875404720680521,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.14003724113330993,
+      "min_dt": 22.648182853317394,
+      "total_relative": -2.191347234389361e-17,
+      "water_relative": -4.874323167314287e-17,
+      "energy_relative": 4.209269685596956e-17,
+      "axial_relative": 0.0,
+      "seconds": 3600.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "mixed_zero",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      166.68471459675987,
+      9.996910350206035e-21,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "case": "sol_mixed_exact_zero",
+    "active": false,
+    "n": 320,
+    "status": "pass",
+    "ledger": {
+      "steps": 2400,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 2.9305233361910574e-07,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.0,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.004207534943040622,
+      "sum_phase_delta": 0.0,
+      "max_gross_donor": 0.1515546302244047,
+      "min_dt": 10.59937298503064,
+      "total_relative": -3.526699455345378e-16,
+      "water_relative": -1.626984966504905e-16,
+      "energy_relative": -9.572176455208567e-17,
+      "axial_relative": 0.0,
+      "seconds": 88775.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "interior",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      168.41054983734418,
+      2.0991803579742514e-10,
+      1.1764171234385223e-10,
+      0.0
+    ]
+  },
+  {
+    "case": "sol_mixed_exact_zero",
+    "active": true,
+    "n": 320,
+    "status": "pass",
+    "ledger": {
+      "steps": 2399,
+      "retries": 0,
+      "reject_entropy": 0,
+      "reject_positivity": 0,
+      "temporal_guard_min_delta": 7.2708692046753e-07,
+      "phase_guard_min_delta": 0.0,
+      "initial_phase_delta": 0.020986249871989483,
+      "transport_negative_loss": 0.0,
+      "phase_negative_loss": 0.0,
+      "cumulative_transport_delta": 0.0034977487089187455,
+      "sum_phase_delta": 0.020986249871989483,
+      "max_gross_donor": 0.0735754533524874,
+      "min_dt": 32.61019652393588,
+      "total_relative": 1.436702030546525e-16,
+      "water_relative": 1.1661743176066213e-16,
+      "energy_relative": -9.293375199231618e-18,
+      "axial_relative": 0.0,
+      "seconds": 88775.0,
+      "domain": {
+        "dry_positive": true,
+        "vapour": "interior",
+        "ice": "absent",
+        "liquid": "absent"
+      },
+      "liquid_reduced": false
+    },
+    "final_minima": [
+      168.41052351543462,
+      8.792572293454852e-05,
+      0.0,
+      0.0
+    ]
+  }
+]

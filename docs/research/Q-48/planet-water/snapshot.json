@@ -1,0 +1,200 @@
+{
+  "scope": "canonical IX diagnostic, no global water ledger",
+  "utc": "2026-12-30T15:22:00.000Z",
+  "age": 147.574671875,
+  "tempC": -7.814271096553572,
+  "pressurePa": 11687.752294963318,
+  "geography": [
+    {
+      "groundTempC": 11.648043388847256,
+      "localPressurePa": 15757.058996235892,
+      "waterLiquidKgM2": 7.944572976550849
+    },
+    {
+      "groundTempC": 12.854325376034886,
+      "localPressurePa": 18250.74453784811,
+      "waterLiquidKgM2": 23.934464400701284
+    },
+    {
+      "groundTempC": -17.532850996243862,
+      "localPressurePa": 2913.3425612171573,
+      "waterLiquidKgM2": 0.09622169360039878
+    }
+  ],
+  "keys": [
+    "day",
+    "age",
+    "temp",
+    "pressure",
+    "sites",
+    "stage",
+    "oxygenMbar",
+    "oxygenPct",
+    "daily",
+    "hydrology",
+    "atmosphere",
+    "geochemistry",
+    "geology",
+    "wet",
+    "living",
+    "notes"
+  ],
+  "atmosphere": {
+    "fromDay": 0,
+    "state": {
+      "air": {
+        "co2": 107.81281566470888,
+        "n2": 6.737673771649548,
+        "ar": 2.1029536110423144,
+        "o2": 0.0006538901436070747,
+        "co": 0.22342601208883556,
+        "other": 0
+      },
+      "deep": {
+        "co2": 137.51888383483686,
+        "n2": 8.9686228587937,
+        "ar": 2.69058685763811,
+        "o2": 0,
+        "co": 0.2989540952931234,
+        "other": 0
+      },
+      "bound": {
+        "co2": 0,
+        "n2": 0,
+        "ar": 0,
+        "o2": 0.005429403616808575,
+        "co": 0,
+        "other": 0
+      },
+      "escaped": {
+        "co2": 2.2987148574384748e-11,
+        "n2": 8.459140551800528e-11,
+        "ar": 9.128759527412621e-12,
+        "o2": 0,
+        "co": 7.162752626165608e-11,
+        "other": 0
+      }
+    },
+    "diagnostics": {
+      "pressureMbar": 116.87752294963319,
+      "oxygenMbar": 0.0008682094098008149,
+      "meanMolarMass": 42.48673807664615,
+      "species": {
+        "co2": {
+          "weightMbarEq": 107.81281566470888,
+          "kgM2": 2906.0058130649295,
+          "partialMbar": 104.0824108533889,
+          "moleFraction": 0.8905254682565596
+        },
+        "n2": {
+          "weightMbarEq": 6.737673771649548,
+          "kgM2": 181.60845745686115,
+          "partialMbar": 10.218744628712077,
+          "moleFraction": 0.08743122176807006
+        },
+        "ar": {
+          "weightMbarEq": 2.1029536110423144,
+          "kgM2": 56.68338574238044,
+          "partialMbar": 2.236598559619806,
+          "moleFraction": 0.01913625907851964
+        },
+        "o2": {
+          "weightMbarEq": 0.0006538901436070747,
+          "kgM2": 0.01762507125625538,
+          "partialMbar": 0.0008682094098008149,
+          "moleFraction": 0.000007428369355286201
+        },
+        "co": {
+          "weightMbarEq": 0.22342601208883556,
+          "kgM2": 6.0222644767880205,
+          "partialMbar": 0.33890069850260907,
+          "moleFraction": 0.0028996225274953323
+        },
+        "other": {
+          "weightMbarEq": 0,
+          "kgM2": 0,
+          "partialMbar": 0,
+          "moleFraction": 0
+        }
+      },
+      "totals": {
+        "air": 116.87752294963319,
+        "deep": 149.4770476465618,
+        "bound": 0.005429403616808575,
+        "escaped": 1.8833483988145872e-10,
+        "total": 266.3600000000001
+      },
+      "oxygenBindingRemainingMbarEq": 0.014570596383191425
+    },
+    "flows": {
+      "degassed": {
+        "co2": 0.37958728517738116,
+        "n2": 0.02475569251156831,
+        "ar": 0.007426707753470494,
+        "o2": 0,
+        "co": 0.0008251897503856106,
+        "other": 0
+      },
+      "bound": {
+        "co2": 0,
+        "n2": 0,
+        "ar": 0,
+        "o2": 0.000009893636069969576,
+        "co": 0,
+        "other": 0
+      },
+      "escaped": {
+        "co2": 1.5576621843249312e-13,
+        "n2": 5.732108663582639e-13,
+        "ar": 6.185857919538485e-14,
+        "o2": 0,
+        "co": 4.853646316918573e-13,
+        "other": 0
+      }
+    },
+    "escapeMethod": {
+      "id": "resolved-neutral-v1",
+      "fromDay": 0,
+      "diagnostics": {
+        "method": "resolved-neutral-v1",
+        "coverage": "resolved-neutral-subset",
+        "stepSeconds": 86400,
+        "actualKgS": 0.05747941366292114,
+        "actualMbarEqPerDay": 1.2762002956779992e-12,
+        "oxygenPartialDeltaMbar": 4.020391598403827e-18,
+        "unresolvedDonors": [
+          "o2",
+          "other"
+        ],
+        "channelKgS": {
+          "co2Sputter": 0.0070156314289471396,
+          "coSputter": 0.02186057669540515,
+          "n2Sputter": 0.0055820814105950935,
+          "arSputter": 0.0027860790145665454,
+          "nSputter": 0.012559683173838957,
+          "nPhoto": 0.007675361939568254
+        },
+        "energy": {
+          "wind": {
+            "interceptedW": 8095576549.300479,
+            "capKgS": 678.5005365302035,
+            "requestedKgS": 0.049804051723352886,
+            "powerScale": 1,
+            "actualKgS": 0.049804051723352886,
+            "minimumWorkW": 594240.522275218
+          },
+          "euv": {
+            "interceptedW": 80955765493.00478,
+            "capKgS": 6785.005365302033,
+            "requestedKgS": 0.007675361939568254,
+            "powerScale": 1,
+            "actualKgS": 0.007675361939568254,
+            "minimumWorkW": 91579.11715607934
+          }
+        }
+      }
+    }
+  },
+  "worldSha256": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+  "clockSha256": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f"
+}

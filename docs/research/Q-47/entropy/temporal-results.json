@@ -1,0 +1,71 @@
+{
+  "operator": "actual Q45 EC planar flux (frozen closed)",
+  "attempts": [
+    {
+      "dt": 37.62122899273331,
+      "delta_entropy_J_kgK": -2.5717507143471275e-08
+    },
+    {
+      "dt": 18.810614496366654,
+      "delta_entropy_J_kgK": -1.607337139203684e-09
+    },
+    {
+      "dt": 9.405307248183327,
+      "delta_entropy_J_kgK": -1.0046238873475405e-10
+    },
+    {
+      "dt": 4.702653624091663,
+      "delta_entropy_J_kgK": -6.275455971864871e-12
+    },
+    {
+      "dt": 2.3513268120458317,
+      "delta_entropy_J_kgK": -3.835676874159082e-13
+    },
+    {
+      "dt": 1.1756634060229159,
+      "delta_entropy_J_kgK": -1.515389121376596e-14
+    },
+    {
+      "dt": 0.5878317030114579,
+      "delta_entropy_J_kgK": 1.3845134189443128e-14
+    },
+    {
+      "dt": 0.29391585150572896,
+      "delta_entropy_J_kgK": -9.425140406700152e-15
+    },
+    {
+      "dt": 0.14695792575286448,
+      "delta_entropy_J_kgK": -1.8578602708550855e-14
+    }
+  ],
+  "guard": "pass",
+  "ledger": {
+    "steps": 8,
+    "retries": 5,
+    "reject_entropy": 5,
+    "reject_positivity": 0,
+    "temporal_guard_min_delta": -1.537133557693484e-11,
+    "phase_guard_min_delta": 0.0,
+    "initial_phase_delta": 0.0,
+    "transport_negative_loss": 5.901992097659892e-11,
+    "phase_negative_loss": 0.0,
+    "cumulative_transport_delta": -5.901992097659892e-11,
+    "sum_phase_delta": 0.0,
+    "max_gross_donor": 0.0017663224855910295,
+    "min_dt": 3.5878399842007935,
+    "total_relative": -1.0378939537879299e-17,
+    "water_relative": 9.567510182799142e-17,
+    "energy_relative": 8.681914898690551e-18,
+    "axial_relative": 0.0,
+    "seconds": 37.62122899273331,
+    "domain": {
+      "dry_positive": true,
+      "vapour": "interior",
+      "ice": "absent",
+      "liquid": "absent"
+    },
+    "liquid_reduced": false
+  },
+  "verified_final_delta": -5.901992097659892e-11,
+  "forced_no_retry": "bounded temporal guard at t=0s, dt=18.8106145s: transport entropy decreased"
+}
