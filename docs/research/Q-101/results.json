@@ -1,0 +1,1800 @@
+{
+  "scope": "Q95 dry spectral source/Q62 coupled moist two-layer local columns; no horizontal PDE or IX",
+  "modelSha": "49673e247fbbb0cdac1a9d7459e8febc2450d04d910b0a4ad477fefeae83099e",
+  "sourceSha": {
+    "Q-95/model.py": "f3d79a7d5b3bcc59963a91cf57a23818c4ad4f736e8692a73f0699522dd1e28d",
+    "Q-84/experiment.py": "9c84528f5e7b1ecb5d0e43450905c52f23959e624db0a0e106582aa776d8ff93",
+    "Q-89/model.py": "d9e99d7c425c7310bd2e61d2e3db78326eb568076e1f2a191b0e1f3bae462518",
+    "Q-13/energy/opacity.json": "b0f6532a80606f118468a0fd04efe8e754f3c9015f0757e5978f059fac64b9f1",
+    "Q-62/column.py": "94f32be606dec6c0e828231f33d6d3bb4167b5f70ca0afbca68ce948a0ae0825",
+    "Q-55/column.py": "85a76885408afade7b9787376b01e70cd27918f227be1d95c8377fec7cd486a6",
+    "Q-49/sphere/thermo.py": "1339cce71fc1dc1ab5f3076e76a270aa20c02df4cbb095e809d94f8372c82a13",
+    "Q-45/warm-column/model.py": "11562d6aeadf71928704a0db9026f93a6982312739836007e322c52fa22443ac",
+    "Q-53/mesh-320.npz": "d8046a1d15a73077cbbad36a2a80cb812218a79b1e30226c0392664f1e6f406a",
+    "Q-59/terrain-320.npz": "a196a4c8d3143a1d1d0068e90a6ab931847de50c517be77e4b6b5410f9bb0e07",
+    "Q-83/model.py": "297cabb8e75574cc557a4a569a7a3a76e73bdfb4512b0c636e5f8d473856c72a",
+    "Q-66/sphere/core.py": "f2a6a7fdfe4fce09c24f5fa2874177cc4ba1411be7af888f980bf956dd010695"
+  },
+  "dryParity": {
+    "cells": 320,
+    "errors": {
+      "airK": 5.684341886080802e-14,
+      "surfaceK": 5.684341886080802e-14,
+      "deepK": 0.0,
+      "layerHeatJm2": 2.114575181622058e-11,
+      "workJm2": 3.4711135299403395e-08
+    }
+  },
+  "cases": [
+    {
+      "config": {
+        "scenario": "warm",
+        "seed": 0.0,
+        "seconds": 3600.0,
+        "dt": 300.0,
+        "mix": 0.0001,
+        "fall": 0.0001,
+        "k": 3e-07,
+        "settle": 1e-05
+      },
+      "indices": [
+        32,
+        33,
+        85,
+        106,
+        114,
+        120,
+        156,
+        163,
+        166,
+        193,
+        194,
+        217,
+        228,
+        242,
+        257,
+        273,
+        284
+      ],
+      "sampledArea": 7444723520917.961,
+      "initialBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        5.323533445798587e+21
+      ],
+      "finalBook": [
+        2.550156549594415e+16,
+        18273115524733.883,
+        5.318730777693353e+21
+      ],
+      "globalResidualRelative": [
+        1.5685311557191157e-16,
+        2.1377033351059542e-16,
+        2.0216347111510536e-16
+      ],
+      "maxLocalResidual": [
+        9.094947017729282e-13,
+        8.881784197001252e-16,
+        5.200272426009178e-07
+      ],
+      "interfaceResidualJm2": 1.8879723029385787e-07,
+      "opacityMidpointMbar": [
+        15.662412002307924,
+        103.86379415033262
+      ],
+      "flows": {
+        "ASR": 2.586618650628582e+18,
+        "OLR": 7.389286755863517e+18,
+        "incident": 3.328827067938798e+18,
+        "layerHeat": [
+          -7.227685128131702e+17,
+          -2.9957811394066683e+18
+        ],
+        "surfaceHeat": -9.867484709583616e+17,
+        "deepHeat": -9.736998205673496e+16,
+        "sensible": -4.362520282898201e+16,
+        "conductive": -9.736998205673496e+16,
+        "radWork": -9.046344824521856e+16,
+        "radPhi": 0.0,
+        "vertWork": 2.3536124122966676e+18,
+        "vertPhi": 0.0,
+        "vertH": [
+          1.8550374104920003e+19,
+          -1.8550374104919798e+19
+        ],
+        "groundWork": 5.30276292064937e+16,
+        "groundPhi": 0.0,
+        "groundH": [
+          3.877059451785148e+18,
+          0.0
+        ],
+        "groundThermal": -3.877059451785176e+18,
+        "vapour_up": 70982934215.96024,
+        "ice_fall": 0.0,
+        "liquid_fall": 0.0,
+        "swap": 2263427138831651.5,
+        "evaporated": 1194215630387.4695,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0
+      },
+      "final": {
+        "vaporKg": [
+          1123232696171.5093,
+          70982934215.96024
+        ],
+        "iceKg": [
+          0.0,
+          0.0
+        ],
+        "liquidKg": [
+          0.0,
+          0.0
+        ],
+        "initialIceKg": [
+          0.0,
+          0.0
+        ],
+        "surfaceWaterKg": 17078899894346.41,
+        "peakUpperIceKgM2": 0.0,
+        "airMinK": [
+          266.5008372522224,
+          275.25223923979047
+        ],
+        "airMaxK": [
+          269.06424154747504,
+          275.69280850163676
+        ],
+        "surfaceMinK": 246.55183692098825,
+        "surfaceMaxK": 261.82034926528644,
+        "interfaceShiftRangeM": [
+          76.97480507179353,
+          130.5110442758869
+        ]
+      },
+      "spatial": {
+        "q0": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "cb2ab82b8f2f529ed6fe39f46551e83713d69287d053933ab582e164376d1eb3"
+        },
+        "s0": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "b13b2c18cc1f4cb4ac9f6e03007910d7dcc5096483ca37e56c891d3e5a058b38"
+        },
+        "q": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "bda88139441d3adf8174e31c6669c7273210d6d8ba495624caa9c488c3cb9b4f"
+        },
+        "s": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "8cd54f9206a03cef2adbf951d8c0fd0965b004c72f7062537b57a173e80558c0"
+        },
+        "z": {
+          "shape": [
+            17
+          ],
+          "sha256": "4c77ffe600c286d2baaa16efdd1b3057b711139375ff31542d4daa612a9341be"
+        },
+        "T": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "e7b4161191aa6731f46592e86bded6e0f5e73a23f8d25fae7f6ad410e4c1c8c2"
+        },
+        "Z": {
+          "shape": [
+            17
+          ],
+          "sha256": "21a9f2cde0a16282d9ae4ee895ea3ecc247bfd84938a2d2036d5f00ba973e4dd"
+        },
+        "Z0": {
+          "shape": [
+            17
+          ],
+          "sha256": "074ad2eacdffca39e0a20a8674e31bc387ca06a6f360e25c9f64976452b3acc9"
+        },
+        "support": {
+          "shape": [
+            17
+          ],
+          "sha256": "7d9ac845624e357158073aec7af1b8e009c85e2da26a05b85398d362b327805e"
+        },
+        "bank": {
+          "shape": [
+            17
+          ],
+          "sha256": "158c0bd27fc9dfa373b7080d7e87e40928acac112d549bdb8cfff3be6173655b"
+        },
+        "ASR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fe1f07fb00d95f4846276284232294ff5ede65b01f73cb0784d89acd2869cd90"
+        },
+        "OLR": {
+          "shape": [
+            17
+          ],
+          "sha256": "c368dd9750dd02719e61657aae58359fbad8a1a059a77c5c105ee2f6da41016f"
+        },
+        "incident": {
+          "shape": [
+            17
+          ],
+          "sha256": "3af7eb287edaae3249548f8e0f46ebcff4f9864e4960af17c5f380770db4096e"
+        },
+        "layerHeat": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "84fb815e55b4dc330b8ae4e5b521593816da12fdd239b81089547b088c318559"
+        },
+        "surfaceHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "b599ce8c663be71d72cf703f63e13b7d9ad5d40e3f207d9e93069ecce1b12e3c"
+        },
+        "deepHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "e68c30a1628671c032c0122e6a2a8ed0ed2004a217857f0a85e53489df5d9a40"
+        },
+        "sensible": {
+          "shape": [
+            17
+          ],
+          "sha256": "85e5f0ec492267c0fa922b858c227e5eb90bb880cdb23c2493091dd388d7d3af"
+        },
+        "conductive": {
+          "shape": [
+            17
+          ],
+          "sha256": "e68c30a1628671c032c0122e6a2a8ed0ed2004a217857f0a85e53489df5d9a40"
+        },
+        "radWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "8c5ee1b6af269f3171ed836fe55736b211b8372ce3f8351c41f20bbc8bc65544"
+        },
+        "radPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "b529a52d88b5cb8985b3530e9d4dbd0666e10d96b9fe8a844eb81789c1bc4883"
+        },
+        "vertPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "30934b62a98923add49e4ff6ab3bc8da7fe406860d45ea15a4679e879e2b87bb"
+        },
+        "groundWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "dd8545e68bd9a212270074307f1faf5fb85cb1a355702447e420d05dbd2c48ab"
+        },
+        "groundPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "groundH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "96e80736096bb22f70b7db16b0b61a21056f5a614ec3f7a84aeda0ddb7e8c5d4"
+        },
+        "groundThermal": {
+          "shape": [
+            17
+          ],
+          "sha256": "1b200bbbc6c102744be0e36b1142cdd52611eddd8d520fe933a3eff6b7b63e71"
+        },
+        "vapour_up": {
+          "shape": [
+            17
+          ],
+          "sha256": "5ee9cf635e945c6dd664815aaf7cb76d5cf54ca9c8077d682998311864d83e05"
+        },
+        "ice_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "swap": {
+          "shape": [
+            17
+          ],
+          "sha256": "172ce5241ec816c4de26a2b0e3600662faf15d0992d39c2d237daf7b6d873e85"
+        },
+        "evaporated": {
+          "shape": [
+            17
+          ],
+          "sha256": "767d549c25fa83f39f71ee648a786716e5d42c1fccb9b60592411883ba0caa0d"
+        },
+        "deposited": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "ice_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        }
+      },
+      "archive": {
+        "name": "spatial-case0.npz",
+        "size": 10789,
+        "sha256": "1a9ee496cbc2d055951ac5f52cef2b3138ee798adf6155d6e73fc12e6f63762c"
+      }
+    },
+    {
+      "config": {
+        "scenario": "cold",
+        "seed": 0.0,
+        "seconds": 3600.0,
+        "dt": 300.0,
+        "mix": 0.0001,
+        "fall": 0.0001,
+        "k": 3e-07,
+        "settle": 1e-05
+      },
+      "indices": [
+        32,
+        33,
+        85,
+        106,
+        114,
+        120,
+        156,
+        163,
+        166,
+        193,
+        194,
+        217,
+        228,
+        242,
+        257,
+        273,
+        284
+      ],
+      "sampledArea": 7444723520917.961,
+      "initialBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        4.995175501199292e+21
+      ],
+      "finalBook": [
+        2.550156549594415e+16,
+        18273115524733.88,
+        4.99183926946745e+21
+      ],
+      "globalResidualRelative": [
+        1.5685311557191157e-16,
+        0.0,
+        6.25243297107409e-17
+      ],
+      "maxLocalResidual": [
+        1.3642420526593924e-12,
+        8.881784197001252e-16,
+        4.10713255405426e-07
+      ],
+      "interfaceResidualJm2": 1.6133708413690329e-07,
+      "opacityMidpointMbar": [
+        15.662419138687545,
+        103.86378630113492
+      ],
+      "flows": {
+        "ASR": 2.586618650628582e+18,
+        "OLR": 5.922850382469998e+18,
+        "incident": 3.328827067938798e+18,
+        "layerHeat": [
+          -2.0817898445292754e+18,
+          1.3281817550020826e+17
+        ],
+        "surfaceHeat": -1.286366084009986e+18,
+        "deepHeat": -1.0089397880236341e+17,
+        "sensible": -2.1669238513567256e+16,
+        "conductive": -1.0089397880236341e+17,
+        "radWork": -2.5868403095352528e+17,
+        "radPhi": 0.0,
+        "vertWork": -9.339491875974193e+18,
+        "vertPhi": 0.0,
+        "vertH": [
+          -7.459504429962315e+19,
+          7.459504429962307e+19
+        ],
+        "groundWork": 5.205515288691933e+16,
+        "groundPhi": 0.0,
+        "groundH": [
+          3.796457211936376e+18,
+          0.0
+        ],
+        "groundThermal": -3.7964572119363205e+18,
+        "vapour_up": 69909057663.5937,
+        "ice_fall": 0.0,
+        "liquid_fall": 0.0,
+        "swap": 2263427138831651.5,
+        "evaporated": 1169489156298.1882,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0
+      },
+      "final": {
+        "vaporKg": [
+          1099580098634.5947,
+          69909057663.5937
+        ],
+        "iceKg": [
+          0.0,
+          0.0
+        ],
+        "liquidKg": [
+          0.0,
+          0.0
+        ],
+        "initialIceKg": [
+          0.0,
+          0.0
+        ],
+        "surfaceWaterKg": 17103626368435.691,
+        "peakUpperIceKgM2": 0.0,
+        "airMinK": [
+          251.48416877159187,
+          224.4773153774831
+        ],
+        "airMaxK": [
+          262.0368228687072,
+          226.27469129840307
+        ],
+        "surfaceMinK": 245.33766678929092,
+        "surfaceMaxK": 261.39437343394496,
+        "interfaceShiftRangeM": [
+          -531.5308125123156,
+          -330.0474785918923
+        ]
+      },
+      "spatial": {
+        "q0": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "446c190a1c091c75ed469b62565aa261bbf013988a8aacddb9cc8691f61cc14e"
+        },
+        "s0": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "b13b2c18cc1f4cb4ac9f6e03007910d7dcc5096483ca37e56c891d3e5a058b38"
+        },
+        "q": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "30b3a1f8d0ffcc13c8190ff77b9da32d30f2f5c857d9f0011bd2133a048ebe58"
+        },
+        "s": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "c52a151cc2182c0cf408f9b08ab80bd8669c1015c74483288ba4e8c5e7efb528"
+        },
+        "z": {
+          "shape": [
+            17
+          ],
+          "sha256": "4c77ffe600c286d2baaa16efdd1b3057b711139375ff31542d4daa612a9341be"
+        },
+        "T": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "44a43dbf375554a0d432b0c7b1a1c056180e5f59ad7dfb53ac08949d14a3b5dd"
+        },
+        "Z": {
+          "shape": [
+            17
+          ],
+          "sha256": "5ee774a6ec674c25556cf170aa97b27c319c9e05c4688f4bdc738eda29375dd7"
+        },
+        "Z0": {
+          "shape": [
+            17
+          ],
+          "sha256": "074ad2eacdffca39e0a20a8674e31bc387ca06a6f360e25c9f64976452b3acc9"
+        },
+        "support": {
+          "shape": [
+            17
+          ],
+          "sha256": "7d9ac845624e357158073aec7af1b8e009c85e2da26a05b85398d362b327805e"
+        },
+        "bank": {
+          "shape": [
+            17
+          ],
+          "sha256": "158c0bd27fc9dfa373b7080d7e87e40928acac112d549bdb8cfff3be6173655b"
+        },
+        "ASR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fe1f07fb00d95f4846276284232294ff5ede65b01f73cb0784d89acd2869cd90"
+        },
+        "OLR": {
+          "shape": [
+            17
+          ],
+          "sha256": "4ca22e6f357fe89e9c711f133aa7f8d1f98fecea66055ebc751bc22953173a6b"
+        },
+        "incident": {
+          "shape": [
+            17
+          ],
+          "sha256": "3af7eb287edaae3249548f8e0f46ebcff4f9864e4960af17c5f380770db4096e"
+        },
+        "layerHeat": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "dd1cc786a4b197efaa4aac065bcc28a8fd877b47fb9a82c42bce2c076a345e07"
+        },
+        "surfaceHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "cb63964fc45b2eb2c0b86932842905687cfa5a90f621fe8ee72c3fa3d7c3164b"
+        },
+        "deepHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "e166ee7226c7c9c45e668cb10779564de129eb5325d2d118a5cc57392ed057c3"
+        },
+        "sensible": {
+          "shape": [
+            17
+          ],
+          "sha256": "248e7f30312b0602c7ad0a60812a102c4b4856fee8922b068f3051626d1e2256"
+        },
+        "conductive": {
+          "shape": [
+            17
+          ],
+          "sha256": "e166ee7226c7c9c45e668cb10779564de129eb5325d2d118a5cc57392ed057c3"
+        },
+        "radWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "02178862453b44094446fe805f7109667db49c216c57c6030c2e449b2769c44d"
+        },
+        "radPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "64a1fd5fa5a40227a067178bc81ee18edb29af47e155b686a638e25c087b7ebc"
+        },
+        "vertPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "1aa4bf9a864e6e6bfe81c3b79f5d518a08f253fa3680934ab9ca60b5481d6c56"
+        },
+        "groundWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "3d5c8aa6ddab503fae8b66d614dd3967e78de175b14da003a7c93964cd552ace"
+        },
+        "groundPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "groundH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "212d71714dff89ed16af1e2cff7b8ec9651a6443bfa6c9c7930c8246d5eecfab"
+        },
+        "groundThermal": {
+          "shape": [
+            17
+          ],
+          "sha256": "8797f176505fd5ea8beefd648211ed1cf1c53a9ebf0ea514939ae6d260d87290"
+        },
+        "vapour_up": {
+          "shape": [
+            17
+          ],
+          "sha256": "1b0d428a94d92ca44aee02aebbe902d8be4e0dd59dacb3d5fd4c22439a39e297"
+        },
+        "ice_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "swap": {
+          "shape": [
+            17
+          ],
+          "sha256": "172ce5241ec816c4de26a2b0e3600662faf15d0992d39c2d237daf7b6d873e85"
+        },
+        "evaporated": {
+          "shape": [
+            17
+          ],
+          "sha256": "119b406eb0460e8dc96371c6081b953bf146d13b40fc4218b5141ac8a33a0131"
+        },
+        "deposited": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "ice_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        }
+      },
+      "archive": {
+        "name": "spatial-case1.npz",
+        "size": 10820,
+        "sha256": "bd80ff190d322abd2b9af9176b6e6481d3903d60b27084923c9ffe7c1fca7f46"
+      }
+    },
+    {
+      "config": {
+        "scenario": "cold",
+        "seed": 0.5,
+        "seconds": 3600.0,
+        "dt": 300.0,
+        "mix": 0.0001,
+        "fall": 0.0001,
+        "k": 3e-07,
+        "settle": 1e-05
+      },
+      "indices": [
+        32,
+        33,
+        85,
+        106,
+        114,
+        120,
+        156,
+        163,
+        166,
+        193,
+        194,
+        217,
+        228,
+        242,
+        257,
+        273,
+        284
+      ],
+      "sampledArea": 7444723520917.961,
+      "initialBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        4.995639688303539e+21
+      ],
+      "finalBook": [
+        2.550156549594415e+16,
+        18273115524733.88,
+        4.992338199039709e+21
+      ],
+      "globalResidualRelative": [
+        1.5685311557191157e-16,
+        0.0,
+        9.244541816762412e-17
+      ],
+      "maxLocalResidual": [
+        1.8189894035458565e-12,
+        8.881784197001252e-16,
+        6.431946530938148e-07
+      ],
+      "interfaceResidualJm2": 1.9556864572223276e-07,
+      "opacityMidpointMbar": [
+        15.662641012971406,
+        103.91858052998526
+      ],
+      "flows": {
+        "ASR": 2.586618650628582e+18,
+        "OLR": 5.88810791445744e+18,
+        "incident": 3.328827067938798e+18,
+        "layerHeat": [
+          -2.0517540267410985e+18,
+          1.4437139494945568e+17
+        ],
+        "surfaceHeat": -1.2899465858613535e+18,
+        "deepHeat": -1.0416004617586205e+17,
+        "sensible": -2.0057471499470148e+16,
+        "conductive": -1.0416004617586205e+17,
+        "radWork": -2.548419827343824e+17,
+        "radPhi": 0.0,
+        "vertWork": -1.0521797902157871e+19,
+        "vertPhi": -1.294059277139063e+17,
+        "vertH": [
+          -7.3324952880816685e+19,
+          7.3324952880816595e+19
+        ],
+        "groundWork": 4.962907181120402e+16,
+        "groundPhi": 0.0,
+        "groundH": [
+          3.62077041884049e+18,
+          0.0
+        ],
+        "groundThermal": -3.6207704188403195e+18,
+        "vapour_up": -163477141220.9268,
+        "ice_fall": 1819924298283.9934,
+        "liquid_fall": 0.0,
+        "swap": 2266304463052925.0,
+        "evaporated": 1115349276672.0442,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0
+      },
+      "final": {
+        "vaporKg": [
+          5052556354296.334,
+          2910928613814.676
+        ],
+        "iceKg": [
+          0.0,
+          2288422070927.9736
+        ],
+        "liquidKg": [
+          0.0,
+          0.0
+        ],
+        "initialIceKg": [
+          0.0,
+          8642546793095.161
+        ],
+        "surfaceWaterKg": 8021208485694.895,
+        "peakUpperIceKgM2": 2.5612275070346295,
+        "airMinK": [
+          249.24491530089267,
+          222.86270573700133
+        ],
+        "airMaxK": [
+          261.35247149015487,
+          226.14898054683877
+        ],
+        "surfaceMinK": 244.7729822823703,
+        "surfaceMaxK": 261.3662582847335,
+        "interfaceShiftRangeM": [
+          -603.7264601233874,
+          -364.07978866702615
+        ]
+      },
+      "spatial": {
+        "q0": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "e95c2b9260600dadff1dda6ce8fb2a19197fb3633b6c94bc9c5b8b43c7ce964b"
+        },
+        "s0": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "3916a7ae2eebe9616e718c29df4d52987ffd740768abc31200fabfa1d4a5ba48"
+        },
+        "q": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "6fa08bc480441cf66defded7205e4c4f1b3a9778995b8b4fbbf77508363a0bd5"
+        },
+        "s": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "1170847c08da328d5294351a8f252725079673e0df9a000c8f8e64eed9c9cb5e"
+        },
+        "z": {
+          "shape": [
+            17
+          ],
+          "sha256": "4c77ffe600c286d2baaa16efdd1b3057b711139375ff31542d4daa612a9341be"
+        },
+        "T": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "2fc67efa4169f47bb9da3046adaecaa4adfe91e48fdbd7cfde3485fc693de37e"
+        },
+        "Z": {
+          "shape": [
+            17
+          ],
+          "sha256": "eb04ce480cc828504dabdbea84876f4745765de473e8e37043953a78458ccd2c"
+        },
+        "Z0": {
+          "shape": [
+            17
+          ],
+          "sha256": "c1b6e6a2cea88af73442b18872026fd67026d84f782dd5b795300f7b3d8bbbb0"
+        },
+        "support": {
+          "shape": [
+            17
+          ],
+          "sha256": "7d9ac845624e357158073aec7af1b8e009c85e2da26a05b85398d362b327805e"
+        },
+        "bank": {
+          "shape": [
+            17
+          ],
+          "sha256": "158c0bd27fc9dfa373b7080d7e87e40928acac112d549bdb8cfff3be6173655b"
+        },
+        "ASR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fe1f07fb00d95f4846276284232294ff5ede65b01f73cb0784d89acd2869cd90"
+        },
+        "OLR": {
+          "shape": [
+            17
+          ],
+          "sha256": "3615e840271c0c4d3c85d2c1d508ff1f3dbaa9433272e014d5762e5a0b53d5ac"
+        },
+        "incident": {
+          "shape": [
+            17
+          ],
+          "sha256": "3af7eb287edaae3249548f8e0f46ebcff4f9864e4960af17c5f380770db4096e"
+        },
+        "layerHeat": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "81da6c6924337d3aecbcfecfd1df48e31b9669c1e9d4f229caf794326f356c72"
+        },
+        "surfaceHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "396f8d9510f32a04cdbc94817937e6dcf07f88cc2a4c09deb41b2933a6f13a6d"
+        },
+        "deepHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "824270aa00cbbb43e5812d849862dcdf3a5d5773b2fde27a23c25f3ddba4e764"
+        },
+        "sensible": {
+          "shape": [
+            17
+          ],
+          "sha256": "dad298aa7c568a11baaaeef88d1fe20f7d86cef5ea7dd1ad4a09573516371384"
+        },
+        "conductive": {
+          "shape": [
+            17
+          ],
+          "sha256": "824270aa00cbbb43e5812d849862dcdf3a5d5773b2fde27a23c25f3ddba4e764"
+        },
+        "radWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "10c798b0cba19f5b2f73ce5171b26403b573bc1a689e43c1584b745475ecfa75"
+        },
+        "radPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "3be2df976f7e9393d559cacffaaa77c56f574e8f758b98ba36e5b7587b792417"
+        },
+        "vertPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "3025d4ec20caa8028a82f768484a14fc38cbb40656a92f4802c9c22ab566aa87"
+        },
+        "vertH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "92e5e46fb0897498eda8e4ca3aad9372c81b327a166e2d2bc3d67182e0e0f374"
+        },
+        "groundWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "a5a93c739652ed81c1dfbef3addf24f9aa58afd8e619d5b86dbbc4ea0112e030"
+        },
+        "groundPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "groundH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "af492645cda6bcc6f61ca93ec2a0343cea81218ad9b87b255bc2657aac5ec758"
+        },
+        "groundThermal": {
+          "shape": [
+            17
+          ],
+          "sha256": "3a2f60ba0d986f9ab69323331e39f8882020efa13a1bc43778b78a7cdea5f1fc"
+        },
+        "vapour_up": {
+          "shape": [
+            17
+          ],
+          "sha256": "3627079cd77783afb4dd6e5990fd85cf28a15f64aefb68f540f67c5f556e1ec3"
+        },
+        "ice_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "d4555832e3245dfb9ea1bbe23ad2abad08a4b0e5ba13bb38927be29db78a2ea1"
+        },
+        "liquid_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "swap": {
+          "shape": [
+            17
+          ],
+          "sha256": "f1f5eccb5943299b80fd4a48990f5b885154cdb478957dc6f0c163cdd92cdeed"
+        },
+        "evaporated": {
+          "shape": [
+            17
+          ],
+          "sha256": "9f6cb421abff46e6e3b282740fb241c8984b4eec225c0a58db2b04bb738cfb3c"
+        },
+        "deposited": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "ice_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        }
+      },
+      "archive": {
+        "name": "spatial-case2.npz",
+        "size": 11825,
+        "sha256": "07fe626b59f8587762943ec453a1fd5138a4e267552588eded7d13bfcc3e0d5d"
+      }
+    },
+    {
+      "config": {
+        "scenario": "cold",
+        "seed": 0.5,
+        "seconds": 3600.0,
+        "dt": 300.0,
+        "mix": 0.0001,
+        "fall": 0.0,
+        "k": 3e-07,
+        "settle": 1e-05
+      },
+      "indices": [
+        32,
+        33,
+        85,
+        106,
+        114,
+        120,
+        156,
+        163,
+        166,
+        193,
+        194,
+        217,
+        228,
+        242,
+        257,
+        273,
+        284
+      ],
+      "sampledArea": 7444723520917.961,
+      "initialBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        4.995639688303539e+21
+      ],
+      "finalBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        4.992334892467583e+21
+      ],
+      "globalResidualRelative": [
+        0.0,
+        0.0,
+        1.0330929214297684e-16
+      ],
+      "maxLocalResidual": [
+        1.3642420526593924e-12,
+        8.881784197001252e-16,
+        4.1816383600234985e-07
+      ],
+      "interfaceResidualJm2": 1.929438440129161e-07,
+      "opacityMidpointMbar": [
+        15.662641012971406,
+        103.9199478524282
+      ],
+      "flows": {
+        "ASR": 2.586618650628582e+18,
+        "OLR": 5.891414486583478e+18,
+        "incident": 3.328827067938798e+18,
+        "layerHeat": [
+          -2.0755213166037837e+18,
+          1.498504077304958e+17
+        ],
+        "surfaceHeat": -1.274690215337993e+18,
+        "deepHeat": -1.0443471174361568e+17,
+        "sensible": -2.136157036220682e+16,
+        "conductive": -1.0443471174361568e+17,
+        "radWork": -2.5792641108371174e+17,
+        "radPhi": 0.0,
+        "vertWork": -1.0158327788919544e+19,
+        "vertPhi": 0.0,
+        "vertH": [
+          -7.386540426481197e+19,
+          7.386540426481187e+19
+        ],
+        "groundWork": 5.012535603421993e+16,
+        "groundPhi": 0.0,
+        "groundH": [
+          3.656960566435462e+18,
+          0.0
+        ],
+        "groundThermal": -3.656960566435611e+18,
+        "vapour_up": -277638806855.4649,
+        "ice_fall": 0.0,
+        "liquid_fall": 0.0,
+        "swap": 2266667451910091.0,
+        "evaporated": 1126536789110.8982,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0
+      },
+      "final": {
+        "vaporKg": [
+          3670504442756.6084,
+          2944491732166.3374
+        ],
+        "iceKg": [
+          0.0,
+          3648098376554.8916
+        ],
+        "liquidKg": [
+          0.0,
+          0.0
+        ],
+        "initialIceKg": [
+          0.0,
+          8642546793095.161
+        ],
+        "surfaceWaterKg": 8010020973256.041,
+        "peakUpperIceKgM2": 2.6392392074195747,
+        "airMinK": [
+          250.04867938759782,
+          222.8655696222557
+        ],
+        "airMaxK": [
+          261.596826309042,
+          226.14898054683877
+        ],
+        "surfaceMinK": 244.7050698286084,
+        "surfaceMaxK": 261.28493077442477,
+        "interfaceShiftRangeM": [
+          -580.1723662935947,
+          -364.07978866702615
+        ]
+      },
+      "spatial": {
+        "q0": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "e95c2b9260600dadff1dda6ce8fb2a19197fb3633b6c94bc9c5b8b43c7ce964b"
+        },
+        "s0": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "3916a7ae2eebe9616e718c29df4d52987ffd740768abc31200fabfa1d4a5ba48"
+        },
+        "q": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "8c1d6f0dbe5c8328cf6b61efe0a190b94e7916adc47782717f97e54fbf37a917"
+        },
+        "s": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "39106682ed2d156a8412e7428807d0aa66ccbd2173422829e6a8fab7a6b91c51"
+        },
+        "z": {
+          "shape": [
+            17
+          ],
+          "sha256": "4c77ffe600c286d2baaa16efdd1b3057b711139375ff31542d4daa612a9341be"
+        },
+        "T": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "3ccccc0989b6b03d1efdf404bcf8e7dd81cda05e5d5ca37a36f0633817f07f08"
+        },
+        "Z": {
+          "shape": [
+            17
+          ],
+          "sha256": "00dcb114a9248a4975380980e3714344400ef12c3e082097613bc2333802992c"
+        },
+        "Z0": {
+          "shape": [
+            17
+          ],
+          "sha256": "c1b6e6a2cea88af73442b18872026fd67026d84f782dd5b795300f7b3d8bbbb0"
+        },
+        "support": {
+          "shape": [
+            17
+          ],
+          "sha256": "7d9ac845624e357158073aec7af1b8e009c85e2da26a05b85398d362b327805e"
+        },
+        "bank": {
+          "shape": [
+            17
+          ],
+          "sha256": "158c0bd27fc9dfa373b7080d7e87e40928acac112d549bdb8cfff3be6173655b"
+        },
+        "ASR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fe1f07fb00d95f4846276284232294ff5ede65b01f73cb0784d89acd2869cd90"
+        },
+        "OLR": {
+          "shape": [
+            17
+          ],
+          "sha256": "291901fd57c20728798a1d21518c81682cec8dcc0b557cd47f948c08bfba9e4c"
+        },
+        "incident": {
+          "shape": [
+            17
+          ],
+          "sha256": "3af7eb287edaae3249548f8e0f46ebcff4f9864e4960af17c5f380770db4096e"
+        },
+        "layerHeat": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "7925048f83fa18acc02348ec362e2ae3a5d2c832568d481cec9078ad512b2024"
+        },
+        "surfaceHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "cefbdf19b88e2ca8b0b64f3453f5249d1f9d136fd0721ec84ffd41223d091e23"
+        },
+        "deepHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "7f96b82b655604a0880231c33d50d8f9cf6a0c2acd03867f4d095659216059ec"
+        },
+        "sensible": {
+          "shape": [
+            17
+          ],
+          "sha256": "765ae45fe1da948477f96a614c2c3bb7bc48ca66faff77a3d2adb51b418fb291"
+        },
+        "conductive": {
+          "shape": [
+            17
+          ],
+          "sha256": "7f96b82b655604a0880231c33d50d8f9cf6a0c2acd03867f4d095659216059ec"
+        },
+        "radWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "163ed872a3764e290549edebda0d107c6223fe13fc8f583e768616fde0362308"
+        },
+        "radPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "8bb0628db7a753f14edb847e494b11870f77c37f34ac5bd82179c654e716cb44"
+        },
+        "vertPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "f6f902921b64ac3902af8d3b171cdab3c7f45ba4bb58841c1e038c487c4267dd"
+        },
+        "groundWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "fff423459050014d838ac861592e342a5b1d98e53c0069ea69a2906b7bdbbb1f"
+        },
+        "groundPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "groundH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "580866618567784892dcc38f2ff25312e190c63be65eb0fc655f9e5834accddd"
+        },
+        "groundThermal": {
+          "shape": [
+            17
+          ],
+          "sha256": "73e27e77fee65da6c5e7021a12c6786143f3a0d7d808d1b23602b65b88fe2364"
+        },
+        "vapour_up": {
+          "shape": [
+            17
+          ],
+          "sha256": "da52b8e467639bc6e404ce3bfb5ba2726d7cfa1c96f3ea33edc041d594f96fce"
+        },
+        "ice_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "swap": {
+          "shape": [
+            17
+          ],
+          "sha256": "769e271e5ce3de51e5213e309e035bc96d4d19cbf513a6af0a9a7b2d2726dc16"
+        },
+        "evaporated": {
+          "shape": [
+            17
+          ],
+          "sha256": "2cc812caf1b707732a8eebb01c04559273ac3afa35bdc8f4e02a4dd1cbe834ad"
+        },
+        "deposited": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "ice_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        }
+      },
+      "archive": {
+        "name": "spatial-case3.npz",
+        "size": 11582,
+        "sha256": "c381f3c2529bb871e0637aed026367a89d539bb87c428daa7213836749d08ca4"
+      }
+    },
+    {
+      "config": {
+        "scenario": "cold",
+        "seed": 0.5,
+        "seconds": 3600.0,
+        "dt": 150.0,
+        "mix": 0.0001,
+        "fall": 0.0001,
+        "k": 3e-07,
+        "settle": 1e-05
+      },
+      "indices": [
+        32,
+        33,
+        85,
+        106,
+        114,
+        120,
+        156,
+        163,
+        166,
+        193,
+        194,
+        217,
+        228,
+        242,
+        257,
+        273,
+        284
+      ],
+      "sampledArea": 7444723520917.961,
+      "initialBook": [
+        2.5501565495944148e+16,
+        18273115524733.88,
+        4.995639688303539e+21
+      ],
+      "finalBook": [
+        2.550156549594415e+16,
+        18273115524733.88,
+        4.992348132440426e+21
+      ],
+      "globalResidualRelative": [
+        1.5685311557191157e-16,
+        0.0,
+        3.5768792616963206e-17
+      ],
+      "maxLocalResidual": [
+        3.183231456205249e-12,
+        1.3322676295501878e-15,
+        7.025664672255516e-07
+      ],
+      "interfaceResidualJm2": 1.9382468963158317e-07,
+      "opacityMidpointMbar": [
+        15.662641012971406,
+        103.91956922269338
+      ],
+      "flows": {
+        "ASR": 2.586707360414553e+18,
+        "OLR": 5.878263223527444e+18,
+        "incident": 3.3289424536465336e+18,
+        "layerHeat": [
+          -2.0788798130127936e+18,
+          1.5718645320312794e+17
+        ],
+        "surfaceHeat": -1.2636850334147072e+18,
+        "deepHeat": -1.061774698885185e+17,
+        "sensible": -2.164338654619512e+16,
+        "conductive": -1.061774698885185e+17,
+        "radWork": -2.5839802115153827e+17,
+        "radPhi": 0.0,
+        "vertWork": -1.0500422880801241e+19,
+        "vertPhi": -1.319392299344284e+17,
+        "vertH": [
+          -7.315208328885528e+19,
+          7.315208328885586e+19
+        ],
+        "groundWork": 4.908532892604137e+16,
+        "groundPhi": 0.0,
+        "groundH": [
+          3.580468258110813e+18,
+          0.0
+        ],
+        "groundThermal": -3.5804682581109934e+18,
+        "vapour_up": -168350871185.32477,
+        "ice_fall": 1854758916005.3284,
+        "liquid_fall": 0.0,
+        "swap": 2283281489378727.0,
+        "evaporated": 1103083656584.0168,
+        "deposited": 0.0,
+        "ice_settled": 0.0,
+        "liquid_settled": 0.0
+      },
+      "final": {
+        "vaporKg": [
+          5047852766572.813,
+          2902035695752.672
+        ],
+        "iceKg": [
+          0.0,
+          2289752956625.47
+        ],
+        "liquidKg": [
+          0.0,
+          0.0
+        ],
+        "initialIceKg": [
+          0.0,
+          8642546793095.161
+        ],
+        "surfaceWaterKg": 8033474105782.923,
+        "peakUpperIceKgM2": 2.6505078870749115,
+        "airMinK": [
+          249.30924124781419,
+          222.80629407249123
+        ],
+        "airMaxK": [
+          261.3537492761032,
+          226.1241551298934
+        ],
+        "surfaceMinK": 244.85754402910422,
+        "surfaceMaxK": 261.89122924708323,
+        "interfaceShiftRangeM": [
+          -601.1982648507092,
+          -363.5748869589588
+        ]
+      },
+      "spatial": {
+        "q0": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "e95c2b9260600dadff1dda6ce8fb2a19197fb3633b6c94bc9c5b8b43c7ce964b"
+        },
+        "s0": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "3916a7ae2eebe9616e718c29df4d52987ffd740768abc31200fabfa1d4a5ba48"
+        },
+        "q": {
+          "shape": [
+            17,
+            2,
+            8
+          ],
+          "sha256": "b80b8f73678d47c333012b969cd0626f3847261851644a77c994751308a5558c"
+        },
+        "s": {
+          "shape": [
+            17,
+            4
+          ],
+          "sha256": "099ed681c81a218f8cbdaf2b37914043fdb768724b1ba48d83163fac211afe4f"
+        },
+        "z": {
+          "shape": [
+            17
+          ],
+          "sha256": "4c77ffe600c286d2baaa16efdd1b3057b711139375ff31542d4daa612a9341be"
+        },
+        "T": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "85322c3c5e0d28f2f9d85601112d4221fef134fce547041998ac9d249ca67b4f"
+        },
+        "Z": {
+          "shape": [
+            17
+          ],
+          "sha256": "513371b6271e2477043d7b5efecbd1ccd97abc331037aef27e3fae989cb66118"
+        },
+        "Z0": {
+          "shape": [
+            17
+          ],
+          "sha256": "c1b6e6a2cea88af73442b18872026fd67026d84f782dd5b795300f7b3d8bbbb0"
+        },
+        "support": {
+          "shape": [
+            17
+          ],
+          "sha256": "7d9ac845624e357158073aec7af1b8e009c85e2da26a05b85398d362b327805e"
+        },
+        "bank": {
+          "shape": [
+            17
+          ],
+          "sha256": "158c0bd27fc9dfa373b7080d7e87e40928acac112d549bdb8cfff3be6173655b"
+        },
+        "ASR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fa9b30f7a54b13a611c2b79b68c06c846fe4178805892da9b5e34bdaae45445b"
+        },
+        "OLR": {
+          "shape": [
+            17
+          ],
+          "sha256": "fffc287b92b55d88af27647de23f6c37daad1664257ad8df37a2e582f4d94488"
+        },
+        "incident": {
+          "shape": [
+            17
+          ],
+          "sha256": "729352ee52da8050522938b21e6fc06842262acfcce56ba61dae0c352a92fb44"
+        },
+        "layerHeat": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "1102f5e66aaf3f98f5d8c4f10dfb1ff5c07328bc9c25322f8c65b4d6f0a87bfe"
+        },
+        "surfaceHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "c2b4b5f79b1bfa981183c179a15dbd0bc308f0822b21ab1dc7a384d8ee612a4c"
+        },
+        "deepHeat": {
+          "shape": [
+            17
+          ],
+          "sha256": "3e08590a0c03ef0cc62e33901a2d5a53ef3b9e569cb13628a6acaa56b21dc161"
+        },
+        "sensible": {
+          "shape": [
+            17
+          ],
+          "sha256": "e966b215978a9a5352d387e10c67ee70eca22936bb845e7e26d4038310b21720"
+        },
+        "conductive": {
+          "shape": [
+            17
+          ],
+          "sha256": "3e08590a0c03ef0cc62e33901a2d5a53ef3b9e569cb13628a6acaa56b21dc161"
+        },
+        "radWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "a55d3920eda7ad1044b77749c6fa912f3d7e8035cbe7087cef256cf248ac5e55"
+        },
+        "radPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "vertWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "b64f0fcc26171569d4446689a84bef2d0961f089e0cafb56a9707f6ca4f60c5a"
+        },
+        "vertPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "5d38bf571205ff2df154dae2e60abb4898292c9cb4f48d50a3d365fd7458fa0d"
+        },
+        "vertH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "8d190a27e9c4112215533c41237425cf1248897a4188a28cd34485e1568050a1"
+        },
+        "groundWork": {
+          "shape": [
+            17
+          ],
+          "sha256": "ee529d6a055af17459245f5a2d80d88f46a9eaefecaa443a5f6d964e4abffd28"
+        },
+        "groundPhi": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "groundH": {
+          "shape": [
+            17,
+            2
+          ],
+          "sha256": "82846263ec14b33ce05876095b6cab4ffcb355f669d26f1c2e0de5195a179f63"
+        },
+        "groundThermal": {
+          "shape": [
+            17
+          ],
+          "sha256": "fe4b879886a4d4636b03e586abfa94b42c067a0abfdde4b6244c46ce3b1d03f4"
+        },
+        "vapour_up": {
+          "shape": [
+            17
+          ],
+          "sha256": "281e3d1525e1598bbf791c661b84fe55eb510429210643c41f9e5c0f3ab8a78d"
+        },
+        "ice_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "ce41be883f56cf549e90608f62c8562f38fd5d50cd4e79556039481e6f066096"
+        },
+        "liquid_fall": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "swap": {
+          "shape": [
+            17
+          ],
+          "sha256": "dfafec9a48bb14788d662ebe19c4353d4457cd28d6fd625ed6e0ead45807ad4d"
+        },
+        "evaporated": {
+          "shape": [
+            17
+          ],
+          "sha256": "5b7e455f6581ec9b81945e8e8d9ea09eabe4d8c65d00d76f1f05a6c8be369e91"
+        },
+        "deposited": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "ice_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        },
+        "liquid_settled": {
+          "shape": [
+            17
+          ],
+          "sha256": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+        }
+      },
+      "archive": {
+        "name": "spatial-case4.npz",
+        "size": 11833,
+        "sha256": "76af299fd30b390340acd09f949867c96e50a462323892cec7b8c71222f31eaa"
+      }
+    }
+  ]
+}
