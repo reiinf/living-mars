@@ -1,0 +1,182 @@
+{
+  "checks": 200,
+  "sourceControls": {
+    "same workload": true,
+    "three alternating rounds": true,
+    "idle near worker window": true,
+    "shared rendering and timer probe": true,
+    "visible-only guard": true,
+    "longtask observed": true,
+    "sha-gates": true,
+    "per-job parity": true,
+    "one worker one job": true,
+    "actual canceled acceptance count gate": true,
+    "transfer detach guard": true,
+    "main control yields each job": true
+  },
+  "maxResidual": 5.384208634495734e-10,
+  "maxScaled": 0.007800174606120539,
+  "probes": {
+    "worker": {
+      "gaps": 134,
+      "over32": 0,
+      "over50": 0,
+      "longTasks": 0,
+      "timerOver32": 0,
+      "timerOver50": 0,
+      "windows": [
+        {
+          "elapsed": 754.5,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 16.8,
+          "timerMedian": 0.2,
+          "timerP95": 0.7,
+          "timerMax": 4.9,
+          "longTasks": 0,
+          "longTaskMax": null
+        },
+        {
+          "elapsed": 850.2,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 16.7,
+          "timerMedian": 0.2,
+          "timerP95": 3.1,
+          "timerMax": 7.3,
+          "longTasks": 0,
+          "longTaskMax": null
+        },
+        {
+          "elapsed": 668.7,
+          "frameMedian": 16.7,
+          "frameP95": 16.8,
+          "frameMax": 16.8,
+          "timerMedian": 0.2,
+          "timerP95": 0.6,
+          "timerMax": 3.3,
+          "longTasks": 0,
+          "longTaskMax": null
+        }
+      ],
+      "over32fraction": 0.0,
+      "over50fraction": 0.0,
+      "maxFrame": 16.8,
+      "maxTimer": 7.3,
+      "maxLongTask": 0,
+      "jobCount": 72,
+      "medianJobMs": 23.799999999999997,
+      "medianWallJobMs": 24.55
+    },
+    "main": {
+      "gaps": 148,
+      "over32": 11,
+      "over50": 3,
+      "longTasks": 5,
+      "timerOver32": 5,
+      "timerOver50": 4,
+      "windows": [
+        {
+          "elapsed": 1130.6,
+          "frameMedian": 16.7,
+          "frameP95": 50,
+          "frameMax": 116.7,
+          "timerMedian": 16.3,
+          "timerP95": 52.9,
+          "timerMax": 110,
+          "longTasks": 4,
+          "longTaskMax": 66
+        },
+        {
+          "elapsed": 982.3,
+          "frameMedian": 16.7,
+          "frameP95": 16.8,
+          "frameMax": 33.3,
+          "timerMedian": 15.6,
+          "timerP95": 28.6,
+          "timerMax": 31.2,
+          "longTasks": 0,
+          "longTaskMax": null
+        },
+        {
+          "elapsed": 790.9,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 50,
+          "timerMedian": 8,
+          "timerP95": 21.3,
+          "timerMax": 57.4,
+          "longTasks": 1,
+          "longTaskMax": 65
+        }
+      ],
+      "over32fraction": 0.07432432432432433,
+      "over50fraction": 0.02027027027027027,
+      "maxFrame": 116.7,
+      "maxTimer": 110,
+      "maxLongTask": 66,
+      "jobCount": 72,
+      "medianJobMs": 27.799999999999997,
+      "medianWallJobMs": null
+    },
+    "idle-baseline": {
+      "gaps": 134,
+      "over32": 0,
+      "over50": 0,
+      "longTasks": 0,
+      "timerOver32": 0,
+      "timerOver50": 0,
+      "windows": [
+        {
+          "elapsed": 760.5,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 16.8,
+          "timerMedian": 0.2,
+          "timerP95": 0.9,
+          "timerMax": 9.7,
+          "longTasks": 0,
+          "longTaskMax": null
+        },
+        {
+          "elapsed": 858.5,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 16.8,
+          "timerMedian": 0.2,
+          "timerP95": 0.3,
+          "timerMax": 1.3,
+          "longTasks": 0,
+          "longTaskMax": null
+        },
+        {
+          "elapsed": 669,
+          "frameMedian": 16.7,
+          "frameP95": 16.7,
+          "frameMax": 16.7,
+          "timerMedian": 0.2,
+          "timerP95": 0.5,
+          "timerMax": 0.8,
+          "longTasks": 0,
+          "longTaskMax": null
+        }
+      ],
+      "over32fraction": 0.0,
+      "over50fraction": 0.0,
+      "maxFrame": 16.8,
+      "maxTimer": 9.7,
+      "maxLongTask": 0,
+      "jobCount": 0,
+      "medianJobMs": null,
+      "medianWallJobMs": null
+    }
+  },
+  "fieldChecksFromActualBrowser": 912000,
+  "mainMemory": {
+    "jsHeapSizeLimit": 4395630592,
+    "scope": "main process performance.memory, not worker RSS",
+    "totalJSHeapSize": 20376062,
+    "usedJSHeapSize": 15650342
+  },
+  "scope": "Observed browser report; no mobile hardware, no raw frame sample replay; code/source controls independently inspected"
+}

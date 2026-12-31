@@ -1,0 +1,751 @@
+{
+  "scope": "Q148 isolated actual published Q142 optical worker, foreground browser benchmark; not IX",
+  "url": "https://reiinf.github.io/living-mars/docs/research/Q-148/browser-benchmark.html",
+  "title": "Q148 isolated Mars optical worker lifecycle and frame test",
+  "script": "./browser-benchmark.mjs",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "cssViewport": {
+    "width": 1348,
+    "height": 936
+  },
+  "complete": true,
+  "bounds": {
+    "inputBytes": 40960,
+    "maxPending": 1,
+    "maxRows": 320,
+    "resultBytes": 48640,
+    "scratchBytes": 40152,
+    "tableBytes": 250120
+  },
+  "probes": [
+    {
+      "label": "worker",
+      "elapsed": 754.5,
+      "frames": {
+        "count": 44,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 46,
+        "median": 0.2,
+        "p95": 0.7,
+        "max": 4.9,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      },
+      "data": [
+        {
+          "wall": 35.7,
+          "worker": 34.4
+        },
+        {
+          "wall": 25.8,
+          "worker": 24.8
+        },
+        {
+          "wall": 18.7,
+          "worker": 18.1
+        },
+        {
+          "wall": 19.4,
+          "worker": 18.9
+        },
+        {
+          "wall": 24.6,
+          "worker": 23.9
+        },
+        {
+          "wall": 23,
+          "worker": 22
+        },
+        {
+          "wall": 26.8,
+          "worker": 24.7
+        },
+        {
+          "wall": 24,
+          "worker": 23.1
+        },
+        {
+          "wall": 18.3,
+          "worker": 17.5
+        },
+        {
+          "wall": 23,
+          "worker": 22.1
+        },
+        {
+          "wall": 28.2,
+          "worker": 27.5
+        },
+        {
+          "wall": 26.8,
+          "worker": 25.9
+        },
+        {
+          "wall": 28.1,
+          "worker": 26.7
+        },
+        {
+          "wall": 30,
+          "worker": 28.8
+        },
+        {
+          "wall": 23,
+          "worker": 22.1
+        },
+        {
+          "wall": 23.7,
+          "worker": 22.7
+        },
+        {
+          "wall": 28.9,
+          "worker": 27.3
+        },
+        {
+          "wall": 26.3,
+          "worker": 25.5
+        },
+        {
+          "wall": 22.7,
+          "worker": 21.8
+        },
+        {
+          "wall": 25,
+          "worker": 23.9
+        },
+        {
+          "wall": 18.9,
+          "worker": 17.9
+        },
+        {
+          "wall": 26.5,
+          "worker": 25.7
+        },
+        {
+          "wall": 27,
+          "worker": 26.3
+        },
+        {
+          "wall": 26.8,
+          "worker": 25.7
+        }
+      ]
+    },
+    {
+      "label": "main",
+      "elapsed": 1130.6,
+      "frames": {
+        "count": 48,
+        "median": 16.7,
+        "p95": 50,
+        "max": 116.7,
+        "over32": 8,
+        "over50": 3
+      },
+      "timerDelay": {
+        "count": 31,
+        "median": 16.3,
+        "p95": 52.9,
+        "max": 110,
+        "over32": 4,
+        "over50": 3
+      },
+      "longTasks": {
+        "count": 4,
+        "median": 58,
+        "p95": 64,
+        "max": 66,
+        "over32": 4,
+        "over50": 4
+      },
+      "data": [
+        64.3,
+        58.4,
+        30.4,
+        39.4,
+        33.5,
+        36.4,
+        66.2,
+        41.1,
+        40.6,
+        24.7,
+        37.1,
+        27.9,
+        37.1,
+        51.5,
+        27.7,
+        27.7,
+        31.7,
+        27.9,
+        28.2,
+        28.1,
+        26.7,
+        25.9,
+        36,
+        33.1
+      ]
+    },
+    {
+      "label": "idle-baseline",
+      "elapsed": 760.5,
+      "frames": {
+        "count": 45,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 46,
+        "median": 0.2,
+        "p95": 0.9,
+        "max": 9.7,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      }
+    },
+    {
+      "label": "main",
+      "elapsed": 982.3,
+      "frames": {
+        "count": 56,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 33.3,
+        "over32": 2,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 33,
+        "median": 15.6,
+        "p95": 28.6,
+        "max": 31.2,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      },
+      "data": [
+        32.1,
+        29.5,
+        24.8,
+        24.9,
+        30.6,
+        30.5,
+        41.7,
+        28.3,
+        25.1,
+        27,
+        43,
+        36.5,
+        32.3,
+        26.7,
+        26.8,
+        30.1,
+        27.4,
+        28,
+        29.7,
+        40.7,
+        25.1,
+        23.7,
+        33.8,
+        29.8
+      ]
+    },
+    {
+      "label": "worker",
+      "elapsed": 850.2,
+      "frames": {
+        "count": 50,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.7,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 51,
+        "median": 0.2,
+        "p95": 3.1,
+        "max": 7.3,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      },
+      "data": [
+        {
+          "wall": 34.7,
+          "worker": 32.3
+        },
+        {
+          "wall": 27.3,
+          "worker": 26.6
+        },
+        {
+          "wall": 23.6,
+          "worker": 23
+        },
+        {
+          "wall": 23.8,
+          "worker": 23.2
+        },
+        {
+          "wall": 39.4,
+          "worker": 37.9
+        },
+        {
+          "wall": 37.5,
+          "worker": 36.7
+        },
+        {
+          "wall": 43.4,
+          "worker": 41.7
+        },
+        {
+          "wall": 37.4,
+          "worker": 36.5
+        },
+        {
+          "wall": 24.5,
+          "worker": 23.7
+        },
+        {
+          "wall": 27.3,
+          "worker": 26.4
+        },
+        {
+          "wall": 27.4,
+          "worker": 26.6
+        },
+        {
+          "wall": 26.6,
+          "worker": 25.7
+        },
+        {
+          "wall": 27.4,
+          "worker": 26.7
+        },
+        {
+          "wall": 29.3,
+          "worker": 28.6
+        },
+        {
+          "wall": 26.7,
+          "worker": 26.1
+        },
+        {
+          "wall": 24.1,
+          "worker": 23.6
+        },
+        {
+          "wall": 27.6,
+          "worker": 27.1
+        },
+        {
+          "wall": 30.3,
+          "worker": 29.6
+        },
+        {
+          "wall": 27,
+          "worker": 26.1
+        },
+        {
+          "wall": 27.3,
+          "worker": 26.4
+        },
+        {
+          "wall": 24.2,
+          "worker": 23.1
+        },
+        {
+          "wall": 23.2,
+          "worker": 22.3
+        },
+        {
+          "wall": 28.7,
+          "worker": 27.5
+        },
+        {
+          "wall": 25.6,
+          "worker": 24.8
+        }
+      ]
+    },
+    {
+      "label": "idle-baseline",
+      "elapsed": 858.5,
+      "frames": {
+        "count": 50,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 53,
+        "median": 0.2,
+        "p95": 0.3,
+        "max": 1.3,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      }
+    },
+    {
+      "label": "worker",
+      "elapsed": 668.7,
+      "frames": {
+        "count": 40,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 41,
+        "median": 0.2,
+        "p95": 0.6,
+        "max": 3.3,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      },
+      "data": [
+        {
+          "wall": 21,
+          "worker": 20.3
+        },
+        {
+          "wall": 20.4,
+          "worker": 19.6
+        },
+        {
+          "wall": 22.3,
+          "worker": 21.6
+        },
+        {
+          "wall": 17.3,
+          "worker": 16.8
+        },
+        {
+          "wall": 21.7,
+          "worker": 21.1
+        },
+        {
+          "wall": 21.8,
+          "worker": 21.3
+        },
+        {
+          "wall": 22.3,
+          "worker": 21.7
+        },
+        {
+          "wall": 24.3,
+          "worker": 23.6
+        },
+        {
+          "wall": 27.2,
+          "worker": 26.6
+        },
+        {
+          "wall": 20.5,
+          "worker": 20
+        },
+        {
+          "wall": 19.5,
+          "worker": 19.2
+        },
+        {
+          "wall": 19.4,
+          "worker": 18.7
+        },
+        {
+          "wall": 20.6,
+          "worker": 20.2
+        },
+        {
+          "wall": 20.8,
+          "worker": 20.4
+        },
+        {
+          "wall": 18.1,
+          "worker": 17.7
+        },
+        {
+          "wall": 18.4,
+          "worker": 17.8
+        },
+        {
+          "wall": 20.4,
+          "worker": 20
+        },
+        {
+          "wall": 20,
+          "worker": 19.5
+        },
+        {
+          "wall": 23,
+          "worker": 22.5
+        },
+        {
+          "wall": 25.8,
+          "worker": 25.3
+        },
+        {
+          "wall": 18.7,
+          "worker": 18.1
+        },
+        {
+          "wall": 18.6,
+          "worker": 18.1
+        },
+        {
+          "wall": 29.7,
+          "worker": 29.2
+        },
+        {
+          "wall": 26,
+          "worker": 25.3
+        }
+      ]
+    },
+    {
+      "label": "main",
+      "elapsed": 790.9,
+      "frames": {
+        "count": 44,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 50,
+        "over32": 1,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 31,
+        "median": 8,
+        "p95": 21.3,
+        "max": 57.4,
+        "over32": 1,
+        "over50": 1
+      },
+      "longTasks": {
+        "count": 1,
+        "median": 65,
+        "p95": 65,
+        "max": 65,
+        "over32": 1,
+        "over50": 1
+      },
+      "data": [
+        22.1,
+        20.9,
+        18.9,
+        17.6,
+        23.9,
+        22.9,
+        29.9,
+        20.4,
+        18.5,
+        17.9,
+        23.5,
+        23.6,
+        24.6,
+        22.2,
+        18.9,
+        17.4,
+        20.7,
+        64.8,
+        22.3,
+        21.7,
+        19.9,
+        18.6,
+        21.3,
+        22.6
+      ]
+    },
+    {
+      "label": "idle-baseline",
+      "elapsed": 669,
+      "frames": {
+        "count": 39,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.7,
+        "over32": 0,
+        "over50": 0
+      },
+      "timerDelay": {
+        "count": 41,
+        "median": 0.2,
+        "p95": 0.5,
+        "max": 0.8,
+        "over32": 0,
+        "over50": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over32": 0,
+        "over50": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "name": "seeded_cloud10800-stage0",
+      "workerMs": 54.3,
+      "parity": {
+        "count": 6080,
+        "exact": 4976,
+        "maxAbs": 2.7921487344428897e-10,
+        "maxScaled": 0.007800174606120539,
+        "worst": 3681
+      }
+    },
+    {
+      "name": "seeded_cloud10800-stage4",
+      "workerMs": 36.5,
+      "parity": {
+        "count": 6080,
+        "exact": 4917,
+        "maxAbs": 1.7644197214394808e-10,
+        "maxScaled": 0.006148987235124312,
+        "worst": 4887
+      }
+    },
+    {
+      "name": "seeded_clear10800-stage0",
+      "workerMs": 27,
+      "parity": {
+        "count": 6080,
+        "exact": 5037,
+        "maxAbs": 5.0931703299283975e-11,
+        "maxScaled": 0.0007552456113388354,
+        "worst": 5397
+      }
+    },
+    {
+      "name": "seeded_clear10800-stage4",
+      "workerMs": 22.7,
+      "parity": {
+        "count": 6080,
+        "exact": 4994,
+        "maxAbs": 5.820766091346741e-11,
+        "maxScaled": 0.000903597921692755,
+        "worst": 4656
+      }
+    },
+    {
+      "name": "seeded_cloud_sol-stage0",
+      "workerMs": 27.8,
+      "parity": {
+        "count": 6080,
+        "exact": 4987,
+        "maxAbs": 5.384208634495734e-10,
+        "maxScaled": 0.0052117202575665,
+        "worst": 5191
+      }
+    },
+    {
+      "name": "seeded_cloud_sol-stage8",
+      "workerMs": 25.4,
+      "parity": {
+        "count": 6080,
+        "exact": 4925,
+        "maxAbs": 4.0745362639427185e-10,
+        "maxScaled": 0.006881490063153163,
+        "worst": 4598
+      }
+    }
+  ],
+  "mainMemory": {
+    "jsHeapSizeLimit": 4395630592,
+    "scope": "main process performance.memory, not worker RSS",
+    "totalJSHeapSize": 20376062,
+    "usedJSHeapSize": 15650342
+  },
+  "stats": {
+    "aborted": 1,
+    "accepted": 81,
+    "fatal": 0,
+    "generation": 3,
+    "maxPending": 1,
+    "pending": 0,
+    "posted": 85,
+    "refused": 1,
+    "returnedBytes": 3939840,
+    "stale": 0,
+    "starts": 2,
+    "state": "ready",
+    "transferredBytes": 3899920
+  },
+  "tests": [
+    {
+      "error": "worker busy or not ready",
+      "inputStillOwned": true,
+      "name": "one-inflight"
+    },
+    {
+      "error": "finite optical input",
+      "name": "actual worker invalid then retry"
+    },
+    {
+      "error": "superseded",
+      "name": "actual browser terminate + restart"
+    }
+  ],
+  "evidence": "Actual public foreground Q148 page rendered complete JSON; timings transcribed to 0.1ms from browser DOM report; individual raw frame gap sequences not exposed; all source fixture packs and arrays SHA-checked by executed harness."
+}
