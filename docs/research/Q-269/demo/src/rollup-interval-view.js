@@ -5,7 +5,7 @@ const gasNames={co2:'CO₂',n2:'N₂',ar:'Ar',o2:'O₂',co:'CO',other:'проч�
 const labels={melt:'таяние',freeze:'замерзание',sublimation:'сублимация',deposition:'осаждение инея',evaporation:'испарение',condensation:'конденсация'};
 const nf=new Intl.NumberFormat('ru-RU',{maximumSignificantDigits:3,useGrouping:false});
 const hour=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,useGrouping:false});
-const dt=new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const dt=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const number=(n,sign=false)=>Number.isFinite(n)?(n<0?'−':n>0&&sign?'+':'')+(Math.abs(n)>0&&Math.abs(n)<.00001?Math.abs(n).toExponential(2).replace('.',',').replace('e-','·10^−'):nf.format(Math.abs(n))):'—';
 const named=(map,key,n,sign=false)=>map[key]+' '+number(n,sign);
 const day=(m,e)=>'день '+String(1+Math.floor((m-e)/DAY)).padStart(2,'0');

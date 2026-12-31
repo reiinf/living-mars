@@ -34,5 +34,5 @@ async function future(){if(loading||failed||nextGroup>=T.groups.length)return;lo
 self.onmessage=e=>{const x=e.data;try{
  if(x.type==='init'){init(x.now).catch(e=>self.postMessage({type:'init-error',error:String(e.message||e)}));return}
  if(x.type==='preload'){future();return}
- if(x.type==='row'){need(meta&&Number.isSafeInteger(x.utc)&&Number.isSafeInteger(x.id),'row protocol');const u=Math.max(meta.coverage.startUtcMs,Math.min(meta.coverage.endUtcMs,x.utc));need(u<=frames.at(-1)[1],'row beyond verified prefix');rowRequests++;self.postMessage({type:'row',id:x.id,row:row(locate(u,!!x.live)),stats:stats()});return}
+ if(x.type==='row'){need(meta&&Number.isSafeInteger(x.utc)&&Number.isSafeInteger(x.id)&&Number.isSafeInteger(x.cutoff)&&x.utc<=x.cutoff,'row protocol / present cutoff');const u=Math.max(meta.coverage.startUtcMs,Math.min(meta.coverage.endUtcMs,x.utc));need(u<=frames.at(-1)[1],'row beyond verified prefix');rowRequests++;self.postMessage({type:'row',id:x.id,row:row(locate(u,true)),stats:stats()});return}
  }catch(e){self.postMessage({type:'row-error',id:x?.id,error:String(e.message||e)})}};

@@ -7,9 +7,9 @@ export function createTimeline(epoch,coverageEnd){
  if(!Number.isFinite(epoch))throw Error('Некорректная эпоха');
  let mode='live',selected=epoch,playing=false,speed=1,lastPerf=0,velocity=0;
  const actual=now=>Math.max(epoch,Math.min(coverageEnd,Number.isFinite(now)?now:epoch));
- const bound=()=>coverageEnd;
+ const bound=now=>actual(now);
  function advance(now,perf){
-  const limit=bound();
+  const limit=bound(now);
   if(mode==='live'){selected=actual(now);return;}
   if(playing){
    const dt=Math.max(0,perf-lastPerf);selected+=dt*velocity*speed;lastPerf=perf;
@@ -19,21 +19,21 @@ export function createTimeline(epoch,coverageEnd){
  }
  function view(now,perf=0){
   advance(now,perf);
-  const end=bound(),age=selected-epoch,total=end-epoch;
+  const end=bound(now),age=selected-epoch,total=end-epoch;
   return {mode,playing,speed,ms:selected,age,total,day:Math.floor(age/DAY),
    lastDay:Math.floor(total/DAY),progress:total?age/total:0};
  }
- function seek(ms,now){playing=false;mode='archive';selected=clamp(Number.isFinite(ms)?ms:epoch,epoch,bound());}
+ function seek(ms,now){playing=false;mode='archive';selected=clamp(Number.isFinite(ms)?ms:epoch,epoch,bound(now));}
  // The range's interior is displayed in whole seconds, but its right endpoint
  // means the current instant, not the preceding truncated whole second.
  // Use its displayed maximum even if time ticked since the range was painted.
  function seekSeconds(seconds,displayedMax,now){
   const atEnd=Number.isFinite(seconds)&&Number.isFinite(displayedMax)&&displayedMax>0&&seconds>=displayedMax;
-  seek(atEnd?bound():epoch+seconds*1000,now);
+  seek(atEnd?bound(now):epoch+seconds*1000,now);
  }
  function live(now){playing=false;mode='live';selected=actual(now);}
  function play(now,perf){
-  advance(now,perf);const end=bound();if(end<=epoch)return;
+  advance(now,perf);const end=bound(now);if(end<=epoch)return;
   if(mode==='live'||selected>=end-1)selected=epoch;
   mode='archive';playing=true;lastPerf=perf;velocity=(end-epoch)/ARCHIVE_PLAY_MS;
  }

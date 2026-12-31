@@ -100,7 +100,7 @@ function installFullscreen(){
 }
 // Internal timeline, journal and A/B cursors are model instants, not UTC.
 let observationClock;
-const modelNow=()=>observationClock.modelAtUtc(Date.now());
+const modelNow=()=>source.cursor(Date.now(),true).modelMs;
 let intervalUI,cycleUI,world,waterBasis,waterReplay,globe,timeline,activeSite=-1,journalUI,selectedJournalKey=null,causeRegion=1,lastRefresh=0;
 let layer='world',environmentField='temperature',inspectRegion=0,poleFocus=null,lastView=null,lastLegend='',comparison=null,hoverRegion=null;
 let impactSelection=null,impactLight='relief',impactReady=false;
@@ -585,8 +585,8 @@ function requestTransect(){
  observer.observe($('subsurface'));
 }
 
-const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
-function timestamp(modelMs){return stampFormat.format(observationClock.firstUtc(modelMs))+' UTC';}
+const stampFormat=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function timestamp(modelMs){return stampFormat.format(observationClock.firstUtc(modelMs));}
 function clock(age){const sec=Math.min(86399,Math.max(0,Math.floor((age-Math.floor(age))*86400)));
  return two(Math.floor(sec/3600))+':'+two(Math.floor(sec/60)%60)+':'+two(sec%60);}
 function timelineView(v){
@@ -596,7 +596,7 @@ function timelineView(v){
  for(const prefix of ['archive','dock']){
   const control=key=>$(prefix+'-'+key),range=control('range'),input=control('day');
   range.max=String(maxSec);range.value=String(Math.min(maxSec,Math.floor(v.age/1000)));range.setAttribute('aria-valuetext','День '+two(v.day+1)+' · '+timestamp(v.ms));range.disabled=maxSec===0;
-  control('time').textContent=text;control('time').dateTime=new Date(observationClock.firstUtc(v.ms)).toISOString();control('time').dataset.modelMs=String(v.ms);control('time').title='День модели · реальная дата UTC по общим часам ×'+observationClock.rateAtModel(v.ms);
+  control('time').textContent=text;control('time').dateTime=new Date(observationClock.firstUtc(v.ms)).toISOString();control('time').dataset.modelMs=String(v.ms);control('time').title='День модели · местная дата по общим часам ×'+observationClock.rateAtModel(v.ms);
   control('age').textContent=v.total>=DAY?'ДЕНЬ '+two(v.lastDay+1):'СЕЙЧАС';
   input.max=String(v.lastDay+1);if(document.activeElement!==input)input.value=String(v.day+1);
   control('prev').disabled=v.age<=0;control('next').disabled=v.age>=v.total-1;
@@ -659,23 +659,26 @@ function seekSnapshot(ms){
 }
 function openJournalSnapshot(ms,key){
  if(!Number.isFinite(ms))return;
- selectedJournalKey=key;seekSnapshot(ms);
+ ms=Math.min(ms,modelNow());selectedJournalKey=key;seekSnapshot(ms);
  $('journal-announcement').textContent='Открыт архивный снимок: '+timestamp(ms)+'. Запрошен кадр; точное время доступной записи показано вверху.';
 }
 // The visible view and its two historical instruments must be ready before
 // paint. A previous asynchronous archive request must never overwrite a later
 // click. Keep the current rendered snapshot pinned while reading another shard.
-let source,journalHead,lastRequested=null,serial=0,pending=false,swapPreparing=false;
+let source,journalHead,journalAt=null,lastRequested=null,serial=0,pending=false,swapPreparing=false;
 async function showState(v=timeline.view(modelNow(),performance.now())){
  const target=v.mode==='live'?Date.now():observationClock.firstUtc(v.ms), ticket=++serial;
- document.documentElement.dataset.requestedMode=v.mode;document.documentElement.dataset.requestedModel=String(v.ms);pending=true; const snap=await source.select(target,v.mode==='live');
- if(ticket!==serial)return null;pending=false;
- if(!snap.frame||!['ready','before-coverage','after-coverage'].includes(snap.status)){showStatus(snap,target);return null;}
+ document.documentElement.dataset.requestedMode=v.mode;document.documentElement.dataset.requestedModel=String(v.ms);pending=true;
+ const q=source.cursor(Date.now(),true),headPromise=journalAt===q.modelMs?Promise.resolve(null):source.exact(q.modelMs,q.utcMs);
+ const [snap,head]=await Promise.all([source.select(target,v.mode==='live'),headPromise.catch(()=>null)]);
+
+ if(ticket!==serial)return null;pending=false;if(head&&q.utcMs<=Date.now()){journalHead=head.s;journalAt=q.modelMs;document.documentElement.dataset.journalHead='ready';}
+ if(!snap.frame||snap.frame.utcMs>Date.now()||!['ready','before-coverage','after-coverage'].includes(snap.status)){showStatus(snap,target);return null;}
  return paintVerified(v,snap,target);
 }
 function paintVerified(v,snap,target){
  const f=snap.frame,age=f.modelMs-world.epoch,exact={...v,ms:f.modelMs,age,day:Math.floor(age/DAY),progress:v.total?age/v.total:0,utcMs:f.utcMs};
- const out=renderState(exact);showStatus(snap,target);if(snap.status==='after-coverage'){$('mode-label').textContent='ПОСЛЕДНИЙ КАДР';$('epoch-label').textContent='ПОКРЫТИЕ ЗАКОНЧИЛОСЬ';}document.documentElement.dataset.staticFrame=String(f.modelMs);document.documentElement.dataset.staticUtc=String(f.utcMs);
+ const out=renderState({...exact,total:Math.max(0,modelNow()-world.epoch),lastDay:Math.floor((modelNow()-world.epoch)/DAY)});showStatus(snap,target);if(snap.status==='after-coverage'){$('mode-label').textContent='ПОСЛЕДНИЙ КАДР';$('epoch-label').textContent='ПОСЛЕДНЯЯ ДОСТУПНАЯ ЗАПИСЬ';}document.documentElement.dataset.staticFrame=String(f.modelMs);document.documentElement.dataset.staticUtc=String(f.utcMs);
  document.documentElement.dataset.staticMode=v.mode;document.documentElement.dataset.staticPlaying=String(v.playing);
  editionEvent('view',{mode:v.mode,modelMs:f.modelMs,utcMs:f.utcMs,playing:v.playing});
  return out;
@@ -730,7 +733,6 @@ async function main(){
  // The world facade is stable: comparison, surface observer, interval renderer and journal close over it once.
  source=Object.freeze({get manifest(){return reader.manifest;},world:Object.freeze({epoch:reader.world.epoch,sample:ms=>reader.world.sample(ms)}),
   report:ms=>reader.report(ms),surface:(...args)=>reader.surface(...args),select:(utc,live)=>reader.select(utc,live),cursor:(utc,live)=>reader.cursor(utc,live),exact:(...args)=>reader.exact(...args)});
- const jc=source.manifest.coverage;try{journalHead=(await source.exact(jc.endModelMs,jc.endUtcMs)).s;document.documentElement.dataset.journalHead='ready';}catch{document.documentElement.dataset.journalHead='unavailable';const note=document.createElement('p');note.textContent='Полный журнал недоступен: не удалось проверить историю; показаны только записи выбранного кадра до текущего времени.';$('journal').prepend(note);}
  world=source.world;observationClock=createObservationClock(world.epoch,source.manifest.clockPolicy);waterBasis=waterBases(spec);waterReplay=null;
  timeline=createTimeline(world.epoch,source.manifest.coverage.endModelMs);
  $('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
@@ -741,10 +743,10 @@ async function main(){
  const requested=editionSelection();
  if(requested.mode==='archive')timeline.seek(requested.modelMs,modelNow());
  let s=await showState(timeline.view(modelNow(),performance.now()));if(!s)throw Error('Нет проверенной записи');
- comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:()=>source.manifest.coverage.endModelMs,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
+ comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   const q=source.cursor(Date.now(),true),shown=Number(document.documentElement.dataset.staticUtc),expired=document.documentElement.dataset.q264Expired==='true';
-  if(!pending&&(v.playing||wasPlaying||v.mode==="live"&&(q.utcMs!==shown||q.expired!==expired))){document.documentElement.dataset.q264Expired=String(q.expired);showState(v);}wasPlaying=v.playing;
+  if(!pending&&(v.playing||wasPlaying||v.total!==lastView?.v.total||v.mode==="live"&&(q.utcMs!==shown||q.expired!==expired))){document.documentElement.dataset.q264Expired=String(q.expired);showState(v);}wasPlaying=v.playing;
  },100);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(modelNow(),performance.now());else showState();});
  try{

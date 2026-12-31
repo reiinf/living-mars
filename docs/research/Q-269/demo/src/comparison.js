@@ -51,7 +51,7 @@ export function compareObservations(a,msA,b,msB,region=1,waterReplay=null){
 }
 
 const nf=new Intl.NumberFormat('ru-RU',{maximumSignificantDigits:6,useGrouping:false});
-const date=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'});
+const date=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const superDigit=d=>({'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'})[d];
 export function compareNumber(n,signed=false){
  if(!Number.isFinite(n))return '—';if(n===0)return '0';
@@ -59,7 +59,7 @@ export function compareNumber(n,signed=false){
  if(abs<.00001){const [m,e]=abs.toExponential(3).split('e');return sign+m.replace('.',',')+'×10'+[...String(Number(e))].map(superDigit).join('');}
  return sign+nf.format(abs);
 }
-function instantText(ms,epoch,toUtc){return 'День '+String(Math.floor((ms-epoch)/DAY)+1).padStart(2,'0')+' · '+date.format(toUtc(ms))+' UTC';}
+function instantText(ms,epoch,toUtc){return 'День '+String(Math.floor((ms-epoch)/DAY)+1).padStart(2,'0')+' · '+date.format(toUtc(ms));}
 function elapsedText(ms){
  const p=Math.abs(Math.trunc(ms));if(p===0)return 'Один момент · Δ = 0';
  const seconds=Math.floor(p/1000),d=Math.floor(seconds/86400),h=Math.floor(seconds/3600)%24,m=Math.floor(seconds/60)%60,s=seconds%60;
@@ -114,9 +114,9 @@ export function installComparison({world,waterReplay=null,getSelected,seek,now=(
  }
  function initialize(){if(!frames){frames={a:frame(epoch),b:frame(chosen())};render();}}
  function sync(ms=getSelected()){
-  if(!panel.open)return;
   // Defensive clamp if the device's wall clock moved backwards since capture.
-  if(frames){let changed=false;for(const key of ['a','b']){const limit=bounded(frames[key].ms);if(limit!==frames[key].ms){frames[key]=frame(limit);changed=true;}}if(changed)render();}
+  if(frames){let changed=false;for(const key of ['a','b']){const limit=bounded(frames[key].ms);if(limit!==frames[key].ms){frames[key]=frame(chosen());changed=true;}}if(changed)render();}
+  if(!panel.open)return;
   const selected=bounded(ms),el=$('compare-selected');if(el.dataset.ms!==String(selected))setTime('compare-selected',selected,epoch,toUtc);
  }
  function open(){panel.open=true;initialize();sync();}
