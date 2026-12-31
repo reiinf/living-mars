@@ -1,0 +1,678 @@
+{
+  "archiveCases": 9,
+  "arrays": 405,
+  "assertedScalars": 12396,
+  "maxima": {
+    "source_ids": 0.0,
+    "source_area": 0.0,
+    "source_z": 0.0,
+    "source_xyz": 0.0,
+    "source_bank": 0.0,
+    "source_support": 0.0,
+    "caloric_H": 8.046627044677734e-07,
+    "supersaturation": 2.220446049250313e-16,
+    "part_pressure": 3.7719217108589797e-16,
+    "pressure_arc_torque": 2.0297208133852609e-16,
+    "terrain_torque": 4.538612167805471e-16,
+    "interface_torque": 1.8366278370637035e-16,
+    "wall_torque": 2.0343796804612984e-16,
+    "paired_internal_torque": 0.0,
+    "mass_flux": 1.6169724366517408e-16,
+    "energy_flux": 6.494559553256347e-16,
+    "constituent_flux": 1.6169724366517408e-16,
+    "advective_J": 1.2141549698439697e-16,
+    "raw_budget": 0.0,
+    "raw_representation": 4.547473508864641e-13,
+    "phase_delta": 0.0,
+    "phase_D": 0.0,
+    "phase_W": 3.452099717193846e-16,
+    "interface_work": 2.3312168195843697e-08,
+    "interface_phi": 1.1641532182693481e-10,
+    "product_identity": 8.731149137020111e-09,
+    "local_E": 1.0728836059570312e-06,
+    "local_J": 1.4405288045261882e-16,
+    "independent_P": 0.0,
+    "independent_h": 3.637978807091713e-12,
+    "independent_E": 8.046627044677734e-07,
+    "finite_bank_initial": 5.551115123125783e-17,
+    "aggregate_dry": 1.3048056220553292e-16,
+    "aggregate_water": 1.570929936253659e-16,
+    "cloud_saturation": 4.440892098500626e-16
+  },
+  "independentHeldout": {
+    "name": "independent_heldout",
+    "edge": 173,
+    "ids": [
+      102,
+      109
+    ],
+    "areas": [
+      427879189229.9521,
+      511761552592.996
+    ],
+    "elev": [
+      4477.05111880619,
+      5219.447436074797
+    ],
+    "bank": [
+      1.9795458638457237,
+      2.0736913782589848
+    ],
+    "support": [
+      1.0,
+      1.0
+    ],
+    "omega": -4.5e-05,
+    "walls": true,
+    "work": true,
+    "seconds": 191.0,
+    "dt": 73.0,
+    "perturbation": {
+      "thermal": [
+        [
+          203.0,
+          290.0
+        ],
+        [
+          288.0,
+          208.0
+        ]
+      ],
+      "upper": [
+        0.23,
+        0.37
+      ],
+      "lower": [
+        0.31,
+        0.04
+      ],
+      "velocity": [
+        11.2,
+        -4.7
+      ],
+      "eps": [
+        -0.0035,
+        0.0012
+      ]
+    },
+    "temperatureInitial": [
+      [
+        203.0000000000001,
+        290.0
+      ],
+      [
+        288.00000000000006,
+        208.0
+      ]
+    ],
+    "temperatureFinal": [
+      [
+        202.950005571839,
+        290.00623759227193
+      ],
+      [
+        287.6660889068151,
+        207.88314347787326
+      ]
+    ],
+    "windInitial": [
+      [
+        11.2,
+        4.7
+      ],
+      [
+        11.200000000000001,
+        4.7
+      ]
+    ],
+    "windFinal": [
+      [
+        9.629397150426664,
+        4.54902193029097
+      ],
+      [
+        9.779648754424013,
+        4.57385846228969
+      ]
+    ],
+    "transportedTotalKg": [
+      2735547578444.0913,
+      -803666026786.509
+    ],
+    "transportedSpeciesKg": [
+      [
+        2734274854449.918,
+        36684378.70382779,
+        1236039615.4691246,
+        0.0
+      ],
+      [
+        -802946652496.0026,
+        -56473732.866451584,
+        -662900557.6400313,
+        0.0
+      ]
+    ],
+    "grossSpeciesLtoR": [
+      [
+        2734274854449.918,
+        36684378.70382779,
+        1236039615.4691246,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "grossSpeciesRtoL": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        802946652496.0026,
+        56473732.866451584,
+        662900557.6400313,
+        0.0
+      ]
+    ],
+    "netPhaseSpeciesKg": [
+      [
+        0.0,
+        1195524425.268522,
+        -1195524425.2685533,
+        0.0
+      ],
+      [
+        0.0,
+        209377511.50684822,
+        -209377511.50679493,
+        0.0
+      ]
+    ],
+    "iceInitial": [
+      [
+        0.5959395527520035,
+        0.0
+      ],
+      [
+        0.0,
+        0.706742900586941
+      ]
+    ],
+    "iceFinal": [
+      [
+        0.5931454827075591,
+        0.0
+      ],
+      [
+        0.0,
+        0.706333769595279
+      ]
+    ],
+    "liquidInitial": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "liquidFinal": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "pressureShiftPa": [
+      6.968324317767838,
+      -5.826152715596891
+    ],
+    "interfaceShiftM": [
+      -48.04232170656178,
+      39.94314827729431
+    ],
+    "movingWorkJ": [
+      -6.556205604250468e+16,
+      6.494665162705408e+16
+    ],
+    "massPhiJ": [
+      2.962463929262029e+16,
+      -4.0034981226893224e+16
+    ],
+    "torqueNms": [
+      [
+        -3.316397686212392e+20,
+        0.0
+      ],
+      [
+        7.612457897686726e+20,
+        -7.612457897686726e+20
+      ],
+      [
+        -9.207221256696604e+20,
+        7.91786786163137e+20
+      ]
+    ],
+    "angularChangeNms": [
+      -4.911161045222604e+20,
+      3.05409963944886e+19
+    ],
+    "residuals": {
+      "water": 2.3482676393345398e-17,
+      "dry": 4.8118472460784156e-17,
+      "rotatingEnergy": 1.2213792315549674e-15,
+      "axial": 1.23412625744728e-17,
+      "inertial_minus_terrain_and_walls": 1.1256131611055525e-15,
+      "phaseConstituent": 3.9757514684509387e-17,
+      "waterPhase": 2.0439744344984547e-17,
+      "local_E": 3.8743019104003906e-07,
+      "local_J": 6.00659506058752e-17,
+      "work_product": 3.82351572625339e-09,
+      "species_representation": 2.2737367544323206e-13,
+      "local_dry": 2.2737367544323206e-13
+    },
+    "maxDonor": [
+      0.0019351022073223318,
+      0.0019351022073223318,
+      0.0019351022073223318,
+      0.001935102207322332,
+      0.0
+    ],
+    "maxAcoustic": 0.05249088422619198,
+    "iterations": 47
+  },
+  "gaugeError": {
+    "T": 1.0800249583553523e-12,
+    "h": 5.275069270282984e-11,
+    "species": 1.6167622796103842e-15,
+    "Pi": 0.0,
+    "velocity": 1.7763568394002505e-14
+  },
+  "latentMin": [
+    2813091.0809755004,
+    2419449.245217414
+  ],
+  "heatCapacityMin": [
+    1284.0793558,
+    4001.673466628896
+  ],
+  "conservativeSampledContractionRatio": 0.39938349687713337,
+  "guards": [
+    [
+      "negative_dt",
+      "finite time and omega"
+    ],
+    [
+      "nan_dt",
+      "finite time and omega"
+    ],
+    [
+      "huge_dt",
+      "acoustic/Coriolis bound"
+    ],
+    [
+      "negative_water",
+      "invalid finite species"
+    ],
+    [
+      "radial",
+      "tangent velocity"
+    ],
+    [
+      "trace_exceed",
+      "research trace water limit 2% (no optics)"
+    ]
+  ],
+  "heldoutArchive": {
+    "name": "heldout.npz",
+    "size": 11661,
+    "sha256": "96212bf37ae51c959bfe049ae43b23dffac2dd488f33c8df6470cdc7d54c092a",
+    "arrays": {
+      "q": {
+        "shape": [
+          4,
+          2,
+          2,
+          8
+        ],
+        "sha256": "d110bf8ede5c85563e17dd9bd9dfe6ca3b499f9b654f86a3dc6e7e20f7d6d71f"
+      },
+      "T": {
+        "shape": [
+          4,
+          2,
+          2
+        ],
+        "sha256": "7e7404ae2e1cd227a84a0d1af062a6b005b6b9321b3eeeec35f3a9d6f1a37904"
+      },
+      "E": {
+        "shape": [
+          4,
+          2,
+          2
+        ],
+        "sha256": "c837b05f4ec40809f33d717219735a7f778a49f5dbfec31eb3786d42b67fc694"
+      },
+      "Pi": {
+        "shape": [
+          4,
+          2
+        ],
+        "sha256": "20ba71848b5c50dd55e0532aa73d9cf251f8a04877fbc23f6cffb3c934249a3b"
+      },
+      "h": {
+        "shape": [
+          4,
+          2
+        ],
+        "sha256": "fc8620d19ae9aa747825331ed618ed891de217163002aaeafd6c52a540a9634d"
+      },
+      "pressure_integral": {
+        "shape": [
+          4,
+          2,
+          2
+        ],
+        "sha256": "01b1987ba294bda8478a4601997701f4b04f6ec559b4bdf9e46cf579348d4962"
+      },
+      "J": {
+        "shape": [
+          4,
+          2,
+          2
+        ],
+        "sha256": "b8d6098bf7a022425f46299436749322bfe5e6cf6b965986eafb7d89a7064e83"
+      },
+      "species": {
+        "shape": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "sha256": "a3064e28150d0d9a95ebcda435bcc44c7b5e73648d0660b7bb6c7317a6370bfe"
+      },
+      "led_F": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "7e346e5e52a0234deb7aa943024925cd8457fe3f1b0d7c63dee47314dc0f5093"
+      },
+      "led_FE": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "8b16bcd5f177eeb4a1224c9ab465cef3e952f01b0f3ca046fb441fb4292e9264"
+      },
+      "led_Fspecies": {
+        "shape": [
+          3,
+          1,
+          2,
+          4
+        ],
+        "sha256": "018ec6fbab15bd11e4a843799a51eed6e79b0126adbd49f6a6a5e3fcbe043d6e"
+      },
+      "led_FJP": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "67d4308708c7d167b992d4902b1780fc2197b6ada7181fcf3f7328adcedb08ec"
+      },
+      "led_FJA": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "71f5a5364e504e94fc28ad7511a3f40b259879d4be54b060cddc14b35456d6d1"
+      },
+      "led_St": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "d862a633930011559572a516d2816c751abe4f7e9c6661cfe3de7f75580fc606"
+      },
+      "led_Si": {
+        "shape": [
+          3,
+          1,
+          2
+        ],
+        "sha256": "666a42e7535a296009ec1ccabc5cbbc87b47424e8057e098a0656905c034355e"
+      },
+      "led_wall": {
+        "shape": [
+          3,
+          2,
+          2
+        ],
+        "sha256": "cfb6917fcf33825445607057a51564e4dd16ee10fbdb4807406b03939330f91e"
+      },
+      "led_work": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "865e47ec0cc13e9a5fb6bbde0884a8fcfecc08a47b7c33c03e0e4cc46fb731a7"
+      },
+      "led_phi": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "4340d9fa7ce82b9199db4bd1e9cc5a60a43ed7e33a6464f0095ded579c15f22f"
+      },
+      "led_rawstock": {
+        "shape": [
+          3,
+          2,
+          2,
+          4
+        ],
+        "sha256": "893b25dcd4418dfdd535b522dc6beb57a6f1331a11c0216fd40a5ba7f4acb2a7"
+      },
+      "led_rawconst": {
+        "shape": [
+          3,
+          2,
+          2,
+          4
+        ],
+        "sha256": "15367839408fbe769d14234b2639a86ec87ef18fdbe2b0a0f7c23077ff8d0615"
+      },
+      "led_phase_delta": {
+        "shape": [
+          3,
+          2,
+          2,
+          4
+        ],
+        "sha256": "7d4eaea1a0d2cf57d5fcb8f11b3ef69fafa8f647667d58d9c9fcd5c9476c4fe2"
+      },
+      "led_Pi0": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "6d678107fe0ea1a1d92dc333858d19ff312f12a4804f43113c129baba3c0a206"
+      },
+      "led_Pi1": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "08891563159ebaf6410f41c502679379683db0fbfbc146a06842229115d47021"
+      },
+      "led_h0": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "e9aeff67ede0c62cf6d608619c433c5ebea2b2210a33b50cf780d9731cd71957"
+      },
+      "led_h1": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "9cf5b8aac55e09a02a13729f3e4ac7b883c69be519d96f864327bb7f9a90acb0"
+      },
+      "led_local_E": {
+        "shape": [
+          3
+        ],
+        "sha256": "264f13259efaa4243d87c7f8a61ea44fc91db71f9549b54b36f9ec3e06775899"
+      },
+      "led_local_J": {
+        "shape": [
+          3
+        ],
+        "sha256": "629dcefc294391d3d4df40be841c03556d818d3ebcce66f1c353e7d90e99c6d2"
+      },
+      "led_work_product": {
+        "shape": [
+          3
+        ],
+        "sha256": "caa55816f833675f8dc35a9f43c29e1ce9f8c0f04a3a257deba948de628a248d"
+      },
+      "led_species_representation": {
+        "shape": [
+          3
+        ],
+        "sha256": "cea19d915cccf51ea01cb8a47a4dc37bcdd1388bbaab54e164c653efeb1fe792"
+      },
+      "led_local_dry": {
+        "shape": [
+          3
+        ],
+        "sha256": "6fa3819fef90bb6f3c5f9f78c67660ea337424d50a4321559be8f81601e8b800"
+      },
+      "led_donor": {
+        "shape": [
+          3,
+          5
+        ],
+        "sha256": "67b8e61c6c5bc462dc4561d73c2c61c2e3df7027c43b2b7483ec3e3c567af2a6"
+      },
+      "led_acoustic": {
+        "shape": [
+          3
+        ],
+        "sha256": "9e2949562266b8d58c2c0378e2a489b983382cc9404103aa5ea3d5e7164e283f"
+      },
+      "led_iterations": {
+        "shape": [
+          3,
+          2
+        ],
+        "sha256": "1dbbf595ec10b753000e9e635172dd2365127deba4bc9b6040124c31c84df7b5"
+      },
+      "led_forces": {
+        "shape": [
+          3,
+          3,
+          1,
+          2
+        ],
+        "sha256": "47cd697e1e17885ce4881f516846fbfc31159794c6070ec2eb043f8f4cbc718d"
+      },
+      "time": {
+        "shape": [
+          4
+        ],
+        "sha256": "bd04abb25603020da16b2eb867b7939f29f22c186f1e92b2edba65b1f8e5dc87"
+      },
+      "z": {
+        "shape": [
+          2
+        ],
+        "sha256": "0ad0410ac1266a335ab61cfe4358977492c6a9aee5766363d853f1e02dee7b8a"
+      },
+      "area": {
+        "shape": [
+          2
+        ],
+        "sha256": "7fb317a523d2b33adfcb41e6916eaadfc7bc3dafe76a55803230e9746ad45cab"
+      },
+      "ids": {
+        "shape": [
+          2
+        ],
+        "sha256": "18398d56c87d84764297bf0bdfe90258bcf8687e056a213791e631b1b008055b"
+      },
+      "xyz": {
+        "shape": [
+          2,
+          3
+        ],
+        "sha256": "24db68440ad0552b4dbc89b2ea8c413932ff27b36211cee271530fd9a9c5f98c"
+      },
+      "normal": {
+        "shape": [
+          1,
+          3
+        ],
+        "sha256": "18a0562d6c233449ce34fba69a82064a4ec43803583510cc209a7e8060fcead0"
+      },
+      "length": {
+        "shape": [
+          1
+        ],
+        "sha256": "682f5ad34a0481cdef348d5e43e64821318f51256b46a1fac2a557b9b5591edb"
+      },
+      "mid": {
+        "shape": [
+          1,
+          3
+        ],
+        "sha256": "d4a9d512586bd30043fee33a3ae8f1fa706a2d053ab63d7a3fe7970706351238"
+      },
+      "bank": {
+        "shape": [
+          2
+        ],
+        "sha256": "d07f2bb3542c0c5c27c4bc79da9983290df45950f2f9646b85b2ce50e6ff2765"
+      },
+      "ground": {
+        "shape": [
+          2,
+          4
+        ],
+        "sha256": "1662f52ef23a043b567d0f94a6fc566ed76f73d0fc57597e49aa88bdd1fd9c83"
+      },
+      "support": {
+        "shape": [
+          2
+        ],
+        "sha256": "5f07eef034c5a21fedede8ef2f970fefbcc8ea44c02fd970117dacbee5483005"
+      }
+    }
+  },
+  "sourceSHA": {
+    "Q-102/model.py": "dc1ef77e737c0c9ac8ffcd611603241f40e3a461685d6dc24f876e92717396ae",
+    "Q-102/experiment.py": "bb16107e937ac009dc99f9f83f3b806d8c2df167a725f509acfbfd774684ade1",
+    "Q-102/verify.py": "d1df315f3f9c061e887149c92aeab2477f8d66f7517e1db894e3d17f2f951f7c",
+    "Q-102/results.json": "dd5b3420430603212d1fa7f30d8d6bba5ba017bd65a6efb13f00617f1e9f3363"
+  }
+}
