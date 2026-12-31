@@ -1,0 +1,5215 @@
+{
+  "scope": "Actual Q122 regional contact/H + Q114 vertical/mix/fall/ground, disjoint ground area, fixed conditional GRS lineage, no radiation or IX",
+  "inputs": {
+    "Q-122/model.py": "ebb7dc33b38e5db8f7976286592466d6bc4bc36692c7f02d9570e9ab577155fa",
+    "Q-122/README.md": "77e627a3e26e6d0e14ad1e642ded041ac8a11a5495b430be5ccc05d26b16a192",
+    "Q-122/results.json": "3aef232089cc06947faf6a38a1eef93326b83e81e0cd087dfd90a3e840b12b31",
+    "Q-114/model.py": "172b022cb84cfe18e483901132cea8d962010c85f55e5159af8fa3eb5f3af9e8",
+    "Q-108/model.py": "4a853497d0909bdc0c8a1d8318bde668cab00f2ee3da6e714045e0a2562f05c4",
+    "Q-86/model.py": "5418a13aa7d921e99923666a3c219deee72ea263a67c53997b54026a6fbc1b2b",
+    "Q-45/warm-column/model.py": "11562d6aeadf71928704a0db9026f93a6982312739836007e322c52fa22443ac",
+    "Q-107/model.py": "2908fcadc756bbf1abd299a5e8217a4ca28137381adb48852a628218f7ec5cd7",
+    "Q-116/model.py": "562c4dde2549f9e9a1ea6a8dc398e37629bc1ca359afa12575ecc7da67f1fdd9",
+    "Q-110/model.py": "448ac1d2ade0d7f6d353c998b0358524d0fc35a7147dd0ee2bb0ea514eade476",
+    "Q-84/experiment.py": "9c84528f5e7b1ecb5d0e43450905c52f23959e624db0a0e106582aa776d8ff93"
+  },
+  "modelSha": "1ca793c04665679f223e9d5cf3ec74666208b3fcc3477cce9527296160ee6d03",
+  "cases": [
+    {
+      "label": "warm_strong",
+      "case": "valles_fine",
+      "mode": "strong",
+      "config": {
+        "seed_fraction": 0.0,
+        "Tg": null,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": null,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "bc7feb77cf685f418a086819d157d735487dc1aa457f6496d189bbc9d40a17ba",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5623022247.782896,
+      "openingBulkKg": 2249208899.113158,
+      "openingVaporSeedKg": 0.0,
+      "openingConditionalGroundEnergyDeltaJ": 0.0,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 0.0,
+      "openingUpperEnergyDeltaJ": -2.665794864725039e+19,
+      "openingBulkGroundEnergyJ": 2.9932991996820025e+19,
+      "openingBulkT": 279.99935112485736,
+      "inactiveFinePoreSourceKg": 1286.5595754292617,
+      "openingBankResidualKg": 0.0001220703125,
+      "closingBankResidualKg": 0.0001220703125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456857258377e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        7872264516.233528,
+        9.870611193853355e+22,
+        2.456045685946254e+26
+      ],
+      "totalResidual": [
+        -1.0,
+        7.329508662223816e-07,
+        -368640.0,
+        -3193292768.0
+      ],
+      "finalFineWaterKg": 321.2421795092463,
+      "finalSurfaceWaterKg": 1061001814.8287796,
+      "finalAirWaterKg": 6811262380.162568,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 445764811958.17303,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.478506674157,
+            "parentPressureShiftPa": 9.660470823291689e-08,
+            "parcelPressureFinalMismatchPa": 9.094947017729282e-12,
+            "dryEscrowKg": 269948.0472910458,
+            "vaporEscrowKg": 3.118038019285638e-06,
+            "netVaporKg": 11598.411895538773,
+            "evaporatedKg": 11598.411895538771,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 1498425292.3494904,
+            "gasInternalDeltaJ": 36575923424.32333,
+            "gasEnthalpyDeltaJ": 38074348716.67283,
+            "parentHplusKDeltaJ": 37866160346.253876,
+            "groundEnergyDeltaJ": -37885803651.483986,
+            "analyticAirEnergyDeltaJ": 37885803651.30525,
+            "analyticEnergyResidualJ": -0.17873382568359375,
+            "actualAirEnergyDeltaJ": 37885815009.72833,
+            "representedEnergyResidualJ": 11358.244346618652,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 229654797982.2866,
+            "angularGroundMass": -8935046767962.176,
+            "analyticAirJ": 8705391969979.889,
+            "actualAirJ": 8705362760480.901,
+            "representedJResidual": -29209498.987304688,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 11598.40622313271,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 11598.411895538773,
+            "waterHorizontalResidualKg": 2.1318010112736374e-07,
+            "workJ": 600141402.2025386,
+            "phiJ": 0.0,
+            "workProductResidualJ": 326.4140655994415,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 5623032781.595457,
+            "waterAirAfterKg": 5623044380.007353,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 11237.113017080983,
+            "horizontalEnergyRel": 1.0484947492573525e-18,
+            "maxLocalPhaseResidual": 5.6843418860808015e-12,
+            "maxLocalEnergyResidualJ": 0.015210360288619995,
+            "maxLocalPVResidualJ": 8.046627044677734e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": -361112581889040.0,
+          "contactHorizontalResidual": [
+            -0.03125,
+            7.916241884231567e-07,
+            122880.0,
+            137026576.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            425984.0,
+            -184549376.0
+          ],
+          "wholeResidual": [
+            -0.03125,
+            7.916241884231567e-07,
+            548864.0,
+            -47522800.0
+          ],
+          "wholeRelative": [
+            6.780165381462361e-20,
+            1.0055863681800013e-16,
+            5.5605877814515635e-18,
+            7.589974492361368e-20
+          ],
+          "inertialRelative": 4.697908395611698e-18,
+          "parentT": [
+            279.99935112485736,
+            279.99935112454506,
+            280.00064150552726,
+            279.99595532097646,
+            279.9959552575997,
+            279.99595526136943
+          ],
+          "parentPb": [
+            10776.478506674157,
+            10776.478506770762,
+            10776.529944636168,
+            10776.529944636168,
+            10776.529944636168,
+            10776.533256195755
+          ],
+          "parentPi": [
+            3180.4491113095523,
+            3180.4491113095523,
+            3180.5856730356873,
+            3180.5856730356873,
+            3180.585672917957,
+            3180.585672917957
+          ],
+          "parentU": [
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              2.2431592846138473e-07,
+              3.264136369301705e-07,
+              -4.144705253673433e-07
+            ],
+            [
+              6.366097314933884e-07,
+              8.20520675652387e-07,
+              -8.943553631269942e-07
+            ],
+            [
+              6.36959042426254e-07,
+              8.207340996785972e-07,
+              -8.942153806412765e-07
+            ],
+            [
+              6.369590425360437e-07,
+              8.207340997456772e-07,
+              -8.942153805972795e-07
+            ],
+            [
+              6.369587648448404e-07,
+              8.207337419351674e-07,
+              -8.942149907515776e-07
+            ]
+          ],
+          "parentMixMassKg": 44963771325.28642,
+          "parentFallKg": 14134.64800706023,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 397583061.6734775,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 397583061.6734775,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081143096351.875,
+          "globalFallKg": 14134.64800706023,
+          "surfaceWaterKg": 1851625837.4396808,
+          "fineWaterKg": 11237.113017080983,
+          "airWaterKg": 6020627441.680831
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.533256195755,
+            "parentPressureShiftPa": 8.341885404661298e-08,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269952.4147502888,
+            "vaporEscrowKg": 0.1178963101045282,
+            "netVaporKg": 10015.01538399172,
+            "evaporatedKg": 10015.015383991718,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 1293838376.0242984,
+            "gasInternalDeltaJ": 31582565929.4619,
+            "gasEnthalpyDeltaJ": 32876404305.486195,
+            "parentHplusKDeltaJ": 32696688122.132122,
+            "groundEnergyDeltaJ": -32713649754.701317,
+            "analyticAirEnergyDeltaJ": 32713649754.815445,
+            "analyticEnergyResidualJ": 0.11412811279296875,
+            "actualAirEnergyDeltaJ": 32713657926.76245,
+            "representedEnergyResidualJ": 8172.061134338379,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 198165739512.17242,
+            "angularGroundMass": -7715111618677.007,
+            "analyticAirJ": 7516945879164.834,
+            "actualAirJ": 7516997499384.687,
+            "representedJResidual": 51620219.85253906,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 10015.046843341432,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 10015.0153839799,
+            "waterHorizontalResidualKg": 6.823520379839465e-07,
+            "workJ": 518220069.5115018,
+            "phiJ": 0.0,
+            "workProductResidualJ": -2133.820298433304,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6020627441.68083,
+            "waterAirAfterKg": 6020637456.696215,
+            "heldGroundWaterBeforeKg": 11237.113017080983,
+            "heldGroundWaterAfterKg": 1222.0976330892631,
+            "horizontalEnergyRel": -7.07363029624106e-18,
+            "maxLocalPhaseResidual": 1.1368683772161603e-13,
+            "maxLocalEnergyResidualJ": 0.014191731810569763,
+            "maxLocalPVResidualJ": 8.940696716308594e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 4149281081165040.0,
+          "contactHorizontalResidual": [
+            -0.5,
+            -5.83939254283905e-07,
+            155648.0,
+            -2716501232.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            -499712.0,
+            -872415232.0
+          ],
+          "wholeResidual": [
+            -0.5,
+            -5.83939254283905e-07,
+            -344064.0,
+            -3588916464.0
+          ],
+          "wholeRelative": [
+            1.0848264610339777e-18,
+            7.417678268810126e-17,
+            3.485741594342771e-18,
+            5.731940124945449e-18
+          ],
+          "inertialRelative": 5.153930563015025e-18,
+          "parentT": [
+            279.99595526136943,
+            279.9959552610997,
+            279.99918438415347,
+            279.9944992700174,
+            279.9944992067067,
+            279.99449915073234
+          ],
+          "parentPb": [
+            10776.533256195755,
+            10776.533256279174,
+            10776.71844167826,
+            10776.71844167826,
+            10776.71844167826,
+            10776.721740597597
+          ],
+          "parentPi": [
+            3180.585672917957,
+            3180.585672917957,
+            3180.8985235152927,
+            3180.8985235152927,
+            3180.8985233976846,
+            3180.8985233976846
+          ],
+          "parentU": [
+            [
+              6.369587648448404e-07,
+              8.207337419351674e-07,
+              -8.942149907515776e-07
+            ],
+            [
+              6.369587648378455e-07,
+              8.207337419261542e-07,
+              -8.942149907417576e-07
+            ],
+            [
+              2.970025771270421e-06,
+              2.6723956167941093e-06,
+              -1.094430456984082e-06
+            ],
+            [
+              2.971444371342706e-06,
+              2.6734922060862536e-06,
+              -1.0944741637281585e-06
+            ],
+            [
+              2.9714443717880928e-06,
+              2.6734922064305407e-06,
+              -1.0944741637418808e-06
+            ],
+            [
+              2.9714430812689456e-06,
+              2.6734910453141107e-06,
+              -1.0944736884040696e-06
+            ]
+          ],
+          "parentMixMassKg": 44965865578.55346,
+          "parentFallKg": 14119.932704140123,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 396065483.92628366,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 396065483.92628366,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081177884853.047,
+          "globalFallKg": 14119.932704140123,
+          "surfaceWaterKg": 1455560353.513397,
+          "fineWaterKg": 1222.0976330892634,
+          "airWaterKg": 6416702940.622498
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.721740597597,
+            "parentPressureShiftPa": 7.503331289626658e-09,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 269958.26324545755,
+            "vaporEscrowKg": 0.23534103285650515,
+            "netVaporKg": 900.855453580017,
+            "evaporatedKg": 900.855453580017,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 116207831.35033675,
+            "gasInternalDeltaJ": 2840388373.2341866,
+            "gasEnthalpyDeltaJ": 2956596204.5845256,
+            "parentHplusKDeltaJ": 2940342434.083127,
+            "groundEnergyDeltaJ": -2941868141.072141,
+            "analyticAirEnergyDeltaJ": 2941868141.1058855,
+            "analyticEnergyResidualJ": 0.03374433517456055,
+            "actualAirEnergyDeltaJ": 2941849354.768798,
+            "representedEnergyResidualJ": -18786.30334329605,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 17944274463.714058,
+            "angularGroundMass": -694097173872.6875,
+            "analyticAirJ": 676152899408.9735,
+            "actualAirJ": 676176353724.0359,
+            "representedJResidual": 23454315.06237793,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 900.8559347091864,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 900.8554536195295,
+            "waterHorizontalResidualKg": -8.880601853888948e-08,
+            "workJ": 46513420.238956146,
+            "phiJ": 0.0,
+            "workProductResidualJ": 550.4992119818926,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6416702940.622498,
+            "waterAirAfterKg": 6416703841.477951,
+            "heldGroundWaterBeforeKg": 1222.0976330892631,
+            "heldGroundWaterAfterKg": 321.2421795092463,
+            "horizontalEnergyRel": -6.5641658554434745e-18,
+            "maxLocalPhaseResidual": 5.684341886080802e-14,
+            "maxLocalEnergyResidualJ": 0.016105877934023738,
+            "maxLocalPVResidualJ": 8.940696716308594e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              1.1920928955078125e-07,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.825345790896512e+16,
+          "contactHorizontalResidual": [
+            -0.65625,
+            5.252659320831299e-07,
+            -1114112.0,
+            258597120.0
+          ],
+          "actualQ114LocalResidual": [
+            0.1875,
+            0.0,
+            540672.0,
+            184549376.0
+          ],
+          "wholeResidual": [
+            -0.46875,
+            5.252659320831299e-07,
+            -573440.0,
+            443146496.0
+          ],
+          "wholeRelative": [
+            1.0170248072193541e-18,
+            6.672361313570831e-17,
+            5.809569323904619e-18,
+            7.077593494110867e-19
+          ],
+          "inertialRelative": 4.668060222725065e-18,
+          "parentT": [
+            279.99449915073234,
+            279.994499150707,
+            279.9996658516996,
+            279.99498192282414,
+            279.9949818595979,
+            279.9949817424203
+          ],
+          "parentPb": [
+            10776.721740597597,
+            10776.7217406051,
+            10777.04059492404,
+            10777.04059492404,
+            10777.040594924041,
+            10777.04388129169
+          ],
+          "parentPi": [
+            3180.8985233976846,
+            3180.8985233976846,
+            3181.3875930260065,
+            3181.3875930260065,
+            3181.387592908556,
+            3181.387592908556
+          ],
+          "parentU": [
+            [
+              2.9714430812689456e-06,
+              2.6734910453141107e-06,
+              -1.0944736884040696e-06
+            ],
+            [
+              2.97144308126601e-06,
+              2.6734910453114696e-06,
+              -1.0944736884029883e-06
+            ],
+            [
+              9.680647765252847e-06,
+              7.557350830516659e-06,
+              -4.957104222968144e-07
+            ],
+            [
+              9.683626539109397e-06,
+              7.559940300318474e-06,
+              -4.965662365243574e-07
+            ],
+            [
+              9.683626540043287e-06,
+              7.559940301130311e-06,
+              -4.965662367926678e-07
+            ],
+            [
+              9.68362235028591e-06,
+              7.559937030215687e-06,
+              -4.965660219462933e-07
+            ]
+          ],
+          "parentMixMassKg": 44969678609.42151,
+          "parentFallKg": 14101.010653693587,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 394558538.68461746,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 394558538.68461746,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081212903216.21,
+          "globalFallKg": 14101.010653693587,
+          "surfaceWaterKg": 1061001814.8287796,
+          "fineWaterKg": 321.2421795092463,
+          "airWaterKg": 6811262380.162568
+        }
+      ],
+      "archives": [
+        {
+          "name": "warm_strong-step0.npz",
+          "bytes": 220008,
+          "sha256": "6a7c1d4d7a91ee704115eeee6f7d8b63660aec8513dacc708608b16ab1149abc"
+        },
+        {
+          "name": "warm_strong-step1.npz",
+          "bytes": 243118,
+          "sha256": "f3e1f5186eb716f11b16cff96a29d82c7867c2e50f0c0f16686de0173af3a055"
+        },
+        {
+          "name": "warm_strong-step2.npz",
+          "bytes": 251375,
+          "sha256": "dd26c1f00ef8a9c859d1ffc9a510b2aae9e2cd0434292730fa00ec16d64f4403"
+        }
+      ]
+    },
+    {
+      "label": "warm_weak",
+      "case": "valles_fine",
+      "mode": "weak",
+      "config": {
+        "seed_fraction": 0.0,
+        "Tg": null,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": null,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "bc7feb77cf685f418a086819d157d735487dc1aa457f6496d189bbc9d40a17ba",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5623022247.782896,
+      "openingBulkKg": 2249208899.113158,
+      "openingVaporSeedKg": 0.0,
+      "openingConditionalGroundEnergyDeltaJ": 0.0,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 0.0,
+      "openingUpperEnergyDeltaJ": -2.665794864725039e+19,
+      "openingBulkGroundEnergyJ": 2.9932991996820025e+19,
+      "openingBulkT": 279.99935112485736,
+      "inactiveFinePoreSourceKg": 1286.5595754292617,
+      "openingBankResidualKg": 0.0001220703125,
+      "closingBankResidualKg": 0.0001220703125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456857258377e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        7872264516.233529,
+        9.870611193853355e+22,
+        2.4560456859462537e+26
+      ],
+      "totalResidual": [
+        -0.625,
+        1.2917444109916687e-06,
+        -352256.0,
+        -2639146464.0
+      ],
+      "finalFineWaterKg": 11237.113017080983,
+      "finalSurfaceWaterKg": 1061001814.5953963,
+      "finalAirWaterKg": 6811251464.525115,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 229654797982.2866,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.478506674157,
+            "parentPressureShiftPa": 9.660470823291689e-08,
+            "parcelPressureFinalMismatchPa": 9.094947017729282e-12,
+            "dryEscrowKg": 269948.0472910458,
+            "vaporEscrowKg": 3.118038019285638e-06,
+            "netVaporKg": 11598.411895538773,
+            "evaporatedKg": 11598.411895538771,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 1498425292.3494904,
+            "gasInternalDeltaJ": 36575923424.32333,
+            "gasEnthalpyDeltaJ": 38074348716.67283,
+            "parentHplusKDeltaJ": 37866160346.253876,
+            "groundEnergyDeltaJ": -37885803651.483986,
+            "analyticAirEnergyDeltaJ": 37885803651.30525,
+            "analyticEnergyResidualJ": -0.17873382568359375,
+            "actualAirEnergyDeltaJ": 37885815009.72833,
+            "representedEnergyResidualJ": 11358.244346618652,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 229654797982.2866,
+            "angularGroundMass": -8935046767962.176,
+            "analyticAirJ": 8705391969979.889,
+            "actualAirJ": 8705362760480.901,
+            "representedJResidual": -29209498.987304688,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 11598.40622313271,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 11598.411895538773,
+            "waterHorizontalResidualKg": 2.1318010112736374e-07,
+            "workJ": 600141402.2025386,
+            "phiJ": 0.0,
+            "workProductResidualJ": 326.4140655994415,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 5623032781.595457,
+            "waterAirAfterKg": 5623044380.007353,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 11237.113017080983,
+            "horizontalEnergyRel": 1.0484947492573525e-18,
+            "maxLocalPhaseResidual": 5.6843418860808015e-12,
+            "maxLocalEnergyResidualJ": 0.015210360288619995,
+            "maxLocalPVResidualJ": 8.046627044677734e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": -361112581889040.0,
+          "contactHorizontalResidual": [
+            -0.03125,
+            7.916241884231567e-07,
+            122880.0,
+            137026576.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            425984.0,
+            -184549376.0
+          ],
+          "wholeResidual": [
+            -0.03125,
+            7.916241884231567e-07,
+            548864.0,
+            -47522800.0
+          ],
+          "wholeRelative": [
+            6.780165381462361e-20,
+            1.0055863681800013e-16,
+            5.5605877814515635e-18,
+            7.589974492361368e-20
+          ],
+          "inertialRelative": 4.697908395611698e-18,
+          "parentT": [
+            279.99935112485736,
+            279.99935112454506,
+            280.00064150552726,
+            279.99595532097646,
+            279.9959552575997,
+            279.99595526136943
+          ],
+          "parentPb": [
+            10776.478506674157,
+            10776.478506770762,
+            10776.529944636168,
+            10776.529944636168,
+            10776.529944636168,
+            10776.533256195755
+          ],
+          "parentPi": [
+            3180.4491113095523,
+            3180.4491113095523,
+            3180.5856730356873,
+            3180.5856730356873,
+            3180.585672917957,
+            3180.585672917957
+          ],
+          "parentU": [
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              2.2431592846138473e-07,
+              3.264136369301705e-07,
+              -4.144705253673433e-07
+            ],
+            [
+              6.366097314933884e-07,
+              8.20520675652387e-07,
+              -8.943553631269942e-07
+            ],
+            [
+              6.36959042426254e-07,
+              8.207340996785972e-07,
+              -8.942153806412765e-07
+            ],
+            [
+              6.369590425360437e-07,
+              8.207340997456772e-07,
+              -8.942153805972795e-07
+            ],
+            [
+              6.369587648448404e-07,
+              8.207337419351674e-07,
+              -8.942149907515776e-07
+            ]
+          ],
+          "parentMixMassKg": 44963771325.28642,
+          "parentFallKg": 14134.64800706023,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 397583061.6734775,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 397583061.6734775,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081143096351.875,
+          "globalFallKg": 14134.64800706023,
+          "surfaceWaterKg": 1851625837.4396808,
+          "fineWaterKg": 11237.113017080983,
+          "airWaterKg": 6020627441.680831
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.533256195755,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269952.4147502888,
+            "vaporEscrowKg": 0.1178963101045282,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6020627441.68083,
+            "waterAirAfterKg": 6020627441.68083,
+            "heldGroundWaterBeforeKg": 11237.113017080983,
+            "heldGroundWaterAfterKg": 11237.113017080983,
+            "horizontalEnergyRel": -5.541438091698033e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 4149272016983280.0,
+          "contactHorizontalResidual": [
+            -0.40625,
+            3.4365803003311157e-07,
+            245760.0,
+            -2728793328.0
+          ],
+          "actualQ114LocalResidual": [
+            -0.1875,
+            0.0,
+            -475136.0,
+            -939524096.0
+          ],
+          "wholeResidual": [
+            -0.59375,
+            3.4365803003311157e-07,
+            -229376.0,
+            -3668317424.0
+          ],
+          "wholeRelative": [
+            1.2882314224778485e-18,
+            4.365427880687299e-17,
+            2.3238277295618475e-18,
+            5.858753204366065e-18
+          ],
+          "inertialRelative": 4.214685248520098e-18,
+          "parentT": [
+            279.99595526136943,
+            279.99595526136943,
+            279.9991843844234,
+            279.99449927028724,
+            279.9944992069764,
+            279.994499151002
+          ],
+          "parentPb": [
+            10776.533256195755,
+            10776.533256195755,
+            10776.718441594883,
+            10776.718441594883,
+            10776.718441594883,
+            10776.721740514222
+          ],
+          "parentPi": [
+            3180.585672917957,
+            3180.585672917957,
+            3180.898523515308,
+            3180.898523515308,
+            3180.8985233977,
+            3180.8985233977
+          ],
+          "parentU": [
+            [
+              6.369587648448404e-07,
+              8.207337419351674e-07,
+              -8.942149907515776e-07
+            ],
+            [
+              6.369587648448404e-07,
+              8.207337419351674e-07,
+              -8.942149907515776e-07
+            ],
+            [
+              2.9700244950551384e-06,
+              2.672394752418474e-06,
+              -1.0944307430100645e-06
+            ],
+            [
+              2.9714430951903933e-06,
+              2.6734913417532797e-06,
+              -1.0944744497400601e-06
+            ],
+            [
+              2.97144309563578e-06,
+              2.6734913420975672e-06,
+              -1.0944744497537825e-06
+            ],
+            [
+              2.971441805117187e-06,
+              2.673490180981512e-06,
+              -1.0944739744158467e-06
+            ]
+          ],
+          "parentMixMassKg": 44965865579.54572,
+          "parentFallKg": 14119.93270272672,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 396065484.038156,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 396065484.038156,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081177884854.04,
+          "globalFallKg": 14119.93270272672,
+          "surfaceWaterKg": 1455560353.4015248,
+          "fineWaterKg": 11237.113017080983,
+          "airWaterKg": 6416692925.718986
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.721740514222,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269958.26325009984,
+            "vaporEscrowKg": 0.23533806840522192,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6416692925.7189865,
+            "waterAirAfterKg": 6416692925.7189865,
+            "heldGroundWaterBeforeKg": 11237.113017080983,
+            "heldGroundWaterAfterKg": 11237.113017080983,
+            "horizontalEnergyRel": -7.273114560123168e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              1.1920928955078125e-07,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.825344803117184e+16,
+          "contactHorizontalResidual": [
+            -0.1875,
+            1.564621925354004e-07,
+            -1212416.0,
+            573377280.0
+          ],
+          "actualQ114LocalResidual": [
+            0.1875,
+            0.0,
+            540672.0,
+            503316480.0
+          ],
+          "wholeResidual": [
+            0.0,
+            1.564621925354004e-07,
+            -671744.0,
+            1076693760.0
+          ],
+          "wholeRelative": [
+            0.0,
+            1.9875118806381198e-17,
+            6.8054954937168396e-18,
+            1.7196120966114482e-18
+          ],
+          "inertialRelative": 5.1279350928439035e-18,
+          "parentT": [
+            279.994499151002,
+            279.994499151002,
+            279.9996658519952,
+            279.99498192311955,
+            279.99498185989313,
+            279.99498174271554
+          ],
+          "parentPb": [
+            10776.721740514222,
+            10776.721740514222,
+            10777.040594833246,
+            10777.040594833246,
+            10777.040594833246,
+            10777.043881200894
+          ],
+          "parentPi": [
+            3180.8985233977,
+            3180.8985233977,
+            3181.387593026055,
+            3181.387593026055,
+            3181.3875929086043,
+            3181.3875929086043
+          ],
+          "parentU": [
+            [
+              2.971441805117187e-06,
+              2.673490180981512e-06,
+              -1.0944739744158467e-06
+            ],
+            [
+              2.971441805117187e-06,
+              2.673490180981512e-06,
+              -1.0944739744158467e-06
+            ],
+            [
+              9.680645091302864e-06,
+              7.557349019385472e-06,
+              -4.95711021383229e-07
+            ],
+            [
+              9.68362386529136e-06,
+              7.559938489276721e-06,
+              -4.965668355813839e-07
+            ],
+            [
+              9.683623866225251e-06,
+              7.559938490088558e-06,
+              -4.965668358496942e-07
+            ],
+            [
+              9.683619676469028e-06,
+              7.559935219174718e-06,
+              -4.965666210030605e-07
+            ]
+          ],
+          "parentMixMassKg": 44969678610.5037,
+          "parentFallKg": 14101.010650740425,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 394558538.80612844,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 394558538.80612844,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081212903217.295,
+          "globalFallKg": 14101.010650740425,
+          "surfaceWaterKg": 1061001814.5953963,
+          "fineWaterKg": 11237.113017080983,
+          "airWaterKg": 6811251464.525115
+        }
+      ],
+      "archives": [
+        {
+          "name": "warm_weak-step0.npz",
+          "bytes": 220008,
+          "sha256": "6a7c1d4d7a91ee704115eeee6f7d8b63660aec8513dacc708608b16ab1149abc"
+        },
+        {
+          "name": "warm_weak-step1.npz",
+          "bytes": 242513,
+          "sha256": "064129f6b40e2c67a0ba65b2dd7bf4d3334f586b24ddac1e6149ba006380010f"
+        },
+        {
+          "name": "warm_weak-step2.npz",
+          "bytes": 250398,
+          "sha256": "a17afc24a6026f85eac4e4cf5f23149b994f8ec92b96c3ec9568b0d1f4fb652b"
+        }
+      ]
+    },
+    {
+      "label": "warm_closed",
+      "case": "valles_fine",
+      "mode": "closed",
+      "config": {
+        "seed_fraction": 0.0,
+        "Tg": null,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": null,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "bc7feb77cf685f418a086819d157d735487dc1aa457f6496d189bbc9d40a17ba",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5623022247.782896,
+      "openingBulkKg": 2249208899.113158,
+      "openingVaporSeedKg": 0.0,
+      "openingConditionalGroundEnergyDeltaJ": 0.0,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 0.0,
+      "openingUpperEnergyDeltaJ": -2.665794864725039e+19,
+      "openingBulkGroundEnergyJ": 2.9932991996820025e+19,
+      "openingBulkT": 279.99935112485736,
+      "inactiveFinePoreSourceKg": 1286.5595754292617,
+      "openingBankResidualKg": 0.0001220703125,
+      "closingBankResidualKg": 0.0001220703125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456857258377e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456859462534e+26
+      ],
+      "totalResidual": [
+        -1.03125,
+        -7.380731403827667e-07,
+        -147456.0,
+        -2753791712.0
+      ],
+      "finalFineWaterKg": 22835.524912619756,
+      "finalSurfaceWaterKg": 1061001814.2082237,
+      "finalAirWaterKg": 6811239866.500391,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 0.0,
+      "series": [
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.478506674157,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269948.0472910458,
+            "vaporEscrowKg": 3.118038019285638e-06,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 5623032781.595457,
+            "waterAirAfterKg": 5623032781.595457,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": 1.9786328774560764e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              3.469446951953614e-18,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": -361123078298640.0,
+          "contactHorizontalResidual": [
+            0.0625,
+            1.2507662177085876e-06,
+            139264.0,
+            97344528.0
+          ],
+          "actualQ114LocalResidual": [
+            0.25,
+            -1.5455298125743866e-06,
+            524288.0,
+            -201326592.0
+          ],
+          "wholeResidual": [
+            0.3125,
+            -2.9476359486579895e-07,
+            663552.0,
+            -103982064.0
+          ],
+          "wholeRelative": [
+            6.78016538146236e-19,
+            3.744330417987887e-17,
+            6.7225016462324875e-18,
+            1.6607211978736257e-19
+          ],
+          "inertialRelative": 5.651158046512105e-18,
+          "parentT": [
+            279.99935112485736,
+            279.99935112485736,
+            280.00064150583995,
+            279.9959553212889,
+            279.9959552579122,
+            279.99595526168184
+          ],
+          "parentPb": [
+            10776.478506674157,
+            10776.478506674157,
+            10776.529944539609,
+            10776.529944539609,
+            10776.529944539609,
+            10776.533256099197
+          ],
+          "parentPi": [
+            3180.4491113095523,
+            3180.4491113095523,
+            3180.5856730357054,
+            3180.5856730357054,
+            3180.585672917975,
+            3180.585672917975
+          ],
+          "parentU": [
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              6.366082721826348e-07,
+              8.205196888037054e-07,
+              -8.943556942817172e-07
+            ],
+            [
+              6.369575831891821e-07,
+              8.207331128798846e-07,
+              -8.942157117796577e-07
+            ],
+            [
+              6.369575832989719e-07,
+              8.207331129469645e-07,
+              -8.942157117356606e-07
+            ],
+            [
+              6.369573056084048e-07,
+              8.207327551368849e-07,
+              -8.942153218898143e-07
+            ]
+          ],
+          "parentMixMassKg": 44963771326.43573,
+          "parentFallKg": 14134.648005423185,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 397583061.80303365,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 397583061.80303365,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081143096353.023,
+          "globalFallKg": 14134.648005423185,
+          "surfaceWaterKg": 1851625837.3101244,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6020615843.398491
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.533256099197,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269952.41475566477,
+            "vaporEscrowKg": 0.1178928770773145,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6020615843.398491,
+            "waterAirAfterKg": 6020615843.398491,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": -5.965521350707768e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 4149261523196400.0,
+          "contactHorizontalResidual": [
+            -1.0625,
+            6.09084963798523e-07,
+            114688.0,
+            -2620103152.0
+          ],
+          "actualQ114LocalResidual": [
+            0.1875,
+            0.0,
+            -376832.0,
+            -1291845632.0
+          ],
+          "wholeResidual": [
+            -0.875,
+            6.09084963798523e-07,
+            -262144.0,
+            -3911948784.0
+          ],
+          "wholeRelative": [
+            1.898446306809461e-18,
+            7.73709982105554e-17,
+            2.6558031194992544e-18,
+            6.247862391522401e-18
+          ],
+          "inertialRelative": 4.6456095802919656e-18,
+          "parentT": [
+            279.99595526168184,
+            279.99595526168184,
+            279.9991843847366,
+            279.99449927060016,
+            279.9944992072892,
+            279.994499151315
+          ],
+          "parentPb": [
+            10776.533256099197,
+            10776.533256099197,
+            10776.71844149842,
+            10776.71844149842,
+            10776.71844149842,
+            10776.721740417759
+          ],
+          "parentPi": [
+            3180.585672917975,
+            3180.585672917975,
+            3180.898523515363,
+            3180.898523515363,
+            3180.898523397755,
+            3180.898523397755
+          ],
+          "parentU": [
+            [
+              6.369573056084048e-07,
+              8.207327551368849e-07,
+              -8.942153218898143e-07
+            ],
+            [
+              6.369573056084048e-07,
+              8.207327551368849e-07,
+              -8.942153218898143e-07
+            ],
+            [
+              2.970021576116522e-06,
+              2.6723927790839026e-06,
+              -1.0944314069289426e-06
+            ],
+            [
+              2.97144017639918e-06,
+              2.6734893685186763e-06,
+              -1.0944751136262554e-06
+            ],
+            [
+              2.971440176844567e-06,
+              2.6734893688629634e-06,
+              -1.0944751136399778e-06
+            ],
+            [
+              2.971438886327241e-06,
+              2.673488207747765e-06,
+              -1.0944746383017536e-06
+            ]
+          ],
+          "parentMixMassKg": 44965865580.696,
+          "parentFallKg": 14119.932699453137,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 396065484.1672086,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 396065484.1672086,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081177884855.19,
+          "globalFallKg": 14119.932699453137,
+          "surfaceWaterKg": 1455560353.1429157,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6416681327.5657
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.721740417759,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269958.2632554772,
+            "vaporEscrowKg": 0.2353346355134326,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6416681327.5657,
+            "waterAirAfterKg": 6416681327.5657,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": -6.7254801946583585e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.00048828125
+            ]
+          },
+          "terrainTorque": 1.825343754451584e+16,
+          "contactHorizontalResidual": [
+            -0.46875,
+            4.926696419715881e-07,
+            -1196032.0,
+            1077589760.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -1.5450641512870789e-06,
+            647168.0,
+            184549376.0
+          ],
+          "wholeResidual": [
+            -0.46875,
+            -1.0523945093154907e-06,
+            -548864.0,
+            1262139136.0
+          ],
+          "wholeRelative": [
+            1.0170248072193541e-18,
+            1.3368383482863546e-16,
+            5.5605877814515635e-18,
+            2.0157911251127913e-18
+          ],
+          "inertialRelative": 3.956468191130025e-18,
+          "parentT": [
+            279.994499151315,
+            279.994499151315,
+            279.99966585230925,
+            279.99498192343316,
+            279.9949818602069,
+            279.9949817430293
+          ],
+          "parentPb": [
+            10776.721740417759,
+            10776.721740417759,
+            10777.040594736924,
+            10777.040594736924,
+            10777.040594736925,
+            10777.043881104577
+          ],
+          "parentPi": [
+            3180.898523397755,
+            3180.898523397755,
+            3181.3875930261647,
+            3181.3875930261647,
+            3181.3875929087144,
+            3181.3875929087144
+          ],
+          "parentU": [
+            [
+              2.971438886327241e-06,
+              2.673488207747765e-06,
+              -1.0944746383017536e-06
+            ],
+            [
+              2.971438886327241e-06,
+              2.673488207747765e-06,
+              -1.0944746383017536e-06
+            ],
+            [
+              9.680640712356065e-06,
+              7.5573460600319775e-06,
+              -4.957120200813708e-07
+            ],
+            [
+              9.683619486564004e-06,
+              7.5599355300719285e-06,
+              -4.965678342305409e-07
+            ],
+            [
+              9.683619487497894e-06,
+              7.559935530883765e-06,
+              -4.965678344988512e-07
+            ],
+            [
+              9.683615297743564e-06,
+              7.559932259971203e-06,
+              -4.965676196517853e-07
+            ]
+          ],
+          "parentMixMassKg": 44969678611.65497,
+          "parentFallKg": 14101.010645831302,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 394558538.93469185,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 394558538.93469185,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081212903218.445,
+          "globalFallKg": 14101.010645831302,
+          "surfaceWaterKg": 1061001814.2082237,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6811239866.500391
+        }
+      ],
+      "archives": [
+        {
+          "name": "warm_closed-step0.npz",
+          "bytes": 219441,
+          "sha256": "99799fbe510aa3c461009146447f72ef3093ad7c94cd4494a51d563e87b06581"
+        },
+        {
+          "name": "warm_closed-step1.npz",
+          "bytes": 242504,
+          "sha256": "900d52aa89d49048ac5d8df4042516b22c05501fed61adfda791d02587409998"
+        },
+        {
+          "name": "warm_closed-step2.npz",
+          "bytes": 250414,
+          "sha256": "a1ebacd81ffbc8dd04a0c0de971ae8f112f90d3dcda140a7d04a907d8d6f2f8d"
+        }
+      ]
+    },
+    {
+      "label": "warm_sealed",
+      "case": "valles_fine",
+      "mode": "sealed",
+      "config": {
+        "seed_fraction": 0.0,
+        "Tg": null,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": null,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "bc7feb77cf685f418a086819d157d735487dc1aa457f6496d189bbc9d40a17ba",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5623022247.782896,
+      "openingBulkKg": 2249208899.113158,
+      "openingVaporSeedKg": 0.0,
+      "openingConditionalGroundEnergyDeltaJ": 0.0,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 0.0,
+      "openingUpperEnergyDeltaJ": -2.665794864725039e+19,
+      "openingBulkGroundEnergyJ": 2.9932991996820025e+19,
+      "openingBulkT": 279.99935112485736,
+      "inactiveFinePoreSourceKg": 1286.5595754292617,
+      "openingBankResidualKg": 0.0001220703125,
+      "closingBankResidualKg": 0.0001220703125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456857258377e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        7872264516.233527,
+        9.870611193853355e+22,
+        2.4560456859462534e+26
+      ],
+      "totalResidual": [
+        -1.03125,
+        -7.380731403827667e-07,
+        -163840.0,
+        -2653128416.0
+      ],
+      "finalFineWaterKg": 22835.524912619756,
+      "finalSurfaceWaterKg": 1061001814.2082237,
+      "finalAirWaterKg": 6811239866.500391,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 0.0,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10776.478506674157,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269948.0472910458,
+            "vaporEscrowKg": 3.118038019285638e-06,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": -115322.2485587428,
+            "gasInternalDeltaJ": -317803.74235285074,
+            "gasEnthalpyDeltaJ": -433125.9909119606,
+            "parentHplusKDeltaJ": -433125.9909119606,
+            "groundEnergyDeltaJ": 433126.0888671875,
+            "analyticAirEnergyDeltaJ": -433125.9909119606,
+            "analyticEnergyResidualJ": 0.09795522689819336,
+            "actualAirEnergyDeltaJ": -424785.1208965126,
+            "representedEnergyResidualJ": 8340.967970674916,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": -56690.529109120085,
+            "phiJ": 0.0,
+            "workProductResidualJ": 273.75524005200714,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 5623032781.595457,
+            "waterAirAfterKg": 5623032781.595457,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": 1.9786328774560764e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.009797059283300769,
+            "maxLocalPVResidualJ": 3.3207106753252447e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              3.469446951953614e-18,
+              1.1920928955078125e-07,
+              0.0
+            ]
+          },
+          "terrainTorque": -361123078298640.0,
+          "contactHorizontalResidual": [
+            0.0625,
+            1.2507662177085876e-06,
+            147456.0,
+            97344528.0
+          ],
+          "actualQ114LocalResidual": [
+            0.25,
+            -1.5455298125743866e-06,
+            589824.0,
+            -201326592.0
+          ],
+          "wholeResidual": [
+            0.3125,
+            -2.9476359486579895e-07,
+            737280.0,
+            -103982064.0
+          ],
+          "wholeRelative": [
+            6.78016538146236e-19,
+            3.744330417987887e-17,
+            7.469446273591653e-18,
+            1.6607211978736257e-19
+          ],
+          "inertialRelative": 6.2861171559744774e-18,
+          "parentT": [
+            279.99935112485736,
+            279.99935112485673,
+            280.0006415058393,
+            279.99595532128825,
+            279.9959552579116,
+            279.9959552616812
+          ],
+          "parentPb": [
+            10776.478506674157,
+            10776.478506674157,
+            10776.529944539609,
+            10776.529944539609,
+            10776.529944539609,
+            10776.533256099197
+          ],
+          "parentPi": [
+            3180.4491113095523,
+            3180.4491113095523,
+            3180.5856730357054,
+            3180.5856730357054,
+            3180.585672917975,
+            3180.585672917975
+          ],
+          "parentU": [
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              2.2431592846423757e-07,
+              3.264136369343218e-07,
+              -4.1447052537261454e-07
+            ],
+            [
+              6.366082721804193e-07,
+              8.20519688806615e-07,
+              -8.943556942939602e-07
+            ],
+            [
+              6.369575831869665e-07,
+              8.207331128827944e-07,
+              -8.942157117919016e-07
+            ],
+            [
+              6.369575832967564e-07,
+              8.207331129498744e-07,
+              -8.942157117479046e-07
+            ],
+            [
+              6.369573056061892e-07,
+              8.207327551397948e-07,
+              -8.942153219020582e-07
+            ]
+          ],
+          "parentMixMassKg": 44963771326.435844,
+          "parentFallKg": 14134.64800542317,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 397583061.80303365,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 397583061.80303365,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081143096353.023,
+          "globalFallKg": 14134.64800542317,
+          "surfaceWaterKg": 1851625837.3101244,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6020615843.398491
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10776.533256099197,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 3.637978807091713e-12,
+            "dryEscrowKg": 269952.41475566535,
+            "vaporEscrowKg": 0.11789287707731474,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 64074.982278307565,
+            "gasInternalDeltaJ": 176577.12794445455,
+            "gasEnthalpyDeltaJ": 240652.11022663116,
+            "parentHplusKDeltaJ": 240652.11022663116,
+            "groundEnergyDeltaJ": -240652.2509765625,
+            "analyticAirEnergyDeltaJ": 240652.11022663116,
+            "analyticEnergyResidualJ": -0.14074993133544922,
+            "actualAirEnergyDeltaJ": 238941.63050428833,
+            "representedEnergyResidualJ": -1710.6204722741677,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 30923.43451520182,
+            "phiJ": 0.0,
+            "workProductResidualJ": -1055.7307021657798,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6020615843.398491,
+            "waterAirAfterKg": 6020615843.398491,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": -5.965521350707768e-18,
+            "maxLocalPhaseResidual": 5.684341886080802e-14,
+            "maxLocalEnergyResidualJ": 0.011041096987355559,
+            "maxLocalPVResidualJ": 7.273679329955485e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              1.1920928955078125e-07,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 4149261523196400.0,
+          "contactHorizontalResidual": [
+            -1.0625,
+            6.09084963798523e-07,
+            73728.0,
+            -2519439856.0
+          ],
+          "actualQ114LocalResidual": [
+            0.1875,
+            0.0,
+            -385024.0,
+            -1392508928.0
+          ],
+          "wholeResidual": [
+            -0.875,
+            6.09084963798523e-07,
+            -311296.0,
+            -3911948784.0
+          ],
+          "wholeRelative": [
+            1.898446306809461e-18,
+            7.73709982105554e-17,
+            3.1537662044053647e-18,
+            6.247862391522401e-18
+          ],
+          "inertialRelative": 5.0689156532669735e-18,
+          "parentT": [
+            279.9959552616812,
+            279.99595526168156,
+            279.99918438473634,
+            279.9944992705999,
+            279.9944992072889,
+            279.9944991513147
+          ],
+          "parentPb": [
+            10776.533256099197,
+            10776.533256099197,
+            10776.71844149842,
+            10776.71844149842,
+            10776.71844149842,
+            10776.721740417759
+          ],
+          "parentPi": [
+            3180.585672917975,
+            3180.585672917975,
+            3180.898523515363,
+            3180.898523515363,
+            3180.898523397755,
+            3180.898523397755
+          ],
+          "parentU": [
+            [
+              6.369573056061892e-07,
+              8.207327551397948e-07,
+              -8.942153219020582e-07
+            ],
+            [
+              6.369573056061892e-07,
+              8.207327551397948e-07,
+              -8.942153219020582e-07
+            ],
+            [
+              2.9700215761138796e-06,
+              2.6723927790873725e-06,
+              -1.0944314069435442e-06
+            ],
+            [
+              2.9714401763965377e-06,
+              2.6734893685221466e-06,
+              -1.0944751136408578e-06
+            ],
+            [
+              2.9714401768419246e-06,
+              2.673489368866434e-06,
+              -1.0944751136545802e-06
+            ],
+            [
+              2.971438886324599e-06,
+              2.6734882077512356e-06,
+              -1.094474638316356e-06
+            ]
+          ],
+          "parentMixMassKg": 44965865580.696045,
+          "parentFallKg": 14119.932699453126,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 396065484.1672086,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 396065484.1672086,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081177884855.19,
+          "globalFallKg": 14119.932699453126,
+          "surfaceWaterKg": 1455560353.1429157,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6416681327.5657
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10776.721740417759,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269958.26325547753,
+            "vaporEscrowKg": 0.23533463551343287,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 141000.11172343002,
+            "gasInternalDeltaJ": 388566.5927265957,
+            "gasEnthalpyDeltaJ": 529566.704451561,
+            "parentHplusKDeltaJ": 529566.704451561,
+            "groundEnergyDeltaJ": -529566.6508789062,
+            "analyticAirEnergyDeltaJ": 529566.704451561,
+            "analyticEnergyResidualJ": 0.053572654724121094,
+            "actualAirEnergyDeltaJ": 517706.8660926247,
+            "representedEnergyResidualJ": -11859.784786281525,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 72161.77785299208,
+            "phiJ": 0.0,
+            "workProductResidualJ": 848.1648010960198,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 6416681327.5657,
+            "waterAirAfterKg": 6416681327.5657,
+            "heldGroundWaterBeforeKg": 22835.524912619756,
+            "heldGroundWaterAfterKg": 22835.524912619756,
+            "horizontalEnergyRel": -7.022241171044343e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.012111347976315301,
+            "maxLocalPVResidualJ": 3.652494342532009e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              1.1920928955078125e-07,
+              0.00048828125
+            ]
+          },
+          "terrainTorque": 1.825343754451584e+16,
+          "contactHorizontalResidual": [
+            -0.46875,
+            4.926696419715881e-07,
+            -1236992.0,
+            1077589760.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -1.5450641512870789e-06,
+            647168.0,
+            285212672.0
+          ],
+          "wholeResidual": [
+            -0.46875,
+            -1.0523945093154907e-06,
+            -589824.0,
+            1362802432.0
+          ],
+          "wholeRelative": [
+            1.0170248072193541e-18,
+            1.3368383482863546e-16,
+            5.9755570188733225e-18,
+            2.1765627650323714e-18
+          ],
+          "inertialRelative": 4.247775194183138e-18,
+          "parentT": [
+            279.9944991513147,
+            279.9944991513155,
+            279.9996658523097,
+            279.9949819234336,
+            279.99498186020736,
+            279.99498174302977
+          ],
+          "parentPb": [
+            10776.721740417759,
+            10776.721740417759,
+            10777.040594736924,
+            10777.040594736924,
+            10777.040594736925,
+            10777.043881104577
+          ],
+          "parentPi": [
+            3180.898523397755,
+            3180.898523397755,
+            3181.3875930261647,
+            3181.3875930261647,
+            3181.3875929087144,
+            3181.3875929087144
+          ],
+          "parentU": [
+            [
+              2.971438886324599e-06,
+              2.6734882077512356e-06,
+              -1.094474638316356e-06
+            ],
+            [
+              2.971438886324599e-06,
+              2.6734882077512356e-06,
+              -1.094474638316356e-06
+            ],
+            [
+              9.680640712354175e-06,
+              7.55734606003446e-06,
+              -4.957120200918177e-07
+            ],
+            [
+              9.683619486562114e-06,
+              7.559935530074413e-06,
+              -4.965678342409923e-07
+            ],
+            [
+              9.683619487496003e-06,
+              7.559935530886249e-06,
+              -4.965678345093027e-07
+            ],
+            [
+              9.683615297741672e-06,
+              7.559932259973688e-06,
+              -4.965676196622367e-07
+            ]
+          ],
+          "parentMixMassKg": 44969678611.654854,
+          "parentFallKg": 14101.010645831282,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 394558538.93469185,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 394558538.93469185,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10081212903218.445,
+          "globalFallKg": 14101.010645831282,
+          "surfaceWaterKg": 1061001814.2082237,
+          "fineWaterKg": 22835.524912619756,
+          "airWaterKg": 6811239866.500391
+        }
+      ],
+      "archives": [
+        {
+          "name": "warm_sealed-step0.npz",
+          "bytes": 219700,
+          "sha256": "a0e15ecd9546d33c6c305ca04cac5b1fbd01aed8f923012186538548482beb85"
+        },
+        {
+          "name": "warm_sealed-step1.npz",
+          "bytes": 242749,
+          "sha256": "5f76280b9a0c58ad45d8675989700b9ae13b2e0692453ad20f197e91b01193d7"
+        },
+        {
+          "name": "warm_sealed-step2.npz",
+          "bytes": 250652,
+          "sha256": "61e37bbca92c32b0184ab417bc1ef1d85ffcb11c9484ad6fee1b0be6b8b523c4"
+        }
+      ]
+    },
+    {
+      "label": "cold_strong",
+      "case": "valles_cold",
+      "mode": "strong",
+      "config": {
+        "seed_fraction": 0.01,
+        "Tg": 200.0,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": 180.0,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "28c86352458198e036ab9e7ad88ffee92c3c8cb2198c5dda2ea5374ab4911670",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5566792025.305067,
+      "openingBulkKg": 2226716810.122027,
+      "openingVaporSeedKg": 11246044495.565792,
+      "openingConditionalGroundEnergyDeltaJ": -527077657989917.1,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 3.649787138768813e+16,
+      "openingUpperEnergyDeltaJ": -2.6658797492397015e+19,
+      "openingBulkGroundEnergyJ": 1.924213368061199e+19,
+      "openingBulkT": 180.0,
+      "inactiveFinePoreSourceKg": 593.4416344422586,
+      "openingBankResidualKg": 0.000274658203125,
+      "closingBankResidualKg": 0.000274658203125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045769544146e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        19039587393.448303,
+        9.868204986491921e+22,
+        2.456045770813151e+26
+      ],
+      "totalResidual": [
+        -0.09375,
+        2.2295862436294556e-06,
+        286720.0,
+        -1893001312.0
+      ],
+      "finalFineWaterKg": 31827.700553612995,
+      "finalSurfaceWaterKg": 2227087220.873118,
+      "finalAirWaterKg": 16812468344.874632,
+      "cumulativeGroundRelativeKE_J": 2.0693621176934241e-10,
+      "cumulativeFineAngularJ": -102354017.54236084,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.68486480242,
+            "parentPressureShiftPa": -1.2732925824820995e-11,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 290709.42060601886,
+            "vaporEscrowKg": 3.5848728576998155,
+            "netVaporKg": -1.723398811599052,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.723398811599052,
+            "pistonWorkJ": -3413664176.458023,
+            "gasInternalDeltaJ": -9412168838.258442,
+            "gasEnthalpyDeltaJ": -12825833014.716461,
+            "parentHplusKDeltaJ": -12825802080.171772,
+            "groundEnergyDeltaJ": 12825804998.957157,
+            "analyticAirEnergyDeltaJ": -12825804998.954868,
+            "analyticEnergyResidualJ": 0.002288818359375,
+            "actualAirEnergyDeltaJ": -12825815920.463993,
+            "representedEnergyResidualJ": -10921.5068359375,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 2.7047144509785176e-13,
+            "angularGroundRelative": -34124221.13712472,
+            "angularGroundMass": 1327651502.7557514,
+            "analyticAirJ": -1293527281.6186266,
+            "actualAirJ": -1304939891.3940866,
+            "representedJResidual": -11412609.775460005,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": -1.7217033041097436,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.7233985632260698,
+            "waterHorizontalResidualKg": 6.029808878871279e-07,
+            "workJ": -1744201928.0072088,
+            "phiJ": 0.0,
+            "workProductResidualJ": 1035.26855802536,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812838760.79498,
+            "waterAirAfterKg": 16812838759.07158,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31824.254692536804,
+            "horizontalEnergyRel": 3.5563556519780685e-18,
+            "maxLocalPhaseResidual": 2.7755575615628914e-17,
+            "maxLocalEnergyResidualJ": 0.008528202772140503,
+            "maxLocalPVResidualJ": 4.470348358154297e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.73254850340636e+16,
+          "contactHorizontalResidual": [
+            -0.4375,
+            -1.296401023864746e-06,
+            401408.0,
+            469481744.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            425984.0,
+            150994944.0
+          ],
+          "wholeResidual": [
+            -0.4375,
+            -1.296401023864746e-06,
+            827392.0,
+            620476688.0
+          ],
+          "wholeRelative": [
+            9.492231534047305e-19,
+            6.808976460859912e-17,
+            8.384422507766857e-18,
+            9.90977432942685e-19
+          ],
+          "inertialRelative": 7.505966212015449e-18,
+          "parentT": [
+            260.00026856395044,
+            260.0002685448251,
+            260.00320835277984,
+            259.9991594355787,
+            259.9991593737112,
+            259.9991593737113
+          ],
+          "parentPb": [
+            10776.68486480242,
+            10776.684864802408,
+            10776.962550926699,
+            10776.962550926699,
+            10776.962550926699,
+            10776.962549898339
+          ],
+          "parentPi": [
+            3180.504157072647,
+            3180.504157072647,
+            3180.751725186536,
+            3180.751725186536,
+            3180.751725070153,
+            3180.751725070153
+          ],
+          "parentU": [
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.610980941470013e-07
+            ],
+            [
+              3.926771633286902e-06,
+              2.6556158244156474e-06,
+              8.906475428171954e-07
+            ],
+            [
+              3.927599663071063e-06,
+              2.6562430701808316e-06,
+              8.906561988026582e-07
+            ],
+            [
+              3.927599663306142e-06,
+              2.6562430703589076e-06,
+              8.906561988051155e-07
+            ],
+            [
+              3.927599663306142e-06,
+              2.656243070358908e-06,
+              8.906561988051157e-07
+            ]
+          ],
+          "parentMixMassKg": 49208138069.77051,
+          "parentFallKg": 13972.820650057241,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123464.00668955057,
+          "parentGroundAngular": 1901966.7977910223,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123464.00668955057,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085386425503.07,
+          "globalFallKg": 13972.820650057241,
+          "surfaceWaterKg": 2226840274.1287165,
+          "fineWaterKg": 31824.254692536804,
+          "airWaterKg": 16812715295.06489
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.962549898339,
+            "parentPressureShiftPa": -1.2732925824820995e-11,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 290718.1516454498,
+            "vaporEscrowKg": 3.584966640417216,
+            "netVaporKg": -1.723067581356181,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.7230675813561809,
+            "pistonWorkJ": -3413620496.7919,
+            "gasInternalDeltaJ": -9412047543.227808,
+            "gasEnthalpyDeltaJ": -12825668040.019703,
+            "parentHplusKDeltaJ": -12825637111.420507,
+            "groundEnergyDeltaJ": 12825640029.654173,
+            "analyticAirEnergyDeltaJ": -12825640029.642626,
+            "analyticEnergyResidualJ": 0.011547088623046875,
+            "actualAirEnergyDeltaJ": -12825643351.508627,
+            "representedEnergyResidualJ": -3321.8544540405273,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 2.0052142830585023e-11,
+            "angularGroundRelative": -34117639.05325641,
+            "angularGroundMass": 1327396333.536211,
+            "analyticAirJ": -1293278694.4829545,
+            "actualAirJ": -1304939891.3940866,
+            "representedJResidual": -11661196.911132097,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": -1.7217033041097436,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.7230678563428483,
+            "waterHorizontalResidualKg": 1.2514001264118946e-06,
+            "workJ": -1744244920.1969426,
+            "phiJ": 0.0,
+            "workProductResidualJ": 885.219450712204,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812715295.06489,
+            "waterAirAfterKg": 16812715293.341824,
+            "heldGroundWaterBeforeKg": 31824.254692536804,
+            "heldGroundWaterAfterKg": 31825.977760118163,
+            "horizontalEnergyRel": -3.2866123966510774e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.01061144471168518,
+            "maxLocalPVResidualJ": 5.364418029785156e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 3.658724747617176e+16,
+          "contactHorizontalResidual": [
+            0.46875,
+            1.2684613466262817e-06,
+            745472.0,
+            -3340788720.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            -786432.0,
+            335544320.0
+          ],
+          "wholeResidual": [
+            0.46875,
+            1.2684613466262817e-06,
+            -40960.0,
+            -3005244400.0
+          ],
+          "wholeRelative": [
+            1.0170248072193541e-18,
+            6.662231278513794e-17,
+            4.1507042117657704e-19,
+            4.799744194220847e-18
+          ],
+          "inertialRelative": 2.1877045760209004e-18,
+          "parentT": [
+            259.9991593737113,
+            259.9991593545862,
+            260.00476919719296,
+            260.0007218203182,
+            260.00072175852677,
+            260.0007217585268
+          ],
+          "parentPb": [
+            10776.962549898339,
+            10776.962549898326,
+            10777.487008373455,
+            10777.487008373455,
+            10777.487008373455,
+            10777.48700734505
+          ],
+          "parentPi": [
+            3180.751725070153,
+            3180.751725070153,
+            3181.2310416896457,
+            3181.2310416896457,
+            3181.2310415734037,
+            3181.2310415734037
+          ],
+          "parentU": [
+            [
+              3.927599663306142e-06,
+              2.656243070358908e-06,
+              8.906561988051157e-07
+            ],
+            [
+              3.927599663306141e-06,
+              2.656243070358908e-06,
+              8.906561988051155e-07
+            ],
+            [
+              1.197571073911912e-05,
+              8.171236855176858e-06,
+              2.523832458966312e-06
+            ],
+            [
+              1.1977999545469631e-05,
+              8.173290932511876e-06,
+              2.5230033414373184e-06
+            ],
+            [
+              1.1977999546118608e-05,
+              8.173290933094296e-06,
+              2.523003341202228e-06
+            ],
+            [
+              1.1977999546118608e-05,
+              8.173290933094298e-06,
+              2.523003341202228e-06
+            ]
+          ],
+          "parentMixMassKg": 49210716983.295876,
+          "parentFallKg": 13955.945526268019,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123469.37541345891,
+          "parentGroundAngular": 5818338.127051122,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123469.37541345891,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085420743958.229,
+          "globalFallKg": 13955.945526268019,
+          "surfaceWaterKg": 2226963743.50413,
+          "fineWaterKg": 31825.977760118163,
+          "airWaterKg": 16812591823.96641
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10777.48700734505,
+            "parentPressureShiftPa": -1.2732925824820995e-11,
+            "parcelPressureFinalMismatchPa": 3.637978807091713e-12,
+            "dryEscrowKg": 290730.55234553193,
+            "vaporEscrowKg": 3.5850985399713666,
+            "netVaporKg": -1.7227934948317745,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.7227934948317745,
+            "pistonWorkJ": -3413771899.7986555,
+            "gasInternalDeltaJ": -9412464015.678133,
+            "gasEnthalpyDeltaJ": -12826235915.476788,
+            "parentHplusKDeltaJ": -12826204991.79737,
+            "groundEnergyDeltaJ": 12826207909.65663,
+            "analyticAirEnergyDeltaJ": -12826207909.55529,
+            "analyticEnergyResidualJ": 0.10133934020996094,
+            "actualAirEnergyDeltaJ": -12826214156.514833,
+            "representedEnergyResidualJ": -6246.858203887939,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 1.8661359749365955e-10,
+            "angularGroundRelative": -34112157.35197972,
+            "angularGroundMass": 1327185186.0156424,
+            "analyticAirJ": -1293073028.6636624,
+            "actualAirJ": -1304939891.3940866,
+            "representedJResidual": -11866862.730423927,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": -1.7217033041097436,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.7227927823932532,
+            "waterHorizontalResidualKg": 1.8230788447759494e-06,
+            "workJ": -1744425286.1890893,
+            "phiJ": 0.0,
+            "workProductResidualJ": -1273.645037651062,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812591823.96641,
+            "waterAirAfterKg": 16812591822.243618,
+            "heldGroundWaterBeforeKg": 31825.977760118163,
+            "heldGroundWaterAfterKg": 31827.700553612995,
+            "horizontalEnergyRel": -8.43467002506938e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.012824386358261108,
+            "maxLocalPVResidualJ": 7.152557373046875e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 7.298780585107392e+16,
+          "contactHorizontalResidual": [
+            -0.125,
+            2.25752592086792e-06,
+            -1204224.0,
+            542098048.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            704512.0,
+            -50331648.0
+          ],
+          "wholeResidual": [
+            -0.125,
+            2.25752592086792e-06,
+            -499712.0,
+            491766400.0
+          ],
+          "wholeRelative": [
+            2.7120661525849442e-19,
+            1.1857010733566398e-16,
+            5.06385913835424e-18,
+            7.854113040899059e-19
+          ],
+          "inertialRelative": 4.004251755528784e-18,
+          "parentT": [
+            260.0007217585268,
+            260.00072173940106,
+            260.0089992756991,
+            260.0049537740307,
+            260.00495371234155,
+            260.0049537123416
+          ],
+          "parentPb": [
+            10777.48700734505,
+            10777.487007345037,
+            10778.258053867601,
+            10778.258053867601,
+            10778.258053867601,
+            10778.25805283913
+          ],
+          "parentPi": [
+            3181.2310415734037,
+            3181.2310415734037,
+            3181.941986628702,
+            3181.941986628702,
+            3181.9419865126492,
+            3181.9419865126492
+          ],
+          "parentU": [
+            [
+              1.1977999546118608e-05,
+              8.173290933094298e-06,
+              2.523003341202228e-06
+            ],
+            [
+              1.197799954611861e-05,
+              8.173290933094298e-06,
+              2.523003341202228e-06
+            ],
+            [
+              2.8344800359277102e-05,
+              1.936739135209847e-05,
+              5.901001793307187e-06
+            ],
+            [
+              2.8349057805949266e-05,
+              1.9371763711830377e-05,
+              5.8979905125152124e-06
+            ],
+            [
+              2.8349057807154367e-05,
+              1.9371763713068004e-05,
+              5.897990511662849e-06
+            ],
+            [
+              2.8349057807154363e-05,
+              1.9371763713068e-05,
+              5.897990511662848e-06
+            ]
+          ],
+          "parentMixMassKg": 49215146886.72541,
+          "parentFallKg": 13933.236781185584,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123477.36898813101,
+          "parentGroundAngular": 13778209.073874228,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123477.36898813101,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085455147507.574,
+          "globalFallKg": 13933.236781185584,
+          "surfaceWaterKg": 2227087220.873118,
+          "fineWaterKg": 31827.700553612995,
+          "airWaterKg": 16812468344.874632
+        }
+      ],
+      "archives": [
+        {
+          "name": "cold_strong-step0.npz",
+          "bytes": 218713,
+          "sha256": "401d14b82343ba4eaddf03c70ea2c60a2bef8f8a1fc2b0d675e85ddc86574fab"
+        },
+        {
+          "name": "cold_strong-step1.npz",
+          "bytes": 239948,
+          "sha256": "250173375f18bb17c232f5c1cafe41bb36efb65d72eb14e7ff7a3a812f13b938"
+        },
+        {
+          "name": "cold_strong-step2.npz",
+          "bytes": 247093,
+          "sha256": "d25d0f506b884c7e0f8ad91dc3ca8dd8ec0c3f8a9e02051d67f914e43c36a47b"
+        }
+      ]
+    },
+    {
+      "label": "cold_weak",
+      "case": "valles_cold",
+      "mode": "weak",
+      "config": {
+        "seed_fraction": 0.01,
+        "Tg": 200.0,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": 180.0,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "28c86352458198e036ab9e7ad88ffee92c3c8cb2198c5dda2ea5374ab4911670",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5566792025.305067,
+      "openingBulkKg": 2226716810.122027,
+      "openingVaporSeedKg": 11246044495.565792,
+      "openingConditionalGroundEnergyDeltaJ": -527077657989917.1,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 3.649787138768813e+16,
+      "openingUpperEnergyDeltaJ": -2.6658797492397015e+19,
+      "openingBulkGroundEnergyJ": 1.924213368061199e+19,
+      "openingBulkT": 180.0,
+      "inactiveFinePoreSourceKg": 593.4416344422586,
+      "openingBankResidualKg": 0.000274658203125,
+      "closingBankResidualKg": 0.000274658203125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045769544146e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045770813151e+26
+      ],
+      "totalResidual": [
+        -0.625,
+        -1.296401023864746e-06,
+        172032.0,
+        -1956707936.0
+      ],
+      "finalFineWaterKg": 31824.254692536804,
+      "finalSurfaceWaterKg": 2227087220.8731756,
+      "finalAirWaterKg": 16812468348.32043,
+      "cumulativeGroundRelativeKE_J": 2.7047144509785176e-13,
+      "cumulativeFineAngularJ": -34124221.13712472,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.68486480242,
+            "parentPressureShiftPa": -1.2732925824820995e-11,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 290709.42060601886,
+            "vaporEscrowKg": 3.5848728576998155,
+            "netVaporKg": -1.723398811599052,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.723398811599052,
+            "pistonWorkJ": -3413664176.458023,
+            "gasInternalDeltaJ": -9412168838.258442,
+            "gasEnthalpyDeltaJ": -12825833014.716461,
+            "parentHplusKDeltaJ": -12825802080.171772,
+            "groundEnergyDeltaJ": 12825804998.957157,
+            "analyticAirEnergyDeltaJ": -12825804998.954868,
+            "analyticEnergyResidualJ": 0.002288818359375,
+            "actualAirEnergyDeltaJ": -12825815920.463993,
+            "representedEnergyResidualJ": -10921.5068359375,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 2.7047144509785176e-13,
+            "angularGroundRelative": -34124221.13712472,
+            "angularGroundMass": 1327651502.7557514,
+            "analyticAirJ": -1293527281.6186266,
+            "actualAirJ": -1304939891.3940866,
+            "representedJResidual": -11412609.775460005,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": -1.7217033041097436,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.7233985632260698,
+            "waterHorizontalResidualKg": 6.029808878871279e-07,
+            "workJ": -1744201928.0072088,
+            "phiJ": 0.0,
+            "workProductResidualJ": 1035.26855802536,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812838760.79498,
+            "waterAirAfterKg": 16812838759.07158,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31824.254692536804,
+            "horizontalEnergyRel": 3.5563556519780685e-18,
+            "maxLocalPhaseResidual": 2.7755575615628914e-17,
+            "maxLocalEnergyResidualJ": 0.008528202772140503,
+            "maxLocalPVResidualJ": 4.470348358154297e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.73254850340636e+16,
+          "contactHorizontalResidual": [
+            -0.4375,
+            -1.296401023864746e-06,
+            401408.0,
+            469481744.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            425984.0,
+            150994944.0
+          ],
+          "wholeResidual": [
+            -0.4375,
+            -1.296401023864746e-06,
+            827392.0,
+            620476688.0
+          ],
+          "wholeRelative": [
+            9.492231534047305e-19,
+            6.808976460859912e-17,
+            8.384422507766857e-18,
+            9.90977432942685e-19
+          ],
+          "inertialRelative": 7.505966212015449e-18,
+          "parentT": [
+            260.00026856395044,
+            260.0002685448251,
+            260.00320835277984,
+            259.9991594355787,
+            259.9991593737112,
+            259.9991593737113
+          ],
+          "parentPb": [
+            10776.68486480242,
+            10776.684864802408,
+            10776.962550926699,
+            10776.962550926699,
+            10776.962550926699,
+            10776.962549898339
+          ],
+          "parentPi": [
+            3180.504157072647,
+            3180.504157072647,
+            3180.751725186536,
+            3180.751725186536,
+            3180.751725070153,
+            3180.751725070153
+          ],
+          "parentU": [
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.610980941470013e-07
+            ],
+            [
+              3.926771633286902e-06,
+              2.6556158244156474e-06,
+              8.906475428171954e-07
+            ],
+            [
+              3.927599663071063e-06,
+              2.6562430701808316e-06,
+              8.906561988026582e-07
+            ],
+            [
+              3.927599663306142e-06,
+              2.6562430703589076e-06,
+              8.906561988051155e-07
+            ],
+            [
+              3.927599663306142e-06,
+              2.656243070358908e-06,
+              8.906561988051157e-07
+            ]
+          ],
+          "parentMixMassKg": 49208138069.77051,
+          "parentFallKg": 13972.820650057241,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123464.00668955057,
+          "parentGroundAngular": 1901966.7977910223,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123464.00668955057,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085386425503.07,
+          "globalFallKg": 13972.820650057241,
+          "surfaceWaterKg": 2226840274.1287165,
+          "fineWaterKg": 31824.254692536804,
+          "airWaterKg": 16812715295.06489
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.962549898339,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 290718.1516454498,
+            "vaporEscrowKg": 3.584966640417216,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812715295.06489,
+            "waterAirAfterKg": 16812715295.06489,
+            "heldGroundWaterBeforeKg": 31824.254692536804,
+            "heldGroundWaterAfterKg": 31824.254692536804,
+            "horizontalEnergyRel": -4.522314972413212e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              6.938893903907228e-18,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 3.65872474771548e+16,
+          "contactHorizontalResidual": [
+            0.71875,
+            0.0,
+            565248.0,
+            -3727647728.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            -581632.0,
+            687865856.0
+          ],
+          "wholeResidual": [
+            0.71875,
+            0.0,
+            -16384.0,
+            -3039781872.0
+          ],
+          "wholeRelative": [
+            1.5594380377363429e-18,
+            0.0,
+            1.6602816847063082e-19,
+            4.854904776406797e-18
+          ],
+          "inertialRelative": 1.9970948056269333e-18,
+          "parentT": [
+            259.9991593737113,
+            259.9991593737113,
+            260.00476921631736,
+            260.0007218394419,
+            260.0007217776504,
+            260.00072177765037
+          ],
+          "parentPb": [
+            10776.962549898339,
+            10776.962549898339,
+            10777.487008373366,
+            10777.487008373366,
+            10777.487008373366,
+            10777.48700734496
+          ],
+          "parentPi": [
+            3180.751725070153,
+            3180.751725070153,
+            3181.2310416895925,
+            3181.2310416895925,
+            3181.2310415733505,
+            3181.2310415733505
+          ],
+          "parentU": [
+            [
+              3.927599663306142e-06,
+              2.656243070358908e-06,
+              8.906561988051157e-07
+            ],
+            [
+              3.927599663306142e-06,
+              2.656243070358908e-06,
+              8.906561988051157e-07
+            ],
+            [
+              1.1975710739021087e-05,
+              8.171236855305717e-06,
+              2.5238324584242717e-06
+            ],
+            [
+              1.1977999545373314e-05,
+              8.17329093264194e-06,
+              2.52300334089555e-06
+            ],
+            [
+              1.197799954602229e-05,
+              8.173290933224361e-06,
+              2.5230033406604588e-06
+            ],
+            [
+              1.1977999546022292e-05,
+              8.173290933224361e-06,
+              2.523003340660459e-06
+            ]
+          ],
+          "parentMixMassKg": 49210716979.01905,
+          "parentFallKg": 13955.94552626928,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123469.37543270568,
+          "parentGroundAngular": 5818338.127958968,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123469.37543270568,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085420743953.953,
+          "globalFallKg": 13955.94552626928,
+          "surfaceWaterKg": 2226963743.504149,
+          "fineWaterKg": 31824.254692536804,
+          "airWaterKg": 16812591825.689459
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10777.48700734496,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 290730.55232414446,
+            "vaporEscrowKg": 3.5850985402569076,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812591825.689459,
+            "waterAirAfterKg": 16812591825.689459,
+            "heldGroundWaterBeforeKg": 31824.254692536804,
+            "heldGroundWaterAfterKg": 31824.254692536804,
+            "horizontalEnergyRel": -8.12252815402784e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 7.298780584668864e+16,
+          "contactHorizontalResidual": [
+            -0.90625,
+            0.0,
+            -1236992.0,
+            613592192.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            598016.0,
+            -150994944.0
+          ],
+          "wholeResidual": [
+            -0.90625,
+            0.0,
+            -638976.0,
+            462597248.0
+          ],
+          "wholeRelative": [
+            1.9662479606240846e-18,
+            0.0,
+            6.4750985703546025e-18,
+            7.388245878939301e-19
+          ],
+          "inertialRelative": 5.221677011807722e-18,
+          "parentT": [
+            260.00072177765037,
+            260.00072177765037,
+            260.0089993139467,
+            260.004953812277,
+            260.0049537505878,
+            260.00495375058784
+          ],
+          "parentPb": [
+            10777.48700734496,
+            10777.48700734496,
+            10778.258053867215,
+            10778.258053867215,
+            10778.258053867215,
+            10778.258052838744
+          ],
+          "parentPi": [
+            3181.2310415733505,
+            3181.2310415733505,
+            3181.94198662849,
+            3181.94198662849,
+            3181.941986512437,
+            3181.941986512437
+          ],
+          "parentU": [
+            [
+              1.1977999546022292e-05,
+              8.173290933224361e-06,
+              2.523003340660459e-06
+            ],
+            [
+              1.1977999546022292e-05,
+              8.173290933224361e-06,
+              2.523003340660459e-06
+            ],
+            [
+              2.8344800388161596e-05,
+              1.9367391374649953e-05,
+              5.901001791821875e-06
+            ],
+            [
+              2.8349057834833533e-05,
+              1.9371763734381057e-05,
+              5.897990511031577e-06
+            ],
+            [
+              2.834905783603863e-05,
+              1.9371763735618684e-05,
+              5.897990510179213e-06
+            ],
+            [
+              2.834905783603863e-05,
+              1.9371763735618684e-05,
+              5.897990510179213e-06
+            ]
+          ],
+          "parentMixMassKg": 49215146878.17266,
+          "parentFallKg": 13933.236781191166,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123477.36902662193,
+          "parentGroundAngular": 13778209.092892347,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123477.36902662193,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085455147499.023,
+          "globalFallKg": 13933.236781191166,
+          "surfaceWaterKg": 2227087220.8731756,
+          "fineWaterKg": 31824.254692536804,
+          "airWaterKg": 16812468348.32043
+        }
+      ],
+      "archives": [
+        {
+          "name": "cold_weak-step0.npz",
+          "bytes": 218713,
+          "sha256": "401d14b82343ba4eaddf03c70ea2c60a2bef8f8a1fc2b0d675e85ddc86574fab"
+        },
+        {
+          "name": "cold_weak-step1.npz",
+          "bytes": 239306,
+          "sha256": "d65186eee4bb96eeb03fbb3f6696327567281ef95027720f6e22389f818c9e1c"
+        },
+        {
+          "name": "cold_weak-step2.npz",
+          "bytes": 246442,
+          "sha256": "008f12cbb6bf2e99d9d9156019c191c8aa70679b953c4e721be68e391b3d9704"
+        }
+      ]
+    },
+    {
+      "label": "cold_closed",
+      "case": "valles_cold",
+      "mode": "closed",
+      "config": {
+        "seed_fraction": 0.01,
+        "Tg": 200.0,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": 180.0,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "28c86352458198e036ab9e7ad88ffee92c3c8cb2198c5dda2ea5374ab4911670",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5566792025.305067,
+      "openingBulkKg": 2226716810.122027,
+      "openingVaporSeedKg": 11246044495.565792,
+      "openingConditionalGroundEnergyDeltaJ": -527077657989917.1,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 3.649787138768813e+16,
+      "openingUpperEnergyDeltaJ": -2.6658797492397015e+19,
+      "openingBulkGroundEnergyJ": 1.924213368061199e+19,
+      "openingBulkT": 180.0,
+      "inactiveFinePoreSourceKg": 593.4416344422586,
+      "openingBankResidualKg": 0.000274658203125,
+      "closingBankResidualKg": 0.000274658203125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045769544146e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045770813151e+26
+      ],
+      "totalResidual": [
+        0.0,
+        -3.0919909477233887e-06,
+        311296.0,
+        -1898769504.0
+      ],
+      "finalFineWaterKg": 31822.531293725206,
+      "finalSurfaceWaterKg": 2227087220.873234,
+      "finalAirWaterKg": 16812468350.043772,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 0.0,
+      "series": [
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.68486480242,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 290709.42060601886,
+            "vaporEscrowKg": 3.5848728576998155,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812838760.79498,
+            "waterAirAfterKg": 16812838760.79498,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": 3.3485305101663206e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              6.938893903907228e-18,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.73254850349852e+16,
+          "contactHorizontalResidual": [
+            0.0625,
+            0.0,
+            335872.0,
+            65906960.0
+          ],
+          "actualQ114LocalResidual": [
+            -0.1875,
+            0.0,
+            573440.0,
+            452984832.0
+          ],
+          "wholeResidual": [
+            -0.125,
+            0.0,
+            909312.0,
+            518891792.0
+          ],
+          "wholeRelative": [
+            2.7120661525849442e-19,
+            0.0,
+            9.21456335012001e-18,
+            8.287338846986459e-19
+          ],
+          "inertialRelative": 8.149599076930254e-18,
+          "parentT": [
+            260.00026856395044,
+            260.00026856395044,
+            260.00320837190435,
+            259.9991594547026,
+            259.99915939283505,
+            259.99915939283505
+          ],
+          "parentPb": [
+            10776.68486480242,
+            10776.68486480242,
+            10776.96255092661,
+            10776.96255092661,
+            10776.96255092661,
+            10776.962549898251
+          ],
+          "parentPi": [
+            3180.504157072647,
+            3180.504157072647,
+            3180.7517251864833,
+            3180.7517251864833,
+            3180.7517250701003,
+            3180.7517250701003
+          ],
+          "parentU": [
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              3.92677163319621e-06,
+              2.655615824534791e-06,
+              8.906475423159211e-07
+            ],
+            [
+              3.927599662978433e-06,
+              2.6562430702984743e-06,
+              8.906561983014511e-07
+            ],
+            [
+              3.927599663213512e-06,
+              2.6562430704765507e-06,
+              8.906561983039086e-07
+            ],
+            [
+              3.927599663213512e-06,
+              2.6562430704765507e-06,
+              8.906561983039086e-07
+            ]
+          ],
+          "parentMixMassKg": 49208138065.492966,
+          "parentFallKg": 13972.820650058298,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123464.00670880024,
+          "parentGroundAngular": 1901966.7980865885,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123464.00670880024,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085386425498.793,
+          "globalFallKg": 13972.820650058298,
+          "surfaceWaterKg": 2226840274.1287355,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812715296.78827
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.962549898251,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 290718.1516240629,
+            "vaporEscrowKg": 3.5849666407028473,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812715296.788269,
+            "waterAirAfterKg": 16812715296.788269,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": -3.477390959223657e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              1.1920928955078125e-07,
+              0.0
+            ]
+          },
+          "terrainTorque": 3.65872474714524e+16,
+          "contactHorizontalResidual": [
+            0.0625,
+            0.0,
+            598016.0,
+            -3369623792.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            -630784.0,
+            553648128.0
+          ],
+          "wholeResidual": [
+            0.0625,
+            0.0,
+            -32768.0,
+            -2815975664.0
+          ],
+          "wholeRelative": [
+            1.3560330762924721e-19,
+            0.0,
+            3.3205633694126163e-19,
+            4.497458790490116e-18
+          ],
+          "inertialRelative": 2.001579375567903e-18,
+          "parentT": [
+            259.99915939283505,
+            259.99915939283505,
+            260.0047692354397,
+            260.00072185856357,
+            260.0007217967721,
+            260.0007217967721
+          ],
+          "parentPb": [
+            10776.962549898251,
+            10776.962549898251,
+            10777.48700837307,
+            10777.48700837307,
+            10777.48700837307,
+            10777.487007344664
+          ],
+          "parentPi": [
+            3180.7517250701003,
+            3180.7517250701003,
+            3181.2310416894334,
+            3181.2310416894334,
+            3181.2310415731913,
+            3181.2310415731913
+          ],
+          "parentU": [
+            [
+              3.927599663213512e-06,
+              2.6562430704765507e-06,
+              8.906561983039086e-07
+            ],
+            [
+              3.927599663213512e-06,
+              2.6562430704765507e-06,
+              8.906561983039086e-07
+            ],
+            [
+              1.1975710767911508e-05,
+              8.171236877849021e-06,
+              2.523832456972758e-06
+            ],
+            [
+              1.1977999574260188e-05,
+              8.173290955182301e-06,
+              2.5230033394446776e-06
+            ],
+            [
+              1.1977999574909166e-05,
+              8.173290955764723e-06,
+              2.5230033392095866e-06
+            ],
+            [
+              1.1977999574909166e-05,
+              8.173290955764723e-06,
+              2.523003339209587e-06
+            ]
+          ],
+          "parentMixMassKg": 49210716974.74155,
+          "parentFallKg": 13955.94552627295,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123469.3754519541,
+          "parentGroundAngular": 5818338.143586514,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123469.3754519541,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085420743949.676,
+          "globalFallKg": 13955.94552627295,
+          "surfaceWaterKg": 2226963743.5041876,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812591827.412819
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10777.487007344664,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 290730.55230275344,
+            "vaporEscrowKg": 3.5850985405425195,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812591827.412819,
+            "waterAirAfterKg": 16812591827.412819,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": -7.769000361903729e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              6.938893903907228e-18,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 7.298780582708544e+16,
+          "contactHorizontalResidual": [
+            0.0625,
+            0.0,
+            -1155072.0,
+            532532096.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -3.0919909477233887e-06,
+            589824.0,
+            -134217728.0
+          ],
+          "wholeResidual": [
+            0.0625,
+            -3.0919909477233887e-06,
+            -565248.0,
+            398314368.0
+          ],
+          "wholeRelative": [
+            1.3560330762924721e-19,
+            1.6239800179637147e-16,
+            5.727971812236764e-18,
+            6.361569379457943e-19
+          ],
+          "inertialRelative": 4.625834732679529e-18,
+          "parentT": [
+            260.0007217967721,
+            260.0007217967721,
+            260.0089993330662,
+            260.0049538313959,
+            260.0049537697066,
+            260.0049537697067
+          ],
+          "parentPb": [
+            10777.487007344664,
+            10777.487007344664,
+            10778.258053866606,
+            10778.258053866606,
+            10778.258053866606,
+            10778.258052838135
+          ],
+          "parentPi": [
+            3181.2310415731913,
+            3181.2310415731913,
+            3181.941986628172,
+            3181.941986628172,
+            3181.9419865121185,
+            3181.9419865121185
+          ],
+          "parentU": [
+            [
+              1.1977999574909166e-05,
+              8.173290955764723e-06,
+              2.523003339209587e-06
+            ],
+            [
+              1.1977999574909166e-05,
+              8.173290955764723e-06,
+              2.523003339209587e-06
+            ],
+            [
+              2.8344800387652956e-05,
+              1.936739137532012e-05,
+              5.901001789005305e-06
+            ],
+            [
+              2.834905783432294e-05,
+              1.937176373504903e-05,
+              5.89799050821688e-06
+            ],
+            [
+              2.834905783552804e-05,
+              1.9371763736286657e-05,
+              5.897990507364516e-06
+            ],
+            [
+              2.8349057835528036e-05,
+              1.9371763736286657e-05,
+              5.897990507364516e-06
+            ]
+          ],
+          "parentMixMassKg": 49215146873.89518,
+          "parentFallKg": 13933.236781199,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123477.36904586904,
+          "parentGroundAngular": 13778209.095039407,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123477.36904586904,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085455147494.746,
+          "globalFallKg": 13933.236781199,
+          "surfaceWaterKg": 2227087220.873234,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812468350.043772
+        }
+      ],
+      "archives": [
+        {
+          "name": "cold_closed-step0.npz",
+          "bytes": 218021,
+          "sha256": "0c93a9c0aebc49500e2cd08c0912602422ced57b473a561bce3bb0f61a80fa66"
+        },
+        {
+          "name": "cold_closed-step1.npz",
+          "bytes": 239220,
+          "sha256": "62616e91cf6a932bb845a89435a285e9fb308e07515519fdbac0ba99f299d21c"
+        },
+        {
+          "name": "cold_closed-step2.npz",
+          "bytes": 246366,
+          "sha256": "ad4887d0d7f24c9c643b1bfc9e3cf36c728c91d4c409ee8c78993d0a8c04321f"
+        }
+      ]
+    },
+    {
+      "label": "cold_sealed",
+      "case": "valles_cold",
+      "mode": "sealed",
+      "config": {
+        "seed_fraction": 0.01,
+        "Tg": 200.0,
+        "wind_ms": null,
+        "upper_fraction": 0.005,
+        "bulk_fraction": 0.002,
+        "upperT": 185.0,
+        "bulkT": 180.0,
+        "K": 1000.0,
+        "k": 3e-08,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 3,
+        "omega": 7.088e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "28c86352458198e036ab9e7ad88ffee92c3c8cb2198c5dda2ea5374ab4911670",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 5566792025.305067,
+      "openingBulkKg": 2226716810.122027,
+      "openingVaporSeedKg": 11246044495.565792,
+      "openingConditionalGroundEnergyDeltaJ": -527077657989917.1,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 3.649787138768813e+16,
+      "openingUpperEnergyDeltaJ": -2.6658797492397015e+19,
+      "openingBulkGroundEnergyJ": 1.924213368061199e+19,
+      "openingBulkT": 180.0,
+      "inactiveFinePoreSourceKg": 593.4416344422586,
+      "openingBankResidualKg": 0.000274658203125,
+      "closingBankResidualKg": 0.000274658203125,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045769544146e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        19039587393.4483,
+        9.868204986491921e+22,
+        2.456045770813151e+26
+      ],
+      "totalResidual": [
+        -0.34375,
+        0.0,
+        319488.0,
+        -1448249440.0
+      ],
+      "finalFineWaterKg": 31822.531293725206,
+      "finalSurfaceWaterKg": 2227087220.873234,
+      "finalAirWaterKg": 16812468350.043776,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 0.0,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10776.68486480242,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 3.637978807091713e-12,
+            "dryEscrowKg": 290709.42060601886,
+            "vaporEscrowKg": 3.5848728576998155,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": -3413505137.20269,
+            "gasInternalDeltaJ": -9406928400.711512,
+            "gasEnthalpyDeltaJ": -12820433537.914198,
+            "parentHplusKDeltaJ": -12820433537.914198,
+            "groundEnergyDeltaJ": 12820433537.914062,
+            "analyticAirEnergyDeltaJ": -12820433537.914198,
+            "analyticEnergyResidualJ": -0.0001354217529296875,
+            "actualAirEnergyDeltaJ": -12820426459.242619,
+            "representedEnergyResidualJ": 7078.671443939209,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": -1744155544.0442502,
+            "phiJ": 0.0,
+            "workProductResidualJ": 1112.1781976222992,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812838760.79498,
+            "waterAirAfterKg": 16812838760.79498,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": 3.2595503087479615e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.01053360104560852,
+            "maxLocalPVResidualJ": 3.2782554626464844e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 1.73254850349852e+16,
+          "contactHorizontalResidual": [
+            -0.4375,
+            0.0,
+            393216.0,
+            485337360.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            475136.0,
+            150994944.0
+          ],
+          "wholeResidual": [
+            -0.4375,
+            0.0,
+            868352.0,
+            636332304.0
+          ],
+          "wholeRelative": [
+            9.492231534047305e-19,
+            0.0,
+            8.799492928943434e-18,
+            1.016300797938156e-18
+          ],
+          "inertialRelative": 7.868475161806859e-18,
+          "parentT": [
+            260.00026856395044,
+            260.00026854482473,
+            260.0032083527795,
+            259.99915943557835,
+            259.9991593737109,
+            259.9991593737109
+          ],
+          "parentPb": [
+            10776.68486480242,
+            10776.68486480242,
+            10776.962550926713,
+            10776.962550926713,
+            10776.962550926713,
+            10776.962549898353
+          ],
+          "parentPi": [
+            3180.504157072647,
+            3180.504157072647,
+            3180.751725186536,
+            3180.751725186536,
+            3180.751725070153,
+            3180.751725070153
+          ],
+          "parentU": [
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              4.543482217675005e-07,
+              2.8547597334275775e-07,
+              1.6109809414700127e-07
+            ],
+            [
+              3.926771633287964e-06,
+              2.6556158244142375e-06,
+              8.90647542823105e-07
+            ],
+            [
+              3.927599663072124e-06,
+              2.6562430701794247e-06,
+              8.906561988085553e-07
+            ],
+            [
+              3.927599663307202e-06,
+              2.656243070357501e-06,
+              8.906561988110127e-07
+            ],
+            [
+              3.927599663307202e-06,
+              2.656243070357501e-06,
+              8.906561988110127e-07
+            ]
+          ],
+          "parentMixMassKg": 49208138069.77037,
+          "parentFallKg": 13972.820650057462,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123464.00670880073,
+          "parentGroundAngular": 1901966.7980875685,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123464.00670880073,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085386425503.07,
+          "globalFallKg": 13972.820650057462,
+          "surfaceWaterKg": 2226840274.1287355,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812715296.78827
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10776.962549898353,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 3.637978807091713e-12,
+            "dryEscrowKg": 290718.1516454494,
+            "vaporEscrowKg": 3.5849666409665524,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": -3413461518.559577,
+            "gasInternalDeltaJ": -9406808196.45544,
+            "gasEnthalpyDeltaJ": -12820269715.015018,
+            "parentHplusKDeltaJ": -12820269715.015018,
+            "groundEnergyDeltaJ": 12820269715.023438,
+            "analyticAirEnergyDeltaJ": -12820269715.015018,
+            "analyticEnergyResidualJ": 0.008419036865234375,
+            "actualAirEnergyDeltaJ": -12820267164.82228,
+            "representedEnergyResidualJ": 2550.201156616211,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": -1744188224.273836,
+            "phiJ": 0.0,
+            "workProductResidualJ": 606.0702133178711,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812715296.78827,
+            "waterAirAfterKg": 16812715296.78827,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": -3.583417739882557e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.012842267751693726,
+            "maxLocalPVResidualJ": 3.8743019104003906e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              6.938893903907228e-18,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 3.658724747893656e+16,
+          "contactHorizontalResidual": [
+            0.46875,
+            0.0,
+            696320.0,
+            -3343553520.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            3.0901283025741577e-06,
+            -737280.0,
+            553648128.0
+          ],
+          "wholeResidual": [
+            0.46875,
+            3.0901283025741577e-06,
+            -40960.0,
+            -2789905392.0
+          ],
+          "wholeRelative": [
+            1.0170248072193541e-18,
+            1.6230017167480738e-16,
+            4.1507042117657704e-19,
+            4.4558213660351335e-18
+          ],
+          "inertialRelative": 2.0562275939492962e-18,
+          "parentT": [
+            259.9991593737109,
+            259.9991593545855,
+            260.0047691971924,
+            260.00072182031755,
+            260.0007217585261,
+            260.0007217585261
+          ],
+          "parentPb": [
+            10776.962549898353,
+            10776.962549898353,
+            10777.487008373484,
+            10777.487008373484,
+            10777.487008373484,
+            10777.487007345078
+          ],
+          "parentPi": [
+            3180.751725070153,
+            3180.751725070153,
+            3181.2310416896457,
+            3181.2310416896457,
+            3181.2310415734037,
+            3181.2310415734037
+          ],
+          "parentU": [
+            [
+              3.927599663307202e-06,
+              2.656243070357501e-06,
+              8.906561988110127e-07
+            ],
+            [
+              3.927599663307202e-06,
+              2.656243070357501e-06,
+              8.906561988110127e-07
+            ],
+            [
+              1.1975710739121187e-05,
+              8.171236855174053e-06,
+              2.523832458977973e-06
+            ],
+            [
+              1.19779995454717e-05,
+              8.173290932509073e-06,
+              2.5230033414489753e-06
+            ],
+            [
+              1.1977999546120676e-05,
+              8.173290933091494e-06,
+              2.5230033412138843e-06
+            ],
+            [
+              1.1977999546120676e-05,
+              8.173290933091494e-06,
+              2.5230033412138843e-06
+            ]
+          ],
+          "parentMixMassKg": 49210716983.29563,
+          "parentFallKg": 13955.945526268779,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123469.37545195592,
+          "parentGroundAngular": 5818338.128865222,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123469.37545195592,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085420743958.229,
+          "globalFallKg": 13955.945526268779,
+          "surfaceWaterKg": 2226963743.5041876,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812591827.41282
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": false,
+            "parent": 83,
+            "pressurePa": 10777.487007345078,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 3.637978807091713e-12,
+            "dryEscrowKg": 290730.55234553094,
+            "vaporEscrowKg": 3.5850985410699376,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": -3413612977.312538,
+            "gasInternalDeltaJ": -9407225585.910736,
+            "gasEnthalpyDeltaJ": -12820838563.223278,
+            "parentHplusKDeltaJ": -12820838563.223278,
+            "groundEnergyDeltaJ": 12820838563.195312,
+            "analyticAirEnergyDeltaJ": -12820838563.223278,
+            "analyticEnergyResidualJ": -0.027965545654296875,
+            "actualAirEnergyDeltaJ": -12820824695.293459,
+            "representedEnergyResidualJ": 13867.901853561401,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": -1744368581.722313,
+            "phiJ": 0.0,
+            "workProductResidualJ": -1561.337944984436,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 16812591827.41282,
+            "waterAirAfterKg": 16812591827.41282,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31822.531293725206,
+            "horizontalEnergyRel": -8.286267353452952e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.012643247842788696,
+            "maxLocalPVResidualJ": 4.470348358154297e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              6.938893903907228e-18,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": 7.298780585562048e+16,
+          "contactHorizontalResidual": [
+            -0.375,
+            0.0,
+            -1204224.0,
+            772432512.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -3.0901283025741577e-06,
+            696320.0,
+            -67108864.0
+          ],
+          "wholeResidual": [
+            -0.375,
+            -3.0901283025741577e-06,
+            -507904.0,
+            705323648.0
+          ],
+          "wholeRelative": [
+            8.136198457754832e-19,
+            1.6230017167480735e-16,
+            5.146873222589555e-18,
+            1.1264884428483314e-18
+          ],
+          "inertialRelative": 3.944428276418547e-18,
+          "parentT": [
+            260.0007217585261,
+            260.00072173940003,
+            260.00899927569816,
+            260.0049537740298,
+            260.0049537123406,
+            260.0049537123406
+          ],
+          "parentPb": [
+            10777.487007345078,
+            10777.487007345078,
+            10778.258053867645,
+            10778.258053867645,
+            10778.258053867645,
+            10778.258052839175
+          ],
+          "parentPi": [
+            3181.2310415734037,
+            3181.2310415734037,
+            3181.941986628702,
+            3181.941986628702,
+            3181.9419865126492,
+            3181.9419865126492
+          ],
+          "parentU": [
+            [
+              1.1977999546120676e-05,
+              8.173290933091494e-06,
+              2.5230033412138843e-06
+            ],
+            [
+              1.1977999546120676e-05,
+              8.173290933091494e-06,
+              2.5230033412138843e-06
+            ],
+            [
+              2.834480038845991e-05,
+              1.9367391374256557e-05,
+              5.901001793474704e-06
+            ],
+            [
+              2.83490578351305e-05,
+              1.9371763733987265e-05,
+              5.897990512682722e-06
+            ],
+            [
+              2.83490578363356e-05,
+              1.937176373522489e-05,
+              5.897990511830358e-06
+            ],
+            [
+              2.8349057836335597e-05,
+              1.937176373522489e-05,
+              5.8979905118303575e-06
+            ]
+          ],
+          "parentMixMassKg": 49215146886.725044,
+          "parentFallKg": 13933.236781187165,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 123477.36904587345,
+          "parentGroundAngular": 13778209.095039606,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 123477.36904587345,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 10085455147507.574,
+          "globalFallKg": 13933.236781187165,
+          "surfaceWaterKg": 2227087220.873234,
+          "fineWaterKg": 31822.53129372521,
+          "airWaterKg": 16812468350.043776
+        }
+      ],
+      "archives": [
+        {
+          "name": "cold_sealed-step0.npz",
+          "bytes": 218286,
+          "sha256": "fd99d25576df890a64d69d1aff399b6bd78dab606c20c1e23abea8009448d606"
+        },
+        {
+          "name": "cold_sealed-step1.npz",
+          "bytes": 239505,
+          "sha256": "6c3ce950ec6e028b0f473b33c4234abeb8b190ec0b8f5a761ce34c77cbc0f115"
+        },
+        {
+          "name": "cold_sealed-step2.npz",
+          "bytes": 246671,
+          "sha256": "186fb39b2047da9b79fbee119d540715bffc7050f306097e0ed39fdb505b4005"
+        }
+      ]
+    },
+    {
+      "label": "dry",
+      "case": "valles_zero",
+      "mode": "closed",
+      "config": {
+        "seed_fraction": 0.0,
+        "Tg": null,
+        "wind_ms": null,
+        "upper_fraction": 0.0,
+        "bulk_fraction": 0.0,
+        "upperT": 185.0,
+        "bulkT": null,
+        "K": 0.0,
+        "k": 0.0,
+        "r": 3e-06,
+        "dt": 30.0,
+        "steps": 2,
+        "omega": 7.088e-05,
+        "fall": false,
+        "settle": false
+      },
+      "sourceSHA": "dc730a9c19a3a00e7a074746de1833bf17c174af2bd3b759d1b573b60ff45a4f",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 0.0,
+      "openingBulkKg": 0.0,
+      "openingVaporSeedKg": 0.0,
+      "openingConditionalGroundEnergyDeltaJ": 0.0,
+      "openingWindEnergyDeltaJ": 0.0,
+      "openingVaporSeedH_J": 0.0,
+      "openingUpperEnergyDeltaJ": 0.0,
+      "openingBulkGroundEnergyJ": 2.9931197497421193e+19,
+      "openingBulkT": 279.99935112717105,
+      "inactiveFinePoreSourceKg": 0.0,
+      "openingBankResidualKg": 0.0,
+      "closingBankResidualKg": 0.0,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        0.0,
+        9.873276809265562e+22,
+        2.4560456266391683e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        0.0,
+        9.873276809265562e+22,
+        2.4560456264211963e+26
+      ],
+      "totalResidual": [
+        0.8125,
+        0.0,
+        729088.0,
+        -461794272.0
+      ],
+      "finalFineWaterKg": 0.0,
+      "finalSurfaceWaterKg": 0.0,
+      "finalAirWaterKg": 0.0,
+      "cumulativeGroundRelativeKE_J": 0.0,
+      "cumulativeFineAngularJ": 0.0,
+      "series": [
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.431671157512,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269946.8740783814,
+            "vaporEscrowKg": 0.0,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 0.0,
+            "waterAirAfterKg": 0.0,
+            "heldGroundWaterBeforeKg": 0.0,
+            "heldGroundWaterAfterKg": 0.0,
+            "horizontalEnergyRel": 1.4322093930589713e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": -5450191701196560.0,
+          "contactHorizontalResidual": [
+            0.3125,
+            0.0,
+            24576.0,
+            72269584.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wholeResidual": [
+            0.3125,
+            0.0,
+            24576.0,
+            72269584.0
+          ],
+          "wholeRelative": [
+            6.78016538146236e-19,
+            0.0,
+            2.4891432170661606e-19,
+            1.1542339658723125e-19
+          ],
+          "inertialRelative": 2.5570997311065934e-19,
+          "parentT": [
+            279.99935112717105,
+            279.99935112717105,
+            279.9980535312441,
+            279.9980535312441,
+            279.9980535312441,
+            279.9980535312441
+          ],
+          "parentPb": [
+            10776.431671157512,
+            10776.431671157512,
+            10776.267037768854,
+            10776.267037768854,
+            10776.267037768854,
+            10776.267037768854
+          ],
+          "parentPi": [
+            3180.4022758806277,
+            3180.4022758806277,
+            3180.3227596678694,
+            3180.3227596678694,
+            3180.3227596678694,
+            3180.3227596678694
+          ],
+          "parentU": [
+            [
+              2.2431459125313075e-07,
+              3.2641273169665466e-07,
+              -4.1447082626812956e-07
+            ],
+            [
+              2.2431459125313075e-07,
+              3.2641273169665466e-07,
+              -4.1447082626812956e-07
+            ],
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ],
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ],
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ],
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ]
+          ],
+          "parentMixMassKg": 0.0,
+          "parentFallKg": 0.0,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 0.0,
+          "globalFallKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "fineWaterKg": 0.0,
+          "airWaterKg": 0.0
+        },
+        {
+          "contact": {
+            "contact_on": false,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.267037768854,
+            "parentPressureShiftPa": 0.0,
+            "parcelPressureFinalMismatchPa": 0.0,
+            "dryEscrowKg": 269944.0010504441,
+            "vaporEscrowKg": 0.0,
+            "netVaporKg": 0.0,
+            "evaporatedKg": 0.0,
+            "condensedKg": -0.0,
+            "pistonWorkJ": 0.0,
+            "gasInternalDeltaJ": 0.0,
+            "gasEnthalpyDeltaJ": 0.0,
+            "parentHplusKDeltaJ": 0.0,
+            "groundEnergyDeltaJ": 0.0,
+            "analyticAirEnergyDeltaJ": 0.0,
+            "analyticEnergyResidualJ": 0.0,
+            "actualAirEnergyDeltaJ": 0.0,
+            "representedEnergyResidualJ": 0.0,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 0.0,
+            "angularGroundRelative": 0.0,
+            "angularGroundMass": 0.0,
+            "analyticAirJ": 0.0,
+            "actualAirJ": 0.0,
+            "representedJResidual": 0.0,
+            "representedJULPbound": 1608999817.4329536,
+            "representedSigmaMassDeltaKg": 0.0,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": 0.0,
+            "waterHorizontalResidualKg": 0.0,
+            "workJ": 0.0,
+            "phiJ": 0.0,
+            "workProductResidualJ": 0.0,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 0.0,
+            "waterAirAfterKg": 0.0,
+            "heldGroundWaterBeforeKg": 0.0,
+            "heldGroundWaterAfterKg": 0.0,
+            "horizontalEnergyRel": 2.0976906443898e-18,
+            "maxLocalPhaseResidual": 0.0,
+            "maxLocalEnergyResidualJ": 0.0,
+            "maxLocalPVResidualJ": 0.0
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "terrainTorque": -1.63470055536612e+16,
+          "contactHorizontalResidual": [
+            0.5,
+            0.0,
+            704512.0,
+            -534063856.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wholeResidual": [
+            0.5,
+            0.0,
+            704512.0,
+            -534063856.0
+          ],
+          "wholeRelative": [
+            1.0848264610339777e-18,
+            0.0,
+            7.135543888922994e-18,
+            8.529655332455485e-19
+          ],
+          "inertialRelative": 5.740059875312441e-18,
+          "parentT": [
+            279.9980535312441,
+            279.9980535312441,
+            279.99610756270704,
+            279.99610756270704,
+            279.99610756270704,
+            279.99610756270704
+          ],
+          "parentPb": [
+            10776.267037768854,
+            10776.267037768854,
+            10776.020151899686,
+            10776.020151899686,
+            10776.020151899686,
+            10776.020151899686
+          ],
+          "parentPi": [
+            3180.3227596678694,
+            3180.3227596678694,
+            3180.2035114892965,
+            3180.2035114892965,
+            3180.2035114892965,
+            3180.2035114892965
+          ],
+          "parentU": [
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ],
+            [
+              -7.446100633050045e-08,
+              3.393881193887356e-07,
+              -1.0549804069904898e-06
+            ],
+            [
+              -1.71910022730269e-06,
+              -5.02629227101742e-07,
+              -2.1477618858115534e-06
+            ],
+            [
+              -1.71910022730269e-06,
+              -5.02629227101742e-07,
+              -2.1477618858115534e-06
+            ],
+            [
+              -1.71910022730269e-06,
+              -5.02629227101742e-07,
+              -2.1477618858115534e-06
+            ],
+            [
+              -1.71910022730269e-06,
+              -5.02629227101742e-07,
+              -2.1477618858115534e-06
+            ]
+          ],
+          "parentMixMassKg": 0.0,
+          "parentFallKg": 0.0,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 0.0,
+          "parentGroundAngular": 0.0,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 0.0,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 0.0,
+          "globalFallKg": 0.0,
+          "surfaceWaterKg": 0.0,
+          "fineWaterKg": 0.0,
+          "airWaterKg": 0.0
+        }
+      ],
+      "archives": [
+        {
+          "name": "dry-step0.npz",
+          "bytes": 191539,
+          "sha256": "379092e79e891e2d008589bab99cfc8edbe4a896598ee7b4fc3c65ef224befa0"
+        },
+        {
+          "name": "dry-step1.npz",
+          "bytes": 194596,
+          "sha256": "8a7eeb02118409a014c1e8f634636ebaf7e305b14f328ad497b997caed77533c"
+        }
+      ]
+    },
+    {
+      "label": "heldout",
+      "case": "valles_cold",
+      "mode": "strong",
+      "config": {
+        "seed_fraction": 0.006,
+        "Tg": 190.0,
+        "wind_ms": 3.7,
+        "upper_fraction": 0.003,
+        "bulk_fraction": 0.0015,
+        "upperT": 188.0,
+        "bulkT": 175.0,
+        "K": 432.1,
+        "k": 1.7e-08,
+        "r": 2.7e-06,
+        "dt": 17.0,
+        "steps": 2,
+        "omega": -5.7e-05,
+        "fall": true,
+        "settle": true
+      },
+      "sourceSHA": "28c86352458198e036ab9e7ad88ffee92c3c8cb2198c5dda2ea5374ab4911670",
+      "parent": 83,
+      "backgroundFraction": 0.9999691839241832,
+      "fineArea": 13726080.556203827,
+      "openingUpperKg": 3353570468.577719,
+      "openingBulkKg": 1676785234.2888596,
+      "openingVaporSeedKg": 6747626697.339475,
+      "openingConditionalGroundEnergyDeltaJ": -614924779669141.8,
+      "openingWindEnergyDeltaJ": 6242548107154537.0,
+      "openingVaporSeedH_J": 2.1898722832612876e+16,
+      "openingUpperEnergyDeltaJ": -2.5816076946007814e+19,
+      "openingBulkGroundEnergyJ": 1.870748532574435e+19,
+      "openingBulkT": 175.0,
+      "inactiveFinePoreSourceKg": 593.4416344422586,
+      "openingBankResidualKg": 6.103515625e-05,
+      "closingBankResidualKg": 6.103515625e-05,
+      "bankChangeKg": 0.0,
+      "openingBook": [
+        4.609032116744612e+17,
+        11778016462.661469,
+        9.868234948504456e+22,
+        -1.9749833928771475e+26
+      ],
+      "closingBook": [
+        4.609032116744612e+17,
+        11778016462.661465,
+        9.868234948504456e+22,
+        -1.9749833928011107e+26
+      ],
+      "totalResidual": [
+        1.3125,
+        -2.6766210794448853e-06,
+        638976.0,
+        1871126256.0
+      ],
+      "finalFineWaterKg": 31826.091978547654,
+      "finalSurfaceWaterKg": 1676833111.8560536,
+      "finalAirWaterKg": 10101151524.713432,
+      "cumulativeGroundRelativeKE_J": 24.37127577849978,
+      "cumulativeFineAngularJ": 99567250.58371085,
+      "series": [
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.628962034443,
+            "parentPressureShiftPa": -1.6370904631912708e-11,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 290711.294085169,
+            "vaporEscrowKg": 2.1509378618724426,
+            "netVaporKg": -1.78045790517442,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.78045790517442,
+            "pistonWorkJ": -3982555544.0329247,
+            "gasInternalDeltaJ": -10980060819.467592,
+            "gasEnthalpyDeltaJ": -14962616363.500515,
+            "parentHplusKDeltaJ": -14962584416.947695,
+            "groundEnergyDeltaJ": 14962587432.46046,
+            "analyticAirEnergyDeltaJ": -14962587432.367226,
+            "analyticEnergyResidualJ": 0.09323501586914062,
+            "actualAirEnergyDeltaJ": -14962578000.318647,
+            "representedEnergyResidualJ": 9432.141813278198,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 12.187234360918904,
+            "angularGroundRelative": 49787565.35601567,
+            "angularGroundMass": -1103014341.6536567,
+            "analyticAirJ": 1053226776.2976412,
+            "actualAirJ": 1087449909.4950721,
+            "representedJResidual": 34223133.19743097,
+            "representedJULPbound": 1331967626.5410008,
+            "representedSigmaMassDeltaKg": -1.8229799690573756,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.7804578634558887,
+            "waterHorizontalResidualKg": 1.3622056700413054e-06,
+            "workJ": -2034883583.247413,
+            "phiJ": 0.0,
+            "workProductResidualJ": 241.09902453422546,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 10101199405.841314,
+            "waterAirAfterKg": 10101199404.060858,
+            "heldGroundWaterBeforeKg": 31822.531293725206,
+            "heldGroundWaterAfterKg": 31824.31175163038,
+            "horizontalEnergyRel": 2.293663722229297e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.00948423147201538,
+            "maxLocalPVResidualJ": 4.172325134277344e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              0.0,
+              0.0,
+              0.000244140625
+            ]
+          },
+          "terrainTorque": 6375692347411848.0,
+          "contactHorizontalResidual": [
+            0.0625,
+            5.969777703285217e-07,
+            -98304.0,
+            -630230408.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -1.5450641512870789e-06,
+            745472.0,
+            318767104.0
+          ],
+          "wholeResidual": [
+            0.0625,
+            -9.480863809585571e-07,
+            647168.0,
+            -311463304.0
+          ],
+          "wholeRelative": [
+            1.3560330762924721e-19,
+            8.049626895701578e-17,
+            6.558092742796716e-18,
+            4.974451279526026e-19
+          ],
+          "inertialRelative": 6.048052493747781e-18,
+          "parentT": [
+            260.0002685639504,
+            260.00026854163735,
+            260.00173639955955,
+            260.00079752320875,
+            260.0007975105082,
+            260.00079751050816
+          ],
+          "parentPb": [
+            10776.628962034443,
+            10776.628962034427,
+            10776.633336731838,
+            10776.633336731838,
+            10776.633336731838,
+            10776.633336532443
+          ],
+          "parentPi": [
+            3180.4857226478184,
+            3180.4857226478184,
+            3180.5668961792394,
+            3180.5668961792394,
+            3180.5668961553124,
+            3180.5668961553124
+          ],
+          "parentU": [
+            [
+              2.943755742516842,
+              2.241495511572378,
+              0.0
+            ],
+            [
+              2.943755742516842,
+              2.241495511572378,
+              0.0
+            ],
+            [
+              2.9432432303160865,
+              2.2418433372078623,
+              -0.0019658693715954175
+            ],
+            [
+              2.9432048561935846,
+              2.2418141079519986,
+              -0.0019658437055851048
+            ],
+            [
+              2.943204856184314,
+              2.241814107944937,
+              -0.001965843705578904
+            ],
+            [
+              2.943204856184314,
+              2.241814107944937,
+              -0.001965843705578904
+            ]
+          ],
+          "parentMixMassKg": 11890386785.417805,
+          "parentFallKg": 2872.6819293096173,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 23939.37888374218,
+          "parentGroundAngular": 288216511893.7189,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 23939.37888374218,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 2469422742598.8613,
+          "globalFallKg": 2872.6819293096173,
+          "surfaceWaterKg": 1676809173.6677434,
+          "fineWaterKg": 31824.311751630383,
+          "airWaterKg": 10101175464.681973
+        },
+        {
+          "contact": {
+            "contact_on": true,
+            "access": true,
+            "parent": 83,
+            "pressurePa": 10776.633336532443,
+            "parentPressureShiftPa": -1.6370904631912708e-11,
+            "parcelPressureFinalMismatchPa": 1.8189894035458565e-12,
+            "dryEscrowKg": 290710.8209531563,
+            "vaporEscrowKg": 2.150813299614845,
+            "netVaporKg": -1.7802269172752372,
+            "evaporatedKg": 0.0,
+            "condensedKg": 1.7802269172752372,
+            "pistonWorkJ": -3982482235.5705237,
+            "gasInternalDeltaJ": -10979858152.388525,
+            "gasEnthalpyDeltaJ": -14962340387.959045,
+            "parentHplusKDeltaJ": -14962308445.5492,
+            "groundEnergyDeltaJ": 14962311460.540356,
+            "analyticAirEnergyDeltaJ": -14962311460.577526,
+            "analyticEnergyResidualJ": -0.03717041015625,
+            "actualAirEnergyDeltaJ": -14962365607.7582,
+            "representedEnergyResidualJ": -54147.2178440094,
+            "representedEnergyULPboundJ": 424785.1208965126,
+            "relativeKEtoGroundJ": 12.184041417580877,
+            "angularGroundRelative": 49779685.22769518,
+            "angularGroundMass": -1102871241.9685657,
+            "analyticAirJ": 1053091556.7408705,
+            "actualAirJ": 1196194900.4445794,
+            "representedJResidual": 143103343.7037089,
+            "representedJULPbound": 1331967626.5410008,
+            "representedSigmaMassDeltaKg": -1.8229799690573756,
+            "representedSigmaULPboundKg": 0.4051066597905279,
+            "actualTrackedWdeltaKg": -1.780226832245414,
+            "waterHorizontalResidualKg": -7.43857575313811e-07,
+            "workJ": -2034878825.653973,
+            "phiJ": 0.0,
+            "workProductResidualJ": -1197.8606584072113,
+            "workProductULPboundJ": 26549.070056032037,
+            "waterAirBeforeKg": 10101175464.681973,
+            "waterAirAfterKg": 10101175462.901745,
+            "heldGroundWaterBeforeKg": 31824.31175163038,
+            "heldGroundWaterAfterKg": 31826.091978547654,
+            "horizontalEnergyRel": 2.6315469512580792e-18,
+            "maxLocalPhaseResidual": 2.842170943040401e-14,
+            "maxLocalEnergyResidualJ": 0.010605335235595703,
+            "maxLocalPVResidualJ": 8.642673492431641e-07
+          },
+          "ground": {
+            "parentDrag": 0.0,
+            "backgroundDrag": 0.0,
+            "potentialFineIceKg": 0.0,
+            "backgroundExpectedIceKg": 0.0,
+            "backgroundActualIceKg": 0.0,
+            "localResidual": [
+              0.0,
+              3.469446951953614e-18,
+              1.1920928955078125e-07,
+              0.00048828125
+            ]
+          },
+          "terrainTorque": 1227970759381896.0,
+          "contactHorizontalResidual": [
+            1.25,
+            -1.8347054719924927e-07,
+            614400.0,
+            1964485752.0
+          ],
+          "actualQ114LocalResidual": [
+            0.0,
+            -1.5450641512870789e-06,
+            -622592.0,
+            218103808.0
+          ],
+          "wholeResidual": [
+            1.25,
+            -1.7285346984863281e-06,
+            -8192.0,
+            2182589560.0
+          ],
+          "wholeRelative": [
+            2.712066152584944e-18,
+            1.4675940587840993e-16,
+            8.30138321873002e-20,
+            3.485863435591805e-18
+          ],
+          "inertialRelative": 1.2061115210978783e-18,
+          "parentT": [
+            260.00079751050816,
+            260.0007974881953,
+            260.00309849096834,
+            260.0021596953271,
+            260.0021596826393,
+            260.0021596826392
+          ],
+          "parentPb": [
+            10776.633336532443,
+            10776.633336532426,
+            10776.714712545827,
+            10776.714712545827,
+            10776.714712545827,
+            10776.714712346442
+          ],
+          "parentPi": [
+            3180.5668961553124,
+            3180.5668961553124,
+            3180.7203089137097,
+            3180.7203089137097,
+            3180.720308889807,
+            3180.720308889807
+          ],
+          "parentU": [
+            [
+              2.943204856184314,
+              2.241814107944937,
+              -0.001965843705578904
+            ],
+            [
+              2.943204856184314,
+              2.241814107944937,
+              -0.001965843705578904
+            ],
+            [
+              2.942636533325872,
+              2.242115158447955,
+              -0.003920316895628152
+            ],
+            [
+              2.942598166212632,
+              2.242085924914018,
+              -0.003920265619360066
+            ],
+            [
+              2.9425981662033727,
+              2.2420859249069633,
+              -0.003920265619347691
+            ],
+            [
+              2.9425981662033727,
+              2.2420859249069633,
+              -0.003920265619347691
+            ]
+          ],
+          "parentMixMassKg": 11890640783.84607,
+          "parentFallKg": 2869.777596877389,
+          "parentGroundIceKg": 0.0,
+          "parentGroundEvapKg": 0.0,
+          "parentGroundDepKg": 23938.188310225858,
+          "parentGroundAngular": 288177405127.77765,
+          "globalGroundEvapKg": 0.0,
+          "globalGroundDepKg": 23938.188310225858,
+          "globalGroundIceKg": 0.0,
+          "globalMixMassKg": 2469424849284.798,
+          "globalFallKg": 2869.777596877389,
+          "surfaceWaterKg": 1676833111.8560536,
+          "fineWaterKg": 31826.091978547658,
+          "airWaterKg": 10101151524.713432
+        }
+      ],
+      "archives": [
+        {
+          "name": "heldout-step0.npz",
+          "bytes": 218614,
+          "sha256": "0130e72a597f99cf5d336b3af3a3050965c20999f5c40930cff1feeb146e90b4"
+        },
+        {
+          "name": "heldout-step1.npz",
+          "bytes": 238503,
+          "sha256": "867dfdab08cf0e50a9a64b21795add100184d6abab4cd14982ce4ce4d63de3fc"
+        }
+      ]
+    }
+  ]
+}
