@@ -1,0 +1,836 @@
+{
+  "cloud": {
+    "sourceSHA": {
+      "Q-126/seeded_cloud10800-cumulative.npz": "181d2ddf2f1a2ff9e963b0419e6657c89c7336de3f6bf98cde5e7f731d83fa4e",
+      "Q-126/seeded_cloud10800-stage0.npz": "69f920125a72521409ba0bb198227fb44ca2d04cfbcf1c9568da2530ebe0e81b",
+      "Q-126/seeded_cloud10800-stage1.npz": "ffe5d0c603bf21c9cdfffea854f3907af4eef8952abe414eaf089b87a13b89a7",
+      "Q-126/seeded_cloud10800-stage2.npz": "3295b3cbf89b6fceb93c62d49fb33585e6895aa2cb319b0f3bf81a0f183eb5f3",
+      "Q-126/seeded_cloud10800-stage3.npz": "fb8f8b870814be74dff194ca6f3e82dac4ceb218125d59990b2e79ce5fc1a77e",
+      "Q-126/seeded_cloud10800-stage4.npz": "b749a71ec0711dd0c09d70b5d8e680428c9b9a373d87cc707f3f87d956f94acf"
+    },
+    "sampledSteps": [
+      0,
+      11,
+      35,
+      71,
+      107
+    ],
+    "cnf": {
+      "K": 1000.0,
+      "r": 3e-06,
+      "k": 3e-07,
+      "radiation": true,
+      "fall": true,
+      "settle": true,
+      "horizontal": true
+    },
+    "omega": 7.088e-05,
+    "hashes": [
+      {
+        "state": "c87749626a1c50e3eefa03282d7850bf6f7229e726d1f9c5825ad236e4d737a7",
+        "ledger": "e7d8cae217c844ddffd874ce336b19a0ecece0506151886d154cf2fc615afa15",
+        "diagnostic": "6e9607aa37954fb4c64394dc0280b65cab470b5665851352ee4aa68c44b14baa"
+      },
+      {
+        "state": "310d48b665d35cfa842435fd3e11bb9ccdf80945b3a2b0950646d743d0d8d635",
+        "ledger": "d7891fa56e130ab3cb175ad3cfa504acdc97b9c111c94265a4ec5b3c37bd119a",
+        "diagnostic": "d723beb375837ae320e47e115725de6d7bfdc59063c9056b59177f59ede4f6ee"
+      },
+      {
+        "state": "1ae50802db295f6bf9a1bd492b1b4c91ccbdf3547f8779e4d96a7ea3fd689576",
+        "ledger": "a63d8c89502c2eab93095255430130de5a602da9f357a5c6bc20b8295016986f",
+        "diagnostic": "879fb4da2abc41847dbd1476c758edaf0a33e3b67be6e77f9187c12026919129"
+      },
+      {
+        "state": "12fcad9c5423600268cc229d2fc372dfbc21613be2bb0d9419e8bfc09f455809",
+        "ledger": "3aa614ebf6e0646bdc74d501f2ec33a91fe48d5fa5a418326f1fbbafe6b5ab0e",
+        "diagnostic": "7ad019cc2b700bda9822fd225d23b2a81fa2462ee677e1f75c489aebcca2285d"
+      },
+      {
+        "state": "5f306294c53cd2ac26f1d932692e946248419f64b4f749fd3db85912f3eb44ca",
+        "ledger": "d98d0e7d79f5775d4700d4a0da4e5b7f651b57623b27e02e79f61ecfb463c9b9",
+        "diagnostic": "5e80d060baaf564fa3bd6030a5e234e8b0c66e16f402ab3dc4d9cb1f009cecbd"
+      }
+    ],
+    "timings": {
+      "baseline": [
+        {
+          "cpu": 2.3500460049999994,
+          "stepCPU": 2.339650430999999,
+          "wall": 2.3500138770000376
+        },
+        {
+          "cpu": 5.284670448,
+          "stepCPU": 5.276491518000004,
+          "wall": 5.294610442000021
+        },
+        {
+          "cpu": 5.3499084570000015,
+          "stepCPU": 5.329027574999998,
+          "wall": 5.3558874799999785
+        }
+      ],
+      "batch": [
+        {
+          "cpu": 2.047518748,
+          "stepCPU": 2.0336008739999993,
+          "wall": 2.0477525710000464
+        },
+        {
+          "cpu": 2.032122476999998,
+          "stepCPU": 2.024341628000002,
+          "wall": 2.03589371399994
+        },
+        {
+          "cpu": 6.0999265340000015,
+          "stepCPU": 6.071681532000003,
+          "wall": 6.11128427299991
+        }
+      ],
+      "combined": [
+        {
+          "cpu": 1.8689596550000012,
+          "stepCPU": 1.8608766949999964,
+          "wall": 1.8698361639999348
+        },
+        {
+          "cpu": 2.066809036000002,
+          "stepCPU": 2.058619300000002,
+          "wall": 2.0712572150000597
+        },
+        {
+          "cpu": 3.7824916060000007,
+          "stepCPU": 3.766915048999998,
+          "wall": 3.785879848000036
+        }
+      ]
+    },
+    "medians": {
+      "baseline": {
+        "cpu": 5.284670448,
+        "stepCPU": 5.276491518000004,
+        "wall": 5.294610442000021
+      },
+      "batch": {
+        "cpu": 2.047518748,
+        "stepCPU": 2.0336008739999993,
+        "wall": 2.0477525710000464
+      },
+      "combined": {
+        "cpu": 2.066809036000002,
+        "stepCPU": 2.058619300000002,
+        "wall": 2.0712572150000597
+      }
+    },
+    "ratio": {
+      "batch": 0.38744492549670523,
+      "combined": 0.39109516030128094
+    },
+    "memory": {
+      "baseline": {
+        "current": 1029897,
+        "peak": 2019903,
+        "returned_array_bytes": 602056
+      },
+      "batch": {
+        "current": 1040039,
+        "peak": 11147520,
+        "returned_array_bytes": 602056
+      },
+      "combined": {
+        "current": 1025520,
+        "peak": 11834050,
+        "returned_array_bytes": 602056
+      }
+    },
+    "profile": {
+      "baseline": {
+        "totalCalls": 689539,
+        "totalProfileS": 1.3833998059999997,
+        "functions": {
+          "model.py:spectral": {
+            "calls": 1,
+            "self_s": 0.0035449540000000003,
+            "inclusive_s": 0.131748687
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.012147519,
+            "inclusive_s": 1.1949569720000002
+          },
+          "model.py:moist_lw": {
+            "calls": 320,
+            "self_s": 0.064889323,
+            "inclusive_s": 0.128158832
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 0.00013527800000000001,
+            "inclusive_s": 0.021110424000000003
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.000426573,
+            "inclusive_s": 0.053686741
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.00036690800000000005,
+            "inclusive_s": 1.5434045490000001
+          },
+          "_matfuncs.py:expm": {
+            "calls": 7,
+            "self_s": 0.000174744,
+            "inclusive_s": 0.0011134650000000001
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.015899304,
+            "inclusive_s": 0.186249198
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.056468718,
+            "inclusive_s": 0.8809666740000001
+          },
+          "optics.py:cloud_heat": {
+            "calls": 1,
+            "self_s": 0.001021264,
+            "inclusive_s": 0.254388168
+          },
+          "model.py:sw_slab": {
+            "calls": 14,
+            "self_s": 0.000686099,
+            "inclusive_s": 0.0043059990000000005
+          },
+          "model.py:sw": {
+            "calls": 14,
+            "self_s": 0.000360499,
+            "inclusive_s": 0.005406398000000001
+          },
+          "model.py:lw": {
+            "calls": 14,
+            "self_s": 0.001296559,
+            "inclusive_s": 0.015605991000000001
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 21,
+            "self_s": 0.004082815,
+            "inclusive_s": 0.129552061
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.039507824000000004,
+            "inclusive_s": 0.18295011800000002
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 45,
+            "self_s": 0.012544206,
+            "inclusive_s": 0.11664917300000001
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.0015697710000000002,
+            "inclusive_s": 0.023132294
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.0018703500000000002,
+            "inclusive_s": 0.047922489000000006
+          }
+        }
+      },
+      "batch": {
+        "totalCalls": 658041,
+        "totalProfileS": 1.271077014000001,
+        "functions": {
+          "accelerated.py:cloud_heat": {
+            "calls": 1,
+            "self_s": 0.00036816400000000003,
+            "inclusive_s": 0.11842377400000001
+          },
+          "accelerated.py:spectral": {
+            "calls": 1,
+            "self_s": 0.0009148860000000001,
+            "inclusive_s": 0.020365644000000002
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.011501043,
+            "inclusive_s": 1.194780164
+          },
+          "accelerated.py:moist_lw": {
+            "calls": 1,
+            "self_s": 0.015535591000000001,
+            "inclusive_s": 0.019416905
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 0.000137915,
+            "inclusive_s": 0.018412352
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.00046054500000000003,
+            "inclusive_s": 0.049095033
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.00034946600000000005,
+            "inclusive_s": 1.413283332
+          },
+          "_matfuncs.py:expm": {
+            "calls": 1,
+            "self_s": 0.000107454,
+            "inclusive_s": 0.000355772
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.016399963,
+            "inclusive_s": 0.19152750600000001
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.058313074000000006,
+            "inclusive_s": 0.8816068180000001
+          },
+          "model.py:sw": {
+            "calls": 1,
+            "self_s": 0.00014336200000000001,
+            "inclusive_s": 0.0018616960000000001
+          },
+          "model.py:sw_slab": {
+            "calls": 1,
+            "self_s": 0.0006414070000000001,
+            "inclusive_s": 0.001440571
+          },
+          "model.py:lw": {
+            "calls": 1,
+            "self_s": 0.000246003,
+            "inclusive_s": 0.002790615
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.041421688000000005,
+            "inclusive_s": 0.181348052
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 21,
+            "self_s": 0.004073393000000001,
+            "inclusive_s": 0.12313791500000001
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 45,
+            "self_s": 0.012883005000000001,
+            "inclusive_s": 0.111739893
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.0019479450000000002,
+            "inclusive_s": 0.030160485
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.0018709920000000001,
+            "inclusive_s": 0.048723265
+          }
+        }
+      },
+      "combined": {
+        "totalCalls": 630502,
+        "totalProfileS": 1.2057467379999998,
+        "functions": {
+          "accelerated.py:cloud_heat": {
+            "calls": 1,
+            "self_s": 0.00040240500000000005,
+            "inclusive_s": 0.11447568600000001
+          },
+          "accelerated.py:spectral": {
+            "calls": 1,
+            "self_s": 0.000766658,
+            "inclusive_s": 0.020927642
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.011266804,
+            "inclusive_s": 1.148413371
+          },
+          "accelerated.py:cached": {
+            "calls": 21,
+            "self_s": 0.0005202620000000001,
+            "inclusive_s": 0.064400756
+          },
+          "accelerated.py:moist_lw": {
+            "calls": 1,
+            "self_s": 0.016486650000000002,
+            "inclusive_s": 0.02012779
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 0.000163451,
+            "inclusive_s": 0.015686947
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.00041630100000000005,
+            "inclusive_s": 0.024401334
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.000391137,
+            "inclusive_s": 1.3273007430000001
+          },
+          "_matfuncs.py:expm": {
+            "calls": 1,
+            "self_s": 7.1677e-05,
+            "inclusive_s": 0.000324664
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.015415862,
+            "inclusive_s": 0.184119617
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.053873538000000006,
+            "inclusive_s": 0.8593854910000001
+          },
+          "model.py:sw": {
+            "calls": 1,
+            "self_s": 0.00014581200000000002,
+            "inclusive_s": 0.0018818770000000001
+          },
+          "model.py:sw_slab": {
+            "calls": 1,
+            "self_s": 0.0006078720000000001,
+            "inclusive_s": 0.0013959500000000002
+          },
+          "model.py:lw": {
+            "calls": 1,
+            "self_s": 0.000323584,
+            "inclusive_s": 0.0021963900000000003
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.040337192,
+            "inclusive_s": 0.183531792
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 10,
+            "self_s": 0.001780841,
+            "inclusive_s": 0.059202542000000004
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 23,
+            "self_s": 0.006628386,
+            "inclusive_s": 0.054699185000000004
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.0019152160000000002,
+            "inclusive_s": 0.019748025000000002
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.0017760620000000001,
+            "inclusive_s": 0.050259948000000006
+          }
+        }
+      }
+    },
+    "geometry": {
+      "hits": 55,
+      "misses": 50,
+      "bypasses": 0,
+      "entries": 16,
+      "peakRawBytes": 2170880
+    }
+  },
+  "clear": {
+    "sourceSHA": {
+      "Q-120/seeded10800_dt100-cumulative.npz": "c790803f15ab8767e7675881a2cb8724643ab8967da931a442a5bc4977fc64a1",
+      "Q-120/seeded10800_dt100-stage0.npz": "c36f34b7e4b60cb301f1353195174af47f1b9d6ccc799929c7d5ce2f7049b79d",
+      "Q-120/seeded10800_dt100-stage1.npz": "bea12a543b5b335c39bf85e966a94e5be7850deb7f986dbdc12ea273578d2f45",
+      "Q-120/seeded10800_dt100-stage2.npz": "ea8a8b16ff8fa4fc4a24fdb0e53cbd44c076f28c695a6813ce867ef1b04c554c",
+      "Q-120/seeded10800_dt100-stage3.npz": "e99d34ff8a3ec026a9723520377514a6371759abfcbe1b48e454a4cc7b114d29",
+      "Q-120/seeded10800_dt100-stage4.npz": "8f613c5e57ef5adec62476e2dea1ce85697785ff9e98ad43bd558b4187e06efd"
+    },
+    "sampledSteps": [
+      0,
+      11,
+      35,
+      71,
+      107
+    ],
+    "cnf": {
+      "K": 1000.0,
+      "r": 3e-06,
+      "k": 3e-07,
+      "radiation": true,
+      "fall": true,
+      "settle": true,
+      "horizontal": true
+    },
+    "omega": 7.088e-05,
+    "hashes": [
+      {
+        "state": "3553b47c3ce5839ef3fed63e57097da3061a6cccb4f348b9066c9bf66876f87b",
+        "ledger": "7ffa032c19fdac113d1747b12d5e7e08199e2668474634986fc7d362190fa238",
+        "diagnostic": "a8a1b9874b090d3768ae6167f7b0bb5abcca78e202feb53658ba4f7ac846cfbf"
+      },
+      {
+        "state": "f66fce2c60b9e1c8588706674dd7f5ce9bc20c7ab3a123e4be95f51c5f8d0df9",
+        "ledger": "6adcb269437b2ca68e8a8a6dd01f22d433e868fbb410d000da1164e0f5a750c1",
+        "diagnostic": "e84ca911ea24a6d03c7acb7bb69c36ca9491fdcac438ee21ac1ca460951bfa26"
+      },
+      {
+        "state": "a85781d7fda6e640efb0277c4e197ba48d55ba64f9e2c7dce44970eea2bb5e68",
+        "ledger": "3cb627e31fc3825cb196f62c70f15c466bfb9a5a9974510e928a80d3ba12f9a4",
+        "diagnostic": "db2c7994e7a434bb0f759cb7e466363f74b1a11e28ab3eb5339fd356f44ecb0f"
+      },
+      {
+        "state": "d108264fd4338c5f8721ff46aac2219c93f674bc8b09f70374547ba94e7111ad",
+        "ledger": "eb08e120932900fd5589dd5aed33ee6e99cfd52c0da0a191c77f8113dfb2504b",
+        "diagnostic": "5f78c966710e562ffa388fdf875fa1351c4aadcdbbf11800bb7bba5e799bae03"
+      },
+      {
+        "state": "779dbacf151bbcc174f195ab56692d0b68f97d9d612c351331ae25c26a229b42",
+        "ledger": "503455d8a54ea6c8305ba81f7ebd66ac663060dcdf141f16f732a455ac92f6ad",
+        "diagnostic": "3f89f3120e32edd2925a70bc95f690f15ad8acf5c8d294741e181834da3f391c"
+      }
+    ],
+    "timings": {
+      "baseline": [
+        {
+          "cpu": 4.2749367889999945,
+          "stepCPU": 4.255525080999988,
+          "wall": 4.281916212000056
+        },
+        {
+          "cpu": 2.2667494250000004,
+          "stepCPU": 2.2570615270000047,
+          "wall": 2.2668078969999215
+        },
+        {
+          "cpu": 2.5480604060000047,
+          "stepCPU": 2.53791016400001,
+          "wall": 2.5482138400000167
+        }
+      ],
+      "batch": [
+        {
+          "cpu": 4.034892563,
+          "stepCPU": 4.01392998499999,
+          "wall": 4.035258732999978
+        },
+        {
+          "cpu": 2.213046690000013,
+          "stepCPU": 2.2014084449999984,
+          "wall": 2.213087509999923
+        },
+        {
+          "cpu": 2.120034531999991,
+          "stepCPU": 2.1109574339999853,
+          "wall": 2.1200954820000106
+        }
+      ],
+      "combined": [
+        {
+          "cpu": 3.5610532519999936,
+          "stepCPU": 3.537611561999981,
+          "wall": 3.6510830029999397
+        },
+        {
+          "cpu": 2.10828947200001,
+          "stepCPU": 2.0951270919999843,
+          "wall": 2.1084385059999704
+        },
+        {
+          "cpu": 3.801532542000004,
+          "stepCPU": 3.783342212000008,
+          "wall": 3.8072113359999094
+        }
+      ]
+    },
+    "medians": {
+      "baseline": {
+        "cpu": 2.5480604060000047,
+        "stepCPU": 2.53791016400001,
+        "wall": 2.5482138400000167
+      },
+      "batch": {
+        "cpu": 2.213046690000013,
+        "stepCPU": 2.2014084449999984,
+        "wall": 2.213087509999923
+      },
+      "combined": {
+        "cpu": 3.5610532519999936,
+        "stepCPU": 3.537611561999981,
+        "wall": 3.6510830029999397
+      }
+    },
+    "ratio": {
+      "batch": 0.8685220667409911,
+      "combined": 1.39755448639077
+    },
+    "memory": {
+      "baseline": {
+        "current": 1009869,
+        "peak": 1998163,
+        "returned_array_bytes": 573576
+      },
+      "batch": {
+        "current": 1011416,
+        "peak": 11123516,
+        "returned_array_bytes": 573576
+      },
+      "combined": {
+        "current": 1000542,
+        "peak": 11807638,
+        "returned_array_bytes": 573576
+      }
+    },
+    "profile": {
+      "baseline": {
+        "totalCalls": 684690,
+        "totalProfileS": 0.7912259490000002,
+        "functions": {
+          "model.py:spectral": {
+            "calls": 1,
+            "self_s": 0.0017317930000000001,
+            "inclusive_s": 0.067611901
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.006602611,
+            "inclusive_s": 0.687209975
+          },
+          "model.py:moist_lw": {
+            "calls": 320,
+            "self_s": 0.03373151,
+            "inclusive_s": 0.065843512
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 0.00011798800000000001,
+            "inclusive_s": 0.011513327
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.001073168,
+            "inclusive_s": 0.028520248
+          },
+          "model.py:heat": {
+            "calls": 1,
+            "self_s": 0.0001211,
+            "inclusive_s": 0.12048069300000001
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.00031687,
+            "inclusive_s": 0.8637841140000001
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.008848009,
+            "inclusive_s": 0.10953933900000001
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.032946062000000005,
+            "inclusive_s": 0.5051544450000001
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.0009481310000000001,
+            "inclusive_s": 0.012802412
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.022267623,
+            "inclusive_s": 0.100992522
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 45,
+            "self_s": 0.006739745,
+            "inclusive_s": 0.062294926
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 21,
+            "self_s": 0.0044698360000000005,
+            "inclusive_s": 0.07191312200000001
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.0010511750000000001,
+            "inclusive_s": 0.026753157000000003
+          }
+        }
+      },
+      "batch": {
+        "totalCalls": 657445,
+        "totalProfileS": 0.7192946040000006,
+        "functions": {
+          "accelerated.py:spectral": {
+            "calls": 1,
+            "self_s": 0.000605404,
+            "inclusive_s": 0.015550283000000002
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.005700839,
+            "inclusive_s": 0.669059402
+          },
+          "accelerated.py:moist_lw": {
+            "calls": 1,
+            "self_s": 0.012852951000000001,
+            "inclusive_s": 0.014917092000000002
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 9.8039e-05,
+            "inclusive_s": 0.010955336000000001
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.00022333500000000002,
+            "inclusive_s": 0.028197147000000002
+          },
+          "model.py:heat": {
+            "calls": 1,
+            "self_s": 0.000125622,
+            "inclusive_s": 0.072253603
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.00021425300000000002,
+            "inclusive_s": 0.7932468650000001
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.008996849000000001,
+            "inclusive_s": 0.108690751
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.031984579,
+            "inclusive_s": 0.491227727
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.000911194,
+            "inclusive_s": 0.014413059
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 45,
+            "self_s": 0.007000773,
+            "inclusive_s": 0.06321048900000001
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.022063962000000003,
+            "inclusive_s": 0.10026243800000001
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 21,
+            "self_s": 0.002208466,
+            "inclusive_s": 0.07008997800000001
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.001045534,
+            "inclusive_s": 0.026411037000000002
+          }
+        }
+      },
+      "combined": {
+        "totalCalls": 629906,
+        "totalProfileS": 0.6931389480000002,
+        "functions": {
+          "accelerated.py:spectral": {
+            "calls": 1,
+            "self_s": 0.000462826,
+            "inclusive_s": 0.015067006
+          },
+          "model.py:ground_exchange": {
+            "calls": 1,
+            "self_s": 0.00617039,
+            "inclusive_s": 0.64947721
+          },
+          "accelerated.py:cached": {
+            "calls": 21,
+            "self_s": 0.00031449200000000004,
+            "inclusive_s": 0.045356412000000006
+          },
+          "accelerated.py:moist_lw": {
+            "calls": 1,
+            "self_s": 0.012488302000000001,
+            "inclusive_s": 0.014570660000000001
+          },
+          "model.py:book": {
+            "calls": 3,
+            "self_s": 9.3646e-05,
+            "inclusive_s": 0.010225191
+          },
+          "model.py:account": {
+            "calls": 4,
+            "self_s": 0.00030841200000000004,
+            "inclusive_s": 0.013527266000000001
+          },
+          "model.py:heat": {
+            "calls": 1,
+            "self_s": 0.000168194,
+            "inclusive_s": 0.06779892
+          },
+          "model.py:step": {
+            "calls": 1,
+            "self_s": 0.00021775100000000002,
+            "inclusive_s": 0.764399236
+          },
+          "model.py:equilibrium": {
+            "calls": 1280,
+            "self_s": 0.008832455000000001,
+            "inclusive_s": 0.10465192400000001
+          },
+          "model.py:exchange": {
+            "calls": 320,
+            "self_s": 0.031732354000000004,
+            "inclusive_s": 0.483515723
+          },
+          "<Q124 step>:fast_step": {
+            "calls": 1,
+            "self_s": 0.001204247,
+            "inclusive_s": 0.019140629000000003
+          },
+          "<Q124 exact surface scalar memo>:fast_surface_decode": {
+            "calls": 962,
+            "self_s": 0.022465023,
+            "inclusive_s": 0.10661440600000001
+          },
+          "<Q124 equilibrium>:fast_equilibrium": {
+            "calls": 23,
+            "self_s": 0.003480051,
+            "inclusive_s": 0.033114626
+          },
+          "<Q124 geometry>:fast_geometry": {
+            "calls": 10,
+            "self_s": 0.0012228360000000001,
+            "inclusive_s": 0.03596258
+          },
+          "_zeros_py.py:brentq": {
+            "calls": 654,
+            "self_s": 0.001076371,
+            "inclusive_s": 0.029679406000000002
+          }
+        }
+      }
+    },
+    "geometry": {
+      "hits": 55,
+      "misses": 50,
+      "bypasses": 0,
+      "entries": 16,
+      "peakRawBytes": 2170880
+    }
+  }
+}
