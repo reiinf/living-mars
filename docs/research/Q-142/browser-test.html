@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Q142 local worker verification</title><pre id="result">running</pre>
+<script type="module">
+import {check,guards} from './check.mjs';
+let id=0;const w=new Worker('./browser-worker.mjs',{type:'module'});
+function ask(msg,transfer=[]){return new Promise((resolve,reject)=>{const j=++id;const cb=e=>{if(e.data.id!==j)return;w.removeEventListener('message',cb);w.removeEventListener('error',reject);resolve(e.data)};w.addEventListener('message',cb);w.addEventListener('error',reject);w.postMessage({...msg,id:j},transfer)})}
+const load=async m=>{const b=await fetch(m.pack||m.file);const ab=m.pack?.endsWith('.gz')?await new Response(b.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():await b.arrayBuffer();return m.pack?ab.slice(m.offset,m.offset+m.bytes):ab};
+try {
+ const M=await (await fetch('manifest.json')).json(),table=Object.fromEntries(await Promise.all(Object.entries(M.table).map(async([k,v])=>[k,await load(v)]))),t=performance.now();
+ const init=await ask({type:'init',table,constants:M.constants},Object.values(table));if(!init.ok||Object.values(table).some(b=>b.byteLength))throw Error('init/transfer');const report={userAgent:navigator.userAgent,initMs:performance.now()-t,cases:[],guards:[]};let frames=0,live=true;const animate=()=>{frames++;if(live)requestAnimationFrame(animate)};requestAnimationFrame(animate);
+ for(const c of M.cases){const input=await load(c.input),ref=new Float64Array(await load(c.output)),dr=c.diagnostic?new Float64Array(await load(c.diagnostic)):null,scale=c.kind==='q136'?new Float64Array(input)[15]:1,timing=[];
+  for(let j=0;j<4;j++){const b=input.slice(0),start=performance.now(),a=await ask({type:'run',snapshot:b,kind:c.kind,flags:c.flags,sample:c.sample||[],chunk:64},[b]);if(!a.ok||b.byteLength)throw Error(a.error||'transfer');const out=check(new Float64Array(a.out),ref,scale),diag=dr?check(new Float64Array(a.diagnostics),dr,1):null;if(j)timing.push({wall:performance.now()-start,worker:a.ms,parity:out,diagnostic:diag})}
+  report.cases.push({name:c.name,timing});
+ }const c=M.cases[0],x=new Float64Array(await load(c.input));for(const g of guards(x,c.kind,c.flags)){const b=g.snapshot,a=await ask({type:'run',...g,sample:[],chunk:64},[b]);if(a.ok)throw Error('guard accepted');report.guards.push({label:g.label,error:a.error})}
+ live=false;report.animationFrames=frames;w.terminate();document.querySelector('#result').textContent=JSON.stringify(report);window.result=report;
+}catch(e){window.result={error:String(e)};document.querySelector('#result').textContent=String(e)}
+</script>

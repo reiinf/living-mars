@@ -1,0 +1,1315 @@
+{
+  "sources": {
+    "Q-130/model.py": "d97b8184fe5af7d0972d171514336acca7ada04cf41463a3d0fe41514364a741",
+    "Q-136/accelerated.py": "f3e1a7280edfa1b82281ff6784d48fd7f8b74991604f49c4923569e54cf9b94c",
+    "Q-125/model.py": "56af8dacf51c4673cee95597e5a6ca3274d28e6f5e597e1aa061810e57ab9b8f",
+    "Q-119/model.py": "8f4d2c249aeb83af8ed439ead9feb301f5d16a12081a43ca936a7d6da30de4f3",
+    "Q-95/model.py": "f3d79a7d5b3bcc59963a91cf57a23818c4ad4f736e8692a73f0699522dd1e28d",
+    "Q-89/model.py": "d9e99d7c425c7310bd2e61d2e3db78326eb568076e1f2a191b0e1f3bae462518",
+    "Q-101/model.py": "49673e247fbbb0cdac1a9d7459e8febc2450d04d910b0a4ad477fefeae83099e",
+    "Q-126/optics.py": "04de8ba88925e46e4bb0b9a2be7e66c664f3fb686401bcb9fb49f9abd7241e18",
+    "Q-114/model.py": "172b022cb84cfe18e483901132cea8d962010c85f55e5159af8fa3eb5f3af9e8",
+    "Q-13/energy/opacity.json": "b0f6532a80606f118468a0fd04efe8e754f3c9015f0757e5978f059fac64b9f1",
+    "Q-130/archive22-both.npz": "0c2880118e6d8e50bdd609e0c616c5a47a8e32c03f33ef75b78f9cd95dcaec4d",
+    "Q-130/archive22-clear.npz": "126404e3cb5b90ad82c8ff4a16e5a13601d959f34447c4c67013083953d96d14",
+    "Q-130/archive22-sw_only.npz": "c1e8fb929279bbb9df4ffc3f328bd6d7ac15343694b9dd1e3bfd59edf19a287f",
+    "Q-130/archive22-lw_abs.npz": "44d2096201d42500f762508602fbf05292c166869a38c63b1e16dc1daf334db6",
+    "Q-130/sphere_cold_seed-both.npz": "544f7daebecb6b491ecec667fbb988d474d4759f97d3ee53f9346ef01bf98164",
+    "Q-130/sphere_cold_seed-clear.npz": "85dbb17633c636f88aa592b0ad3b6a2b5794e01c74ebd7fd76e287f9de3337ae",
+    "Q-130/sphere_cold_seed-sw_only.npz": "cfdfc8e11b66d64dc97a514316393d263b12f39f228afa5982b802a01e295c6f",
+    "Q-130/sphere_cold_seed-lw_abs.npz": "4eca27d6d6055c40be66f3e2acb02fa67aca9439968e86765747ceadff898ef5",
+    "Q-130/sphere_cold_surface-both.npz": "f8e6e56a563cb3142c87f697d3d3de3eceb296ed2b2621824764b1e1a00de4d4",
+    "Q-130/sphere_dry-both.npz": "1e8a0315a155201db8968d928b7ae319347104d7b8ad91a747c0817696c3297f",
+    "Q-136/seeded_cloud10800-stage0.npz": "69f920125a72521409ba0bb198227fb44ca2d04cfbcf1c9568da2530ebe0e81b",
+    "Q-136/seeded_cloud10800-stage4.npz": "b749a71ec0711dd0c09d70b5d8e680428c9b9a373d87cc707f3f87d956f94acf",
+    "Q-136/seeded_clear10800-stage0.npz": "c36f34b7e4b60cb301f1353195174af47f1b9d6ccc799929c7d5ce2f7049b79d",
+    "Q-136/seeded_clear10800-stage4.npz": "8f613c5e57ef5adec62476e2dea1ce85697785ff9e98ad43bd558b4187e06efd",
+    "Q-136/seeded_cloud_sol-stage0.npz": "d52e96c72e8dfc5324cdcc1c2daddf6035b0f42a41e0260c2b56498e8cd539ad",
+    "Q-136/seeded_cloud_sol-stage8.npz": "baa507d9e6970a11f244828d6b6c15be2dbb8ecde1569483e9b636ec495ec946"
+  },
+  "cases": [
+    {
+      "name": "archive22-both",
+      "kind": "q130",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 22,
+      "input": {
+        "file": "archive22-both-in.bin",
+        "bytes": 2816,
+        "shape": [
+          22,
+          16
+        ],
+        "sha256": "a0b3a1f88c15e2f65d0bf80e4334fe2a388f6c757d32ba8965040c78b1a86542",
+        "pack": "archive22-both-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "archive22-both-out.bin",
+        "bytes": 3344,
+        "shape": [
+          22,
+          19
+        ],
+        "sha256": "6e756edb7b4433c3c3fb1b911b8f62ec3ac9b770bf7297afc7202ea98bd24681",
+        "pack": "archive22-both-fixture.gz",
+        "offset": 2816
+      },
+      "diagnostic": {
+        "file": "archive22-both-diag.bin",
+        "bytes": 241872,
+        "shape": [
+          6,
+          5039
+        ],
+        "sha256": "7007f981b441536d57fd450a52616ad2c12e680a897e3459d1f524e64ce3f771",
+        "pack": "archive22-both-fixture.gz",
+        "offset": 6160
+      },
+      "sample": [
+        1,
+        3,
+        9,
+        11,
+        16,
+        19
+      ],
+      "clouds": 22,
+      "maxTau": 1401.5306712957151,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.0036805509999999764,
+            "wall": 0.0036806340000339333
+          },
+          {
+            "cpu": 0.003480874000000078,
+            "wall": 0.0034820409999838375
+          },
+          {
+            "cpu": 0.0034717609999999066,
+            "wall": 0.0035088399999949615
+          }
+        ],
+        "medianCPU": 0.003480874000000078
+      }
+    },
+    {
+      "name": "archive22-clear",
+      "kind": "q130",
+      "flags": [
+        false,
+        false,
+        true
+      ],
+      "n": 22,
+      "input": {
+        "file": "archive22-clear-in.bin",
+        "bytes": 2816,
+        "shape": [
+          22,
+          16
+        ],
+        "sha256": "a0b3a1f88c15e2f65d0bf80e4334fe2a388f6c757d32ba8965040c78b1a86542",
+        "pack": "archive22-clear-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "archive22-clear-out.bin",
+        "bytes": 3344,
+        "shape": [
+          22,
+          19
+        ],
+        "sha256": "fcc51378436e55dd8feca9b3863fa036a39a17fc74da46f50146b8bbb981f9ce",
+        "pack": "archive22-clear-fixture.gz",
+        "offset": 2816
+      },
+      "diagnostic": {
+        "file": "archive22-clear-diag.bin",
+        "bytes": 241872,
+        "shape": [
+          6,
+          5039
+        ],
+        "sha256": "1436b27da04fac03503e91acc0729ec0f78b0dceb2da2b26151d194b0f6d05a3",
+        "pack": "archive22-clear-fixture.gz",
+        "offset": 6160
+      },
+      "sample": [
+        1,
+        3,
+        9,
+        11,
+        16,
+        19
+      ],
+      "clouds": 22,
+      "maxTau": 1401.5306712957151,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.0025308210000001274,
+            "wall": 0.00253747299996121
+          },
+          {
+            "cpu": 0.002499065000000078,
+            "wall": 0.002499987999954101
+          },
+          {
+            "cpu": 0.0024703829999999094,
+            "wall": 0.0024712849999559694
+          }
+        ],
+        "medianCPU": 0.002499065000000078
+      }
+    },
+    {
+      "name": "archive22-sw_only",
+      "kind": "q130",
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "n": 22,
+      "input": {
+        "file": "archive22-sw_only-in.bin",
+        "bytes": 2816,
+        "shape": [
+          22,
+          16
+        ],
+        "sha256": "a0b3a1f88c15e2f65d0bf80e4334fe2a388f6c757d32ba8965040c78b1a86542",
+        "pack": "archive22-sw_only-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "archive22-sw_only-out.bin",
+        "bytes": 3344,
+        "shape": [
+          22,
+          19
+        ],
+        "sha256": "b6cfe4cb6571ad24c56c3c1cc0dea740cab24ec713f4348d5639429fae704165",
+        "pack": "archive22-sw_only-fixture.gz",
+        "offset": 2816
+      },
+      "diagnostic": {
+        "file": "archive22-sw_only-diag.bin",
+        "bytes": 241872,
+        "shape": [
+          6,
+          5039
+        ],
+        "sha256": "eb5cda0e45412c23768276dad162219437048867a7f53002e9f111a0ff23baac",
+        "pack": "archive22-sw_only-fixture.gz",
+        "offset": 6160
+      },
+      "sample": [
+        1,
+        3,
+        9,
+        11,
+        16,
+        19
+      ],
+      "clouds": 22,
+      "maxTau": 1401.5306712957151,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.0035556959999998305,
+            "wall": 0.0035554989999582176
+          },
+          {
+            "cpu": 0.00365839900000009,
+            "wall": 0.003659773999970639
+          },
+          {
+            "cpu": 0.0035047200000000167,
+            "wall": 0.0035204480000174954
+          }
+        ],
+        "medianCPU": 0.0035556959999998305
+      }
+    },
+    {
+      "name": "archive22-lw_abs",
+      "kind": "q130",
+      "flags": [
+        false,
+        true,
+        false
+      ],
+      "n": 22,
+      "input": {
+        "file": "archive22-lw_abs-in.bin",
+        "bytes": 2816,
+        "shape": [
+          22,
+          16
+        ],
+        "sha256": "a0b3a1f88c15e2f65d0bf80e4334fe2a388f6c757d32ba8965040c78b1a86542",
+        "pack": "archive22-lw_abs-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "archive22-lw_abs-out.bin",
+        "bytes": 3344,
+        "shape": [
+          22,
+          19
+        ],
+        "sha256": "6f81dc7087e3f25c884cde0213c5b7ca9027f55b0f260016d6ffa44e0a654545",
+        "pack": "archive22-lw_abs-fixture.gz",
+        "offset": 2816
+      },
+      "diagnostic": {
+        "file": "archive22-lw_abs-diag.bin",
+        "bytes": 241872,
+        "shape": [
+          6,
+          5039
+        ],
+        "sha256": "d02a177c163580c08902d20c88a4a1d61f76f584c2bfa2c04921b61d4a577530",
+        "pack": "archive22-lw_abs-fixture.gz",
+        "offset": 6160
+      },
+      "sample": [
+        1,
+        3,
+        9,
+        11,
+        16,
+        19
+      ],
+      "clouds": 22,
+      "maxTau": 1401.5306712957151,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.0026372100000000565,
+            "wall": 0.0026367399999571717
+          },
+          {
+            "cpu": 0.0025036819999999516,
+            "wall": 0.0025051259999600006
+          },
+          {
+            "cpu": 0.002602189000000088,
+            "wall": 0.0026116729999330346
+          }
+        ],
+        "medianCPU": 0.002602189000000088
+      }
+    },
+    {
+      "name": "sphere_cold_seed-both",
+      "kind": "q130",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_cold_seed-both-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "3c721b717bb2e8daec9be2ee4e375111db213ec56f04a1b8ff2a8186a0b4c96a",
+        "pack": "sphere_cold_seed-both-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_cold_seed-both-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "97af577818f89be0237cb23047a04f7afaec43e266326acb993d390afaf25bcc",
+        "pack": "sphere_cold_seed-both-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_cold_seed-both-diag.bin",
+        "bytes": 322496,
+        "shape": [
+          8,
+          5039
+        ],
+        "sha256": "0506c4f6ebb68589aa8a9324ed3763d4ee08edbfd533feaf67d1956b1875ba61",
+        "pack": "sphere_cold_seed-both-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        120,
+        123,
+        156,
+        239,
+        242,
+        284
+      ],
+      "clouds": 14,
+      "maxTau": 1392.955362166816,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.031133110999999936,
+            "wall": 0.03113268300000982
+          },
+          {
+            "cpu": 0.03079778200000005,
+            "wall": 0.030799680000086482
+          },
+          {
+            "cpu": 0.031032751000000136,
+            "wall": 0.03103396699998484
+          }
+        ],
+        "medianCPU": 0.031032751000000136
+      }
+    },
+    {
+      "name": "sphere_cold_seed-clear",
+      "kind": "q130",
+      "flags": [
+        false,
+        false,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_cold_seed-clear-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "3c721b717bb2e8daec9be2ee4e375111db213ec56f04a1b8ff2a8186a0b4c96a",
+        "pack": "sphere_cold_seed-clear-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_cold_seed-clear-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "b99c87f973828d0b3ca9ce89c5fde9bd98774a5fa3de454329a938a500d34c42",
+        "pack": "sphere_cold_seed-clear-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_cold_seed-clear-diag.bin",
+        "bytes": 322496,
+        "shape": [
+          8,
+          5039
+        ],
+        "sha256": "25062b47f2eb155576661c65492b9bcc001efcf07dbf9aa1aef0ddb9697ca7cf",
+        "pack": "sphere_cold_seed-clear-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        120,
+        123,
+        156,
+        239,
+        242,
+        284
+      ],
+      "clouds": 14,
+      "maxTau": 1392.955362166816,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.027877230000000086,
+            "wall": 0.027876585999933923
+          },
+          {
+            "cpu": 0.02760255200000028,
+            "wall": 0.027604283000073337
+          },
+          {
+            "cpu": 0.026509337999999882,
+            "wall": 0.026511296999956357
+          }
+        ],
+        "medianCPU": 0.02760255200000028
+      }
+    },
+    {
+      "name": "sphere_cold_seed-sw_only",
+      "kind": "q130",
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_cold_seed-sw_only-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "3c721b717bb2e8daec9be2ee4e375111db213ec56f04a1b8ff2a8186a0b4c96a",
+        "pack": "sphere_cold_seed-sw_only-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_cold_seed-sw_only-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "aafd66bc3ae6682dbe9aca137b37ce023f65b180693c40f84f4d4f9995acfd9e",
+        "pack": "sphere_cold_seed-sw_only-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_cold_seed-sw_only-diag.bin",
+        "bytes": 322496,
+        "shape": [
+          8,
+          5039
+        ],
+        "sha256": "05eed778c2abaf1241684406ce5e5c7939293920d67679ad2b288c3adf33a103",
+        "pack": "sphere_cold_seed-sw_only-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        120,
+        123,
+        156,
+        239,
+        242,
+        284
+      ],
+      "clouds": 14,
+      "maxTau": 1392.955362166816,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.023186828000000048,
+            "wall": 0.023185596999951485
+          },
+          {
+            "cpu": 0.02347555800000034,
+            "wall": 0.02347704800001793
+          },
+          {
+            "cpu": 0.02333037200000021,
+            "wall": 0.023331683999913366
+          }
+        ],
+        "medianCPU": 0.02333037200000021
+      }
+    },
+    {
+      "name": "sphere_cold_seed-lw_abs",
+      "kind": "q130",
+      "flags": [
+        false,
+        true,
+        false
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_cold_seed-lw_abs-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "3c721b717bb2e8daec9be2ee4e375111db213ec56f04a1b8ff2a8186a0b4c96a",
+        "pack": "sphere_cold_seed-lw_abs-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_cold_seed-lw_abs-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "9aa2da05c05199956e4fd67b77a1e7237b2327562fad6f878aa7ca0e87bcab1a",
+        "pack": "sphere_cold_seed-lw_abs-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_cold_seed-lw_abs-diag.bin",
+        "bytes": 322496,
+        "shape": [
+          8,
+          5039
+        ],
+        "sha256": "f99965a8aa224acb8b7dd0bdb12d214f92b893c00adf214c04eae9a2efe9ad1b",
+        "pack": "sphere_cold_seed-lw_abs-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        120,
+        123,
+        156,
+        239,
+        242,
+        284
+      ],
+      "clouds": 14,
+      "maxTau": 1392.955362166816,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.02558584400000008,
+            "wall": 0.025597905000040555
+          },
+          {
+            "cpu": 0.02537807499999989,
+            "wall": 0.025379311999927268
+          },
+          {
+            "cpu": 0.026263842000000093,
+            "wall": 0.02626620399996682
+          }
+        ],
+        "medianCPU": 0.02558584400000008
+      }
+    },
+    {
+      "name": "sphere_cold_surface-both",
+      "kind": "q130",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_cold_surface-both-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "cb198c98f9add3fe07114f4fd75b861c5a12b454849db91661dbd25f7cf5a618",
+        "pack": "sphere_cold_surface-both-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_cold_surface-both-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "d29010aeda9736e9eae8df7efc5f133bca01c6ba86b234d01f218f04bc69fa79",
+        "pack": "sphere_cold_surface-both-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_cold_surface-both-diag.bin",
+        "bytes": 322496,
+        "shape": [
+          8,
+          5039
+        ],
+        "sha256": "513536776654dc230db8c9584bcf9904f934d060ef05175a89b63e718d9fdeb7",
+        "pack": "sphere_cold_surface-both-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        120,
+        121,
+        156,
+        239,
+        242,
+        284
+      ],
+      "clouds": 14,
+      "maxTau": 1146.4000863476542,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.02390973299999999,
+            "wall": 0.023909927999966385
+          },
+          {
+            "cpu": 0.02355206100000018,
+            "wall": 0.023553891000005933
+          },
+          {
+            "cpu": 0.02384750000000002,
+            "wall": 0.02384943899994596
+          }
+        ],
+        "medianCPU": 0.02384750000000002
+      }
+    },
+    {
+      "name": "sphere_dry-both",
+      "kind": "q130",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "sphere_dry-both-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "684bcb87a7a5341344a69a7c4ef194d74b5582e7d2a6879f074eda735a97d954",
+        "pack": "sphere_dry-both-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "sphere_dry-both-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "517ba6edb54a07b1f956a8187b40908af34d1f6421bb728768b354a4aeec8cc6",
+        "pack": "sphere_dry-both-fixture.gz",
+        "offset": 40960
+      },
+      "diagnostic": {
+        "file": "sphere_dry-both-diag.bin",
+        "bytes": 161248,
+        "shape": [
+          4,
+          5039
+        ],
+        "sha256": "ddf5e82a00d324017252404091d61984848f9bbd7dab052eba56ac1638b1d731",
+        "pack": "sphere_dry-both-fixture.gz",
+        "offset": 89600
+      },
+      "sample": [
+        0,
+        34,
+        121,
+        240
+      ],
+      "clouds": 0,
+      "maxTau": 0.0,
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.02899586300000001,
+            "wall": 0.028995431999987886
+          },
+          {
+            "cpu": 0.027782027999999848,
+            "wall": 0.02779579699995338
+          },
+          {
+            "cpu": 0.028952027999999963,
+            "wall": 0.028954661000057058
+          }
+        ],
+        "medianCPU": 0.028952027999999963
+      }
+    },
+    {
+      "name": "seeded_cloud10800-stage0",
+      "kind": "q136",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_cloud10800-stage0-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "b369793ff962949183bf5ca060df7277aa58b9520d4016c97cd6e49686c07f96",
+        "pack": "seeded_cloud10800-stage0-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_cloud10800-stage0-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "c34de02888be2cd69659ec729dc5f22a3586c178514e7412d93bb634e8eee12d",
+        "pack": "seeded_cloud10800-stage0-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 14,
+      "maxTau": 1400.9138239971965,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 9.094947017729282e-12,
+        "surfaceHeat": 7.275957614183426e-12,
+        "layerHeat": 7.275957614183426e-12,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.013951139000000001,
+            "wall": 0.013951157000064995
+          },
+          {
+            "cpu": 0.013982284999999983,
+            "wall": 0.013983424000002742
+          },
+          {
+            "cpu": 0.013955415000000304,
+            "wall": 0.013957605999962652
+          }
+        ],
+        "medianCPU": 0.013955415000000304
+      }
+    },
+    {
+      "name": "seeded_cloud10800-stage4",
+      "kind": "q136",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_cloud10800-stage4-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "c0e4b6c640ab7daaa69a13036d36e167054dda84af620169db2428a9adb70c8b",
+        "pack": "seeded_cloud10800-stage4-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_cloud10800-stage4-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "7b025e9443e1afb1c9cc7e67d88ae059269a81cbb23d2cce748f0092712c6caf",
+        "pack": "seeded_cloud10800-stage4-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 14,
+      "maxTau": 1325.3845714547801,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 1.0913936421275139e-11,
+        "surfaceHeat": 5.6843418860808015e-12,
+        "layerHeat": 7.275957614183426e-12,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.014685469999999867,
+            "wall": 0.014684410999961983
+          },
+          {
+            "cpu": 0.014984695000000325,
+            "wall": 0.014986999000029755
+          },
+          {
+            "cpu": 0.014669517000000187,
+            "wall": 0.014670882000018537
+          }
+        ],
+        "medianCPU": 0.014685469999999867
+      }
+    },
+    {
+      "name": "seeded_clear10800-stage0",
+      "kind": "q136",
+      "flags": [
+        false,
+        false,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_clear10800-stage0-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "b369793ff962949183bf5ca060df7277aa58b9520d4016c97cd6e49686c07f96",
+        "pack": "seeded_clear10800-stage0-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_clear10800-stage0-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "f8defeb33111594f9139b0b76714a1e0d35f2824bcb5881eee3fd0ee654b32b0",
+        "pack": "seeded_clear10800-stage0-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 14,
+      "maxTau": 1400.9138239971965,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 7.275957614183426e-12,
+        "surfaceHeat": 7.275957614183426e-12,
+        "layerHeat": 7.275957614183426e-12,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.010442503999999797,
+            "wall": 0.010442087000001266
+          },
+          {
+            "cpu": 0.010370346000000197,
+            "wall": 0.010376088999919375
+          },
+          {
+            "cpu": 0.010330316000000117,
+            "wall": 0.01033249399995384
+          }
+        ],
+        "medianCPU": 0.010370346000000197
+      }
+    },
+    {
+      "name": "seeded_clear10800-stage4",
+      "kind": "q136",
+      "flags": [
+        false,
+        false,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_clear10800-stage4-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "224b2696157f3f80bd040afe710df4160b0b1b700230764f5c8ea7c7cd113d57",
+        "pack": "seeded_clear10800-stage4-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_clear10800-stage4-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "eac7a16de3643caca6480bf7786de4538fb911b5bba5435f31251b7b9c04b750",
+        "pack": "seeded_clear10800-stage4-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 14,
+      "maxTau": 1324.4314594403627,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 1.0913936421275139e-11,
+        "surfaceHeat": 5.4569682106375694e-12,
+        "layerHeat": 7.275957614183426e-12,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.011178907999999765,
+            "wall": 0.011180087999946409
+          },
+          {
+            "cpu": 0.011208372000000466,
+            "wall": 0.011210093000045163
+          },
+          {
+            "cpu": 0.011189744000000168,
+            "wall": 0.011191455000016504
+          }
+        ],
+        "medianCPU": 0.011189744000000168
+      }
+    },
+    {
+      "name": "seeded_cloud_sol-stage0",
+      "kind": "q136",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_cloud_sol-stage0-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "9c0ff35d5482b3b2251ce87617b32146f5f141f5e6f6b7b63147b6c9581be796",
+        "pack": "seeded_cloud_sol-stage0-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_cloud_sol-stage0-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "c4c79232e83e3eeb9a8d311e8c33e4187f8582ccdebc2ec55d0af7f6e8881c2e",
+        "pack": "seeded_cloud_sol-stage0-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 14,
+      "maxTau": 1400.2970354004776,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 2.1827872842550278e-11,
+        "surfaceHeat": 1.0913936421275139e-11,
+        "layerHeat": 1.4551915228366852e-11,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.01388162599999987,
+            "wall": 0.013881604000061998
+          },
+          {
+            "cpu": 0.013741156000000032,
+            "wall": 0.01374274800002695
+          },
+          {
+            "cpu": 0.013889967999999975,
+            "wall": 0.013892391000013049
+          }
+        ],
+        "medianCPU": 0.01388162599999987
+      }
+    },
+    {
+      "name": "seeded_cloud_sol-stage8",
+      "kind": "q136",
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "n": 320,
+      "input": {
+        "file": "seeded_cloud_sol-stage8-in.bin",
+        "bytes": 40960,
+        "shape": [
+          320,
+          16
+        ],
+        "sha256": "347b757d75feb79b09def4b14d7da4fb416f1275a86d388a7f6a13573814528e",
+        "pack": "seeded_cloud_sol-stage8-fixture.gz",
+        "offset": 0
+      },
+      "output": {
+        "file": "seeded_cloud_sol-stage8-out.bin",
+        "bytes": 48640,
+        "shape": [
+          320,
+          19
+        ],
+        "sha256": "6b13519a3fe0ee091ab73b1366671a71e52b4466a464e60cf96bf2bf5d8dbedd",
+        "pack": "seeded_cloud_sol-stage8-fixture.gz",
+        "offset": 40960
+      },
+      "clouds": 12,
+      "maxTau": 601.6555654811455,
+      "replayResidual": {
+        "ASR": 0.0,
+        "OLR": 1.4551915228366852e-11,
+        "surfaceHeat": 7.73070496506989e-12,
+        "layerHeat": 1.0913936421275139e-11,
+        "deepHeat": 0.0,
+        "spectralPressure": 0.0
+      },
+      "timing": {
+        "repeats": [
+          {
+            "cpu": 0.014347749000000576,
+            "wall": 0.014347362999956204
+          },
+          {
+            "cpu": 0.01441354600000011,
+            "wall": 0.014415173999964281
+          },
+          {
+            "cpu": 0.014400596999999848,
+            "wall": 0.01440257499996278
+          }
+        ],
+        "medianCPU": 0.014400596999999848
+      }
+    }
+  ],
+  "table": {
+    "K": {
+      "file": "table-K.bin",
+      "bytes": 100224,
+      "shape": [
+        6,
+        9,
+        232
+      ],
+      "sha256": "d9ebc42cfaffc1a9cc9c50c44d84066cbd741c8ed561c1d0d30f4d0ad472ffee",
+      "pack": "tables.bin",
+      "offset": 0
+    },
+    "FT": {
+      "file": "table-FT.bin",
+      "bytes": 140280,
+      "shape": [
+        501,
+        35
+      ],
+      "sha256": "014b4f5d6ffd07b2c964e5d19c12e5d40dcf4742f1a616c3ef142083b6cf5d8e",
+      "pack": "tables.bin",
+      "offset": 100224
+    },
+    "TT": {
+      "file": "table-TT.bin",
+      "bytes": 48,
+      "shape": [
+        6
+      ],
+      "sha256": "0bfae10ac2005532a22769f5a90850097a4972d6f2cc61690fc9689756472f79",
+      "pack": "tables.bin",
+      "offset": 240504
+    },
+    "PP": {
+      "file": "table-PP.bin",
+      "bytes": 72,
+      "shape": [
+        9
+      ],
+      "sha256": "e8203a1897edafb29b332c67256609b6b5b0743d1c27e98d20a87afb5b817ccc",
+      "pack": "tables.bin",
+      "offset": 240552
+    },
+    "idx": {
+      "file": "table-idx.bin",
+      "bytes": 1856,
+      "shape": [
+        232
+      ],
+      "sha256": "b287d184623f83b2f8a7151eb3a7dc7f59089f4d5942415b3b4bc35c21551494",
+      "pack": "tables.bin",
+      "offset": 240624
+    },
+    "weight": {
+      "file": "table-weight.bin",
+      "bytes": 1856,
+      "shape": [
+        232
+      ],
+      "sha256": "626181b6be713dbf3a6135f82d99bc7ab671dc6d8595329dcf10ff9676c8078a",
+      "pack": "tables.bin",
+      "offset": 242480
+    },
+    "OUT": {
+      "file": "table-OUT.bin",
+      "bytes": 48,
+      "shape": [
+        6
+      ],
+      "sha256": "0f17bb651c21ddd5eefb688ff221df8cb9f88a93c3212e91c50e75ac04f84b17",
+      "pack": "tables.bin",
+      "offset": 244336
+    },
+    "OP": {
+      "file": "table-OP.bin",
+      "bytes": 5736,
+      "shape": [
+        239,
+        3
+      ],
+      "sha256": "c1110eb45634756a572e287de534584de92ecb137657d13102ffd24105dc7f67",
+      "pack": "tables.bin",
+      "offset": 244384
+    }
+  },
+  "constants": {
+    "g": 3.71,
+    "XC": 0.8904926580120619,
+    "MM": 0.04248620984626144,
+    "R": 195.69791346979537,
+    "Rv": 461.5,
+    "NA": 6.02214076e+23,
+    "SIG": 5.670374419e-08,
+    "K0": 204.47110141766632,
+    "SENS": 0.2,
+    "COND": 0.5,
+    "XC_dry": 0.8904926580120619,
+    "MM_dry": 0.04248620984626144
+  },
+  "packs": [
+    {
+      "file": "tables.bin",
+      "bytes": 250120,
+      "sha256": "68318473d41fc6ac7abe5be88d1df34bf639cd6ae6281640bf589711d884e188",
+      "rawBytes": 250120,
+      "gzip": false
+    },
+    {
+      "file": "archive22-both-fixture.gz",
+      "bytes": 126879,
+      "sha256": "54fd6eb7a4f89e3a7aed2fbff3b8f31ac2585b4024f593995705275895a83d9b",
+      "rawBytes": 248032,
+      "gzip": true
+    },
+    {
+      "file": "archive22-clear-fixture.gz",
+      "bytes": 114138,
+      "sha256": "614678d8921ea10fd14b1b939eb27ba117d5ecb2cb7405fcf8beb619d084ba03",
+      "rawBytes": 248032,
+      "gzip": true
+    },
+    {
+      "file": "archive22-sw_only-fixture.gz",
+      "bytes": 114405,
+      "sha256": "0bfbd944cad43a7231149ccb7be846ef48172780c9b4df5509d20c593cd4de0a",
+      "rawBytes": 248032,
+      "gzip": true
+    },
+    {
+      "file": "archive22-lw_abs-fixture.gz",
+      "bytes": 100528,
+      "sha256": "68672bbb52b86736fbc753d40e5282cc7d5c51ad5e3c1698b0f70533928d4221",
+      "rawBytes": 248032,
+      "gzip": true
+    },
+    {
+      "file": "sphere_cold_seed-both-fixture.gz",
+      "bytes": 215006,
+      "sha256": "52a3ee38b1eb5e662a4041c678b300da6ad8ce540da44a1f5e508458c37ecfaf",
+      "rawBytes": 412096,
+      "gzip": true
+    },
+    {
+      "file": "sphere_cold_seed-clear-fixture.gz",
+      "bytes": 207019,
+      "sha256": "fab36111fb3b1dee4236c0daae86cee1f7989e30ebaba91e8e15a7d4c70942d2",
+      "rawBytes": 412096,
+      "gzip": true
+    },
+    {
+      "file": "sphere_cold_seed-sw_only-fixture.gz",
+      "bytes": 207174,
+      "sha256": "6e52f019c2350addb81a95d5fc85d3fc0dc16f784a1581cd2162f82835bb3230",
+      "rawBytes": 412096,
+      "gzip": true
+    },
+    {
+      "file": "sphere_cold_seed-lw_abs-fixture.gz",
+      "bytes": 190908,
+      "sha256": "6b74a99c44d772137553da703ce4db0af230a89658c04757e05c8285c086f2c5",
+      "rawBytes": 412096,
+      "gzip": true
+    },
+    {
+      "file": "sphere_cold_surface-both-fixture.gz",
+      "bytes": 218519,
+      "sha256": "e303723c525a15a39126b200ccfd9df818480943b58fc2841fca5f10d07fa76c",
+      "rawBytes": 412096,
+      "gzip": true
+    },
+    {
+      "file": "sphere_dry-both-fixture.gz",
+      "bytes": 123256,
+      "sha256": "ff1a422d679e82a992618495b042598c600dba532df009a07a833670460ed366",
+      "rawBytes": 250848,
+      "gzip": true
+    },
+    {
+      "file": "seeded_cloud10800-stage0-fixture.gz",
+      "bytes": 25509,
+      "sha256": "b3d0eae67e4937d006a9a9c635ae8cd251e485a2d4a7d7085a7f41caf575c207",
+      "rawBytes": 89600,
+      "gzip": true
+    },
+    {
+      "file": "seeded_cloud10800-stage4-fixture.gz",
+      "bytes": 44189,
+      "sha256": "15c75f6079080707e3d445fa27a562fc6a4ed404f81cb94ac9d186e29a7e34dd",
+      "rawBytes": 89600,
+      "gzip": true
+    },
+    {
+      "file": "seeded_clear10800-stage0-fixture.gz",
+      "bytes": 24873,
+      "sha256": "6e7bfa39a91ceeaaba6a341b34fab8d5490cb9e9aa052143d658a7d579d7683c",
+      "rawBytes": 89600,
+      "gzip": true
+    },
+    {
+      "file": "seeded_clear10800-stage4-fixture.gz",
+      "bytes": 43595,
+      "sha256": "8f635fcbd7c126508510d1f942ed2815556509bab82119a25d5fa1a0f0cbca0b",
+      "rawBytes": 89600,
+      "gzip": true
+    },
+    {
+      "file": "seeded_cloud_sol-stage0-fixture.gz",
+      "bytes": 25659,
+      "sha256": "21bfdd05049bb94536c949fb6703674cc68c1c871c9d6444112a49d2253e30d1",
+      "rawBytes": 89600,
+      "gzip": true
+    },
+    {
+      "file": "seeded_cloud_sol-stage8-fixture.gz",
+      "bytes": 44533,
+      "sha256": "03dc646e37eebe0107063c365d9433fd1b5f70f23794973045f683e960dd057b",
+      "rawBytes": 89600,
+      "gzip": true
+    }
+  ]
+}

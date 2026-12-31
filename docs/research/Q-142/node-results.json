@@ -1,0 +1,1416 @@
+{
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "tableBytes": 250120,
+  "initMs": 140.133888,
+  "initialMemory": {
+    "rss": 42799104,
+    "heapTotal": 12382208,
+    "heapUsed": 8419112,
+    "external": 6591110,
+    "arrayBuffers": 2682707
+  },
+  "cases": [
+    {
+      "name": "archive22-both",
+      "n": 22,
+      "parity": {
+        "count": 418,
+        "exact": 235,
+        "maxAbs": 1.9895196601282805e-12,
+        "maxScaled": 0.003138416565208695,
+        "worst": 194
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28167,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.001794527737614318,
+        "worst": 20467
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 9.789627999999993,
+          "workerMs": 9.261686999999995,
+          "threadCPUms": 8.545,
+          "processCPUms": 22.842,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 83169280,
+            "heapTotal": 13692928,
+            "heapUsed": 8305024,
+            "external": 5525946,
+            "arrayBuffers": 1382823
+          }
+        },
+        {
+          "wallMs": 6.209855000000005,
+          "workerMs": 5.651689000000033,
+          "threadCPUms": 2.53,
+          "processCPUms": 11.201,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 83169280,
+            "heapTotal": 13692928,
+            "heapUsed": 9982144,
+            "external": 5525946,
+            "arrayBuffers": 1385639
+          }
+        },
+        {
+          "wallMs": 5.703805999999986,
+          "workerMs": 5.248262000000011,
+          "threadCPUms": 4.61,
+          "processCPUms": 11.278,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 83300352,
+            "heapTotal": 13692928,
+            "heapUsed": 8223032,
+            "external": 5525946,
+            "arrayBuffers": 1388455
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 83300352,
+          "heapTotal": 20508672,
+          "heapUsed": 11404728,
+          "external": 5866981,
+          "arrayBuffers": 732415
+        },
+        "sampledPeak": {
+          "rss": 83521536,
+          "heapTotal": 20508672,
+          "heapUsed": 13136176,
+          "external": 6152349,
+          "arrayBuffers": 1017783
+        }
+      },
+      "medianThreadCPUms": 4.61,
+      "medianWorkerMs": 5.651689000000033,
+      "medianProcessCPUms": 11.278,
+      "medianWallMs": 6.209855000000005
+    },
+    {
+      "name": "archive22-clear",
+      "n": 22,
+      "parity": {
+        "count": 418,
+        "exact": 280,
+        "maxAbs": 1.7053025658242404e-13,
+        "maxScaled": 0.000374434308110469,
+        "worst": 59
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28221,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.0002801356391840695,
+        "worst": 20467
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 3.428720999999996,
+          "workerMs": 3.149437999999975,
+          "threadCPUms": 2.399,
+          "processCPUms": 7.404,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 84389888,
+            "heapTotal": 13955072,
+            "heapUsed": 9162920,
+            "external": 7031778,
+            "arrayBuffers": 2412303
+          }
+        },
+        {
+          "wallMs": 3.493397000000016,
+          "workerMs": 3.148416999999995,
+          "threadCPUms": 2.461,
+          "processCPUms": 7.572,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 85176320,
+            "heapTotal": 13955072,
+            "heapUsed": 9176424,
+            "external": 7276994,
+            "arrayBuffers": 2412303
+          }
+        },
+        {
+          "wallMs": 3.7084800000000087,
+          "workerMs": 3.328041999999982,
+          "threadCPUms": 2.457,
+          "processCPUms": 7.842,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 86093824,
+            "heapTotal": 13955072,
+            "heapUsed": 9181008,
+            "external": 7522210,
+            "arrayBuffers": 2415119
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 86093824,
+          "heapTotal": 20508672,
+          "heapUsed": 13130984,
+          "external": 6038853,
+          "arrayBuffers": 1873887
+        },
+        "sampledPeak": {
+          "rss": 86749184,
+          "heapTotal": 20508672,
+          "heapUsed": 13130984,
+          "external": 6281253,
+          "arrayBuffers": 2119103
+        }
+      },
+      "medianThreadCPUms": 2.457,
+      "medianWorkerMs": 3.149437999999975,
+      "medianProcessCPUms": 7.572,
+      "medianWallMs": 3.493397000000016
+    },
+    {
+      "name": "archive22-sw_only",
+      "n": 22,
+      "parity": {
+        "count": 418,
+        "exact": 230,
+        "maxAbs": 1.9895196601282805e-12,
+        "maxScaled": 0.003138416565208695,
+        "worst": 194
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28195,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.001794527737614318,
+        "worst": 20467
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 3.591512000000023,
+          "workerMs": 3.367279999999994,
+          "threadCPUms": 3.08,
+          "processCPUms": 4.54,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 85946368,
+            "heapTotal": 13955072,
+            "heapUsed": 9650096,
+            "external": 8537610,
+            "arrayBuffers": 3433335
+          }
+        },
+        {
+          "wallMs": 2.988008999999977,
+          "workerMs": 2.8087040000000343,
+          "threadCPUms": 0.05,
+          "processCPUms": 3.006,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 85946368,
+            "heapTotal": 13955072,
+            "heapUsed": 9654512,
+            "external": 8782826,
+            "arrayBuffers": 3436151
+          }
+        },
+        {
+          "wallMs": 3.3235860000000343,
+          "workerMs": 3.0192350000000374,
+          "threadCPUms": 2.678,
+          "processCPUms": 5.772,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 88043520,
+            "heapTotal": 13955072,
+            "heapUsed": 9666008,
+            "external": 9028042,
+            "arrayBuffers": 3436151
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 88174592,
+          "heapTotal": 20770816,
+          "heapUsed": 11206280,
+          "external": 6124789,
+          "arrayBuffers": 2444623
+        },
+        "sampledPeak": {
+          "rss": 88961024,
+          "heapTotal": 20770816,
+          "heapUsed": 13416808,
+          "external": 6410157,
+          "arrayBuffers": 2729991
+        }
+      },
+      "medianThreadCPUms": 2.678,
+      "medianWorkerMs": 3.0192350000000374,
+      "medianProcessCPUms": 4.54,
+      "medianWallMs": 3.3235860000000343
+    },
+    {
+      "name": "archive22-lw_abs",
+      "n": 22,
+      "parity": {
+        "count": 418,
+        "exact": 282,
+        "maxAbs": 8.242295734817162e-13,
+        "maxScaled": 0.0013680724452200146,
+        "worst": 324
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28253,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.0002801356391840695,
+        "worst": 20467
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 3.6550759999999514,
+          "workerMs": 3.417133999999976,
+          "threadCPUms": 2.841,
+          "processCPUms": 4.546,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 90402816,
+            "heapTotal": 12906496,
+            "heapUsed": 7759744,
+            "external": 6090310,
+            "arrayBuffers": 1484915
+          }
+        },
+        {
+          "wallMs": 4.943591000000026,
+          "workerMs": 4.543679999999995,
+          "threadCPUms": 3.46,
+          "processCPUms": 6.302,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 90402816,
+            "heapTotal": 12906496,
+            "heapUsed": 7764784,
+            "external": 6335526,
+            "arrayBuffers": 1487731
+          }
+        },
+        {
+          "wallMs": 4.460011000000009,
+          "workerMs": 4.144791000000055,
+          "threadCPUms": 0.55,
+          "processCPUms": 9.904,
+          "bytesIn": 2816,
+          "bytesOut": 245216,
+          "memory": {
+            "rss": 90664960,
+            "heapTotal": 12906496,
+            "heapUsed": 7769064,
+            "external": 6580742,
+            "arrayBuffers": 1490547
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 90796032,
+          "heapTotal": 20770816,
+          "heapUsed": 10935808,
+          "external": 6296661,
+          "arrayBuffers": 2114799
+        },
+        "sampledPeak": {
+          "rss": 91058176,
+          "heapTotal": 20770816,
+          "heapUsed": 12250368,
+          "external": 6582029,
+          "arrayBuffers": 2400167
+        }
+      },
+      "medianThreadCPUms": 2.841,
+      "medianWorkerMs": 4.144791000000055,
+      "medianProcessCPUms": 6.302,
+      "medianWallMs": 4.460011000000009
+    },
+    {
+      "name": "sphere_cold_seed-both",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4149,
+        "maxAbs": 2.5579538487363607e-12,
+        "maxScaled": 0.005242696710076246,
+        "worst": 4883
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37555,
+        "maxAbs": 1.3969838619232178e-9,
+        "maxScaled": 0.004090146063203558,
+        "worst": 10141
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 35.81436000000008,
+          "workerMs": 35.22793200000001,
+          "threadCPUms": 31.772,
+          "processCPUms": 39.549,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 91312128,
+            "heapTotal": 12906496,
+            "heapUsed": 9021792,
+            "external": 8383182,
+            "arrayBuffers": 2880667
+          }
+        },
+        {
+          "wallMs": 49.05383599999993,
+          "workerMs": 48.64146000000005,
+          "threadCPUms": 47.165,
+          "processCPUms": 49.297,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 91574272,
+            "heapTotal": 12906496,
+            "heapUsed": 9026224,
+            "external": 8754318,
+            "arrayBuffers": 2921627
+          }
+        },
+        {
+          "wallMs": 40.15588500000001,
+          "workerMs": 39.74634100000003,
+          "threadCPUms": 37.497,
+          "processCPUms": 43.691,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 91967488,
+            "heapTotal": 12906496,
+            "heapUsed": 9030920,
+            "external": 9125454,
+            "arrayBuffers": 2962587
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 91967488,
+          "heapTotal": 20770816,
+          "heapUsed": 11090672,
+          "external": 6702221,
+          "arrayBuffers": 3554887
+        },
+        "sampledPeak": {
+          "rss": 92229632,
+          "heapTotal": 20770816,
+          "heapUsed": 14803416,
+          "external": 7113509,
+          "arrayBuffers": 3966175
+        }
+      },
+      "medianThreadCPUms": 37.497,
+      "medianWorkerMs": 39.74634100000003,
+      "medianProcessCPUms": 43.691,
+      "medianWallMs": 40.15588500000001
+    },
+    {
+      "name": "sphere_cold_seed-clear",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4169,
+        "maxAbs": 2.5579538487363607e-13,
+        "maxScaled": 0.0009315075056588563,
+        "worst": 457
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37548,
+        "maxAbs": 1.3969838619232178e-9,
+        "maxScaled": 0.004090146063203558,
+        "worst": 10141
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 44.31122700000003,
+          "workerMs": 43.81384600000001,
+          "threadCPUms": 42.78,
+          "processCPUms": 44.853,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 95395840,
+            "heapTotal": 13168640,
+            "heapUsed": 9075368,
+            "external": 10556758,
+            "arrayBuffers": 4516771
+          }
+        },
+        {
+          "wallMs": 55.65932099999998,
+          "workerMs": 55.19952000000001,
+          "threadCPUms": 53.302,
+          "processCPUms": 55.771,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 95657984,
+            "heapTotal": 13168640,
+            "heapUsed": 9080216,
+            "external": 10927894,
+            "arrayBuffers": 4557731
+          }
+        },
+        {
+          "wallMs": 43.924308999999994,
+          "workerMs": 43.54100699999992,
+          "threadCPUms": 41.181,
+          "processCPUms": 44.006,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 96051200,
+            "heapTotal": 13168640,
+            "heapUsed": 9084496,
+            "external": 11299030,
+            "arrayBuffers": 4598691
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 96051200,
+          "heapTotal": 20770816,
+          "heapUsed": 13368920,
+          "external": 7107781,
+          "arrayBuffers": 4497919
+        },
+        "sampledPeak": {
+          "rss": 96313344,
+          "heapTotal": 20770816,
+          "heapUsed": 14588200,
+          "external": 7519069,
+          "arrayBuffers": 4909207
+        }
+      },
+      "medianThreadCPUms": 42.78,
+      "medianWorkerMs": 43.81384600000001,
+      "medianProcessCPUms": 44.853,
+      "medianWallMs": 44.31122700000003
+    },
+    {
+      "name": "sphere_cold_seed-sw_only",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4136,
+        "maxAbs": 2.5579538487363607e-12,
+        "maxScaled": 0.005242696710076246,
+        "worst": 4883
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37539,
+        "maxAbs": 1.3969838619232178e-9,
+        "maxScaled": 0.004090146063203558,
+        "worst": 10141
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 47.98616099999981,
+          "workerMs": 47.415857999999844,
+          "threadCPUms": 46.826,
+          "processCPUms": 49.718,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 98279424,
+            "heapTotal": 13168640,
+            "heapUsed": 8495984,
+            "external": 12730334,
+            "arrayBuffers": 6152875
+          }
+        },
+        {
+          "wallMs": 38.352043000000094,
+          "workerMs": 37.89755100000002,
+          "threadCPUms": 34.125,
+          "processCPUms": 38.455,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 98672640,
+            "heapTotal": 13168640,
+            "heapUsed": 8500416,
+            "external": 13101470,
+            "arrayBuffers": 6193835
+          }
+        },
+        {
+          "wallMs": 40.123437000000195,
+          "workerMs": 39.71552899999983,
+          "threadCPUms": 39.307,
+          "processCPUms": 40.243,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 98934784,
+            "heapTotal": 13168640,
+            "heapUsed": 8505112,
+            "external": 13472606,
+            "arrayBuffers": 6234795
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 98934784,
+          "heapTotal": 20770816,
+          "heapUsed": 11601728,
+          "external": 7513341,
+          "arrayBuffers": 5440951
+        },
+        "sampledPeak": {
+          "rss": 99328000,
+          "heapTotal": 20770816,
+          "heapUsed": 15289112,
+          "external": 7924629,
+          "arrayBuffers": 5852239
+        }
+      },
+      "medianThreadCPUms": 39.307,
+      "medianWorkerMs": 39.71552899999983,
+      "medianProcessCPUms": 40.243,
+      "medianWallMs": 40.123437000000195
+    },
+    {
+      "name": "sphere_cold_seed-lw_abs",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4175,
+        "maxAbs": 2.5579538487363607e-13,
+        "maxScaled": 0.0009315075056588563,
+        "worst": 457
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37530,
+        "maxAbs": 1.3969838619232178e-9,
+        "maxScaled": 0.004090146063203558,
+        "worst": 10141
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 107.08300099999997,
+          "workerMs": 106.58671200000003,
+          "threadCPUms": 106.626,
+          "processCPUms": 137.195,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 117678080,
+            "heapTotal": 17362944,
+            "heapUsed": 9875984,
+            "external": 14903910,
+            "arrayBuffers": 7091379
+          }
+        },
+        {
+          "wallMs": 57.22221800000011,
+          "workerMs": 56.81827099999987,
+          "threadCPUms": 54.817,
+          "processCPUms": 59.589,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 118071296,
+            "heapTotal": 17362944,
+            "heapUsed": 9880832,
+            "external": 15275046,
+            "arrayBuffers": 7132339
+          }
+        },
+        {
+          "wallMs": 46.956036999999924,
+          "workerMs": 46.56528900000012,
+          "threadCPUms": 45.138,
+          "processCPUms": 47.136,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 118333440,
+            "heapTotal": 17362944,
+            "heapUsed": 9885112,
+            "external": 15646182,
+            "arrayBuffers": 7173299
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 118333440,
+          "heapTotal": 33091584,
+          "heapUsed": 14387096,
+          "external": 5956162,
+          "arrayBuffers": 5139271
+        },
+        "sampledPeak": {
+          "rss": 118726656,
+          "heapTotal": 33091584,
+          "heapUsed": 20627384,
+          "external": 6367450,
+          "arrayBuffers": 5550559
+        }
+      },
+      "medianThreadCPUms": 54.817,
+      "medianWorkerMs": 56.81827099999987,
+      "medianProcessCPUms": 59.589,
+      "medianWallMs": 57.22221800000011
+    },
+    {
+      "name": "sphere_cold_surface-both",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4170,
+        "maxAbs": 2.9274360713316128e-12,
+        "maxScaled": 0.0055932788251580245,
+        "worst": 5396
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 38681,
+        "maxAbs": 9.313225746154785e-10,
+        "maxScaled": 0.0049963376699588115,
+        "worst": 20228
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 52.81057400000009,
+          "workerMs": 52.32940299999996,
+          "threadCPUms": 49.095,
+          "processCPUms": 54.51,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 119775232,
+            "heapTotal": 17362944,
+            "heapUsed": 8042096,
+            "external": 17077486,
+            "arrayBuffers": 8727483
+          }
+        },
+        {
+          "wallMs": 49.038025999999945,
+          "workerMs": 48.60382299999992,
+          "threadCPUms": 47.666,
+          "processCPUms": 53.577,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 119775232,
+            "heapTotal": 17362944,
+            "heapUsed": 8076520,
+            "external": 17448622,
+            "arrayBuffers": 8768443
+          }
+        },
+        {
+          "wallMs": 55.89894099999992,
+          "workerMs": 55.45267199999989,
+          "threadCPUms": 54.266,
+          "processCPUms": 54.609,
+          "bytesIn": 40960,
+          "bytesOut": 371136,
+          "memory": {
+            "rss": 120037376,
+            "heapTotal": 17362944,
+            "heapUsed": 8081608,
+            "external": 17819758,
+            "arrayBuffers": 8809403
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 120037376,
+          "heapTotal": 33091584,
+          "heapUsed": 14439504,
+          "external": 6361722,
+          "arrayBuffers": 6082303
+        },
+        "sampledPeak": {
+          "rss": 120430592,
+          "heapTotal": 33091584,
+          "heapUsed": 21132112,
+          "external": 6773010,
+          "arrayBuffers": 6493591
+        }
+      },
+      "medianThreadCPUms": 49.095,
+      "medianWorkerMs": 52.32940299999996,
+      "medianProcessCPUms": 54.51,
+      "medianWallMs": 52.81057400000009
+    },
+    {
+      "name": "sphere_dry-both",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4116,
+        "maxAbs": 3.410605131648481e-13,
+        "maxScaled": 0.0007432272939860202,
+        "worst": 3611
+      },
+      "diagnostic": {
+        "count": 20156,
+        "exact": 19280,
+        "maxAbs": 4.656612873077393e-10,
+        "maxScaled": 0.0005602726031973764,
+        "worst": 72
+      },
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 50.30721799999992,
+          "workerMs": 49.91237899999987,
+          "threadCPUms": 46.233,
+          "processCPUms": 63.146,
+          "bytesIn": 40960,
+          "bytesOut": 209888,
+          "memory": {
+            "rss": 120946688,
+            "heapTotal": 17362944,
+            "heapUsed": 9987344,
+            "external": 18606070,
+            "arrayBuffers": 10041091
+          }
+        },
+        {
+          "wallMs": 57.873731000000134,
+          "workerMs": 57.48696999999993,
+          "threadCPUms": 54.455,
+          "processCPUms": 75.185,
+          "bytesIn": 40960,
+          "bytesOut": 209888,
+          "memory": {
+            "rss": 123568128,
+            "heapTotal": 17362944,
+            "heapUsed": 9992240,
+            "external": 18815958,
+            "arrayBuffers": 10082051
+          }
+        },
+        {
+          "wallMs": 54.32990699999982,
+          "workerMs": 53.93616900000006,
+          "threadCPUms": 53.746,
+          "processCPUms": 54.17,
+          "bytesIn": 40960,
+          "bytesOut": 209888,
+          "memory": {
+            "rss": 123568128,
+            "heapTotal": 17362944,
+            "heapUsed": 9996568,
+            "external": 19025846,
+            "arrayBuffers": 10123011
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 123568128,
+          "heapTotal": 33091584,
+          "heapUsed": 14594472,
+          "external": 6767282,
+          "arrayBuffers": 6380343
+        },
+        "sampledPeak": {
+          "rss": 123568128,
+          "heapTotal": 33091584,
+          "heapUsed": 20886776,
+          "external": 7017322,
+          "arrayBuffers": 6630383
+        }
+      },
+      "medianThreadCPUms": 53.746,
+      "medianWorkerMs": 53.93616900000006,
+      "medianProcessCPUms": 63.146,
+      "medianWallMs": 54.32990699999982
+    },
+    {
+      "name": "seeded_cloud10800-stage0",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4973,
+        "maxAbs": 2.7921487344428897e-10,
+        "maxScaled": 0.007800174606120539,
+        "worst": 3681
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 12.000365999999758,
+          "workerMs": 11.693297000000257,
+          "threadCPUms": 8.858,
+          "processCPUms": 21.225,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 131153920,
+            "heapTotal": 19722240,
+            "heapUsed": 10194528,
+            "external": 5455614,
+            "arrayBuffers": 1894635
+          }
+        },
+        {
+          "wallMs": 12.067905999999766,
+          "workerMs": 11.737147000000277,
+          "threadCPUms": 8.734,
+          "processCPUms": 18.403,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 132071424,
+            "heapTotal": 19722240,
+            "heapUsed": 10198808,
+            "external": 5504254,
+            "arrayBuffers": 1894635
+          }
+        },
+        {
+          "wallMs": 10.281042999999954,
+          "workerMs": 9.744109000000208,
+          "threadCPUms": 8.418,
+          "processCPUms": 28.439,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 133906432,
+            "heapTotal": 19722240,
+            "heapUsed": 10203352,
+            "external": 5552894,
+            "arrayBuffers": 1894635
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 133906432,
+          "heapTotal": 33091584,
+          "heapUsed": 15391072,
+          "external": 6929506,
+          "arrayBuffers": 1297991
+        },
+        "sampledPeak": {
+          "rss": 133906432,
+          "heapTotal": 33091584,
+          "heapUsed": 20841288,
+          "external": 7018298,
+          "arrayBuffers": 1386783
+        }
+      },
+      "medianThreadCPUms": 8.734,
+      "medianWorkerMs": 11.693297000000257,
+      "medianProcessCPUms": 21.225,
+      "medianWallMs": 12.000365999999758
+    },
+    {
+      "name": "seeded_cloud10800-stage4",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4918,
+        "maxAbs": 1.7644197214394808e-10,
+        "maxScaled": 0.006148987235124312,
+        "worst": 4887
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 9.4010159999998,
+          "workerMs": 9.023653000000195,
+          "threadCPUms": 6.231,
+          "processCPUms": 9.661,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10404400,
+            "external": 5985038,
+            "arrayBuffers": 2278139
+          }
+        },
+        {
+          "wallMs": 11.470647999999983,
+          "workerMs": 11.08519299999989,
+          "threadCPUms": 8.759,
+          "processCPUms": 13.012,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10409096,
+            "external": 6033678,
+            "arrayBuffers": 2319099
+          }
+        },
+        {
+          "wallMs": 13.695631999999932,
+          "workerMs": 13.293157000000065,
+          "threadCPUms": 13.141,
+          "processCPUms": 13.793,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10413224,
+            "external": 6082318,
+            "arrayBuffers": 2278139
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 17462328,
+          "external": 6929506,
+          "arrayBuffers": 1443911
+        },
+        "sampledPeak": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 22909872,
+          "external": 7018298,
+          "arrayBuffers": 1532703
+        }
+      },
+      "medianThreadCPUms": 8.759,
+      "medianWorkerMs": 11.08519299999989,
+      "medianProcessCPUms": 13.012,
+      "medianWallMs": 11.470647999999983
+    },
+    {
+      "name": "seeded_clear10800-stage0",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 5033,
+        "maxAbs": 5.093170329928398e-11,
+        "maxScaled": 0.0007552456113388354,
+        "worst": 5397
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 10.764398000000256,
+          "workerMs": 10.403585000000021,
+          "threadCPUms": 7.913,
+          "processCPUms": 10.782,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 13397616,
+            "external": 6790862,
+            "arrayBuffers": 3027643
+          }
+        },
+        {
+          "wallMs": 11.064511000000039,
+          "workerMs": 10.69926200000009,
+          "threadCPUms": 8.975,
+          "processCPUms": 12.71,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 13401896,
+            "external": 6839502,
+            "arrayBuffers": 3068603
+          }
+        },
+        {
+          "wallMs": 10.798067999999603,
+          "workerMs": 10.442833000000064,
+          "threadCPUms": 9.771,
+          "processCPUms": 10.801,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 13406440,
+            "external": 6888142,
+            "arrayBuffers": 3109563
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 20439552,
+          "external": 7172842,
+          "arrayBuffers": 1661647
+        },
+        "sampledPeak": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 21828784,
+          "external": 7261634,
+          "arrayBuffers": 1750439
+        }
+      },
+      "medianThreadCPUms": 8.975,
+      "medianWorkerMs": 10.442833000000064,
+      "medianProcessCPUms": 10.801,
+      "medianWallMs": 10.798067999999603
+    },
+    {
+      "name": "seeded_clear10800-stage4",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4995,
+        "maxAbs": 5.820766091346741e-11,
+        "maxScaled": 0.000903597921692755,
+        "worst": 4656
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 10.77687700000024,
+          "workerMs": 10.463522999999896,
+          "threadCPUms": 9.76,
+          "processCPUms": 10.778,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 12178688,
+            "external": 7196020,
+            "arrayBuffers": 3432801
+          }
+        },
+        {
+          "wallMs": 10.68353900000011,
+          "workerMs": 10.39703499999996,
+          "threadCPUms": 6.853,
+          "processCPUms": 10.668,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 12183384,
+            "external": 7244660,
+            "arrayBuffers": 3473761
+          }
+        },
+        {
+          "wallMs": 10.85813700000017,
+          "workerMs": 10.549449999999979,
+          "threadCPUms": 8.072,
+          "processCPUms": 10.844,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 12187512,
+            "external": 7293300,
+            "arrayBuffers": 3514721
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 20439960,
+          "external": 7172842,
+          "arrayBuffers": 1661647
+        },
+        "sampledPeak": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 21828968,
+          "external": 7261634,
+          "arrayBuffers": 1750439
+        }
+      },
+      "medianThreadCPUms": 8.072,
+      "medianWorkerMs": 10.463522999999896,
+      "medianProcessCPUms": 10.778,
+      "medianWallMs": 10.77687700000024
+    },
+    {
+      "name": "seeded_cloud_sol-stage0",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4987,
+        "maxAbs": 5.384208634495735e-10,
+        "maxScaled": 0.0052117202575665,
+        "worst": 5191
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 13.460265000000163,
+          "workerMs": 13.11030699999992,
+          "threadCPUms": 11.596,
+          "processCPUms": 13.529,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10848528,
+            "external": 6865430,
+            "arrayBuffers": 3061251
+          }
+        },
+        {
+          "wallMs": 13.044669999999769,
+          "workerMs": 12.744456000000355,
+          "threadCPUms": 10.068,
+          "processCPUms": 10.232,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10852808,
+            "external": 6914070,
+            "arrayBuffers": 3102211
+          }
+        },
+        {
+          "wallMs": 13.135503999999855,
+          "workerMs": 12.816972999999962,
+          "threadCPUms": 8.912,
+          "processCPUms": 16.209,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 10857352,
+            "external": 6962710,
+            "arrayBuffers": 3061251
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 20356160,
+          "external": 6929506,
+          "arrayBuffers": 1541191
+        },
+        "sampledPeak": {
+          "rss": 137314304,
+          "heapTotal": 33091584,
+          "heapUsed": 22900512,
+          "external": 7018298,
+          "arrayBuffers": 1629983
+        }
+      },
+      "medianThreadCPUms": 10.068,
+      "medianWorkerMs": 12.816972999999962,
+      "medianProcessCPUms": 13.529,
+      "medianWallMs": 13.135503999999855
+    },
+    {
+      "name": "seeded_cloud_sol-stage8",
+      "n": 320,
+      "parity": {
+        "count": 6080,
+        "exact": 4926,
+        "maxAbs": 3.7834979593753815e-10,
+        "maxScaled": 0.006881490063153163,
+        "worst": 4598
+      },
+      "diagnostic": null,
+      "chunkExact": true,
+      "timing": [
+        {
+          "wallMs": 12.815751999999975,
+          "workerMs": 12.47689100000025,
+          "threadCPUms": 11.854,
+          "processCPUms": 24.703,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 13036688,
+            "external": 7386366,
+            "arrayBuffers": 3484907
+          }
+        },
+        {
+          "wallMs": 13.55345699999998,
+          "workerMs": 13.09988199999998,
+          "threadCPUms": 10.481,
+          "processCPUms": 26.619,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137314304,
+            "heapTotal": 19722240,
+            "heapUsed": 13041384,
+            "external": 7435006,
+            "arrayBuffers": 3484907
+          }
+        },
+        {
+          "wallMs": 13.187735999999859,
+          "workerMs": 12.706370000000334,
+          "threadCPUms": 12.705,
+          "processCPUms": 28.135,
+          "bytesIn": 40960,
+          "bytesOut": 48640,
+          "memory": {
+            "rss": 137969664,
+            "heapTotal": 19722240,
+            "heapUsed": 13045512,
+            "external": 7483646,
+            "arrayBuffers": 3525867
+          }
+        }
+      ],
+      "workerMemory": {
+        "before": {
+          "rss": 138100736,
+          "heapTotal": 33091584,
+          "heapUsed": 21177848,
+          "external": 7010618,
+          "arrayBuffers": 1678623
+        },
+        "sampledPeak": {
+          "rss": 140197888,
+          "heapTotal": 33091584,
+          "heapUsed": 22875288,
+          "external": 7099410,
+          "arrayBuffers": 1767415
+        }
+      },
+      "medianThreadCPUms": 11.854,
+      "medianWorkerMs": 12.706370000000334,
+      "medianProcessCPUms": 26.619,
+      "medianWallMs": 13.187735999999859
+    }
+  ],
+  "guards": [
+    {
+      "label": "nonfinite",
+      "error": "finite optical input",
+      "atomic": true
+    },
+    {
+      "label": "liquid",
+      "error": "finite water-ice-only cloud; no liquid optics",
+      "atomic": true
+    },
+    {
+      "label": "trace",
+      "error": "actual Q101 trace dry optical limits",
+      "atomic": true
+    },
+    {
+      "label": "temp",
+      "error": "actual Q101 trace dry optical limits",
+      "atomic": true
+    },
+    {
+      "label": "surfaceTemp",
+      "error": "finite optical boundary",
+      "atomic": true
+    },
+    {
+      "label": "pressure",
+      "error": "gas table no extrapolation",
+      "atomic": true
+    },
+    {
+      "label": "solarAngle",
+      "error": "finite optical boundary",
+      "atomic": true
+    },
+    {
+      "label": "negativeStock",
+      "error": "finite constituent stock",
+      "atomic": true
+    },
+    {
+      "label": "slant",
+      "error": "finite optical slant numerical support",
+      "atomic": true
+    },
+    {
+      "label": "chunk",
+      "error": "bounded chunk",
+      "atomic": true
+    }
+  ],
+  "recovery": true,
+  "finalMemory": {
+    "rss": 142163968,
+    "heapTotal": 19722240,
+    "heapUsed": 10486600,
+    "external": 8414373,
+    "arrayBuffers": 4229554
+  },
+  "maxRSSKiB": 138832
+}
