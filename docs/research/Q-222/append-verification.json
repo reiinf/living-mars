@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "checks": 12,
+  "append": [
+    {
+      "edition": "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667",
+      "previous": null,
+      "retained": [
+        "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667"
+      ],
+      "headSha256": "c17706a23fb44d614a963fed33901a3f6abf180d9df248f63f26e49ec166d0c6"
+    },
+    {
+      "edition": "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6",
+      "previous": "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667",
+      "retained": [
+        "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6",
+        "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667"
+      ],
+      "headSha256": "9c8f727fa3b46aa922a93229ad1f947d8ea7ed88131aaa75c2f0e208dc06bfdc"
+    },
+    {
+      "edition": "6f931c5f1f15872b60fafbe3136f385514f5fe777345d2ed2f889072b6f9fd62",
+      "previous": "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6",
+      "retained": [
+        "6f931c5f1f15872b60fafbe3136f385514f5fe777345d2ed2f889072b6f9fd62",
+        "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6",
+        "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667"
+      ],
+      "headSha256": "5ab28e0978e98e950c73afe9c12079ae4b89c70c2bcd6bd915cd67d1e7a645e6"
+    },
+    {
+      "edition": "2928ea02207eec060e67d5e0050603de5cd85aef6de17dcae5cf40e123b68772",
+      "previous": "6f931c5f1f15872b60fafbe3136f385514f5fe777345d2ed2f889072b6f9fd62",
+      "retained": [
+        "2928ea02207eec060e67d5e0050603de5cd85aef6de17dcae5cf40e123b68772",
+        "6f931c5f1f15872b60fafbe3136f385514f5fe777345d2ed2f889072b6f9fd62",
+        "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6"
+      ],
+      "headSha256": "c1a877503fb52711a893c05434e5eb68d160c260dbc50efa2f5900e771487afd"
+    }
+  ],
+  "restore": {
+    "pointerSha256": "9c8f727fa3b46aa922a93229ad1f947d8ea7ed88131aaa75c2f0e208dc06bfdc",
+    "downloadBytes": 4624200,
+    "objects": 195,
+    "retained": [
+      "7a8297345264cba978554cea9ba593509e714d342424e63880e8b436dc51f2d6",
+      "a733be62293157e2e006d905bfa0306c6a670b083f39c28df3c2221adaa38667"
+    ]
+  },
+  "guards": [
+    {
+      "kind": "stale lease",
+      "rejected": "stale prior lease"
+    },
+    {
+      "kind": "shell mismatch",
+      "rejected": "unsupported shell migration"
+    },
+    {
+      "kind": "corrupt chunk",
+      "rejected": "remote payload digest shared-chunks/075aa2ea58595831131932c188fa1827849f4cec530acaf5bd8ebf3550edb2c0.json.gz"
+    },
+    {
+      "kind": "changed pointer",
+      "rejected": "pointer changed while restoring"
+    }
+  ]
+}
