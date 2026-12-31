@@ -1,0 +1,18 @@
+import zlib from 'node:zlib';
+import fs from 'node:fs';import crypto from 'node:crypto';import {Worker} from 'node:worker_threads';import {Client} from './client.mjs';import {performance} from 'node:perf_hooks';
+const man=JSON.parse(fs.readFileSync(new URL('manifest.json',import.meta.url)));const ff=JSON.parse(fs.readFileSync(new URL('fallback.json',import.meta.url)));const read=f=>{let b=fs.readFileSync(new URL(f.file,import.meta.url));if(b.length!==f.bytes||crypto.createHash('sha256').update(b).digest('hex')!==f.sha256)throw Error('fixture SHA');if(f.gzip){b=zlib.gunzipSync(b);if(b.length!==f.rawBytes||crypto.createHash('sha256').update(b).digest('hex')!==f.rawSHA)throw Error('raw fixture SHA')}return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
+const derived=read(man.derived),c=man.cases[0],input=read(c.input),factory=()=>{const w=new Worker(new URL('node-worker.mjs',import.meta.url));return {set onmessage(f){w.on('message',data=>f({data}))},set onerror(f){w.on('error',f)},postMessage:(m,t)=>w.postMessage(m,t),terminate:()=>w.terminate()}},cl=new Client(factory),report={scope:'actual Node worker; exact fallback data injected from Q178 archive, not calculated',checks:[],transfers:[]};
+async function fails(p,part){try{await p}catch(e){if(!String(e).includes(part))throw e;report.checks.push(part);return}throw Error('guard accepted')}
+await cl.open(man,derived);
+for(const f of ff){
+ const b=input.slice(),t=performance.now(),p=cl.select(b,c.columns,'q178',f.mode,true);if(b.byteLength!==0)throw Error('input not detached');const v=await p,selected=performance.now();if(!v.partial||!v.awaitingFinish||v.missing!==f.fallbackRows)throw Error('partial incorrectly committed');
+ const data=new Float64Array(read(f)),ids=Int32Array.from(data.subarray(0,f.fallbackRows)),mom=data.slice(f.fallbackRows,f.fallbackRows+f.fallbackRows*111),ref=data.subarray(f.fallbackRows+f.fallbackRows*111),actual=new Int32Array(v.fallback);
+ if(!ids.every((x,j)=>x===actual[j]))throw Error('fallback ids differ');
+ await fails(cl.select(input.slice(),c.columns,'q178',f.mode),'pending unresolved job');await fails(cl.finish(v.id+1,ids.slice().buffer,mom.slice().buffer),'stale');
+ const ii=ids.slice().buffer,mm=mom.slice().buffer,z=performance.now(),pp=cl.finish(v.id,ii,mm);if(ii.byteLength!==0||mm.byteLength!==0)throw Error('fallback not detached');const out=await pp;if(out.partial||out.missing!==0)throw Error('not complete');
+ const agg=new Float64Array(out.out);let err=0;for(let i=0;i<agg.length;i++){err=Math.max(err,Math.abs(agg[i]-ref[i]));if(Math.abs(agg[i]-ref[i])>2e-14*Math.abs(ref[i])+2e-15)throw Error('complete aggregate parity')}
+ report.transfers.push({mode:f.mode,selectionWorkerMs:v.ms,selectionWallMs:selected-t,finishMs:out.ms,finishWallMs:performance.now()-z,missing:v.missing,completeMaxAbs:err,transferBytes:{input:input.byteLength,partial:v.out.byteLength,fallbackIndices:v.fallback.byteLength,fallbackMoments:mom.byteLength,complete:out.out.byteLength}})
+}
+let x=new Float64Array(input.slice());x[1]=NaN;await fails(cl.select(x.buffer,c.columns,'q178','finite'),'positive finite');
+let b=input.slice(),p=cl.select(b,c.columns,'q178','finite');await fails(cl.select(input.slice(),c.columns,'q178','finite'),'busy');cl.abort('superseded');await fails(p,'superseded');await cl.open(man,derived);const z=await cl.select(input.slice(),c.columns,'q178','finite');if(!z.partial||z.missing!==264)throw Error('restart parity');report.checks.push('restart partial correct');cl.close();
+fs.writeFileSync(new URL('node-lifecycle.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(report);

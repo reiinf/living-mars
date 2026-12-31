@@ -1,0 +1,455 @@
+{
+  "scope": "actual archived selection+partial moment aggregation only; no direct Mie cost included",
+  "node": "v24.24.0",
+  "limits": {
+    "rows": 3840,
+    "columns": 320,
+    "momentsPerRow": 111,
+    "maxInputBytes": 184320,
+    "maxWorkingMomentsBytes": 3409920
+  },
+  "derivedBytes": 295272,
+  "cases": [
+    {
+      "key": "actual1808-q172-finite",
+      "parity": {
+        "checks": 38336,
+        "maxCostAbs": 0,
+        "maxCostRel": 0,
+        "maxBudget": 0,
+        "maxAgg": 2.208810534618833e-29,
+        "maxAggRel": 1.8286156277355816e-15,
+        "missing": 375
+      },
+      "times": [
+        {
+          "cpuMs": 15.1163,
+          "wallMs": 25.331935499999997,
+          "rssStart": 51769344,
+          "rssPeak": 65138688
+        },
+        {
+          "cpuMs": 13.6435,
+          "wallMs": 26.4927731,
+          "rssStart": 56291328,
+          "rssPeak": 73986048
+        },
+        {
+          "cpuMs": 12.468399999999999,
+          "wallMs": 28.558905300000013,
+          "rssStart": 73986048,
+          "rssPeak": 90632192
+        },
+        {
+          "cpuMs": 16.700499999999998,
+          "wallMs": 36.1507452,
+          "rssStart": 90632192,
+          "rssPeak": 107409408
+        },
+        {
+          "cpuMs": 10.743300000000001,
+          "wallMs": 19.03537799999999,
+          "rssStart": 107409408,
+          "rssPeak": 115273728
+        }
+      ],
+      "median": {
+        "cpuMs": 13.6435,
+        "wallMs": 26.4927731,
+        "rssPeak": 90632192
+      },
+      "inputBytes": 86784,
+      "decisionBytes": 28928,
+      "aggregateBytes": 275280,
+      "workingMomentsBytes": 1605504,
+      "fallbackBytes": 1500,
+      "complete": false
+    },
+    {
+      "key": "actual1808-q172-hybrid",
+      "parity": {
+        "checks": 38336,
+        "maxCostAbs": 0,
+        "maxCostRel": 0,
+        "maxBudget": 0,
+        "maxAgg": 2.6469779601696886e-23,
+        "maxAggRel": 1.3619095049695296e-15,
+        "missing": 115
+      },
+      "times": [
+        {
+          "cpuMs": 13.2362,
+          "wallMs": 29.198693600000002,
+          "rssStart": 114937856,
+          "rssPeak": 116772864
+        },
+        {
+          "cpuMs": 9.6242,
+          "wallMs": 19.99086269999998,
+          "rssStart": 116772864,
+          "rssPeak": 119918592
+        },
+        {
+          "cpuMs": 10.8162,
+          "wallMs": 20.949444600000014,
+          "rssStart": 119918592,
+          "rssPeak": 124731392
+        },
+        {
+          "cpuMs": 8.2083,
+          "wallMs": 18.684552499999974,
+          "rssStart": 124731392,
+          "rssPeak": 125124608
+        },
+        {
+          "cpuMs": 6.5911,
+          "wallMs": 13.797212500000024,
+          "rssStart": 125124608,
+          "rssPeak": 125124608
+        }
+      ],
+      "median": {
+        "cpuMs": 9.6242,
+        "wallMs": 19.99086269999998,
+        "rssPeak": 124731392
+      },
+      "inputBytes": 86784,
+      "decisionBytes": 28928,
+      "aggregateBytes": 275280,
+      "workingMomentsBytes": 1605504,
+      "fallbackBytes": 460,
+      "complete": false
+    },
+    {
+      "key": "actual1808-q178-finite",
+      "parity": {
+        "checks": 38336,
+        "maxCostAbs": 2.834172241512889e-18,
+        "maxCostRel": 2.0113730544140813e-13,
+        "maxBudget": 3.488081676793209e-18,
+        "maxAgg": 8.077935669463161e-28,
+        "maxAggRel": 1.3619095049695296e-15,
+        "missing": 264
+      },
+      "times": [
+        {
+          "cpuMs": 9.9429,
+          "wallMs": 20.46973009999997,
+          "rssStart": 126304256,
+          "rssPeak": 127614976
+        },
+        {
+          "cpuMs": 9.2101,
+          "wallMs": 20.47966729999998,
+          "rssStart": 127614976,
+          "rssPeak": 130891776
+        },
+        {
+          "cpuMs": 8.9324,
+          "wallMs": 20.080733200000033,
+          "rssStart": 130891776,
+          "rssPeak": 131678208
+        },
+        {
+          "cpuMs": 10.497499999999999,
+          "wallMs": 19.413748599999963,
+          "rssStart": 131678208,
+          "rssPeak": 131940352
+        },
+        {
+          "cpuMs": 8.5583,
+          "wallMs": 19.5601365,
+          "rssStart": 128671744,
+          "rssPeak": 128671744
+        }
+      ],
+      "median": {
+        "cpuMs": 9.2101,
+        "wallMs": 20.080733200000033,
+        "rssPeak": 130891776
+      },
+      "inputBytes": 86784,
+      "decisionBytes": 28928,
+      "aggregateBytes": 275280,
+      "workingMomentsBytes": 1605504,
+      "fallbackBytes": 1056,
+      "complete": false
+    },
+    {
+      "key": "actual1808-q178-hybrid",
+      "parity": {
+        "checks": 38336,
+        "maxCostAbs": 2.0040799532036746e-18,
+        "maxCostRel": 2.0113730544140813e-13,
+        "maxBudget": 3.2729353081906165e-18,
+        "maxAgg": 2.6469779601696886e-23,
+        "maxAggRel": 1.3619095049695296e-15,
+        "missing": 82
+      },
+      "times": [
+        {
+          "cpuMs": 10.341,
+          "wallMs": 22.146786799999973,
+          "rssStart": 129589248,
+          "rssPeak": 129589248
+        },
+        {
+          "cpuMs": 8.7765,
+          "wallMs": 19.783703200000037,
+          "rssStart": 129589248,
+          "rssPeak": 129589248
+        },
+        {
+          "cpuMs": 10.364700000000001,
+          "wallMs": 20.078290099999958,
+          "rssStart": 129589248,
+          "rssPeak": 129589248
+        },
+        {
+          "cpuMs": 8.5175,
+          "wallMs": 19.251039899999977,
+          "rssStart": 129589248,
+          "rssPeak": 129589248
+        },
+        {
+          "cpuMs": 8.7774,
+          "wallMs": 20.028967100000045,
+          "rssStart": 129589248,
+          "rssPeak": 129720320
+        }
+      ],
+      "median": {
+        "cpuMs": 8.7774,
+        "wallMs": 20.028967100000045,
+        "rssPeak": 129589248
+      },
+      "inputBytes": 86784,
+      "decisionBytes": 28928,
+      "aggregateBytes": 275280,
+      "workingMomentsBytes": 1605504,
+      "fallbackBytes": 328,
+      "complete": false
+    },
+    {
+      "key": "actual1828-q172-finite",
+      "parity": {
+        "checks": 38600,
+        "maxCostAbs": 0,
+        "maxCostRel": 0,
+        "maxBudget": 0,
+        "maxAgg": 1.262177448353619e-29,
+        "maxAggRel": 2.2805477207097476e-15,
+        "missing": 384
+      },
+      "times": [
+        {
+          "cpuMs": 8.8156,
+          "wallMs": 17.30477149999997,
+          "rssStart": 129720320,
+          "rssPeak": 129720320
+        },
+        {
+          "cpuMs": 6.495,
+          "wallMs": 16.50659969999997,
+          "rssStart": 129720320,
+          "rssPeak": 129720320
+        },
+        {
+          "cpuMs": 6.792199999999999,
+          "wallMs": 16.395906100000047,
+          "rssStart": 129720320,
+          "rssPeak": 129720320
+        },
+        {
+          "cpuMs": 6.9659,
+          "wallMs": 15.786607699999967,
+          "rssStart": 129720320,
+          "rssPeak": 129720320
+        },
+        {
+          "cpuMs": 6.9938,
+          "wallMs": 15.008392399999957,
+          "rssStart": 129720320,
+          "rssPeak": 129720320
+        }
+      ],
+      "median": {
+        "cpuMs": 6.9659,
+        "wallMs": 16.395906100000047,
+        "rssPeak": 129720320
+      },
+      "inputBytes": 87744,
+      "decisionBytes": 29248,
+      "aggregateBytes": 277056,
+      "workingMomentsBytes": 1623264,
+      "fallbackBytes": 1536,
+      "complete": false
+    },
+    {
+      "key": "actual1828-q172-hybrid",
+      "parity": {
+        "checks": 38600,
+        "maxCostAbs": 0,
+        "maxCostRel": 0,
+        "maxBudget": 0,
+        "maxAgg": 4.235164736271502e-22,
+        "maxAggRel": 2.6815594508094327e-15,
+        "missing": 123
+      },
+      "times": [
+        {
+          "cpuMs": 11.9884,
+          "wallMs": 23.48477049999992,
+          "rssStart": 129720320,
+          "rssPeak": 136011776
+        },
+        {
+          "cpuMs": 7.119400000000001,
+          "wallMs": 16.71379649999999,
+          "rssStart": 132927488,
+          "rssPeak": 132927488
+        },
+        {
+          "cpuMs": 6.8745,
+          "wallMs": 15.38562380000003,
+          "rssStart": 132927488,
+          "rssPeak": 132927488
+        },
+        {
+          "cpuMs": 7.465300000000001,
+          "wallMs": 16.43179250000003,
+          "rssStart": 132927488,
+          "rssPeak": 132927488
+        },
+        {
+          "cpuMs": 7.0408,
+          "wallMs": 16.070186900000046,
+          "rssStart": 132927488,
+          "rssPeak": 132927488
+        }
+      ],
+      "median": {
+        "cpuMs": 7.119400000000001,
+        "wallMs": 16.43179250000003,
+        "rssPeak": 132927488
+      },
+      "inputBytes": 87744,
+      "decisionBytes": 29248,
+      "aggregateBytes": 277056,
+      "workingMomentsBytes": 1623264,
+      "fallbackBytes": 492,
+      "complete": false
+    },
+    {
+      "key": "actual1828-q178-finite",
+      "parity": {
+        "checks": 38600,
+        "maxCostAbs": 3.1543506955750145e-18,
+        "maxCostRel": 2.010519304742808e-13,
+        "maxBudget": 3.855905734138389e-18,
+        "maxAgg": 4.0389678347315804e-28,
+        "maxAggRel": 2.6815594508094327e-15,
+        "missing": 273
+      },
+      "times": [
+        {
+          "cpuMs": 10.404300000000001,
+          "wallMs": 19.98236910000005,
+          "rssStart": 132927488,
+          "rssPeak": 135811072
+        },
+        {
+          "cpuMs": 8.7363,
+          "wallMs": 19.23772820000004,
+          "rssStart": 134057984,
+          "rssPeak": 134320128
+        },
+        {
+          "cpuMs": 8.590399999999999,
+          "wallMs": 19.20203140000003,
+          "rssStart": 134320128,
+          "rssPeak": 136548352
+        },
+        {
+          "cpuMs": 8.7319,
+          "wallMs": 19.618091500000084,
+          "rssStart": 136548352,
+          "rssPeak": 138383360
+        },
+        {
+          "cpuMs": 8.8601,
+          "wallMs": 20.447926499999994,
+          "rssStart": 138383360,
+          "rssPeak": 142577664
+        }
+      ],
+      "median": {
+        "cpuMs": 8.7363,
+        "wallMs": 19.618091500000084,
+        "rssPeak": 136548352
+      },
+      "inputBytes": 87744,
+      "decisionBytes": 29248,
+      "aggregateBytes": 277056,
+      "workingMomentsBytes": 1623264,
+      "fallbackBytes": 1092,
+      "complete": false
+    },
+    {
+      "key": "actual1828-q178-hybrid",
+      "parity": {
+        "checks": 38600,
+        "maxCostAbs": 3.1543506955750145e-18,
+        "maxCostRel": 2.010519304742808e-13,
+        "maxBudget": 3.8560116132567955e-18,
+        "maxAgg": 4.235164736271502e-22,
+        "maxAggRel": 2.6815594508094327e-15,
+        "missing": 84
+      },
+      "times": [
+        {
+          "cpuMs": 9.058499999999999,
+          "wallMs": 19.38733339999999,
+          "rssStart": 142577664,
+          "rssPeak": 142839808
+        },
+        {
+          "cpuMs": 9.8241,
+          "wallMs": 21.697782800000006,
+          "rssStart": 142839808,
+          "rssPeak": 142839808
+        },
+        {
+          "cpuMs": 9.1463,
+          "wallMs": 20.472468800000023,
+          "rssStart": 142839808,
+          "rssPeak": 142839808
+        },
+        {
+          "cpuMs": 7.605500000000001,
+          "wallMs": 17.39086860000007,
+          "rssStart": 142839808,
+          "rssPeak": 143233024
+        },
+        {
+          "cpuMs": 5.7890999999999995,
+          "wallMs": 12.354147700000066,
+          "rssStart": 143233024,
+          "rssPeak": 143233024
+        }
+      ],
+      "median": {
+        "cpuMs": 9.058499999999999,
+        "wallMs": 19.38733339999999,
+        "rssPeak": 142839808
+      },
+      "inputBytes": 87744,
+      "decisionBytes": 29248,
+      "aggregateBytes": 277056,
+      "workingMomentsBytes": 1623264,
+      "fallbackBytes": 336,
+      "complete": false
+    }
+  ],
+  "guardChecks": 12
+}

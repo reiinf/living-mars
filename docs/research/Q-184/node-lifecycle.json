@@ -1,0 +1,47 @@
+{
+  "scope": "actual Node worker; exact fallback data injected from Q178 archive, not calculated",
+  "checks": [
+    "pending unresolved job",
+    "stale",
+    "pending unresolved job",
+    "stale",
+    "positive finite",
+    "busy",
+    "superseded",
+    "restart partial correct"
+  ],
+  "transfers": [
+    {
+      "mode": "finite",
+      "selectionWorkerMs": 80.54584600000004,
+      "selectionWallMs": 84.562097,
+      "finishMs": 9.600860000000011,
+      "finishWallMs": 28.94508399999995,
+      "missing": 264,
+      "completeMaxAbs": 5.048709793414476e-29,
+      "transferBytes": {
+        "input": 86784,
+        "partial": 306688,
+        "fallbackIndices": 1056,
+        "fallbackMoments": 234432,
+        "complete": 275280
+      }
+    },
+    {
+      "mode": "hybrid",
+      "selectionWorkerMs": 63.63231899999994,
+      "selectionWallMs": 70.15268400000002,
+      "finishMs": 1.2464639999999463,
+      "finishWallMs": 1.9189480000000003,
+      "missing": 82,
+      "completeMaxAbs": 6.617444900424222e-24,
+      "transferBytes": {
+        "input": 86784,
+        "partial": 306688,
+        "fallbackIndices": 328,
+        "fallbackMoments": 72816,
+        "complete": 275280
+      }
+    }
+  ]
+}

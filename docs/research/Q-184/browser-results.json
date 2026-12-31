@@ -1,0 +1,17 @@
+{
+  "status": "unavailable",
+  "reason": "No working local Chromium; no browser timing claim",
+  "attempts": [
+    {
+      "path": "/home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+      "exists": false
+    },
+    {
+      "path": "/usr/bin/chromium",
+      "exists": true,
+      "returncode": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+    }
+  ]
+}
