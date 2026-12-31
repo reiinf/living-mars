@@ -1,0 +1,1033 @@
+{
+  "canonical": {
+    "age": 158.84863020833333,
+    "areaOfThreeScenarioSupportM2": 3.0,
+    "dryWeightsMbarEq": {
+      "air": 121.14336440005138,
+      "bound": 0.005531852334490218,
+      "deep": 145.21110374741156,
+      "escaped": 2.0272266883992016e-10
+    },
+    "equalWeightWetEquivalentM2": 1.5781596665137037,
+    "geology": {
+      "gas": 145.21110374741153,
+      "heat": 486.3278826421407,
+      "initialGas": 260,
+      "initialHeat": 600
+    },
+    "globalDryMassSpecies": [
+      "co2",
+      "n2",
+      "ar",
+      "o2",
+      "co",
+      "other"
+    ],
+    "globalWaterStockKg": null,
+    "localFinalPhaseBookKg": {
+      "ice": 1.8976331136876194,
+      "liquid": 31.941634262437173,
+      "vapor": 0.16073262387520423
+    },
+    "localInitialTotalOfThreeSeparate1m2BooksKg": 34,
+    "observedUTC": "2026-12-31T00:23:09.000Z",
+    "oxygenVolPercent": 0.0006043645976600025,
+    "physicalPlanetWetAreaM2": null,
+    "wetDiagnosticFraction": 0.5260532221712345
+  },
+  "guards": {
+    "GRS_NEAR_SURFACE_POOL+IX_LOCAL_V7_V9": true,
+    "GRS_NEAR_SURFACE_POOL+NORTH_SHARAD_POLAR_MATERIAL": true,
+    "GRS_WEH": true,
+    "IX_AIR": true,
+    "IX_LOCAL_V7_V9": true,
+    "MOLA": true,
+    "NORTH_SHARAD_POLAR_MATERIAL": true,
+    "Q53_BANK": true,
+    "Q53_BANK+Q56_BANK": true,
+    "Q56_BANK": true,
+    "Q56_BANK+Q65_BANK": true,
+    "Q65_BANK": true,
+    "SWIM": true,
+    "USGS_POLAR_UNITS": true
+  },
+  "inputs": {
+    "assets/ice-context/index.json": "88cb9a55dc1351ff9112a77a6b3f2f85146e96940398314b2e79d584097c5deb",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "data/world.json": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+    "docs/research/Q-110/snapshot.json": "8d3c4b32fd297ebba2edd2d2b24935ace6d96e1910d9bc8f22671e00bb190612",
+    "docs/research/Q-48/planet-water/results.json": "b2fc7241fbe2032a59197147271ade265f18ad9577bb837bdae7edbcde887467",
+    "docs/research/Q-53/mesh-1280.npz": "3a46a322f9fc0f32a7477e76c4229f6df3b3a0dde6f49a658321b85dc3d9f40c",
+    "docs/research/Q-53/mesh-320.npz": "d8046a1d15a73077cbbad36a2a80cb812218a79b1e30226c0392664f1e6f406a",
+    "docs/research/Q-53/remap.py": "ed93a1dff972f09a996149a9fd285caffcf309a508f8fecf68feb043f82245db",
+    "docs/research/Q-56/model.py": "a28de503b690098d6680fa13c10e385d6e995b5683fea3d1e3cd700eb61c077e",
+    "docs/research/Q-56/results.json": "93f7bef5ef9e6b182ae2639c213b47ed829847debacc73f4e1428d9bde9f4133",
+    "docs/research/Q-59/terrain-1280.npz": "c0b8581a4f1135c713150eb1045f0af0f5c53e3b32b88d9cbb104bc59a65f12c",
+    "docs/research/Q-59/terrain-320.npz": "a196a4c8d3143a1d1d0068e90a6ab931847de50c517be77e4b6b5410f9bb0e07",
+    "docs/research/Q-65/model.py": "b15e57f627e0cec834164c34cf2ce27ef65bfd14b06e5bd23c24214db92a94b0",
+    "docs/research/Q-65/results.json": "386f924f0b28a9b918ebbef1437042c82674901def9b9e82ff3ae7701a7d2f6c",
+    "docs/research/Q-65/spatial.npz": "a8c7fee3804f0318cf84b80199179baab079d0cb10eedeb38529e998ac33bd8c",
+    "src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "src/hydrology.js": "d9e14f92c287728721fb2a7d48f3c75a255bf14d8fab94b119b6fc620be0aa48",
+    "src/ice-context.js": "18f1616a7f6bee98edbdfb9a04c021d081ffd786b1f6235629a111af8b628c30",
+    "src/world.js": "b74c7febe56c3533bea6b57f827154665b92a761ded62e09b111600d6e1c7869"
+  },
+  "meshes": {
+    "1280": {
+      "actualLineageControl": {
+        "Q56HistoricalMatchedStockKg": [
+          368220625699111.25
+        ],
+        "Q56OneDayZeroInitialAndFinalKg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Q56PostInstantPhasesKg": {
+          "iceKg": 339993289088017.0,
+          "liquidKg": 0.0,
+          "vaporKg": 28227336611094.305
+        },
+        "Q56ReproducedInitialStockKg": 368220625699111.25,
+        "Q65ArrayExact": true,
+        "Q65Heldout120s": [
+          {
+            "expectedSelectedBankKg": 0.0,
+            "final": {
+              "atmosphereIceKg": 0.0,
+              "atmosphereLiquidKg": 0.0,
+              "atmosphereVaporKg": 0.0,
+              "lowTempMax": 265.67315083813685,
+              "lowTempMin": 265.67315083545657,
+              "maxUpperIceKgM2": 0.0,
+              "pressureMaxPa": 10347.367190255509,
+              "pressureMinPa": 9284.40803064547,
+              "surfaceLiquidKg": 0.0,
+              "surfaceTempMax": 265.6747499643516,
+              "surfaceTempMin": 265.6747499643513,
+              "surfaceWaterKg": 0.0,
+              "unknownSupportWaterKg": 0.0
+            },
+            "frac": 0.0,
+            "indices": [
+              1,
+              0,
+              64
+            ],
+            "initialWaterKg": 0.0,
+            "waterResidualRelative": 0.0
+          },
+          {
+            "expectedSelectedBankKg": 335158440018.68036,
+            "final": {
+              "atmosphereIceKg": 0.0,
+              "atmosphereLiquidKg": 0.0,
+              "atmosphereVaporKg": 2421919004.9403653,
+              "lowTempMax": 265.67315083545657,
+              "lowTempMin": 265.673134632025,
+              "maxUpperIceKgM2": 0.0,
+              "pressureMaxPa": 10347.367190255509,
+              "pressureMinPa": 9284.450684257397,
+              "surfaceLiquidKg": 0.0,
+              "surfaceTempMax": 265.6747499643513,
+              "surfaceTempMin": 264.8847229531902,
+              "surfaceWaterKg": 332736521013.74,
+              "unknownSupportWaterKg": 0.0
+            },
+            "frac": 0.1,
+            "indices": [
+              1,
+              0,
+              64
+            ],
+            "initialWaterKg": 335158440018.68036,
+            "waterResidualRelative": 0.0
+          }
+        ],
+        "Q65HistoricalMatchedStockKg": [],
+        "Q65ZeroArrayExact": true
+      },
+      "approximateCoveredAreaUsingExactAreasM2": 114374527554770.67,
+      "coverageBiasM2": -1245137085.703125,
+      "entirelyUnknownCells": 210,
+      "exactAreaM2": 144941857186807.7,
+      "exactCoefficientIntegralM2": 4602757821238.891,
+      "fullySampledCells": 951,
+      "maxSampledAreaRelativeDeviation": 0.03446845714911273,
+      "partiallyCoveredCells": 119,
+      "quadratureAreaM2": 144941857186807.7,
+      "quadratureCoveredAreaM2": 114375772691856.38,
+      "scenarios": [
+        {
+          "GELmm": 0.0,
+          "accessible_fraction": 0.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            0.0
+          ],
+          "thickness": 0.5,
+          "totalKg": 0.0,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 0.0,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            0.0
+          ],
+          "thickness": 0.0,
+          "totalKg": 0.0,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 0.5080942563396738,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            1.1691130919727628
+          ],
+          "thickness": 0.1,
+          "totalKg": 73644125139822.25,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 1.9053534612737766,
+          "accessible_fraction": 0.1,
+          "density": 1200,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            4.38417409489786
+          ],
+          "thickness": 0.5,
+          "totalKg": 276165469274333.44,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 2.5404712816983688,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            5.845565459863813
+          ],
+          "thickness": 0.5,
+          "totalKg": 368220625699111.25,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 5.0809425633967376,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            11.691130919727627
+          ],
+          "thickness": 1.0,
+          "totalKg": 736441251398222.5,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 25.40471281698369,
+          "accessible_fraction": 1.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            58.45565459863813
+          ],
+          "thickness": 0.5,
+          "totalKg": 3682206256991112.5,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 50.80942563396738,
+          "accessible_fraction": 1.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            116.91130919727625
+          ],
+          "thickness": 1.0,
+          "totalKg": 7364412513982225.0,
+          "unknownInitialKg": 0.0
+        }
+      ]
+    },
+    "320": {
+      "actualLineageControl": {
+        "Q56HistoricalMatchedStockKg": [
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25
+        ],
+        "Q56OneDayZeroInitialAndFinalKg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Q56PostInstantPhasesKg": {
+          "iceKg": 339361660731786.25,
+          "liquidKg": 0.0,
+          "vaporKg": 28858964967325.01
+        },
+        "Q56ReproducedInitialStockKg": 368220625699111.25,
+        "Q65ArchivedPartitions": [
+          {
+            "case": 0,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 1,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 2,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 3,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 4,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 5,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 6,
+            "expectedClass": "zero",
+            "integratedKg": 0.0,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 0.0
+          },
+          {
+            "case": 7,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 0.0,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 8,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 4.440892098500626e-16,
+            "recordedInitialWaterKg": 368220625699111.25
+          },
+          {
+            "case": 9,
+            "expectedClass": "same GRS bank",
+            "integratedKg": 368220625699111.25,
+            "maxAbsColumnErrorKgM2": 4.440892098500626e-16,
+            "recordedInitialWaterKg": 368220625699111.25
+          }
+        ],
+        "Q65ArrayExact": true,
+        "Q65Heldout120s": [
+          {
+            "expectedSelectedBankKg": 0.0,
+            "final": {
+              "atmosphereIceKg": 0.0,
+              "atmosphereLiquidKg": 0.0,
+              "atmosphereVaporKg": 0.0,
+              "lowTempMax": 265.67315083872035,
+              "lowTempMin": 265.6731508349918,
+              "maxUpperIceKgM2": 0.0,
+              "pressureMaxPa": 10556.941125137246,
+              "pressureMinPa": 9081.326625515938,
+              "surfaceLiquidKg": 0.0,
+              "surfaceTempMax": 265.6747499643516,
+              "surfaceTempMin": 265.67474996435124,
+              "surfaceWaterKg": 0.0,
+              "unknownSupportWaterKg": 0.0
+            },
+            "frac": 0.0,
+            "indices": [
+              1,
+              0,
+              32
+            ],
+            "initialWaterKg": 0.0,
+            "waterResidualRelative": 0.0
+          },
+          {
+            "expectedSelectedBankKg": 1402228031139.3252,
+            "final": {
+              "atmosphereIceKg": 0.0,
+              "atmosphereLiquidKg": 0.0,
+              "atmosphereVaporKg": 9776062188.407146,
+              "lowTempMax": 265.6731508349918,
+              "lowTempMin": 265.67313478822444,
+              "maxUpperIceKgM2": 0.0,
+              "pressureMaxPa": 10556.941125137246,
+              "pressureMinPa": 9081.36926113591,
+              "surfaceLiquidKg": 0.0,
+              "surfaceTempMax": 265.67474996435124,
+              "surfaceTempMin": 264.91054135566117,
+              "surfaceWaterKg": 1392451968950.9182,
+              "unknownSupportWaterKg": 0.0
+            },
+            "frac": 0.1,
+            "indices": [
+              1,
+              0,
+              32
+            ],
+            "initialWaterKg": 1402228031139.3252,
+            "waterResidualRelative": 1.7410907468568656e-16
+          }
+        ],
+        "Q65HistoricalMatchedStockKg": [
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25,
+          368220625699111.25
+        ],
+        "Q65ZeroArrayExact": true
+      },
+      "approximateCoveredAreaUsingExactAreasM2": 114372114592939.33,
+      "coverageBiasM2": -3658098917.0625,
+      "entirelyUnknownCells": 37,
+      "exactAreaM2": 144941857186807.7,
+      "exactCoefficientIntegralM2": 4602757821238.891,
+      "fullySampledCells": 224,
+      "maxSampledAreaRelativeDeviation": 0.015122922678635464,
+      "partiallyCoveredCells": 59,
+      "quadratureAreaM2": 144941857186807.7,
+      "quadratureCoveredAreaM2": 114375772691856.39,
+      "scenarios": [
+        {
+          "GELmm": 0.0,
+          "accessible_fraction": 0.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            0.0
+          ],
+          "thickness": 0.5,
+          "totalKg": 0.0,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 0.0,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            0.0
+          ],
+          "thickness": 0.0,
+          "totalKg": 0.0,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 0.5080942563396738,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            1.1287049282688664
+          ],
+          "thickness": 0.1,
+          "totalKg": 73644125139822.25,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 1.9053534612737766,
+          "accessible_fraction": 0.1,
+          "density": 1200,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            4.232643481008249
+          ],
+          "thickness": 0.5,
+          "totalKg": 276165469274333.44,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 2.5404712816983688,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            5.643524641344332
+          ],
+          "thickness": 0.5,
+          "totalKg": 368220625699111.25,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 5.0809425633967376,
+          "accessible_fraction": 0.1,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            11.287049282688663
+          ],
+          "thickness": 1.0,
+          "totalKg": 736441251398222.5,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 25.404712816983686,
+          "accessible_fraction": 1.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            56.435246413443316
+          ],
+          "thickness": 0.5,
+          "totalKg": 3682206256991112.0,
+          "unknownInitialKg": 0.0
+        },
+        {
+          "GELmm": 50.80942563396737,
+          "accessible_fraction": 1.0,
+          "density": 1600,
+          "minimumMaximumColumnKgM2": [
+            0.0,
+            112.87049282688663
+          ],
+          "thickness": 1.0,
+          "totalKg": 7364412513982224.0,
+          "unknownInitialKg": 0.0
+        }
+      ]
+    }
+  },
+  "native": {
+    "areaM2": 144941857186807.7,
+    "coefficientM2": 4602757821238.89,
+    "coveredAreaM2": 114375772691856.36,
+    "coveredPlanetFraction": 0.7891148555137087,
+    "coveredWeightedMassFraction": 0.04024241946447291,
+    "lowLatCoverageOnly": true,
+    "observedCells": 1508,
+    "observedConcentrationMinMax": [
+      0.01645,
+      0.07397999999999999
+    ],
+    "shape": [
+      36,
+      72
+    ],
+    "uncertaintyEnvelopeM2": [
+      4108618787393.8853,
+      5096896855083.894
+    ],
+    "unknownAreaM2": 30566084494951.33,
+    "unknownCells": 1084
+  },
+  "polargeologyOverlap": [
+    {
+      "GRSCoveredAreaM2": 114007576797840.28,
+      "GRSUnknownAreaM2": 26115937313747.855,
+      "GRSWaterEquivalentCoefficientM2": 4587305784077.04,
+      "areaM2": 140123514111588.14,
+      "code": 0,
+      "conditional_Q56ScaleKg": 366984462726163.2,
+      "coverage": 0.813622021404985
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 597166053507.3014,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 597166053507.3014,
+      "code": 1,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 103959835777.69287,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 103959835777.69287,
+      "code": 2,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 2005854794327.4468,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 2005854794327.4468,
+      "code": 3,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 221420022038.28076,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 221420022038.28076,
+      "code": 4,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 1222541211090.3574,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 1222541211090.3574,
+      "code": 5,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 34772431204.77091,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 34772431204.77091,
+      "code": 6,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 0.0,
+      "GRSUnknownAreaM2": 260021947637.31787,
+      "GRSWaterEquivalentCoefficientM2": 0.0,
+      "areaM2": 260021947637.31787,
+      "code": 7,
+      "conditional_Q56ScaleKg": 0.0,
+      "coverage": 0.0
+    },
+    {
+      "GRSCoveredAreaM2": 368195894016.09344,
+      "GRSUnknownAreaM2": 4410885620.300433,
+      "GRSWaterEquivalentCoefficientM2": 15452037161.850029,
+      "areaM2": 372606779636.39386,
+      "code": 8,
+      "conditional_Q56ScaleKg": 1236162972948.0024,
+      "coverage": 0.9881620897381289
+    }
+  ],
+  "registry": {
+    "GRS_NEAR_SURFACE_POOL": {
+      "allowed": "conditional stand only with explicit rho,d,f; not actual accessible water or IX",
+      "identity": "GRS-converted-one-bank",
+      "kind": "explicit separate conditional bank",
+      "support": "covered GRS footprint, spherical exact target area coefficient; no map fill",
+      "unit": "kg from kg/m\u00b3\u00d7m\u00d7fraction\u00d7m\u00b2"
+    },
+    "GRS_WEH": {
+      "allowed": "spatial observational coefficient only; no automatic water assignment",
+      "identity": "GRS-source-H-equivalent",
+      "kind": "observed H2O-equivalent H concentration",
+      "support": "actual Odyssey gamma 5-degree grid and 10-degree smoothing; unknown material depth/access/chemical form",
+      "unit": "mass fraction, not kg"
+    },
+    "IX_AIR": {
+      "allowed": "dry mass adapter (Q59/Q103); no global water species",
+      "identity": "IX-global-dry-gas",
+      "kind": "canonical-fictional-global-dry-gas",
+      "support": "global reference area; no spatial dry distribution initially",
+      "unit": "mbar equivalent mass weight"
+    },
+    "IX_BOUND_GAS": {
+      "allowed": "not water; without paired hydrogen cannot infer H2O",
+      "identity": "IX-global-dry-gas",
+      "kind": "canonical-fictional-global-bound-dry-gas-derived mass",
+      "support": "global dry-derived ledger, not total mineral oxide",
+      "unit": "mbar equivalent mass weight"
+    },
+    "IX_DEEP_GAS": {
+      "allowed": "no water conversion or new degassing",
+      "identity": "IX-global-dry-gas",
+      "kind": "canonical-fictional-global-dry-gas",
+      "support": "unlocated remaining geological dry mixture",
+      "unit": "mbar equivalent mass weight"
+    },
+    "IX_DEEP_HEAT": {
+      "allowed": "not kg, not independently measured melt energy",
+      "identity": "IX-geological-heat",
+      "kind": "canonical-fictional-heat proxy",
+      "support": "global scalar not resolved geologic heat",
+      "unit": "degree-equivalent"
+    },
+    "IX_ESCAPED_GAS": {
+      "allowed": "not available, not water",
+      "identity": "IX-global-dry-gas",
+      "kind": "canonical-fictional-global-escaped-dry-gas",
+      "support": "already escaped; global ledger only",
+      "unit": "mbar equivalent mass weight"
+    },
+    "IX_GLOBAL_H2O_UNDEFINED": {
+      "allowed": "no nonzero H2O admission; tracked imported H2O can be zero in isolated dry control only",
+      "identity": "no-global-water-in-IX",
+      "kind": "missing model state",
+      "support": "no canonical global water ledger, polar/global atmosphere/underground water undefined",
+      "unit": null
+    },
+    "IX_LOCAL_GAS": {
+      "allowed": "local pressure diagnostic; no global H2O",
+      "identity": "IX-local-dry-gas",
+      "kind": "canonical-fictional-local-dry parcel",
+      "support": "same 1m\u00b2 columns; pressure contact not global humidity",
+      "unit": "mol/m\u00b2"
+    },
+    "IX_LOCAL_SALT": {
+      "allowed": "local salt total/dissolved partition, not water",
+      "identity": "IX-3-salts",
+      "kind": "canonical-fictional-local-mineral",
+      "support": "same 1m\u00b2 columns only",
+      "unit": "kg/m\u00b2 on same columns"
+    },
+    "IX_LOCAL_V7_V9": {
+      "allowed": "exact local-only diagnostic, no global remap",
+      "doubleCount": [
+        "poreRetainedKgM2",
+        "exposedLiquidKgM2",
+        "coverage are partitions/diagnostic, not new stock"
+      ],
+      "identity": "IX-3-columns",
+      "kind": "canonical-fictional-local-water",
+      "reservoirs": [
+        "ice",
+        "liquid",
+        "vapor"
+      ],
+      "support": "three explicit scenario support areas; geographic locations only, no regional representativeness",
+      "unit": "kg/m\u00b2 on three independent 1m\u00b2 scenario columns"
+    },
+    "MOLA": {
+      "allowed": "geometry/pressure reference only",
+      "identity": "MOLA-geometry",
+      "kind": "observed topography",
+      "support": "MGS altimetry; terrain not liquid/ice volume or stratigraphy",
+      "unit": "m above areoid, reference sphere areas m\u00b2"
+    },
+    "NORTH_SHARAD_POLAR_MATERIAL": {
+      "allowed": "separate Q48 volume sensitivity only, no sum with GRS without 3D overlap/access",
+      "identity": "Q48-polar-volume",
+      "kind": "radar volume estimate",
+      "support": "northern selected layered deposits; planetary map mass distribution unavailable",
+      "unit": "m\u00b3 material"
+    },
+    "Q48_POLAR_HEAT": {
+      "allowed": "not additive with Q48 polar material or another energy path",
+      "identity": "Q48-polar-volume",
+      "kind": "conditional mobilization calculation",
+      "support": "same Q48 polar material, assumes ice fraction and delivered heat",
+      "unit": "J and conditional kg"
+    },
+    "Q53_BANK": {
+      "allowed": "alternative reference not additive",
+      "identity": "GRS-converted-one-bank",
+      "kind": "same hypothetical GRS bank alias",
+      "support": "same measured area and assumed layer",
+      "unit": "kg"
+    },
+    "Q56_BANK": {
+      "allowed": "alternative numerical history not additive",
+      "identity": "GRS-converted-one-bank",
+      "kind": "same hypothetical GRS bank alias",
+      "support": "same GRS assumption, finite phase exchanges",
+      "unit": "kg"
+    },
+    "Q65_BANK": {
+      "allowed": "alternative numerical history not additive",
+      "identity": "GRS-converted-one-bank",
+      "kind": "same hypothetical GRS bank alias",
+      "support": "same GRS assumption, terrain/vertical exchange",
+      "unit": "kg"
+    },
+    "SOUTH_MARSIS_POLAR_MATERIAL": {
+      "allowed": "separate Q48 volume sensitivity only, no sum with GRS without 3D overlap/access",
+      "identity": "Q48-polar-volume",
+      "kind": "radar volume estimate",
+      "support": "southern selected layered deposits; planetary map mass distribution unavailable",
+      "unit": "m\u00b3 material"
+    },
+    "SWIM": {
+      "allowed": "future geological access constraint only; no multiply by map probability",
+      "identity": "SWIM-not-mass",
+      "kind": "observational ice consistency/possible shallow depth",
+      "support": "multiinstrument mapping; not new quantitative mass archive in this gate",
+      "unit": "method-dependent indicator"
+    },
+    "UNKNOWN_GRS_AREA": {
+      "allowed": "retain unknown, no imputation and no inferred zero physical water",
+      "identity": "unobserved-H-equivalent",
+      "kind": "missing observations",
+      "support": "GRS masked cells; includes polar and lower latitude gaps",
+      "unit": "m\u00b2"
+    },
+    "USGS_POLAR_UNITS": {
+      "allowed": "geometry descriptive, no thickness/phase or mass; code 2 mostly CO2 not H2O",
+      "identity": "polar-geometry-observation",
+      "kind": "geologic area map",
+      "support": "SIM3292 1:20 million selected polygons rasterized at 0.25 degrees",
+      "unit": "category and m\u00b2"
+    }
+  },
+  "scope": "observational support + conditional noncanonical mass admission gate; no global H2O inference",
+  "siteComparison": [
+    {
+      "IX": {
+        "altitudeM": -4181.25,
+        "coverageFraction": 0.5781596665137038,
+        "exposedLiquidKgM2": 6.937915998164446,
+        "groundTempC": 12.392824982706781,
+        "iceKgM2": 0,
+        "id": "valles",
+        "initialWaterKgM2": 8,
+        "lat": -13.9,
+        "liquidKgM2": 7.937915998164446,
+        "localPressurePa": 16308.627884329448,
+        "lon": -58.6,
+        "poreRetainedKgM2": 1,
+        "profile": {
+          "conductanceWPerK": 1.5,
+          "dryGasMolM2": 35,
+          "filmDepthKgM2": 12,
+          "heatCapacityMJ": 0.6,
+          "iceKgM2": 8,
+          "maxWetFraction": 0.73,
+          "poreRetentionKgM2": 1,
+          "saltKgM2": 0.12,
+          "vaporExchangeFraction": 0.3
+        },
+        "scenarioSupportM2": 1,
+        "vaporKgM2": 0.062084001835554826,
+        "waterResidualKgM2": 0
+      },
+      "context": {
+        "polar": null,
+        "waterEquivalent": {
+          "cellDeg": 5,
+          "centerLat": -12.5,
+          "centerLon": -57.5,
+          "sigmaWithCorrectionWtPct": 0.366,
+          "sigmaWtPct": 0.316,
+          "smoothingDeg": 10,
+          "wtPct": 3.306
+        }
+      },
+      "meshes": {
+        "1280": {
+          "GRSCoefficientFullCell": 0.03012864535463466,
+          "Q56ConditionalCellMassKg": 267884332715.9712,
+          "Q56ConditionalColumnKgM2": 2.410291628370773,
+          "assignedQuadratureAreaM2": 111243321461.55853,
+          "exactCellAreaM2": 111141875764.23958,
+          "index": 332,
+          "meanMolaHeightM": 1658.7303183677454,
+          "sampledGRSSupportFraction": 1.0
+        },
+        "320": {
+          "GRSCoefficientFullCell": 0.03156026305856719,
+          "Q56ConditionalCellMassKg": 1124604484212.476,
+          "Q56ConditionalColumnKgM2": 2.5248210446853756,
+          "assignedQuadratureAreaM2": 445948246174.95825,
+          "exactCellAreaM2": 445419482929.1816,
+          "index": 83,
+          "meanMolaHeightM": 456.5014103826003,
+          "sampledGRSSupportFraction": 1.0
+        }
+      },
+      "nativeComparison": {
+        "actualSmoothedWEHFraction": 0.03306,
+        "algebraicThicknessMIfSelectedDensityAndAccessMatchedIX": 1.5124016938898972,
+        "areaM2": 85727942391.15182,
+        "conditionalKgM2": 2.6448,
+        "index": [
+          20,
+          24
+        ],
+        "initialIXScenarioKgM2": 8,
+        "note": "not inferred thickness, no calibration or equality/overlay of inventories"
+      }
+    },
+    {
+      "IX": {
+        "altitudeM": -6237.5,
+        "coverageFraction": 1,
+        "exposedLiquidKgM2": 21.716543337932475,
+        "groundTempC": 16.302572803154593,
+        "iceKgM2": 0,
+        "id": "hellas",
+        "initialWaterKgM2": 24,
+        "lat": -42.4,
+        "liquidKgM2": 23.916543337932474,
+        "localPressurePa": 18876.210568600938,
+        "lon": 70.5,
+        "poreRetainedKgM2": 2.2,
+        "profile": {
+          "conductanceWPerK": 1.25,
+          "dryGasMolM2": 45,
+          "filmDepthKgM2": 18,
+          "heatCapacityMJ": 0.95,
+          "iceKgM2": 24,
+          "maxWetFraction": 1,
+          "poreRetentionKgM2": 2.2,
+          "saltKgM2": 0.24,
+          "vaporExchangeFraction": 0.22
+        },
+        "scenarioSupportM2": 1,
+        "vaporKgM2": 0.08345666206752579,
+        "waterResidualKgM2": 0
+      },
+      "context": {
+        "polar": null,
+        "waterEquivalent": {
+          "cellDeg": 5,
+          "centerLat": -42.5,
+          "centerLon": 72.5,
+          "sigmaWithCorrectionWtPct": 0.687,
+          "sigmaWtPct": 0.569,
+          "smoothingDeg": 10,
+          "wtPct": 4.156
+        }
+      },
+      "meshes": {
+        "1280": {
+          "GRSCoefficientFullCell": 0.041076225679348655,
+          "Q56ConditionalCellMassKg": 349987728991.8582,
+          "Q56ConditionalColumnKgM2": 3.2860980543478924,
+          "assignedQuadratureAreaM2": 106927676270.516,
+          "exactCellAreaM2": 106505564716.4221,
+          "index": 913,
+          "meanMolaHeightM": -6486.589251570594,
+          "sampledGRSSupportFraction": 1.0
+        },
+        "320": {
+          "GRSCoefficientFullCell": 0.03934321258864151,
+          "Q56ConditionalCellMassKg": 1346731352330.3662,
+          "Q56ConditionalColumnKgM2": 3.147457007091321,
+          "assignedQuadratureAreaM2": 428020253553.8464,
+          "exactCellAreaM2": 427879189229.95215,
+          "index": 228,
+          "meanMolaHeightM": -6662.406300869967,
+          "sampledGRSSupportFraction": 1.0
+        }
+      },
+      "nativeComparison": {
+        "actualSmoothedWEHFraction": 0.04156,
+        "algebraicThicknessMIfSelectedDensityAndAccessMatchedIX": 3.6092396535129936,
+        "areaM2": 64739862291.16643,
+        "conditionalKgM2": 3.3247999999999998,
+        "index": [
+          26,
+          50
+        ],
+        "initialIXScenarioKgM2": 24,
+        "note": "not inferred thickness, no calibration or equality/overlay of inventories"
+      }
+    },
+    {
+      "IX": {
+        "altitudeM": 19443.75,
+        "coverageFraction": 0,
+        "exposedLiquidKgM2": 0,
+        "groundTempC": -19.868910768510816,
+        "iceKgM2": 1.8976331136876194,
+        "id": "olympus",
+        "initialWaterKgM2": 2,
+        "lat": 18.4,
+        "liquidKgM2": 0.08717492634025464,
+        "localPressurePa": 3039.995524708986,
+        "lon": -134,
+        "poreRetainedKgM2": 0.08717492634025464,
+        "profile": {
+          "conductanceWPerK": 1.75,
+          "dryGasMolM2": 22,
+          "filmDepthKgM2": 8,
+          "heatCapacityMJ": 0.4,
+          "iceKgM2": 2,
+          "maxWetFraction": 0.14,
+          "poreRetentionKgM2": 0.5,
+          "saltKgM2": 0.025,
+          "vaporExchangeFraction": 0.36
+        },
+        "scenarioSupportM2": 1,
+        "vaporKgM2": 0.015191959972123614,
+        "waterResidualKgM2": -2.4424906541753444e-15
+      },
+      "context": {
+        "polar": null,
+        "waterEquivalent": {
+          "cellDeg": 5,
+          "centerLat": 17.5,
+          "centerLon": -132.5,
+          "sigmaWithCorrectionWtPct": 0.367,
+          "sigmaWtPct": 0.279,
+          "smoothingDeg": 10,
+          "wtPct": 4.364
+        }
+      },
+      "meshes": {
+        "1280": {
+          "GRSCoefficientFullCell": 0.045130202580458564,
+          "Q56ConditionalCellMassKg": 385600295609.3572,
+          "Q56ConditionalColumnKgM2": 3.6104162064366854,
+          "assignedQuadratureAreaM2": 106834448798.14221,
+          "exactCellAreaM2": 106802172813.7341,
+          "index": 609,
+          "meanMolaHeightM": 7743.151215579025,
+          "sampledGRSSupportFraction": 1.0
+        },
+        "320": {
+          "GRSCoefficientFullCell": 0.042977681532993944,
+          "Q56ConditionalCellMassKg": 1471140442345.6426,
+          "Q56ConditionalColumnKgM2": 3.4382145226395155,
+          "assignedQuadratureAreaM2": 427627682545.24695,
+          "exactCellAreaM2": 427879189229.9521,
+          "index": 152,
+          "meanMolaHeightM": 3271.3383333382317,
+          "sampledGRSSupportFraction": 1.0
+        }
+      },
+      "nativeComparison": {
+        "actualSmoothedWEHFraction": 0.04364,
+        "algebraicThicknessMIfSelectedDensityAndAccessMatchedIX": 0.2864344637946838,
+        "areaM2": 83745289558.64645,
+        "conditionalKgM2": 3.4912,
+        "index": [
+          14,
+          9
+        ],
+        "initialIXScenarioKgM2": 2,
+        "note": "not inferred thickness, no calibration or equality/overlay of inventories"
+      }
+    }
+  ],
+  "supportSHA": "a9805232f33bfb4492748ea5ec68b2bc9e76edec2f001e90641e117373a776ee"
+}
