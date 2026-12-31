@@ -4,7 +4,7 @@ import {createTimeline} from './timeline.js';
 import {createCheckpointWorld} from './checkpoint-cache.js';
 import {createObservationClock} from './observation-clock.js';
 import {createJournalRenderer} from './journal-navigation.js';
-import {causeView,signed} from './causes.js';
+import {causeView,signed} from './causes.js?v=0.9.23';
 import {OBSERVATION_FIELDS,POLAR_TARGETS,displayFieldNote,observation,regionWeather} from './observation.js';
 import {layoutRegionLabels} from './region-labels.js';
 import {estimateTemperature,solarTimeText,coordinateText,sunlight,solarAt} from './solar.js';
