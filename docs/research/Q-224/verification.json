@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "checks": 18198,
+  "groups": {
+    "source SHA": 6,
+    "cold SHA": 3,
+    "exact Q218 cold parity": 1208,
+    "no fictitious dissolved cold": 1208,
+    "water mass": 1626,
+    "carbon moles": 1626,
+    "dry mass": 1626,
+    "gas-pore volume": 1626,
+    "U closure": 1626,
+    "exact zero tag warm parity": 8,
+    "independent stock U": 288,
+    "independent stock S": 288,
+    "independent stock P": 288,
+    "independent stock pC": 288,
+    "independent stock pI": 288,
+    "independent stock pv": 288,
+    "independent stock void": 288,
+    "independent stock l": 288,
+    "independent stock N": 288,
+    "independent stock gasC": 288,
+    "water chemical potential normalized": 288,
+    "carbon chemical potential normalized": 288,
+    "trace and wet": 288,
+    "independent log oracle chemical and energy residual": 168,
+    "three-variable independent root T": 168,
+    "three-variable independent root v": 168,
+    "three-variable independent root D": 168,
+    "three-variable independent root l": 168,
+    "three-variable independent root P": 168,
+    "three-variable independent root pC": 168,
+    "three-variable independent root S": 168,
+    "isothermal distinct energy": 16,
+    "spontaneous equilibrium entropy increases": 16,
+    "independent Helmholtz F": 26,
+    "independent dF/dT=-S": 26,
+    "independent dF/dV=-P": 26,
+    "dF/dD chemical residual J/mol": 26,
+    "dF/dv chemical residual J/kg": 26,
+    "van t Hoff derivative": 26,
+    "sample entropy maximum": 1088,
+    "source HD": 5,
+    "source Zheng": 5,
+    "HD derivative agrees independent calorimetry": 1,
+    "Zheng slope not exact calorimetric match": 1,
+    "zero tag exact all Q218 phases": 24,
+    "heldout input immutable": 100,
+    "heldout T inversion": 100,
+    "heldout breadth": 1,
+    "contact source SHA": 12,
+    "contact exact opening": 12,
+    "contact finite U": 240,
+    "contact exact heat ledger": 240,
+    "contact fixed stocks": 240,
+    "contact positive entropy": 240,
+    "exact Q219 contact parity": 8,
+    "direct source": 6,
+    "direct actual same-time stocks": 6,
+    "direct finite energy": 6,
+    "direct heat pair": 6,
+    "direct entropy gain": 6,
+    "atomic unsupported reject": 12
+  },
+  "worst": {
+    "water mass": 0.0,
+    "carbon moles": 1.3318056863065974e-16,
+    "dry mass": 2.1463162298031759e-16,
+    "gas-pore volume": 2.2105916141971725e-16,
+    "U closure": 3.2493569679650688e-15,
+    "independent stock U": 1.0512641904060114e-15,
+    "independent stock S": 6.172310318339851e-16,
+    "independent stock P": 0.0,
+    "independent stock pC": 0.0,
+    "independent stock pI": 0.0,
+    "independent stock pv": 0.0,
+    "independent stock void": 0.0,
+    "independent stock l": 0.0,
+    "independent stock N": 0.0,
+    "independent stock gasC": 0.0,
+    "water chemical potential normalized": 8.775329096190332e-16,
+    "carbon chemical potential normalized": 3.50565930451463e-15,
+    "independent log oracle chemical and energy residual": 2.5725623888084304e-14,
+    "three-variable independent root T": 5.345721002074145e-15,
+    "three-variable independent root v": 9.237511456763645e-14,
+    "three-variable independent root D": 1.880615434765114e-14,
+    "three-variable independent root l": 0.0,
+    "three-variable independent root P": 1.634545205036027e-14,
+    "three-variable independent root pC": 2.839506860313924e-14,
+    "three-variable independent root S": 2.5597033810835075e-15,
+    "independent Helmholtz F": 6.419020504828328e-16,
+    "independent dF/dT=-S": 8.024275728462644e-16,
+    "independent dF/dV=-P": 4.3081099650720436e-16,
+    "dF/dD chemical residual J/mol": 8.014298035099619e-12,
+    "dF/dv chemical residual J/kg": 2.398076765725089e-09,
+    "van t Hoff derivative": 6.35626271476003e-16,
+    "max entropy competitor excess": -5.375326509238221e-06,
+    "source HD": 9.870856773610155e-16,
+    "source Zheng": 1.5020338621023527e-15,
+    "heldout T inversion": 4.547473508864641e-13,
+    "contact finite U": 3.958120942115784e-09,
+    "contact exact heat ledger": 1.1610623573687917e-10,
+    "direct finite energy": 1.862645149230957e-09,
+    "direct heat pair": 1.862645149230957e-09
+  },
+  "heldOut": 100,
+  "guards": [
+    {
+      "label": "mixed phase",
+      "why": "outside supported all-liquid Henry energy interval; no mixed-phase extrapolation"
+    },
+    {
+      "label": "mixed phase Zheng",
+      "why": "outside supported all-liquid Henry energy interval; no mixed-phase extrapolation"
+    },
+    {
+      "label": "near freezing cold",
+      "why": "outside supported all-liquid Henry energy interval; no mixed-phase extrapolation"
+    },
+    {
+      "label": "unsupported Zheng warm",
+      "why": "outside supported all-liquid Henry energy interval; no mixed-phase extrapolation"
+    },
+    {
+      "label": "unsupported Zheng hot",
+      "why": "outside supported all-liquid Henry energy interval; no mixed-phase extrapolation"
+    },
+    {
+      "label": "cold CO2",
+      "why": "cold CO2 phase unsupported below 196K"
+    },
+    {
+      "label": "physical CO2 mass",
+      "why": "finite dry-tag mass invalid"
+    },
+    {
+      "label": "negative tag",
+      "why": "finite dry-tag mass invalid"
+    },
+    {
+      "label": "partial volume",
+      "why": "partial molar volume outside declared sensitivity"
+    },
+    {
+      "label": "pressure reference",
+      "why": "invalid law/energy/reference"
+    },
+    {
+      "label": "nonfinite U",
+      "why": "invalid law/energy/reference"
+    },
+    {
+      "label": "trace envelope",
+      "why": "outside declared trace solvent envelope"
+    }
+  ],
+  "independentCalorimetry": {
+    "T": 298.15,
+    "measuredJmol": -19748.48,
+    "uncJmol": 167.36,
+    "HD": -19696.950314773207,
+    "Zheng": -20385.093475509337
+  },
+  "modelSHA": "dda2e6053cdb9c40b7c3980e8178656df2b8b2a89ae941f5dd0e79aacbddda3b",
+  "resultsSHA": "28843eca7505e5a8b43eccf6fa932250a2ada741f008d2b2ed5c749e80d2ec98"
+}
