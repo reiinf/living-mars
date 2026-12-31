@@ -1,0 +1,310 @@
+{
+  "scope": "All 94 button/input/select controls in actual candidate DOM at measured frame, dynamic journal keys included; links and canvas/summary counted separately, not every combination tested",
+  "total": 94,
+  "groups": {
+    "timeline": {
+      "coverage": "origin, near/day range, speed exercised; Q198/Q205 cover dock and playback; no full keyboard permutation",
+      "controls": [
+        "dock-range",
+        "dock-prev",
+        "dock-play",
+        "dock-next",
+        "dock-speed",
+        "dock-day",
+        "dock-now",
+        "archive-range",
+        "archive-prev",
+        "archive-play",
+        "archive-next",
+        "archive-speed",
+        "archive-day",
+        "archive-now",
+        "live",
+        "origin"
+      ]
+    },
+    "globe_and_impact": {
+      "coverage": "environment/ice/region/keyboard zoom arrow and touch; world spin stress; not all layers separately",
+      "controls": [
+        "probe-clear",
+        "impact-point",
+        "fracture-point",
+        "region-caption-focus",
+        "region-caption-atlas",
+        {
+          "text": "Мир",
+          "data": {
+            "layer": "world"
+          }
+        },
+        {
+          "text": "Высоты",
+          "data": {
+            "layer": "elevation"
+          }
+        },
+        {
+          "text": "Тепло",
+          "data": {
+            "layer": "thermal"
+          }
+        },
+        {
+          "text": "Среда",
+          "data": {
+            "layer": "environment"
+          }
+        },
+        "impact-focus-top",
+        "rotate",
+        "reset",
+        "minus",
+        "plus",
+        "world-impact-focus",
+        "pole-north",
+        "pole-south",
+        "environment-field",
+        "inspect-region",
+        "impact-focus",
+        {
+          "text": "Рельеф",
+          "data": {
+            "impactLight": "relief"
+          }
+        },
+        {
+          "text": "Свет момента",
+          "data": {
+            "impactLight": "solar"
+          }
+        }
+      ]
+    },
+    "regional_selector": {
+      "coverage": "selected region preserved, all untested permutations enumerated",
+      "controls": [
+        {
+          "text": "01Маринер8,00 кг/м²",
+          "data": {
+            "region": "0"
+          }
+        },
+        {
+          "text": "02Эллада24,00 кг/м²",
+          "data": {
+            "region": "1"
+          }
+        },
+        {
+          "text": "03Олимп2,00 кг/м²",
+          "data": {
+            "region": "2"
+          }
+        },
+        {
+          "text": "01 Маринер",
+          "data": {
+            "region": "0"
+          }
+        },
+        {
+          "text": "02 Эллада",
+          "data": {
+            "region": "1"
+          }
+        },
+        {
+          "text": "03 Олимп",
+          "data": {
+            "region": "2"
+          }
+        }
+      ]
+    },
+    "crater_CTX": {
+      "coverage": "modal open/guard attempt; detailed pan and scenario reset not re-tested",
+      "controls": [
+        "impact-plan-open",
+        "impact-dialog-close",
+        "ctx-scenario-toggle",
+        "ctx-zoom-out",
+        "ctx-zoom-in",
+        "ctx-reset",
+        "ctx-focus-impact",
+        "ctx-focus-fracture"
+      ]
+    },
+    "fullscreen": {
+      "coverage": "guard attempt; not full menu traversal",
+      "controls": [
+        "fullscreen-tools",
+        "fullscreen-exit",
+        "fullscreen-menu-close",
+        "fullscreen-site",
+        "fullscreen-journal",
+        "fullscreen"
+      ]
+    },
+    "interval": {
+      "coverage": "region/open restored; Q204 actual numeric parity",
+      "controls": [
+        "interval-site"
+      ]
+    },
+    "comparison": {
+      "coverage": "captures both, exact restore and aged-out denial",
+      "controls": [
+        "compare-a-capture",
+        "compare-a-open",
+        "compare-swap",
+        "compare-b-capture",
+        "compare-b-open",
+        "compare-region"
+      ]
+    },
+    "unavailable_what_if": {
+      "coverage": "intentionally unavailable in static client",
+      "controls": [
+        "cycle-region",
+        "cycle-duration",
+        "cycle-run",
+        "polar-scenario"
+      ]
+    },
+    "surface_and_depth": {
+      "coverage": "7d, 10×, probe depth retained; trace exact Q204",
+      "controls": [
+        {
+          "text": "1×",
+          "data": {
+            "magnify": "1"
+          }
+        },
+        {
+          "text": "10×",
+          "data": {
+            "magnify": "10"
+          }
+        },
+        {
+          "text": "7 сут.",
+          "data": {
+            "window": "7"
+          }
+        },
+        {
+          "text": "30 сут.",
+          "data": {
+            "window": "30"
+          }
+        },
+        "surface-trace",
+        "depth-probe"
+      ]
+    },
+    "local_atlas": {
+      "coverage": "overview + zoom transferred; internal camera/probe transferred; relief UI inherited",
+      "controls": [
+        {
+          "text": "01 Маринер",
+          "data": {
+            "atlasRegion": "0"
+          }
+        },
+        {
+          "text": "02 Эллада",
+          "data": {
+            "atlasRegion": "1"
+          }
+        },
+        {
+          "text": "03 Олимп",
+          "data": {
+            "atlasRegion": "2"
+          }
+        },
+        {
+          "text": "Мозаика · обзор",
+          "data": {
+            "atlasMode": "overview"
+          }
+        },
+        {
+          "text": "Рельеф · крупно",
+          "data": {
+            "atlasMode": "relief"
+          }
+        },
+        "atlas-minus",
+        "atlas-plus",
+        "atlas-home",
+        "atlas-retry"
+      ]
+    },
+    "cause_region": {
+      "coverage": "state restored, field not numerically exercised separately",
+      "controls": [
+        "cause-region"
+      ]
+    },
+    "journal": {
+      "coverage": "known count stable through archive, note cursor Q198/Q204",
+      "controls": [
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "column-liquid-2"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "wet-0"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "wet-1"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "column-liquid-0"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "column-liquid-1"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "warm60"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "pressure7"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "genesis"
+          }
+        },
+        {
+          "text": "Открыть снимок",
+          "data": {
+            "journalKey": "method-resolved-genesis"
+          }
+        }
+      ]
+    }
+  }
+}
