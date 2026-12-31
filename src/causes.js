@@ -21,6 +21,10 @@ export function causeView(s,region,root=document,initial=null){
  const gate=(id,pass,origin)=>{const label=origin??(pass==null?'Не оценено':pass?'Подтверждено моделью':'Не подтверждено моделью');$(id).dataset.pass=pass==null?'unknown':String(pass);$(id).title=label;$(id).setAttribute('aria-label',$(id).textContent+': '+label);};
  const d=s.daily,r=d.regions[region],legacy=d.engine==='climate-v1',selective=['climate-v6','climate-v7','climate-v8','climate-v9'].includes(d.engine),resolved=d.engine==='climate-v5'||selective,waterModel=resolved||d.engine==='climate-v4',deep=waterModel||d.engine==='climate-v3';
  set('causal-step-label','Полный расчётный шаг дня '+(s.day+1)+' (24 ч модели), а не накопленный итог прошедших часов.');
+ const stockText=(x,digits)=>!Number.isFinite(x)?'—':x>0&&x<10**(-digits)?'<'+fmt(10**(-digits),digits):fmt(x,digits);
+ set('pressure-current',stockText(s.pressure,2)+' мбар');
+ set('temperature-current',stockText(s.temp,1)+' °C');
+ set('oxygen-current',stockText(s.oxygenPct*10000,2));
  set('rule-tag',d.engine==='climate-v9'?'Модель IX · тепло и фазы воды':d.engine==='climate-v8'?'Модель VIII · CO₂ и связывание O₂':d.engine==='climate-v7'?'Модель VII · раствор NaCl с начала':selective?(s.atmosphere.fromDay===0?'Модель VI · с начала':'Модель VI · выборочная утечка'):resolved?'Модель V · состав атмосферы':waterModel?'Модель IV · водные колонки':legacy?'Модель I · начальная':deep?'Модель III · недра':'Модель II · циклы среды');
  const origin=$('origin-card');origin.hidden=!s.geology;
  if(s.geology){
@@ -60,13 +64,16 @@ export function causeView(s,region,root=document,initial=null){
    set('pressure-reason',deep?(s.geology.gas===0?'Очаг исчерпан: выход газа равен нулю.':'Выход газа зависит от остатка в недрах и ослабевает при приближении к 198 мбар.')+' Грунт связывает O₂; в космос уходит 0,045% атмосферы за сутки.':'Выход газа повышает давление; окисление грунта удаляет часть газа из атмосферы. Приток ослабевает с приближением к 198 мбар.');
    set('oxygen-reason',waterModel?'Источника O₂ нет. Грунт связывает кислород, часть уходит вместе с атмосферой. Водяной пар местной колонки сюда не суммируется.':(d.oxygenSource>0?'Модель влажного живого покрова преобразует часть других газов в O₂.':'Нет активного влажного живого покрова: биологический источник равен нулю.')+' Грунт связывает часть кислорода.'+(deep?' Часть O₂ также уходит вместе с атмосферой.':''));
  }
- set('oxygen-stock','Парциальное давление: '+fmt(s.oxygenMbar,6)+' мбар. Доля от общего давления: '+fmt(s.oxygenPct,5)+'%.');
+ set('oxygen-stock','Парциальное давление: '+stockText(s.oxygenMbar,6)+' мбар. Молярная доля: '+stockText(s.oxygenPct,6)+'% (ppm — миллионные доли).');
  set('oxygen-formula-text',(legacy||resolved)?'Фототрофы не добавляют O₂ в этом расчёте: источник равен нулю. Прочерк у потерь означает, что отдельного расчёта не было.':waterModel?'Жидкая H₂O и следовой O₂ — разные запасы. В четвёртой главе биогенный приток равен нулю: механика воспроизводящейся линии ещё не включена.':
  '0,012 мбар/сут × '+fmt(100*d.wetLife,4)+'% влажного живого покрова × '+fmt(d.weather,4)+' коэффициент погоды → '+signed(d.oxygenSource,7)+' мбар O₂/сут. Источник дополнительно ограничен запасом других газов.');
 
  // Highlight observed states, never the closing state of the not-yet-completed daily step.
  $('flow-water').dataset.active=String(s.wet>0);$('flow-life').dataset.active=String(s.living>0);$('flow-oxygen').dataset.active=String(s.living>0&&s.wet>0&&d.oxygenSource>0);
  const col=s.hydrology?.sites[region];
+ set('water-current',col?'Открытая влажная площадь колонки: '+stockText(100*col.coverage,2)+'%.':'Влажная площадь района: '+stockText(100*s.sites[region].water,2)+'% (ранняя модель площади).');
+ const c=col?.diagnostics;
+ set('water-phases-current',col?'Жидкий раствор: '+stockText(col.liquid,4)+' кг/м² · в порах: '+stockText(c.poreRetainedKgM2,4)+' · вне пор: '+stockText(c.exposedLiquidKgM2,4)+' кг/м².':'Массы жидкой воды по фазам не рассчитаны.');
  set('regional-condition',col?'В выбранный момент у колонки ≈ '+fmt(col.diagnostics.localPressureMbar,2)+' мбар · среда '+fmt(col.diagnostics.localTempC,1)+' °C.'+(col.numericalBoundary?' Тепло и фазы рассчитаны до этого момента при постоянной границе суток: '+fmt(col.numericalBoundary.temperatureC,1)+' °C, '+fmt(col.numericalBoundary.pressureMbar,2)+' мбар.':''):'На снимке по планете '+fmt(s.pressure,2)+' мбар · T района на шаге '+fmt(r.localTemp,1)+' °C.');
  // The questions stay put. Old area thresholds are not evidence of solvent mass
  // or a replicator; their historical values remain in the explanation below.
@@ -78,7 +85,7 @@ export function causeView(s,region,root=document,initial=null){
  rate('rate-water',r.waterPp);rate('rate-water-gain',r.waterGainPp);rate('rate-water-loss',-r.waterLossPp);
  rate('rate-life',r.lifePp);rate('rate-seed',r.seedPp);rate('rate-population',r.growthPp);rate('rate-life-loss',-r.lossPp);
  if(col){
-   set('water-reason','Здесь считается открытая вода колонки, не весь лёд или раствор в порах. '+col.diagnostics.reason);
+   set('water-reason','Суточная скорость выше относится к открытой площади колонки; отметка «Жидкая фаза» учитывает также раствор в порах. '+col.diagnostics.reason);
    set('life-reason',(col.readiness.waterPresent?'Есть жидкая фаза, но это не доказательство жизни. ':'Жидкой фазы выше порога учёта сейчас нет. ')+
      'Условия для метаболизма и воспроизводства ещё не рассчитаны. Модель не создаёт организм, когда появляется вода.');
    return;

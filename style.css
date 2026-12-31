@@ -511,3 +511,17 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .instruments:fullscreen #globe-open-atlas,.instruments.is-expanded #globe-open-atlas{display:none}
 .ra-elevation{background:linear-gradient(90deg,#6e6553 0%,#a08b70 12.9%,#b69c79 21%,#cfae80 29%,#d39d65 45.2%,#b07047 61.3%,#b2846b 80.6%,#fae7c9 100%)}.ra-ticks{display:block;position:relative;height:16px}.ra-ticks span{position:absolute;top:0;transform:translateX(-50%)}.ra-ticks span:nth-child(1){left:0;transform:none}.ra-ticks span:nth-child(2){left:29%}.ra-ticks span:nth-child(3){left:61.3%}.ra-ticks span:nth-child(4){right:0;transform:none}
 @media(min-width:751px){.ra-layout{align-items:stretch}}
+
+/* Selected stocks are primary; model-step rates belong to the separate balance. */
+.balance-title>strong.balance-current{color:#394437;font-size:clamp(18px,2.1vw,30px);white-space:normal;text-align:right;overflow-wrap:anywhere;line-height:1.15}
+.balance-rows>.balance-net{background:#dce1ce;padding:9px 7px;border-top:1px solid #aeb8a1;margin-bottom:3px;font-weight:600}
+.balance-rows>.balance-net dd{font-weight:600}
+.water-rate-title{margin-top:13px!important}
+#water-current{font-weight:600}
+
+.causal-subtitle{margin:0 0 5px;font:500 clamp(20px,2.1vw,28px)/1.2 var(--serif);color:#394437}
+.causal-boundary{margin:0 0 14px;color:#51594c;font-size:12px;line-height:1.5}
+.water-cause-card{margin-top:16px}
+.water-causal-flow{margin:12px 0 10px;padding:8px 0;font-size:11px}
+.causal-grid>.oxygen-card{grid-column:1/-1}
+@media(min-width:950px){.causal-grid{grid-template-rows:auto auto}}
