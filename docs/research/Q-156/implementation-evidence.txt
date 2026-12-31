@@ -1,0 +1,33 @@
+{
+  "acceptedTime": 11000.0,
+  "sourceSHA": "cc4e15522cf99d95b20b38509d9d3f0966974bfe6f561e7d44281faeb4619c47",
+  "archiveSHA": "4f5861ffdcbb70283c346080e553b3c0a13b0de3588d99fdd68d9d9c5ea736d0",
+  "exactReplay": true,
+  "maxRadius": 3.699669565182995e-05,
+  "maxRe": 0.22090040570905092,
+  "maxKnD": 0.3269495731874883,
+  "maxTau": 0.6051457831078816
+}Optional exact multithread direct Mie row computation benchmark, not used in recorded trajectories. Actual heldfast-step17.npz (14400 s end), clear Q144 properties cache before both; original serial 10.3552668095 s, 3-thread map 5.0627973080 s on shared host; q/s/N/Ng and all stage ledger arrays np.array_equal exact. Parallel map retains column index order, unchanged sequential heating. Times host-contended, not browser/phone estimate. Reproduce by running both with K.K.broadband_heat replaced temporarily by parallel.fast; no source changes to prior packages.
+[
+  {
+    "archive": "heldfast-step0.npz",
+    "accepted": 11000.0,
+    "allArraysExact": true,
+    "wallSeconds": 1.974930763244629
+  },
+  {
+    "archive": "heldslow-step0.npz",
+    "accepted": 13600.0,
+    "allArraysExact": true,
+    "wallSeconds": 3.7879855632781982
+  },
+  {
+    "archive": "heldfast-step17.npz",
+    "accepted": 14400.0,
+    "allArraysExact": true,
+    "wallSeconds": 4.6905481815338135
+  }
+]d5b748b243b9cd5b135ce47d93100c4b00484c5bb42e857cfcd273f022c9027a  parallel.py
+d05dc6f7727a36fdd5fd6a8f4953b20c8fbacae04382c54e77dadebc4e40e4a1  compact.py
+6829f7658852ab81a22aa799342232181bf5484210f912808b4204f7c87e9607  rejected.py
+53d63a4038d6b9ada02ae508fb2a5e42b80241bedaa69d814abb3d65d2c9ccb7  summarize.py

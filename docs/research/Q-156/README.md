@@ -1,0 +1,48 @@
+# Q-156 · Продолжение Q150 с конечным Re/Kn/Ma сопротивлением Q155
+
+**LM-08 research-only.** Фактическая moving 320 MOLA×2 атмосфера, Q138 prognostic V/I kinetics + counted nuclei, Q145 finite momentum/H/KE sedimentation, Q150 фактический size-resolved IY11/Q144 broadband flux в moving heat stage. Новая Q155 ограниченная low-M sphere drag вместо прежней Q107 r≤35µm. Никаких изменений live IX, истории пользователя, искусственного льда/пара, внешнего тепла или произвольного числа частиц. Не современная калибровка облаков/погоды/осадков.
+
+## Реальная интеграция и разные физические пределы
+
+- `extended.py` retarget exact Q145/Q150 actual moving instance: Q155 `drag` callback on the actual current layer T/P/r after mixing, fall, ground, horizontal and kinetic update. Q155 uses actual low-M Loth slip-corrected terminal sphere law, no arbitrary fixed velocity; solves finite-Re correction with dimensionless force balance. Same pure CO2 proxy, 155–310K, 20–20000Pa, positive radius≥0.1µm, diameter Kn≤1, Re≤10, Ma≤.01. Independent Q155 force/temperature/domain guard unchanged. Q145 actual pressure geometry and shared finite mass/enthalpy/KE/axial torque/nucleus packets retained. Derived radius from current I and N, no new nuclei or replenishment from ground.
+- Original Q144 `column_flux` contained separate hard-coded **Q107 coupled radius ceiling35µm**, no longer appropriate after actual Q155 callback. Replace only this conditional with standalone Q144 mathematical homogeneous sphere supported radius ≤100µm; original Q144 `properties` direct spectral quadrature and IY11 T160–270K, wavelength support unchanged. Independent Q155 checks every actual positive-ice handoff; additionally optical bounds checked post-fall/pre-radiation and after kinetic update; no accepting a next state beyond numerical support or treating unsupported optics as transparent. Q144 still limited homogeneous pure-ice approximation; direct Clapp measured subset not full spectrum. Q160 separately researches optimization; no arbitrary radius interpolation/optical fit used here. Actual no-cloud Q150 branch untouched.
+- Local Q144 source cache restored by the parallel research pass after temporary environment reset; pinned hashes rechecked exact, IY11 `05ee807a1c5f0c0c5faf7c76cd9a2ffbb00bd1e2c7f63c9a8869fe16ce76c7f0`, Clapp `83bb7eddd4f42a42958705bb0c30271998bb53815c2c3179953512ef53bdcdd2`. Official publisher/ARIA raw URLs and source acquisition in [Q144 README](../Q-144/README.md), [`prepare.py`](../Q-144/prepare.py); raw not redistributed. The source compiled branch has empirical gap treatment and unresolved far-IR data/core/shape uncertainty, no physical broadband calibration. Reuse actual flux with corresponding finite counted layer population, not redo old fixed 4µm proxy.
+- Actual starting q/s/N/Ng from Q150 `heldfast-last.npz` accepted t10800s and `heldslow-last.npz` accepted t13400s. These endpoints already evolved from ice-free ground-water Q132 initial conditions and Q137 finite 1cm⁻³ eligible dust conditional count. No reinitialization of N/ice/water, no extra external Q. Same Q83 forcing absolute midpoint, dt200s, request +10800s beyond each Q150 endpoint. Matched transparent Q155 real moving reference from exact heldfast endpoint; only cloud optics disabled while inherited Q101 gas radiative/sensible/conductive heat remains. Old drag control independently replays Q150 last full sampled stage and previous next failure using actual legacy callback, to establish exact overlap rather than misstate new law as same drag.
+
+## Durable prefix and exact implementation switch
+
+Serial direct Q144 original per-row evaluation was expensive at 25–45 positive cloud columns. Before changing execution implementation, verified on three true archived stages (heldfast t11000 and t14400, heldslow t13600) exact q/s/N/Ng **and every** stage-ledger array by parallel Q144 direct calls (ThreadPool 3 workers, index order and sequential flux accumulation unchanged). Clear optical quadrature cache on benchmark; t14400 serial10.3553s, parallel5.0628s (shared host, non-mobile estimate). No new approximation/table interpolation. The serial process was stopped only after copying accepted durable checkpoint: heldfast t16000,26 stages; heldslow t16600,16 stages. Checkpoint includes exact q/s/N/Ng, accepted stats and SHA; direct sampled full stages remain archived. Parallel resumes start from this exact checkpoint, remaining5600/7600s, preserving absolute forcing and finite state. `prefix-manifest.txt` hashes original Q150 sources and checkpoints, plus sampled archive SHA. Independently replays samples and verifies checkpoint identity at continuation; complete initial prefix not re-run. Prefix original run-level residual history retained, resumed-segment independent endpoint budget retained; combined cumulative flow/optical delta computed by adding prefix last cumulative diagnostics, not resetting absolute ice/ground stocks. No claim independent full-prefix endpoint TOA reconstruction (raw cumulative prefix ledger not all archived). Q137 homogeneous nucleation is absent and heterogeneous gate outside measured 189–215K fails closed; high RH in a cold unactivated cell is a model limitation, not measured supersaturation or forecast. All accepted direct-prefix stats kept; no interpolation between times. This separates exact implementation performance from physical model changes.
+
+## Results
+
+
+| Сценарий | absolute s | elapsed s | steps | endpoint r µm | final airborne I kg | ground settled I kg | max τSW | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| heldfast |10800–20400|9600|48|92.12564|2.21582e+11|3.76253e+10|3.2227|guard|
+| heldslow |13400–24200|10800|54|98.60549|2.4529e+11|5.43452e+10|3.4149|complete|
+| heldfastclear |10800–21600|10800|54|92.07770|2.19594e+11|4.61996e+10|0|complete|
+
+- Matched actual Q155 same-start heldfast at t20400: broadband I=2.215824e+11kg vs transparent 2.03409e+11kg (+8.9344%), settled=3.762529e+10 vs 3.377627e+10kg (+11.396%), upper→lower fall=1.542652e+07 vs 1.2981e+07kg. Actual trajectory feedback, not just snapshot optical sensitivity. Total area aggregation; no snowfall proof.
+- `heldfast` max supported Re=2.9296, Mach=0.0020949, Kn_d=0.44942; 36 maximum active radiative columns. Cumulative actual same-air optical delta ground LW 7.15454e+17J, ground SW -5.09757e+17J, OLR -6.82526e+17J. End actual regional/globe forcing conditional. Next attempted step rejected atomically: `Q156 Q144 independent optical guard cell=193 layer=1 r=0.000130465089307 T=197.828287312; no extrapolation`. 
+- `heldslow` max supported Re=3.7387, Mach=0.0022449, Kn_d=0.46611; 102 maximum active radiative columns. Cumulative actual same-air optical delta ground LW 8.94659e+17J, ground SW -5.94201e+17J, OLR -7.72144e+17J. End actual regional/globe forcing conditional. 
+- Fast next optical guard independently recovered actual candidate cell193 layer1, T=197.8283K P=3323.893Pa, r=130.4651µm, Re=2.350829, Kn_d=0.00280383, Ma=0.00461255. Q155 remains inside all numerical dimensionless limits; Q144 radius optical domain fails. I=3.388132e-21kg/m² / activeN=3.972094e-13m⁻² — extremely small mixed ice/number stock, one effective radius strongly sensitive to those tails. We deliberately do not drop counts or ice, nor extrapolate Mie beyond validated mathematical support just because stock tiny. The actual cell area 4.27879189229952e11m² means only 1.44971108289e−9kg ice and 0.169957630067 represented nucleus over that entire cell (fractional continuum count, not actual discrete particle). This numerical tail is not evidence of real 130µm cloud population. Future sectional number/ice treatment should address this.
+- Independent verifier: 1202391 numerical comparisons; 6 full resumed/transparent stage replays (all archived arrays and omitted deterministic ledger SHA verified), 3 direct serial prefix exact sample replays, 2 exact old Q150 next-failure controls and 1 new atomic rejects. Q155 actual force residual against independent dimensional computation 1.55e-15; sampled optical direct row residual 5.91e-12J/m²; actual legacy Q150 overlap q/s/N/Ng exact error 0. Transparent vs resumed same initial Q150 q/s/N/Ng and serial prefix→parallel continuation exact. Numerical residuals and all guard/optic source hashes in verification.json.
+
+
+## Reproduction
+
+Acquire exact Q144 data as in its README if local cache absent, run prepare.py; Q156 imported Q150 rejects hash mismatch. From this directory:
+
+```
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python -B run.py heldfastclear heldfast 10800 1 0
+# Recorded direct serial prefixes are preserved in immutable NPZ and manifest.
+# Direct original prefix can independently reproduce by running for 5200/3200 s.
+python -B run.py heldfastresume heldfast 5600 1 1 1
+python -B run.py heldslowresume heldslow 7600 .01 1 1
+python -B compact.py
+python -B verify.py
+python -B rejected.py
+```
+
+Компактный пакет 30 файлов, ~3.75MB; все individual files <800k. Full sampled q/s/N/Ng, drag/optics/phase arrays lossless; redundant deterministic diagnostic ledger arrays represented by shape and SHA256 and checked by exact replay. All recorded stage changes are real Q156 accepted states, no hypothetical continuation after failure. Particle-size spectral Mie law now extends beyond old fixed35µm drag bound but still physically conditional, no continuum/Kn extrapolation or new wet area forecast. **GO** restricted finite-Re coupled numerical transport/radiation research; **NO-GO** modern cloud/weather validation and IX. Use actual limits to choose subsequent supported research rather than silently remove guards.
