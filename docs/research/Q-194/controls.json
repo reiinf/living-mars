@@ -1,0 +1,135 @@
+{
+  "isolated": {
+    "parentSHA": "8826d6c919e840ea264a1a122fdb994711f76d2a7e0145bcc5202ccbed768804",
+    "sourceExcessJ": 39129516254729.59,
+    "remainingRelativeJ": 39129516254729.586,
+    "netToSoilJ": 0.0,
+    "exactSharedTrajectory": "none.npz",
+    "acceptedSeconds": 443875.0,
+    "nativeReplays": 2
+  },
+  "analytic": [
+    {
+      "depth": 0.21825396825396826,
+      "alpha": 3.007191769542725e-08,
+      "t10_s": 292737.70524537296,
+      "t50_s": 1740934.64920342,
+      "samples": [
+        {
+          "time": 292740.0,
+          "analytic": 0.10000132982154779,
+          "numeric": 0.10009307754592996,
+          "absError": 9.17477243821685e-05
+        },
+        {
+          "time": 1740960.0,
+          "analytic": 0.5000031210616604,
+          "numeric": 0.5000171119193207,
+          "absError": 1.3990857660295397e-05
+        }
+      ]
+    },
+    {
+      "depth": 0.05952380952380952,
+      "alpha": 3.007191769542725e-08,
+      "t10_s": 21773.878902548397,
+      "t50_s": 129491.00696554361,
+      "samples": [
+        {
+          "time": 21780.0,
+          "analytic": 0.10004768925330114,
+          "numeric": 0.10083210713832787,
+          "absError": 0.000784417885026728
+        },
+        {
+          "time": 129480.0,
+          "analytic": 0.49998177998547055,
+          "numeric": 0.500072258162477,
+          "absError": 9.047817700646998e-05
+        }
+      ]
+    }
+  ],
+  "matched": [
+    {
+      "test": "small",
+      "reference": "none",
+      "commonSeconds": 443875.0,
+      "energyChangeDifferenceJm2": [
+        200291.89518654346,
+        9300.593121991493,
+        -178654.05442429334,
+        837.2149210841162
+      ],
+      "sourceDeliveryDifferenceJm2": 37801.324692754235,
+      "toaDifferenceJm2": -6025.675888680853,
+      "sensibleDifferenceJm2": 19513.007580244463,
+      "atmosphereRadDifferenceJm2": 194198.6396008432,
+      "groundMassEnergyDifferenceJm2": 6093.255584384133,
+      "surfaceTdiff": 0.282457312485036,
+      "poreTdiff": 0.2846009546088055,
+      "airWdiff": 0.001935621063126669,
+      "surfaceWdiff": -0.0019356210631263394
+    },
+    {
+      "test": "high",
+      "reference": "none",
+      "commonSeconds": 100800.0,
+      "energyChangeDifferenceJm2": [
+        225367.5441402197,
+        75494.38397444785,
+        4115530.9598725736,
+        5814.84072620247
+      ],
+      "sourceDeliveryDifferenceJm2": 4424659.965993381,
+      "toaDifferenceJm2": -2452.237278916873,
+      "sensibleDifferenceJm2": 21121.111986821757,
+      "atmosphereRadDifferenceJm2": 216579.74571007257,
+      "groundMassEnergyDifferenceJm2": 8787.798431140673,
+      "surfaceTdiff": 2.1657020635258846,
+      "poreTdiff": 1.9598429803185127,
+      "airWdiff": 0.002909326278486002,
+      "surfaceWdiff": -0.002909326278485746
+    },
+    {
+      "test": "high_refined",
+      "reference": "high",
+      "commonSeconds": 43200.0,
+      "energyChangeDifferenceJm2": [
+        22202.679829001427,
+        -1217.6189178861678,
+        16802.027595438063,
+        -82.4869884357322
+      ],
+      "sourceDeliveryDifferenceJm2": 14256.301353814779,
+      "toaDifferenceJm2": 23448.30016368255,
+      "sensibleDifferenceJm2": -99.86692182576189,
+      "atmosphereRadDifferenceJm2": 22383.80212359829,
+      "groundMassEnergyDifferenceJm2": -181.12229557375667,
+      "surfaceTdiff": -0.030876916156870493,
+      "poreTdiff": -0.025243964789666506,
+      "airWdiff": -5.6383662019571235e-05,
+      "surfaceWdiff": 5.638366201956343e-05
+    },
+    {
+      "test": "shallow_small",
+      "reference": "deep_path",
+      "commonSeconds": 532650.0,
+      "energyChangeDifferenceJm2": [
+        231459.49424362183,
+        -5021.02732282877,
+        -225868.41500607133,
+        -336.86988353263587
+      ],
+      "sourceDeliveryDifferenceJm2": -9919.586719641928,
+      "toaDifferenceJm2": 10152.768751924857,
+      "sensibleDifferenceJm2": 19242.101815681817,
+      "atmosphereRadDifferenceJm2": 222983.52435127087,
+      "groundMassEnergyDifferenceJm2": 8475.969893379268,
+      "surfaceTdiff": -0.10506399818510204,
+      "poreTdiff": -0.10415682918011271,
+      "airWdiff": 0.0026223870317231557,
+      "surfaceWdiff": -0.0026223870317228747
+    }
+  ]
+}
