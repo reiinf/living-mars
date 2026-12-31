@@ -1,0 +1,49 @@
+{
+  "assertions": 2986493,
+  "maxScaledDifference": 1.5386080102429203e-07,
+  "cases": {
+    "groundEnergyAbsoluteMax": 1.6897683963179588e-07,
+    "finite": {
+      "maxOrphanKgM2": 9.609474967077146e-13,
+      "replayedSteps": 5,
+      "guard": null
+    },
+    "fixed": {
+      "maxOrphanKgM2": 4.2310882259844016e-13,
+      "replayedSteps": 5,
+      "guard": null
+    },
+    "legacy": {
+      "maxOrphanKgM2": 0.0,
+      "replayedSteps": 1,
+      "guard": {
+        "stage": "postmicro",
+        "cell": 257,
+        "layer": 1,
+        "radius": 3.768091269706868e-05,
+        "temperature": 213.22141297064852,
+        "pressure": 4699.908402672506,
+        "reason": "Q107 particle/pressure/temperature experiment domain"
+      }
+    },
+    "zero": {
+      "maxOrphanKgM2": 0.0,
+      "replayedSteps": 5,
+      "guard": null
+    },
+    "zero_fixed": {
+      "maxOrphanKgM2": 0.0,
+      "replayedSteps": 5,
+      "guard": null
+    }
+  },
+  "rejections": [
+    "Q157 unsupported mixture transport property proxy",
+    "Q157 unsupported mixture transport property proxy",
+    "Q157 unsupported mixture transport property proxy",
+    "Q157 unsupported mixture transport property proxy",
+    "Q155 restricted low-M slip/early transition Kn_d<=1",
+    "Q155 finite Re<=10, Mach<=.01 domain",
+    "Q155 inherited sparse gas domain"
+  ]
+}
