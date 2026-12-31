@@ -1,0 +1,1151 @@
+{
+  "name": "tailclear",
+  "case": "heldfast",
+  "var": 0.1,
+  "bins": 3,
+  "alpha": 1.0,
+  "dt": 200.0,
+  "broadband": false,
+  "prefix": true,
+  "offset": 54,
+  "source": "Q-162/cohortclear-summary.npz",
+  "sourceSHA": "880211cefe5d5a74c9278188ec843b1a8b4ac99f04008caca3182bf5d51e90ca",
+  "start": 21600.0,
+  "requested": 21800.0,
+  "accepted": 21800.0,
+  "steps": 1,
+  "failure": null,
+  "archives": [
+    {
+      "name": "tailclear-summary.npz",
+      "size": 238708,
+      "sha256": "b10074436156e9d782e15e6963f559cf82b9826ca0e3413915ce40fd975a4157",
+      "arrays": {
+        "q0": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "e4c5911b32e6c5c446d4ee4a60f655ff8850fa0a9c363573171f1c61becc8c17"
+        },
+        "s0": {
+          "shape": [
+            320,
+            4
+          ],
+          "sha256": "0646c5022f238c47caaef3e0638dd54b9746422b3d34ff2a4c3ebae73c711ff9"
+        },
+        "I0": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "9394cbb9cc424f31ca07cc44399aa58af94ab66323595f4f8e151067ae4955b1"
+        },
+        "N0": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "c93e1e97fde038661a9bad3f4fa73dbda235545dc397dea0eb3d2d7d9f34e656"
+        },
+        "U0": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "16e24291fc3c56102b8e5557c9bb470b6c3004e90462d80b05cff77c73a3ec29"
+        },
+        "Ng0": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "0bf213f82fbd74e8def0d53a0c3257e9bb52cbe87497785109ed0e6b2edbee4d"
+        },
+        "NgBase": {
+          "shape": [
+            320
+          ],
+          "sha256": "8efc2eaabd7fef4921915e6874d6f03efc19124a6c521fbe5799b6ec5a639b18"
+        },
+        "q": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "0a788c3c0dad6209620999e6dd7a5b6e30c498841b46476de24ead7f51d3f2c4"
+        },
+        "s": {
+          "shape": [
+            320,
+            4
+          ],
+          "sha256": "ffb301276879297b56d3b7da5564ed62c03b258d164acfcded74b6e24d7189bc"
+        },
+        "I": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "508bc56d5242ace961d7a4f21fd79748d2bf7c9ab8af0d58c0287b0d0d2de838"
+        },
+        "N": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "72a128bde27d773123a43b3434ab712c042d0dd1b5be4a8601c4f9386f1a52ca"
+        },
+        "U": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "147c4b6becf27372fa6d8c63132b2da33e4e92f49f581f55c28580aa939ac4e5"
+        },
+        "Ng": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "5f8afe41c99f2f35e1bfa3536090f9390dbc7cdb281e717df0136fa24e62b7b4"
+        },
+        "stats": {
+          "shape": [
+            1,
+            29
+          ],
+          "sha256": "d274b3a3d2db9a49aba76e3a41749d3ee389efe4631c37ad050012312b4abd77"
+        },
+        "I_fallCohortI": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "9f9764c76830e278563309038c8a70ec1331b4d5c85d3d87d4bf4d54345efca5"
+        },
+        "I_fallCohortN": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "aa0ce0d1d486042a7a14960556c5f7eceff5a393c447299e9538a66cbee93573"
+        },
+        "I_groundCohortI": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "fc642b2911d24e89c9c75ca6eaff540cf62ede8529b60b5dc1390f45a255a2de"
+        },
+        "I_groundCohortN": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "a690d12e4c3fad0e93fd792b9d69b7685047efd9dbed26a6cb48de18583255e1"
+        },
+        "I_phaseRelease": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "b112f8a3c41507623e802514bcc26e78b7d8481fbbd63a11c9b2aec6141af7c1"
+        },
+        "I_phaseBorn": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+        },
+        "I_phaseChange": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "fd8d694a367b66c5b025fe041fdf69339e4ec33563fdc993b67f0709790a4a3d"
+        },
+        "I_optDelta": {
+          "shape": [
+            320,
+            8
+          ],
+          "sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+        },
+        "I_condensate_energy": {
+          "shape": [
+            320
+          ],
+          "sha256": "80b687d476c61cea89156f058892a0082fd296f2368500af036e37b898febc75"
+        },
+        "I_vapour_energy": {
+          "shape": [
+            320
+          ],
+          "sha256": "35b62f773f7c4c9cb0d6165ccf2de9596f8afc05476fe36ff580e7665c442caa"
+        },
+        "I_groundAngular": {
+          "shape": [
+            320
+          ],
+          "sha256": "36634cd250f87659616541e50340c32e015a7126c0f2dcf3cdc4c3682ce89985"
+        },
+        "I_groundMomentum": {
+          "shape": [
+            320,
+            3
+          ],
+          "sha256": "57c5098d1f1290ba972419b7a941d5bb2a28f1614b715960611d429ff646a407"
+        },
+        "I_phaseGrowth": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "6a7c478e357540d80b7424e0247be85dc73e70f4f381e95bbaf84125d29386c3"
+        },
+        "I_phaseSublim": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "0b2f17794add9c7562d7761776c708e1e0e7c427bd32417863f9096676688953"
+        }
+      }
+    },
+    {
+      "name": "tailclear-first.npz",
+      "size": 353568,
+      "sha256": "6d1be87322e8c79293f9cf5911908602f758da5e070353279d542b054640be96",
+      "arrays": {
+        "I": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "508bc56d5242ace961d7a4f21fd79748d2bf7c9ab8af0d58c0287b0d0d2de838"
+        },
+        "I0": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "9394cbb9cc424f31ca07cc44399aa58af94ab66323595f4f8e151067ae4955b1"
+        },
+        "N": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "72a128bde27d773123a43b3434ab712c042d0dd1b5be4a8601c4f9386f1a52ca"
+        },
+        "N0": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "c93e1e97fde038661a9bad3f4fa73dbda235545dc397dea0eb3d2d7d9f34e656"
+        },
+        "Ng": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "5f8afe41c99f2f35e1bfa3536090f9390dbc7cdb281e717df0136fa24e62b7b4"
+        },
+        "Ng0": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "0bf213f82fbd74e8def0d53a0c3257e9bb52cbe87497785109ed0e6b2edbee4d"
+        },
+        "U": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "147c4b6becf27372fa6d8c63132b2da33e4e92f49f581f55c28580aa939ac4e5"
+        },
+        "U0": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "16e24291fc3c56102b8e5557c9bb470b6c3004e90462d80b05cff77c73a3ec29"
+        },
+        "endKnD": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "2dff0ba43ae819a722a7396f7686498bef5eeb95d30c13a3b57f648b1c5aabfc"
+        },
+        "endMa": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "a8e735fd9dafddaa51fcb3908ddad0a0ce67295ca3bba12082780fff5b595a96"
+        },
+        "endR": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "5352d00bad2e9183d40c06c7491e23243eb683b548deaa5e790913d2d0021657"
+        },
+        "endRe": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "ded251adc37128846d4467ade2b286af4e722286de8c543120364483c0514703"
+        },
+        "fall_dq": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "7b963e8949baee53f87bcbd27864a08fba26392f883d09c319119abb55169773"
+        },
+        "frozen": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "317b5b2d9aa11e2262557cd20854322e09d2821dc41822b2e6f77391b18af6f9"
+        },
+        "ground_dq": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "04b86623b3dca00ee0d1cacd4b8b7cc7e2619817d9646c4e92d7e82e508b49ce"
+        },
+        "h_F": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "d6f2611c06e0395e7379560d742326dfeb9a80317e4f4bd219885921f5c65403"
+        },
+        "h_phase_delta": {
+          "shape": [
+            320,
+            2,
+            4
+          ],
+          "sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+        },
+        "localQ": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "5d20b4ab72620741650ba359e665d28a2259fa6f7dad992ec35ff66ee5ef2ae8"
+        },
+        "mix_dq": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "84feb227593f7e7f84776616e3894308250b1849516dad41dde9b3f282ef3e1f"
+        },
+        "optActive": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "optDelta": {
+          "shape": [
+            320,
+            8
+          ],
+          "sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+        },
+        "optTau": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d"
+        },
+        "q": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "0a788c3c0dad6209620999e6dd7a5b6e30c498841b46476de24ead7f51d3f2c4"
+        },
+        "q0": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "e4c5911b32e6c5c446d4ee4a60f655ff8850fa0a9c363573171f1c61becc8c17"
+        },
+        "rad_dq": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "445051a88769c8b616fb633051b57b79ef0c7cb795224dc88e2cb0bac774bbbc"
+        },
+        "record": {
+          "shape": [
+            5
+          ],
+          "sha256": "4baebe2dd6be01083002f895285605d47461b6751219866c9b836779c48ad9c9"
+        },
+        "representationErrors": {
+          "shape": [
+            7,
+            320,
+            2
+          ],
+          "sha256": "e07abed97e1e9c8e51e51af7369545e7f5c0932088b5ec189d10338b0d95687d"
+        },
+        "s": {
+          "shape": [
+            320,
+            4
+          ],
+          "sha256": "ffb301276879297b56d3b7da5564ed62c03b258d164acfcded74b6e24d7189bc"
+        },
+        "s0": {
+          "shape": [
+            320,
+            4
+          ],
+          "sha256": "0646c5022f238c47caaef3e0638dd54b9746422b3d34ff2a4c3ebae73c711ff9"
+        }
+      },
+      "omitted": {
+        "mix_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "c8d78f03c6d2a15f90f0c799ca19eeafd08c6e323519a2992472c09402289d3f"
+        },
+        "mix_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "mix_dE": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "a80cc81d66cf8e9e6303253b30653d44ccba164f791187ab6b344e7e799c69da"
+        },
+        "mix_dJ": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "4354329faa04457e7b17b8e88a9703d5926db8f43094cb6ae24e74f270dce37d"
+        },
+        "mix_error": {
+          "shape": [
+            320
+          ],
+          "sha256": "4e7a103b20e0018963aeda1027be86884bfde5520f80f5757a99a10d949499a1"
+        },
+        "mix_product": {
+          "shape": [
+            320
+          ],
+          "sha256": "39c3461737104785acee3cc60a7bdd2d2920343adf2be965c33f2e2eb6b68616"
+        },
+        "fall_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "40d162c6e9ddd51b066a4020d78357319b4c724b13feaaf3436171cb6fcdb0b0"
+        },
+        "fall_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "28db52055d9c9f2ad5819e868c647aafdfa8cc96866a517a357ab9fd946ac265"
+        },
+        "fall_dE": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "8433417910240590f3f6a606cef606950fa831231cdc9e90aa50026321de0cae"
+        },
+        "fall_dJ": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "a6eed79d01f1885e5937c2d632efb12a1912127b0db18ec53c41517d49afbb84"
+        },
+        "fall_error": {
+          "shape": [
+            320
+          ],
+          "sha256": "97a65760a8219337d3c3e106a9ff87d349328b9d1993d8bc8c87e83eb208b32f"
+        },
+        "fall_product": {
+          "shape": [
+            320
+          ],
+          "sha256": "76c541171233ec5a065fb33fd86ab57a8a2c44d5393b3fc3a1ef63a86e26737f"
+        },
+        "rad_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "5e19419acdfc903f5ebaea3403c9a17b6f7ef038fd19bd25f0de04c172e32a7e"
+        },
+        "rad_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "rad_dE": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "904c6c067d9cb2d40dcb6671e1b9fc5c604395bb182bbe1783ecdcd4f4f1c36c"
+        },
+        "rad_dJ": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d"
+        },
+        "rad_error": {
+          "shape": [
+            320
+          ],
+          "sha256": "4a57d647860f83ddf5cfa0421267ca0eaf9f7f119c3492efff05d9f8b36d8445"
+        },
+        "rad_product": {
+          "shape": [
+            320
+          ],
+          "sha256": "7a7327b4ff4f2a4ba68bd5f5de96d0251a203531482df2aa1525edfa3b54ea0f"
+        },
+        "ground_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "5ea914c75004c4eac91f0ef3a79f629f782b5a8615aab77279930f2ee71e3ae8"
+        },
+        "ground_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "ground_dE": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "7a9e78fb4326f1dd8f5ec5175ebdeff417591e201f429d90a0357c77d810a0fc"
+        },
+        "ground_dJ": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "1d99fc76049bedb5d2817a56e4f66d23bad3d193d2c6f60aacdd0c920a8f6ca7"
+        },
+        "ground_error": {
+          "shape": [
+            320
+          ],
+          "sha256": "6848a4245d0c1190efd03f561795163a6adac8c226a41d955661265ba5dd827e"
+        },
+        "ground_product": {
+          "shape": [
+            320
+          ],
+          "sha256": "4a8ecc5c6f0d5248c5dd4d196a309a34be9c7e51aed366cae6d980f56012dad0"
+        },
+        "phase_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "c1be698c19b2790012da03ab5d8ebe9967acf1dcc0c9dc90d07467284b16d3f1"
+        },
+        "phase_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "phase_dE": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "94f86c0d8bbff763d669bcd28f8ff47f04ccb1317a927a6c302cce5566ac650e"
+        },
+        "phase_dq": {
+          "shape": [
+            320,
+            2,
+            8
+          ],
+          "sha256": "58c8f138b1ecc81d2a544e7c047d87d9d9092638dfc9ff8da6b49aa464f70ecc"
+        },
+        "phase_dJ": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d"
+        },
+        "phase_error": {
+          "shape": [
+            320
+          ],
+          "sha256": "b4b5a36a2511c601d31e9b16243ada83bce9b73e831631e27e9fc1a398b01177"
+        },
+        "phase_product": {
+          "shape": [
+            320
+          ],
+          "sha256": "5d9ee0e8abf5cc1147e1cedc878d552cecf98249cf360bfcf15615fa27ed87fa"
+        },
+        "layerHeat": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "fba9654d93ee62f6bfda471dea8b6856023cd7452d731b58d4243c9d4d0077c6"
+        },
+        "surfaceHeat": {
+          "shape": [
+            320
+          ],
+          "sha256": "77ed00de030dd42ca748f50acb249e2a37784ec01e23eb6bd8345c883cfcffdc"
+        },
+        "deepHeat": {
+          "shape": [
+            320
+          ],
+          "sha256": "4308994a1a6945a760331d06ace3f3cffcafb5b4c57d7d2c892c2e254406c3b5"
+        },
+        "ASR": {
+          "shape": [
+            320
+          ],
+          "sha256": "fae5dd4ce27d0e5f0d02df24db86097c033a98483f7c4df903484027a1a2838a"
+        },
+        "OLR": {
+          "shape": [
+            320
+          ],
+          "sha256": "62c6ac481d2fdd99c81bf9261a3fd61f54bff611f627ed9af90f443bc7c7977b"
+        },
+        "incident": {
+          "shape": [
+            320
+          ],
+          "sha256": "4834b716213c425f9cbd72114adf9fafd54df231e9e0508f7c887cce993b9b95"
+        },
+        "sensible": {
+          "shape": [
+            320
+          ],
+          "sha256": "0ec053647176eabfec575e938b7117b61b4ce33f96e794ebeb94a7f142524a1f"
+        },
+        "conductive": {
+          "shape": [
+            320
+          ],
+          "sha256": "4308994a1a6945a760331d06ace3f3cffcafb5b4c57d7d2c892c2e254406c3b5"
+        },
+        "spectralPressure": {
+          "shape": [
+            320,
+            2
+          ],
+          "sha256": "1f552d78072e9d4e97dcda1d83ab3835e0fae60a31b0a07de57c6662d593c883"
+        },
+        "ice_settled": {
+          "shape": [
+            320
+          ],
+          "sha256": "c60eb6f61022da6b8b30fe65e451e3aa45868e0fd31e65a9974106518fc628df"
+        },
+        "liquid_settled": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "deposited": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "evaporated": {
+          "shape": [
+            320
+          ],
+          "sha256": "fe533db9c17ae09ff6a1f7c224368cfa86dd7c2a95839f43e8cddd35bf448cf7"
+        },
+        "condensate_energy": {
+          "shape": [
+            320
+          ],
+          "sha256": "80b687d476c61cea89156f058892a0082fd296f2368500af036e37b898febc75"
+        },
+        "vapour_energy": {
+          "shape": [
+            320
+          ],
+          "sha256": "35b62f773f7c4c9cb0d6165ccf2de9596f8afc05476fe36ff580e7665c442caa"
+        },
+        "grant": {
+          "shape": [
+            320
+          ],
+          "sha256": "9a50ac78859841c9bc68a871aabb6008e048ca64b1c14c1c5a2cbb8ce347c185"
+        },
+        "groundAngular": {
+          "shape": [
+            320
+          ],
+          "sha256": "36634cd250f87659616541e50340c32e015a7126c0f2dcf3cdc4c3682ce89985"
+        },
+        "groundMomentum": {
+          "shape": [
+            320,
+            3
+          ],
+          "sha256": "57c5098d1f1290ba972419b7a941d5bb2a28f1614b715960611d429ff646a407"
+        },
+        "settleRate": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "settleV": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "settleKn": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "settleRe": {
+          "shape": [
+            320
+          ],
+          "sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15"
+        },
+        "groundActive": {
+          "shape": [
+            320
+          ],
+          "sha256": "7034db27f7d021f15ff3cb97f9f1929fa842d6ca2b2e11f5ec0b06f374eb9848"
+        },
+        "mixMass": {
+          "shape": [
+            320
+          ],
+          "sha256": "578fc4005d39f91f6b05669a3c81f81c230dd92a64fb7bf306ed135f3ab8fa1d"
+        },
+        "mixPacket": {
+          "shape": [
+            320,
+            8
+          ],
+          "sha256": "eeff4301dc9e3a47159436454cab865d0651c1e5822b9f2bce0c95cbb1c16902"
+        },
+        "mixConductance": {
+          "shape": [
+            320
+          ],
+          "sha256": "a094128e957e055efce42af4385c1f4d96469dd84a83213958f154f3e2f52642"
+        },
+        "mixRelax": {
+          "shape": [
+            320
+          ],
+          "sha256": "0e8e7914489717348ba7bd2915b20c05d12088ce1bb6751b0c4b35032f6731d1"
+        },
+        "mixGeometry": {
+          "shape": [
+            320
+          ],
+          "sha256": "42e7d3bc45da6d91a88923116665cbf0577f0d9b4a17039fffac5ea9b8cb6c4f"
+        },
+        "h_FE": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "25af2beeeb9c862832e87b912af44420b44623358e088ad9ce6125f4cdff0916"
+        },
+        "h_Fspecies": {
+          "shape": [
+            480,
+            2,
+            4
+          ],
+          "sha256": "a833906bcb902c05f1f7469fab2dc4b7ab61074f4b8102f03b962c7378bdaa14"
+        },
+        "h_FJP": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "4ed190e64d8e663964863b11ad85c86781f76e3717e4c5127ae210a1de9aaa95"
+        },
+        "h_FJA": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "6c6988f0a3b8bb727175c562e11149115a10d597a2bf63573185e89d316e0613"
+        },
+        "h_St": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "37afc77c5620615db8f274818f2f14a7f7e9646fca3a70b20c8120869e925469"
+        },
+        "h_Si": {
+          "shape": [
+            480,
+            2
+          ],
+          "sha256": "b6be3543678cd1ca6ed4dd3dcfcb92dff257af61a7fd717ce4e733e41c1fd791"
+        },
+        "h_work": {
+          "shape": [
+            320
+          ],
+          "sha256": "59ccaf04ccabb8c5efc860f2e6ad6c4bb442220c9629425e413ded22c08bd06a"
+        },
+        "h_phi": {
+          "shape": [
+            320
+          ],
+          "sha256": "2f664fc3a33ec572d6a7d182a0faaedba8c69862b9f209a89bac7a8c4e151d10"
+        },
+        "mixCohortI": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "c16b9669407139b864d275d06a8e07bf08727e8fd65038105496dc779116c765"
+        },
+        "mixCohortN": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "cb0c427d20b9e82db4d98090cbf50c97e7bc5fca4fd3c7b16ba9bbdeb35b7f96"
+        },
+        "mixFree": {
+          "shape": [
+            320,
+            2,
+            2
+          ],
+          "sha256": "54cb9c095eabe18fd224706e441f80cc654d9cd37d44a3e7245593fdc6b1b316"
+        },
+        "fallCohortI": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "9f9764c76830e278563309038c8a70ec1331b4d5c85d3d87d4bf4d54345efca5"
+        },
+        "fallCohortN": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "aa0ce0d1d486042a7a14960556c5f7eceff5a393c447299e9538a66cbee93573"
+        },
+        "fallR": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "f6107e75b1e0603e9749c3ad22baa7407fb7106d587a9568c3caa19adf397ee3"
+        },
+        "fallRe": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "b32dfc5892d113bf4e2fa6a0464b80b6bce5ba427aaf172f87bcb65fef0c4d66"
+        },
+        "fallPacket": {
+          "shape": [
+            320,
+            8
+          ],
+          "sha256": "c3215865fb20aad102e5fc17186f1f442caf54fe1855fde9bb59a5507f81f7e4"
+        },
+        "groundCohortI": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "fc642b2911d24e89c9c75ca6eaff540cf62ede8529b60b5dc1390f45a255a2de"
+        },
+        "groundCohortN": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "a690d12e4c3fad0e93fd792b9d69b7685047efd9dbed26a6cb48de18583255e1"
+        },
+        "groundR": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "399203eecdc6b2908551af152c70bda18d2d534cccb9664b166694ab629bec63"
+        },
+        "groundRe": {
+          "shape": [
+            320,
+            6
+          ],
+          "sha256": "cf104b0216a1c1fdf786c2ebd0bd34cc33650dad116231c267ee65fb39fa4c01"
+        },
+        "groundPacket": {
+          "shape": [
+            320,
+            8
+          ],
+          "sha256": "be6c1542e0a567368ed94a1eddd6d3573db8dda577caceb4dab85b2161338321"
+        },
+        "faceI": {
+          "shape": [
+            480,
+            2,
+            6
+          ],
+          "sha256": "4a8faf43c580a6f98f02fb4af23c3d2118eaa5b24a4a219b03f98f58f9ca079b"
+        },
+        "faceN": {
+          "shape": [
+            480,
+            2,
+            6
+          ],
+          "sha256": "0eb7948e1a5d3e6fa059fa7c558b9a9fdd7558ff6b029749613521ba8f523eb1"
+        },
+        "faceU": {
+          "shape": [
+            480,
+            2,
+            2,
+            2
+          ],
+          "sha256": "3910f42e7ac2ed7ef361f85afcf52696f5a387fc9701854a5ada7076b2a94ada"
+        },
+        "localI": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "6d691218e0593040dbd1619f09b2eabaa71afe110a45d8cd178344457406229e"
+        },
+        "localN": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "29c1ccb4eb6eace2ead2c879bd9ba9a685e2d985dd6b120335ea906033d4803e"
+        },
+        "localU": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "3a14f6410122391d019a968e6ad78ba51dd7c901446884d75455ae6b4be9748b"
+        },
+        "preMicroI": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "7f6723ad31b73abbdb3b72003266bf10f441a0d241f04f8851e2ed6e8eb1798f"
+        },
+        "preMicroN": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "7971eb8604dbf8a749cbdf4de549f03cff808e2467518156a02100045d113ae0"
+        },
+        "preMicroU": {
+          "shape": [
+            320,
+            2,
+            2,
+            2
+          ],
+          "sha256": "96718920247227155419bf33769dd1bfece5d7c2c0aa0134589127108b102bb4"
+        },
+        "phaseChange": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "fd8d694a367b66c5b025fe041fdf69339e4ec33563fdc993b67f0709790a4a3d"
+        },
+        "phaseRelease": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "b112f8a3c41507623e802514bcc26e78b7d8481fbbd63a11c9b2aec6141af7c1"
+        },
+        "phaseBorn": {
+          "shape": [
+            320,
+            2,
+            6
+          ],
+          "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+        }
+      },
+      "originalFullArchiveSHA": null
+    }
+  ],
+  "totalN": 2.6176555351709007e+24,
+  "toa": -2.854564517869268e+16,
+  "terrain": 1.1165108337999118e+21,
+  "final": [
+    21800.0,
+    7.7989117152769,
+    222305052754.2921,
+    431006391.2792273,
+    1.1554719014922827e+20,
+    0.00010088818377288455,
+    8.557609373086892e-07,
+    17877621271355.668,
+    8.136198457754831e-19,
+    3.893375703098247e-17,
+    1.903644259864226e-17,
+    8.223814571280643e-19,
+    0.0,
+    1592832.6741789395,
+    2254997127.974418,
+    3.0235362292798595e+19,
+    301655387478417.4,
+    0.0,
+    4919786700.896787,
+    330276647.22417235,
+    0.0,
+    0.0,
+    3.459086305440197,
+    0.002415780979412245,
+    0.43057301936523396,
+    3.469446951953614e-18,
+    1223.0,
+    3.252173181505717e-09,
+    6.742569060553344e-05
+  ],
+  "cols": [
+    "time",
+    "peakS",
+    "lowerIce",
+    "upperIce",
+    "activeCount",
+    "maxR",
+    "minR",
+    "groundW",
+    "dryRes",
+    "waterRes",
+    "energyRes",
+    "axialRes",
+    "numberRes",
+    "fallKg",
+    "settleKg",
+    "addedGroundN",
+    "releasedCount",
+    "activatedCount",
+    "growthKg",
+    "sublimKg",
+    "cloudCells",
+    "maxTau",
+    "maxRe",
+    "maxMach",
+    "maxKnD",
+    "q8RepresentationError",
+    "traceCohortsBelowOneCount",
+    "traceIceKg",
+    "traceMaxR"
+  ],
+  "digests": [
+    "c972de211fe8b32bc4becb014ddc3c83dd95ec551656d2881c76181614ade283"
+  ]
+}
