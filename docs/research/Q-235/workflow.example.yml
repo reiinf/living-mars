@@ -1,0 +1,141 @@
+# RESEARCH ONLY. Replacement of current checkpoint-pages.yml, not parallel activation.
+name: Living Mars durable combined precomputed preview
+'on':
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Verify (default); advance; exact previous rollback; confirmed repair; reconcile observed deployment
+        options: [verify, advance, rollback, repair, reconcile]
+        default: verify
+        required: true
+      bootstrap:
+        type: boolean
+        default: false
+        description: Explicitly bootstrap empty preview and ledger only
+permissions: {}
+concurrency:
+  group: living-mars-checkpoint-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && (github.event_name != 'schedule' || vars.MARS_LM09_PREVIEW == 'enabled') && inputs.operation != 'reconcile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      control_sha: ${{ steps.build.outputs.control_sha }}
+      state_sha: ${{ steps.build.outputs.state_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Locked runtime
+        run: |
+          bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
+          echo "NODE_PATH=$RUNNER_TEMP/mars-tools/node_modules" >> "$GITHUB_ENV"
+          echo "MARS_CHECKPOINT_CHROMIUM=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          echo "BROWSER_EXECUTABLE=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          echo "PYTHONDONTWRITEBYTECODE=1" >> "$GITHUB_ENV"
+      - name: Exact source and archive build/restore, with cold/expired browser verification
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ github.event_name == 'schedule' && 'advance' || inputs.operation }}
+          BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.bootstrap }}
+        run: bash docs/research/Q-235/prepare.sh
+      - name: Upload single validated Pages artifact
+        if: github.event_name == 'schedule' || inputs.operation != 'verify'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/lm09/site
+          name: github-pages
+          retention-days: 1
+          include-hidden-files: true
+      - name: Upload detached recovery control for same run only
+        if: github.event_name == 'schedule' || inputs.operation != 'verify'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          path: ${{ runner.temp }}/lm09/control/
+          name: lm09-control
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && vars.MARS_LM09_PREVIEW == 'enabled' && (github.event_name == 'schedule' || inputs.operation != 'verify')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: lm09-control
+          path: ${{ runner.temp }}/lm09-control
+      - name: Verify control, durable release asset readback, and final lease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ github.event_name == 'schedule' && 'advance' || inputs.operation }}
+          CONTROL_SHA: ${{ needs.build.outputs.control_sha }}
+          STATE_SHA: ${{ needs.build.outputs.state_sha }}
+        run: |
+          set -euo pipefail
+          q=docs/research/Q-229; w="$RUNNER_TEMP/lm09-control"
+          test "$(sha256sum "$w/marker.json" | cut -d' ' -f1)" = "$CONTROL_SHA"
+          test "$(sha256sum "$w/state.json" | cut -d' ' -f1)" = "$STATE_SHA"
+          python -B "$q/remote.py" guard "$w/state.json" "$w/marker.json" "$OPERATION" "$GITHUB_SHA"
+          python -B "$q/remote.py" upload "$w/marker.json" "$w/lm09-archive.zip"
+          python -B "$q/remote.py" guard "$w/state.json" "$w/marker.json" "$OPERATION" "$GITHUB_SHA"
+      - name: Deploy exact tested artifact of this run
+        id: release
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Confirm observed publication only, no deletion of previous archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ github.event_name == 'schedule' && 'advance' || inputs.operation }}
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/lm09-control"
+          python -B docs/research/Q-229/remote.py confirm "$w/state.json" "$w/marker.json" "$OPERATION" "$GITHUB_SHA"
+
+  reconcile:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'reconcile' && github.run_attempt == '1' && vars.MARS_LM09_PREVIEW == 'enabled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recover confirmation of already deployed exact remote archive; never deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          q=docs/research/Q-229
+          python -B "$q/remote.py" state "$RUNNER_TEMP/state.json"
+          python -B "$q/remote.py" live "$RUNNER_TEMP/marker.json"
+          python -B "$q/remote.py" confirm "$RUNNER_TEMP/state.json" "$RUNNER_TEMP/marker.json" reconcile "$GITHUB_SHA"
