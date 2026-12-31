@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "checks": 1245322,
+  "maxErrors": {
+    "rankingAmbiguous": 0.0,
+    "rankingN": 0.0,
+    "actualRawSourceOpening": 1.6001922883577513e-13,
+    "sourceOpeningTagI": 2.2055658533664644e-16,
+    "sourceOpeningTagN": 2.2186401538081204e-16,
+    "sourceReleaseL1": 0.0,
+    "mantleL1": 0.0,
+    "maxIndividual": 0.0,
+    "rootError": 0.0,
+    "commonSpecificMantle": 4.342588131451823e-16
+  },
+  "banks": 13,
+  "rawPaths": 27466,
+  "sourceHistogramRows": 1523,
+  "sourceHistogramFiles": [
+    {
+      "file": "source-histogram-00.npz",
+      "sha": "0ae54a03742165657c5b3b03015ece55e5ad1a35fd252c69ff470643ba603562",
+      "rows": 1523
+    }
+  ],
+  "histogramColumns": [
+    "initialI",
+    "initialN",
+    "rawFinalI",
+    "rawFinalN",
+    "rawReleased",
+    "Q232FinalI",
+    "Q232FinalN",
+    "Q232Released",
+    "005FinalI",
+    "005FinalN",
+    "005Released",
+    "01FinalI",
+    "01FinalN",
+    "01Released"
+  ],
+  "strictIndependentReruns": [
+    {
+      "c": 8,
+      "l": 0,
+      "budget": 0.005,
+      "method": "streaming LSODA",
+      "exact": true,
+      "nfev": 1919,
+      "wall": 0.2554768590000549
+    },
+    {
+      "c": 8,
+      "l": 0,
+      "budget": 0.01,
+      "method": "streaming LSODA",
+      "exact": true,
+      "nfev": 1919,
+      "wall": 0.37338067500002126
+    },
+    {
+      "c": 8,
+      "l": 0,
+      "method": "original dense DOP853",
+      "exact": true,
+      "nfev": 7283,
+      "wall": 1.3601517269999022
+    },
+    {
+      "c": 284,
+      "l": 0,
+      "budget": 0.005,
+      "method": "streaming LSODA",
+      "exact": true,
+      "nfev": 225,
+      "wall": 0.24534693300006438
+    },
+    {
+      "c": 284,
+      "l": 0,
+      "budget": 0.01,
+      "method": "streaming LSODA",
+      "exact": true,
+      "nfev": 225,
+      "wall": 0.2881855440000436
+    }
+  ],
+  "capAndCorruptionRejected": 2,
+  "positive": [
+    26343,
+    26343
+  ],
+  "subOne": [
+    19337,
+    19337
+  ],
+  "oraclePositive": 26343,
+  "oracleSubOne": 19337,
+  "wall": 12.02857257100004,
+  "RSSKiB": 418660
+}
