@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "bootstrap current legacy day verified",
+      "result": "PASS"
+    },
+    {
+      "check": "bootstrap cannot erase newer public Q21 tip",
+      "result": "REJECTED",
+      "reason": "bootstrap legacy checkpoint regression"
+    },
+    {
+      "check": "actual reconcile CLI after forward deploy crash",
+      "result": "PASS"
+    },
+    {
+      "check": "actual reconcile CLI after rollback deploy crash",
+      "result": "PASS"
+    },
+    {
+      "check": "actual repair confirmation no ledger change",
+      "result": "PASS"
+    },
+    {
+      "check": "reconcile unexpected predecessor",
+      "result": "REJECTED",
+      "reason": "confirmation predecessor"
+    },
+    {
+      "check": "repair confirmation requires actual repaired public bytes",
+      "result": "REJECTED",
+      "reason": "public digest data/checkpoints/index.json"
+    },
+    {
+      "check": "stale ledger cannot repair a different observed marker",
+      "result": "REJECTED",
+      "reason": "repair would replace changed public marker"
+    }
+  ],
+  "requests": 91
+}
