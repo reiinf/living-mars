@@ -1,0 +1,904 @@
+{
+  "cases": 4,
+  "archiveArrays": 2554,
+  "independentQ114Q125ScalarAssertions": 869407,
+  "sampledLocalColumnChecks": 289,
+  "independentSaturationSeriesChecks": 8292,
+  "independentExtrema": {
+    "caloric": 6.556510925292969e-06,
+    "supersaturation": 2.220446049250313e-16,
+    "endpoint_E": 6.556510925292969e-06,
+    "endpoint_J": 0.0009765625,
+    "endpoint_h": 3.637978807091713e-12,
+    "endpoint_Pi": 0.0,
+    "endpoint_groundJ": 0.0,
+    "endpoint_book": 0.00146484375,
+    "cumulative_DVIL": 8.604228440844963e-12,
+    "cumulative_mass": 8.393508110771108e-12,
+    "cumulative_layerE": 0.00011242192704230547,
+    "cumulative_layerJ": 4.223508230122919e-15,
+    "pressure_product_total": 5.308538675308228e-07,
+    "surface_mass": 8.076872504148014e-15,
+    "surface_energy": 3.91155481338501e-08,
+    "deep_energy": 1.5558907762169838e-07,
+    "surface_relJ": 0.0,
+    "surface_momentum_torque": 0.00012613921171578113,
+    "internal_vertical_mom": 6.849631972727366e-11,
+    "ground_momentum": 0.0,
+    "initial_finite_bank": 0.0,
+    "global_independent": 1.672237372070504e-14,
+    "mix_q8_packet": 5.9517333284020424e-08,
+    "fall_q8_packet": 5.3011550460967116e-08,
+    "rad_q8_nomass_mom": 0.0,
+    "rad_heat": 5.957554094493389e-08,
+    "rad_TOA": 5.820766091346741e-11,
+    "handoff_q": 0.0,
+    "stage_surface": 1.862645149230957e-09,
+    "Q107_mix_factor": 2.541098841762901e-21,
+    "Q107_mix_mass": 6.661338147750939e-16,
+    "mix_momentum_energy": 2.9103830456733704e-11,
+    "Q107_fall_mass": 0.0,
+    "Q107_fall_rate": 0.0,
+    "fall_packet_momentum": 0.0,
+    "Q101_heat_layers": 9.458744898438454e-11,
+    "Q101_heat_ground": 5.3660187404602766e-11,
+    "Q101_optical_midpoint": 0.0,
+    "Q107_settle_rate": 1.852884572118782e-22,
+    "actual_Q45_move_q": 1.5959455978986625e-15,
+    "actual_Q45_move_s": 1.862645149230957e-09,
+    "actual_Q45_ice_settled": 2.149346103657787e-20,
+    "actual_Q45_deposited": 0.0,
+    "actual_Q45_evaporated": 4.327808964877441e-21,
+    "actual_Q45_grant": 4.327808964877441e-21,
+    "actual_Q45_condensate_energy": 6.855627177060342e-15,
+    "actual_Q45_vapour_energy": 1.3697376566312869e-14,
+    "actual_Q108_handoff_state": 0.0,
+    "actual_Q108_F": 0.0,
+    "actual_Q108_FE": 0.0,
+    "actual_Q108_Fspecies": 0.0,
+    "actual_Q108_FJP": 0.0,
+    "actual_Q108_FJA": 0.0,
+    "actual_Q108_St": 0.0,
+    "actual_Q108_Si": 0.0,
+    "actual_Q108_work": 0.0,
+    "actual_Q108_phi": 0.0,
+    "actual_Q108_phase_delta": 0.0,
+    "cloud_eq": 4.440892098500626e-16,
+    "Q125_heat_layers": 1.4551915228366852e-11,
+    "Q125_heat_ground": 0.0,
+    "Q125_optical_midpoint": 0.0,
+    "Q125_cloudTau": 0.0,
+    "Q125_cloudSW": 0.0,
+    "Q125_cloudLWDelta": 4.3655745685100555e-11,
+    "Q125_cloudSWDelta": 1.4551915228366852e-11,
+    "Q125_cloudReflection": 0.0,
+    "Q107_fall_speed": 0.0,
+    "fall_packet_HKE": 0.0
+  },
+  "globalResidualMax": {
+    "dryResidual": 1.120761337555728e-16,
+    "waterResidual": 6.702242731794596e-16,
+    "rotatingEnergyResidual": 1.6665590876532702e-14,
+    "axialResidual": 7.408055720669402e-17,
+    "inertialResidual": 1.3450548959274689e-14
+  },
+  "cumulativeTorqueDurationBounds": {
+    "peri": {
+      "error": 0.0,
+      "shortRunThreshold": 3e-05,
+      "additiveBound": 0.0015,
+      "exceedsShortRunThreshold": false
+    },
+    "aphe": {
+      "error": 4.632034688256681e-06,
+      "shortRunThreshold": 3e-05,
+      "additiveBound": 0.01332,
+      "exceedsShortRunThreshold": false
+    },
+    "held": {
+      "error": 0.00012613921171578113,
+      "shortRunThreshold": 3e-05,
+      "additiveBound": 0.01332,
+      "exceedsShortRunThreshold": true
+    },
+    "pericold": {
+      "error": 0.00010059155647468287,
+      "shortRunThreshold": 3e-05,
+      "additiveBound": 0.01332,
+      "exceedsShortRunThreshold": true
+    }
+  },
+  "firstBirthCausalReplay": [
+    {
+      "case": "held",
+      "time": 8000.0,
+      "cell": 242,
+      "layer": 0,
+      "continuationExistingIce": false,
+      "stages": [
+        {
+          "operator": "before",
+          "T": 205.345242470427,
+          "W": 0.029726984912459113,
+          "V": 0.029726984912459113,
+          "I": 0.0,
+          "pV": 0.3480661057125795,
+          "psat": 0.3617468929572457,
+          "RH": 0.962181327577337
+        },
+        {
+          "operator": "mix",
+          "T": 205.34207013083895,
+          "W": 0.029717270042981418,
+          "V": 0.029717270042981418,
+          "I": 0.0,
+          "pV": 0.3479523584443912,
+          "psat": 0.36157979469744095,
+          "RH": 0.9623113999927657,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "fall",
+          "T": 205.34207013083895,
+          "W": 0.029717270042981418,
+          "V": 0.029717270042981418,
+          "I": 0.0,
+          "pV": 0.3479523584443912,
+          "psat": 0.36157979469744095,
+          "RH": 0.9623113999927657,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "rad",
+          "T": 205.34742613855525,
+          "W": 0.029717270042981418,
+          "V": 0.029717270042981418,
+          "I": 0.0,
+          "pV": 0.3479523584443912,
+          "psat": 0.3618619563168969,
+          "RH": 0.9615610383194731,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "ground",
+          "T": 205.34971101677263,
+          "W": 0.032359683505481185,
+          "V": 0.030915531219981005,
+          "I": 0.0014441522855001797,
+          "pV": 0.3619823892943764,
+          "psat": 0.3619823892943763,
+          "RH": 1.0000000000000002,
+          "globalIceKg": [
+            617922709.0443993,
+            0.0
+          ]
+        },
+        {
+          "operator": "horizontal",
+          "T": 205.37149918302126,
+          "W": 0.032250020228005494,
+          "V": 0.031011929737231964,
+          "I": 0.0012380904907735302,
+          "pV": 0.3631326968972992,
+          "psat": 0.36313269689729916,
+          "RH": 1.0000000000000002,
+          "globalIceKg": [
+            529753155.38549167,
+            0.0
+          ],
+          "phaseIceKg": [
+            -88169553.65890685,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "pericold",
+      "time": 7400.0,
+      "cell": 242,
+      "layer": 0,
+      "continuationExistingIce": false,
+      "stages": [
+        {
+          "operator": "before",
+          "T": 205.29421197639965,
+          "W": 0.02988741388189744,
+          "V": 0.02988741388189744,
+          "I": 0.0,
+          "pV": 0.34988678293490016,
+          "psat": 0.3590676665486088,
+          "RH": 0.9744313273819497
+        },
+        {
+          "operator": "mix",
+          "T": 205.29102989253937,
+          "W": 0.029877640269892664,
+          "V": 0.029877640269892664,
+          "I": 0.0,
+          "pV": 0.3497723667702201,
+          "psat": 0.35890121456949675,
+          "RH": 0.9745644555418217,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "fall",
+          "T": 205.29102989253937,
+          "W": 0.029877640269892664,
+          "V": 0.029877640269892664,
+          "I": 0.0,
+          "pV": 0.3497723667702201,
+          "psat": 0.35890121456949675,
+          "RH": 0.9745644555418217,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "rad",
+          "T": 205.2967386112189,
+          "W": 0.029877640269892664,
+          "V": 0.029877640269892664,
+          "I": 0.0,
+          "pV": 0.3497723667702201,
+          "psat": 0.3591998839082165,
+          "RH": 0.9737541197524292,
+          "globalIceKg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "ground",
+          "T": 205.30012409217085,
+          "W": 0.0328582720562121,
+          "V": 0.030698076706151503,
+          "I": 0.0021601953500605953,
+          "pV": 0.35937711546223905,
+          "psat": 0.35937711546223905,
+          "RH": 1.0,
+          "globalIceKg": [
+            924302634.9622402,
+            0.0
+          ]
+        },
+        {
+          "operator": "horizontal",
+          "T": 205.31809151789798,
+          "W": 0.032755900120756715,
+          "V": 0.030776900354599703,
+          "I": 0.0019789997661570115,
+          "pV": 0.3603190862350396,
+          "psat": 0.3603190862350395,
+          "RH": 1.0000000000000002,
+          "globalIceKg": [
+            846772815.4295269,
+            0.0
+          ],
+          "phaseIceKg": [
+            -77529819.53271239,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "rejectedReplays": [
+    {
+      "case": "peri",
+      "message": "surface temperature too warm",
+      "sameInput": true
+    }
+  ],
+  "groundPhaseFootprints": {
+    "peri": {
+      "groundIceKg": 15983921849607.273,
+      "groundLiquidKg": 0.0,
+      "outsideGroundKg": 0.0,
+      "outsideGroundLiquidKg": 0.0,
+      "newGroundCells": []
+    },
+    "aphe": {
+      "groundIceKg": 10069458460810.148,
+      "groundLiquidKg": 0.0,
+      "outsideGroundKg": 3094195375.0589514,
+      "outsideGroundLiquidKg": 0.0,
+      "newGroundCells": [
+        {
+          "id": 5,
+          "temperatureK": 207.60627338880298,
+          "waterKgM2": 0.007287831259070127,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 74,
+          "temperatureK": 213.23931135551337,
+          "waterKgM2": 2.6418264612572133e-05,
+          "liquidKgM2": 0.0
+        }
+      ]
+    },
+    "held": {
+      "groundIceKg": 17532938242741.445,
+      "groundLiquidKg": 0.0,
+      "outsideGroundKg": 4929790096.015117,
+      "outsideGroundLiquidKg": 0.0,
+      "newGroundCells": [
+        {
+          "id": 0,
+          "temperatureK": 176.6911878250147,
+          "waterKgM2": 5.460544015353453e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 4,
+          "temperatureK": 180.72531872446115,
+          "waterKgM2": 3.886130459037791e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 6,
+          "temperatureK": 184.72476178597182,
+          "waterKgM2": 0.00013989739683436189,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 7,
+          "temperatureK": 194.00039204426236,
+          "waterKgM2": 8.700550226635685e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 13,
+          "temperatureK": 184.33932901835956,
+          "waterKgM2": 7.115596896676547e-08,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 37,
+          "temperatureK": 177.65687845317254,
+          "waterKgM2": 0.00013964715292596018,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 53,
+          "temperatureK": 176.05315413127295,
+          "waterKgM2": 2.3636866796644427e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 69,
+          "temperatureK": 176.16161014963944,
+          "waterKgM2": 9.081874073516954e-07,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 74,
+          "temperatureK": 178.93615157459112,
+          "waterKgM2": 0.0004289625793246696,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 75,
+          "temperatureK": 175.33883690504643,
+          "waterKgM2": 1.7577012622248385e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 84,
+          "temperatureK": 184.7797820953162,
+          "waterKgM2": 6.348454940345512e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 87,
+          "temperatureK": 185.71058391492545,
+          "waterKgM2": 0.00041932397347098615,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 100,
+          "temperatureK": 176.69242489010605,
+          "waterKgM2": 1.5159223812158075e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 101,
+          "temperatureK": 177.39080292333338,
+          "waterKgM2": 0.0011867784433057117,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 102,
+          "temperatureK": 176.27274499069287,
+          "waterKgM2": 1.5386699995827908e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 103,
+          "temperatureK": 175.42262718265528,
+          "waterKgM2": 0.00019346666439203078,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 107,
+          "temperatureK": 177.5251835272795,
+          "waterKgM2": 8.229141919573341e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 123,
+          "temperatureK": 194.9219201320688,
+          "waterKgM2": 0.00014519585349781155,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 126,
+          "temperatureK": 195.9448117354774,
+          "waterKgM2": 1.6297143666820977e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 130,
+          "temperatureK": 191.76070697636513,
+          "waterKgM2": 0.0006297394159172929,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 131,
+          "temperatureK": 190.26311131950186,
+          "waterKgM2": 1.9565528350209297e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 133,
+          "temperatureK": 183.9047103440781,
+          "waterKgM2": 1.548434756108254e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 136,
+          "temperatureK": 191.02851470485712,
+          "waterKgM2": 6.105425835815616e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 145,
+          "temperatureK": 185.71875216783394,
+          "waterKgM2": 3.4192172868258405e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 148,
+          "temperatureK": 181.3237983841726,
+          "waterKgM2": 0.001781161943370009,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 149,
+          "temperatureK": 178.99262509280393,
+          "waterKgM2": 2.665121524419499e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 150,
+          "temperatureK": 171.09837729236176,
+          "waterKgM2": 1.5252054241708538e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 151,
+          "temperatureK": 177.8983492887191,
+          "waterKgM2": 0.0002766266076542097,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 154,
+          "temperatureK": 183.81529954083624,
+          "waterKgM2": 2.9710151020336663e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 155,
+          "temperatureK": 183.0698600562834,
+          "waterKgM2": 2.2277765049355706e-07,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 157,
+          "temperatureK": 179.39861264044364,
+          "waterKgM2": 1.691086218404119e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 159,
+          "temperatureK": 184.0332648390954,
+          "waterKgM2": 7.542797133045389e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 162,
+          "temperatureK": 185.6206436486022,
+          "waterKgM2": 0.0007054081417770541,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 168,
+          "temperatureK": 180.24983644265524,
+          "waterKgM2": 9.524352473977535e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 171,
+          "temperatureK": 178.2123658434665,
+          "waterKgM2": 4.68605746040299e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 174,
+          "temperatureK": 182.5993231857636,
+          "waterKgM2": 2.302115918781335e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 275,
+          "temperatureK": 215.91129843816987,
+          "waterKgM2": 0.004542982575244068,
+          "liquidKgM2": 0.0
+        }
+      ]
+    },
+    "pericold": {
+      "groundIceKg": 17542809036844.496,
+      "groundLiquidKg": 0.0,
+      "outsideGroundKg": 5275062466.974998,
+      "outsideGroundLiquidKg": 0.0,
+      "newGroundCells": [
+        {
+          "id": 0,
+          "temperatureK": 188.66783346860873,
+          "waterKgM2": 6.316925036646228e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 4,
+          "temperatureK": 183.5436167072346,
+          "waterKgM2": 3.0514557832885223e-07,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 6,
+          "temperatureK": 187.25633945848296,
+          "waterKgM2": 8.907523946604822e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 7,
+          "temperatureK": 194.38540158054008,
+          "waterKgM2": 0.00013829329135518195,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 74,
+          "temperatureK": 179.41738855643217,
+          "waterKgM2": 0.0005597449684264168,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 75,
+          "temperatureK": 175.27944635940523,
+          "waterKgM2": 2.9034442154558575e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 100,
+          "temperatureK": 192.1847753269901,
+          "waterKgM2": 6.223277868353914e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 101,
+          "temperatureK": 191.93629675580374,
+          "waterKgM2": 0.001723044042953405,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 102,
+          "temperatureK": 180.82505974725575,
+          "waterKgM2": 3.302684523561399e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 103,
+          "temperatureK": 187.3580265808097,
+          "waterKgM2": 0.0003378766962024941,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 107,
+          "temperatureK": 179.0105090085883,
+          "waterKgM2": 5.904441330878855e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 123,
+          "temperatureK": 199.7961767208867,
+          "waterKgM2": 5.344415765648967e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 126,
+          "temperatureK": 197.31107074482276,
+          "waterKgM2": 4.304512341772372e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 130,
+          "temperatureK": 191.7937230135649,
+          "waterKgM2": 0.0006549608183281641,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 131,
+          "temperatureK": 189.18147724733572,
+          "waterKgM2": 3.2501143307854976e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 133,
+          "temperatureK": 184.70147562536124,
+          "waterKgM2": 2.134530537438573e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 136,
+          "temperatureK": 193.3599671593092,
+          "waterKgM2": 2.870178513572959e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 148,
+          "temperatureK": 176.04324233659605,
+          "waterKgM2": 0.0002698323099779967,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 149,
+          "temperatureK": 174.79107483003688,
+          "waterKgM2": 1.1562772289896403e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 150,
+          "temperatureK": 167.69201619130996,
+          "waterKgM2": 3.309919739518142e-07,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 151,
+          "temperatureK": 173.69003475383693,
+          "waterKgM2": 3.2437992216521694e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 154,
+          "temperatureK": 183.9474042426738,
+          "waterKgM2": 5.7987964695817606e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 155,
+          "temperatureK": 182.45247421525522,
+          "waterKgM2": 5.6973044563001585e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 162,
+          "temperatureK": 178.30211078555178,
+          "waterKgM2": 2.0516369911861516e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 168,
+          "temperatureK": 173.2657837880912,
+          "waterKgM2": 1.3482594170913983e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 268,
+          "temperatureK": 179.33822585914677,
+          "waterKgM2": 2.801580240782727e-06,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 272,
+          "temperatureK": 220.48892109968725,
+          "waterKgM2": 0.0006504061356663581,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 274,
+          "temperatureK": 192.56683886483205,
+          "waterKgM2": 2.103377157610901e-05,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 275,
+          "temperatureK": 201.2990219646656,
+          "waterKgM2": 0.007005013969169583,
+          "liquidKgM2": 0.0
+        },
+        {
+          "id": 287,
+          "temperatureK": 189.1543913826702,
+          "waterKgM2": 0.00010392974834886301,
+          "liquidKgM2": 0.0
+        }
+      ]
+    }
+  },
+  "matchedWarmStartSeasonalPrefix": {
+    "seconds": 10000.0,
+    "matched": true,
+    "peri": {
+      "seconds": 10000.0,
+      "dt": 200.0,
+      "dryResidual": 1.715381841509977e-17,
+      "waterResidual": 1.083464873945303e-16,
+      "rotatingEnergyResidual": 9.104519941310335e-16,
+      "axialResidual": 2.4211308818175672e-17,
+      "inertialResidual": 7.757956217756126e-16,
+      "TMinK": 211.7715035389908,
+      "TMaxK": 265.0993308094789,
+      "TsMinK": 234.71515278103448,
+      "TsMaxK": 309.9220708220648,
+      "windMax": 1.0939798179748141,
+      "minimumSpecies": 0.0,
+      "groundWaterKg": 15983921849607.271,
+      "wetGroundCells": 14.0,
+      "cloudLayerCells": 0.0,
+      "lowerVapourKg": 2272282010722.1064,
+      "lowerIceKg": 0.0,
+      "lowerLiquidKg": 0.0,
+      "upperVapourKg": 16911664404.49851,
+      "upperIceKg": 0.0,
+      "upperLiquidKg": 0.0,
+      "fallKg": 0.0,
+      "settledKg": 0.0,
+      "evaporationKg": 2289193675126.6045,
+      "depositionKg": 0.0,
+      "TOAJ": -1.377417729149416e+20
+    },
+    "aphe": {
+      "seconds": 10000.0,
+      "dt": 200.0,
+      "dryResidual": 9.085421611159562e-18,
+      "waterResidual": 1.855877211825384e-16,
+      "rotatingEnergyResidual": 7.495986574872491e-16,
+      "axialResidual": 1.5564809058750754e-17,
+      "inertialResidual": 6.369658651065086e-16,
+      "TMinK": 211.80356258854076,
+      "TMaxK": 265.1102108541159,
+      "TsMinK": 234.71438044614774,
+      "TsMaxK": 290.48508055809253,
+      "windMax": 1.1813032479557959,
+      "minimumSpecies": 0.0,
+      "groundWaterKg": 16094294082131.988,
+      "wetGroundCells": 14.0,
+      "cloudLayerCells": 0.0,
+      "lowerVapourKg": 2162820288364.6003,
+      "lowerIceKg": 0.0,
+      "lowerLiquidKg": 0.0,
+      "upperVapourKg": 16001154237.285948,
+      "upperIceKg": 0.0,
+      "upperLiquidKg": 0.0,
+      "fallKg": 0.0,
+      "settledKg": 0.0,
+      "evaporationKg": 2178821442601.8862,
+      "depositionKg": 0.0,
+      "TOAJ": -1.8284567262138483e+20
+    }
+  },
+  "matchedColdStartSeasonalPrefix": {
+    "seconds": 88775.0,
+    "matched": true,
+    "pericold": {
+      "seconds": 88775.0,
+      "dt": 175.0,
+      "dryResidual": 2.3866182142747505e-17,
+      "waterResidual": 6.65214030987805e-16,
+      "rotatingEnergyResidual": 1.6665590876532702e-14,
+      "axialResidual": 7.208933345810671e-17,
+      "inertialResidual": 1.3450548959274689e-14,
+      "TMinK": 167.38029962152584,
+      "TMaxK": 215.13722329223123,
+      "TsMinK": 167.69201619130996,
+      "TsMaxK": 294.19678279832095,
+      "windMax": 21.464882912129834,
+      "minimumSpecies": 0.0,
+      "groundWaterKg": 17542809036844.498,
+      "wetGroundCells": 44.0,
+      "cloudLayerCells": 21.0,
+      "lowerVapourKg": 426666963098.6966,
+      "lowerIceKg": 249574395149.70874,
+      "lowerLiquidKg": 0.0,
+      "upperVapourKg": 52494618164.78698,
+      "upperIceKg": 1570511476.1762416,
+      "upperLiquidKg": 0.0,
+      "fallKg": 1878154.1266771604,
+      "settledKg": 1278687434.3828793,
+      "evaporationKg": 742157984394.225,
+      "depositionKg": 10572809070.473553,
+      "TOAJ": 1.655174789762672e+20
+    },
+    "held": {
+      "seconds": 88775.0,
+      "dt": 175.0,
+      "dryResidual": 1.111947122559827e-16,
+      "waterResidual": 9.832600301122113e-17,
+      "rotatingEnergyResidual": 1.5849154997132283e-14,
+      "axialResidual": 9.865684695481733e-18,
+      "inertialResidual": 1.282975622037947e-14,
+      "TMinK": 167.49826838694284,
+      "TMaxK": 214.94056744154716,
+      "TsMinK": 171.09837729236176,
+      "TsMaxK": 274.43030783591945,
+      "windMax": 21.02051935438599,
+      "minimumSpecies": 0.0,
+      "groundWaterKg": 17532938242741.443,
+      "wetGroundCells": 51.0,
+      "cloudLayerCells": 21.0,
+      "lowerVapourKg": 452689317015.34326,
+      "lowerIceKg": 235983955191.6963,
+      "lowerLiquidKg": 0.0,
+      "upperVapourKg": 50469894076.50273,
+      "upperIceKg": 1034115708.8909024,
+      "upperLiquidKg": 0.0,
+      "fallKg": 833309.5422385242,
+      "settledKg": 1258438714.9077113,
+      "evaporationKg": 751915069563.0951,
+      "depositionKg": 10479348855.754173,
+      "TOAJ": 8.389583967590119e+18
+    }
+  },
+  "legacyBatchParity": {
+    "steps": 3,
+    "fullDigestExact": true,
+    "allArraysExact": true
+  },
+  "sourceSHA": {
+    "Q-132/experiment.py": "e172e63fd0102b6d52e22506bfb8860bc186c4db40fdb4acb2ba26dc2aa6c5f3",
+    "Q-132/batch.py": "382ee207e12f9bd28d83e32ae4067bf5e2a9f0a5b68c5cd15157290f24d171e2",
+    "Q-132/verify.py": "bb84ab85132fa58fdb1d7c0c4fa8c6b2113f5648bf6e3a8b86427e6d7329e494",
+    "Q-126/optics.py": "04de8ba88925e46e4bb0b9a2be7e66c664f3fb686401bcb9fb49f9abd7241e18",
+    "Q-126/experiment.py": "8906f4a0499afa66b155401e9cd61a519e6231b44f91b74b27cfcaf713ed892f",
+    "Q-126/verify.py": "2ae2b82d836915c923bb7ea70dde37b15503e4d11e72c5005c9292fd009c991b",
+    "Q-130/model.py": "d97b8184fe5af7d0972d171514336acca7ada04cf41463a3d0fe41514364a741",
+    "Q-125/model.py": "56af8dacf51c4673cee95597e5a6ca3274d28e6f5e597e1aa061810e57ab9b8f",
+    "Q-114/model.py": "172b022cb84cfe18e483901132cea8d962010c85f55e5159af8fa3eb5f3af9e8",
+    "Q-11/energy/thermal.mjs": "e765172ae02f35f82f4b57f9840f8e9aa23561ddbcb8c0939cc9484b1ad613ef",
+    "Q-132/peri.json": "dffcc1b6b94533ac3beff06234aea6fe216926fbc554771ca174fead17b4c516",
+    "Q-132/aphe.json": "0b8a36c3c473de6a45bf289cf01b3e68e4dcffb0d6298c964342a3d369d779ee",
+    "Q-132/held.json": "ed6c8435c76d6277db3eeeebae9487ef709797ee658ec7f7346a3df535094636",
+    "Q-132/pericold.json": "8110ac645c9995e3eaaaa9672e40e96ce03e6378d19acba7180f8fc220de3d77",
+    "Q-132/birth-checkpoint.json": "1753a3ca8164096319961e7d46946149e02e898b66f66300fe427a18c1b89450"
+  },
+  "earlyCheckpointParity": {
+    "exactArchive": true,
+    "exactPrefixSteps": 40,
+    "archive": "held-stage1.npz"
+  }
+}
