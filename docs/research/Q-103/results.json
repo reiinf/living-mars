@@ -1,0 +1,1377 @@
+{
+  "scope": "IX read-only diagnostic; shadow Q59/Q89/Q61 explicit dry assumptions; cannot apply live",
+  "inputSha": {
+    "data/world.json": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "assets/mola-height.bin": "991d406ae23768199d91be16dc2c49b1921428329a4f45ec2bf5418a5a4a8616",
+    "src/world.js": "b74c7febe56c3533bea6b57f827154665b92a761ded62e09b111600d6e1c7869",
+    "src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "src/app.js": "1185249cb43e34a74ddf5b05200bb6f2ac0cb2d2b9e3341006921ba41d26f2d1",
+    "docs/research/Q-59/model.py": "ed21fc8918ecf711b79df1312865b0a5220d6deb4241db2a11cac75d57847932",
+    "docs/research/Q-59/terrain-320.npz": "a196a4c8d3143a1d1d0068e90a6ab931847de50c517be77e4b6b5410f9bb0e07",
+    "docs/research/Q-59/snapshot.json": "33f895cb7914b95c2900c579d6aa3973fc47b9ef723c0818a7e6ab350a6ddbe3",
+    "docs/research/Q-53/remap.py": "ed93a1dff972f09a996149a9fd285caffcf309a508f8fecf68feb043f82245db",
+    "docs/research/Q-37/core/thermo.py": "d4fa917d2f4175778f83e492b63b973f19bcaf37aa2823ca2c20bb5fb57a893d",
+    "docs/research/Q-89/model.py": "d9e99d7c425c7310bd2e61d2e3db78326eb568076e1f2a191b0e1f3bae462518",
+    "docs/research/Q-13/energy/opacity.json": "b0f6532a80606f118468a0fd04efe8e754f3c9015f0757e5978f059fac64b9f1"
+  },
+  "snapshotsSha": "b5e1e4a3983fa1f669993445db67bb0ec7a7f5db288b76dca22ff4a65623467e",
+  "modelSha": "3d2766de13306f4feaa80a76582b1df6d9d92953067e757f47ac98e87b0755aa",
+  "Q89table": {
+    "T": [
+      120.0,
+      320.0
+    ],
+    "effectiveMidpressureMbar": [
+      0.2,
+      200.0
+    ]
+  },
+  "geometry": {
+    "name": "geometry.npz",
+    "bytes": 79495,
+    "sha256": "7705de2088be87212c9565b8a443da0ee6514fee3e1ff71db8cc28fb8732ba34"
+  },
+  "inputs": [
+    {
+      "age": 0,
+      "type": "main",
+      "T": 210.14999999999998,
+      "PbarPa": 636,
+      "Rd": 191.17839623320666,
+      "meanMolarMass": 0.04349059716983368,
+      "oxygenMolFraction": 0.0012999999999999997,
+      "CO2MolFraction": 0.9527362370596261,
+      "dryMassKg": 2.4847175517738464e+16,
+      "Hm": 10829.148239463173,
+      "referencePa": 583.7752820096019,
+      "nativePminMaxPa": [
+        84.93178043964308,
+        1194.1348230037368
+      ],
+      "meshPminMaxPa": [
+        293.3774676300028,
+        1081.781694195744
+      ],
+      "naiveMassBias": 0.08946031049930459,
+      "maxSpeciesResidualRelative": 2.100455874433936e-16,
+      "meanTerrainMassL1": 0.00448640463821034,
+      "maxEffectiveHeightDeltaM": 1535.4809722716363,
+      "nativeEffectiveMidpressureMbarRange": [
+        0.42495307116679637,
+        5.974810109900828
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        1.467903477769493,
+        5.412655320550977
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 16.066936933864355,
+        "OLR": 106.87916164245827,
+        "air": -16.13373164970897,
+        "surface": -90.7454299927493,
+        "up": 106.81236692661365
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": -45.98234002103578,
+          "modelLocalAirC": -45.98234002103578,
+          "modelLocalAirPa": 935.7134277710278,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": -43.552548472406805,
+          "modelLocalAirC": -43.552548472406805,
+          "modelLocalAirPa": 1131.3764968165365,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -73.71784043427867,
+          "modelLocalAirC": -73.71784043427867,
+          "modelLocalAirPa": 105.60410456129954,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-0.npz",
+        "bytes": 41266,
+        "sha256": "b4afa3c53d8d89a69e1d8fa24fbcbcdcbde16b89c506783bfd3246e0e892e7c3"
+      }
+    },
+    {
+      "age": 50,
+      "type": "main",
+      "T": 239.8463463325813,
+      "PbarPa": 5869.918710085505,
+      "Rd": 195.4371278212306,
+      "meanMolarMass": 0.042542902215379506,
+      "oxygenMolFraction": 6.471599732895162e-05,
+      "CO2MolFraction": 0.8940096181183681,
+      "dryMassKg": 2.2932531519552125e+17,
+      "Hm": 12634.738826322327,
+      "referencePa": 5477.0044323637085,
+      "nativePminMaxPa": [
+        1049.556249850184,
+        10114.262316762566
+      ],
+      "meshPminMaxPa": [
+        3033.395597440468,
+        9294.527051062547
+      ],
+      "naiveMassBias": 0.07173890081228707,
+      "maxSpeciesResidualRelative": 4.526449941627348e-16,
+      "meanTerrainMassL1": 0.003609886386259948,
+      "maxEffectiveHeightDeltaM": 1358.8827108478772,
+      "nativeEffectiveMidpressureMbarRange": [
+        5.17339510338337,
+        49.85447435651342
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        14.951989407583667,
+        45.81389586417584
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 53.88730755855275,
+        "OLR": 182.51756693239926,
+        "air": -54.10720885546564,
+        "surface": -128.41035807693365,
+        "up": 182.2976656354864
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": -17.67505828969971,
+          "modelLocalAirC": -14.181941909768122,
+          "modelLocalAirPa": 8172.489911649893,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.4589035937417528,
+          "siteWater": 0,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": -17.205145960598824,
+          "modelLocalAirC": -12.192464711608626,
+          "modelLocalAirPa": 9616.875035529922,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.9377397468529326,
+          "siteWater": 0,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -44.164766243367986,
+          "modelLocalAirC": -42.555147023939085,
+          "modelLocalAirPa": 1259.7696415259427,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-1.npz",
+        "bytes": 41269,
+        "sha256": "e0787cb0babad8e62e5e29621e650f040a1ec0fd404ed5ee01a166ca5d7d1add"
+      }
+    },
+    {
+      "age": 100,
+      "type": "main",
+      "T": 256.6671905365836,
+      "PbarPa": 9363.02996727956,
+      "Rd": 195.6306292365632,
+      "meanMolarMass": 0.04250082234361731,
+      "oxygenMolFraction": 1.9037462749627155e-05,
+      "CO2MolFraction": 0.8913998420432084,
+      "dryMassKg": 3.657937876962898e+17,
+      "Hm": 13534.222099475122,
+      "referencePa": 8790.274200552441,
+      "nativePminMaxPa": [
+        1879.9769446096566,
+        15584.368596433955
+      ],
+      "meshPminMaxPa": [
+        5061.197757535897,
+        14403.148753630318
+      ],
+      "naiveMassBias": 0.0651578953806835,
+      "maxSpeciesResidualRelative": 7.450377593711015e-16,
+      "meanTerrainMassL1": 0.0032969223943903675,
+      "maxEffectiveHeightDeltaM": 1284.876843823579,
+      "nativeEffectiveMidpressureMbarRange": [
+        9.260432892783406,
+        76.76583480317245
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        24.930562220537507,
+        70.94735542379982
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 87.80548847226477,
+        "OLR": 240.12271288520466,
+        "air": -88.17001817993508,
+        "surface": -151.95269470526955,
+        "up": 239.7581831775343
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5024649421003247,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 0.09589296049981044,
+          "modelLocalAirC": 4.1908526032516855,
+          "modelLocalAirPa": 12752.25378466112,
+          "coverage": 0.5809322536302459,
+          "exposedLiquidKgM2": 6.971187043562951,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5809322536302459,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": -0.7180066027542126,
+          "modelLocalAirC": 6.729585709190367,
+          "modelLocalAirPa": 14844.622834670537,
+          "coverage": 0.9264625726707281,
+          "exposedLiquidKgM2": 16.676326308073104,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 0.9264625726707281,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -26.256850765011905,
+          "modelLocalAirC": -25.620758319944088,
+          "modelLocalAirPa": 2225.8369546026747,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-2.npz",
+        "bytes": 41339,
+        "sha256": "704f725e86bd58b78830c7637a9ffa5348b269048d44ad4a79f3e2ddba8a2a8c"
+      }
+    },
+    {
+      "age": 154,
+      "type": "main",
+      "T": 266.08904476326825,
+      "PbarPa": 11935.097037975678,
+      "Rd": 195.70090020241705,
+      "meanMolarMass": 0.04248556143356233,
+      "oxygenMolFraction": 6.600852083657926e-06,
+      "CO2MolFraction": 0.8904523865873972,
+      "dryMassKg": 4.662790108865128e+17,
+      "Hm": 14036.082370396993,
+      "referencePa": 11238.800419809939,
+      "nativePminMaxPa": [
+        2539.9229946048977,
+        19521.5792987687
+      ],
+      "meshPminMaxPa": [
+        6598.577446621295,
+        18093.66492409448
+      ],
+      "naiveMassBias": 0.06195470976941819,
+      "maxSpeciesResidualRelative": 4.212712735656514e-16,
+      "meanTerrainMassL1": 0.003149834480063764,
+      "maxEffectiveHeightDeltaM": 1246.9041157327963,
+      "nativeEffectiveMidpressureMbarRange": [
+        12.50816389380865,
+        96.13642376310105
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        32.495508069986826,
+        89.10448340007096
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 113.59504299847725,
+        "OLR": 277.85897079854726,
+        "air": -114.01812209956782,
+        "surface": -163.84084869897944,
+        "up": 277.43589169745667
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5260502858915806,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 12.823122945911116,
+          "modelLocalAirC": 13.016111572897223,
+          "modelLocalAirPa": 16076.785570869813,
+          "coverage": 0.5781508576747418,
+          "exposedLiquidKgM2": 6.937810292096902,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5781508576747418,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": 15.251409733341522,
+          "modelLocalAirC": 17.916729004033,
+          "modelLocalAirPa": 18613.251473281296,
+          "coverage": 1,
+          "exposedLiquidKgM2": 21.72379854148924,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 1,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -18.531691193980674,
+          "modelLocalAirC": -19.092308940532707,
+          "modelLocalAirPa": 2986.835229722019,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.09208527797777483,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-3.npz",
+        "bytes": 41303,
+        "sha256": "67d6e5a980b02e6504032ba342ceaedc2df10c53679e3532fbce390c17f6f83b"
+      }
+    },
+    {
+      "age": 155,
+      "type": "main",
+      "T": 266.1988057973498,
+      "PbarPa": 11972.244755822076,
+      "Rd": 195.70169494147413,
+      "meanMolarMass": 0.04248538890089702,
+      "oxygenMolFraction": 6.481638944945737e-06,
+      "CO2MolFraction": 0.8904416700248827,
+      "dryMassKg": 4.6773029369376557e+17,
+      "Hm": 14041.929241492631,
+      "referencePa": 11274.158705395444,
+      "nativePminMaxPa": [
+        2549.4921480789303,
+        19578.49420418237
+      ],
+      "meshPminMaxPa": [
+        6620.7891329766735,
+        18147.00019061912
+      ],
+      "naiveMassBias": 0.06191912573419334,
+      "maxSpeciesResidualRelative": 8.378879261053647e-16,
+      "meanTerrainMassL1": 0.003148256171563512,
+      "maxEffectiveHeightDeltaM": 1246.4746230534163,
+      "nativeEffectiveMidpressureMbarRange": [
+        12.555253785174076,
+        96.4164426434073
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        32.60480244478528,
+        89.36689332599256
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 113.9331266874789,
+        "OLR": 278.32357228491594,
+        "air": -114.35673615886338,
+        "surface": -163.9668361260526,
+        "up": 277.89996281353154
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5260397808477965,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 12.817893713057147,
+          "modelLocalAirC": 12.803485871803492,
+          "modelLocalAirPa": 16124.823974847697,
+          "coverage": 0.5781193425433891,
+          "exposedLiquidKgM2": 6.93743211052067,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5781193425433891,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": 15.536838428697527,
+          "modelLocalAirC": 17.946390342948007,
+          "modelLocalAirPa": 18667.730232031743,
+          "coverage": 1,
+          "exposedLiquidKgM2": 21.722119429635942,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 1,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -18.80222203021282,
+          "modelLocalAirC": -19.40084762191604,
+          "modelLocalAirPa": 2997.8603759667562,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.09103830946027264,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-4.npz",
+        "bytes": 41305,
+        "sha256": "cfa39df59d8c6ca96c7b99b16d67ca2782beb4a36f59c8fe0a450e090a3a5ee5"
+      }
+    },
+    {
+      "age": 74.25,
+      "type": "heldout",
+      "T": 249.28145619535312,
+      "PbarPa": 7735.567583647007,
+      "Rd": 195.56216308624258,
+      "meanMolarMass": 0.04251570184610085,
+      "oxygenMolFraction": 3.401822553755947e-05,
+      "CO2MolFraction": 0.8923229405860887,
+      "dryMassKg": 3.022122727676182e+17,
+      "Hm": 13140.167329070535,
+      "referencePa": 7243.739591979632,
+      "nativePminMaxPa": [
+        1479.193849598573,
+        13064.938758798758
+      ],
+      "meshPminMaxPa": [
+        4103.047719366769,
+        12045.723866800809
+      ],
+      "naiveMassBias": 0.06789697302370357,
+      "maxSpeciesResidualRelative": 3.5173810778809325e-16,
+      "meanTerrainMassL1": 0.0034257784956888966,
+      "maxEffectiveHeightDeltaM": 1316.308867129417,
+      "nativeEffectiveMidpressureMbarRange": [
+        7.2879748789447785,
+        64.37083651674018
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        20.21567944862115,
+        59.349173851536904
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 71.20747743031778,
+        "OLR": 213.35597263723437,
+        "air": -71.51023836589769,
+        "surface": -141.84573427133665,
+        "up": 213.05321170165445
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.02433584236253238,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": -7.690432171807084,
+          "modelLocalAirC": -7.651991578637287,
+          "modelLocalAirPa": 10633.746438760438,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.9393031455936444,
+          "siteWater": 0,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": -3.9618456366881296,
+          "modelLocalAirC": -1.7264630903423723,
+          "modelLocalAirPa": 12435.041332189501,
+          "coverage": 0.07300752708759714,
+          "exposedLiquidKgM2": 1.3141354875767486,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 0.07300752708759714,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -39.15514726541094,
+          "modelLocalAirC": -38.830714340713186,
+          "modelLocalAirPa": 1761.4023124359592,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-5.npz",
+        "bytes": 41240,
+        "sha256": "1b0502b7db32ddf399074fd92485e55d60421bce338b073a6e71c7cc977f87ab"
+      }
+    },
+    {
+      "age": 137.125,
+      "type": "heldout",
+      "T": 263.8410859017136,
+      "PbarPa": 11229.566995392062,
+      "Rd": 195.68480971913496,
+      "meanMolarMass": 0.04248905487394208,
+      "oxygenMolFraction": 9.054566628951726e-06,
+      "CO2MolFraction": 0.8906693660133497,
+      "dryMassKg": 4.387154435891659e+17,
+      "Hm": 13916.359215840099,
+      "referencePa": 10567.096388561975,
+      "nativePminMaxPa": [
+        2357.7597740470655,
+        18442.23822900407
+      ],
+      "meshPminMaxPa": [
+        6176.1547093874815,
+        17081.92214113821
+      ],
+      "naiveMassBias": 0.06269182966355435,
+      "maxSpeciesResidualRelative": 8.160801968217298e-16,
+      "meanTerrainMassL1": 0.0031831657479438388,
+      "maxEffectiveHeightDeltaM": 1255.7625455280424,
+      "nativeEffectiveMidpressureMbarRange": [
+        11.611726234561361,
+        90.82614090924865
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        30.41693155388982,
+        84.1267230217109
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 106.89554747863082,
+        "OLR": 268.47385353272284,
+        "air": -107.30701406563767,
+        "surface": -161.16683946708514,
+        "up": 268.062386945716
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5266416592135851,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 6.845792446846971,
+          "modelLocalAirC": 8.734116661446919,
+          "modelLocalAirPa": 15165.239738910977,
+          "coverage": 0.5799249776407552,
+          "exposedLiquidKgM2": 6.959099731689063,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5799249776407552,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": 9.332891889009291,
+          "modelLocalAirC": 10.828937139323829,
+          "modelLocalAirPa": 17580.031868746748,
+          "coverage": 1,
+          "exposedLiquidKgM2": 21.742996938027154,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 1,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -20.328700273064488,
+          "modelLocalAirC": -19.178817197204047,
+          "modelLocalAirPa": 2776.97902306134,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.08562679812923987,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-6.npz",
+        "bytes": 41247,
+        "sha256": "a4cafb9f929b5aea96f4846dd14d8c6a1add410705a27f117143408b4fb82ee8"
+      }
+    },
+    {
+      "age": 150.28300520833332,
+      "type": "Q59 anchor",
+      "T": 265.67475068405133,
+      "PbarPa": 11797.495550980746,
+      "Rd": 195.69791346979537,
+      "meanMolarMass": 0.04248620984626144,
+      "oxygenMolFraction": 7.063993662203644e-06,
+      "CO2MolFraction": 0.8904926580120621,
+      "dryMassKg": 4.6090321167446106e+17,
+      "Hm": 14014.014655115076,
+      "referencePa": 11107.818242069468,
+      "nativePminMaxPa": [
+        2504.449418879925,
+        19310.848537095073
+      ],
+      "meshPminMaxPa": [
+        6516.267503835574,
+        17896.172092598255
+      ],
+      "naiveMassBias": 0.06208935849339081,
+      "maxSpeciesResidualRelative": 4.514686363820351e-16,
+      "meanTerrainMassL1": 0.0031558853317318783,
+      "maxEffectiveHeightDeltaM": 1248.5277461947217,
+      "nativeEffectiveMidpressureMbarRange": [
+        12.333597565208764,
+        95.09963854879918
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        32.090494786474544,
+        88.13281788958719
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 112.32796097715458,
+        "OLR": 276.1106721496138,
+        "air": -112.74900461529292,
+        "surface": -163.36166753432082,
+        "up": 275.68962851147535
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5261378490852345,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 12.396818013434954,
+          "modelLocalAirC": 13.403171153702694,
+          "modelLocalAirPa": 15898.890190184384,
+          "coverage": 0.5784135472557038,
+          "exposedLiquidKgM2": 6.940962567068445,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5784135472557038,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": 13.951030140522038,
+          "modelLocalAirC": 17.289879030163547,
+          "modelLocalAirPa": 18411.536019136765,
+          "coverage": 1,
+          "exposedLiquidKgM2": 21.730195367908273,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 1,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -17.752200376740134,
+          "modelLocalAirC": -18.01090649523349,
+          "modelLocalAirPa": 2945.966317043265,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.0952743944342741,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-7.npz",
+        "bytes": 41309,
+        "sha256": "ad704de56298e57639336714e106ea385437d684cd710dd2625668aced9e5845"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "type": "user observation time",
+      "T": 266.61036432208573,
+      "PbarPa": 12114.336440005138,
+      "Rd": 195.70469041761822,
+      "meanMolarMass": 0.0424847386151596,
+      "oxygenMolFraction": 6.043645976600026e-06,
+      "CO2MolFraction": 0.8904012759830857,
+      "dryMassKg": 4.7328151541783424e+17,
+      "Hm": 14063.854127165012,
+      "referencePa": 11409.395203600086,
+      "nativePminMaxPa": [
+        2586.0604107639338,
+        19796.303027016304
+      ],
+      "meshPminMaxPa": [
+        6705.709281063275,
+        18351.091691283742
+      ],
+      "naiveMassBias": 0.06178603018174145,
+      "maxSpeciesResidualRelative": 8.276222983242027e-16,
+      "meanTerrainMassL1": 0.0031423610656664794,
+      "maxEffectiveHeightDeltaM": 1244.866658726385,
+      "nativeEffectiveMidpressureMbarRange": [
+        12.7352059769688,
+        97.48805386842032
+      ],
+      "meshEffectiveMidpressureMbarRange": [
+        33.02265815622809,
+        90.37102598918086
+      ],
+      "meshGateValid": 320,
+      "meshGateTotal": 320,
+      "nativeGateAreaFrac": 0.9999999999999989,
+      "meshGateAreaFrac": 1.0,
+      "conditionalLW": {
+        "down": 115.21176220185926,
+        "OLR": 280.071016651353,
+        "air": -115.63733318002524,
+        "surface": -164.4336834713277,
+        "up": 279.64544567318694
+      },
+      "canonicalWaterSupport": "three local 1m\u00b2 columns, unknown global inventory; absent from dry diagnostic stand",
+      "wetMean": 0.5260532221712345,
+      "canonicalSites": [
+        {
+          "id": "valles",
+          "lat": -13.9,
+          "lon": -58.6,
+          "modelGroundC": 12.392824982706781,
+          "modelLocalAirC": 11.717868110493193,
+          "modelLocalAirPa": 16308.627884329448,
+          "coverage": 0.5781596665137038,
+          "exposedLiquidKgM2": 6.937915998164446,
+          "poreRetainedKgM2": 1,
+          "siteWater": 0.5781596665137038,
+          "coarseBilinearHeightM": -4181.249999999862
+        },
+        {
+          "id": "hellas",
+          "lat": -42.4,
+          "lon": 70.5,
+          "modelGroundC": 16.302572803154593,
+          "modelLocalAirC": 17.54864155544067,
+          "modelLocalAirPa": 18876.210568600938,
+          "coverage": 1,
+          "exposedLiquidKgM2": 21.716543337932475,
+          "poreRetainedKgM2": 2.2,
+          "siteWater": 1,
+          "coarseBilinearHeightM": -6237.500000000004
+        },
+        {
+          "id": "olympus",
+          "lat": 18.4,
+          "lon": -134,
+          "modelGroundC": -19.868910768510816,
+          "modelLocalAirC": -20.447533734777533,
+          "modelLocalAirPa": 3039.995524708986,
+          "coverage": 0,
+          "exposedLiquidKgM2": 0,
+          "poreRetainedKgM2": 0.08717492634025464,
+          "siteWater": 0,
+          "coarseBilinearHeightM": 19443.749999999996
+        }
+      ],
+      "archive": {
+        "name": "input-8.npz",
+        "bytes": 41290,
+        "sha256": "bd965c5e7148c27f5ae336fd8e595f041b47f0d0274fa6bbf5888de148b45428"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "age": 0,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 7.567054035504168e-15,
+      "windMax": 2.5555228392816927e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 2.100455874433936e-16,
+      "initialCanonicalMassRelative": 0.0,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.8257510382424385e-17,
+      "maxMassScatter": 2.8257510382424385e-17,
+      "maxEnergyScatter": 2.899549672385457e-17,
+      "grossDonorFraction": 4.6682575047836796e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 210.14999999999992,
+      "min_sigma": 79.0774845363889,
+      "peak_speed": 2.5555228392816927e-14,
+      "tangent_absolute_defect": 8.077935669463161e-28,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -53986.26001083975,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 4.1042733037754375e-21,
+      "archive": {
+        "name": "run-0-0.npz",
+        "bytes": 31038,
+        "sha256": "7b639b5cd7355b42eb2852ec82c6d8f593bd224a76c1e8697e192c150352fdc1"
+      }
+    },
+    {
+      "age": 50,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 8.617942457351016e-15,
+      "windMax": 3.228597982531097e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 1.7496847760943284e-16,
+      "initialCanonicalMassRelative": -3.3306690738754696e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.872338499042408e-17,
+      "maxMassScatter": 2.8723384990424075e-17,
+      "maxEnergyScatter": 3.865224059573113e-17,
+      "grossDonorFraction": 3.0081046783681495e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 239.84634633258125,
+      "min_sigma": 817.6268456712852,
+      "peak_speed": 3.228597982531097e-14,
+      "tangent_absolute_defect": 6.462348535570529e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -31872019.56284361,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -1.4062891214231807e-16,
+      "archive": {
+        "name": "run-1-0.npz",
+        "bytes": 30990,
+        "sha256": "a9bfb8eb134d6e0314877462d7914b56229ff35d4ac35b9c63627b95662dfc1f"
+      }
+    },
+    {
+      "age": 100,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.005787598254832e-14,
+      "windMax": 4.939199354611874e-14,
+      "maxDeltaT": 1.1368683772161603e-13,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 3.832668274392885e-16,
+      "initialCanonicalMassRelative": -3.3306690738754696e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 3.0365567686726924e-17,
+      "maxMassScatter": 3.0365567686726924e-17,
+      "maxEnergyScatter": 6.536316929785982e-17,
+      "grossDonorFraction": 4.0589139352289365e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 256.6671905365836,
+      "min_sigma": 1364.204247314258,
+      "peak_speed": 4.939199354611874e-14,
+      "tangent_absolute_defect": 1.2924697071141057e-26,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": 279959701.4506749,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -1.4368754295695372e-18,
+      "archive": {
+        "name": "run-2-0.npz",
+        "bytes": 30979,
+        "sha256": "26ff353c5413abf2e6b9d9629ea85cdd1933b173684865b833735a6ea91899da"
+      }
+    },
+    {
+      "age": 154,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.1370738439908474e-14,
+      "windMax": 3.8819896505419596e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 4.4641583077174255e-16,
+      "initialCanonicalMassRelative": -1.1102230246251565e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.1600947881248724e-17,
+      "maxMassScatter": 2.1628134629190424e-17,
+      "maxEnergyScatter": 3.49478888232211e-17,
+      "grossDonorFraction": 3.0268048669804434e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.0890447632682,
+      "min_sigma": 1778.5923036715083,
+      "peak_speed": 3.8819896505419596e-14,
+      "tangent_absolute_defect": 9.693522803355793e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": 13738613.280216465,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -5.526891293069356e-20,
+      "archive": {
+        "name": "run-3-0.npz",
+        "bytes": 31100,
+        "sha256": "7c5aefbf76fa98e2b68f5f1321d9134c7db8c04e969ddcfea85bc1a5736f5b7b"
+      }
+    },
+    {
+      "age": 155,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.0926679362307076e-14,
+      "windMax": 3.3672970561207486e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 0.0,
+      "initialCanonicalMassRelative": 4.440892098500626e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.809564190508296e-17,
+      "maxMassScatter": 2.878061644442906e-17,
+      "maxEnergyScatter": 5.750625617811363e-17,
+      "grossDonorFraction": 5.685414753776846e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.1988057973498,
+      "min_sigma": 1784.579281125788,
+      "peak_speed": 3.3672970561207486e-14,
+      "tangent_absolute_defect": 1.2924697071141057e-26,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -59183949.97499068,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 2.3734939238783278e-19,
+      "archive": {
+        "name": "run-4-0.npz",
+        "bytes": 31048,
+        "sha256": "b8f1ccbadf3e4db0c1cd2931d38305739e1627ed79c5ea62cbc31e5c5e9fa868"
+      }
+    },
+    {
+      "age": 74.25,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 8.613159825406449e-15,
+      "windMax": 2.8841711438001185e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 0.0,
+      "initialCanonicalMassRelative": 0.0,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.9109615447089576e-17,
+      "maxMassScatter": 2.9109615447089576e-17,
+      "maxEnergyScatter": 3.2255125536759716e-17,
+      "grossDonorFraction": 3.83290564628279e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 249.2814561953531,
+      "min_sigma": 1105.942781500477,
+      "peak_speed": 2.8841711438001185e-14,
+      "tangent_absolute_defect": 6.462348535570529e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -101842998.4551346,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 6.331339091632946e-19,
+      "archive": {
+        "name": "run-5-0.npz",
+        "bytes": 31022,
+        "sha256": "d3a54de1a67964cb336030b26a64e4bece4bbf4e7b6affea34be2363858e0385"
+      }
+    },
+    {
+      "age": 74.25,
+      "mode": "perturbed",
+      "seconds": 217.0,
+      "windRMS": 0.015464920841135234,
+      "windMax": 0.020415253511007266,
+      "maxDeltaT": 0.00010021016086625423,
+      "massL1frac": 8.543373640156401e-07,
+      "drySpeciesRelativeResidual": 2.344920718587288e-16,
+      "initialCanonicalMassRelative": 0.0,
+      "zeroAtmosphericWater": true,
+      "stages": 4,
+      "maxSpeciesLedger": 2.4498608120934544e-16,
+      "maxMassScatter": 1.3545555201235944e-16,
+      "maxEnergyScatter": 1.1219518148497658e-16,
+      "grossDonorFraction": 6.627721683020925e-06,
+      "steps": 2,
+      "retries": 0,
+      "minT": 249.28132185398948,
+      "min_sigma": 1103.3745399783363,
+      "peak_speed": 0.020415253511007266,
+      "tangent_absolute_defect": 7.105427357601002e-15,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": -3.101178628904704e-16,
+      "axial_terrain_Nms": 5.940802843586068e+20,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 7.240487448069154e-17,
+      "archive": {
+        "name": "run-5-1.npz",
+        "bytes": 32531,
+        "sha256": "f88a2125d9f7806e400b55f1ce565fb7ca73e2b125493ffea30d91b3365b4295"
+      }
+    },
+    {
+      "age": 137.125,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.0771151227441395e-14,
+      "windMax": 3.336456677330359e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 3.264320787286918e-16,
+      "initialCanonicalMassRelative": 2.220446049250313e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 4.086225849496407e-17,
+      "maxMassScatter": 4.221366639982515e-17,
+      "maxEnergyScatter": 4.354248563167188e-17,
+      "grossDonorFraction": 3.855742975461189e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 263.84108590171354,
+      "min_sigma": 1664.7317275977039,
+      "peak_speed": 3.336456677330359e-14,
+      "tangent_absolute_defect": 9.693522803355793e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": 21949901.299691595,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -9.386866581207735e-20,
+      "archive": {
+        "name": "run-6-0.npz",
+        "bytes": 31029,
+        "sha256": "72b7f278df73a334b387024cd712e1e917c2866cb1526be1d4c3a079587660a7"
+      }
+    },
+    {
+      "age": 137.125,
+      "mode": "perturbed",
+      "seconds": 217.0,
+      "windRMS": 0.01640236709335468,
+      "windMax": 0.021619238123552157,
+      "maxDeltaT": 0.00011119345884935683,
+      "massL1frac": 8.957548554649796e-07,
+      "drySpeciesRelativeResidual": 2.5337041639451576e-16,
+      "initialCanonicalMassRelative": -1.1102230246251565e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 4,
+      "maxSpeciesLedger": 2.139504341527313e-16,
+      "maxMassScatter": 1.2388334641150533e-16,
+      "maxEnergyScatter": 1.4401320308766769e-16,
+      "grossDonorFraction": 6.635144255291796e-06,
+      "steps": 2,
+      "retries": 0,
+      "minT": 263.8409316730236,
+      "min_sigma": 1660.8662133989906,
+      "peak_speed": 0.021619238123552157,
+      "tangent_absolute_defect": 1.0658141036401503e-14,
+      "mass_relative": -2.917608711305484e-16,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": 8.692513210268144e+20,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -2.1397714062475674e-16,
+      "archive": {
+        "name": "run-6-1.npz",
+        "bytes": 32453,
+        "sha256": "0a17be129081f546c1ea1c5643e4aa659c72b2eb40936b8fdd104996b70e6a2e"
+      }
+    },
+    {
+      "age": 150.28300520833332,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.0712603087398241e-14,
+      "windMax": 2.949350008706886e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 1.505363743197385e-16,
+      "initialCanonicalMassRelative": -1.1102230246251565e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.4504921416322674e-17,
+      "maxMassScatter": 2.4504921416322668e-17,
+      "maxEnergyScatter": 4.583181720593122e-17,
+      "grossDonorFraction": 3.8799837868540366e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 265.6747506840513,
+      "min_sigma": 1756.4063352656533,
+      "peak_speed": 2.949350008706886e-14,
+      "tangent_absolute_defect": 6.462348535570529e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -365783003.54355663,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 1.4887220298509235e-18,
+      "archive": {
+        "name": "run-7-0.npz",
+        "bytes": 31036,
+        "sha256": "ea7c40c7ade382b341e02e3b17d5f1a41819e7661b82b732600726c0cb1c1c0d"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "mode": "effective",
+      "seconds": 600.0,
+      "windRMS": 1.1477088828143222e-14,
+      "windMax": 3.877546947203225e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 3.522869282822256e-16,
+      "initialCanonicalMassRelative": -2.220446049250313e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.702560915222816e-17,
+      "maxMassScatter": 2.7443943675561468e-17,
+      "maxEnergyScatter": 4.2759043925684775e-17,
+      "grossDonorFraction": 4.002539482032563e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.6103643220857,
+      "min_sigma": 1807.4688089119338,
+      "peak_speed": 3.877546947203225e-14,
+      "tangent_absolute_defect": 9.693522803355793e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": 342438080.50811446,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -1.3571455254852147e-18,
+      "archive": {
+        "name": "run-8-0.npz",
+        "bytes": 31071,
+        "sha256": "1c2f3dd5adc7791704a001993e85200dabfa3776e62b68c545772f617b32ca2c"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "mode": "mean-matched",
+      "seconds": 600.0,
+      "windRMS": 1.2203359713087219e-14,
+      "windMax": 4.426409386458566e-14,
+      "maxDeltaT": 5.684341886080802e-14,
+      "massL1frac": 0.0,
+      "drySpeciesRelativeResidual": 0.0,
+      "initialCanonicalMassRelative": -1.1102230246251565e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.769342865762148e-17,
+      "maxMassScatter": 2.7693428657621484e-17,
+      "maxEnergyScatter": 5.828996896824337e-17,
+      "grossDonorFraction": 4.5686771755879444e-17,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.6103643220857,
+      "min_sigma": 1800.8228422823847,
+      "peak_speed": 4.426409386458566e-14,
+      "tangent_absolute_defect": 9.693522803355793e-27,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 0.0,
+      "axial_terrain_Nms": -112848515.142053,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": 4.474171045522729e-19,
+      "archive": {
+        "name": "run-8-1.npz",
+        "bytes": 31081,
+        "sha256": "9efe40240e1f11e408ef341c9cd48bc71952d51df7b65147b1248cd9fe599c84"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "mode": "mean-mismatch",
+      "seconds": 600.0,
+      "windRMS": 0.31149348158123763,
+      "windMax": 2.717711392488554,
+      "maxDeltaT": 0.1952077985677647,
+      "massL1frac": 0.001164893441871387,
+      "drySpeciesRelativeResidual": 3.522869282822256e-16,
+      "initialCanonicalMassRelative": -2.220446049250313e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 3.007558897943808e-16,
+      "maxMassScatter": 1.7909547290643314e-16,
+      "maxEnergyScatter": 1.3693152434789672e-16,
+      "grossDonorFraction": 0.009451733926444989,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.4231478535811,
+      "min_sigma": 1807.4688089119338,
+      "peak_speed": 2.717711392488554,
+      "tangent_absolute_defect": 4.547473508864641e-13,
+      "mass_relative": 0.0,
+      "heat_J": 0.0,
+      "energy_relative_residual": 7.384892041419158e-16,
+      "axial_terrain_Nms": 2.536659709847286e+21,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -1.1203353955298528e-16,
+      "archive": {
+        "name": "run-8-2.npz",
+        "bytes": 32804,
+        "sha256": "c8d4b548dc74f242a750435d094d68806af1695b89d00f438e2047c0603d9ed9"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "mode": "flat-mismatch",
+      "seconds": 600.0,
+      "windRMS": 5.899580764854364,
+      "windMax": 20.04962578241794,
+      "maxDeltaT": 1.3026155948586506,
+      "massL1frac": 0.007736130163963997,
+      "drySpeciesRelativeResidual": 0.0,
+      "initialCanonicalMassRelative": -2.220446049250313e-16,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 3.0396503652203404e-16,
+      "maxMassScatter": 1.723034079140699e-16,
+      "maxEnergyScatter": 1.2113706977608503e-16,
+      "grossDonorFraction": 0.018956067061851958,
+      "steps": 4,
+      "retries": 0,
+      "minT": 265.07842549235664,
+      "min_sigma": 1807.4688089119338,
+      "peak_speed": 20.04962578241794,
+      "tangent_absolute_defect": 1.0913936421275139e-11,
+      "mass_relative": -2.7045214281609084e-16,
+      "heat_J": 0.0,
+      "energy_relative_residual": 1.808989248106426e-16,
+      "axial_terrain_Nms": 24109753.20563467,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -9.555141658027297e-20,
+      "archive": {
+        "name": "run-8-3.npz",
+        "bytes": 30605,
+        "sha256": "5164d3bd0199559e2f5f0f0392236e16997e2a225618cc938e251aba7352ed18"
+      }
+    },
+    {
+      "age": 158.84863020833333,
+      "mode": "perturbed",
+      "seconds": 600.0,
+      "windRMS": 0.04579464516408677,
+      "windMax": 0.06015034211401402,
+      "maxDeltaT": 0.0008236687089606676,
+      "massL1frac": 5.838465215018325e-06,
+      "drySpeciesRelativeResidual": 0.0,
+      "initialCanonicalMassRelative": 0.0,
+      "zeroAtmosphericWater": true,
+      "stages": 8,
+      "maxSpeciesLedger": 2.994925975265266e-16,
+      "maxMassScatter": 1.676001478137398e-16,
+      "maxEnergyScatter": 1.3907617162726946e-16,
+      "grossDonorFraction": 2.0522902304541072e-05,
+      "steps": 4,
+      "retries": 0,
+      "minT": 266.60926081381643,
+      "min_sigma": 1803.271935171272,
+      "peak_speed": 0.06015034211401402,
+      "tangent_absolute_defect": 3.552713678800501e-14,
+      "mass_relative": 1.3522607140804545e-16,
+      "heat_J": 0.0,
+      "energy_relative_residual": -1.8473792310787496e-16,
+      "axial_terrain_Nms": 2.595164437047198e+21,
+      "axial_drag_Nms": 0.0,
+      "axial_relative_residual": -1.5883730310139462e-16,
+      "archive": {
+        "name": "run-8-4.npz",
+        "bytes": 32482,
+        "sha256": "1e75b9005a2b1f4b909e5fe46f64ed267b0a5d814766c13b8bd5260a308a6b64"
+      }
+    }
+  ]
+}
