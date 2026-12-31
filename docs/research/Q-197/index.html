@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Живой Марс · статический проигрыватель IX</title>
+<link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+<main>
+<header class="top">
+<div><p class="eyebrow">LIVING MARS / LM-09 / ИССЛЕДОВАНИЕ</p><h1>Планета в записях</h1><p class="sub">Снимки действующей модели IX, рассчитанные заранее. Этот проигрыватель не рассчитывает физику.</p></div>
+<div class="clock"><span>ТЕКУЩИЕ ЧАСЫ UTC</span><time id="clock">—</time><small id="liveBadge">—</small></div>
+</header>
+<section class="timeline" aria-label="Время">
+<div class="statusline"><span id="status" role="status" aria-live="polite">Загрузка манифеста…</span><button id="refresh" class="secondary">Проверить обновление</button></div>
+<div class="timegrid"><div><span>ВЫБРАНО UTC</span><time id="requested">—</time></div><div><span>ТОЧНЫЙ СНИМОК UTC</span><time id="frameTime">—</time><small id="delta">—</small></div><div><span>ДЕНЬ МОДЕЛИ</span><strong id="modelDay">—</strong><small id="tier">—</small></div></div>
+<label for="range" class="sr">Временной курсор UTC</label><input id="range" type="range" min="0" max="1" value="0" disabled>
+<div class="bounds"><span id="start">—</span><span id="end">—</span></div>
+<div class="controls">
+<button id="first" class="secondary">Начало</button><button id="prev" class="secondary" aria-label="Предыдущий точный кадр">←</button><button id="play" class="primary" aria-label="Воспроизвести точные кадры">▶ Воспроизвести</button><button id="next" class="secondary" aria-label="Следующий точный кадр">→</button><button id="last" class="secondary">Конец</button><button id="now" class="now">Сейчас</button>
+<form id="dateForm"><label for="date">Перейти к UTC</label><input id="date" type="datetime-local" step="1" required><button type="submit" class="secondary">Перейти</button></form>
+</div>
+<p class="hint">Ползунок может выбрать любую дату в диапазоне. Значения всегда принадлежат ближайшему точному кадру; разница показана выше. Будущие рассчитанные записи можно просматривать.</p>
+</section>
+<section class="metrics" aria-label="Состояние планеты">
+<article><span>ТЕМПЕРАТУРА</span><strong id="temp">—</strong><small>°C · средняя модельная</small></article>
+<article><span>ДАВЛЕНИЕ</span><strong id="pressure">—</strong><small>мбар · атмосфера</small></article>
+<article><span>КИСЛОРОД O₂</span><strong id="oxygen">—</strong><small>% состава атмосферы</small></article>
+<article><span>ВЛАЖНАЯ ПЛОЩАДЬ</span><strong id="wet">—</strong><small>% наблюдаемых областей</small></article>
+<article><span>ЖИВОЙ ПОКРОВ</span><strong id="life">—</strong><small>% наблюдаемых областей</small></article>
+</section>
+<section class="panel"><div class="sectionhead"><div><p class="eyebrow">ВОДА / ФАЗЫ</p><h2>Три модельные колонки</h2></div><p>кг/м² · влажная площадь не означает океан</p></div>
+<div id="regions" class="regions"></div>
+</section>
+<section class="panel"><div class="sectionhead"><div><p class="eyebrow">АРХИВ / ЖУРНАЛ</p><h2>Что произошло к этому кадру</h2></div></div><div id="notes" class="notes">—</div></section>
+<footer><span id="revision">Редакция —</span><span id="cache">Кэш —</span><span>Изолированный прототип · без публикации</span></footer>
+</main><script type="module" src="./viewer.mjs"></script>
+</body></html>
