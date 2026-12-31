@@ -1,0 +1,42 @@
+{
+  "assertions": 2376494,
+  "maxScaledDifference": 1.5386080102429203e-07,
+  "cases": {
+    "groundEnergyAbsoluteMax": 1.6897683963179588e-07,
+    "above": {
+      "replayedSteps": 5,
+      "completeEvents": 212,
+      "oldFinalOrphans": 211
+    },
+    "zero": {
+      "replayedSteps": 5,
+      "completeEvents": 0,
+      "oldFinalOrphans": 0
+    },
+    "held": {
+      "replayedSteps": 3,
+      "completeEvents": 47,
+      "oldFinalOrphans": 69
+    }
+  },
+  "strictRepresentationRejections": [
+    {
+      "stage": "sub-ulp trace cannot be represented",
+      "cell": 0,
+      "layer": 1,
+      "ice": 0.0,
+      "active": 3.97209386072053e-13,
+      "water": 1.0,
+      "expected": null
+    },
+    {
+      "stage": "positive ice without number",
+      "cell": 0,
+      "layer": 1,
+      "ice": 3.3881317890172014e-21,
+      "active": 0.0,
+      "water": 3.3881317890172014e-21,
+      "expected": null
+    }
+  ]
+}
