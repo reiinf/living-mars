@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "offline Q229 full ZIP import exactly reproduces packed catalogue and every pack",
+      "result": "PASS"
+    },
+    {
+      "check": "actual previous edition lease and exact historical overlap",
+      "result": "PASS"
+    },
+    {
+      "check": "stale earlier catalogue cannot replace current predecessor",
+      "result": "REJECTED",
+      "reason": "prior edition lease"
+    },
+    {
+      "check": "rehash catalogue path traversal",
+      "result": "REJECTED",
+      "reason": "catalog leaf"
+    },
+    {
+      "check": "rehash catalogue missing object mapping",
+      "result": "REJECTED",
+      "reason": "object/pack inventory"
+    },
+    {
+      "check": "rehash catalogue unreferenced pack",
+      "result": "REJECTED",
+      "reason": "unreferenced pack in catalog"
+    },
+    {
+      "check": "rehash catalogue cross-lane object mapping",
+      "result": "REJECTED",
+      "reason": "object mapping"
+    },
+    {
+      "check": "catalog decompression bound before parsing",
+      "result": "REJECTED",
+      "reason": "catalog raw bound"
+    },
+    {
+      "check": "pack unsafe path with valid outer digest",
+      "result": "REJECTED",
+      "reason": "pack unsafe object"
+    },
+    {
+      "check": "pack duplicate ZIP members",
+      "result": "REJECTED",
+      "reason": "pack declared inventory"
+    },
+    {
+      "check": "pack object SHA mismatch despite valid outer digest",
+      "result": "REJECTED",
+      "reason": "object digest mismatch"
+    },
+    {
+      "check": "implicit empty ledger bootstrap forbidden",
+      "result": "REJECTED",
+      "reason": "explicit first bootstrap or existing confirmed state"
+    },
+    {
+      "check": "explicit bootstrap verified on empty preview and exact legacy Q21",
+      "result": "PASS"
+    },
+    {
+      "check": "ordinary confirmation with moved production source refused",
+      "result": "REJECTED",
+      "reason": "confirmation source/predecessor"
+    },
+    {
+      "check": "explicit reconcile already visible exact old source after main moved",
+      "result": "PASS"
+    },
+    {
+      "check": "reconcile idempotent current confirmation",
+      "result": "PASS"
+    },
+    {
+      "check": "old Q229 public marker needs deliberate migration",
+      "result": "REJECTED",
+      "reason": "catalog marker shape"
+    }
+  ],
+  "legacyImport": {
+    "legacyArchiveBytes": 30660496,
+    "packedBytes": 30640753,
+    "sameMarker": true,
+    "fullRestoreLeaves": 5962
+  },
+  "realGitHubWrites": 0
+}
