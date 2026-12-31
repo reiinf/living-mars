@@ -1,0 +1,65 @@
+[
+  {
+    "guard": "MAX_GROUPS",
+    "limit": 1,
+    "rejected": true,
+    "inputBitwiseUnchanged": true,
+    "error": "Q232 phase group limit"
+  },
+  {
+    "guard": "WORKER_RSS_KIB",
+    "limit": 1,
+    "rejected": true,
+    "inputBitwiseUnchanged": true,
+    "error": "Q232 worker RSS limit; reject whole replay"
+  },
+  {
+    "guard": "MAX_STEPS",
+    "limit": 1,
+    "rejected": true,
+    "inputBitwiseUnchanged": true,
+    "error": "Q232 phase integrator step/RHS limit"
+  },
+  {
+    "guard": "MAX_RHS",
+    "limit": 1,
+    "rejected": true,
+    "inputBitwiseUnchanged": true,
+    "error": "Q232 phase integrator step/RHS limit"
+  },
+  {
+    "guard": "near-threshold expected release support",
+    "cell": 74,
+    "layer": 1,
+    "origin": 895,
+    "branch": 62427,
+    "actualPositiveMantle": 7.406547923378235e-12,
+    "actualActiveCount": 2270.971745858281,
+    "modifiedExpectedMantle": 0.0,
+    "modifiedExpectedCount": 0.0,
+    "rejected": true,
+    "inputBitwiseUnchanged": true,
+    "openingUnchanged": true,
+    "mismatch": {
+      "status": "mismatch",
+      "c": 74,
+      "l": 1,
+      "mantleDifferences": 1,
+      "numberDifferences": 1,
+      "rootSignDifferences": 1,
+      "maxRootError": 51.0,
+      "sample": [
+        {
+          "branch": 62427,
+          "seed": 895,
+          "I": 7.406547923378235e-12,
+          "oldI": 0.0,
+          "N": 2270.971745858281,
+          "oldN": 0.0,
+          "root": -1.0,
+          "oldRoot": 50.0
+        }
+      ]
+    }
+  }
+]
