@@ -1,0 +1,64 @@
+# Q-153 — ограниченный phase/sensible переход CO₂ через 200 K
+
+**Research-only, условная быстрофазная равновесная граница. Не IX и не конечная скорость сублимации.** Q147 остановился на P2 65°S: трассовый положительный suspended ice, lower air ~200K, warm bare ground ~203.46K, конечный implicit sensible root выше допустимого диапазона solid caloric law. Не расширяем solid law выше 200 K, не игнорируем положительную массу, не изменяем Q117/Q135/Q147 и не подгоняем климат. Все старые принятые состояния сохраняются. Обычный finite-rate mode по умолчанию остаётся **fail closed**; ниже отдельно проверяется conditional instantaneous phase equilibrium bound, чтобы определить, существует ли энергетически и энтропийно допустимый теплосвязанный путь.
+
+## Закрытие
+
+Q117 phase law: c'=c−dm, f'=f+dm, H fixed, dm_eq выбирается по affinity r=ln(x_CO₂)+meanLog(P)−ln p_sat(T). Для сублимации dS/dm_subl=−R*r. При старом relaxation tau600s actual dm_eq*(1−exp(−dt/tau)), если dm_eq=f, конечный остаток f*exp(−dt/tau)>0 при любом finite dt. **Следовательно, из этого закона нельзя вывести конечный момент, когда остаток ровно ноль.** На h75..1200s (half step37.5..600s) доля complete donor при tau600 лишь .0605869.. .6321206. Мы не выдаём fast-equilibrium за продолжение с тем же finite tau, не добавляем неподтверждённый particle radius/heat/mass transfer rate. Это другой, explicit conditional model, а не физическая валидация. Родительский Q147 строгий отказ остаётся точным.
+
+`bridge.py` допускает условный путь только при прежнем sensible exception `sensible finite endpoint domain` и проверенной комбинации: lower finite solid, warm bare ground >200 K, heating, исходный T solid85..200K; исходный implicit sensible bracket кончается на actual material upper boundary и остаток у границы >1e−6. Иные ошибки остаются. 
+1. Определяем equilibrium phase donor **при исходной H без внешнего тепла**: lower gas CO₂ += f, lower ice=0, остальные компоненты/H/ground unchanged. Не произвольный mass cutoff, не ignored tiny f. Точная масса f записана отдельно даже если прибавление в double precision меньше ULP c. Вся начальная и конечная phase path поддерживается 85–200 K; конечный all-gas equilibrium r<0. На fixed loaded weight pressure integral постоянен, c_f растёт, x_CO₂ монотонно растёт, T падает при положительной теплоте сублимации L и положительных теплоёмкостях. Следовательно r вдоль constant-H sublimation path монотонно возрастает, но end r<0 ⇒ весь путь undersaturated; dS/dm_subl=−R*r>0; полным inventory endpoint достигнут phase equilibrium (solid отсутствует). Нет extrapolation через solid >200. Exact latent closure cp*m*(Te−T) = −f*L(T), H conserved, отдельный phase entropy. 
+2. Полученный all-gas lower branch implicit sensible: Q heat into ground, H_l'=H_l−Q, U'=U+Q. Bracket intersection spontaneous heat transfer / initial finite Kdt(T_e−Tg) / actual gas80–400K, bare ground80–400K supported. Solve scalar Q=Kdt*(T_l(Q)−Tg(Q)). При fixed positive heat capacities F'(Q)=1+Kdt*(1/C_air+1/C_g)>0, поэтому единственный root. Независимый closed form Q=Kdt*(Te−Tg)/(1+Kdt*(1/C_air+1/C_g)). Проверка конечного T_lower≥200, T_lower≤Tg_end≤Tg_start, Pc≤p_sat200 (теплый gas phase-safe condition Q117), upper неизменён, следовательно весь тепловой путь (dS/dQ=1/T_g−1/T_l) с Q<0 даёт неотрицательный ΔS. Нет overshoot T. Это root на conditional equilibrium branch, не мгновенная фазовая операция из конечного tau: постановка предполагает fast equilibrium в начале sensible substep и finite implicit sensible за полный dt.
+3. Hydrostatic fixed total loaded stocks (с точностью representable floating inventory), Pi/Ps unchanged, E_l=H_l−Pi*z, E_u=H_u+Pi*z; PiΔz work redistributes energy, not extra source. Ground receives opposite Q. Whole phase+thermal entropy and exact C/NC/E remain previous Q117 tolerances, no competing arbitrary compensating heat. Extra phase conversion debited from `lowerDm` in actual Q117 statistics, `lowerLat` records latent, sensibleS remains combined phase+heat (no duplicate entropy accounting).
+
+If full equilibrium gas endpoint still supersaturated, beyond bounded support, or implicit gas root cannot satisfy supported warm path, no correction. Cold/large donor counterexamples below show it is not blanket deletion of ice. For actual finite-time dynamics require a physically identified sublimation/heat/settling rate law or verified event times; current tau law never exactly completes. No claim measured rate or annual real Mars.
+
+## Контроли
+
+Все пять actual P2 band2 Q147 rejected local inputs (h1200/600/300/150/75s) and full 18-band strict Q135/Q147 actual same state/solar steps: legacy finite branch **rejects exactly as before**, conditional branch full steps pass. Local exact donor and separate entropy/latent/thermal recorded in `controls.json/npz`. 
+- At h75, lower f=3.586134709e−57kg/m², conditional implicit Q=−12.9682668162J/m², final lower 200.0015773957K, combined ΔS+.00110236555. At h1200 f=2.454893663e−55, Q−206.269803573, combined S+.0174929453. Actual S_phase may be numerically zero because tiny f below representable H/stock precision; analytical affinity and explicit debit demonstrate direction without inventing significant entropy.
+- Independent nontrace heldout, same thermal setup but f=0.0001kg/m² and T=199.999 K. Complete donor accepted, exact phase latent −58.9672002868J/m², cooling 199.999→199.99160295K, phase S+.1096878089, implicit sensible Q−206.150537836 and T200.0174631866K, heat S+.0174725456, C/NC/E=0. This verifies actual mass accounting, not just under-ULP traces.
+- Large f=.8kg/m² case at same thermal setup rejects complete sublimation because all-gas final equilibrium would be saturated; f=100kg beyond material support; f=.5kg valid cooling may leave gas root below warm crossing; all fail closed. No proof real sublimation rate.
+- 314 sampled prior accepted Q117 local first/last microsteps (=157 successful cases×2) patched-vs-legacy exact byte parity, archival reproduction tolerance documented in controls. 6 Q135 full-step stage replays and 3 Q147 full-step stage replays patched-vs-current unchanged solver exact; old Q135 archive max abs5.82e−11, Q147 exact. No surprise activation of equilibrium mode on legacy accepted states.
+
+## Actual conditional continuation
+
+Exact source Q147 accepted terminal checkpoint (t511163.9252227074s, global step433, from Ls337.607089 through ~5.75795573395 original sols); preserve actual Q105 calendar index/remainder from archive. One continuous 18-band trajectory, no reset, actual solar, radiation, horizontal, Q135 vertical, Q147 contacts, Q117 cloud/settling. Only new explicit conditional equilibrium sensible branch where old operator would fail. dt cap1200s, unchanged strict guards, retry halving to min60s; if no accepted root, fail closed. Initial target10 additional SOL; checkpoint after every full relative SOL. `continue-index.json` is authoritative on actually accepted duration and reasons, not nominal target. Each checkpoint stores all step states, all scalar ledgers, all equilibrium phase events including raw before/equilibrium/after states, selected full actual stages and vertical packet proofs. Sampled Q135 replay and independent thermodynamic formulas, all event enthalpy/phase/heat ledgers. Q105 archive same macro/time comparison is diagnostic only. No observation fit.
+
+### Reproduce
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B controls.py
+python -B continue.py 10
+python -B blocker.py
+python -B audit.py
+python -B summarize.py
+```
+In clean copy Q153 without generated outputs; existing running checkpoint can be resumed exactly, no loss/reinitialization. Each archive <800k, source hashes and checkpoint SHA. If trajectory reaches next blocker use blocker script (only required on fail-closed output). Strict finite-rate legacy path cannot cross the first Q147 blocker; conditional branch tests the fast-limit numerical route only.
+
+**NO-GO physical model/IX:** finite sublimation kinetics, CO₂ particle opacity and vertical resolution remain unknown. Q111 observed cap excess & NC enrichment not repaired by trace sublimation. Ground frost and airborne condensate separate. No seasonal amplitude or whole-year claim.
+
+### Actual accepted duration and following failure
+
+| additional SOL checkpoint | elapsed since original Q141 start (s) | P Pa | N ground cap 10¹⁵kg | suspended CO₂ kg |
+|---|---:|---:|---:|---:|
+|source Q147|511163.925223|611.778626102|5.381583535|1.06276530e10|
+|1|599939.169223|611.650569983|5.386566727|6.989891005e9|
+|2|688714.413223|611.538237913|5.390938031|9.461697687e9|
+|3|777489.657223|611.440424423|5.394744357|8.063228554e9|
+|4|866264.901223|611.357779929|5.397960394|5.282125767e9|
+|5|955040.145223|611.291748759|5.400529939|6.843934995e9|
+|6|1043815.389223|611.240487728|5.402524717|4.961985494e9|
+|7|1132590.633223|611.205574880|5.403883320|4.783572197e9|
+|7.3897529186 (stopped)|1167191.043668|611.195875007|5.404260782|4.470246009e9|
+
+558 new accepted microsteps, 16 rejected trials (all near final part, no rejected state inserted); total step991, total 13.1477086525 SOL from original Q141 start. Target10 not attained because actual next strict guard. 32 actual conditional complete lower-layer phase events, seven sol1 65°S, 25 sol5 35°N, max donor5.9786225122e−18 kg/m², sum of local events6.3277686788e−17 kg/m² (not global sum; weighted sum in summary). All events tiny relative to realistic condensate populations, unlike independent 1e−4kg/m² control. Last completed macro Ls344.770263; next actual forcing Ls345.032375. 
+
+**New blocker now upper-layer contact/radiation, not lower-layer sensible.** `blocker.py` reproduces each of 5 final trials exact input and forcing, h1200/600/300/150/75s. Upon h1200 C2 35°N band12, lower gas T200.6705532325K, upper T199.9976282131K, trace f=5.761300672e−19 kg/m² (lower ice zero), ground207.554685K. Q147 thermal support to 200K: Qmax305.76398670J/m², initial D=1.832159886e−4, residual D=3.558091513e−5 even at supported endpoint, ΔS+.00501426, exact ledger. Thus old Q123 equal-T and Q147 bounded-heat genuinely fail for the supported fixed-phase interval (not the Q141 overly strict bracketing). Packet transfers ice to hot lower layer outside support. Further at h75 C3 upper T199.99994823K, f8.375515118e−19, Qmax6.674196709J/m² still D9.082942702e−6. At h150 after C2, radiation stage attempts hot upper solid: excess H above H(200)7.68997314J/m², hypothetical all-gas T200.00005965K. Raw unsupported T is not decoded beyond solid EOS.
+
+Diagnostic only, no accept: complete upper-layer equilibrium phase at fixed H for valid contact state has r≈−6.527 and all-gas T still ≈200K; upper donor explicitly converted, then ordinary dry Q105 contact at h1200 heat379.442476579J/m², D1.76e−16, ΔS+.0061888676; h75 heat25.482007845 J/m², D0, ΔS+.00040478446. These are thermodynamic conditional limits, not known sublimation time. At h150 raw radiant heating already crossed solid support; a correct next path must resolve event pre-radiation or combined phase/radiation, not enter unsupported state and simply delete ice. Need extend conditional phase handling to both layers/contact and radiative heat, and ideally identify finite phase kinetics before physical integration. No such extension applied in Q153. 
+
+Final independent QA 19419 assertions, all 558 sequential accepted states, 37 full selected actual stages, 1332 sampled vertical packets/190 proof intervals, all 32 conditional phase events, 48 inherited Q147 bounded-heat contacts (partial sol8), 5 exact previous blocked full-step replays, nontrace root, negative branches and 5 new rejected traces. C/NC max7.419e−12kg/m², cumulative E1.949e−7J/m², post density ≤4.834e−16; all exact calendar/index/remainder continuity. Independent implicit Q error≤3.706e−9 J/m², phase latent≤4.696e−11, combined physical layer energy partition≤1.041e−9, entropy agreement≤1.568e−9, affinity≤1.777e−14. Minimum weighted transport S+1.13689e−6, phase S+2.79397e−9, contact S0. No guard relaxation or extra energy. Q117 archive reproduction max6.592e−17, original-vs-patched exact; current Q135/Q147 stage parity exact. 
+
+Final same-macro Q105 comparator P611.280730414 vs corrected611.195973997Pa, N frost5.400958709 vs5.404256930e15kg. Final 85N lower/column effective NC EF1.495407/1.478979, 0 paired observation diagnostic cells. Total conditional phase conversion weighted4.517634821e−18kg/m², not explanation of excessively large northern frost or observed enrichment. Up/lower net atmospheric solid formation−.003133406/+ .012258353 kg/m², direct ground snowfall .009167597, direct surface deposition .147908170; separate mass pathways. Comparison to Q111 GRS N337.5 3.48±.17e15kg can illustrate original excess, but not a same-Ls residual measurement at endpoint. No new physical or IX acceptance.
