@@ -1,0 +1,3839 @@
+{
+  "scope": "Actual Q162 full step with optical-only table surrogate, exact fallback. Actual errors measured, no universal nonlinear bound.",
+  "tableSHA": "f1e14767b064fba7f0522faa86d1c083520d261a566c4e459330b4a9c9899d0b",
+  "budget": 2e-05,
+  "cases": {
+    "cohortfastresume-last": {
+      "source": "Q-162/cohortfastresume-last.npz",
+      "sourceSHA": "3b3afd1838483d7a16562da7a50301fb0a4d27738279cb565788b70701249a5b",
+      "archiveFieldsExact": 114,
+      "params": {
+        "var": 0.1,
+        "bins": 3,
+        "alpha": 1.0,
+        "broad": true,
+        "reverse": true
+      },
+      "exactTiming": [
+        {
+          "cpu": 69.827408942,
+          "wall": 35.006537134999974,
+          "rssInitial": 225468416,
+          "rssPeak": 261156864,
+          "rssFinal": 261156864,
+          "rssSamples": 1557,
+          "maxRSSKiB": 254496,
+          "columns": 25,
+          "positiveCohorts": 284
+        },
+        {
+          "cpu": 69.69611322200001,
+          "wall": 30.370077097999967,
+          "rssInitial": 266706944,
+          "rssPeak": 267669504,
+          "rssFinal": 267665408,
+          "rssSamples": 1353,
+          "maxRSSKiB": 260768,
+          "columns": 25,
+          "positiveCohorts": 284
+        },
+        {
+          "cpu": 66.41015117200001,
+          "wall": 30.534391147999997,
+          "rssInitial": 267763712,
+          "rssPeak": 268251136,
+          "rssFinal": 268251136,
+          "rssSamples": 1383,
+          "maxRSSKiB": 261280,
+          "columns": 25,
+          "positiveCohorts": 284
+        }
+      ],
+      "comparisons": {
+        "finite": {
+          "fields": {
+            "q": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "s": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "I": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "N": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "U": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "Ng": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "frozen": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "layerHeat": {
+              "abs": 5.4569682106375694e-12,
+              "relativeToMax": 3.181522598397993e-16,
+              "bitwise": false
+            },
+            "surfaceHeat": {
+              "abs": 7.275957614183426e-12,
+              "relativeToMax": 2.1451427503377954e-16,
+              "bitwise": false
+            },
+            "deepHeat": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ASR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "OLR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "incident": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "sensible": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "conductive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "spectralPressure": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optTau": {
+              "abs": 1.0481827581480054e-17,
+              "relativeToMax": 5.7338143113943185e-18,
+              "bitwise": false
+            },
+            "optDelta": {
+              "abs": 5.6843418860808015e-12,
+              "relativeToMax": 4.679381491371705e-16,
+              "bitwise": false
+            },
+            "ice_settled": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "liquid_settled": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "deposited": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "evaporated": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "condensate_energy": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "vapour_energy": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "grant": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundAngular": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundMomentum": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleRate": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleV": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleKn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixMass": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixConductance": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixRelax": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixGeometry": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_F": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_FE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_Fspecies": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_FJP": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_FJA": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_St": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_Si": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_phase_delta": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixFree": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "faceI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "faceN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "faceU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localQ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "preMicroI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "preMicroN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "preMicroU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phaseChange": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phaseRelease": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phaseBorn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "representationErrors": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "endR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "endRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "endKnD": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "endMa": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            }
+          },
+          "kinds": {
+            "exact-budget-or-unvalidated": 137,
+            "finite-bound": 147
+          },
+          "maxMomentError": {
+            "exact-budget-or-unvalidated": 0.0,
+            "finite-bound": 1.1860213688543002
+          },
+          "maxWeightedMomentError": 6.599390941278804e-15,
+          "maxColumnBudget": 1.9928973906632548e-05,
+          "maxColumnFluxWm2": 2.842170943040401e-14,
+          "maxTauError": 1.0481827581480054e-17,
+          "violations": [],
+          "finiteAccepted": 147,
+          "empiricalAccepted": 0,
+          "actualFluxErrorWm2": {
+            "ASR": 0.0,
+            "OLR": 0.0,
+            "layerHeat": 2.7284841053187846e-14,
+            "surfaceHeat": 3.637978807091713e-14,
+            "optDelta": 2.842170943040401e-14
+          },
+          "timing": [
+            {
+              "cpu": 36.438345549000005,
+              "wall": 17.246638400999984,
+              "rssInitial": 261337088,
+              "rssPeak": 263020544,
+              "rssFinal": 263020544,
+              "rssSamples": 787,
+              "maxRSSKiB": 256288,
+              "columns": 25,
+              "positiveCohorts": 284
+            }
+          ],
+          "queryArchive": {
+            "kinds": [
+              "exact-budget-or-unvalidated",
+              "finite-bound"
+            ],
+            "archive": {
+              "file": "cohortfastresume-last-finite-queries.npz",
+              "bytes": 481799,
+              "sha256": "1a6e7dcddad7bacbb616d2469ae711ff6814dc526ffd6a1b4e9c12853186efb3",
+              "arrays": {
+                "coords": {
+                  "shape": [
+                    284,
+                    7
+                  ],
+                  "sha256": "c2d62a023cf7d8124ce32926b7e8120bb6e855740e3e968605523c2152794362"
+                },
+                "ref": {
+                  "shape": [
+                    284,
+                    37,
+                    3
+                  ],
+                  "sha256": "5261c415d251d24879c1f306544d305d6c9cccb976ffd86fc5e66c883f95c410"
+                },
+                "approx": {
+                  "shape": [
+                    284,
+                    37,
+                    3
+                  ],
+                  "sha256": "009645e61c6367d9fafb2c939cbd3a7b8c976a47f3234cd99d15d9ce1b391390"
+                },
+                "cell": {
+                  "shape": [
+                    284,
+                    4
+                  ],
+                  "sha256": "9ca8918fe8f4af5bd0be895ff44d0a6a002ea768fe503f6131ef555dea4e4964"
+                }
+              }
+            }
+          },
+          "outputArchive": {
+            "file": "cohortfastresume-last-finite-state.npz",
+            "bytes": 122983,
+            "sha256": "9b2e97d7c9a7599832c1cfb4e7f1b06bde68728c0453b419abc7ef836f6bbdd4",
+            "arrays": {
+              "q": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "d8a9a4b21bced865c8e325219346190f5067cfadefb503fd862c8b77b019aa2c"
+              },
+              "s": {
+                "shape": [
+                  320,
+                  4
+                ],
+                "sha256": "87627f4f05abdd41867bdee8f258110ba052638b5a0b38eff1f289b12dedf10f"
+              },
+              "I": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "400f082fca09d7e4e4dbc9a44156209d88fc985c2f82759d94139a0e600bccf9"
+              },
+              "N": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "4654e852ff575c43abaed6cefa62fe3c9cd583aadef98e81dc32462401b9bdf1"
+              },
+              "U": {
+                "shape": [
+                  320,
+                  2,
+                  2,
+                  2
+                ],
+                "sha256": "e5120a1e04ccaf3a38b8e678d7cdd5148e11be03d7ac275d29155f0a12b5950a"
+              },
+              "Ng": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "888f7eb7336a32e418f63be6bc9381a1300d5e9d367eac2accc13c06af16041c"
+              },
+              "frozen": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "4adbc8a1fc8d5ee5929d77b98f7b257bcd77e73ecdcb2d0174666386f9cbd973"
+              },
+              "rad_dq": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "460446fafd107cca9bba573b1240dee3991ca245abdbfde60bf584262c074911"
+              },
+              "layerHeat": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "6f61c1ffabc981b8b809dda1c060eddf4540b9904c8a49cc769220057e6a7d2b"
+              },
+              "surfaceHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "c95d9a38dc62146b58f05f65f9a84b389ef71cf90a1d6fdf7e688c9a8b6a8fc5"
+              },
+              "deepHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "58b2f1800da6aab72cb6ff622076e67cfdb67b049368537e794a1a5f761665e0"
+              },
+              "ASR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "6dc3fd8a183a509f98450aada31bec58e4b109296c04dbbc250816a61156c654"
+              },
+              "OLR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "4e31e01213be39d79d943fbe31dab40443434d5616b58d2c010e1f1ea17f07b4"
+              },
+              "optTau": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "433930470b3063efdf8ce695644e640777a067aff47573b16f59318d1fa33dc3"
+              },
+              "optDelta": {
+                "shape": [
+                  320,
+                  8
+                ],
+                "sha256": "6af3ea1567ef51f9a694c3f2929b223ca3a4b5e669b9eb2e952acedddabad1ce"
+              },
+              "fallCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "0aa9b5c9725a46cf77cdafa6735242a8556fb2f1ee2674626a2ca90177add02c"
+              },
+              "groundCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "7bff0935bb41bc010ebe6301ce1c627609bae953ad747ecd4cf03299ad0fb0fb"
+              },
+              "phaseChange": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "177cd352799ea06a9a9c294277372f3287b48f12224d58ff5c0bad671b54cbfb"
+              },
+              "phaseRelease": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "c44c0f7a438a5d2a61db74fcf4f8e2fde337d80484c0e3d1cc77d73f210b782f"
+              },
+              "phaseBorn": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+              }
+            }
+          },
+          "goActual": true
+        },
+        "hybrid": {
+          "fields": {
+            "q": {
+              "abs": 0.0008005499839782715,
+              "relativeToMax": 1.1494913313557472e-12,
+              "bitwise": false
+            },
+            "s": {
+              "abs": 0.0030360985547304153,
+              "relativeToMax": 7.353208875730217e-11,
+              "bitwise": false
+            },
+            "I": {
+              "abs": 1.0964146257563812e-13,
+              "relativeToMax": 2.332995120256966e-12,
+              "bitwise": false
+            },
+            "N": {
+              "abs": 2.384185791015625e-07,
+              "relativeToMax": 4.215426829356359e-15,
+              "bitwise": false
+            },
+            "U": {
+              "abs": 0.000240325927734375,
+              "relativeToMax": 2.056986404342023e-14,
+              "bitwise": false
+            },
+            "Ng": {
+              "abs": 3.003515303134918e-07,
+              "relativeToMax": 8.798088199700859e-14,
+              "bitwise": false
+            },
+            "frozen": {
+              "abs": 0.0008005499839782715,
+              "relativeToMax": 1.1494913313557472e-12,
+              "bitwise": false
+            },
+            "mix_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_work": {
+              "abs": 0.00010296186201230739,
+              "relativeToMax": 4.4255573966518236e-08,
+              "bitwise": false
+            },
+            "rad_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dE": {
+              "abs": 0.0007041692733764648,
+              "relativeToMax": 4.713579088609783e-08,
+              "bitwise": false
+            },
+            "rad_dq": {
+              "abs": 0.0008071064949035645,
+              "relativeToMax": 4.705593754142166e-08,
+              "bitwise": false
+            },
+            "rad_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_error": {
+              "abs": 3.5011908039450645e-08,
+              "relativeToMax": 0.39773525643674834,
+              "bitwise": false
+            },
+            "rad_product": {
+              "abs": 4.583853296935558e-09,
+              "relativeToMax": 0.6367631208025869,
+              "bitwise": false
+            },
+            "ground_work": {
+              "abs": 3.590784558582527e-08,
+              "relativeToMax": 1.3989106266379626e-10,
+              "bitwise": false
+            },
+            "ground_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dE": {
+              "abs": 2.8014183044433594e-06,
+              "relativeToMax": 1.4036569163307552e-10,
+              "bitwise": false
+            },
+            "ground_dq": {
+              "abs": 2.86102294921875e-06,
+              "relativeToMax": 1.4090966453656295e-10,
+              "bitwise": false
+            },
+            "ground_dJ": {
+              "abs": 0.000732421875,
+              "relativeToMax": 1.8072272116433544e-10,
+              "bitwise": false
+            },
+            "ground_error": {
+              "abs": 2.39225774745222e-08,
+              "relativeToMax": 0.21862506055032283,
+              "bitwise": false
+            },
+            "ground_product": {
+              "abs": 4.363414518593345e-09,
+              "relativeToMax": 0.6236993962263593,
+              "bitwise": false
+            },
+            "phase_work": {
+              "abs": 4.193111635686364e-08,
+              "relativeToMax": 2.967836830615564e-11,
+              "bitwise": false
+            },
+            "phase_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dE": {
+              "abs": 5.960464477539063e-08,
+              "relativeToMax": 4.2187491154832175e-11,
+              "bitwise": false
+            },
+            "phase_dq": {
+              "abs": 1.6937840019437544e-13,
+              "relativeToMax": 3.6926611050343554e-11,
+              "bitwise": false
+            },
+            "phase_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_error": {
+              "abs": 4.193111635686364e-08,
+              "relativeToMax": 0.988343426764564,
+              "bitwise": false
+            },
+            "phase_product": {
+              "abs": 4.852903634500194e-09,
+              "relativeToMax": 0.7888656905208566,
+              "bitwise": false
+            },
+            "layerHeat": {
+              "abs": 0.0008071018964983523,
+              "relativeToMax": 4.7055669445055706e-08,
+              "bitwise": false
+            },
+            "surfaceHeat": {
+              "abs": 0.0030360984574144823,
+              "relativeToMax": 8.951212940738625e-08,
+              "bitwise": false
+            },
+            "deepHeat": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ASR": {
+              "abs": 0.0008588736018282361,
+              "relativeToMax": 9.722918024733925e-09,
+              "bitwise": false
+            },
+            "OLR": {
+              "abs": 0.0027200437907595187,
+              "relativeToMax": 5.893961487718086e-08,
+              "bitwise": false
+            },
+            "incident": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "sensible": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "conductive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "spectralPressure": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optTau": {
+              "abs": 7.744023065864766e-08,
+              "relativeToMax": 4.236168734665768e-08,
+              "bitwise": false
+            },
+            "optDelta": {
+              "abs": 0.002720043789850024,
+              "relativeToMax": 2.239155001762296e-07,
+              "bitwise": false
+            },
+            "ice_settled": {
+              "abs": 5.085992391129501e-16,
+              "relativeToMax": 1.0517832283635074e-12,
+              "bitwise": false
+            },
+            "liquid_settled": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "deposited": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "evaporated": {
+              "abs": 8.734757708794838e-13,
+              "relativeToMax": 1.3891132677769732e-10,
+              "bitwise": false
+            },
+            "condensate_energy": {
+              "abs": 5.678657544194721e-11,
+              "relativeToMax": 3.7723163949529054e-13,
+              "bitwise": false
+            },
+            "vapour_energy": {
+              "abs": 2.8354515961837023e-06,
+              "relativeToMax": 1.3947357560936807e-10,
+              "bitwise": false
+            },
+            "grant": {
+              "abs": 8.734757708794838e-13,
+              "relativeToMax": 1.3891132677769732e-10,
+              "bitwise": false
+            },
+            "groundAngular": {
+              "abs": 1.6616468201391399e-09,
+              "relativeToMax": 5.89838339471993e-13,
+              "bitwise": false
+            },
+            "groundMomentum": {
+              "abs": 4.676814491233472e-15,
+              "relativeToMax": 1.0518390470266964e-12,
+              "bitwise": false
+            },
+            "settleRate": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleV": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleKn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixMass": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixConductance": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixRelax": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixGeometry": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_F": {
+              "abs": 0.02750396728515625,
+              "relativeToMax": 6.690539798550361e-13,
+              "bitwise": false
+            },
+            "h_FE": {
+              "abs": 9297.0,
+              "relativeToMax": 1.3477772844623032e-12,
+              "bitwise": false
+            },
+            "h_Fspecies": {
+              "abs": 0.02750396728515625,
+              "relativeToMax": 6.690539798562866e-13,
+              "bitwise": false
+            },
+            "h_FJP": {
+              "abs": 441581568.0,
+              "relativeToMax": 1.0033670806140683e-12,
+              "bitwise": false
+            },
+            "h_FJA": {
+              "abs": 16224256.0,
+              "relativeToMax": 6.273828676191905e-13,
+              "bitwise": false
+            },
+            "h_St": {
+              "abs": 4096.0,
+              "relativeToMax": 2.3019636945144282e-17,
+              "bitwise": false
+            },
+            "h_Si": {
+              "abs": 343211008.0,
+              "relativeToMax": 1.915043031713612e-11,
+              "bitwise": false
+            },
+            "h_work": {
+              "abs": 3.6240589906810783e-07,
+              "relativeToMax": 2.0108976740657687e-12,
+              "bitwise": false
+            },
+            "h_phi": {
+              "abs": 1.110827270167647e-06,
+              "relativeToMax": 2.2385513841605777e-12,
+              "bitwise": false
+            },
+            "h_phase_delta": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixFree": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundCohortI": {
+              "abs": 2.9343931798320178e-16,
+              "relativeToMax": 1.0652348535159987e-12,
+              "bitwise": false
+            },
+            "groundCohortN": {
+              "abs": 3.0011869966983795e-07,
+              "relativeToMax": 1.0652589564797192e-12,
+              "bitwise": false
+            },
+            "groundR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundRe": {
+              "abs": 8.693046282814976e-12,
+              "relativeToMax": 5.2183636248958e-12,
+              "bitwise": false
+            },
+            "groundPacket": {
+              "abs": 5.678657544194721e-11,
+              "relativeToMax": 3.7723163949529054e-13,
+              "bitwise": false
+            },
+            "faceI": {
+              "abs": 2.400483936071396e-07,
+              "relativeToMax": 8.903790508926504e-13,
+              "bitwise": false
+            },
+            "faceN": {
+              "abs": 245.5,
+              "relativeToMax": 4.936543165037226e-13,
+              "bitwise": false
+            },
+            "faceU": {
+              "abs": 220392.0,
+              "relativeToMax": 1.0010855231088266e-12,
+              "bitwise": false
+            },
+            "localI": {
+              "abs": 2.983724378680108e-16,
+              "relativeToMax": 6.756567618768788e-15,
+              "bitwise": false
+            },
+            "localN": {
+              "abs": 2.980232238769531e-07,
+              "relativeToMax": 5.266554717862688e-15,
+              "bitwise": false
+            },
+            "localU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localQ": {
+              "abs": 0.0008071064949035645,
+              "relativeToMax": 1.1569985699117275e-12,
+              "bitwise": false
+            },
+            "preMicroI": {
+              "abs": 2.42861286636753e-16,
+              "relativeToMax": 5.516834033040088e-15,
+              "bitwise": false
+            },
+            "preMicroN": {
+              "abs": 2.384185791015625e-07,
+              "relativeToMax": 4.215426829356359e-15,
+              "bitwise": false
+            },
+            "preMicroU": {
+              "abs": 0.000240325927734375,
+              "relativeToMax": 2.056986404342023e-14,
+              "bitwise": false
+            },
+            "phaseChange": {
+              "abs": 1.0988432386227487e-13,
+              "relativeToMax": 3.694644042051749e-11,
+              "bitwise": false
+            },
+            "phaseRelease": {
+              "abs": 1.3871215287508676e-10,
+              "relativeToMax": 6.170231533429312e-13,
+              "bitwise": false
+            },
+            "phaseBorn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "representationErrors": {
+              "abs": 6.938893903907228e-18,
+              "relativeToMax": 1.0,
+              "bitwise": false
+            },
+            "endR": {
+              "abs": 1.7726705520137997e-16,
+              "relativeToMax": 2.290219096949714e-12,
+              "bitwise": false
+            },
+            "endRe": {
+              "abs": 1.2470691146404533e-11,
+              "relativeToMax": 7.166447270376119e-12,
+              "bitwise": false
+            },
+            "endKnD": {
+              "abs": 2.0111273757450476e-12,
+              "relativeToMax": 4.465579699766341e-12,
+              "bitwise": false
+            },
+            "endMa": {
+              "abs": 6.207707958783004e-15,
+              "relativeToMax": 3.933509845351585e-12,
+              "bitwise": false
+            }
+          },
+          "kinds": {
+            "empirical": 97,
+            "exact-budget-or-unvalidated": 40,
+            "finite-bound": 147
+          },
+          "maxMomentError": {
+            "empirical": 1.1523293864458564,
+            "exact-budget-or-unvalidated": 0.0,
+            "finite-bound": 1.1860213688543002
+          },
+          "maxWeightedMomentError": 2.4053327573950572e-06,
+          "maxColumnBudget": 1.9928974316655933e-05,
+          "maxColumnFluxWm2": 1.360021894925012e-05,
+          "maxTauError": 7.744023065864766e-08,
+          "violations": [],
+          "finiteAccepted": 147,
+          "empiricalAccepted": 97,
+          "actualFluxErrorWm2": {
+            "ASR": 4.29436800914118e-06,
+            "OLR": 1.3600218953797594e-05,
+            "layerHeat": 4.035509482491761e-06,
+            "surfaceHeat": 1.5180492287072411e-05,
+            "optDelta": 1.360021894925012e-05
+          },
+          "timing": [
+            {
+              "cpu": 17.954967241000006,
+              "wall": 9.439578392000044,
+              "rssInitial": 264474624,
+              "rssPeak": 265191424,
+              "rssFinal": 265187328,
+              "rssSamples": 368,
+              "maxRSSKiB": 258464,
+              "columns": 25,
+              "positiveCohorts": 284
+            },
+            {
+              "cpu": 18.802293634999984,
+              "wall": 8.551891811999951,
+              "rssInitial": 266518528,
+              "rssPeak": 266702848,
+              "rssFinal": 266649600,
+              "rssSamples": 346,
+              "maxRSSKiB": 259872,
+              "columns": 25,
+              "positiveCohorts": 284
+            },
+            {
+              "cpu": 16.66842791199997,
+              "wall": 9.971157661999996,
+              "rssInitial": 268316672,
+              "rssPeak": 268378112,
+              "rssFinal": 268353536,
+              "rssSamples": 419,
+              "maxRSSKiB": 261408,
+              "columns": 25,
+              "positiveCohorts": 284
+            }
+          ],
+          "queryArchive": {
+            "kinds": [
+              "empirical",
+              "exact-budget-or-unvalidated",
+              "finite-bound"
+            ],
+            "archive": {
+              "file": "cohortfastresume-last-hybrid-queries.npz",
+              "bytes": 482566,
+              "sha256": "cbef9cfc031ce91d45ab47f57ab18394c7087c622329b16f4456c28cbef572a2",
+              "arrays": {
+                "coords": {
+                  "shape": [
+                    284,
+                    7
+                  ],
+                  "sha256": "308815239639af57959e8957cf70cf2533ddd0f5edda1921a983a6e1f6b79a45"
+                },
+                "ref": {
+                  "shape": [
+                    284,
+                    37,
+                    3
+                  ],
+                  "sha256": "5261c415d251d24879c1f306544d305d6c9cccb976ffd86fc5e66c883f95c410"
+                },
+                "approx": {
+                  "shape": [
+                    284,
+                    37,
+                    3
+                  ],
+                  "sha256": "40b60e85a7cfd6b9f52efc726b54b91bdbf99942ac5f72f07db7e454eabcd2dc"
+                },
+                "cell": {
+                  "shape": [
+                    284,
+                    4
+                  ],
+                  "sha256": "9ca8918fe8f4af5bd0be895ff44d0a6a002ea768fe503f6131ef555dea4e4964"
+                }
+              }
+            }
+          },
+          "outputArchive": {
+            "file": "cohortfastresume-last-hybrid-state.npz",
+            "bytes": 122969,
+            "sha256": "e3bee2359ce1662109317497fc1a99f1c29b64cb1112c6b1f5f9d3bd6ad33205",
+            "arrays": {
+              "q": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "50fd9c9519ccc86a4c9484eda5332cb48d6bb5c2a8a514414b5674ab48d1d9ad"
+              },
+              "s": {
+                "shape": [
+                  320,
+                  4
+                ],
+                "sha256": "50803766359d355d19361c1b88c38ac65118fc2f4c6d1748101e2d0c2c0011b9"
+              },
+              "I": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "e5a319f80d47c0f5edcf5bb308aa3e015944887dbeb2254db466da66112a7d70"
+              },
+              "N": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "efbaca6dc2894d329df3e18e892378f7df501eed37299f86048b4f51f4a4a5f8"
+              },
+              "U": {
+                "shape": [
+                  320,
+                  2,
+                  2,
+                  2
+                ],
+                "sha256": "d453c8256eded1646c9fe7ff0a9ae52519a951ec8a24e58d1b8d9c91f5f9adc9"
+              },
+              "Ng": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "3b8c843f64bccab2bd37e5397518656ff12c3b437891662f9175cba5e827ef42"
+              },
+              "frozen": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "5dc67d6e8b0d431ae78ad5254071b4a52508aa9e66e59861fa70c0fd69978e6b"
+              },
+              "rad_dq": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "61e5c41dd5ef81ee0130943b4fdd8cd5ee5c1e71abfda9d2179863135eeaedbd"
+              },
+              "layerHeat": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "6ae34f38f0c81319598b56fa1ce234d613410170546bcb4bdf116cccb5d51b52"
+              },
+              "surfaceHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "4b547f8bd52164ba791a04e1acc77c0f0eee346100ecda85c675ba68acf069b0"
+              },
+              "deepHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "58b2f1800da6aab72cb6ff622076e67cfdb67b049368537e794a1a5f761665e0"
+              },
+              "ASR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "7a446349c21722c9fc6d99a1db1685d51393f2fc3c8c2582547a14cb0da7ca6d"
+              },
+              "OLR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "26c827b0bc6802652425a69698717746f763f36d5588d8f686ccf8d493396fe3"
+              },
+              "optTau": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "e2f920a6cb331874b5646eea41febeae778dfb694610f31c0354a0170a79a904"
+              },
+              "optDelta": {
+                "shape": [
+                  320,
+                  8
+                ],
+                "sha256": "40ee6aaaa6007b9431be20a42eb04d29f6b718be900a9d32b6fe0e6c5428cc3a"
+              },
+              "fallCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "0aa9b5c9725a46cf77cdafa6735242a8556fb2f1ee2674626a2ca90177add02c"
+              },
+              "groundCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "c5d94a62a02394e519135b007080a281868442e83630db1e8235337d8b5484f0"
+              },
+              "phaseChange": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "b09a7f8aa24810587173a4c8520054e460bb81ec7b9dc9bb2532acd76258355b"
+              },
+              "phaseRelease": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "23cc6e4c5b75abe0816c45261959b45bd74b2b426cc7606b28902e92c2a16745"
+              },
+              "phaseBorn": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+              }
+            }
+          },
+          "goActual": true
+        }
+      },
+      "exactOutputArchive": {
+        "file": "cohortfastresume-last-exact-state.npz",
+        "bytes": 122985,
+        "sha256": "677cca8a88b8fd02c69b9facd8ea47fd31ed50e183bd2bb5ecf5404bd5f5c406",
+        "arrays": {
+          "q": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "d8a9a4b21bced865c8e325219346190f5067cfadefb503fd862c8b77b019aa2c"
+          },
+          "s": {
+            "shape": [
+              320,
+              4
+            ],
+            "sha256": "87627f4f05abdd41867bdee8f258110ba052638b5a0b38eff1f289b12dedf10f"
+          },
+          "I": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "400f082fca09d7e4e4dbc9a44156209d88fc985c2f82759d94139a0e600bccf9"
+          },
+          "N": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "4654e852ff575c43abaed6cefa62fe3c9cd583aadef98e81dc32462401b9bdf1"
+          },
+          "U": {
+            "shape": [
+              320,
+              2,
+              2,
+              2
+            ],
+            "sha256": "e5120a1e04ccaf3a38b8e678d7cdd5148e11be03d7ac275d29155f0a12b5950a"
+          },
+          "Ng": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "888f7eb7336a32e418f63be6bc9381a1300d5e9d367eac2accc13c06af16041c"
+          },
+          "frozen": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "4adbc8a1fc8d5ee5929d77b98f7b257bcd77e73ecdcb2d0174666386f9cbd973"
+          },
+          "rad_dq": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "460446fafd107cca9bba573b1240dee3991ca245abdbfde60bf584262c074911"
+          },
+          "layerHeat": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "3a9136f7884ec9932bfe289acb09825fead1d378163d62f3a36f995769e51bbc"
+          },
+          "surfaceHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "1ab1a56c6949b9c10aeb75fa9fc4357717bd0be5d81570f19268ebddee8af9b7"
+          },
+          "deepHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "58b2f1800da6aab72cb6ff622076e67cfdb67b049368537e794a1a5f761665e0"
+          },
+          "ASR": {
+            "shape": [
+              320
+            ],
+            "sha256": "6dc3fd8a183a509f98450aada31bec58e4b109296c04dbbc250816a61156c654"
+          },
+          "OLR": {
+            "shape": [
+              320
+            ],
+            "sha256": "4e31e01213be39d79d943fbe31dab40443434d5616b58d2c010e1f1ea17f07b4"
+          },
+          "optTau": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "c8a3dbad2350d71ba4fe15082f039a5603d92c4523fd1ae27435351d5c96c8b8"
+          },
+          "optDelta": {
+            "shape": [
+              320,
+              8
+            ],
+            "sha256": "f72740b6d9625f69bf6449b3b6d47a249bcd488e7256183e6834baca176a3222"
+          },
+          "fallCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "0aa9b5c9725a46cf77cdafa6735242a8556fb2f1ee2674626a2ca90177add02c"
+          },
+          "groundCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "7bff0935bb41bc010ebe6301ce1c627609bae953ad747ecd4cf03299ad0fb0fb"
+          },
+          "phaseChange": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "177cd352799ea06a9a9c294277372f3287b48f12224d58ff5c0bad671b54cbfb"
+          },
+          "phaseRelease": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "c44c0f7a438a5d2a61db74fcf4f8e2fde337d80484c0e3d1cc77d73f210b782f"
+          },
+          "phaseBorn": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+          }
+        }
+      },
+      "selected": "hybrid",
+      "medians": {
+        "exact": {
+          "cpu": 69.69611322200001,
+          "wall": 30.534391147999997,
+          "rssPeak": 267669504
+        },
+        "hybrid": {
+          "cpu": 17.954967241000006,
+          "wall": 9.439578392000044,
+          "rssPeak": 266702848
+        }
+      },
+      "selectedRatio": {
+        "cpu": 0.257617913122484,
+        "wall": 0.3091457873270329
+      }
+    },
+    "cohortfastresume-first": {
+      "source": "Q-162/cohortfastresume-first.npz",
+      "sourceSHA": "7752f13765163d71718718230749a1199a131eaf0102ffacaddd5f0457cad750",
+      "archiveFieldsExact": 114,
+      "params": {
+        "var": 0.1,
+        "bins": 3,
+        "alpha": 1.0,
+        "broad": true,
+        "reverse": false
+      },
+      "exactTiming": [
+        {
+          "cpu": 54.47466942599999,
+          "wall": 23.651467966999974,
+          "rssInitial": 268533760,
+          "rssPeak": 268599296,
+          "rssFinal": 268546048,
+          "rssSamples": 1086,
+          "maxRSSKiB": 261664,
+          "columns": 21,
+          "positiveCohorts": 230
+        }
+      ],
+      "comparisons": {
+        "hybrid": {
+          "fields": {
+            "q": {
+              "abs": 0.0005137920379638672,
+              "relativeToMax": 7.365123574133509e-13,
+              "bitwise": false
+            },
+            "s": {
+              "abs": 0.0020606592297554016,
+              "relativeToMax": 4.9915218408635546e-11,
+              "bitwise": false
+            },
+            "I": {
+              "abs": 9.975353876257032e-14,
+              "relativeToMax": 2.24416333180754e-12,
+              "bitwise": false
+            },
+            "N": {
+              "abs": 2.60770320892334e-07,
+              "relativeToMax": 4.591975877751198e-15,
+              "bitwise": false
+            },
+            "U": {
+              "abs": 0.0001373291015625,
+              "relativeToMax": 1.17638723872345e-14,
+              "bitwise": false
+            },
+            "Ng": {
+              "abs": 3.7159770727157593e-07,
+              "relativeToMax": 1.1864193456621407e-13,
+              "bitwise": false
+            },
+            "frozen": {
+              "abs": 0.0005137920379638672,
+              "relativeToMax": 7.365123574133509e-13,
+              "bitwise": false
+            },
+            "mix_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_work": {
+              "abs": 6.437904517042625e-05,
+              "relativeToMax": 2.7958228004421923e-08,
+              "bitwise": false
+            },
+            "rad_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dE": {
+              "abs": 0.00045424699783325195,
+              "relativeToMax": 3.0573977558478126e-08,
+              "bitwise": false
+            },
+            "rad_dq": {
+              "abs": 0.0005186200141906738,
+              "relativeToMax": 3.04039364735585e-08,
+              "bitwise": false
+            },
+            "rad_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_error": {
+              "abs": 3.495506462058984e-08,
+              "relativeToMax": 0.3803263601638728,
+              "bitwise": false
+            },
+            "rad_product": {
+              "abs": 3.624109012889676e-09,
+              "relativeToMax": 0.5169712793733682,
+              "bitwise": false
+            },
+            "ground_work": {
+              "abs": 8.401130457968975e-08,
+              "relativeToMax": 3.3395557580104743e-10,
+              "bitwise": false
+            },
+            "ground_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dE": {
+              "abs": 4.470348358154297e-06,
+              "relativeToMax": 2.2832375812383636e-10,
+              "bitwise": false
+            },
+            "ground_dq": {
+              "abs": 4.5299530029296875e-06,
+              "relativeToMax": 2.2742619151852074e-10,
+              "bitwise": false
+            },
+            "ground_dJ": {
+              "abs": 0.0009765625,
+              "relativeToMax": 2.4500060892880096e-10,
+              "bitwise": false
+            },
+            "ground_error": {
+              "abs": 4.4030457502231e-08,
+              "relativeToMax": 0.8658262494087536,
+              "bitwise": false
+            },
+            "ground_product": {
+              "abs": 3.715797375263637e-09,
+              "relativeToMax": 0.5502336143277331,
+              "bitwise": false
+            },
+            "phase_work": {
+              "abs": 5.999436325510032e-08,
+              "relativeToMax": 4.2473639200325525e-11,
+              "bitwise": false
+            },
+            "phase_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dE": {
+              "abs": 5.960464477539063e-08,
+              "relativeToMax": 4.219773391099934e-11,
+              "bitwise": false
+            },
+            "phase_dq": {
+              "abs": 1.5371037775935292e-13,
+              "relativeToMax": 3.351747352655373e-11,
+              "bitwise": false
+            },
+            "phase_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_error": {
+              "abs": 2.901997621879676e-08,
+              "relativeToMax": 0.6548964812091009,
+              "bitwise": false
+            },
+            "phase_product": {
+              "abs": 4.193021874154823e-09,
+              "relativeToMax": 0.8960068161970063,
+              "bitwise": false
+            },
+            "layerHeat": {
+              "abs": 0.0005186242306081112,
+              "relativeToMax": 3.040418365970553e-08,
+              "bitwise": false
+            },
+            "surfaceHeat": {
+              "abs": 0.0020606600801329478,
+              "relativeToMax": 6.111311507132787e-08,
+              "bitwise": false
+            },
+            "deepHeat": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ASR": {
+              "abs": 0.0005872877954971045,
+              "relativeToMax": 6.645168948913835e-09,
+              "bitwise": false
+            },
+            "OLR": {
+              "abs": 0.001978652559046168,
+              "relativeToMax": 4.310700327363162e-08,
+              "bitwise": false
+            },
+            "incident": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "sensible": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "conductive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "spectralPressure": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optTau": {
+              "abs": 5.343171427503143e-08,
+              "relativeToMax": 3.024982930822631e-08,
+              "bitwise": false
+            },
+            "optDelta": {
+              "abs": 0.0019786525626841467,
+              "relativeToMax": 1.6451187877471226e-07,
+              "bitwise": false
+            },
+            "ice_settled": {
+              "abs": 5.935464793271894e-16,
+              "relativeToMax": 1.3428995590655944e-12,
+              "bitwise": false
+            },
+            "liquid_settled": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "deposited": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "evaporated": {
+              "abs": 1.381325609450812e-12,
+              "relativeToMax": 2.239593320183175e-10,
+              "bitwise": false
+            },
+            "condensate_energy": {
+              "abs": 6.659206519543659e-11,
+              "relativeToMax": 4.840836774124955e-13,
+              "bitwise": false
+            },
+            "vapour_energy": {
+              "abs": 4.492078005569056e-06,
+              "relativeToMax": 2.2529621167012401e-10,
+              "bitwise": false
+            },
+            "grant": {
+              "abs": 1.381325609450812e-12,
+              "relativeToMax": 2.239593320183175e-10,
+              "bitwise": false
+            },
+            "groundAngular": {
+              "abs": 1.4242687029764056e-09,
+              "relativeToMax": 6.212347083803674e-13,
+              "bitwise": false
+            },
+            "groundMomentum": {
+              "abs": 5.5528498466017595e-15,
+              "relativeToMax": 1.3427225545559105e-12,
+              "bitwise": false
+            },
+            "settleRate": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleV": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleKn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixMass": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixConductance": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixRelax": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixGeometry": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_F": {
+              "abs": 0.017650604248046875,
+              "relativeToMax": 4.3563641687323463e-13,
+              "bitwise": false
+            },
+            "h_FE": {
+              "abs": 5908.0,
+              "relativeToMax": 8.695282298081695e-13,
+              "bitwise": false
+            },
+            "h_Fspecies": {
+              "abs": 0.01764678955078125,
+              "relativeToMax": 4.3554226593021195e-13,
+              "bitwise": false
+            },
+            "h_FJP": {
+              "abs": 202113024.0,
+              "relativeToMax": 4.597756662237834e-13,
+              "bitwise": false
+            },
+            "h_FJA": {
+              "abs": 13025280.0,
+              "relativeToMax": 5.089995795974108e-13,
+              "bitwise": false
+            },
+            "h_St": {
+              "abs": 4096.0,
+              "relativeToMax": 2.297902849900186e-17,
+              "bitwise": false
+            },
+            "h_Si": {
+              "abs": 207755264.0,
+              "relativeToMax": 1.1856147165229785e-11,
+              "bitwise": false
+            },
+            "h_work": {
+              "abs": 2.075339580187574e-07,
+              "relativeToMax": 1.1365771546695823e-12,
+              "bitwise": false
+            },
+            "h_phi": {
+              "abs": 5.577312549576163e-07,
+              "relativeToMax": 1.0985903791370803e-12,
+              "bitwise": false
+            },
+            "h_phase_delta": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixFree": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundCohortI": {
+              "abs": 3.391384395534658e-16,
+              "relativeToMax": 1.3607418488405834e-12,
+              "bitwise": false
+            },
+            "groundCohortN": {
+              "abs": 3.7177233025431633e-07,
+              "relativeToMax": 1.360690422273175e-12,
+              "bitwise": false
+            },
+            "groundR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundRe": {
+              "abs": 3.3075764349632664e-12,
+              "relativeToMax": 2.0697914476080956e-12,
+              "bitwise": false
+            },
+            "groundPacket": {
+              "abs": 6.659206519543659e-11,
+              "relativeToMax": 4.840836774124955e-13,
+              "bitwise": false
+            },
+            "faceI": {
+              "abs": 1.6530975699424744e-07,
+              "relativeToMax": 6.274123309095334e-13,
+              "bitwise": false
+            },
+            "faceN": {
+              "abs": 181.25,
+              "relativeToMax": 3.654670955641913e-13,
+              "bitwise": false
+            },
+            "faceU": {
+              "abs": 155352.0,
+              "relativeToMax": 7.143127740002311e-13,
+              "bitwise": false
+            },
+            "localI": {
+              "abs": 3.400058012914542e-16,
+              "relativeToMax": 8.173739796303292e-15,
+              "bitwise": false
+            },
+            "localN": {
+              "abs": 3.725290298461914e-07,
+              "relativeToMax": 6.556720037087703e-15,
+              "bitwise": false
+            },
+            "localU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localQ": {
+              "abs": 0.0005186200141906738,
+              "relativeToMax": 7.420544594666302e-13,
+              "bitwise": false
+            },
+            "preMicroI": {
+              "abs": 2.42861286636753e-16,
+              "relativeToMax": 5.856557350618041e-15,
+              "bitwise": false
+            },
+            "preMicroN": {
+              "abs": 2.60770320892334e-07,
+              "relativeToMax": 4.591975877751198e-15,
+              "bitwise": false
+            },
+            "preMicroU": {
+              "abs": 0.0001373291015625,
+              "relativeToMax": 1.17638723872345e-14,
+              "bitwise": false
+            },
+            "phaseChange": {
+              "abs": 9.999640004920707e-14,
+              "relativeToMax": 3.353394253622099e-11,
+              "bitwise": false
+            },
+            "phaseRelease": {
+              "abs": 4.589537638821639e-10,
+              "relativeToMax": 5.925337997147344e-13,
+              "bitwise": false
+            },
+            "phaseBorn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "representationErrors": {
+              "abs": 1.0408340855860843e-17,
+              "relativeToMax": 1.5,
+              "bitwise": false
+            },
+            "endR": {
+              "abs": 1.5924219408380846e-16,
+              "relativeToMax": 2.091198089808668e-12,
+              "bitwise": false
+            },
+            "endRe": {
+              "abs": 5.67501601267395e-12,
+              "relativeToMax": 3.4063865209806046e-12,
+              "bitwise": false
+            },
+            "endKnD": {
+              "abs": 1.3633399964518844e-12,
+              "relativeToMax": 3.158130110095107e-12,
+              "bitwise": false
+            },
+            "endMa": {
+              "abs": 2.680147770384167e-15,
+              "relativeToMax": 1.7447085065479679e-12,
+              "bitwise": false
+            }
+          },
+          "kinds": {
+            "empirical": 90,
+            "exact-budget-or-unvalidated": 37,
+            "finite-bound": 103
+          },
+          "maxMomentError": {
+            "empirical": 1.1373183103169908,
+            "exact-budget-or-unvalidated": 0.0,
+            "finite-bound": 1.1871902680175475
+          },
+          "maxWeightedMomentError": 1.968415240636503e-06,
+          "maxColumnBudget": 1.7105092043548066e-05,
+          "maxColumnFluxWm2": 9.893262813420733e-06,
+          "maxTauError": 5.343171427503143e-08,
+          "violations": [],
+          "finiteAccepted": 103,
+          "empiricalAccepted": 90,
+          "actualFluxErrorWm2": {
+            "ASR": 2.9364389774855225e-06,
+            "OLR": 9.89326279523084e-06,
+            "layerHeat": 2.593121153040556e-06,
+            "surfaceHeat": 1.030330040066474e-05,
+            "optDelta": 9.893262813420733e-06
+          },
+          "timing": [
+            {
+              "cpu": 16.217511887,
+              "wall": 8.012834386000009,
+              "rssInitial": 268574720,
+              "rssPeak": 268722176,
+              "rssFinal": 268668928,
+              "rssSamples": 297,
+              "maxRSSKiB": 261792,
+              "columns": 21,
+              "positiveCohorts": 230
+            }
+          ],
+          "queryArchive": {
+            "kinds": [
+              "empirical",
+              "exact-budget-or-unvalidated",
+              "finite-bound"
+            ],
+            "archive": {
+              "file": "cohortfastresume-first-hybrid-queries.npz",
+              "bytes": 391384,
+              "sha256": "895f6ea2fd97d11b3b5d7ac9f8f6b408c1cc0155e54cee6f10d0ab59123da779",
+              "arrays": {
+                "coords": {
+                  "shape": [
+                    230,
+                    7
+                  ],
+                  "sha256": "804705587bd4fe3740813b437a1241f731cf0cf7a70162d896f53c34f7a58bfd"
+                },
+                "ref": {
+                  "shape": [
+                    230,
+                    37,
+                    3
+                  ],
+                  "sha256": "518c2416accf24fde1f53fb38ff85146af4e3aecc4ce29a7684396280e92298a"
+                },
+                "approx": {
+                  "shape": [
+                    230,
+                    37,
+                    3
+                  ],
+                  "sha256": "2f6ec8ffd5ba5e4c74ae5e063626716d50c4ce7b533d6cd5158a00d77d6c4387"
+                },
+                "cell": {
+                  "shape": [
+                    230,
+                    4
+                  ],
+                  "sha256": "a81b9216d2a94307fe938fb4214f34f28bc0d6f2c3d7f054424cd64188ddbec9"
+                }
+              }
+            }
+          },
+          "outputArchive": {
+            "file": "cohortfastresume-first-hybrid-state.npz",
+            "bytes": 121414,
+            "sha256": "10e9d0e5bbb9ea6ea5b2e541342ccb0742ea5990ece2657438af626c005be22d",
+            "arrays": {
+              "q": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "7a8175b3b813f9d954db6c2bcf4af125fbd852c272e21a8c23504ac0cec699c3"
+              },
+              "s": {
+                "shape": [
+                  320,
+                  4
+                ],
+                "sha256": "03c1f470181bf376202d9e91d76f65c12db2bfa2913ceb2ada5bcb38bcf15b9f"
+              },
+              "I": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "40a89bb970f84d9b097db82e62517301b89944909c2aa87f41da10cfad0bc33a"
+              },
+              "N": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "f7d45d8f7710a7e69f6bdeab40e700c9af249d03a035f9a28fe463e3a41f80fb"
+              },
+              "U": {
+                "shape": [
+                  320,
+                  2,
+                  2,
+                  2
+                ],
+                "sha256": "4749e42f5189e22cf8df47daa8909f4366d9ebb896987c551188f7c2d4290a88"
+              },
+              "Ng": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "94cb213d7d9244b6dbba83806287bf5a0d975e998d14204d50af2021a715979e"
+              },
+              "frozen": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "1acb06d35d19b9aec6278c76da25129bbedd035f0d1038dfa7610b1afd989923"
+              },
+              "rad_dq": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "321765ab5b6a25539e28eaf651bd6dcac9150d1f61e2ed39e1be82c4c8e3fdd7"
+              },
+              "layerHeat": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "dc283c7b559a79256de5fbfd117043535f0432d9d859349a417fdefaa0775239"
+              },
+              "surfaceHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "c60cf34082fa9ee6d10890b8bcaaa42f89814b0f365c75f84bae39aeda9fbb00"
+              },
+              "deepHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "c282f3e7b4ba2d6a54b76df7e9a19cff417d87f2f02d9a17e48eb3a00c8bc7a7"
+              },
+              "ASR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "a5f83af753fd703ab10cc14ec2e0c26a243edee43032c9a50c08ec2e3f2dedef"
+              },
+              "OLR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "fdc5bed64a485a9c97055c8784fbc91dffdf87132527320b6670ab58c7b7e19e"
+              },
+              "optTau": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "257c29a0592db1806fcdc7d9274fca152ab1b0029d1ead3dc5aa2583a041cd29"
+              },
+              "optDelta": {
+                "shape": [
+                  320,
+                  8
+                ],
+                "sha256": "6e56310910a2217de5a8b74e08a19741f489a6c16c3f55b75cd86fe1a3670d1d"
+              },
+              "fallCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "c98cf8f39c56576b956579fb0634a3f777b423864e7116bfd4c0f983801112f4"
+              },
+              "groundCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "68ac83ed8d510c437d7a2bd17eb60ee698825c195d3f66e856220e5949fb90a6"
+              },
+              "phaseChange": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "5ea9cd00e60d81d0792ee2058c1d6e2ffde2173aeb750b295e5ae1be711bd051"
+              },
+              "phaseRelease": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "6d72647c4340eed2a9f6f9047b6b63f6717720d99e7cc9029e47766561c89ee3"
+              },
+              "phaseBorn": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+              }
+            }
+          },
+          "goActual": true
+        }
+      },
+      "exactOutputArchive": {
+        "file": "cohortfastresume-first-exact-state.npz",
+        "bytes": 121417,
+        "sha256": "95a66c1565caca7ddd94de65564918b787154011cb4e6e565f9cb476cf48f31a",
+        "arrays": {
+          "q": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "414e3a9796755ec40ad4753ae6ed692f0395d9fc832c7020a1baf0730816e3a3"
+          },
+          "s": {
+            "shape": [
+              320,
+              4
+            ],
+            "sha256": "4051400237edd50a0aef9359b62623cb7774bab998d2a7b2ea8ae76e115c168f"
+          },
+          "I": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "1c03bd15ee7974a5d818006afad6e386315a6658fd95c0c38b41701351b8455f"
+          },
+          "N": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "baa6846c50c649a92c7a1f0b16e34a7847487d81bd5b2bd0b08dfa2b7deb071b"
+          },
+          "U": {
+            "shape": [
+              320,
+              2,
+              2,
+              2
+            ],
+            "sha256": "915a40212493d239e93b74f21d384cf5ea968cb57f893f23aa17d0512532f765"
+          },
+          "Ng": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "e8b2d15a23112fd8214df3d923ab80655d07f1f41b5764bdf89557e8078ca5d9"
+          },
+          "frozen": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "e109ba6fb14b3de8cff916ba63ea7a2570ee8dced75936de6d5709fc5a5bb7a3"
+          },
+          "rad_dq": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "ff3436a110164b9c479b56dbe3b65ed6a6cb255707371a05e64cc2e46bf31613"
+          },
+          "layerHeat": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "f9732cb32ff5dd919c658df46314066dc25d1d8979235cf1e68864d6de8108ac"
+          },
+          "surfaceHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "96b17b911dc6126c3c538c33e4d86a4610550f04d598834037449fea784db660"
+          },
+          "deepHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "c282f3e7b4ba2d6a54b76df7e9a19cff417d87f2f02d9a17e48eb3a00c8bc7a7"
+          },
+          "ASR": {
+            "shape": [
+              320
+            ],
+            "sha256": "1f23d0c7aba8a0d03e2c6f5e1395f6c81fa7cf69cfd0b01a5fdb54704d53740a"
+          },
+          "OLR": {
+            "shape": [
+              320
+            ],
+            "sha256": "9414c9e6759301f9b4e5c25fe0aa63f60aee67a2e5614be95e824e3b1cd9c1c8"
+          },
+          "optTau": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "265eb8bf5b9d5cf3525fc47422b1b70fb9cbd949d59e650f5a57ea942299bbb3"
+          },
+          "optDelta": {
+            "shape": [
+              320,
+              8
+            ],
+            "sha256": "f58b31eba1a69586a8428562af26e42abeb57db0ff6facfb5d7666b8973f560c"
+          },
+          "fallCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "c98cf8f39c56576b956579fb0634a3f777b423864e7116bfd4c0f983801112f4"
+          },
+          "groundCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "25c31371e7bb6d5481598ce95c6234c997eee310d43175f8beee713425443a18"
+          },
+          "phaseChange": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "a51f4739c32f348cb2dac9691e6349cc9fedd39fdc523ccce23f1a8d927877d8"
+          },
+          "phaseRelease": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "31e1279fbc3aa07ca7096d577a6e4c62dc80e498a8646af77d3f10c8fb2efe8f"
+          },
+          "phaseBorn": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+          }
+        }
+      }
+    },
+    "cohortfast-first": {
+      "source": "Q-162/cohortfast-first.npz",
+      "sourceSHA": "56e208a716b0b8f7763dc90d4a660f366960e59fac9c64bbb9eda19e013fa308",
+      "archiveFieldsExact": 114,
+      "params": {
+        "var": 0.1,
+        "bins": 3,
+        "alpha": 1.0,
+        "broad": true,
+        "reverse": false
+      },
+      "exactTiming": [
+        {
+          "cpu": 4.8280117429999905,
+          "wall": 4.033913478999921,
+          "rssInitial": 269774848,
+          "rssPeak": 271142912,
+          "rssFinal": 271142912,
+          "rssSamples": 156,
+          "maxRSSKiB": 264224,
+          "columns": 3,
+          "positiveCohorts": 36
+        }
+      ],
+      "comparisons": {
+        "hybrid": {
+          "fields": {
+            "q": {
+              "abs": 0.0002703070640563965,
+              "relativeToMax": 3.695772919512452e-13,
+              "bitwise": false
+            },
+            "s": {
+              "abs": 0.00047618523240089417,
+              "relativeToMax": 1.156180216520093e-11,
+              "bitwise": false
+            },
+            "I": {
+              "abs": 1.7042270372691348e-13,
+              "relativeToMax": 2.3155556795507125e-11,
+              "bitwise": false
+            },
+            "N": {
+              "abs": 7.450580596923828e-08,
+              "relativeToMax": 1.4450579545699685e-15,
+              "bitwise": false
+            },
+            "U": {
+              "abs": 5.91278076171875e-05,
+              "relativeToMax": 5.3012643610318795e-15,
+              "bitwise": false
+            },
+            "Ng": {
+              "abs": 1.0243093129247427e-07,
+              "relativeToMax": 1.2477867553047079e-12,
+              "bitwise": false
+            },
+            "frozen": {
+              "abs": 0.0002703070640563965,
+              "relativeToMax": 3.695772919512452e-13,
+              "bitwise": false
+            },
+            "mix_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mix_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_work": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dE": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dq": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_error": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fall_product": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_work": {
+              "abs": 3.201494860149978e-05,
+              "relativeToMax": 1.6782722711562772e-08,
+              "bitwise": false
+            },
+            "rad_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_dE": {
+              "abs": 0.0002257823944091797,
+              "relativeToMax": 1.6867257408652277e-08,
+              "bitwise": false
+            },
+            "rad_dq": {
+              "abs": 0.00025784969329833984,
+              "relativeToMax": 1.693025259808976e-08,
+              "bitwise": false
+            },
+            "rad_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "rad_error": {
+              "abs": 3.366585588082671e-08,
+              "relativeToMax": 0.34168405117506967,
+              "bitwise": false
+            },
+            "rad_product": {
+              "abs": 4.930143404635601e-09,
+              "relativeToMax": 0.6914001466789962,
+              "bitwise": false
+            },
+            "ground_work": {
+              "abs": 2.062059820673312e-07,
+              "relativeToMax": 1.016384268052972e-09,
+              "bitwise": false
+            },
+            "ground_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ground_dE": {
+              "abs": 1.430511474609375e-05,
+              "relativeToMax": 1.0228409519084906e-09,
+              "bitwise": false
+            },
+            "ground_dq": {
+              "abs": 1.4483928680419922e-05,
+              "relativeToMax": 1.018798467799658e-09,
+              "bitwise": false
+            },
+            "ground_dJ": {
+              "abs": 0.003662109375,
+              "relativeToMax": 1.0471903306635862e-09,
+              "bitwise": false
+            },
+            "ground_error": {
+              "abs": 1.8684865474728057e-08,
+              "relativeToMax": 0.14904999481774278,
+              "bitwise": false
+            },
+            "ground_product": {
+              "abs": 2.4102746465359814e-09,
+              "relativeToMax": 0.36532190320287766,
+              "bitwise": false
+            },
+            "phase_work": {
+              "abs": 7.665926204936113e-08,
+              "relativeToMax": 1.0205145071130811e-10,
+              "bitwise": false
+            },
+            "phase_phi": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_dE": {
+              "abs": 1.1920928955078125e-07,
+              "relativeToMax": 1.5869551325772556e-10,
+              "bitwise": false
+            },
+            "phase_dq": {
+              "abs": 2.68590705232441e-13,
+              "relativeToMax": 1.0995973437773489e-10,
+              "bitwise": false
+            },
+            "phase_dJ": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "phase_error": {
+              "abs": 3.763966560654808e-08,
+              "relativeToMax": 1.021311901999708,
+              "bitwise": false
+            },
+            "phase_product": {
+              "abs": 1.3874753082565583e-09,
+              "relativeToMax": 0.3692490491530115,
+              "bitwise": false
+            },
+            "layerHeat": {
+              "abs": 0.00025787220874917693,
+              "relativeToMax": 1.6931730948755062e-08,
+              "bitwise": false
+            },
+            "surfaceHeat": {
+              "abs": 0.0004906237227260135,
+              "relativeToMax": 1.4447169345946061e-08,
+              "bitwise": false
+            },
+            "deepHeat": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "ASR": {
+              "abs": 0.00010877257591346279,
+              "relativeToMax": 1.2306817872086778e-09,
+              "bitwise": false
+            },
+            "OLR": {
+              "abs": 0.0007464680711564142,
+              "relativeToMax": 1.7899371445708965e-08,
+              "bitwise": false
+            },
+            "incident": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "sensible": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "conductive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "spectralPressure": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "optTau": {
+              "abs": 1.7041640726078197e-08,
+              "relativeToMax": 3.0947267148060295e-08,
+              "bitwise": false
+            },
+            "optDelta": {
+              "abs": 0.0007464680720659089,
+              "relativeToMax": 1.263638075550279e-07,
+              "bitwise": false
+            },
+            "ice_settled": {
+              "abs": 4.5550043771547255e-17,
+              "relativeToMax": 1.1944425073538161e-12,
+              "bitwise": false
+            },
+            "liquid_settled": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "deposited": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "evaporated": {
+              "abs": 4.449800770911505e-12,
+              "relativeToMax": 1.0089703101673597e-09,
+              "bitwise": false
+            },
+            "condensate_energy": {
+              "abs": 5.645262035613996e-12,
+              "relativeToMax": 4.776776596687329e-13,
+              "bitwise": false
+            },
+            "vapour_energy": {
+              "abs": 1.4439705410040915e-05,
+              "relativeToMax": 1.0148441792953027e-09,
+              "bitwise": false
+            },
+            "grant": {
+              "abs": 4.449800770911505e-12,
+              "relativeToMax": 1.0089703101673597e-09,
+              "bitwise": false
+            },
+            "groundAngular": {
+              "abs": 3.9051428757375106e-10,
+              "relativeToMax": 1.1945181318359054e-12,
+              "bitwise": false
+            },
+            "groundMomentum": {
+              "abs": 4.580754178751256e-16,
+              "relativeToMax": 1.1944836616982985e-12,
+              "bitwise": false
+            },
+            "settleRate": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleV": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleKn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "settleRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundActive": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixMass": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixConductance": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixRelax": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixGeometry": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "h_F": {
+              "abs": 0.005656242370605469,
+              "relativeToMax": 1.5592763038085362e-13,
+              "bitwise": false
+            },
+            "h_FE": {
+              "abs": 2739.5,
+              "relativeToMax": 4.4404359318361524e-13,
+              "bitwise": false
+            },
+            "h_Fspecies": {
+              "abs": 0.005656242370605469,
+              "relativeToMax": 1.559276303808546e-13,
+              "bitwise": false
+            },
+            "h_FJP": {
+              "abs": 109051904.0,
+              "relativeToMax": 2.4819254317873503e-13,
+              "bitwise": false
+            },
+            "h_FJA": {
+              "abs": 4475904.0,
+              "relativeToMax": 1.7194131138341002e-13,
+              "bitwise": false
+            },
+            "h_St": {
+              "abs": 12288.0,
+              "relativeToMax": 6.739080688213813e-17,
+              "bitwise": false
+            },
+            "h_Si": {
+              "abs": 100836736.0,
+              "relativeToMax": 1.0109536625689482e-11,
+              "bitwise": false
+            },
+            "h_work": {
+              "abs": 2.1189589460846037e-07,
+              "relativeToMax": 1.0313355058364575e-12,
+              "bitwise": false
+            },
+            "h_phi": {
+              "abs": 2.7271744329482317e-07,
+              "relativeToMax": 3.9033560463214955e-13,
+              "bitwise": false
+            },
+            "h_phase_delta": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "mixFree": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortI": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallCohortN": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallRe": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "fallPacket": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundCohortI": {
+              "abs": 3.4558944247975454e-17,
+              "relativeToMax": 1.1784286058692098e-12,
+              "bitwise": false
+            },
+            "groundCohortN": {
+              "abs": 1.0243093129247427e-07,
+              "relativeToMax": 1.2477867553047079e-12,
+              "bitwise": false
+            },
+            "groundR": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "groundRe": {
+              "abs": 1.0333955913210957e-12,
+              "relativeToMax": 1.818799241447972e-12,
+              "bitwise": false
+            },
+            "groundPacket": {
+              "abs": 5.645262035613996e-12,
+              "relativeToMax": 4.776776596687329e-13,
+              "bitwise": false
+            },
+            "faceI": {
+              "abs": 6.082700565457344e-09,
+              "relativeToMax": 1.0496300824352201e-13,
+              "bitwise": false
+            },
+            "faceN": {
+              "abs": 45.125,
+              "relativeToMax": 1.0180414299083962e-13,
+              "bitwise": false
+            },
+            "faceU": {
+              "abs": 65352.0,
+              "relativeToMax": 3.4101885142085273e-13,
+              "bitwise": false
+            },
+            "localI": {
+              "abs": 3.469446951953614e-17,
+              "relativeToMax": 5.126315259567162e-15,
+              "bitwise": false
+            },
+            "localN": {
+              "abs": 9.685754776000977e-08,
+              "relativeToMax": 1.8710566423180795e-15,
+              "bitwise": false
+            },
+            "localU": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "localQ": {
+              "abs": 0.00027233362197875977,
+              "relativeToMax": 3.7116528131420684e-13,
+              "bitwise": false
+            },
+            "preMicroI": {
+              "abs": 3.209238430557093e-17,
+              "relativeToMax": 4.760896344504927e-15,
+              "bitwise": false
+            },
+            "preMicroN": {
+              "abs": 7.450580596923828e-08,
+              "relativeToMax": 1.4450579545699685e-15,
+              "bitwise": false
+            },
+            "preMicroU": {
+              "abs": 5.91278076171875e-05,
+              "relativeToMax": 5.3012643610318795e-15,
+              "bitwise": false
+            },
+            "phaseChange": {
+              "abs": 1.704131627477956e-13,
+              "relativeToMax": 1.0985780804332182e-10,
+              "bitwise": false
+            },
+            "phaseRelease": {
+              "abs": 2.2737367544323206e-11,
+              "relativeToMax": 2.8336067013188166e-15,
+              "bitwise": false
+            },
+            "phaseBorn": {
+              "abs": 0.0,
+              "relativeToMax": 0.0,
+              "bitwise": true
+            },
+            "representationErrors": {
+              "abs": 1.0408340855860843e-17,
+              "relativeToMax": 2.0,
+              "bitwise": false
+            },
+            "endR": {
+              "abs": 6.952344787109627e-16,
+              "relativeToMax": 1.3112270546715663e-11,
+              "bitwise": false
+            },
+            "endRe": {
+              "abs": 3.955724636739433e-12,
+              "relativeToMax": 6.411505025968063e-12,
+              "bitwise": false
+            },
+            "endKnD": {
+              "abs": 5.924150059399835e-12,
+              "relativeToMax": 1.5203956577449456e-11,
+              "bitwise": false
+            },
+            "endMa": {
+              "abs": 7.053873544299316e-15,
+              "relativeToMax": 8.294671729579604e-12,
+              "bitwise": false
+            }
+          },
+          "kinds": {
+            "empirical": 25,
+            "exact-budget-or-unvalidated": 11
+          },
+          "maxMomentError": {
+            "empirical": 1.1509844424394853,
+            "exact-budget-or-unvalidated": 0.0
+          },
+          "maxWeightedMomentError": 1.048156747664251e-06,
+          "maxColumnBudget": 6.7768805720257995e-06,
+          "maxColumnFluxWm2": 3.7323403603295446e-06,
+          "maxTauError": 1.7041640726078197e-08,
+          "violations": [],
+          "finiteAccepted": 0,
+          "empiricalAccepted": 25,
+          "actualFluxErrorWm2": {
+            "ASR": 5.43862879567314e-07,
+            "OLR": 3.7323403557820712e-06,
+            "layerHeat": 1.2893610437458846e-06,
+            "surfaceHeat": 2.4531186136300675e-06,
+            "optDelta": 3.7323403603295446e-06
+          },
+          "timing": [
+            {
+              "cpu": 3.5924994439999978,
+              "wall": 3.358852375000083,
+              "rssInitial": 271507456,
+              "rssPeak": 271548416,
+              "rssFinal": 271507456,
+              "rssSamples": 129,
+              "maxRSSKiB": 264608,
+              "columns": 3,
+              "positiveCohorts": 36
+            }
+          ],
+          "queryArchive": {
+            "kinds": [
+              "empirical",
+              "exact-budget-or-unvalidated"
+            ],
+            "archive": {
+              "file": "cohortfast-first-hybrid-queries.npz",
+              "bytes": 62826,
+              "sha256": "d606a87a9ef389fb901730e360ae51cd00bcc751dcbeba49a8cb57d6319add42",
+              "arrays": {
+                "coords": {
+                  "shape": [
+                    36,
+                    7
+                  ],
+                  "sha256": "854d47b85e331c9da0e82f94531e75047c6f3bc33c42754b528f05bd4dd7276b"
+                },
+                "ref": {
+                  "shape": [
+                    36,
+                    37,
+                    3
+                  ],
+                  "sha256": "72d254257b36405070fc6e31663e0cdc10586f670b330c0f18eeaac6377f14c7"
+                },
+                "approx": {
+                  "shape": [
+                    36,
+                    37,
+                    3
+                  ],
+                  "sha256": "b7ffb8676b10402181e2e3fec4b1c79e01ffd0a634a67d1cef63f9982d5afadc"
+                },
+                "cell": {
+                  "shape": [
+                    36,
+                    4
+                  ],
+                  "sha256": "9b3cb5da48d584b5d8b563a1d922b7b26463fec390a387559cc9850dd1a6b5fb"
+                }
+              }
+            }
+          },
+          "outputArchive": {
+            "file": "cohortfast-first-hybrid-state.npz",
+            "bytes": 111869,
+            "sha256": "520d32e644c5d8fbfd8633d91cf5e9af5a7dc452c5056fc0cc5c14e40e7f8fc2",
+            "arrays": {
+              "q": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "8a526e37a3ed1bf3fb29d870a8ab27848c9107f54d418ff54d70ab37564ae6d2"
+              },
+              "s": {
+                "shape": [
+                  320,
+                  4
+                ],
+                "sha256": "73bb2444bb99de51fcc310641956c4515c537aaa080c94a7b96cb6acece2c9b0"
+              },
+              "I": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "51999ca0770f010c6fc0106f3bf5efa1d5cb1193ea57654563d6190cd7fc9121"
+              },
+              "N": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "9020078d0711e825d2223544d638f13b3fab0070a3efaf01ac60b3de8ae75985"
+              },
+              "U": {
+                "shape": [
+                  320,
+                  2,
+                  2,
+                  2
+                ],
+                "sha256": "e12350a9dd6a1c7153b4bfdd14417e83f51d050f7c08a8fb2eff1f380bc7b273"
+              },
+              "Ng": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "3c12ae18352b9ca3f6c39ef244de8be70008f6ade1b563a1707d5d3b3d8afd32"
+              },
+              "frozen": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "e80d17a6ee40e6c9a0de30bd648483472964aad56d930f72942856dabd5fbd95"
+              },
+              "rad_dq": {
+                "shape": [
+                  320,
+                  2,
+                  8
+                ],
+                "sha256": "81572013a060935d34dac6823beeec60d3d67b48ded56d263eecc6d8109b1098"
+              },
+              "layerHeat": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "c20ceb0b7161c4e778fa5916300a70260949f036d5a1ad81f52321ae464c3a1e"
+              },
+              "surfaceHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "ebdbd1a5292e9e1261e9b46b8c0db34721f55902e6b0cca94f5902ff1c8cee80"
+              },
+              "deepHeat": {
+                "shape": [
+                  320
+                ],
+                "sha256": "d5a8c0dd18b5eba776d91d62d68362841a902f9c30f70aaa40082f4da2659c13"
+              },
+              "ASR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "9398f46d53968f796f4d1a473e021a837e4f936d3751c5102cdae2d9f8755d85"
+              },
+              "OLR": {
+                "shape": [
+                  320
+                ],
+                "sha256": "d5a8c02968c17bf1fcccf3b3566b63b93c2cca98b40a654ef8ebaef63bd54b55"
+              },
+              "optTau": {
+                "shape": [
+                  320,
+                  2
+                ],
+                "sha256": "cf7e26470462b5c11899a0419f13e5067942ad8d2331c795ff452db5ca47e257"
+              },
+              "optDelta": {
+                "shape": [
+                  320,
+                  8
+                ],
+                "sha256": "ec2051daedd5da917c46e5c51b1debdb3ca9e680256a8a6e21b841bf7fbc9d6e"
+              },
+              "fallCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "e9860370a38786af0f875a185a5188d4c9ae46b7c07056d439351d05f66a0e6d"
+              },
+              "groundCohortI": {
+                "shape": [
+                  320,
+                  6
+                ],
+                "sha256": "ac958a9dcdf0c65b93b3152af576966375367ddf9ad601a48b0c788847d10b61"
+              },
+              "phaseChange": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "18f8e30518c38ced4d82dfc58532153e1465ca92f63fef56b2cb545e97fa2f2d"
+              },
+              "phaseRelease": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "d3d1d3e5426f79b2e614c62020125dbadb36c9abe4e99758a7f668c136020f27"
+              },
+              "phaseBorn": {
+                "shape": [
+                  320,
+                  2,
+                  6
+                ],
+                "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+              }
+            }
+          },
+          "goActual": true
+        }
+      },
+      "exactOutputArchive": {
+        "file": "cohortfast-first-exact-state.npz",
+        "bytes": 111865,
+        "sha256": "805c33030f52d182545b915a416a977609dd12a0fc84c241c945210f54759dd1",
+        "arrays": {
+          "q": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "f2d4fa0cece4355f03b9ca6ab3a41fa47e5423245e990ef870129ba67f8ad482"
+          },
+          "s": {
+            "shape": [
+              320,
+              4
+            ],
+            "sha256": "35e3035aba54c73b4e55162ea853e18267b54dbdd7a3583bab552a21a4d6b26d"
+          },
+          "I": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "fbb36d919d8af2150a7f21b90049c972c4546f67fdd8cd0c3429d167a450d162"
+          },
+          "N": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "d14f02daaf96ec8589e7c31257e4f640cfa5d4ebb6055effd2e5600de6df5653"
+          },
+          "U": {
+            "shape": [
+              320,
+              2,
+              2,
+              2
+            ],
+            "sha256": "939a137cb3b31da65168e91c0d89de609d845072f5d5e4405259d8dc3f94cfca"
+          },
+          "Ng": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "3b74051722ce2213f7dfc54558368d56bc495e8e17049cdbea12edff452006a2"
+          },
+          "frozen": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "de0036843773abfd1d254a8129c5a95b0e4c63f5cdf05bef3c2c79e6331b142b"
+          },
+          "rad_dq": {
+            "shape": [
+              320,
+              2,
+              8
+            ],
+            "sha256": "0d7ec3ce55596d6ffd4033b5619e7d7a48af28afd6e313db464fd7eb8e8df3c4"
+          },
+          "layerHeat": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "0c04ee47311e4513cabf1e6d027659b2f9d1dd9d00ee56bbdaf2a8a71b6461f7"
+          },
+          "surfaceHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "65f7bf63fdabfdd3101ddad12e848259d3ef3f3da2b2db7c2fb8f93d7ab67deb"
+          },
+          "deepHeat": {
+            "shape": [
+              320
+            ],
+            "sha256": "d5a8c0dd18b5eba776d91d62d68362841a902f9c30f70aaa40082f4da2659c13"
+          },
+          "ASR": {
+            "shape": [
+              320
+            ],
+            "sha256": "70ef2003c964ebaf54385897508c749f1b167c3876af699d23b87e3bde8b21fc"
+          },
+          "OLR": {
+            "shape": [
+              320
+            ],
+            "sha256": "ee221e8ed3840c8a7c2c07bce0756bec1ba539221aa0dc14e6789bed3e71928e"
+          },
+          "optTau": {
+            "shape": [
+              320,
+              2
+            ],
+            "sha256": "2fea013d42c10e82dcd17d02644395beecccc1da03d93dcd0bc6dff7c4e28499"
+          },
+          "optDelta": {
+            "shape": [
+              320,
+              8
+            ],
+            "sha256": "8293edac4dbf4164a5a0b550c499935b7d73108696a37001967ca8597aac9077"
+          },
+          "fallCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "e9860370a38786af0f875a185a5188d4c9ae46b7c07056d439351d05f66a0e6d"
+          },
+          "groundCohortI": {
+            "shape": [
+              320,
+              6
+            ],
+            "sha256": "f264b5e124d81b10943f8b3f7cca11f86530983bd99d8e74faf7713d7701c865"
+          },
+          "phaseChange": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "f3d233ee64af20b4fe8e052b496f7dbd283b3f165e5bea562764c4161ce29c02"
+          },
+          "phaseRelease": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "b8e487fc7893ac52d5443c85064de1cd9320d4b5a560c68c99da23ac2ccc0632"
+          },
+          "phaseBorn": {
+            "shape": [
+              320,
+              2,
+              6
+            ],
+            "sha256": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+          }
+        }
+      }
+    }
+  },
+  "status": "complete"
+}
