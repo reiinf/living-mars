@@ -1,0 +1,465 @@
+{
+  "scope": "Observed served Q142 browser-test DOM, 2026-12-31 UTC; browser wall/worker durations transcribed to 0.1 ms; parity metrics exactly transcribed; no raw array export or HTTP byte digest exposed",
+  "url": "https://reiinf.github.io/living-mars/docs/research/Q-142/browser-test.html",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "initMs": 300.3,
+  "animationFrames": 366,
+  "guards": [
+    {
+      "label": "nonfinite",
+      "error": "finite optical input"
+    },
+    {
+      "label": "liquid",
+      "error": "finite water-ice-only cloud; no liquid optics"
+    },
+    {
+      "label": "trace",
+      "error": "actual Q101 trace dry optical limits"
+    },
+    {
+      "label": "temp",
+      "error": "actual Q101 trace dry optical limits"
+    },
+    {
+      "label": "surfaceTemp",
+      "error": "finite optical boundary"
+    },
+    {
+      "label": "pressure",
+      "error": "gas table no extrapolation"
+    },
+    {
+      "label": "solarAngle",
+      "error": "finite optical boundary"
+    },
+    {
+      "label": "negativeStock",
+      "error": "finite constituent stock"
+    },
+    {
+      "label": "slant",
+      "error": "finite optical slant numerical support"
+    }
+  ],
+  "cases": [
+    {
+      "name": "archive22-both",
+      "wallMs": [
+        15.5,
+        6.1,
+        6.7
+      ],
+      "workerMs": [
+        14.7,
+        5.4,
+        6
+      ],
+      "parity": {
+        "count": 418,
+        "exact": 235,
+        "maxAbs": 1.9895196601282805e-12,
+        "maxScaled": 0.003138416565208695,
+        "worst": 194
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28198,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.001794527737614318,
+        "worst": 20467
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "archive22-clear",
+      "wallMs": [
+        4.8,
+        4.4,
+        4.4
+      ],
+      "workerMs": [
+        4.3,
+        4,
+        3.9
+      ],
+      "parity": {
+        "count": 418,
+        "exact": 280,
+        "maxAbs": 1.7053025658242404e-13,
+        "maxScaled": 0.000374434308110469,
+        "worst": 59
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28348,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.0002801356391840695,
+        "worst": 20467
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "archive22-sw_only",
+      "wallMs": [
+        5.2,
+        5.3,
+        5
+      ],
+      "workerMs": [
+        4.7,
+        4.9,
+        4.8
+      ],
+      "parity": {
+        "count": 418,
+        "exact": 230,
+        "maxAbs": 1.9895196601282805e-12,
+        "maxScaled": 0.003138416565208695,
+        "worst": 194
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28322,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.001794527737614318,
+        "worst": 20467
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "archive22-lw_abs",
+      "wallMs": [
+        8.1,
+        8.7,
+        6.7
+      ],
+      "workerMs": [
+        7.3,
+        8.2,
+        6.3
+      ],
+      "parity": {
+        "count": 418,
+        "exact": 284,
+        "maxAbs": 8.242295734817162e-13,
+        "maxScaled": 0.0013680724452200146,
+        "worst": 324
+      },
+      "diagnostic": {
+        "count": 30234,
+        "exact": 28355,
+        "maxAbs": 2.3283064365386963e-10,
+        "maxScaled": 0.0002801356391840695,
+        "worst": 20467
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_cold_seed-both",
+      "wallMs": [
+        51.3,
+        47.5,
+        54.3
+      ],
+      "workerMs": [
+        50.6,
+        46.8,
+        53.7
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4162,
+        "maxAbs": 2.557953848736361e-12,
+        "maxScaled": 0.005242696710076246,
+        "worst": 4883
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37701,
+        "maxAbs": 9.313225746154783e-10,
+        "maxScaled": 0.0005607706512766829,
+        "worst": 10158
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_cold_seed-clear",
+      "wallMs": [
+        56.4,
+        50.5,
+        47.6
+      ],
+      "workerMs": [
+        55.9,
+        49.8,
+        47.2
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4184,
+        "maxAbs": 2.557953848736361e-13,
+        "maxScaled": 0.0009315075056588564,
+        "worst": 457
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37719,
+        "maxAbs": 9.313225746154783e-10,
+        "maxScaled": 0.0005607706512766829,
+        "worst": 10158
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_cold_seed-sw_only",
+      "wallMs": [
+        44.6,
+        44.4,
+        43.2
+      ],
+      "workerMs": [
+        43.9,
+        43.9,
+        42.5
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4151,
+        "maxAbs": 2.557953848736361e-12,
+        "maxScaled": 0.005242696710076246,
+        "worst": 4883
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37710,
+        "maxAbs": 9.313225746154783e-10,
+        "maxScaled": 0.0005607706512766829,
+        "worst": 10158
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_cold_seed-lw_abs",
+      "wallMs": [
+        42.6,
+        74,
+        45
+      ],
+      "workerMs": [
+        42.1,
+        72,
+        44.1
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4190,
+        "maxAbs": 2.557953848736361e-13,
+        "maxScaled": 0.0009315075056588564,
+        "worst": 457
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 37697,
+        "maxAbs": 9.313225746154783e-10,
+        "maxScaled": 0.0005607706512766829,
+        "worst": 10158
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_cold_surface-both",
+      "wallMs": [
+        52.6,
+        47.4,
+        46.8
+      ],
+      "workerMs": [
+        50,
+        46.6,
+        46.2
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4158,
+        "maxAbs": 2.9274360713316128e-12,
+        "maxScaled": 0.0055932788251580245,
+        "worst": 5396
+      },
+      "diagnostic": {
+        "count": 40312,
+        "exact": 38873,
+        "maxAbs": 9.313225746154783e-10,
+        "maxScaled": 0.0049963376699588115,
+        "worst": 20228
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "sphere_dry-both",
+      "wallMs": [
+        42.9,
+        42.4,
+        45.1
+      ],
+      "workerMs": [
+        42.1,
+        41.9,
+        44.6
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4116,
+        "maxAbs": 3.410605131648481e-13,
+        "maxScaled": 0.0007432272939860202,
+        "worst": 479
+      },
+      "diagnostic": {
+        "count": 20156,
+        "exact": 19336,
+        "maxAbs": 4.656612873077393e-10,
+        "maxScaled": 0.0005602726031973764,
+        "worst": 72
+      },
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_cloud10800-stage0",
+      "wallMs": [
+        22.6,
+        22.1,
+        23.8
+      ],
+      "workerMs": [
+        22.1,
+        21.6,
+        23.4
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4976,
+        "maxAbs": 2.7921487344428897e-10,
+        "maxScaled": 0.007800174606120539,
+        "worst": 3681
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_cloud10800-stage4",
+      "wallMs": [
+        20.8,
+        20.2,
+        20.8
+      ],
+      "workerMs": [
+        20.4,
+        19.7,
+        20.3
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4917,
+        "maxAbs": 1.7644197214394808e-10,
+        "maxScaled": 0.006148987235124312,
+        "worst": 4887
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_clear10800-stage0",
+      "wallMs": [
+        19.9,
+        20.2,
+        22.1
+      ],
+      "workerMs": [
+        19.4,
+        19.8,
+        21.7
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 5037,
+        "maxAbs": 5.0931703299283975e-11,
+        "maxScaled": 0.0007552456113388354,
+        "worst": 5397
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_clear10800-stage4",
+      "wallMs": [
+        18.8,
+        17.8,
+        18.5
+      ],
+      "workerMs": [
+        18.5,
+        17.5,
+        17.9
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4994,
+        "maxAbs": 5.820766091346741e-11,
+        "maxScaled": 0.000903597921692755,
+        "worst": 4656
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_cloud_sol-stage0",
+      "wallMs": [
+        22.1,
+        23,
+        20.3
+      ],
+      "workerMs": [
+        21.6,
+        22.7,
+        19.7
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4987,
+        "maxAbs": 5.384208634495734e-10,
+        "maxScaled": 0.0052117202575665,
+        "worst": 5191
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    },
+    {
+      "name": "seeded_cloud_sol-stage8",
+      "wallMs": [
+        18.9,
+        23.8,
+        25.5
+      ],
+      "workerMs": [
+        18.6,
+        23.6,
+        25.1
+      ],
+      "parity": {
+        "count": 6080,
+        "exact": 4925,
+        "maxAbs": 4.0745362639427185e-10,
+        "maxScaled": 0.006881490063153163,
+        "worst": 4598
+      },
+      "diagnostic": null,
+      "allRepeatedMetricsIdentical": true
+    }
+  ],
+  "limitations": [
+    "No frame gap/time distribution, only callbacks count; includes fixture loading and tests.",
+    "No browser heap/RSS measurements.",
+    "Browser report verifies each reference element within Q142 acceptance, not independent browser raw-field audit.",
+    "Resource performance entries inaccessible in read-only browser scope; exact served file digest not measured. Correct case names/counts, all parity and valid local module loading observed."
+  ]
+}

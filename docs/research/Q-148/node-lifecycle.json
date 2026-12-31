@@ -1,0 +1,830 @@
+{
+  "scope": "Actual Node Worker using published Q142 worker module and frozen data. Fault injection identified separately.",
+  "bounds": {
+    "tableBytes": 250120,
+    "maxRows": 320,
+    "inputBytes": 40960,
+    "resultBytes": 48640,
+    "scratchBytes": 40152,
+    "maxPending": 1
+  },
+  "tests": [
+    {
+      "name": "one-inflight",
+      "error": "worker busy or not ready",
+      "unpostedBufferOwned": true
+    },
+    {
+      "name": "oversize",
+      "error": "invalid or unowned snapshot",
+      "unpostedBufferOwned": true
+    },
+    {
+      "name": "subarray",
+      "error": "invalid or unowned snapshot",
+      "unpostedBufferOwned": true
+    },
+    {
+      "name": "shared",
+      "error": "invalid or unowned snapshot",
+      "unpostedBufferOwned": true
+    },
+    {
+      "name": "chunk-invalid",
+      "error": "invalid optical controls",
+      "unpostedBufferOwned": true
+    },
+    {
+      "name": "worker finite refusal + recovery",
+      "error": "finite optical input",
+      "recovered": true
+    },
+    {
+      "name": "synthetic same-generation delayed prior id",
+      "staleDiscarded": true
+    },
+    {
+      "name": "actual immediate terminate + restart + synthetic stale replay",
+      "error": "superseded",
+      "oldAccepted": 27,
+      "newAccepted": 28,
+      "staleDiscarded": true
+    },
+    {
+      "name": "actual unexpected worker termination + recovery",
+      "error": "worker failed: unexpected worker exit 1",
+      "recovered": true
+    },
+    {
+      "name": "synthetic corrupt current-id result + recovery",
+      "error": "worker failed: wrong or nonfinite result",
+      "recovered": true
+    },
+    {
+      "name": "synthetic silent transport deadline",
+      "error": "worker failed: timeout",
+      "recoveredByDesign": true
+    },
+    {
+      "name": "synthetic stalled retirement does not allocate another worker",
+      "error": "worker retirement timeout",
+      "failClosed": true,
+      "created": 1
+    }
+  ],
+  "cases": [
+    {
+      "name": "seeded_cloud10800-stage0",
+      "runs": [
+        {
+          "name": "seeded_cloud10800-stage0",
+          "workerMs": 55.25241199999999,
+          "threadCPUms": 52.909,
+          "wallMs": 62.41182599999996,
+          "parity": {
+            "count": 6080,
+            "exact": 4973,
+            "maxAbs": 2.7921487344428897e-10,
+            "maxScaled": 0.007800174606120539,
+            "worst": 3681
+          },
+          "sha256": "714a28ff3d5624c211c095ee39d7427215c9b053a408dcabcadfacbab5b94f23",
+          "memoryBefore": {
+            "rss": 72691712,
+            "heapTotal": 17887232,
+            "heapUsed": 9199344,
+            "external": 5733234,
+            "arrayBuffers": 81375
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud10800-stage0",
+          "workerMs": 34.34282300000001,
+          "threadCPUms": 29.485,
+          "wallMs": 37.31412700000004,
+          "parity": {
+            "count": 6080,
+            "exact": 4973,
+            "maxAbs": 2.7921487344428897e-10,
+            "maxScaled": 0.007800174606120539,
+            "worst": 3681
+          },
+          "sha256": "714a28ff3d5624c211c095ee39d7427215c9b053a408dcabcadfacbab5b94f23",
+          "memoryBefore": {
+            "rss": 85741568,
+            "heapTotal": 18935808,
+            "heapUsed": 10944640,
+            "external": 5814386,
+            "arrayBuffers": 170167
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud10800-stage0",
+          "workerMs": 18.034587999999985,
+          "threadCPUms": 17.54,
+          "wallMs": 18.986781000000065,
+          "parity": {
+            "count": 6080,
+            "exact": 4973,
+            "maxAbs": 2.7921487344428897e-10,
+            "maxScaled": 0.007800174606120539,
+            "worst": 3681
+          },
+          "sha256": "714a28ff3d5624c211c095ee39d7427215c9b053a408dcabcadfacbab5b94f23",
+          "memoryBefore": {
+            "rss": 89706496,
+            "heapTotal": 19197952,
+            "heapUsed": 10631720,
+            "external": 5895498,
+            "arrayBuffers": 258959
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_cloud10800-stage0",
+        "workerMs": 20.805762000000072,
+        "threadCPUms": 20.653,
+        "wallMs": 21.65856299999996,
+        "parity": {
+          "count": 6080,
+          "exact": 4973,
+          "maxAbs": 2.7921487344428897e-10,
+          "maxScaled": 0.007800174606120539,
+          "worst": 3681
+        },
+        "sha256": "714a28ff3d5624c211c095ee39d7427215c9b053a408dcabcadfacbab5b94f23",
+        "memoryBefore": {
+          "rss": 93470720,
+          "heapTotal": 19197952,
+          "heapUsed": 10801424,
+          "external": 5976610,
+          "arrayBuffers": 299111
+        },
+        "sampledPeak": {
+          "rss": 93601792,
+          "heapTotal": 19197952,
+          "heapUsed": 13763032,
+          "external": 6065402,
+          "arrayBuffers": 387903
+        }
+      },
+      "byteIdentical": true
+    },
+    {
+      "name": "seeded_cloud10800-stage4",
+      "runs": [
+        {
+          "name": "seeded_cloud10800-stage4",
+          "workerMs": 13.77717599999994,
+          "threadCPUms": 12.655,
+          "wallMs": 15.27507700000001,
+          "parity": {
+            "count": 6080,
+            "exact": 4918,
+            "maxAbs": 1.7644197214394808e-10,
+            "maxScaled": 0.006148987235124312,
+            "worst": 4887
+          },
+          "sha256": "d6e8334d29ff0d376793c05977835a4a0afa018ba63e89b46a856644a4ad70de",
+          "memoryBefore": {
+            "rss": 93601792,
+            "heapTotal": 19197952,
+            "heapUsed": 11484216,
+            "external": 6057722,
+            "arrayBuffers": 387903
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud10800-stage4",
+          "workerMs": 12.355383000000074,
+          "threadCPUms": 11.748,
+          "wallMs": 13.624059999999986,
+          "parity": {
+            "count": 6080,
+            "exact": 4918,
+            "maxAbs": 1.7644197214394808e-10,
+            "maxScaled": 0.006148987235124312,
+            "worst": 4887
+          },
+          "sha256": "d6e8334d29ff0d376793c05977835a4a0afa018ba63e89b46a856644a4ad70de",
+          "memoryBefore": {
+            "rss": 96616448,
+            "heapTotal": 19197952,
+            "heapUsed": 11291536,
+            "external": 6138834,
+            "arrayBuffers": 476695
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud10800-stage4",
+          "workerMs": 9.122030999999993,
+          "threadCPUms": 7.538,
+          "wallMs": 10.071645999999987,
+          "parity": {
+            "count": 6080,
+            "exact": 4918,
+            "maxAbs": 1.7644197214394808e-10,
+            "maxScaled": 0.006148987235124312,
+            "worst": 4887
+          },
+          "sha256": "d6e8334d29ff0d376793c05977835a4a0afa018ba63e89b46a856644a4ad70de",
+          "memoryBefore": {
+            "rss": 96747520,
+            "heapTotal": 19197952,
+            "heapUsed": 10091768,
+            "external": 6219946,
+            "arrayBuffers": 565487
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_cloud10800-stage4",
+        "workerMs": 13.300801999999976,
+        "threadCPUms": 13.29,
+        "wallMs": 14.464742999999999,
+        "parity": {
+          "count": 6080,
+          "exact": 4918,
+          "maxAbs": 1.7644197214394808e-10,
+          "maxScaled": 0.006148987235124312,
+          "worst": 4887
+        },
+        "sha256": "d6e8334d29ff0d376793c05977835a4a0afa018ba63e89b46a856644a4ad70de",
+        "memoryBefore": {
+          "rss": 96747520,
+          "heapTotal": 19197952,
+          "heapUsed": 11350768,
+          "external": 6301058,
+          "arrayBuffers": 654279
+        },
+        "sampledPeak": {
+          "rss": 96747520,
+          "heapTotal": 19197952,
+          "heapUsed": 13969432,
+          "external": 6389850,
+          "arrayBuffers": 654279
+        }
+      },
+      "byteIdentical": true
+    },
+    {
+      "name": "seeded_clear10800-stage0",
+      "runs": [
+        {
+          "name": "seeded_clear10800-stage0",
+          "workerMs": 7.437338999999952,
+          "threadCPUms": 6.761,
+          "wallMs": 8.26712699999996,
+          "parity": {
+            "count": 6080,
+            "exact": 5033,
+            "maxAbs": 5.093170329928398e-11,
+            "maxScaled": 0.0007552456113388354,
+            "worst": 5397
+          },
+          "sha256": "59b44b4fa4d2468cc41c6e30d30aa2c6aab424459d375d69319b1d225c9768db",
+          "memoryBefore": {
+            "rss": 96747520,
+            "heapTotal": 19197952,
+            "heapUsed": 9973784,
+            "external": 6219946,
+            "arrayBuffers": 419567
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_clear10800-stage0",
+          "workerMs": 7.935887999999977,
+          "threadCPUms": 6.398,
+          "wallMs": 9.056384999999977,
+          "parity": {
+            "count": 6080,
+            "exact": 5033,
+            "maxAbs": 5.093170329928398e-11,
+            "maxScaled": 0.0007552456113388354,
+            "worst": 5397
+          },
+          "sha256": "59b44b4fa4d2468cc41c6e30d30aa2c6aab424459d375d69319b1d225c9768db",
+          "memoryBefore": {
+            "rss": 96878592,
+            "heapTotal": 19197952,
+            "heapUsed": 11756280,
+            "external": 6301058,
+            "arrayBuffers": 508359
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_clear10800-stage0",
+          "workerMs": 7.635172000000011,
+          "threadCPUms": 5.957,
+          "wallMs": 8.78242899999998,
+          "parity": {
+            "count": 6080,
+            "exact": 5033,
+            "maxAbs": 5.093170329928398e-11,
+            "maxScaled": 0.0007552456113388354,
+            "worst": 5397
+          },
+          "sha256": "59b44b4fa4d2468cc41c6e30d30aa2c6aab424459d375d69319b1d225c9768db",
+          "memoryBefore": {
+            "rss": 96878592,
+            "heapTotal": 19197952,
+            "heapUsed": 13138976,
+            "external": 6382170,
+            "arrayBuffers": 597151
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_clear10800-stage0",
+        "workerMs": 10.453046000000086,
+        "threadCPUms": 10.462,
+        "wallMs": 11.631973000000016,
+        "parity": {
+          "count": 6080,
+          "exact": 5033,
+          "maxAbs": 5.093170329928398e-11,
+          "maxScaled": 0.0007552456113388354,
+          "worst": 5397
+        },
+        "sha256": "59b44b4fa4d2468cc41c6e30d30aa2c6aab424459d375d69319b1d225c9768db",
+        "memoryBefore": {
+          "rss": 96878592,
+          "heapTotal": 19197952,
+          "heapUsed": 10364304,
+          "external": 6301058,
+          "arrayBuffers": 605639
+        },
+        "sampledPeak": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 12275392,
+          "external": 6389850,
+          "arrayBuffers": 694431
+        }
+      },
+      "byteIdentical": true
+    },
+    {
+      "name": "seeded_clear10800-stage4",
+      "runs": [
+        {
+          "name": "seeded_clear10800-stage4",
+          "workerMs": 10.027200999999991,
+          "threadCPUms": 8.633,
+          "wallMs": 11.230861000000004,
+          "parity": {
+            "count": 6080,
+            "exact": 4995,
+            "maxAbs": 5.820766091346741e-11,
+            "maxScaled": 0.000903597921692755,
+            "worst": 4656
+          },
+          "sha256": "4c2bb3f516367d9a42c8f3ba688edaaea18d2618fc7d2ae326e3275d1e76a745",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 12278888,
+            "external": 6382170,
+            "arrayBuffers": 499871
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_clear10800-stage4",
+          "workerMs": 8.197254000000044,
+          "threadCPUms": 5.224,
+          "wallMs": 9.224472999999989,
+          "parity": {
+            "count": 6080,
+            "exact": 4995,
+            "maxAbs": 5.820766091346741e-11,
+            "maxScaled": 0.000903597921692755,
+            "worst": 4656
+          },
+          "sha256": "4c2bb3f516367d9a42c8f3ba688edaaea18d2618fc7d2ae326e3275d1e76a745",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 10056656,
+            "external": 6219946,
+            "arrayBuffers": 468207
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_clear10800-stage4",
+          "workerMs": 10.82504999999992,
+          "threadCPUms": 7.885,
+          "wallMs": 11.669809999999984,
+          "parity": {
+            "count": 6080,
+            "exact": 4995,
+            "maxAbs": 5.820766091346741e-11,
+            "maxScaled": 0.000903597921692755,
+            "worst": 4656
+          },
+          "sha256": "4c2bb3f516367d9a42c8f3ba688edaaea18d2618fc7d2ae326e3275d1e76a745",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 11439336,
+            "external": 6301058,
+            "arrayBuffers": 556999
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_clear10800-stage4",
+        "workerMs": 14.49820299999999,
+        "threadCPUms": 14.516,
+        "wallMs": 15.353276999999935,
+        "parity": {
+          "count": 6080,
+          "exact": 4995,
+          "maxAbs": 5.820766091346741e-11,
+          "maxScaled": 0.000903597921692755,
+          "worst": 4656
+        },
+        "sha256": "4c2bb3f516367d9a42c8f3ba688edaaea18d2618fc7d2ae326e3275d1e76a745",
+        "memoryBefore": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 12821904,
+          "external": 6382170,
+          "arrayBuffers": 645791
+        },
+        "sampledPeak": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 14248528,
+          "external": 6470962,
+          "arrayBuffers": 734583
+        }
+      },
+      "byteIdentical": true
+    },
+    {
+      "name": "seeded_cloud_sol-stage0",
+      "runs": [
+        {
+          "name": "seeded_cloud_sol-stage0",
+          "workerMs": 13.461950000000002,
+          "threadCPUms": 12.551,
+          "wallMs": 14.284867000000077,
+          "parity": {
+            "count": 6080,
+            "exact": 4987,
+            "maxAbs": 5.384208634495735e-10,
+            "maxScaled": 0.0052117202575665,
+            "worst": 5191
+          },
+          "sha256": "c8b784666875e851fb26f6af2441658064aba9ec2b21ae3fdc319e5fe9575a8b",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 10548112,
+            "external": 6301058,
+            "arrayBuffers": 654279
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud_sol-stage0",
+          "workerMs": 13.355132000000026,
+          "threadCPUms": 10.199,
+          "wallMs": 14.405696000000034,
+          "parity": {
+            "count": 6080,
+            "exact": 4987,
+            "maxAbs": 5.384208634495735e-10,
+            "maxScaled": 0.0052117202575665,
+            "worst": 5191
+          },
+          "sha256": "c8b784666875e851fb26f6af2441658064aba9ec2b21ae3fdc319e5fe9575a8b",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 11807176,
+            "external": 6301058,
+            "arrayBuffers": 702919
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud_sol-stage0",
+          "workerMs": 13.637370000000033,
+          "threadCPUms": 11.555,
+          "wallMs": 14.567651000000069,
+          "parity": {
+            "count": 6080,
+            "exact": 4987,
+            "maxAbs": 5.384208634495735e-10,
+            "maxScaled": 0.0052117202575665,
+            "worst": 5191
+          },
+          "sha256": "c8b784666875e851fb26f6af2441658064aba9ec2b21ae3fdc319e5fe9575a8b",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 13068296,
+            "external": 6301058,
+            "arrayBuffers": 459719
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_cloud_sol-stage0",
+        "workerMs": 17.290012000000047,
+        "threadCPUms": 17.309,
+        "wallMs": 18.061327000000006,
+        "parity": {
+          "count": 6080,
+          "exact": 4987,
+          "maxAbs": 5.384208634495735e-10,
+          "maxScaled": 0.0052117202575665,
+          "worst": 5191
+        },
+        "sha256": "c8b784666875e851fb26f6af2441658064aba9ec2b21ae3fdc319e5fe9575a8b",
+        "memoryBefore": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 10138032,
+          "external": 6301058,
+          "arrayBuffers": 508359
+        },
+        "sampledPeak": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 14084840,
+          "external": 6389850,
+          "arrayBuffers": 597151
+        }
+      },
+      "byteIdentical": true
+    },
+    {
+      "name": "seeded_cloud_sol-stage8",
+      "runs": [
+        {
+          "name": "seeded_cloud_sol-stage8",
+          "workerMs": 12.834011000000032,
+          "threadCPUms": 10.667,
+          "wallMs": 13.719632000000047,
+          "parity": {
+            "count": 6080,
+            "exact": 4926,
+            "maxAbs": 3.7834979593753815e-10,
+            "maxScaled": 0.006881490063153163,
+            "worst": 4598
+          },
+          "sha256": "8b3405b1285dc142fc0139971ff1f160524d74a7b8f82b1568b5929b9b79ed0c",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 11928680,
+            "external": 6382170,
+            "arrayBuffers": 597151
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud_sol-stage8",
+          "workerMs": 13.106594000000086,
+          "threadCPUms": 12.861,
+          "wallMs": 13.725824999999986,
+          "parity": {
+            "count": 6080,
+            "exact": 4926,
+            "maxAbs": 3.7834979593753815e-10,
+            "maxScaled": 0.006881490063153163,
+            "worst": 4598
+          },
+          "sha256": "8b3405b1285dc142fc0139971ff1f160524d74a7b8f82b1568b5929b9b79ed0c",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 12626880,
+            "external": 6382170,
+            "arrayBuffers": 645791
+          },
+          "sampledPeak": null
+        },
+        {
+          "name": "seeded_cloud_sol-stage8",
+          "workerMs": 12.790366999999947,
+          "threadCPUms": 11.021,
+          "wallMs": 13.619359000000031,
+          "parity": {
+            "count": 6080,
+            "exact": 4926,
+            "maxAbs": 3.7834979593753815e-10,
+            "maxScaled": 0.006881490063153163,
+            "worst": 4598
+          },
+          "sha256": "8b3405b1285dc142fc0139971ff1f160524d74a7b8f82b1568b5929b9b79ed0c",
+          "memoryBefore": {
+            "rss": 97009664,
+            "heapTotal": 19197952,
+            "heapUsed": 13326168,
+            "external": 6382170,
+            "arrayBuffers": 694431
+          },
+          "sampledPeak": null
+        }
+      ],
+      "chunk1": {
+        "name": "seeded_cloud_sol-stage8",
+        "workerMs": 20.8116500000001,
+        "threadCPUms": 20.824,
+        "wallMs": 22.319254,
+        "parity": {
+          "count": 6080,
+          "exact": 4926,
+          "maxAbs": 3.7834979593753815e-10,
+          "maxScaled": 0.006881490063153163,
+          "worst": 4598
+        },
+        "sha256": "8b3405b1285dc142fc0139971ff1f160524d74a7b8f82b1568b5929b9b79ed0c",
+        "memoryBefore": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 10063208,
+          "external": 6301058,
+          "arrayBuffers": 702919
+        },
+        "sampledPeak": {
+          "rss": 97009664,
+          "heapTotal": 19197952,
+          "heapUsed": 14255872,
+          "external": 6389850,
+          "arrayBuffers": 791711
+        }
+      },
+      "byteIdentical": true
+    }
+  ],
+  "memory": [
+    {
+      "iteration": 0,
+      "rss": 99905536,
+      "heapUsed": 7779920,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 1,
+      "rss": 99946496,
+      "heapUsed": 7810192,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 2,
+      "rss": 99721216,
+      "heapUsed": 7820312,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 3,
+      "rss": 99688448,
+      "heapUsed": 7833040,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 4,
+      "rss": 99979264,
+      "heapUsed": 7870568,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 5,
+      "rss": 100110336,
+      "heapUsed": 7889144,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 6,
+      "rss": 99954688,
+      "heapUsed": 7902120,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 7,
+      "rss": 99946496,
+      "heapUsed": 7912496,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 8,
+      "rss": 99835904,
+      "heapUsed": 7921672,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 9,
+      "rss": 99762176,
+      "heapUsed": 7927248,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 10,
+      "rss": 100257792,
+      "heapUsed": 7933672,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    },
+    {
+      "iteration": 11,
+      "rss": 100409344,
+      "heapUsed": 7940024,
+      "arrayBuffers": 1959520,
+      "liveWorkers": 1,
+      "pending": 0
+    }
+  ],
+  "workerStarts": [
+    211.31962500000003,
+    111.96385299999997,
+    99.50367499999993,
+    125.03116399999999,
+    146.68243200000006,
+    100.70345900000007,
+    99.52027399999997,
+    75.39460800000006,
+    76.6681309999999,
+    84.87461799999983,
+    73.69077700000025,
+    78.92043200000035,
+    94.35688300000038,
+    99.96553700000004,
+    102.49847,
+    88.38647900000024
+  ],
+  "stats": {
+    "accepted": 42,
+    "refused": 1,
+    "aborted": 13,
+    "stale": 2,
+    "fatal": 2,
+    "posted": 74,
+    "transferredBytes": 6377600,
+    "returnedBytes": 2042880,
+    "maxPending": 1,
+    "starts": 16,
+    "state": "ready",
+    "generation": 31,
+    "pending": 0
+  },
+  "workerCounts": {
+    "maxLive": 1,
+    "finalLive": 0
+  },
+  "checks": 230,
+  "sources": {
+    "tables.bin": "68318473d41fc6ac7abe5be88d1df34bf639cd6ae6281640bf589711d884e188",
+    "seeded_cloud10800-stage0-fixture.gz": "b3d0eae67e4937d006a9a9c635ae8cd251e485a2d4a7d7085a7f41caf575c207",
+    "seeded_cloud10800-stage4-fixture.gz": "15c75f6079080707e3d445fa27a562fc6a4ed404f81cb94ac9d186e29a7e34dd",
+    "seeded_clear10800-stage0-fixture.gz": "6e7bfa39a91ceeaaba6a341b34fab8d5490cb9e9aa052143d658a7d579d7683c",
+    "seeded_clear10800-stage4-fixture.gz": "8f635fcbd7c126508510d1f942ed2815556509bab82119a25d5fa1a0f0cbca0b",
+    "seeded_cloud_sol-stage0-fixture.gz": "21bfdd05049bb94536c949fb6703674cc68c1c871c9d6444112a49d2253e30d1",
+    "seeded_cloud_sol-stage8-fixture.gz": "03dc646e37eebe0107063c365d9433fd1b5f70f23794973045f683e960dd057b",
+    "seeded_cloud10800-stage0-worker.gz": "eb8506b01f410adebb15fe3f7b2b4ecb8843efa8373aefb08e0813ff0cdea857",
+    "seeded_cloud10800-stage4-worker.gz": "ff887598091ed12179ad4c138095bbd826ec92c201d590f764c9739cddde3a4c",
+    "seeded_clear10800-stage0-worker.gz": "1bae0708e5f21aba09604c533d8c1f7f2626f169afaf2a17c9248b7724686de4",
+    "seeded_clear10800-stage4-worker.gz": "10a60c68eaafd860bd6f8fea547a4c9fb2f85f2e35f725da63058ce4f6d127be",
+    "seeded_cloud_sol-stage0-worker.gz": "86920a7d1ea6fb50bac3e1b4619864a017fc14d0e2c0730bcfccc7dc486eb795",
+    "seeded_cloud_sol-stage8-worker.gz": "32f973baed11630fa8eccd4431e5a3ed1b0eba1453b754a2f4ff313c948e7dc6"
+  },
+  "runtime": "v24.24.0",
+  "maxRSSKiB": 98056
+}
