@@ -1,0 +1,2829 @@
+{
+  "scope": "separate actual 433% tier transition",
+  "complete": true,
+  "checks": 39,
+  "requests": 558,
+  "denied": 0,
+  "oracles": [
+    {
+      "mode": "oracle",
+      "width": 1440,
+      "scenario": "oracle",
+      "rep": 1,
+      "exact": {
+        "sha": "2eef49226d83abf8533230552d792d7e58abaac6b63266cd9867eebaf8b7208d",
+        "size": [
+          703,
+          488
+        ],
+        "tier": "mdim-12k",
+        "coverage": 1,
+        "status": "ready",
+        "zoom": "433%",
+        "coord": "25.0° С  /  14.3° В",
+        "utc": 1798224864945,
+        "mode": "settled"
+      },
+      "checks": 2,
+      "requests": 75
+    }
+  ],
+  "summary": [
+    {
+      "mode": "control",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 1,
+      "metrics": {
+        "active": [
+          137.89999999990687,
+          2413.600000000093
+        ],
+        "activeMs": 2275.7000000001863,
+        "mainRenderWorkMs": 41.5009999999987,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 43,
+          "painted": 42,
+          "discarded": 0,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 1,
+          "syncs": 0,
+          "copyBytes": 2359296,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 0,
+          "demandReceived": 0,
+          "demandAccepted": 0,
+          "demandRejected": 0,
+          "demandResumed": 0,
+          "demandMissing": 0,
+          "demandWaitMs": 0
+        },
+        "demandDelta": {
+          "accepted": 0,
+          "loadsPlanned": 0,
+          "allReady": 0,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 0
+        },
+        "demandPeakBytes": 0,
+        "fineRequestMsFromUp": [
+          193.38599999990674
+        ],
+        "coarseRequestMsFromUp": [
+          -1548.394000000093
+        ],
+        "demandRasterAfterApply": [],
+        "postUpMainRenderWorkMs": 109.00199999999995,
+        "restoreOutputGap": {
+          "count": 3,
+          "gaps": {
+            "count": 4,
+            "p50": 179.47199999999975,
+            "p95": 205.99299999999994,
+            "max": 205.99299999999994
+          },
+          "longest": [
+            2616.41,
+            2822.403
+          ],
+          "interior": {
+            "count": 2,
+            "p50": 205.99299999999994,
+            "p95": 205.99299999999994,
+            "max": 205.99299999999994
+          },
+          "over110ms": 2
+        },
+        "settledExplicitRendererBytes": 13722560,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 6108.4,
+            "now": 6118.600000000093,
+            "serial": 52,
+            "quality": "settled",
+            "status": "loading",
+            "coverage": 0.8316086794300772,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 147.9,
+            "geo": 88.9,
+            "raster": 55.7,
+            "ui": 1.5,
+            "blit": 0.7,
+            "renderer": "worker-final",
+            "workerId": 43,
+            "workerLatency": 146.3,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 328,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 25934688,
+        "workerObservedFrames": 41,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 41,
+          "p50": 10.6,
+          "p95": 16.2,
+          "max": 105.5
+        },
+        "workerMirrorPeakBytes": 9437184,
+        "workerExtraPeakBytes": 25934688,
+        "workerExtraConservativePeakBytes": 35371872,
+        "workerRemoteAfter": {
+          "sourceBytes": 0,
+          "tileBytes": 0,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 41,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 10.399999999906868,
+          "p95": 16.899999999906868,
+          "max": 17.399999999906868
+        },
+        "raf": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 33.400000000000546
+          },
+          "longest": [
+            2351.800000000093,
+            2385.2000000000935
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 33.400000000000546
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.700000000186265,
+            "p95": 18.0,
+            "max": 44.0
+          },
+          "longest": [
+            2354.5,
+            2398.5
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.700000000186265,
+            "p95": 18.0,
+            "max": 44.0
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.10000000009313,
+            "p95": 67.1999999997206,
+            "max": 107.79999999981374
+          },
+          "longest": [
+            2221.2000000001863,
+            2329.0
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.299999999813735,
+            "p95": 67.1999999997206,
+            "max": 107.79999999981374
+          },
+          "over110ms": 0
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 55.0,
+          "p95": 60.10000000009313,
+          "max": 104.5
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 42,
+          "p50": 33.92000000009318,
+          "p95": 87.54399999981388,
+          "max": 95.9380000000001
+        },
+        "rafMissedSlots": 1,
+        "beginFramePeriodMs": 16.66599999999994,
+        "mapObserved": {
+          "count": 41,
+          "gaps": {
+            "count": 42,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 116.59999999999945
+          },
+          "longest": [
+            2235.2000000000935,
+            2351.800000000093
+          ],
+          "interior": {
+            "count": 40,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 116.59999999999945
+          },
+          "over110ms": 1
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 41,
+          "p50": 8.327065649511121,
+          "p95": 13.407333499625842,
+          "max": 14.186829633325019
+        },
+        "previewEdge": {
+          "count": 41,
+          "p50": 304,
+          "p95": 328,
+          "max": 600
+        },
+        "output": {
+          "count": 80,
+          "gaps": {
+            "count": 81,
+            "p50": 26.20900000000006,
+            "p95": 49.437000000000126,
+            "max": 70.44700000000012
+          },
+          "longest": [
+            2334.297,
+            2404.744
+          ],
+          "interior": {
+            "count": 79,
+            "p50": 27.110000000000014,
+            "p95": 50.17100000000002,
+            "max": 70.44700000000012
+          },
+          "over110ms": 0
+        },
+        "reporter": {
+          "noUpdateDesired": 53,
+          "presented": 82,
+          "droppedAffectsSmoothness": 1
+        },
+        "mapRenderCount": 42,
+        "mapOutputDistinct": 42,
+        "renderToOutput": {
+          "count": 42,
+          "p50": 11.850999999999999,
+          "p95": 26.414000000000215,
+          "max": 60.620000000000346
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 35.601999999999265,
+            "maxSpanMs": 3.2990000000000066,
+            "longestOutputGapOverlapMs": 0.9009999999998399
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 5.8989999999994325,
+            "maxSpanMs": 3.599999999999909,
+            "longestOutputGapOverlapMs": 0.1999999999998181
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 167.74500000009343,
+            "maxSpanMs": 60.599999999999994,
+            "longestOutputGapOverlapMs": 4.5
+          },
+          "previewWorkerRaster": {
+            "unionMs": 284.4999999999999,
+            "maxSpanMs": 33.60000000000002,
+            "longestOutputGapOverlapMs": 9.447000000000116
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 111.20700000000284,
+            "maxSpanMs": 4.215000000000003,
+            "longestOutputGapOverlapMs": 3.19800000000032
+          },
+          "layoutPaint": {
+            "unionMs": 273.54600000009435,
+            "maxSpanMs": 42.047999999999774,
+            "longestOutputGapOverlapMs": 44.39200000000028
+          },
+          "commitWait": {
+            "unionMs": 9.141000000001384,
+            "maxSpanMs": 1.9220000000000255,
+            "longestOutputGapOverlapMs": 0.0039999999999054126
+          },
+          "compositorRaster": {
+            "unionMs": 16.81899999999868,
+            "maxSpanMs": 1.2019999999999982,
+            "longestOutputGapOverlapMs": 0.1999999999998181
+          },
+          "vizDraw": {
+            "unionMs": 142.78700000000146,
+            "maxSpanMs": 5.892999999999915,
+            "longestOutputGapOverlapMs": 4.901000000000295
+          },
+          "workerTileGray": {
+            "unionMs": 77.59999999999991,
+            "maxSpanMs": 77.59999999999991,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerTileBitmap": {
+            "unionMs": 69.59900000000005,
+            "maxSpanMs": 69.59900000000005,
+            "longestOutputGapOverlapMs": 0
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 160.60099999999989,
+            "maxSpanMs": 160.60099999999989,
+            "longestOutputGapOverlapMs": 0
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 105.40099999999984,
+          "workerCommit": 0,
+          "demandGeometry": 0,
+          "demandScan": 0,
+          "demandApply": 0,
+          "finalCommit": 3.5,
+          "mirrorCopy": 0.10100000000011278,
+          "previewWorkerGeometry": 88.90000000000009,
+          "previewWorkerRaster": 55.69999999999982,
+          "geometry": 58.59999999999991,
+          "rasterJS": 43.5,
+          "globeDOM": 1.8009999999999309,
+          "blit": 0.09900000000016007,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 6.63399999999956,
+          "JS": 116.900000000001,
+          "layoutPaint": 17.476999999906184,
+          "commitWait": 0.20800000000008367,
+          "compositorRaster": 2.7499999999995453,
+          "vizDraw": 8.107000000000426,
+          "workerTileGray": 30.301000000000386,
+          "workerTileBitmap": 34.79999999999973,
+          "tileLoaderElapsed": 88.59999999999991,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 406.6999999997206,
+        "restoredMsFromMark": 400.10000000009313,
+        "restoredMsFromUp": 485.0,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 0
+      }
+    },
+    {
+      "mode": "candidate",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 1,
+      "metrics": {
+        "active": [
+          204.0,
+          2462.2999999998137
+        ],
+        "activeMs": 2258.2999999998137,
+        "mainRenderWorkMs": 43.193999999999164,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 45,
+          "painted": 43,
+          "discarded": 1,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 0,
+          "syncs": 0,
+          "copyBytes": 4718592,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 1,
+          "demandReceived": 1,
+          "demandAccepted": 1,
+          "demandRejected": 0,
+          "demandResumed": 1,
+          "demandMissing": 1,
+          "demandWaitMs": 74.10000000009313
+        },
+        "demandDelta": {
+          "accepted": 1,
+          "loadsPlanned": 1,
+          "allReady": 1,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 1
+        },
+        "demandPeakBytes": 25934688,
+        "fineRequestMsFromUp": [
+          84.24200000018618
+        ],
+        "coarseRequestMsFromUp": [
+          -1525.8279999998138
+        ],
+        "demandRasterAfterApply": [
+          [
+            2625.105,
+            2695.405
+          ]
+        ],
+        "postUpMainRenderWorkMs": 11.599999999999909,
+        "restoreOutputGap": {
+          "count": 2,
+          "gaps": {
+            "count": 3,
+            "p50": 12.973000000186403,
+            "p95": 260.6279999999997,
+            "max": 260.6279999999997
+          },
+          "longest": [
+            2475.273,
+            2735.901
+          ],
+          "interior": {
+            "count": 1,
+            "p50": 260.6279999999997,
+            "p95": 260.6279999999997,
+            "max": 260.6279999999997
+          },
+          "over110ms": 1
+        },
+        "settledExplicitRendererBytes": 17315936,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 6019.5,
+            "now": 6028.100000000093,
+            "serial": 52,
+            "quality": "settled",
+            "status": "ready",
+            "coverage": 1,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 77.4,
+            "geo": 0,
+            "raster": 70.3,
+            "ui": 1.4,
+            "blit": 3.3,
+            "renderer": "worker-final",
+            "workerId": 45,
+            "workerLatency": 209.2,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 336,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 28293984,
+        "workerObservedFrames": 43,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 43,
+          "p50": 12.5,
+          "p95": 20.4,
+          "max": 79.5
+        },
+        "workerMirrorPeakBytes": 11796480,
+        "workerExtraPeakBytes": 28293984,
+        "workerExtraConservativePeakBytes": 40090464,
+        "workerRemoteAfter": {
+          "sourceBytes": 4147200,
+          "tileBytes": 11796480,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 43,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 9.099999999627471,
+          "p95": 16.59999999962747,
+          "max": 17.5
+        },
+        "raf": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 16.800000000000182
+          },
+          "longest": [
+            1418.2999999998137,
+            1435.099999999814
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 16.800000000000182
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.700000000186265,
+            "p95": 18.200000000186265,
+            "max": 20.700000000186265
+          },
+          "longest": [
+            386.59999999962747,
+            407.29999999981374
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.799999999813735,
+            "p95": 18.200000000186265,
+            "max": 20.700000000186265
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.10000000009313,
+            "p95": 67.10000000009313,
+            "max": 67.29999999981374
+          },
+          "longest": [
+            1019.8999999999069,
+            1087.1999999997206
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.1999999997206,
+            "p95": 67.10000000009313,
+            "max": 67.29999999981374
+          },
+          "over110ms": 0
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 54.90000000037253,
+          "p95": 58.0,
+          "max": 58.39999999990687
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 41,
+          "p50": 34.42500000037262,
+          "p95": 54.5619999999999,
+          "max": 57.773000000372576
+        },
+        "rafMissedSlots": 0,
+        "beginFramePeriodMs": 16.66599999999994,
+        "mapObserved": {
+          "count": 43,
+          "gaps": {
+            "count": 44,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 83.39999999999964
+          },
+          "longest": [
+            1418.2999999998137,
+            1501.6999999998134
+          ],
+          "interior": {
+            "count": 42,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 83.39999999999964
+          },
+          "over110ms": 0
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 43,
+          "p50": 8.81361128142244,
+          "p95": 13.667484161046392,
+          "max": 20.054159002656856
+        },
+        "previewEdge": {
+          "count": 43,
+          "p50": 336,
+          "p95": 336,
+          "max": 600
+        },
+        "output": {
+          "count": 84,
+          "gaps": {
+            "count": 85,
+            "p50": 23.7349999999999,
+            "p95": 48.34699999999998,
+            "max": 59.54099999999994
+          },
+          "longest": [
+            1427.597,
+            1487.138
+          ],
+          "interior": {
+            "count": 83,
+            "p50": 24.423999999999978,
+            "p95": 48.34699999999998,
+            "max": 59.54099999999994
+          },
+          "over110ms": 0
+        },
+        "reporter": {
+          "noUpdateDesired": 51,
+          "presented": 84
+        },
+        "mapRenderCount": 43,
+        "mapOutputDistinct": 43,
+        "renderToOutput": {
+          "count": 43,
+          "p50": 9.905999999999949,
+          "p95": 22.11700000000019,
+          "max": 25.79200000000003
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 39.198999999999444,
+            "maxSpanMs": 2.6000000000000227,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 3.9949999999997203,
+            "maxSpanMs": 1.1989999999999554,
+            "longestOutputGapOverlapMs": 0.09999999999990905
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 216.8000000000003,
+            "maxSpanMs": 18.09999999999991,
+            "longestOutputGapOverlapMs": 12.032999999999902
+          },
+          "previewWorkerRaster": {
+            "unionMs": 338.1999999998141,
+            "maxSpanMs": 38.400000000000006,
+            "longestOutputGapOverlapMs": 0
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 0.7390000000000327,
+            "maxSpanMs": 0.7390000000000327,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 121.45799999981628,
+            "maxSpanMs": 3.4879999999999995,
+            "longestOutputGapOverlapMs": 2.355999999999767
+          },
+          "layoutPaint": {
+            "unionMs": 241.4889999999987,
+            "maxSpanMs": 7.018000000000029,
+            "longestOutputGapOverlapMs": 10.150999999999613
+          },
+          "commitWait": {
+            "unionMs": 7.072999999999183,
+            "maxSpanMs": 0.7000000000000455,
+            "longestOutputGapOverlapMs": 0.023999999999887223
+          },
+          "compositorRaster": {
+            "unionMs": 19.891000000000588,
+            "maxSpanMs": 1.5559999999999832,
+            "longestOutputGapOverlapMs": 0.1899999999998272
+          },
+          "vizDraw": {
+            "unionMs": 150.73499999999913,
+            "maxSpanMs": 5.475000000000023,
+            "longestOutputGapOverlapMs": 0.19200000000000728
+          },
+          "workerTileGray": {
+            "unionMs": 17.801000000000045,
+            "maxSpanMs": 17.801000000000045,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerTileBitmap": {
+            "unionMs": 36.09899999999993,
+            "maxSpanMs": 36.09899999999993,
+            "longestOutputGapOverlapMs": 0
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 65.20100000000002,
+            "maxSpanMs": 65.20100000000002,
+            "longestOutputGapOverlapMs": 0
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 0,
+          "workerCommit": 0,
+          "demandGeometry": 42.40000000000009,
+          "demandScan": 14.599999999999909,
+          "demandApply": 0.29899999999997817,
+          "finalCommit": 7.300999999999931,
+          "mirrorCopy": 4.0,
+          "previewWorkerGeometry": 0,
+          "previewWorkerRaster": 71.50500000018656,
+          "geometry": 0,
+          "rasterJS": 0,
+          "globeDOM": 0,
+          "blit": 0,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 0,
+          "JS": 25.110000000186574,
+          "layoutPaint": 7.7290000000016335,
+          "commitWait": 0.17299999999977445,
+          "compositorRaster": 1.78899999999976,
+          "vizDraw": 8.1550000000002,
+          "workerTileGray": 16.199999999999818,
+          "workerTileBitmap": 36.0,
+          "tileLoaderElapsed": 62.59999999999991,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 264.60000000009313,
+        "restoredMsFromMark": 267.70000000018626,
+        "restoredMsFromUp": 283.20000000018626,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 0
+      }
+    },
+    {
+      "mode": "candidate",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 2,
+      "metrics": {
+        "active": [
+          149.29999999981374,
+          2404.7000000001863
+        ],
+        "activeMs": 2255.4000000003725,
+        "mainRenderWorkMs": 60.289999999998315,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 44,
+          "painted": 42,
+          "discarded": 1,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 0,
+          "syncs": 0,
+          "copyBytes": 4718592,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 1,
+          "demandReceived": 1,
+          "demandAccepted": 1,
+          "demandRejected": 0,
+          "demandResumed": 1,
+          "demandMissing": 1,
+          "demandWaitMs": 106.39999999990687
+        },
+        "demandDelta": {
+          "accepted": 1,
+          "loadsPlanned": 1,
+          "allReady": 1,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 1
+        },
+        "demandPeakBytes": 25934688,
+        "fineRequestMsFromUp": [
+          120.87899999981391
+        ],
+        "coarseRequestMsFromUp": [
+          -1522.659000000186
+        ],
+        "demandRasterAfterApply": [
+          [
+            2633.637,
+            2691.137
+          ]
+        ],
+        "postUpMainRenderWorkMs": 6.899999999999636,
+        "restoreOutputGap": {
+          "count": 2,
+          "gaps": {
+            "count": 3,
+            "p50": 15.987999999813837,
+            "p95": 299.48199999999997,
+            "max": 299.48199999999997
+          },
+          "longest": [
+            2420.688,
+            2720.17
+          ],
+          "interior": {
+            "count": 1,
+            "p50": 299.48199999999997,
+            "p95": 299.48199999999997,
+            "max": 299.48199999999997
+          },
+          "over110ms": 1
+        },
+        "settledExplicitRendererBytes": 17315936,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 5516.9,
+            "now": 5518.600000000093,
+            "serial": 50,
+            "quality": "settled",
+            "status": "ready",
+            "coverage": 1,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 62.9,
+            "geo": 0.1,
+            "raster": 57.5,
+            "ui": 1.4,
+            "blit": 1.9,
+            "renderer": "worker-final",
+            "workerId": 44,
+            "workerLatency": 260.8,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 304,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 28293984,
+        "workerObservedFrames": 42,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 42,
+          "p50": 11.8,
+          "p95": 36.4,
+          "max": 75.3
+        },
+        "workerMirrorPeakBytes": 11796480,
+        "workerExtraPeakBytes": 28293984,
+        "workerExtraConservativePeakBytes": 40090464,
+        "workerRemoteAfter": {
+          "sourceBytes": 4147200,
+          "tileBytes": 11796480,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 42,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 9.299999999813735,
+          "p95": 15.799999999813735,
+          "max": 17.5
+        },
+        "raf": {
+          "count": 133,
+          "gaps": {
+            "count": 134,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 33.30000000000018
+          },
+          "longest": [
+            912.6000000000931,
+            945.9000000000933
+          ],
+          "interior": {
+            "count": 132,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 33.30000000000018
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 133,
+          "gaps": {
+            "count": 134,
+            "p50": 16.699999999720603,
+            "p95": 18.699999999720603,
+            "max": 57.200000000186265
+          },
+          "longest": [
+            917.8999999999069,
+            975.1000000000931
+          ],
+          "interior": {
+            "count": 132,
+            "p50": 16.699999999720603,
+            "p95": 18.699999999720603,
+            "max": 57.200000000186265
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.0,
+            "p95": 67.29999999981374,
+            "max": 96.6999999997206
+          },
+          "longest": [
+            917.6000000000931,
+            1014.2999999998137
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.0,
+            "p95": 67.29999999981374,
+            "max": 96.6999999997206
+          },
+          "over110ms": 0
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 55.10000000009313,
+          "p95": 56.5,
+          "max": 96.60000000009313
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 41,
+          "p50": 35.288000000093234,
+          "p95": 57.978999999906875,
+          "max": 105.29200000009314
+        },
+        "rafMissedSlots": 2,
+        "beginFramePeriodMs": 16.66599999999994,
+        "mapObserved": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.0,
+            "p95": 66.70000000000027,
+            "max": 116.70000000000027
+          },
+          "longest": [
+            879.200000000093,
+            995.9000000000933
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.0,
+            "p95": 66.70000000000027,
+            "max": 116.70000000000027
+          },
+          "over110ms": 1
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 42,
+          "p50": 9.388807069219439,
+          "p95": 13.621794871794872,
+          "max": 40.63431445603577
+        },
+        "previewEdge": {
+          "count": 42,
+          "p50": 280,
+          "p95": 352,
+          "max": 600
+        },
+        "output": {
+          "count": 81,
+          "gaps": {
+            "count": 82,
+            "p50": 29.989000000000033,
+            "p95": 48.414999999999964,
+            "max": 60.81299999999999
+          },
+          "longest": [
+            893.635,
+            954.448
+          ],
+          "interior": {
+            "count": 80,
+            "p50": 30.1550000000002,
+            "p95": 48.414999999999964,
+            "max": 60.81299999999999
+          },
+          "over110ms": 0
+        },
+        "reporter": {
+          "noUpdateDesired": 53,
+          "presented": 81,
+          "droppedAffectsSmoothness": 1
+        },
+        "mapRenderCount": 42,
+        "mapOutputDistinct": 42,
+        "renderToOutput": {
+          "count": 42,
+          "p50": 13.197000000000116,
+          "p95": 21.46900000000005,
+          "max": 30.684000000000196
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 47.589999999999236,
+            "maxSpanMs": 6.701000000000022,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 12.69999999999908,
+            "maxSpanMs": 9.798999999999978,
+            "longestOutputGapOverlapMs": 0.10000000000002274
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 159.10000000000048,
+            "maxSpanMs": 13.0,
+            "longestOutputGapOverlapMs": 4.5
+          },
+          "previewWorkerRaster": {
+            "unionMs": 313.7000000003726,
+            "maxSpanMs": 34.89999999999998,
+            "longestOutputGapOverlapMs": 31.11099999999999
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 1.2789999999999964,
+            "maxSpanMs": 1.2789999999999964,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 150.96900000036914,
+            "maxSpanMs": 9.982000000000198,
+            "longestOutputGapOverlapMs": 3.062000000000012
+          },
+          "layoutPaint": {
+            "unionMs": 227.44100000018378,
+            "maxSpanMs": 3.144000000000233,
+            "longestOutputGapOverlapMs": 4.1570000000002665
+          },
+          "commitWait": {
+            "unionMs": 8.82999999999683,
+            "maxSpanMs": 1.2089999999999463,
+            "longestOutputGapOverlapMs": 0.005999999999971806
+          },
+          "compositorRaster": {
+            "unionMs": 19.427999999997553,
+            "maxSpanMs": 2.3460000000000036,
+            "longestOutputGapOverlapMs": 0.16700000000003
+          },
+          "vizDraw": {
+            "unionMs": 172.84200000000018,
+            "maxSpanMs": 29.359000000000037,
+            "longestOutputGapOverlapMs": 29.359000000000037
+          },
+          "workerTileGray": {
+            "unionMs": 106.79999999999984,
+            "maxSpanMs": 106.79999999999984,
+            "longestOutputGapOverlapMs": 4.733999999999924
+          },
+          "workerTileBitmap": {
+            "unionMs": 55.700000000000045,
+            "maxSpanMs": 55.700000000000045,
+            "longestOutputGapOverlapMs": 54.579000000000065
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 175.09900000000005,
+            "maxSpanMs": 175.09900000000005,
+            "longestOutputGapOverlapMs": 60.81299999999999
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 0,
+          "workerCommit": 0,
+          "demandGeometry": 77.5,
+          "demandScan": 14.100000000000364,
+          "demandApply": 0.20099999999956708,
+          "finalCommit": 5.5,
+          "mirrorCopy": 1.1990000000000691,
+          "previewWorkerGeometry": 0.1000000000003638,
+          "previewWorkerRaster": 60.43699999981391,
+          "geometry": 0,
+          "rasterJS": 0,
+          "globeDOM": 0,
+          "blit": 0,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 0,
+          "JS": 15.23899999981495,
+          "layoutPaint": 6.807999999813546,
+          "commitWait": 0.16399999999839565,
+          "compositorRaster": 3.612000000000535,
+          "vizDraw": 6.279999999999745,
+          "workerTileGray": 24.5,
+          "workerTileBitmap": 58.80099999999993,
+          "tileLoaderElapsed": 99.19900000000007,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 309.5,
+        "restoredMsFromMark": 309.29999999981374,
+        "restoredMsFromUp": 321.09999999962747,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 0
+      }
+    },
+    {
+      "mode": "control",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 2,
+      "metrics": {
+        "active": [
+          131.5,
+          2390.6999999997206
+        ],
+        "activeMs": 2259.1999999997206,
+        "mainRenderWorkMs": 45.30000000000024,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 45,
+          "painted": 43,
+          "discarded": 1,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 1,
+          "syncs": 0,
+          "copyBytes": 2359296,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 0,
+          "demandReceived": 0,
+          "demandAccepted": 0,
+          "demandRejected": 0,
+          "demandResumed": 0,
+          "demandMissing": 0,
+          "demandWaitMs": 0
+        },
+        "demandDelta": {
+          "accepted": 0,
+          "loadsPlanned": 0,
+          "allReady": 0,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 0
+        },
+        "demandPeakBytes": 0,
+        "fineRequestMsFromUp": [
+          193.27300000027935
+        ],
+        "coarseRequestMsFromUp": [
+          -1493.9569999997207
+        ],
+        "demandRasterAfterApply": [],
+        "postUpMainRenderWorkMs": 152.5999999999999,
+        "restoreOutputGap": {
+          "count": 3,
+          "gaps": {
+            "count": 4,
+            "p50": 192.76400000000012,
+            "p95": 228.5619999999999,
+            "max": 228.5619999999999
+          },
+          "longest": [
+            2594.743,
+            2823.305
+          ],
+          "interior": {
+            "count": 2,
+            "p50": 228.5619999999999,
+            "p95": 228.5619999999999,
+            "max": 228.5619999999999
+          },
+          "over110ms": 2
+        },
+        "settledExplicitRendererBytes": 13722560,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 5308.8,
+            "now": 5312.300000000279,
+            "serial": 52,
+            "quality": "settled",
+            "status": "loading",
+            "coverage": 0.8316086794300772,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 161.8,
+            "geo": 94.6,
+            "raster": 64.1,
+            "ui": 1.3,
+            "blit": 0.8,
+            "renderer": "worker-final",
+            "workerId": 45,
+            "workerLatency": 160.6,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 360,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 25934688,
+        "workerObservedFrames": 43,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 43,
+          "p50": 14.7,
+          "p95": 19.4,
+          "max": 72.3
+        },
+        "workerMirrorPeakBytes": 9437184,
+        "workerExtraPeakBytes": 25934688,
+        "workerExtraConservativePeakBytes": 35371872,
+        "workerRemoteAfter": {
+          "sourceBytes": 0,
+          "tileBytes": 0,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 43,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 9.399999999906868,
+          "p95": 17.5,
+          "max": 17.700000000186265
+        },
+        "raf": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 16.800000000000182
+          },
+          "longest": [
+            778.7999999996273,
+            795.5999999996275
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "max": 16.800000000000182
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.800000000279397,
+            "p95": 18.899999999906868,
+            "max": 32.1999999997206
+          },
+          "longest": [
+            782.0,
+            814.1999999997206
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.899999999906868,
+            "p95": 18.899999999906868,
+            "max": 32.1999999997206
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.10000000009313,
+            "p95": 68.5,
+            "max": 104.09999999962747
+          },
+          "longest": [
+            731.5,
+            835.5999999996275
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.10000000009313,
+            "p95": 68.5,
+            "max": 104.09999999962747
+          },
+          "over110ms": 0
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 54.799999999813735,
+          "p95": 58.3000000002794,
+          "max": 100.39999999990687
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 42,
+          "p50": 41.31500000009305,
+          "p95": 58.54200000037258,
+          "max": 448.90500000009297
+        },
+        "rafMissedSlots": 0,
+        "beginFramePeriodMs": 16.66599999999994,
+        "mapObserved": {
+          "count": 43,
+          "gaps": {
+            "count": 44,
+            "p50": 50.0,
+            "p95": 83.29999999999927,
+            "max": 116.69999999999982
+          },
+          "longest": [
+            745.4999999996276,
+            862.1999999996274
+          ],
+          "interior": {
+            "count": 42,
+            "p50": 50.0,
+            "p95": 83.29999999999927,
+            "max": 116.69999999999982
+          },
+          "over110ms": 1
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 43,
+          "p50": 8.555555555555555,
+          "p95": 12.666666666666666,
+          "max": 15.0
+        },
+        "previewEdge": {
+          "count": 43,
+          "p50": 360,
+          "p95": 360,
+          "max": 600
+        },
+        "output": {
+          "count": 80,
+          "gaps": {
+            "count": 81,
+            "p50": 29.641000000000076,
+            "p95": 47.937000000000126,
+            "max": 90.24000000000001
+          },
+          "longest": [
+            754.409,
+            844.649
+          ],
+          "interior": {
+            "count": 79,
+            "p50": 29.69100000000003,
+            "p95": 48.34999999999991,
+            "max": 90.24000000000001
+          },
+          "over110ms": 0
+        },
+        "reporter": {
+          "noUpdateDesired": 56,
+          "presented": 79
+        },
+        "mapRenderCount": 43,
+        "mapOutputDistinct": 43,
+        "renderToOutput": {
+          "count": 43,
+          "p50": 13.521000000000072,
+          "p95": 24.201999999999998,
+          "max": 26.664999999999964
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 41.000000000000284,
+            "maxSpanMs": 2.5999999999999943,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 4.2999999999999545,
+            "maxSpanMs": 1.5,
+            "longestOutputGapOverlapMs": 0.1999999999999318
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 207.9950000000002,
+            "maxSpanMs": 10.600999999999999,
+            "longestOutputGapOverlapMs": 4.7000000000000455
+          },
+          "previewWorkerRaster": {
+            "unionMs": 371.40599999972073,
+            "maxSpanMs": 35.000000000000014,
+            "longestOutputGapOverlapMs": 2.169999999999959
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 158.77799999972115,
+            "maxSpanMs": 14.27200000000002,
+            "longestOutputGapOverlapMs": 18.468999999999937
+          },
+          "layoutPaint": {
+            "unionMs": 250.53999999999775,
+            "maxSpanMs": 3.93100000000004,
+            "longestOutputGapOverlapMs": 7.776000000000067
+          },
+          "commitWait": {
+            "unionMs": 7.321000000000254,
+            "maxSpanMs": 1.8859999999999673,
+            "longestOutputGapOverlapMs": 0.011000000000080945
+          },
+          "compositorRaster": {
+            "unionMs": 20.794000000000864,
+            "maxSpanMs": 1.5320000000000107,
+            "longestOutputGapOverlapMs": 0.24699999999995725
+          },
+          "vizDraw": {
+            "unionMs": 155.903000000001,
+            "maxSpanMs": 5.8659999999999854,
+            "longestOutputGapOverlapMs": 0.37599999999997635
+          },
+          "workerTileGray": {
+            "unionMs": 19.0,
+            "maxSpanMs": 19.0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerTileBitmap": {
+            "unionMs": 32.0,
+            "maxSpanMs": 32.0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 71.40000000000009,
+            "maxSpanMs": 71.40000000000009,
+            "longestOutputGapOverlapMs": 0
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 149.30000000000018,
+          "workerCommit": 0,
+          "demandGeometry": 0,
+          "demandScan": 0,
+          "demandApply": 0,
+          "finalCommit": 3.299999999999727,
+          "mirrorCopy": 0,
+          "previewWorkerGeometry": 94.59999999999991,
+          "previewWorkerRaster": 70.1790000002793,
+          "geometry": 62.20000000000027,
+          "rasterJS": 84.69999999999982,
+          "globeDOM": 1.199999999999818,
+          "blit": 0.1000000000003638,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 19.669000000000324,
+          "JS": 163.86300000028132,
+          "layoutPaint": 9.566999999998643,
+          "commitWait": 0.2020000000006803,
+          "compositorRaster": 2.4470000000001164,
+          "vizDraw": 7.746000000000095,
+          "workerTileGray": 19.600000000000364,
+          "workerTileBitmap": 38.0,
+          "tileLoaderElapsed": 74.5,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 427.60000000009313,
+        "restoredMsFromMark": 495.10000000009313,
+        "restoredMsFromUp": 509.5,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 0
+      }
+    },
+    {
+      "mode": "control",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 3,
+      "metrics": {
+        "active": [
+          136.89999999990687,
+          2392.600000000093
+        ],
+        "activeMs": 2255.7000000001863,
+        "mainRenderWorkMs": 38.10000000000008,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 45,
+          "painted": 43,
+          "discarded": 1,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 1,
+          "syncs": 0,
+          "copyBytes": 2359296,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 0,
+          "demandReceived": 0,
+          "demandAccepted": 0,
+          "demandRejected": 0,
+          "demandResumed": 0,
+          "demandMissing": 0,
+          "demandWaitMs": 0
+        },
+        "demandDelta": {
+          "accepted": 0,
+          "loadsPlanned": 0,
+          "allReady": 0,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 0
+        },
+        "demandPeakBytes": 0,
+        "fineRequestMsFromUp": [
+          201.06199999990667
+        ],
+        "coarseRequestMsFromUp": [
+          -1522.1450000000932
+        ],
+        "demandRasterAfterApply": [],
+        "postUpMainRenderWorkMs": 98.5,
+        "restoreOutputGap": {
+          "count": 3,
+          "gaps": {
+            "count": 4,
+            "p50": 164.60899999999992,
+            "p95": 199.45499999999993,
+            "max": 199.45499999999993
+          },
+          "longest": [
+            2407.766,
+            2607.221
+          ],
+          "interior": {
+            "count": 2,
+            "p50": 199.45499999999993,
+            "p95": 199.45499999999993,
+            "max": 199.45499999999993
+          },
+          "over110ms": 2
+        },
+        "settledExplicitRendererBytes": 13722560,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 5401.1,
+            "now": 5403.100000000093,
+            "serial": 52,
+            "quality": "settled",
+            "status": "loading",
+            "coverage": 0.8316086794300772,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 113.4,
+            "geo": 55.2,
+            "raster": 51.1,
+            "ui": 1.4,
+            "blit": 4.4,
+            "renderer": "worker-final",
+            "workerId": 45,
+            "workerLatency": 108,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 280,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 25934688,
+        "workerObservedFrames": 42,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 42,
+          "p50": 14.3,
+          "p95": 21.7,
+          "max": 69.4
+        },
+        "workerMirrorPeakBytes": 9437184,
+        "workerExtraPeakBytes": 25934688,
+        "workerExtraConservativePeakBytes": 35371872,
+        "workerRemoteAfter": {
+          "sourceBytes": 0,
+          "tileBytes": 0,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 42,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 9.0,
+          "p95": 16.0,
+          "max": 17.799999999813735
+        },
+        "raf": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 16.800000000000182
+          },
+          "longest": [
+            451.0999999999999,
+            467.9000000000001
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 16.800000000000182
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 135,
+          "gaps": {
+            "count": 136,
+            "p50": 16.699999999720603,
+            "p95": 17.800000000279397,
+            "max": 39.40000000037253
+          },
+          "longest": [
+            252.39999999990687,
+            291.8000000002794
+          ],
+          "interior": {
+            "count": 134,
+            "p50": 16.700000000186265,
+            "p95": 17.800000000279397,
+            "max": 39.40000000037253
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.10000000009313,
+            "p95": 67.10000000009313,
+            "max": 68.60000000009313
+          },
+          "longest": [
+            236.5,
+            305.10000000009313
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.10000000009313,
+            "p95": 67.10000000009313,
+            "max": 68.60000000009313
+          },
+          "over110ms": 0
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 55.0,
+          "p95": 58.200000000186265,
+          "max": 66.10000000009313
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 42,
+          "p50": 36.215999999999894,
+          "p95": 69.93900000000002,
+          "max": 392.02999999972053
+        },
+        "rafMissedSlots": 0,
+        "beginFramePeriodMs": 16.66599999999994,
+        "mapObserved": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 116.60000000000036
+          },
+          "longest": [
+            1301.1999999999998,
+            1417.8000000000002
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.0,
+            "p95": 66.70000000000073,
+            "max": 116.60000000000036
+          },
+          "over110ms": 1
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 42,
+          "p50": 8.032490974729242,
+          "p95": 12.702503681885124,
+          "max": 26.325478645066273
+        },
+        "previewEdge": {
+          "count": 42,
+          "p50": 400,
+          "p95": 400,
+          "max": 400
+        },
+        "output": {
+          "count": 83,
+          "gaps": {
+            "count": 84,
+            "p50": 22.076999999999998,
+            "p95": 48.92599999999993,
+            "max": 66.28599999999983
+          },
+          "longest": [
+            1340.727,
+            1407.013
+          ],
+          "interior": {
+            "count": 82,
+            "p50": 28.656999999999925,
+            "p95": 48.92599999999993,
+            "max": 66.28599999999983
+          },
+          "over110ms": 0
+        },
+        "reporter": {
+          "presented": 83,
+          "noUpdateDesired": 52
+        },
+        "mapRenderCount": 43,
+        "mapOutputDistinct": 43,
+        "renderToOutput": {
+          "count": 43,
+          "p50": 11.784000000000106,
+          "p95": 24.102999999999952,
+          "max": 50.21500000000003
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 34.70100000000019,
+            "maxSpanMs": 2.4010000000000105,
+            "longestOutputGapOverlapMs": 0.4900000000000091
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 3.3989999999998872,
+            "maxSpanMs": 1.100999999999999,
+            "longestOutputGapOverlapMs": 0
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 245.49999999999926,
+            "maxSpanMs": 58.59999999999991,
+            "longestOutputGapOverlapMs": 55.00599999999986
+          },
+          "previewWorkerRaster": {
+            "unionMs": 323.20000000018626,
+            "maxSpanMs": 28.10000000000001,
+            "longestOutputGapOverlapMs": 8.299999999999955
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 107.93300000018374,
+            "maxSpanMs": 3.6069999999999993,
+            "longestOutputGapOverlapMs": 2.0319999999999254
+          },
+          "layoutPaint": {
+            "unionMs": 209.7110000000986,
+            "maxSpanMs": 2.5900000000001455,
+            "longestOutputGapOverlapMs": 2.456999999999425
+          },
+          "commitWait": {
+            "unionMs": 4.947000000000855,
+            "maxSpanMs": 0.2480000000000473,
+            "longestOutputGapOverlapMs": 0.005000000000109139
+          },
+          "compositorRaster": {
+            "unionMs": 15.526000000000266,
+            "maxSpanMs": 1.358000000000004,
+            "longestOutputGapOverlapMs": 0.09500000000002728
+          },
+          "vizDraw": {
+            "unionMs": 141.18400000000022,
+            "maxSpanMs": 4.410999999999831,
+            "longestOutputGapOverlapMs": 0.19800000000009277
+          },
+          "workerTileGray": {
+            "unionMs": 25.30099999999993,
+            "maxSpanMs": 25.30099999999993,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerTileBitmap": {
+            "unionMs": 46.60000000000002,
+            "maxSpanMs": 46.60000000000002,
+            "longestOutputGapOverlapMs": 0
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 85.90000000000009,
+            "maxSpanMs": 85.90000000000009,
+            "longestOutputGapOverlapMs": 0
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 91.19999999999982,
+          "workerCommit": 0,
+          "demandGeometry": 0,
+          "demandScan": 0,
+          "demandApply": 0,
+          "finalCommit": 7.300000000000182,
+          "mirrorCopy": 0,
+          "previewWorkerGeometry": 55.20000000000027,
+          "previewWorkerRaster": 53.13299999990659,
+          "geometry": 35.40000000000009,
+          "rasterJS": 52.09999999999991,
+          "globeDOM": 1.699999999999818,
+          "blit": 0.20000000000027285,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 5.277000000000498,
+          "JS": 104.82899999990786,
+          "layoutPaint": 10.318999999906282,
+          "commitWait": 0.19300000000066575,
+          "compositorRaster": 3.8960000000006403,
+          "vizDraw": 6.119000000000142,
+          "workerTileGray": 26.40000000000009,
+          "workerTileBitmap": 28.80099999999993,
+          "tileLoaderElapsed": 74.19999999999982,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 375.0,
+        "restoredMsFromMark": 379.70000000018626,
+        "restoredMsFromUp": 388.0,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 0
+      }
+    },
+    {
+      "mode": "candidate",
+      "width": 1440,
+      "scenario": "cold",
+      "rep": 3,
+      "metrics": {
+        "active": [
+          139.5,
+          2396.0
+        ],
+        "activeMs": 2256.5,
+        "mainRenderWorkMs": 37.48800000000054,
+        "workerDelta": {
+          "starts": 0,
+          "submitted": 43,
+          "painted": 41,
+          "discarded": 1,
+          "fallback": 0,
+          "timeouts": 0,
+          "terminated": 0,
+          "syncs": 0,
+          "copyBytes": 4718592,
+          "finalSubmitted": 1,
+          "finalReady": 1,
+          "finalPainted": 1,
+          "finalCanceled": 0,
+          "finalFallback": 0,
+          "promotionCapRejects": 0,
+          "promotionCanceled": 0,
+          "gatedFinals": 1,
+          "demandReceived": 1,
+          "demandAccepted": 1,
+          "demandRejected": 0,
+          "demandResumed": 1,
+          "demandMissing": 1,
+          "demandWaitMs": 77.89999999990687
+        },
+        "demandDelta": {
+          "accepted": 1,
+          "loadsPlanned": 1,
+          "allReady": 1,
+          "deadline": 0,
+          "canceled": 0,
+          "rejected": 0,
+          "resume": 1
+        },
+        "demandPeakBytes": 25934688,
+        "fineRequestMsFromUp": [
+          82.09700000000021
+        ],
+        "coarseRequestMsFromUp": [
+          -1525.6190000000001
+        ],
+        "demandRasterAfterApply": [
+          [
+            2558.141,
+            2605.441
+          ]
+        ],
+        "postUpMainRenderWorkMs": 6.097999999999956,
+        "restoreOutputGap": {
+          "count": 2,
+          "gaps": {
+            "count": 3,
+            "p50": 14.748999999999796,
+            "p95": 225.3470000000002,
+            "max": 225.3470000000002
+          },
+          "longest": [
+            2410.749,
+            2636.096
+          ],
+          "interior": {
+            "count": 1,
+            "p50": 225.3470000000002,
+            "p95": 225.3470000000002,
+            "max": 225.3470000000002
+          },
+          "over110ms": 1
+        },
+        "settledExplicitRendererBytes": 17315936,
+        "finalObservedFrames": 1,
+        "finalObserved": [
+          {
+            "t": 5422,
+            "now": 5424.200000000186,
+            "serial": 50,
+            "quality": "settled",
+            "status": "ready",
+            "coverage": 1,
+            "fineWeight": 0.1704226959368969,
+            "width": 703,
+            "height": 488,
+            "ms": 51.4,
+            "geo": 0.1,
+            "raster": 47.3,
+            "ui": 1.3,
+            "blit": 1.2,
+            "renderer": "worker-final",
+            "workerId": 43,
+            "workerLatency": 183.7,
+            "solarInstant": 1798391904945,
+            "staticFrame": 1798391904945,
+            "previewLimit": 296,
+            "previewOriginal": 600,
+            "badge": false
+          }
+        ],
+        "promotionHeldPeakBytes": 1372256,
+        "finalPeakExplicitBytes": 28293984,
+        "workerObservedFrames": 41,
+        "mainObservedFrames": 0,
+        "workerLatency": {
+          "count": 41,
+          "p50": 11.4,
+          "p95": 23,
+          "max": 79.9
+        },
+        "workerMirrorPeakBytes": 11796480,
+        "workerExtraPeakBytes": 28293984,
+        "workerExtraConservativePeakBytes": 40090464,
+        "workerRemoteAfter": {
+          "sourceBytes": 4147200,
+          "tileBytes": 11796480,
+          "geometryBytes": 0,
+          "imageBytes": 0,
+          "scarBytes": 0
+        },
+        "instantParity": true,
+        "instantParityCount": 41,
+        "instantMismatches": [],
+        "staleCommitCount": 0,
+        "waitingPreviousFrameCount": 0,
+        "inputMoves": 42,
+        "inputDelay": {
+          "count": 42,
+          "p50": 9.100000000093132,
+          "p95": 16.5,
+          "max": 65
+        },
+        "raf": {
+          "count": 132,
+          "gaps": {
+            "count": 133,
+            "p50": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 66.60000000000036
+          },
+          "longest": [
+            2120.1999999998134,
+            2186.7999999998137
+          ],
+          "interior": {
+            "count": 131,
+            "p50": 16.699999999999818,
+            "p95": 16.799999999999727,
+            "max": 66.60000000000036
+          },
+          "over110ms": 0
+        },
+        "rafExecution": {
+          "count": 132,
+          "gaps": {
+            "count": 133,
+            "p50": 16.700000000186265,
+            "p95": 17.899999999906868,
+            "max": 70.89999999990687
+          },
+          "longest": [
+            2105.1999999997206,
+            2176.0999999996275
+          ],
+          "interior": {
+            "count": 131,
+            "p50": 16.700000000186265,
+            "p95": 17.899999999906868,
+            "max": 70.89999999990687
+          },
+          "over110ms": 0
+        },
+        "inputArrivalGap": {
+          "count": 42,
+          "gaps": {
+            "count": 43,
+            "p50": 50.09999999962747,
+            "p95": 67.39999999990687,
+            "max": 116.10000000009313
+          },
+          "longest": [
+            2055.6999999997206,
+            2171.7999999998137
+          ],
+          "interior": {
+            "count": 41,
+            "p50": 50.09999999962747,
+            "p95": 67.39999999990687,
+            "max": 116.10000000009313
+          },
+          "over110ms": 1
+        },
+        "injectedEventGap": {
+          "count": 41,
+          "p50": 54.89999999990687,
+          "p95": 59.0,
+          "max": 94.89999999990687
+        },
+        "inputsDuringLongestOutputGap": 1,
+        "inputToNextMapOutputProxy": {
+          "count": 41,
+          "p50": 33.40800000037257,
+          "p95": 61.51600000027929,
+          "max": 107.52300000018613
+        },
+        "rafMissedSlots": 3,
+        "beginFramePeriodMs": 16.665999999999954,
+        "mapObserved": {
+          "count": 41,
+          "gaps": {
+            "count": 42,
+            "p50": 50.0,
+            "p95": 83.29999999999927,
+            "max": 133.30000000000018
+          },
+          "longest": [
+            2070.1999999998134,
+            2203.4999999998136
+          ],
+          "interior": {
+            "count": 40,
+            "p50": 50.0,
+            "p95": 83.29999999999927,
+            "max": 133.30000000000018
+          },
+          "over110ms": 1
+        },
+        "observedRasterMsPer100kPixels": {
+          "count": 41,
+          "p50": 8.23994726433751,
+          "p95": 14.007910349373764,
+          "max": 36.124355356621585
+        },
+        "previewEdge": {
+          "count": 41,
+          "p50": 296,
+          "p95": 344,
+          "max": 600
+        },
+        "output": {
+          "count": 81,
+          "gaps": {
+            "count": 82,
+            "p50": 20.02800000000002,
+            "p95": 49.29299999999989,
+            "max": 116.7840000000001
+          },
+          "longest": [
+            2078.67,
+            2195.454
+          ],
+          "interior": {
+            "count": 80,
+            "p50": 20.13799999999992,
+            "p95": 49.29299999999989,
+            "max": 116.7840000000001
+          },
+          "over110ms": 1
+        },
+        "reporter": {
+          "noUpdateDesired": 51,
+          "presented": 81,
+          "droppedAffectsSmoothness": 3
+        },
+        "mapRenderCount": 41,
+        "mapOutputDistinct": 41,
+        "renderToOutput": {
+          "count": 41,
+          "p50": 10.88000000000011,
+          "p95": 19.04600000000002,
+          "max": 22.529999999999973
+        },
+        "spans": {
+          "globe": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerCommit": {
+            "unionMs": 33.79400000000041,
+            "maxSpanMs": 3.0999999999999943,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandGeometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandScan": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "demandApply": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "finalCommit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "mirrorCopy": {
+            "unionMs": 3.6940000000001305,
+            "maxSpanMs": 1.1999999999999318,
+            "longestOutputGapOverlapMs": 0.40000000000009095
+          },
+          "previewWorkerGeometry": {
+            "unionMs": 162.24100000000067,
+            "maxSpanMs": 44.000000000000014,
+            "longestOutputGapOverlapMs": 4.201000000000022
+          },
+          "previewWorkerRaster": {
+            "unionMs": 296.5629999999991,
+            "maxSpanMs": 30.300999999999988,
+            "longestOutputGapOverlapMs": 8.5
+          },
+          "geometry": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rasterJS": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "globeDOM": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "blit": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "state": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "charts": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupVerify": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "GC": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "JS": {
+            "unionMs": 154.919000000002,
+            "maxSpanMs": 43.02500000000009,
+            "longestOutputGapOverlapMs": 49.89699999999948
+          },
+          "layoutPaint": {
+            "unionMs": 237.23599999999826,
+            "maxSpanMs": 20.786000000000058,
+            "longestOutputGapOverlapMs": 34.63999999999942
+          },
+          "commitWait": {
+            "unionMs": 7.869999999999578,
+            "maxSpanMs": 1.2199999999999704,
+            "longestOutputGapOverlapMs": 0.15800000000035652
+          },
+          "compositorRaster": {
+            "unionMs": 18.092000000001264,
+            "maxSpanMs": 1.8799999999999955,
+            "longestOutputGapOverlapMs": 0.13999999999987267
+          },
+          "vizDraw": {
+            "unionMs": 134.39800000000037,
+            "maxSpanMs": 4.467999999999961,
+            "longestOutputGapOverlapMs": 0.5420000000003711
+          },
+          "workerTileGray": {
+            "unionMs": 26.69900000000007,
+            "maxSpanMs": 26.69900000000007,
+            "longestOutputGapOverlapMs": 0
+          },
+          "workerTileBitmap": {
+            "unionMs": 54.20100000000002,
+            "maxSpanMs": 54.20100000000002,
+            "longestOutputGapOverlapMs": 0
+          },
+          "tileLoaderElapsed": {
+            "unionMs": 91.70100000000002,
+            "maxSpanMs": 91.70100000000002,
+            "longestOutputGapOverlapMs": 0
+          },
+          "packageElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "snapshotIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          },
+          "rollupIOElapsed": {
+            "unionMs": 0,
+            "maxSpanMs": 0,
+            "longestOutputGapOverlapMs": 0
+          }
+        },
+        "restoreSpans": {
+          "globe": 0,
+          "workerCommit": 0,
+          "demandGeometry": 38.0,
+          "demandScan": 13.40099999999984,
+          "demandApply": 0.19900000000006912,
+          "finalCommit": 4.5,
+          "mirrorCopy": 1.3989999999998872,
+          "previewWorkerGeometry": 0.09900000000016007,
+          "previewWorkerRaster": 48.74099999999953,
+          "geometry": 0,
+          "rasterJS": 0,
+          "globeDOM": 0,
+          "blit": 0,
+          "state": 0,
+          "charts": 0,
+          "snapshotVerify": 0,
+          "rollupVerify": 0,
+          "GC": 0,
+          "JS": 12.851000000000568,
+          "layoutPaint": 6.338000000000648,
+          "commitWait": 0.12300000000095679,
+          "compositorRaster": 2.3960000000001855,
+          "vizDraw": 3.469000000000051,
+          "workerTileGray": 25.700000000000273,
+          "workerTileBitmap": 29.0,
+          "tileLoaderElapsed": 66.79899999999998,
+          "packageElapsed": 0,
+          "snapshotIOElapsed": 0,
+          "rollupIOElapsed": 0
+        },
+        "firstReadySampleMsFromUp": 243.0,
+        "restoredMsFromMark": 232.60000000009313,
+        "restoredMsFromUp": 246.5,
+        "decodeDelta": 2,
+        "workerCoarseDelta": 1,
+        "workerFineDelta": 1,
+        "tileHTTP": 2,
+        "packageChunkHTTP": 0,
+        "longtasks": 1
+      }
+    }
+  ]
+}
