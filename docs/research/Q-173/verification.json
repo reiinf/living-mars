@@ -1,0 +1,106 @@
+{
+  "checks": 28186,
+  "categories": {
+    "pinned inputs": 11,
+    "pack hash": 4,
+    "pack length": 4,
+    "actual q opening": 256,
+    "actual ground opening": 64,
+    "same nuclei": 32,
+    "same unused bank": 32,
+    "same initial ice": 32,
+    "nonnegative stocks": 610,
+    "ice has nuclei": 610,
+    "finite ice partition": 88,
+    "full local horizon": 13,
+    "dry conservation": 41,
+    "water conservation": 41,
+    "energy plus external radiation": 41,
+    "axial absolute": 41,
+    "number conserved": 41,
+    "bin phase/fall ice ledger": 380,
+    "bin phase/fall N ledger": 380,
+    "ground N packet": 190,
+    "unused release ledger": 56,
+    "finite surface water": 28,
+    "actual solar incidence": 28,
+    "absolute orbit record": 140,
+    "actual frozen heat temperature": 56,
+    "actual column pressure": 56,
+    "per-bin sum": 6216,
+    "passive E/S": 2072,
+    "passive g": 2072,
+    "zero-ice optics exact": 12765,
+    "Q155 valid every cohort": 265,
+    "Q167 valid every cohort": 265,
+    "all positive bins optically included": 232,
+    "largest optical bin reproduction": 11,
+    "Q114 heat and conduction partition": 28,
+    "TOA energy book": 28,
+    "LW energy": 28,
+    "SW energy": 28,
+    "transparent control zero optical depth": 888,
+    "exact Q114 transparent parity": 4,
+    "atomic opening rejection": 3,
+    "strict Q155 retained": 3,
+    "actual rejected cohort located": 3
+  },
+  "maxEnergy": 2.609740477055311e-07,
+  "maxWater": 1.7763568394002505e-15,
+  "maxN": 3.814697265625e-06,
+  "maxAxial": 0.0009765625,
+  "maxOptical": 0.0,
+  "maxTransparent": 2.8421709430404007e-13,
+  "maxHeat": 0.0,
+  "status": "PASS",
+  "rejected": [
+    {
+      "key": "q126_sol_cooled_n02_1",
+      "stage": "after fall before heat",
+      "cohorts": [
+        {
+          "layer": 0,
+          "bin": 9,
+          "r": 0.0001999436584477594,
+          "T": 257.64437078794475,
+          "P": 14736.72681117909,
+          "I": 0.0001535048290114861,
+          "N": 4999.668643981022,
+          "reason": "Q155 finite Re<=10, Mach<=.01 domain"
+        }
+      ]
+    },
+    {
+      "key": "q126_sol_cooled_n02_2",
+      "stage": "opening",
+      "cohorts": [
+        {
+          "layer": 1,
+          "bin": 9,
+          "r": 0.00024599205219504684,
+          "T": 195.36641052298245,
+          "P": 3042.6425450742927,
+          "I": 0.015025888895541363,
+          "N": 262796.1608217151,
+          "reason": "Q155 finite Re<=10, Mach<=.01 domain"
+        }
+      ]
+    },
+    {
+      "key": "q126_sol_cooled_n02_3",
+      "stage": "after fall before heat",
+      "cohorts": [
+        {
+          "layer": 0,
+          "bin": 9,
+          "r": 0.00019992525944370287,
+          "T": 257.64438640525503,
+          "P": 14736.72681117909,
+          "I": 7.70899400708531e-05,
+          "N": 2511.5208394202346,
+          "reason": "Q155 finite Re<=10, Mach<=.01 domain"
+        }
+      ]
+    }
+  ]
+}
