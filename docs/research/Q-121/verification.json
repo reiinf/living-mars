@@ -1,0 +1,55 @@
+{
+  "checks": 275733,
+  "worstAbsolute": {
+    "dry q8": 1.8189894035458565e-12,
+    "thermal H": 5.21540641784668e-07,
+    "partial sum": 7.275957614183426e-12,
+    "saturated phase": 3.552713678800501e-15,
+    "O2/dry partial": 0.0,
+    "water partial": 0.0,
+    "water local finite initial": 4.440892098500626e-16,
+    "actual IX source": 120.8125,
+    "dry global": 2.4875015020370483,
+    "dry face+mix": 1.3202258297012603e-12,
+    "water face+mix+fall": 7.450696621626694e-16,
+    "single integrated face mass": 0.0009765625,
+    "energy local combined": 2.872952432397824e-06,
+    "global axial": 3083687936.0,
+    "local axial combined": 3.0671057726122295e-16,
+    "single donor sample": 3.814697265625e-06,
+    "sample dry mass": 2.2670754162845697e-13,
+    "sample water mass": 2.0968470015869656e-16,
+    "sample dry vertical": 2.2720714198953829e-13,
+    "sample energy horizontal": 1.1058763504934177e-06,
+    "sample energy vertical": 3.5762786865234375e-07,
+    "scalar phase replay": 0.0
+  },
+  "guards": [
+    [
+      "unknown other",
+      "identified dry species, positive proxy cp>R, zero unknown other"
+    ],
+    [
+      "negative constituent",
+      "identified dry species, positive proxy cp>R, zero unknown other"
+    ],
+    [
+      "wrong stock",
+      "independent dry mass mismatch or trace water >2%"
+    ],
+    [
+      "huge step",
+      "finite acoustic/Coriolis guard"
+    ],
+    [
+      "invalid mixing",
+      "finite conditional transfer controls"
+    ],
+    [
+      "undefined cp",
+      "identified dry species, positive proxy cp>R, zero unknown other"
+    ]
+  ],
+  "modelSha": "431c39f7695320c5480c02372eb39aeba2bab23a69df60ce1604f7ccc7231106",
+  "resultsSha": "64bdfb4c0e529f7e235470c7fa9e807a6f6e08f08d12eb58eac6e3ba055e2ff8"
+}
