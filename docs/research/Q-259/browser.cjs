@@ -1,0 +1,90 @@
+/** Real static mount under project prefix: root bytes never rewritten; no client physics in thin portal. */
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),zlib=require('node:zlib'),crypto=require('node:crypto'),{chromium}=require('playwright');
+const root=path.resolve(process.argv[2]),out=process.argv[3],stage=path.resolve(process.argv[4]),prefix='/living-mars/',mount='docs/research/Q-259/demo/',canonical='preview/lm09-full/';
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.gz':'application/gzip','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.bin':'application/octet-stream','.md':'text/plain','.npz':'application/octet-stream'};
+const read=(r,n)=>fs.readFileSync(path.join(r,n)),json=(r,n)=>JSON.parse(read(r,n)),digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+let mode='demo',requests=[],external=[],checks=0,faultAsset=null,faulted=0;
+const eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++},ok=(a,m)=>{assert.ok(a,m);checks++};
+const server=http.createServer((req,res)=>{
+ let u=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);if(u.endsWith('/favicon.ico'))return res.writeHead(204).end();if(!u.startsWith(prefix)||u.includes('..'))return res.writeHead(404).end();
+ let n=u.slice(prefix.length)||'index.html';if(n.endsWith('/'))n+='index.html';
+ // Canonical comparison serves separate *actual* Q246 control tree; thin route has NO virtual asset mapping.
+ const f=n.startsWith(canonical)&&mode==='control'?(n===canonical+'index.html'?path.join(root,mount,'index.html'):path.join(stage,n.slice(canonical.length))):path.join(root,n);
+ if(!fs.existsSync(f)||!fs.statSync(f).isFile()){requests.push({n,status:404,mode});return res.writeHead(404).end()}
+ let b=fs.readFileSync(f);if(n===faultAsset){b=Buffer.from(b);b[b.length-1]^=1;faulted++}requests.push({n,status:200,mode,bytes:b.length,sha256:digest(b),fault:n===faultAsset});res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store','Content-Length':b.length});res.end(b);
+});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),frame=p=>p.frameLocator('iframe:not(.candidate)'),ready=(p,id)=>p.waitForFunction(x=>document.documentElement.dataset.edition===x,id,{timeout:35000}),wait=(f,t)=>f.locator('html[data-static-utc="'+t+'"]').waitFor({timeout:20000}),evalF=(f,fn,args)=>f.locator('html').evaluate(fn,args);
+function archive(r){const h=json(r,'active.json'),id=h.active,d=json(r,'releases/'+id+'/release.json'),m=json(r,'releases/'+id+'/data/snapshots/manifest.json'),a=new Map();for(const t of m.tiers)for(const d of t.chunks)for(const x of JSON.parse(zlib.gunzipSync(read(r,'shared-chunks/'+d.sha256+'.json.gz'))).records)a.set(x.utcMs,x);return {h,id,d,m,a};}
+const nearest=(a,u)=>[...a.keys()].sort((x,y)=>Math.abs(x-u)-Math.abs(y-u)||x-y)[0],day=(a,m,n)=>[...a.values()].find(x=>x.modelMs===m.coverage.startModelMs+n*86400000);
+async function seek(f,r,m){await f.locator('#archive-range').evaluate((e,s)=>{e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}))},Math.floor((r.modelMs-m.coverage.startModelMs)/1000));await wait(f,r.utcMs)}
+const status=f=>evalF(f,async()=>{let view,t=performance.now();for(;;){try{view=window.q211State.capture();break}catch(e){if(performance.now()-t>10000)throw e;await new Promise(r=>setTimeout(r,70));}}return {utc:+document.documentElement.dataset.staticUtc,model:+document.documentElement.dataset.staticFrame,temp:document.querySelector('#temperature').textContent,pressure:document.querySelector('#pressure').textContent,rollup:document.querySelector('#surface-observer').dataset.rollupStatus,compare:view.compare,table:document.querySelector('#compare-table').textContent,framePins:{manifest:new URL(location.href).searchParams.get('manifest'),rollups:new URL(location.href).searchParams.get('rollups')},revision:document.documentElement.dataset.q217Revision,canvasSame:window.__canvas===document.querySelector('#globe'),resourcesSame:window.__resources===window.q223Resources,journal:document.querySelectorAll('.journal-jump').length};});
+async function page(browser,origin,width,ts){let p=await browser.newPage({viewport:{width,height:width===1440?900:720},deviceScaleFactor:width===1440?1:2,isMobile:width!==1440,hasTouch:width!==1440,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(String(e)));await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));await p.addInitScript(ts=>{if(window===top)window.testUtc=ts;Date.now=()=>top.testUtc},ts);return {p,errors}}
+async function setClock(p,t){await p.evaluate(x=>window.testUtc=x,t)}
+async function settle(f,full=false){const c=f.locator('#globe');await c.scrollIntoViewIfNeeded();return c.evaluate((e,full)=>new Promise((res,rej)=>{const t=performance.now();const tick=()=>{const d=e.dataset;if(e.width>1&&d.renderMode==='settled'&&d.renderSpin==='false'&&d.detailStatus!=='loading'&&Number(d.detailFineInflight||0)===0&&(!full||(d.detailStatus==='ready'&&Number(d.detailFineCoverage)>=.999))){res(performance.now());}else if(performance.now()-t>25000)rej(Error('settle '+JSON.stringify({...d})));else setTimeout(tick,20)};tick()}),full);}
+async function camera(f,cam,full){const c=f.locator('#globe');await c.scrollIntoViewIfNeeded();await sleep(250);const old=Number(await c.getAttribute('data-render-serial'))||0;await evalF(f,async(h,c)=>{const a=window.q211State.capture();a.camera={...a.camera,...c,spin:false,probe:null,selected:null};a.scroll=[scrollX,scrollY];await window.q211State.restore(a)},cam);
+ await c.evaluate((e,old)=>new Promise((res,rej)=>{const t=performance.now();const tick=()=>{if(Number(e.dataset.renderSerial)>old)res();else if(performance.now()-t>25000)rej(Error('new render'));else setTimeout(tick,30)};tick()}),old);
+ await settle(f,full);await sleep(100);
+ return evalF(f,async()=>{const c=document.getElementById('globe'),b=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return{sha:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join(''),size:[c.width,c.height],fine:Number(c.dataset.detailFineCoverage),status:c.dataset.detailStatus,utc:+document.documentElement.dataset.staticUtc};});
+}
+async function drag(p,f,width){const c=f.locator('#globe');await c.scrollIntoViewIfNeeded();const box=await c.boundingBox(),x=box.x+box.width*.50,y=box.y+box.height*.52,touch=width!==1440,cd=await p.context().newCDPSession(p);
+ if(touch)await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:0}]});else{await p.mouse.move(x,y);await p.mouse.down();}
+ for(let i=1;i<=16;i++){const xx=x+box.width*.44*i/16,yy=y+box.height*.03*Math.sin(Math.PI*i/16);if(touch)await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:xx,y:yy,id:0}]});else await p.mouse.move(xx,yy);await sleep(55);}
+ if(touch)await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await p.mouse.up();await settle(f,true);await sleep(150);
+}
+async function demo(browser,origin,width){
+ mode='demo';const ar=archive(path.join(root,mount)),start=Date.parse(ar.m.generatedUtc),n0=requests.length,c0=checks,{p,errors}=await page(browser,origin,width,start);
+ try{
+ await p.goto(origin+prefix+mount);await ready(p,ar.id);const f=frame(p);await wait(f,nearest(ar.a,start));const opening=await status(f);
+ eq(opening.utc,nearest(ar.a,start),'exact current row');eq(opening.rollup,'ready');eq(opening.framePins.manifest,ar.d.manifestSha256);eq(opening.framePins.rollups,ar.d.files['data/snapshots/rollups/manifest.json'].sha256);
+ ok((await p.locator('header').textContent()).includes('Исследовательский снимок IX'),'explicit research label');ok((await p.locator('header').textContent()).includes('2027-01-01 10:37 UTC'),'coverage label');
+ eq(await p.locator('a').evaluate(e=>e.href),origin+prefix,'old root link exact');
+ ok(await evalF(f,()=>document.documentElement.scrollWidth<=innerWidth+1),'width');
+ await f.locator('#origin').click();await wait(f,ar.m.coverage.startUtcMs);const gen=await status(f);eq(gen.model,ar.m.coverage.startModelMs);
+ await f.locator('#archive-next').click();await wait(f,day(ar.a,ar.m,1).utcMs);await f.locator('#archive-prev').click();await wait(f,ar.m.coverage.startUtcMs);
+ if(await f.locator('#rotate').getAttribute('aria-pressed')==='true')await f.locator('#rotate').click();
+ await f.locator('#archive-speed').selectOption('4');await f.locator('#archive-play').click();await f.locator('html').evaluate(e=>new Promise((resolve,reject)=>{let t=performance.now(),a=e.dataset.staticFrame;let loop=()=>{if(e.dataset.staticFrame!==a)resolve(true);else if(performance.now()-t>10000)reject(Error('play did not advance'));else setTimeout(loop,50)};loop()}));await f.locator('#archive-play').click();const played=await status(f);ok(played.model>gen.model&&ar.a.has(played.utc),'timelapse exact row');
+ const end=[...ar.a.values()].sort((a,b)=>a.utcMs-b.utcMs).at(-1);await seek(f,end,ar.m);eq((await status(f)).utc,end.utcMs);ok(end.utcMs>start,'actual prepared future row');
+ await setClock(p,ar.m.coverage.endUtcMs+48*3600000);await f.locator('#live').click();await wait(f,end.utcMs);eq((await status(f)).utc,end.utcMs,'expired stays last row');
+ await f.locator('#static-status').waitFor({state:'attached'});await f.locator('#static-status').evaluate(e=>new Promise((res,rej)=>{const a=performance.now(),tick=()=>{if(e.textContent.includes('покрытие закончилось'))res();else if(performance.now()-a>8000)rej(Error('no expiry label '+e.textContent));else setTimeout(tick,20)};tick()}));const expired=await f.locator('#static-status').textContent();
+ await setClock(p,start);await f.locator('#comparison').evaluate(e=>e.open=true);await seek(f,day(ar.a,ar.m,2),ar.m);await f.locator('#compare-a-capture').click();await seek(f,day(ar.a,ar.m,4),ar.m);await f.locator('#compare-b-capture').click();await f.locator('#origin').click();await wait(f,ar.m.coverage.startUtcMs);
+ await evalF(f,()=>{window.__canvas=document.querySelector('#globe');window.__resources=window.q223Resources});await f.locator('html[data-journal-head="ready"]').waitFor({timeout:25000});const pre=await status(f);ok(pre.compare.frames&&pre.journal>0&&pre.rollup==='ready','A/B and journal ready');
+ await p.locator('#refresh').click();await ready(p,ar.id);const after=await status(f);eq(after.framePins,opening.framePins);eq(after.compare,pre.compare);eq(after.table,pre.table);eq(after.canvasSame,true);eq(after.resourcesSame,true);eq(await p.locator('iframe').count(),1);
+ eq(await evalF(f,()=>window.q223Resources.snapshot().globe.previewWorker.starts),0,'no overview worker');
+ await seek(f,day(ar.a,ar.m,2),ar.m);let zoom=1;for(let i=0;i<17;i++)zoom*=1.13;
+ await camera(f,{yaw:.25,tilt:.20,zoom},true);await sleep(300);await drag(p,f,width);
+ const worker=await evalF(f,()=>window.q223Resources.snapshot().globe.previewWorker);ok(worker.starts>0&&worker.painted>0,'actual Q252 safe moving worker');ok(worker.finalSubmitted>0,'actual final-quality promotion submitted');
+ const exact=await camera(f,{yaw:.10,tilt:.20,zoom},true);ok(exact.fine>=.999,'settled fine coverage');
+ // Direct protected root map sources and lazy bounded pools are actually used.
+ await f.locator('[data-layer="elevation"]').click();await f.locator('#height-status').evaluate(e=>new Promise((res,rej)=>{const a=performance.now(),tick=()=>{if(e.textContent.includes('СЕТКА'))res();else if(performance.now()-a>12000)rej(Error(e.textContent));else setTimeout(tick,50)};tick()}));
+ await f.locator('[data-layer="world"]').click();
+ await f.locator('#regional-atlas').scrollIntoViewIfNeeded();await f.locator('#regional-atlas[data-state="ready"]').waitFor({timeout:25000});
+ await f.locator('#ice-context summary').click();await f.locator('#ice-context[data-state="ready"]').waitFor({timeout:25000});
+ const resources=await evalF(f,()=>window.q223Resources.snapshot());ok(resources.assetCatalog.checks>=4&&resources.assetCatalog.loads===1,'direct asset pin checks and single catalog');
+ const net=requests.slice(n0);for(const n of ['assets/mars-viking.jpg','assets/mola-height.bin','assets/regional-atlas/manifest.json','assets/ice-context/index.json'])ok(net.some(x=>x.n===n&&x.status===200),'real direct root asset '+n);
+ ok(net.some(x=>x.n.startsWith('assets/detail-fine/')),'fine map from original root');ok(!net.some(x=>x.n.includes('shared-assets/')),'no duplicated map URI');
+ ok(!net.some(x=>/(?:^|\/)(?:checkpoints|world\.js|checkpoint-cache\.js|water-replay\.js|hydrology\.js|simulation\.js)(?:\/|$)/.test(x.n)),'no client solver/seeds');eq(net.filter(x=>x.status!==200),[]);eq(errors,[]);
+ return {width,opening,gen,played,pre:{compare:pre.compare,journal:pre.journal},future:end.utcMs,expiredLast:end.utcMs,expired,worker,exact,resources,checks:checks-c0,requests:net.length};
+ }catch(e){console.error("DEMO FAILURE",width,await p.locator("#release-status").textContent().catch(()=>""),errors,requests.slice(n0).map(x=>[x.n,x.status]));throw e;}finally{await p.close()}
+}
+async function control(browser,origin,width){mode='control';const ar=archive(stage),{p,errors}=await page(browser,origin,width,Date.parse(ar.m.generatedUtc));try{
+ await p.goto(origin+prefix+canonical);await ready(p,ar.id);const f=frame(p);await wait(f,nearest(ar.a,Date.parse(ar.m.generatedUtc)));await seek(f,day(ar.a,ar.m,2),ar.m);let zoom=1;for(let i=0;i<17;i++)zoom*=1.13;const exact=await camera(f,{yaw:.10,tilt:.20,zoom},true);eq(errors,[]);return exact;
+ }finally{await p.close()}}
+async function fault(browser,origin){mode='fault';const ar=archive(path.join(root,mount)),{p,errors}=await page(browser,origin,390,Date.parse(ar.m.generatedUtc));try{
+ faultAsset='assets/mars-viking.jpg';const n=faulted;await p.goto(origin+prefix+mount);await p.waitForFunction(()=>document.querySelector('#release-status').textContent.includes('Нет проверенной редакции'),null,{timeout:35000});ok(faulted>n,'same-length JPEG actually corrupted');eq(await p.locator('iframe').count(),0,'no failed candidate painted');const message=await p.locator('#release-status').textContent();
+ faultAsset=null;await p.locator('#refresh').click();await ready(p,ar.id);const f=frame(p);await wait(f,nearest(ar.a,Date.parse(ar.m.generatedUtc)));eq(await p.locator('iframe').count(),1);ok((await status(f)).rollup==='ready','verified retry');
+ faultAsset='assets/ice-context/index.json';const m=faulted;await f.locator('#ice-context summary').click();await f.locator('#ice-context[data-state="error"]').waitFor({timeout:25000});ok(faulted>m,'same-length ice map actually corrupted');eq(await f.locator('#ice-context-data').getAttribute('hidden'),'','no invalid data shown');
+ faultAsset=null;await f.locator('#ice-context summary').click();await f.locator('#ice-context summary').click();await f.locator('#ice-context[data-state="ready"]').waitFor({timeout:25000});eq(errors,[]);
+ return {message,faulted:faulted-n,retryReady:true,iceRetry:true};
+ }finally{faultAsset=null;await p.close()}}
+async function legacy(browser,origin){mode='legacy';const t=Date.parse(json(root,'data/checkpoints/index.json').generatedUtc),{p,errors}=await page(browser,origin,390,t);try{
+ await p.goto(origin+prefix);await p.waitForSelector('html[data-ready=true],html[data-ready=limited]',{timeout:60000});
+ const live=await p.evaluate(()=>({ready:document.documentElement.dataset.ready,pressure:document.querySelector('#pressure').textContent,temp:document.querySelector('#temperature').textContent,time:document.querySelector('#archive-time').getAttribute('datetime')}));ok(/[0-9]/.test(live.pressure),'old root current');
+ await p.locator('#origin').click();await p.waitForFunction(()=>document.querySelector('#origin').getAttribute('aria-pressed')==='true'&&/\d/.test(document.querySelector('#pressure').textContent));await sleep(250);const genesis=await p.locator('#pressure').textContent();ok(/[0-9]/.test(genesis));
+ await p.goto(origin+prefix+'docs/research/Q-197/index.html');await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',{timeout:30000});await p.locator('#first').click();await p.waitForFunction(()=>document.body.dataset.status==='ready'&&document.querySelector('#frameTime').dataset.utcMs);const first=await p.locator('#frameTime').getAttribute('data-utc-ms');await p.locator('#next').click();await p.waitForFunction(u=>document.body.dataset.status==='ready'&&document.querySelector('#frameTime').dataset.utcMs!==u,first);const next=await p.locator('#frameTime').getAttribute('data-utc-ms');ok(+next>+first,'old static research preview playback');eq(errors,[]);
+ return {live,genesis,oldResearch:{first,next}};
+ }finally{await p.close()}}
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE,args:['--disable-dev-shm-usage','--no-sandbox','--enable-unsafe-swiftshader']});try{
+ const cases=[];for(const width of [390,320,1440]){const a=await demo(browser,origin,width),b=await control(browser,origin,width);eq(a.exact,b,'canonical safe Q252 / demo exact settled canvas');cases.push({...a,canonical:b});console.log(JSON.stringify({width,checks:a.checks,worker:a.worker.painted,final:a.worker.finalPainted,canvas:a.exact.sha}));}
+ const faultProof=await fault(browser,origin),old=await legacy(browser,origin);eq(external,[]);
+ const report={status:'PASS',checks,cases,fault:faultProof,legacy:old,requests:requests.length,bytes:requests.reduce((n,x)=>n+(x.bytes||0),0),external,browser:browser.version(),requestLog:requests};fs.writeFileSync(out,zlib.gzipSync(Buffer.from(JSON.stringify(report)),{level:9}));console.log(JSON.stringify({checks,requests:requests.length,external,fault:faultProof}));
+ }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
