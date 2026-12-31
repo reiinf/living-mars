@@ -1,0 +1,153 @@
+# RESEARCH / INACTIVE. Candidate replacement of checkpoint-pages.yml, not an additional deploy workflow.
+# Publication requires explicit owner review of this replacement and the dedicated preview enable variable.
+name: Living Mars daily precomputed preview
+'on':
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify-only by default; publish separately approved preview
+        type: choice
+        options: [verify, publish]
+        default: verify
+        required: true
+      bootstrap:
+        description: First empty preview only (explicit)
+        type: boolean
+        default: false
+        required: true
+permissions: {}
+concurrency:
+  group: living-mars-checkpoint-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.MARS_LM09_PREVIEW == 'enabled')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    outputs:
+      predecessor: ${{ steps.package.outputs.predecessor }}
+      generated: ${{ steps.package.outputs.generated }}
+      coverage_end: ${{ steps.package.outputs.coverage_end }}
+      base_generated: ${{ steps.base.outputs.generated }}
+      world: ${{ steps.base.outputs.world }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Locked runtime
+        run: |
+          bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
+          echo "NODE_PATH=$RUNNER_TEMP/mars-tools/node_modules" >> "$GITHUB_ENV"
+          echo "MARS_CHECKPOINT_CHROMIUM=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          echo "BROWSER_EXECUTABLE=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          echo "PYTHONDONTWRITEBYTECODE=1" >> "$GITHUB_ENV"
+      - name: Verify unchanged model and Q21 packaging
+        run: |
+          env -u MARS_CHECKPOINT_CHROMIUM npm test
+          node --test .github/checkpoints/publication.test.mjs
+      - name: Build original site from exact Git archive and current Q21 checkpoint
+        id: base
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node .github/checkpoints/site.mjs . "$RUNNER_TEMP/base"
+          node .github/checkpoints/smoke.mjs "$RUNNER_TEMP/base"
+      - name: Restore released immutable preview or require explicit bootstrap
+        env:
+          BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.bootstrap }}
+        run: |
+          set -euo pipefail
+          q=docs/research/Q-210
+          args=()
+          if [[ "$BOOTSTRAP" == true ]]; then args=(--bootstrap); fi
+          python -B "$q/restore.py" restore "$RUNNER_TEMP/prior" "${args[@]}" > "$RUNNER_TEMP/restore.json"
+      - name: Build next-day reserve and complete isolated Pages artifact
+        id: package
+        run: |
+          set -euo pipefail
+          q=docs/research/Q-210
+          now=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)
+          prior=-
+          args=()
+          expected=absent
+          if [[ -d "$RUNNER_TEMP/prior" ]]; then
+            python -B "$q/release.py" materialize "$RUNNER_TEMP/prior" "$RUNNER_TEMP/prior-snapshots"
+            prior="$RUNNER_TEMP/prior-snapshots"
+            expected=$(sha256sum "$RUNNER_TEMP/prior/active.json" | cut -d' ' -f1)
+            args=(--prior "$RUNNER_TEMP/prior" --expected "$expected")
+          else
+            args=(--bootstrap)
+          fi
+          node "$q/produce.mjs" "$RUNNER_TEMP/snapshots" "$now" "$prior"
+          python -B "$q/release.py" assemble . "$RUNNER_TEMP/base" "$RUNNER_TEMP/snapshots/snapshots" "$RUNNER_TEMP/snapshots/rollups" "$RUNNER_TEMP/site" --head "$GITHUB_SHA" --git-required "${args[@]}" > "$RUNNER_TEMP/package.json"
+          python - "$RUNNER_TEMP/package.json" "$expected" "$GITHUB_OUTPUT" <<'PY'
+          import datetime,json,sys
+          x=json.load(open(sys.argv[1]));g=int(datetime.datetime.fromisoformat(x['generatedUtc'].replace('Z','+00:00')).timestamp()*1000)
+          with open(sys.argv[3],'a') as f:f.write('predecessor='+sys.argv[2]+'\ngenerated='+str(g)+'\ncoverage_end='+str(x['coverage']['endUtcMs'])+'\n')
+          PY
+      - name: Smoke exact nested Pages preview and old base
+        run: |
+          set -euo pipefail
+          node docs/research/Q-210/browser-test.cjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/browser.json" /living-mars/
+          node .github/checkpoints/smoke.mjs "$RUNNER_TEMP/site"
+      - name: Upload single tested Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/site
+          name: github-pages
+          retention-days: 1
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: github.run_attempt == '1' && github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && vars.MARS_LM09_PREVIEW == 'enabled' && (github.event_name != 'workflow_dispatch' || inputs.operation == 'publish')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reject stale source, changed pointer or regressed Q21 checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREDECESSOR: ${{ needs.build.outputs.predecessor }}
+          GENERATED: ${{ needs.build.outputs.generated }}
+          COVERAGE_END: ${{ needs.build.outputs.coverage_end }}
+          BASE_GENERATED: ${{ needs.build.outputs.base_generated }}
+          WORLD: ${{ needs.build.outputs.world }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          python -B docs/research/Q-210/restore.py guard "$PREDECESSOR" "$GITHUB_SHA" "$GENERATED" "$COVERAGE_END"
+          curl --fail --silent --show-error --retry 2 --connect-timeout 8 --max-time 25 --max-filesize 131072 \
+            -H 'Cache-Control: no-cache' "https://reiinf.github.io/living-mars/data/checkpoints/index.json?run=$GITHUB_RUN_ID" \
+            -o "$RUNNER_TEMP/previous-index.json"
+          python - "$RUNNER_TEMP/previous-index.json" <<'PY'
+          import json,os,datetime,sys
+          iso=lambda s:datetime.datetime.fromisoformat(s.replace('Z','+00:00'))
+          p=json.load(open(sys.argv[1]));g=iso(p['generatedUtc']);b=iso(os.environ['BASE_GENERATED']);now=datetime.datetime.now(datetime.UTC)
+          assert p['schema']=='living-mars-checkpoints-v1' and p['worldSha256']==os.environ['WORLD'] and 0<=p['lastCompletedDay']<=36525 and g<=b<=now and (now-b).total_seconds()<21600
+          PY
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Deploy only this run's validated complete artifact
+        id: release
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      # Real CDN visibility/atomicity cannot be inferred from local pointer tests;
+      # externally verify preview and legacy root after any separately approved deployment.
