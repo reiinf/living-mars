@@ -1,0 +1,400 @@
+{
+  "status": "PASS",
+  "checks": 95758,
+  "counts": {
+    "actualCold": 1440,
+    "independentColdMicros": 4320,
+    "pathSteps": 3460,
+    "sealedWarmSteps": 480
+  },
+  "worst": {
+    "Q45 scalar/vector T": 0.0,
+    "Q45 scalar/vector L": 6.938893903907228e-18,
+    "cycle mass": 3.3881317890172014e-21,
+    "cycle entropy": 4.197531211502792e-12,
+    "cycle input heat": 0.0,
+    "cycle returned heat": 0.0,
+    "Q176 independent cold y": 0.0,
+    "Q176 independent cold E": 0.0,
+    "surface stock": 0.0,
+    "gas stock": 1.3877787807814457e-17,
+    "surface energy": 8.37996594782453e-07,
+    "air enthalpy": 1.9726576283574104e-07,
+    "vapor pressure": 0.0,
+    "pressure total": 0.0,
+    "air coexistence saturation": 3.3306690738754696e-16,
+    "entropy reconstruction": 4.73664840683341e-09,
+    "implicit heat Eq": 2.4646951146678475e-14,
+    "donor gas h": 0.0,
+    "water surface delta": 0.0,
+    "water gas delta": 0.0,
+    "E surface transaction": 0.0,
+    "H air transaction": 0.0,
+    "total water path": 1.3877787807814457e-16,
+    "total H path": 3.468245267868042e-06,
+    "total entropy path": 6.835762178525329e-09,
+    "sealed explicit heat": 0.0,
+    "sealed unchanged stocks": 0.0,
+    "sealed water": 0.0,
+    "sealed volume": 0.0,
+    "sealed dry pressure": 0.0,
+    "sealed vapor pressure": 0.0,
+    "sealed U": 4.423782229423523e-09,
+    "sealed surface transfer": 0.0,
+    "sealed pore transfer": 0.0,
+    "sealed total H+U": 6.752088665962219e-09,
+    "sealed entropy delta": 7.887024366937112e-12
+  },
+  "paths": [
+    {
+      "file": "path-q208-none-final-cold_actual.json",
+      "steps": 30,
+      "openingHeat": 0.0,
+      "opening": {
+        "T": 199.14610185670472,
+        "I": 0.05003623916268979,
+        "L": 0.0
+      },
+      "final": {
+        "T": 199.1461692187616,
+        "I": 0.05003629534374919,
+        "L": 0.0
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 5.6181059413898316e-08,
+      "finalGasIce": 0.10880823425273377,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 5.892015906283632e-07,
+      "minVaporDS": 3.600507625378668e-08
+    },
+    {
+      "file": "path-q208-none-final-cold_deposition.json",
+      "steps": 100,
+      "openingHeat": -366553.4609536454,
+      "opening": {
+        "T": 190.0,
+        "I": 0.05003623916268979,
+        "L": 0.0
+      },
+      "final": {
+        "T": 190.00002482938595,
+        "I": 0.050036588654789285,
+        "L": 0.0
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 3.49492099483943e-07,
+      "finalGasIce": 0.10880793973243362,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 0.0,
+      "minVaporDS": 2.4672790459590033e-06
+    },
+    {
+      "file": "path-q208-none-final-plateau_evap.json",
+      "steps": 200,
+      "openingHeat": 2975666.749578217,
+      "opening": {
+        "T": 273.16,
+        "I": 0.0250181195813421,
+        "L": 0.025018119581347687
+      },
+      "final": {
+        "T": 273.16,
+        "I": 0.027774004034825953,
+        "L": 0.021895330213840422
+      },
+      "grossEvap": 0.00036690491402341586,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.10917442259433363,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 0.0,
+      "minVaporDS": 0.00723388566984795
+    },
+    {
+      "file": "path-q208-none-final-plateau_heat.json",
+      "steps": 600,
+      "openingHeat": 2975666.749578217,
+      "opening": {
+        "T": 273.16,
+        "I": 0.0250181195813421,
+        "L": 0.025018119581347687
+      },
+      "final": {
+        "T": 273.16,
+        "I": 0.029075674937965347,
+        "L": 0.02096056422472444
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.10880733244398212,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 0.003049655375434668,
+      "minVaporDS": 0.0
+    },
+    {
+      "file": "path-q208-none-final-warm_combined.json",
+      "steps": 600,
+      "openingHeat": 3259029.440702632,
+      "opening": {
+        "T": 280.0,
+        "I": 0.0,
+        "L": 0.05003623916268979
+      },
+      "final": {
+        "T": 279.439872118618,
+        "I": 0.0,
+        "L": 0.041281515446632146
+      },
+      "grossEvap": 0.008754723716057629,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.11754401201042765,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 0.0017548927335155895,
+      "minVaporDS": 0.05960537235841912
+    },
+    {
+      "file": "path-q208-none-final-warm_evap.json",
+      "steps": 200,
+      "openingHeat": 3259029.440702632,
+      "opening": {
+        "T": 280.0,
+        "I": 0.0,
+        "L": 0.05003623916268979
+      },
+      "final": {
+        "T": 279.96324566741896,
+        "I": 0.0,
+        "L": 0.04944196212803017
+      },
+      "grossEvap": 0.0005942770346596304,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.10940131163604339,
+      "initialGasIce": 0.10880828852440134,
+      "minHeatDS": 0.0,
+      "minVaporDS": 0.012413436859787907
+    },
+    {
+      "file": "path-q214-opening-cold_actual.json",
+      "steps": 30,
+      "openingHeat": 0.0,
+      "opening": {
+        "T": 211.78530608846296,
+        "I": 2.2738374772135703e-05,
+        "L": 0.0
+      },
+      "final": {
+        "T": 211.78532684551405,
+        "I": 2.281333624830025e-05,
+        "L": 0.0
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 7.496147616454378e-08,
+      "finalGasIce": 0.08953534946411668,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 2.981050784001127e-08,
+      "minVaporDS": 9.40781319513917e-09
+    },
+    {
+      "file": "path-q214-opening-cold_deposition.json",
+      "steps": 100,
+      "openingHeat": -871413.0324492548,
+      "opening": {
+        "T": 190.0,
+        "I": 2.2738374772135703e-05,
+        "L": 0.0
+      },
+      "final": {
+        "T": 190.00018822850168,
+        "I": 2.5361377501967504e-05,
+        "L": 0.0
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 2.6230027298318014e-06,
+      "finalGasIce": 0.08953282644969279,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 0.0,
+      "minVaporDS": 4.0638255995872896e-05
+    },
+    {
+      "file": "path-q214-opening-plateau_evap.json",
+      "steps": 200,
+      "openingHeat": 2454994.156857578,
+      "opening": {
+        "T": 273.16,
+        "I": 1.1369187388863282e-05,
+        "L": 1.1369187383272421e-05
+      },
+      "final": {
+        "T": 273.15848278709865,
+        "I": 0.0,
+        "L": 0.0
+      },
+      "grossEvap": 2.2738374772135707e-05,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.08955790555910054,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 0.0,
+      "minVaporDS": 0.0
+    },
+    {
+      "file": "path-q214-opening-plateau_heat.json",
+      "steps": 600,
+      "openingHeat": 2454994.156857578,
+      "opening": {
+        "T": 273.16,
+        "I": 1.1369187388863282e-05,
+        "L": 1.1369187383272421e-05
+      },
+      "final": {
+        "T": 273.1320025496918,
+        "I": 2.2738374772135703e-05,
+        "L": 0.0
+      },
+      "grossEvap": 0.0,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.08953116511507285,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 0.0019828864251394407,
+      "minVaporDS": 0.0
+    },
+    {
+      "file": "path-q214-opening-warm_combined.json",
+      "steps": 600,
+      "openingHeat": 2728598.5933966395,
+      "opening": {
+        "T": 280.00000000000006,
+        "I": 0.0,
+        "L": 2.2738374772135703e-05
+      },
+      "final": {
+        "T": 279.9829717638433,
+        "I": 0.0,
+        "L": 0.0
+      },
+      "grossEvap": 2.2738374772135703e-05,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.08955553874022851,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 0.0011955388044952997,
+      "minVaporDS": 0.0
+    },
+    {
+      "file": "path-q214-opening-warm_evap.json",
+      "steps": 200,
+      "openingHeat": 2728598.5933966395,
+      "opening": {
+        "T": 280.00000000000006,
+        "I": 0.0,
+        "L": 2.2738374772135703e-05
+      },
+      "final": {
+        "T": 279.99858642365217,
+        "I": 0.0,
+        "L": 0.0
+      },
+      "grossEvap": 2.2738374772135703e-05,
+      "grossDeposit": 0.0,
+      "finalGasIce": 0.0895579044566152,
+      "initialGasIce": 0.08953542128084697,
+      "minHeatDS": 0.0,
+      "minVaporDS": 0.0
+    }
+  ],
+  "seals": [
+    {
+      "file": "seal-q208-none-final-both_warm.json",
+      "F": 0.05003623916268979,
+      "steps": 30,
+      "openingHeat": 3259029.440702632,
+      "openingPoreHeat": 1069065.0914567225,
+      "finalSurfaceT": 280.00227824732167,
+      "finalPoreT": 289.9888838917655,
+      "finalPoreLiquid": 1.9840985485570388,
+      "finalSurfaceLiquid": 0.05003623916268979,
+      "minDS": 0.0003753219585700407
+    },
+    {
+      "file": "seal-q208-none-final-cold_opening_overlap.json",
+      "F": 0.05003623916268979,
+      "steps": 10,
+      "openingHeat": 0.0,
+      "openingPoreHeat": 0.0,
+      "finalSurfaceT": 199.14610236180783,
+      "finalPoreT": 199.15272399226484,
+      "finalPoreLiquid": 0.0,
+      "finalSurfaceLiquid": 0.0,
+      "minDS": 3.326459108166091e-10
+    },
+    {
+      "file": "seal-q208-none-final-plateau_surface_cold_pore.json",
+      "F": 0.05003623916268979,
+      "steps": 100,
+      "openingHeat": 2975666.749578217,
+      "openingPoreHeat": 0.0,
+      "finalSurfaceT": 273.16,
+      "finalPoreT": 199.2247660050907,
+      "finalPoreLiquid": 0.0,
+      "finalSurfaceLiquid": 0.024339704071411006,
+      "minDS": 0.0030692466457811207
+    },
+    {
+      "file": "seal-q208-none-final-plateau_surface_warm_pore.json",
+      "F": 0.05003623916268979,
+      "steps": 100,
+      "openingHeat": 2975666.749578217,
+      "openingPoreHeat": 986380.0941588407,
+      "finalSurfaceT": 273.16,
+      "finalPoreT": 279.99747726334704,
+      "finalPoreLiquid": 1.9841117709490839,
+      "finalSurfaceLiquid": 0.025080839795496804,
+      "minDS": 1.8676908529968728e-05
+    },
+    {
+      "file": "seal-q214-opening-both_warm.json",
+      "F": 2.2738374772135703e-05,
+      "steps": 30,
+      "openingHeat": 2728598.5933966395,
+      "openingPoreHeat": 1015429.4766197457,
+      "finalSurfaceT": 280.00229013379567,
+      "finalPoreT": 289.98888389815545,
+      "finalPoreLiquid": 1.984098548557028,
+      "finalSurfaceLiquid": 2.2738374772135703e-05,
+      "minDS": 0.00037532104443194214
+    },
+    {
+      "file": "seal-q214-opening-cold_opening_overlap.json",
+      "F": 2.2738374772135703e-05,
+      "steps": 10,
+      "openingHeat": 0.0,
+      "openingPoreHeat": 0.0,
+      "finalSurfaceT": 211.7856026783219,
+      "finalPoreT": 215.6662024612269,
+      "finalPoreLiquid": 0.0,
+      "finalSurfaceLiquid": 0.0,
+      "minDS": 0.00010075470681947252
+    },
+    {
+      "file": "seal-q214-opening-plateau_surface_cold_pore.json",
+      "F": 2.2738374772135703e-05,
+      "steps": 100,
+      "openingHeat": 2454994.156857578,
+      "openingPoreHeat": 0.0,
+      "finalSurfaceT": 273.15570529861594,
+      "finalPoreT": 215.72202491535973,
+      "finalPoreLiquid": 0.0,
+      "finalSurfaceLiquid": 0.0,
+      "minDS": 0.001710478542703342
+    },
+    {
+      "file": "seal-q214-opening-plateau_surface_warm_pore.json",
+      "F": 2.2738374772135703e-05,
+      "steps": 100,
+      "openingHeat": 2454994.156857578,
+      "openingPoreHeat": 932744.4793218641,
+      "finalSurfaceT": 273.16042768711424,
+      "finalPoreT": 279.99747732714457,
+      "finalPoreLiquid": 1.9841117709490206,
+      "finalSurfaceLiquid": 2.2738374772135703e-05,
+      "minDS": 1.867460357019013e-05
+    }
+  ]
+}
