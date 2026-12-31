@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": 1639571,
+  "maxErrors": {
+    "mappingMantle": 2.0788957728484306e-13,
+    "mappingN": 2.078770962889693e-13,
+    "sourceReleaseL1": 0.0,
+    "mantleL1": 0.0,
+    "individualMantle": 0.0,
+    "rootError": 0.0,
+    "targetActive": 1.8703315328805245e-16,
+    "targetOracleActive": 1.8703315328805245e-16
+  },
+  "eligibleBankCertificates": 182,
+  "eligibleRawPaths": 300737,
+  "heldoutBanks": 10,
+  "sourceRows": 1646,
+  "sourceHistogramSHA": "fff02002081eacb33276fcbf0db1fbee1548d451a6f5a5bdc34167a9afc14992",
+  "sourceHistogramColumns": [
+    "initialI",
+    "initialN",
+    "rawFinalI",
+    "rawFinalN",
+    "rawRelease",
+    "Q232FinalI",
+    "Q232FinalN",
+    "Q232Release",
+    "adaptiveFinalI",
+    "adaptiveFinalN",
+    "adaptiveRelease"
+  ],
+  "maxSelectedAllPathBound": 0.009998233677738028,
+  "adversarialGateRejections": 6,
+  "exactReruns": [
+    {
+      "c": 14,
+      "l": 0,
+      "method": "Q232 controlled exact",
+      "nfev": 6253
+    },
+    {
+      "c": 101,
+      "l": 1,
+      "method": "Q232 controlled exact",
+      "nfev": 992
+    },
+    {
+      "c": 101,
+      "l": 1,
+      "method": "candidate exact replay",
+      "nfev": 995
+    }
+  ],
+  "wall": 28.15918788099998,
+  "peakRSSKiB": 414668
+}
