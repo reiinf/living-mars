@@ -1,0 +1,100 @@
+{
+  "checks": 581720,
+  "worstAbsolute": {
+    "dry q8": 1.3642420526593924e-12,
+    "thermal H": 5.066394805908203e-07,
+    "partial sum": 7.275957614183426e-12,
+    "saturated phase": 2.6645352591003757e-15,
+    "derived physical E opening": 4.76837158203125e-07,
+    "derived physical E ending": 5.066394805908203e-07,
+    "water initial finite bank": 4.440892098500626e-16,
+    "global bank": 0.0,
+    "dry face+mix": 8.031225763095208e-13,
+    "water face+mix+fall+ground": 3.908387895550265e-16,
+    "surface W": 7.008282842946301e-16,
+    "surface H/KE": 3.041350282728672e-09,
+    "deep H": 7.088999609550228e-09,
+    "single integrated face mass": 0.0009765625,
+    "energy local combined": 1.6691574273863807e-06,
+    "local axial combined": 3.3520390533902056e-16,
+    "ground relative angular": 9.681222564950076e-06,
+    "global W": 0.0012144911088398658,
+    "global total energy": 8328440.625,
+    "optics dry fraction": 0.0,
+    "optics water mole": 2.168404344971009e-19,
+    "optics CO2 gas": 0.0,
+    "opacity effective P": 0.0,
+    "actual CO2 column": 0.0,
+    "cloud mass SW tau": 0.0,
+    "Q131 actual ice": 0.0,
+    "Q131 actual weights": 0.0,
+    "Q131 geometric height": 3.552713678800501e-15,
+    "Q131 geometric pressure": 5.002220859751105e-12,
+    "Q131 mean T": 5.684341886080802e-14,
+    "Q131 counts": 0.0,
+    "scalar LW gt": 4.842877388000488e-08,
+    "scalar LW ce": 0.0,
+    "scalar LW cs": 0.0,
+    "scalar LW R": 3.400058012914542e-16,
+    "scalar LW Tr": 6.106226635438361e-15,
+    "scalar LW Em": 6.106226635438361e-15,
+    "scalar LW U": 2.4424906541753444e-15,
+    "scalar LW D": 1.021405182655144e-14,
+    "scalar LW B": 0.0,
+    "scalar SW direct": 0.0,
+    "scalar SW coeff": 5.551115123125783e-17,
+    "scalar SW U": 5.684341886080802e-14,
+    "scalar SW D": 0.0,
+    "scalar layered heat": 1.3642420526593924e-11,
+    "scalar surface heat": 7.275957614183426e-12,
+    "scalar OLR": 7.275957614183426e-12,
+    "SW all cell book": 2.9103830456733704e-11,
+    "LW all cell book": 1.4551915228366852e-11,
+    "TOA all cell book": 3.092281986027956e-11,
+    "actual ground q closure": 1.1102230246251565e-16,
+    "actual ground dry closure": 0.0,
+    "actual ground s closure": 1.8104628907167353e-11,
+    "shared transport donor": 3.814697265625e-06,
+    "actual lab T support": 0.0,
+    "843 optical lab gate": 0.0,
+    "frozen SW diagnostic": 0.0,
+    "MCS stress mass diagnostic": 0.0,
+    "observed context flags": 0.0,
+    "context sample size": 0.0,
+    "ground actual independent ice_settled": 0.0,
+    "ground actual independent deposited": 9.05478220614847e-19,
+    "ground actual independent evaporated": 8.529621778850804e-19,
+    "ground actual independent grant": 9.05478220614847e-19,
+    "ground actual independent condensate_energy": 3.552713678800501e-15,
+    "ground actual independent vapour_energy": 2.8883562208648073e-12,
+    "actual IX source": 120.8125
+  },
+  "guards": [
+    [
+      "unknown cloud scope",
+      "explicit conditional cloud optical scope required"
+    ],
+    [
+      "strict Q131 actual positive",
+      "Q131 sampled observation/lab cloud scope failed; no calibrated cloud claim"
+    ],
+    [
+      "unknown cloud mode",
+      "known conditional cloud radiative mode"
+    ],
+    [
+      "unsupported dry mix",
+      "Q89 dry composition proxy outside bounded Mars-like envelope"
+    ],
+    [
+      "gas pressure",
+      "Q89 effective pressure midpoint outside table"
+    ],
+    [
+      "liquid cloud",
+      "finite water-ice-only cloud; no liquid optics"
+    ]
+  ],
+  "modelSha": "a8aa6061c9cc2f0088cec8dad257f9d4e8e69209ca121e85f0afe394e5179ec0",
+  "resultsSha": "47960438c1c8e4ad041d385e50e70ae7b93401ec46d084394f720ee0d85808af"
+}
