@@ -1,0 +1,88 @@
+{
+  "checks": 2053,
+  "maxResiduals": {
+    "independent constituents": 0.0,
+    "independent Pi": 0.0,
+    "independent h": 0.0,
+    "independent E": 1.1920928955078125e-07,
+    "independent J": 2.220446049250313e-16,
+    "independent ground J": 9.5367431640625e-07,
+    "finite stocks": 0.0,
+    "independent whole air+ground ledger": 1.039311197918322e-16,
+    "independent inertial ledger": 8.37015444264019e-17,
+    "local q8 book": 0.0,
+    "surface water transfer": 3.8077180297690916e-16,
+    "surface enthalpy transfer": 1.7134880181401968e-09,
+    "deep enthalpy transfer": 3.722618657775456e-09,
+    "shared spherical finite phase flux": 5.423161919537733e-13,
+    "local paired pressure product": 1.4729266695212573e-08,
+    "horizontal paired pressure product": 3.896942091241584e-08,
+    "median": 0.0,
+    "paired ratio": 0.0
+  },
+  "heldoutActual": {
+    "config": {
+      "scenario": "cold_surface",
+      "seconds": 211.0,
+      "dt": 73.0,
+      "omega": -5.7e-05,
+      "seed": [
+        0.19,
+        0.28
+      ],
+      "eps": -0.0021,
+      "datum": 42000.0,
+      "zoff": 100000.0,
+      "K": 432.1,
+      "r": 2.7e-06
+    },
+    "stageHashes": [
+      {
+        "state": "d8748e587a38f1d56196c3c9e0537bbe79e58874a814d3f6206445e5dd79232d",
+        "ledger": "299e63fa1daf5874a4e4729ab21e840cac6040dc83c4fa2b964b4279ae28a57f",
+        "diagnostic": "b8882938f2c5ab7c68ec9156a5b5746eae8ed2d7e8e59909a260a5eb1e1a7af9",
+        "book": "c89052d9dc5247a33dc595a754eea1019c7cc98fc22319ea295bb3f0e2c277f2"
+      },
+      {
+        "state": "37e6dd4ab033db91c0311a977d19624f44c5dbad024eead89fa78021dc75c0f1",
+        "ledger": "f9f42d55f807728e0b8377e0ceb0578bb280e78b18a3d7386e3f4cc8d68ea893",
+        "diagnostic": "771228aa333e024a13e194c590d1d9f3b47764797c4e077b805dc1af867f455c",
+        "book": "0cb9288db5d2ab471c20cfe7436315ec3f3303eb6459f031adf5e4502dbaa116"
+      },
+      {
+        "state": "31545a533edc97f6b18ea7896bbd179d87f859b977a0273312ff1af685be52e7",
+        "ledger": "4d4a783d4f7e1e920ac3d33acad4f08c9727033a1f76354b3cb3f5cba7605872",
+        "diagnostic": "4555726f7e77f4e72d77cb076768edfb66bfe509c164324e92fcd3b0fbbba088",
+        "book": "9f7809b69c8c8f0ddf272818cb3a76f78a5015e82f1b91d82a6141d03a4bd367"
+      }
+    ],
+    "globalResidual": [
+      5.2207273437260175e-18,
+      4.290019876604234e-17,
+      1.3362499754850583e-17,
+      1.790596102148756e-18,
+      1.2679055180673965e-17
+    ],
+    "probe": {
+      "dryCalls": 0,
+      "newtonCompletedVectors": 142,
+      "offsetHits": 8144,
+      "offsetFallback": 0,
+      "surfaceHits": 1233,
+      "surfaceMisses": 1059,
+      "surfaceEntries": 1059
+    }
+  },
+  "heldoutSurfaceRows": 128,
+  "heldoutSurfaceRepetitions": 3,
+  "surfaceProbe": {
+    "dryCalls": 0,
+    "newtonCompletedVectors": 0,
+    "offsetHits": 810,
+    "offsetFallback": 486,
+    "surfaceHits": 195,
+    "surfaceMisses": 221,
+    "surfaceEntries": 29
+  },
+  "scope": "Independent archive and actual replay; no live runtime/IX"
+}
