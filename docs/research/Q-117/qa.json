@@ -1,0 +1,129 @@
+{
+  "checks": 7566,
+  "rawStatesIndependent": 1576,
+  "completedCases": 157,
+  "unsupportedCases": 3,
+  "baseOnlyOrNoSupIdentityCases": 18,
+  "positiveUpperScalarRootChecks": 7,
+  "max": {
+    "pressure": 0.0,
+    "partial": 1.1368683772161603e-13,
+    "temperature": 1.2221335055073723e-12,
+    "groundT": 2.3874235921539366e-12,
+    "potential": 1.7695128917694092e-08,
+    "dryGeometry": 1.5832483768463135e-08,
+    "dryPressure": 1.1368683772161603e-13,
+    "dryTemperature": 0.0,
+    "dryEntropy": 9.313225746154785e-10,
+    "E": 3.5762786865234375e-07,
+    "C": 6.821210263296962e-13,
+    "NC": 0.0,
+    "entropyDecrease": 0.0,
+    "phaseSolidLedger": 4.440892098500626e-16,
+    "groundSolidLedger": 6.430550536506985e-13,
+    "exactLatent": 2.9077637009322643e-07,
+    "phaseScalarMass": 9.159339953157541e-16,
+    "physicalEPartition": 5.908334799187287e-08,
+    "pressureSnowLedger": 5.030420524576584e-13,
+    "settleReGuard": 0.27251984885693464,
+    "Q105SurfaceParity": 0.0,
+    "Q105SensibleParity": 0.0,
+    "holdoutCheck": 0.0
+  },
+  "finiteReverseHeatTests": [
+    {
+      "heatFromGroundJm2": 1000.0,
+      "beforeIce": 0.43613943783229203,
+      "afterIce": 0.4350993965271688,
+      "sublimated": 0.0010400413051232667,
+      "temperatureBefore": [
+        140.8880043614121,
+        142.54504447819804
+      ],
+      "temperatureAfter": [
+        140.8880043614121,
+        142.54111651231398
+      ],
+      "groundT": 149.75589663525008,
+      "exactLatent": -629.3412256770533,
+      "heatTransferEntropy": 0.3379593351855874,
+      "phaseEntropy": 0.00013200752437114716,
+      "ledger": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "heatFromGroundJm2": 10000.0,
+      "beforeIce": 0.43613943783229203,
+      "afterIce": 0.4257237785879863,
+      "sublimated": 0.010415659244305705,
+      "temperatureBefore": [
+        140.8880043614121,
+        142.60109382288067
+      ],
+      "temperatureAfter": [
+        140.8880043614121,
+        142.56175761565004
+      ],
+      "groundT": 149.7505804782474,
+      "exactLatent": -6302.472476269595,
+      "heatTransferEntropy": 3.364619036205113,
+      "phaseEntropy": 0.013235602527856827,
+      "ledger": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "heatFromGroundJm2": 50000.0,
+      "beforeIce": 0.43613943783229203,
+      "afterIce": 0.3840543466161189,
+      "sublimated": 0.052085091216173135,
+      "temperatureBefore": [
+        140.8880043614121,
+        142.85020325636532
+      ],
+      "temperatureAfter": [
+        140.8880043614121,
+        142.65351948930345
+      ],
+      "groundT": 149.7269542956935,
+      "exactLatent": -31512.799929300792,
+      "heatTransferEntropy": 16.490765569731593,
+      "phaseEntropy": 0.33054310642182827,
+      "ledger": [
+        0.0,
+        0.0,
+        2.9802322387695312e-08
+      ]
+    }
+  ],
+  "independentSettlingLegs": {
+    "cases": 28,
+    "massErrorMax": 5.421010862427522e-20,
+    "partitionErrorMax": 2.7075656383601654e-08,
+    "entropyMin": 3.725290298461914e-08,
+    "supportLimited": 0
+  },
+  "mixedGroundAffinityFiniteDifference": {
+    "cases": 7,
+    "max": 0.00014395397283806233
+  },
+  "dragComparison": {
+    "samples": 36,
+    "ratioRange": [
+      1.0110791670415442,
+      1.091729943225482
+    ],
+    "speedRange": [
+      0.021671247847052644,
+      0.823557329788368
+    ],
+    "maxRe": 0.25913589124100267
+  },
+  "modelSha": "22cd571a1bb6243108c64b247e5109adc045d94a09b695591fde37a1737da3ae",
+  "manifestSha": "76c880b94e8e91580cc19fb7991c0d5864da3194397a870dab2b80bf07202401"
+}
