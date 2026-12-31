@@ -1,0 +1,72 @@
+{
+  "checks": 323288,
+  "worstAbsolute": {
+    "dry q8": 1.8189894035458565e-12,
+    "thermal H": 5.066394805908203e-07,
+    "partial sum": 7.275957614183426e-12,
+    "saturated phase": 2.6645352591003757e-15,
+    "derived physical E opening": 4.76837158203125e-07,
+    "derived physical E ending": 5.066394805908203e-07,
+    "water initial finite bank": 4.440892098500626e-16,
+    "global bank": 0.0,
+    "dry face+mix": 9.805112993234444e-13,
+    "water face+mix+fall+ground": 3.9947767858407313e-16,
+    "surface W": 8.604228440844963e-16,
+    "surface H/KE": 4.703906597569585e-09,
+    "deep H": 1.2565976703626802e-08,
+    "single integrated face mass": 0.0009765625,
+    "energy local combined": 2.923272077737238e-06,
+    "local axial combined": 5.774590737275641e-16,
+    "ground relative angular": 8.869321163729182e-06,
+    "global W": 0.0008377918275073171,
+    "global total energy": 2942967.75,
+    "optics dry fraction": 0.0,
+    "optics water mole": 2.168404344971009e-19,
+    "optics CO2 gas": 0.0,
+    "opacity effective P": 0.0,
+    "actual CO2 column": 0.0,
+    "layer spectral heat": 1.4551915228366852e-11,
+    "surface spectral heat": 1.4551915228366852e-11,
+    "deep sensible": 0.0,
+    "OLR": 1.0913936421275139e-11,
+    "actual ground q closure": 2.220446049250313e-16,
+    "actual ground dry closure": 0.0,
+    "actual ground s closure": 1.8104628907167353e-11,
+    "shared transport donor": 1.9073486328125e-06,
+    "ground actual independent ice_settled": 0.0,
+    "ground actual independent deposited": 9.05478220614847e-19,
+    "ground actual independent evaporated": 1.0662027223563506e-19,
+    "ground actual independent grant": 9.05478220614847e-19,
+    "ground actual independent condensate_energy": 6.217248937900877e-15,
+    "ground actual independent vapour_energy": 2.8883562208648073e-12,
+    "actual IX source": 120.8125
+  },
+  "guards": [
+    [
+      "unknown optical mode",
+      "explicit Q89 gas-only optical mode required"
+    ],
+    [
+      "poor CO2 mix",
+      "Q89 dry composition proxy outside bounded Mars-like envelope"
+    ],
+    [
+      "trace water",
+      "Q89 trace water mass or gas mole fraction outside 1% numerical gate"
+    ],
+    [
+      "condensate clear-only",
+      "clear-only optics cannot evaluate condensed water"
+    ],
+    [
+      "pressure",
+      "Q89 effective pressure midpoint outside table"
+    ],
+    [
+      "temperature",
+      "Q89 spectral temperature domain"
+    ]
+  ],
+  "modelSha": "ed123c29cd425e9701ff9d237bf279b70e2ec56a1b9da63e7d4ec94dbf290adc",
+  "resultsSha": "1438e2e1b0c4b219fd43e44ed9311dbac3a70da8f4a7680329defecc23d77746"
+}
