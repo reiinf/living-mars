@@ -1,0 +1,146 @@
+{
+  "carrier": {
+    "coarse": {
+      "steps": 1,
+      "end": 24600.0,
+      "release": 9045782181341952.0,
+      "groundKg": 2803786677.1911654,
+      "airIce": 250826551726.08768
+    },
+    "refined": {
+      "steps": 2,
+      "end": 24600.0,
+      "release": 101993342671120.23,
+      "groundKg": 2822330236.331124,
+      "airIce": 250702837681.89093
+    },
+    "fine": {
+      "steps": 4,
+      "end": 24600.0,
+      "release": 35410206120760.5,
+      "groundKg": 2831301707.263654,
+      "airIce": 250641152511.92563,
+      "cpu": 633.6964290870001,
+      "wall": 392.902410456,
+      "allActivation": 0.0
+    }
+  },
+  "sourcePaths": {
+    "coarse": {
+      "steps": 1,
+      "complete": true,
+      "end": 24600.0,
+      "released": 1.808138157076929e+16,
+      "targetRelease": 960574090269434.0,
+      "targetActive": 1774748571319.7817,
+      "targetGround": 3870865226.7607408,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 1.7120807480499854e+16,
+      "groundKg": 2803786677.191165,
+      "airIce": 250850617537.7669,
+      "maxPackets": 9087,
+      "maxRawPaths": 10199,
+      "maxPhaseVars": 9931,
+      "maxOriginResidual": 4.729274964918289e-16,
+      "maxWaterCorrection": 4.309694234537578e-19,
+      "maxEnergyCorrection": 1.3521815457065195e-13,
+      "maxPressureCorrection": 0.0,
+      "finalTracePackets": 7317
+    },
+    "refined": {
+      "steps": 2,
+      "complete": true,
+      "end": 24600.0,
+      "released": 1.7121772073447798e+16,
+      "targetRelease": 2679497522.5541463,
+      "targetActive": 962347136677087.5,
+      "targetGround": 2893531370.6257997,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 1.7121769393950276e+16,
+      "groundKg": 2822384950.426963,
+      "airIce": 250726129881.7864,
+      "maxPackets": 41530,
+      "maxRawPaths": 47742,
+      "maxPhaseVars": 41702,
+      "maxOriginResidual": 1.0178892909227974e-15,
+      "maxWaterCorrection": 5.693432722527497e-08,
+      "maxEnergyCorrection": 0.017887348718252614,
+      "maxPressureCorrection": 2.1169944375287741e-07,
+      "finalTracePackets": 35241
+    },
+    "fine": {
+      "steps": 3,
+      "complete": false,
+      "end": 24550.0,
+      "released": 9289928498126088.0,
+      "targetRelease": 0.0,
+      "targetActive": 962351303886270.8,
+      "targetGround": 1405819709.6783445,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 9289928498126088.0,
+      "groundKg": 2119881980.8636198,
+      "airIce": 250226244736.59525,
+      "maxPackets": 159916,
+      "maxRawPaths": 209605,
+      "maxPhaseVars": 139253,
+      "maxOriginResidual": 1.743289014210368e-15,
+      "maxWaterCorrection": 4.2779089573971416e-08,
+      "maxEnergyCorrection": 0.013440062760764824,
+      "maxPressureCorrection": 1.5894875105004758e-07,
+      "finalTracePackets": 141452
+    }
+  },
+  "dominantResidentEndpoint": [],
+  "protectedTargetPaths": {
+    "coarse": {
+      "steps": 1,
+      "targetRelease": 960574090269434.0,
+      "targetActive": 1774748571319.7817,
+      "targetGround": 3870865226.7607408,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 9045782181341956.0,
+      "residentMantle": 0.0,
+      "residentCount": 0.0,
+      "residentPositivePackets": 0,
+      "stageTargetReleased": [
+        960574090269434.0
+      ],
+      "maxOriginResidual": 7.220817880372457e-16
+    },
+    "refined": {
+      "steps": 2,
+      "targetRelease": 2679497522.5541463,
+      "targetActive": 962347136677087.5,
+      "targetGround": 2893531370.6257997,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 101993342671120.23,
+      "residentMantle": 2.265130370888637e-12,
+      "residentCount": 2270.8588468061007,
+      "residentPositivePackets": 4,
+      "stageTargetReleased": [
+        0.0,
+        2679497522.5541463
+      ],
+      "maxOriginResidual": 8.490812153265114e-16
+    },
+    "fine": {
+      "steps": 4,
+      "targetRelease": 1299537495.551428,
+      "targetActive": 962349002417298.9,
+      "targetGround": 2407751185.792637,
+      "targetInitial": 962352709705980.6,
+      "backgroundReleased": 35410206120760.47,
+      "residentMantle": 7.40816425388879e-12,
+      "residentCount": 2270.9736647973796,
+      "residentPositivePackets": 51,
+      "stageTargetReleased": [
+        0.0,
+        0.0,
+        0.0,
+        1299537495.551428
+      ],
+      "maxOriginResidual": 8.664263124136847e-16
+    }
+  },
+  "scope": "actual carrier plus frozen-coefficient finite source path; not coupled optics/drag/pressure work; no IX"
+}

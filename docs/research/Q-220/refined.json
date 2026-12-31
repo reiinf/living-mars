@@ -1,0 +1,92 @@
+[
+  {
+    "step": 1,
+    "name": "refined-first",
+    "dt": 100.0,
+    "incoming": 2084,
+    "unmergedPaths": 10199,
+    "transported": 10199,
+    "compression": {
+      "merged": 0,
+      "maxRatioSpread": 0.0,
+      "maxAreaError": 0.0,
+      "count": 10199
+    },
+    "phase": {
+      "groups": 9931,
+      "banks": 393,
+      "maxRadiusSpread": 0.0006656203331520912,
+      "maxInitialAreaError": 1.3820504451803595e-08,
+      "nfev": 62949,
+      "events": 280
+    },
+    "output": 9919,
+    "stageRelease": 8588281170090565.0,
+    "cumulativeRelease": 8588281170090565.0,
+    "targetRelease": 0.0,
+    "targetActive": 962351793084599.6,
+    "targetGround": 916621381.0827031,
+    "allOriginResidual": 6.470388741294825e-16,
+    "freeOriginResidual": 0.0,
+    "groundKg": 1406224137.4639516,
+    "mantleResidualKg": 3.0517578125e-05,
+    "activeMantleKg": 249814477811.82404,
+    "bulkCorrection": {
+      "groundDeltaKg": -1.0868262013296777e-07,
+      "maxLayerWaterDelta": 2.1636574976852236e-19,
+      "maxLayerEnergyDelta": 6.798660244212244e-14,
+      "maxPressureChangePa": 0.0
+    },
+    "tracePackets": 7930,
+    "files": [
+      "refined-stage1-pack0.npz"
+    ],
+    "bank": "refined-stage1-bank.npz"
+  },
+  {
+    "step": 2,
+    "name": "refined-last",
+    "dt": 100.0,
+    "incoming": 9919,
+    "unmergedPaths": 47742,
+    "transported": 47742,
+    "compression": {
+      "merged": 2173,
+      "maxRatioSpread": 0.0019992291342265656,
+      "maxAreaError": 1.0957065545946678e-07,
+      "count": 45569
+    },
+    "phase": {
+      "groups": 41702,
+      "banks": 406,
+      "maxRadiusSpread": 0.0006658415224022389,
+      "maxInitialAreaError": 3.908505157193477e-08,
+      "nfev": 447685,
+      "events": 4039
+    },
+    "output": 41530,
+    "stageRelease": 8533490903357232.0,
+    "cumulativeRelease": 1.7121772073447798e+16,
+    "targetRelease": 2679497522.5541463,
+    "targetActive": 962347136677087.5,
+    "targetGround": 2893531370.6257997,
+    "allOriginResidual": 1.0178892909227974e-15,
+    "freeOriginResidual": 3.956436915019537e-16,
+    "groundKg": 1416160812.9630115,
+    "mantleResidualKg": -3.0517578125e-05,
+    "activeMantleKg": 250726129881.7864,
+    "bulkCorrection": {
+      "groundDeltaKg": 54714.09583964917,
+      "maxLayerWaterDelta": 5.693432722527497e-08,
+      "maxLayerEnergyDelta": 0.017887348718252614,
+      "maxPressureChangePa": 2.1169944375287741e-07
+    },
+    "tracePackets": 35241,
+    "files": [
+      "refined-stage2-pack0.npz",
+      "refined-stage2-pack1.npz",
+      "refined-stage2-pack2.npz"
+    ],
+    "bank": "refined-stage2-bank.npz"
+  }
+]
