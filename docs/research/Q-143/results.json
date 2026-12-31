@@ -1,0 +1,900 @@
+{
+  "scope": "conditional local finite inherited Q137 particles; Q132 unknown N no prediction",
+  "sourceSHA": {
+    "Q-137/states.npz": "4672b3486970b4932ec3b13cebd7cd8b4304b286a03f5acb3e35c567c4b1c837",
+    "Q-137/results.json": "a32b6fc2653752714d8b157befd0e030bbaf1736cb27d23727fe44f9559e5e41",
+    "Q-131/measurements.npz": "f872454b7a8591ce09b0a92de8e9cef8d4f9b52dc7905b1bede6b739b53acf9c",
+    "Q-125/model.py": "56af8dacf51c4673cee95597e5a6ca3274d28e6f5e597e1aa061810e57ab9b8f",
+    "Q-107/model.py": "2908fcadc756bbf1abd299a5e8217a4ca28137381adb48852a628218f7ec5cd7",
+    "Q-143/model.py": "7e63cf1fe019f13e15dba6aea20496ae6560adf140b0a30401185bf7b1357c3a",
+    "Q-132/held-stage1.npz": "aaf45e810c28f276b08ef5ca855220230c8b7c22f0ddd925050552a58ee2c91c",
+    "Q-132/pericold-stage1.npz": "87894100d9661bc06c7b579e85011dca403f3c4c7df8b60d27ff9165ac289159",
+    "Q-132/held-stage6.npz": "ee7ac1fcc27dae7532056220da2c23f3f4a33fc5be581f04fd1d3a263fed32b1",
+    "Q-132/pericold-stage6.npz": "5722e2cd6f5b742e633f4032eadbb38a223114a3009913e042c3b13475d89334"
+  },
+  "diagnosticColumns": [
+    "case",
+    "row",
+    "time",
+    "T",
+    "I",
+    "N",
+    "r",
+    "P",
+    "vFall",
+    "tau843",
+    "omegaAbs",
+    "omegaSca",
+    "g",
+    "Tr",
+    "R",
+    "Em",
+    "coreVolFraction"
+  ],
+  "historyColumns": [
+    "time",
+    "Tl",
+    "Tu",
+    "Pl",
+    "Pu",
+    "rl",
+    "ru",
+    "Il",
+    "Iu",
+    "Nl",
+    "Nu",
+    "Ul",
+    "Uu",
+    "Ng"
+  ],
+  "naturalColumns": [
+    "source",
+    "cell",
+    "layer",
+    "I",
+    "T",
+    "P",
+    "Nreq4um",
+    "Nreq1um",
+    "Nreq35um"
+  ],
+  "flowColumns": [
+    "dt",
+    "dIcePhase1lower",
+    "dIcePhase1upper",
+    "dIcePhase2lower",
+    "dIcePhase2upper",
+    "settleIce",
+    "settleN",
+    "settleV",
+    "settleRate",
+    "settleRe",
+    "settleR",
+    "fallIce",
+    "fallN",
+    "fallV",
+    "fallRate",
+    "fallRe",
+    "fallR",
+    "groundVaporNet",
+    "groundVaporH"
+  ],
+  "cases": [
+    {
+      "name": "case0_dynamic",
+      "key": "q126_sol_cooled_n1_slow",
+      "sourceRow": 30,
+      "sourcePath": "Q-126/unseeded_cloud_sol-stage8.npz",
+      "cell": 284,
+      "layer": 1,
+      "seconds": 1200,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 1200.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0028593787821758e-06
+      ],
+      "finalRadius": [
+        1.7005439939831237e-06,
+        5.40501523157197e-06
+      ],
+      "initialT": [
+        257.64440206753596,
+        208.12222898541577
+      ],
+      "finalT": [
+        257.64429328738936,
+        208.12255971550857
+      ],
+      "initialIce": [
+        0.0,
+        2.226473327093803e-07
+      ],
+      "finalIce": [
+        8.927081296405959e-12,
+        7.055633900111824e-05
+      ],
+      "fallIce": 4.126931104729914e-09,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": -0.03138673773696287,
+      "opticalPositive": 41,
+      "opticalRejected": 50,
+      "maxResidual": [
+        3.637978807091713e-12,
+        4.440892098500626e-16,
+        3.5762786865234375e-07,
+        0.00244140625,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case0_nofall",
+      "key": "q126_sol_cooled_n1_slow",
+      "sourceRow": 30,
+      "sourcePath": "Q-126/unseeded_cloud_sol-stage8.npz",
+      "cell": 284,
+      "layer": 1,
+      "seconds": 1200,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": false,
+      "accepted": 1200.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0028593787821758e-06
+      ],
+      "finalRadius": [
+        0.0,
+        5.4050151055600234e-06
+      ],
+      "initialT": [
+        257.64440206753596,
+        208.12222898541577
+      ],
+      "finalT": [
+        257.6442932925887,
+        208.12255973632023
+      ],
+      "initialIce": [
+        0.0,
+        2.226473327093803e-07
+      ],
+      "finalIce": [
+        0.0,
+        7.056489206104521e-05
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": -0.03138673773970087,
+      "opticalPositive": 41,
+      "opticalRejected": 20,
+      "maxResidual": [
+        9.094947017729282e-13,
+        4.440892098500626e-16,
+        2.384185791015625e-07,
+        0.00048828125,
+        0.0
+      ]
+    },
+    {
+      "name": "case0_halfdt",
+      "key": "q126_sol_cooled_n1_slow",
+      "sourceRow": 30,
+      "sourcePath": "Q-126/unseeded_cloud_sol-stage8.npz",
+      "cell": 284,
+      "layer": 1,
+      "seconds": 1200,
+      "dt": 10.0,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 1200.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0028593787821758e-06
+      ],
+      "finalRadius": [
+        2.3418117669025275e-06,
+        5.374673906417495e-06
+      ],
+      "initialT": [
+        257.64440206753596,
+        208.12222898541577
+      ],
+      "finalT": [
+        257.6442931861761,
+        208.12255414159975
+      ],
+      "initialIce": [
+        0.0,
+        2.226473327093803e-07
+      ],
+      "finalIce": [
+        1.2440493080134729e-11,
+        6.937102835787023e-05
+      ],
+      "fallIce": 4.010019406443908e-09,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": -0.031357761573899995,
+      "opticalPositive": 82,
+      "opticalRejected": 116,
+      "maxResidual": [
+        3.637978807091713e-12,
+        1.3322676295501878e-15,
+        4.76837158203125e-07,
+        0.00146484375,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case1_dynamic",
+      "key": "q126_sol_cooled_n1_slow",
+      "sourceRow": 49,
+      "sourcePath": "Q-126/unseeded_cloud_sol-stage8.npz",
+      "cell": 284,
+      "layer": 1,
+      "seconds": 1200,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 1200.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        3.844382284458618e-06
+      ],
+      "finalRadius": [
+        3.438333053804205e-06,
+        1.458560462515617e-05
+      ],
+      "initialT": [
+        257.64440206753596,
+        199.81160218510848
+      ],
+      "finalT": [
+        257.6442924989116,
+        199.81801601240343
+      ],
+      "initialIce": [
+        0.0,
+        2.524392083187721e-05
+      ],
+      "finalIce": [
+        2.7314699391212116e-09,
+        0.0013897049040861864
+      ],
+      "fallIce": 6.283817933026789e-07,
+      "groundIce": 3.175860471610833e-16,
+      "groundN": 0.023514496072039554,
+      "surfaceVaporNet": -0.03138673728344793,
+      "opticalPositive": 1,
+      "opticalRejected": 120,
+      "maxResidual": [
+        2.2737367544323206e-12,
+        8.881784197001252e-16,
+        5.960464477539062e-07,
+        0.00146484375,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case2_dynamic",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": 58,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0175619967838242e-06
+      ],
+      "finalRadius": [
+        2.099563322802516e-06,
+        7.986431101855236e-06
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.41634340202347
+      ],
+      "finalT": [
+        265.1482013767377,
+        200.41732079108414
+      ],
+      "initialIce": [
+        0.0,
+        2.3319842137881075e-07
+      ],
+      "finalIce": [
+        3.767339608676257e-11,
+        0.00021894574001504047
+      ],
+      "fallIce": 7.855198255609763e-08,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 76,
+      "opticalRejected": 204,
+      "maxResidual": [
+        1.3642420526593924e-12,
+        2.0816681711721685e-17,
+        3.5762786865234375e-07,
+        0.00048828125,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case2_nofall",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": 58,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": false,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0175619967838242e-06
+      ],
+      "finalRadius": [
+        0.0,
+        7.9864248551034e-06
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.41634340202347
+      ],
+      "finalT": [
+        265.14820147567605,
+        200.41732115564886
+      ],
+      "initialIce": [
+        0.0,
+        2.3319842137881075e-07
+      ],
+      "finalIce": [
+        0.0,
+        0.00021910590075436415
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 76,
+      "opticalRejected": 105,
+      "maxResidual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "case2_halfdt",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": 58,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 10.0,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        1.0175619967838242e-06
+      ],
+      "finalRadius": [
+        2.9313042593100006e-06,
+        7.96714749555928e-06
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.41634340202347
+      ],
+      "finalT": [
+        265.1482013780268,
+        200.41731371540368
+      ],
+      "initialIce": [
+        0.0,
+        2.3319842137881075e-07
+      ],
+      "finalIce": [
+        5.303738676541714e-11,
+        0.00021736283886220759
+      ],
+      "fallIce": 7.754373873878408e-08,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 153,
+      "opticalRejected": 449,
+      "maxResidual": [
+        2.2737367544323206e-12,
+        5.551115123125783e-17,
+        8.344650268554688e-07,
+        0.0009765625,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case3_dynamic",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": 127,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        3.969610786651882e-06
+      ],
+      "finalRadius": [
+        3.5519661633849674e-06,
+        1.1311035773641476e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.00011932396288
+      ],
+      "finalT": [
+        265.14820074228163,
+        200.00277990911795
+      ],
+      "initialIce": [
+        0.0,
+        2.671209609759334e-05
+      ],
+      "finalIce": [
+        3.722089680739671e-10,
+        0.0006217334949392972
+      ],
+      "fallIce": 5.822372077563928e-07,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 1,
+      "opticalRejected": 355,
+      "maxResidual": [
+        2.7284841053187847e-12,
+        4.85722573273506e-17,
+        3.5762786865234375e-07,
+        0.001220703125,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case4_dynamic",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        8.65098791995291e-06
+      ],
+      "finalRadius": [
+        4.0822504058700725e-06,
+        1.5603264772434435e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.00124424774805
+      ],
+      "finalT": [
+        265.1481964063081,
+        200.00729285484354
+      ],
+      "initialIce": [
+        0.0,
+        0.0002785397060211664
+      ],
+      "finalIce": [
+        2.104890808960619e-09,
+        0.0016285674888606994
+      ],
+      "fallIce": 4.024094799665525e-06,
+      "groundIce": 6.525593992115954e-17,
+      "groundN": 0.020284371817791136,
+      "surfaceVaporNet": -6.525593992115954e-17,
+      "opticalPositive": 0,
+      "opticalRejected": 361,
+      "maxResidual": [
+        3.637978807091713e-12,
+        2.0816681711721685e-17,
+        5.960464477539062e-07,
+        0.001953125,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case4_nofall",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 0.01,
+      "fall": false,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        8.65098791995291e-06
+      ],
+      "finalRadius": [
+        0.0,
+        1.5602960359043172e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.00124424774805
+      ],
+      "finalT": [
+        265.14820147567605,
+        200.00730493013046
+      ],
+      "initialIce": [
+        0.0,
+        0.0002785397060211664
+      ],
+      "finalIce": [
+        0.0,
+        0.0016352947822667885
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 181,
+      "maxResidual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "case4_halfdt",
+      "key": "q126_seed_vap_cooled_n1_slow",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 10.0,
+      "alpha": 0.01,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        8.65098791995291e-06
+      ],
+      "finalRadius": [
+        4.017932364239754e-06,
+        1.5598422635015982e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.00124424774805
+      ],
+      "finalT": [
+        265.1481964130405,
+        200.00728607352087
+      ],
+      "initialIce": [
+        0.0,
+        0.0002785397060211664
+      ],
+      "finalIce": [
+        2.0050121909975793e-09,
+        0.001627054848645726
+      ],
+      "fallIce": 4.018657071657105e-06,
+      "groundIce": 1.2883468536313848e-15,
+      "groundN": 0.06910638417251673,
+      "surfaceVaporNet": -1.2883468536313848e-15,
+      "opticalPositive": 0,
+      "opticalRejected": 721,
+      "maxResidual": [
+        3.637978807091713e-12,
+        2.7755575615628914e-17,
+        7.152557373046875e-07,
+        0.001708984375,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case5_dynamic",
+      "key": "q126_seed_vap_cooled_n1",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 1.0,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        3.371710807916191e-05
+      ],
+      "finalRadius": [
+        5.044629823202631e-06,
+        3.386659606843534e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.07372276985706
+      ],
+      "finalT": [
+        265.147581632292,
+        200.07470198130397
+      ],
+      "initialIce": [
+        0.0,
+        0.016503601560859824
+      ],
+      "finalIce": [
+        8.899482572969145e-09,
+        0.016230991076466264
+      ],
+      "fallIce": 0.0004918153582232446,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 361,
+      "maxResidual": [
+        3.637978807091713e-12,
+        2.0816681711721685e-17,
+        7.152557373046875e-07,
+        0.002197265625,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case5_nofall",
+      "key": "q126_seed_vap_cooled_n1",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 1.0,
+      "fall": false,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        3.371710807916191e-05
+      ],
+      "finalRadius": [
+        0.0,
+        3.3865813749195674e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.07372276985706
+      ],
+      "finalT": [
+        265.14820147567605,
+        200.07470253767005
+      ],
+      "initialIce": [
+        0.0,
+        0.016503601560859824
+      ],
+      "finalIce": [
+        0.0,
+        0.01672293103482367
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 181,
+      "maxResidual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "case5_halfdt",
+      "key": "q126_seed_vap_cooled_n1",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 275,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 10.0,
+      "alpha": 1.0,
+      "fall": true,
+      "accepted": 3600.0,
+      "reason": null,
+      "initialRadius": [
+        0.0,
+        3.371710807916191e-05
+      ],
+      "finalRadius": [
+        9.315946467310251e-06,
+        3.3866612045767147e-05
+      ],
+      "initialT": [
+        265.14820147567605,
+        200.07372276985706
+      ],
+      "finalT": [
+        265.1475816466954,
+        200.07470210296793
+      ],
+      "initialIce": [
+        0.0,
+        0.016503601560859824
+      ],
+      "finalIce": [
+        2.811710959004475e-08,
+        0.01623101128629819
+      ],
+      "fallIce": 0.0004918223841528414,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 721,
+      "maxResidual": [
+        1.8189894035458565e-12,
+        4.85722573273506e-17,
+        1.1920928955078125e-06,
+        0.001220703125,
+        1.9073486328125e-06
+      ]
+    },
+    {
+      "name": "case6_dynamic",
+      "key": "q126_sol_cooled_n1",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/unseeded_cloud_sol-stage8.npz",
+      "cell": 284,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 1.0,
+      "fall": true,
+      "accepted": 0.0,
+      "reason": "Q107 particle/pressure/temperature experiment domain",
+      "initialRadius": [
+        0.0,
+        5.687369394423277e-05
+      ],
+      "finalRadius": [
+        0.0,
+        5.687369394423277e-05
+      ],
+      "initialT": [
+        257.64440206753596,
+        195.3873407350027
+      ],
+      "finalT": [
+        257.64440206753596,
+        195.3873407350027
+      ],
+      "initialIce": [
+        0.0,
+        0.08247864772530956
+      ],
+      "finalIce": [
+        0.0,
+        0.08247864772530956
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 1,
+      "maxResidual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "case7_dynamic",
+      "key": "q126_seed_ice_actual_seed_n1",
+      "sourceRow": -1,
+      "sourcePath": "Q-126/seeded_cloud10800-stage4.npz",
+      "cell": 120,
+      "layer": 1,
+      "seconds": 3600,
+      "dt": 20,
+      "alpha": 1.0,
+      "fall": true,
+      "accepted": 0.0,
+      "reason": "Q107 particle/pressure/temperature experiment domain",
+      "initialRadius": [
+        0.0,
+        3.9196856938633574e-05
+      ],
+      "finalRadius": [
+        0.0,
+        3.9196856938633574e-05
+      ],
+      "initialT": [
+        264.6122885276519,
+        213.06482850394295
+      ],
+      "finalT": [
+        264.6122885276519,
+        213.06482850394295
+      ],
+      "initialIce": [
+        0.0,
+        2.5925368377533786
+      ],
+      "finalIce": [
+        0.0,
+        2.5925368377533786
+      ],
+      "fallIce": 0.0,
+      "groundIce": 0.0,
+      "groundN": 0.0,
+      "surfaceVaporNet": 0.0,
+      "opticalPositive": 0,
+      "opticalRejected": 1,
+      "maxResidual": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
