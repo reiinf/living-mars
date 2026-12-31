@@ -1,0 +1,43 @@
+{
+  "assertions": 6520172,
+  "maxScaledDifference": 7.307789928745479e-12,
+  "cases": {
+    "cloud100h25": {
+      "assertions": 1077582,
+      "steps": 2,
+      "waterRelative": 2.0876009131894084e-19,
+      "numberRelative": 6.304692685222162e-18
+    },
+    "cloud50h25": {
+      "assertions": 1234818,
+      "steps": 4,
+      "waterRelative": 1.0438004565947041e-18,
+      "numberRelative": 6.06220450502131e-20
+    },
+    "clear100h25": {
+      "assertions": 1076934,
+      "steps": 2,
+      "waterRelative": 1.0438004565947042e-19,
+      "numberRelative": 1.5155511262553275e-18
+    },
+    "clear50h25": {
+      "assertions": 1192922,
+      "steps": 4,
+      "waterRelative": 2.0876009131894084e-19,
+      "numberRelative": 8.790196532280899e-18
+    },
+    "cloud100h50": {
+      "assertions": 575662,
+      "steps": 2,
+      "audit": "independent audit of each actual operator at generation, full replay available"
+    },
+    "cloud25h25": {
+      "assertions": 1362116,
+      "steps": 8,
+      "audit": "independent audit of each actual operator at generation, full replay available"
+    }
+  },
+  "supplementalSavedOpticalAssertions": 14400,
+  "provenance": "Four exact replays: cloud100/h25, cloud50/h25, clear100/h25, clear50/h25. Two independent full-operator inline audits: cloud100/h50, cloud25/h25. Final full verify.py includes added geometry-factor and scalar optical checks on every case; supplemental archived scalar audit on the first five cases. All file and source hashes validated by merge.py.",
+  "sourceHashes": 33
+}
