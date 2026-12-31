@@ -1,0 +1,31 @@
+# Q174 — finite-bound and opt-in hybrid optical acceleration in actual moving multi-cohort atmosphere
+
+Research-only physics continuation, not a forecast and not IX. Same actual Q168 accepted t21800 tailbroad endpoint (separate conditional branch originally transparent, then actual full broadband at t21600→21800). All six q/s/I/N/U/Ng state arrays match the immutable Q168 final stage; same finite ground bank, explicit origin-size counts, finite shared water/latent enthalpy, actual 320 MOLA two-layer Q108/Q114 faces/mix/settle, Q137 microphysical activation/release, Q155 pressure-aware drag and Q167 independent optical radius/T guards. Phase split alternating order resumed at offset55, original held Q132 forcing, dt200s.
+
+Explicitly selected provider modes:
+* exact: every positive cohort computed by Q160 batched original-Q144 ≤100µm (previous actual Q168 full opening 114-array bitwise parity) or actual direct Q167 >100–250µm. No use of table for physical optics. Independent actual large-column audit re-evaluates exact fallback with legacy direct Q144, Q167 and independent passive adding.
+* finite: Q172 table only if passive finite-wave optical-depth charge ≤remaining shared column budget 2e−5. No empirical acceptance. Same exact fallback.
+* hybrid: same finite bound, otherwise Q172 independently challenged empirical rectangle charge; remaining budget shared across all positive bins and both layers. This mode is explicit experimental opt-in. No error theorem for continuous interpolation or nonlinear full radiative flux. No raw RI interpolation beyond actual source, no extrapolated table beyond patches; any outside, overbudget or unsupported queries use direct fallback or original fail-closed physical guards.
+
+The source-derived exact Q172 table is loaded unmodified, no new fitted data or altered thresholds. Every positive cohort yields a nonzero passive 37×3 moment contribution Nπr²[E,S,Sg]; no omitted trace threshold. All actual significant >100µm bins near101µm are outside narrow Q172 110–150µm extension and remain exact Q167. Every query is stored as lossless coordinates, per-column hash and budget, method and SHA of the actual applied 37×3 moment array; first same-start exact direct run additionally evaluates theoretical/empirical table lookup on *every* query for both candidate modes and saves measured area-weighted errors and reconstructed moment hashes. Later divergent states are compared only at matched times, not pretending their input queries remain identical. Every accepted stage atomically saves full state, query records and latest exact sampled ledger, cumulative external TOA/terrain and origin/water/energy residuals. First and latest sampled ledger full array hashes retained for omitted redundancy; no state approximation applied outside optics.
+
+## Reproduction
+Q144 pinned source cache required, follow Q144 README preparation. SHA exact IY11 05ee807a1c5f0c0c5faf7c76cd9a2ffbb00bd1e2c7f63c9a8869fe16ce76c7f0; Clapp95 83bb7eddd4f42a42958705bb0c30271998bb53815c2c3179953512ef53bdcdd2. Original Q172 table.npz and table.json loaded and checked; no raw sources redistributed.
+
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    python -B run.py hybrid 6
+    python -B run.py finite 1
+    python -B run.py exact 1
+    python -B verify.py
+    python -B replay.py
+
+Runtime measurements are process CPU and elapsed wall during simultaneous shared-host jobs; CPU ratios are more meaningful here, wall not an isolated benchmark. All archive files individually <800k, source hashes and independent verification in JSON. No unsupported physical claims.
+
+## Observed actual first complete matched stage, 21800→22000
+All 1828 actual preheat positive cohorts, including significant >100µm cell242 (r100.885382µm, geometric optical area .1953544m²/m²), remain represented. Direct exact computes all; finite-only substitutes 1444 finite-bound and retains 384 exact; hybrid substitutes finite-bound1443 and empirical262, exact123. The >100 bin remains exact in all modes. Independently reconstructed significant actual column has 12 positive bins and same applied flux bitwise; max SW depth ~2.209445743. Direct same-start measured envelope comparison: all queries zero observed violations; max actual area-weighted per-moment error1.21187e−14 finite and6.57068e−6 hybrid; actual max column flux error5.68434e−14 W/m² finite,9.74533e−6 W/m² hybrid; max τ error5.71758e−17 and5.45330e−8 respectively. All applied moment hashes match corresponding exact-reference audit results.
+
+Finite-only all six state arrays q/s/I/N/U/Ng are bitwise identical to exact endpoint. Hybrid max q difference .0019385815 J/m² enthalpy, s .001945002 J/m², I1.362647e−13 kg/m², N5.43892e−7 areal count, U.000495911 and ground count7.45058e−7. Global airborne ice relative −4.35318e−13, cumulative settlement +9.10383e−13. No forecast or guaranteed long-horizon bound.
+
+Actual timings (concurrent shared host): exact CPU747.1135s/wall374.4364s; finite CPU151.5824s/wall104.6123s (79.71% less CPU), hybrid CPU84.4489s/wall40.1924s (88.70% less CPU). Wall speed ratios are not isolated benchmark because other simultaneous tasks varied. Hybrid six consecutive accepted stages to t23000 (+1200s), actual max radius102.431310µm, no guard. Final actual broad sampled hybrid stage freshly replayed bitwise all 114 state/ledger arrays and six query archive arrays (1894 positive cohorts), replay.json. No physical cutoff or omitted particles.
+
+Final independent verifier PASS 896,805 scalar checks across all eight accepted stage instances (exact one, finite one, hybrid six), independently reconstructed global stocks/origin numbers, original shared pressure-aware drag, actual finite query coverage first/latest, all query budgets and same-start direct-reference hashes, independently evaluated actual significant large-column flux. Exact requested two but interrupted second before any acceptance due wall-clock cost; accepted t22000 only. Thus actual matched cumulative divergence measured only over the first 200s: subsequent five hybrid stages retain conservation and actual finite query/guard checks, but no claim of cumulative numerical agreement with an uncomputed exact trajectory. The exact first and latest samples are the same accepted stage. No physical guard caused the cutoff.
