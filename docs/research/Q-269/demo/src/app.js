@@ -746,7 +746,7 @@ async function main(){
  comparison=installComparison({world,waterReplay,getSelected:()=>lastView?.v.ms??world.epoch,seek:seekSnapshot,now:modelNow,toUtc:observationClock.firstUtc,asOfUtc:observationClock.asOfUtc});let wasPlaying=false;
  window.setInterval(()=>{if(document.hidden)return;const perf=performance.now(),v=timeline.view(modelNow(),perf);
   const q=source.cursor(Date.now(),true),shown=Number(document.documentElement.dataset.staticUtc),expired=document.documentElement.dataset.q264Expired==='true';
-  if(!pending&&(v.playing||wasPlaying||v.total!==lastView?.v.total||v.mode==="live"&&(q.utcMs!==shown||q.expired!==expired))){document.documentElement.dataset.q264Expired=String(q.expired);showState(v);}wasPlaying=v.playing;
+  if(!pending&&(v.playing||wasPlaying||v.playing!==lastView?.v.playing||v.total!==lastView?.v.total||v.mode==="live"&&(q.utcMs!==shown||q.expired!==expired))){document.documentElement.dataset.q264Expired=String(q.expired);showState(v);}wasPlaying=v.playing;
  },100);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(modelNow(),performance.now());else showState();});
  try{
