@@ -1,0 +1,158 @@
+{
+  "scope": "same three actual rows 1354 significant r100.885, 1444 r43.03, 950 r2.18; full 37-band kernel including recurrence and moment integration, no prep/JS startup in row timings, process wall reported separately, native extended OpenMP4 vs JS scalar, shared host",
+  "ids": [
+    1354,
+    1444,
+    950
+  ],
+  "pairs": [
+    {
+      "native": [
+        {
+          "id": 1354,
+          "cpuMs": 2172.424414,
+          "wallMs": 987.9398650000439,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 1444,
+          "cpuMs": 486.3481330000008,
+          "wallMs": 511.52145100002144,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 950,
+          "cpuMs": 13.146702999999427,
+          "wallMs": 13.147714999945492,
+          "maxAbs": 0.0
+        }
+      ],
+      "js": [
+        {
+          "id": 1354,
+          "cpuMs": 1114.654,
+          "wallMs": 1201.849232,
+          "maxAbs": 3.552713678800501e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 1444,
+          "cpuMs": 208.444,
+          "wallMs": 230.0892960000001,
+          "maxAbs": 1.3322676295501878e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 950,
+          "cpuMs": 9.227,
+          "wallMs": 17.560981999999967,
+          "maxAbs": 4.218847493575595e-15,
+          "scratchBytes": 148048
+        }
+      ],
+      "nodeProcessWallMs": 1652.118181999981
+    },
+    {
+      "js": [
+        {
+          "id": 1354,
+          "cpuMs": 1245.739,
+          "wallMs": 1315.843003,
+          "maxAbs": 3.552713678800501e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 1444,
+          "cpuMs": 216.214,
+          "wallMs": 216.2555299999999,
+          "maxAbs": 1.3322676295501878e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 950,
+          "cpuMs": 16.526,
+          "wallMs": 17.25634100000002,
+          "maxAbs": 4.218847493575595e-15,
+          "scratchBytes": 148048
+        }
+      ],
+      "nodeProcessWallMs": 1631.6130510000448,
+      "native": [
+        {
+          "id": 1354,
+          "cpuMs": 2152.9685870000003,
+          "wallMs": 642.5371440000163,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 1444,
+          "cpuMs": 425.10622,
+          "wallMs": 435.36896500006605,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 950,
+          "cpuMs": 12.943459999999796,
+          "wallMs": 12.944294000021728,
+          "maxAbs": 0.0
+        }
+      ]
+    },
+    {
+      "native": [
+        {
+          "id": 1354,
+          "cpuMs": 2136.016974,
+          "wallMs": 978.5497780000014,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 1444,
+          "cpuMs": 503.4273330000012,
+          "wallMs": 613.3641449999914,
+          "maxAbs": 0.0
+        },
+        {
+          "id": 950,
+          "cpuMs": 9.404208999999497,
+          "wallMs": 9.404778999964947,
+          "maxAbs": 0.0
+        }
+      ],
+      "js": [
+        {
+          "id": 1354,
+          "cpuMs": 1180.499,
+          "wallMs": 1256.866352,
+          "maxAbs": 3.552713678800501e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 1444,
+          "cpuMs": 214.672,
+          "wallMs": 215.98439800000006,
+          "maxAbs": 1.3322676295501878e-15,
+          "scratchBytes": 148048
+        },
+        {
+          "id": 950,
+          "cpuMs": 11.118,
+          "wallMs": 6.974624999999833,
+          "maxAbs": 4.218847493575595e-15,
+          "scratchBytes": 148048
+        }
+      ],
+      "nodeProcessWallMs": 1592.9944459999206
+    }
+  ],
+  "median": {
+    "native": {
+      "cpuMs": 2648.848516000001,
+      "wallMs": 1512.6090310000109
+    },
+    "js": {
+      "cpuMs": 1406.289,
+      "wallMs": 1479.825375
+    }
+  }
+}

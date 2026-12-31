@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "scope": "actual visible remotely hosted report; locally checked policy fallback counts and harness controls; not browser source byte attestation",
+  "summary": {
+    "worker": {
+      "windows": 3,
+      "frames": 95,
+      "maxFrameGap": 16.7,
+      "over32": 0,
+      "over50": 0,
+      "longTasks": 0,
+      "maxTimerDelay": 1.9,
+      "rounds": 96
+    },
+    "main": {
+      "windows": 3,
+      "frames": 110,
+      "maxFrameGap": 33.3,
+      "over32": 1,
+      "over50": 0,
+      "longTasks": 0,
+      "maxTimerDelay": 43.5,
+      "rounds": 96
+    },
+    "idle": {
+      "windows": 3,
+      "frames": 95,
+      "maxFrameGap": 16.8,
+      "over32": 0,
+      "over50": 0,
+      "longTasks": 0,
+      "maxTimerDelay": 2.1,
+      "rounds": 0
+    }
+  },
+  "sourceSHA": {
+    "browser-test.html": "5a6225dcbd2e59b4ef6e5dbefa49eb8a2e3151db1343d5c5a91d26fec6af5dec",
+    "browser-test.mjs": "77a844e0e531fbfe8ba2a68f9fe2bde73a816a8fc7831088c8628247d1b84627",
+    "browser-worker.mjs": "ad123aec0ce8812c3ce25d85a45119ce9726870977e5ced6f15006bfe3c2df17",
+    "worker-core.mjs": "caedb918a454915a134ff730903345d6dcd1bbbd63ec66d1f1682d4672bfdc03",
+    "client.mjs": "5e1efc683a3631c34ece92e58e359417bc92bc3c886f073fa47961f5a2c48e38",
+    "selector.mjs": "0c1cbcf2c31a96415807a20f76121ea7ed153d03ff173e110361b7568b753ba2",
+    "check.mjs": "715163a08e0b7ecfecb5f195b4acad2258ae78a0a11942c4a96bf9c003d42e62",
+    "manifest.json": "c4890f8c9b45571a0aa98010bc19f00a0abdadcafd4445a9148ccd78096412aa"
+  },
+  "limits": [
+    "same 32 runs worker/main each three windows, idle matched worker duration; main yields between stages",
+    "main and worker parity checks have slightly different helper implementation",
+    "no Mie computation in any run",
+    "one visible cloud Chrome environment, not physical phone",
+    "main JS heap API not worker RSS",
+    "script scope literal says local but live URL observed public Pages"
+  ]
+}
