@@ -1,0 +1,256 @@
+{
+  "asOf": "2026-12-31T07:36:04.683Z",
+  "asOf2": "2027-01-01T07:36:04.683Z",
+  "tests": [
+    "real published Q21 exact Chrome identity and payloads",
+    "missing manifest requires explicit first bootstrap",
+    "cold stage complete, actual public predecessor lookup",
+    "warm staged artifact restore, prior record/chunk reuse",
+    "precise public latest day checkpoint matches genesis replay",
+    "all common records unchanged; all historical whole days preserved",
+    "cold exact direct replay from published/prior tip",
+    "warm exact direct replay from published/prior tip",
+    "valid same-source fresh predecessor guard",
+    "wrong HEAD guard",
+    "stale age guard",
+    "changed predecessor guard",
+    "timeline regression guard",
+    "corrupt previous chunk rejected",
+    "missing previous chunk rejected",
+    "HTTP503 not mistaken for first bootstrap",
+    "path traversal rejected",
+    "failure before final staging publication",
+    "previous valid stages unchanged after interrupted publication"
+  ],
+  "checks": 19,
+  "actualPublic": {
+    "generatedUtc": "2026-12-31T07:28:53.965Z",
+    "lastCompletedDay": 167,
+    "manifestSHA": "c16613ed634d9bbdfc00c45b861afc5166a40b6c9fac9001fcbdb22529c3ade6",
+    "mathSha256": "79bcbe99fa9e999c09a43b8e86420bc7906b578f99d20cb502a2e4de7a004b7d",
+    "shards": 3,
+    "requests": 4,
+    "bytes": 12129
+  },
+  "cold": {
+    "status": "staged-only",
+    "asOf": "2026-12-31T07:36:04.683Z",
+    "publicCheckpoint": {
+      "generatedUtc": "2026-12-31T07:28:53.965Z",
+      "lastCompletedDay": 167,
+      "manifestSHA": "c16613ed634d9bbdfc00c45b861afc5166a40b6c9fac9001fcbdb22529c3ade6",
+      "mathSha256": "79bcbe99fa9e999c09a43b8e86420bc7906b578f99d20cb502a2e4de7a004b7d",
+      "shards": 3,
+      "requests": 4,
+      "bytes": 12129
+    },
+    "previousSnapshots": {
+      "present": false,
+      "manifestSHA": null,
+      "requests": 1,
+      "bytes": 0
+    },
+    "baseCheckpointDay": 167,
+    "producer": {
+      "elapsedMs": 15144.483958000004,
+      "cpuMs": 10984.825,
+      "rss": 392560640,
+      "frames": 816,
+      "sampled": 816,
+      "reused": 0,
+      "chunksReused": 0,
+      "chunks": 36,
+      "chunkRecords": 915,
+      "compressedBytes": 1641308,
+      "rawBytes": 18754784,
+      "maxChunk": 54934,
+      "manifestBytes": 17304,
+      "checkpointBytes": 4287,
+      "seedDay": 0,
+      "tipDay": 201,
+      "publishedSeedStatus": "compatible",
+      "overlapModelMs": null,
+      "priorError": null,
+      "computedThrough": 202
+    },
+    "manifest": {
+      "identity": {
+        "worldId": "mars-01",
+        "historyRevision": "coupled-water-genesis-v1",
+        "epoch": "2026-12-25T17:18:24.945Z",
+        "clockId": "mars-01/clock-3",
+        "worldSha256": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "clockSha256": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+        "engineSha256": "d46776570e2aee1552f3001df99e059bc56f513069bab4ac30bb75776bf66384",
+        "mathSha256": "79bcbe99fa9e999c09a43b8e86420bc7906b578f99d20cb502a2e4de7a004b7d"
+      },
+      "identitySha256": "ab0c8f7dfcaee9c07b9dc29eefc010efd1df2aea5eaefbb2a2a3498e92491212",
+      "schedule": {
+        "nextRunUtc": "2027-01-01T04:37:00.000Z",
+        "reserveUtcMs": 21600000,
+        "plannedEndUtc": "2027-01-01T10:37:00.000Z",
+        "actualRangeStartUtc": "2026-12-30T07:36:04.683Z",
+        "actualRangeEndUtc": "2027-01-01T10:37:00.000Z",
+        "fixtureOverride": false
+      },
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1815640556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798799820000
+      },
+      "tiers": [
+        {
+          "id": "archive",
+          "count": 203,
+          "bytes": 444117,
+          "rawBytes": 4179804,
+          "chunks": 9
+        },
+        {
+          "id": "recent",
+          "count": 678,
+          "bytes": 1197191,
+          "rawBytes": 14574980,
+          "chunks": 27
+        }
+      ]
+    },
+    "stage": {
+      "files": 4851,
+      "bytes": 386836421,
+      "baseFiles": 4809,
+      "baseBytes": 385138226,
+      "baseSha256": "8a872827645e12e2e3f8b267b931cfac06e120e074ee3dbdc35acd07f9587c3f",
+      "candidateSha256": "ad3c2e21a7b25a938c31c9186449f98efb0cd1aadbb4b2baa6c338edb5bdc9fa",
+      "addedFiles": 42,
+      "addedBytes": 1698195,
+      "elapsedMs": 6004.133837000001,
+      "manifestSHA": "9617b3e7a93a4124d15150c4c80ecf5e5770704d54ad99d41654edb97292bfdc",
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1815640556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798799820000
+      }
+    }
+  },
+  "warm": {
+    "status": "staged-only",
+    "asOf": "2027-01-01T07:36:04.683Z",
+    "publicCheckpoint": {
+      "generatedUtc": "2026-12-31T07:28:53.965Z",
+      "lastCompletedDay": 167,
+      "manifestSHA": "c16613ed634d9bbdfc00c45b861afc5166a40b6c9fac9001fcbdb22529c3ade6",
+      "mathSha256": "79bcbe99fa9e999c09a43b8e86420bc7906b578f99d20cb502a2e4de7a004b7d",
+      "shards": 3,
+      "requests": 4,
+      "bytes": 12129
+    },
+    "previousSnapshots": {
+      "present": true,
+      "manifestSHA": "9617b3e7a93a4124d15150c4c80ecf5e5770704d54ad99d41654edb97292bfdc",
+      "generatedUtc": "2026-12-31T07:36:04.683Z",
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1815640556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798799820000
+      },
+      "files": 37,
+      "rawDeclared": 18759071,
+      "compressedDeclared": 1645595,
+      "requests": 38,
+      "bytes": 1662899
+    },
+    "baseCheckpointDay": 197,
+    "producer": {
+      "elapsedMs": 5010.251013000001,
+      "cpuMs": 3935.673,
+      "rss": 432205824,
+      "frames": 846,
+      "sampled": 320,
+      "reused": 526,
+      "chunksReused": 21,
+      "chunks": 37,
+      "chunkRecords": 946,
+      "compressedBytes": 1703891,
+      "rawBytes": 19396418,
+      "maxChunk": 54934,
+      "manifestBytes": 17701,
+      "checkpointBytes": 4288,
+      "seedDay": 167,
+      "tipDay": 231,
+      "publishedSeedStatus": "compatible",
+      "overlapModelMs": 1815636956595,
+      "priorError": null,
+      "computedThrough": 232
+    },
+    "manifest": {
+      "identity": {
+        "worldId": "mars-01",
+        "historyRevision": "coupled-water-genesis-v1",
+        "epoch": "2026-12-25T17:18:24.945Z",
+        "clockId": "mars-01/clock-3",
+        "worldSha256": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "clockSha256": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+        "engineSha256": "d46776570e2aee1552f3001df99e059bc56f513069bab4ac30bb75776bf66384",
+        "mathSha256": "79bcbe99fa9e999c09a43b8e86420bc7906b578f99d20cb502a2e4de7a004b7d"
+      },
+      "identitySha256": "ab0c8f7dfcaee9c07b9dc29eefc010efd1df2aea5eaefbb2a2a3498e92491212",
+      "schedule": {
+        "nextRunUtc": "2027-01-02T04:37:00.000Z",
+        "reserveUtcMs": 21600000,
+        "plannedEndUtc": "2027-01-02T10:37:00.000Z",
+        "actualRangeStartUtc": "2026-12-31T07:36:04.683Z",
+        "actualRangeEndUtc": "2027-01-02T10:37:00.000Z",
+        "fixtureOverride": false
+      },
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1818232556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798886220000
+      },
+      "tiers": [
+        {
+          "id": "archive",
+          "count": 233,
+          "bytes": 510075,
+          "rawBytes": 4819877,
+          "chunks": 10
+        },
+        {
+          "id": "recent",
+          "count": 678,
+          "bytes": 1193816,
+          "rawBytes": 14576541,
+          "chunks": 27
+        }
+      ]
+    },
+    "stage": {
+      "files": 4852,
+      "bytes": 386899407,
+      "baseFiles": 4809,
+      "baseBytes": 385138231,
+      "baseSha256": "9e8bd437924b90d6935284461d9b7fe8fdea331ac1568a5460f3e709bebe66b2",
+      "candidateSha256": "0fc0cd5f83bcdfc6c9f2e1190bdd303665b704a15f14c66246d793956419d225",
+      "addedFiles": 43,
+      "addedBytes": 1761176,
+      "elapsedMs": 4310.708391,
+      "manifestSHA": "5e83f72cec285a9ef7e69e388576dd4dd5c88fd52cf4cab7dcd359754e245e2e",
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1818232556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798886220000
+      }
+    }
+  },
+  "overlap": 526,
+  "coldDirectRecords": 369,
+  "warmDirectRecords": 326,
+  "elapsedMs": 79242.30422100001,
+  "status": "PASS"
+}

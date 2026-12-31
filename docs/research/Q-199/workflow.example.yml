@@ -1,0 +1,123 @@
+# RESEARCH RECIPE ONLY. Do not copy to .github/workflows without approval.
+# Proposed replacement of checkpoint-pages.yml, not a second publishing workflow.
+name: Living Mars checkpoints with LM09 static archive
+'on':
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify only by default; publish only once separately approved
+        type: choice
+        options: [verify, publish]
+        default: verify
+        required: true
+      bootstrap:
+        description: Explicitly permit initial missing LM09 manifest (one-time only)
+        type: boolean
+        default: false
+        required: true
+permissions: {}
+concurrency:
+  group: living-mars-checkpoint-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.MARS_CHECKPOINT_PAGES == 'enabled')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      generated: ${{ steps.package.outputs.generated }}
+      predecessor: ${{ steps.package.outputs.predecessor }}
+      guard: ${{ steps.package.outputs.guard }}
+      world: ${{ steps.base.outputs.world }}
+      base_generated: ${{ steps.base.outputs.generated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Locked runtime
+        run: |
+          bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
+          echo "NODE_PATH=$RUNNER_TEMP/mars-tools/node_modules" >> "$GITHUB_ENV"
+          echo "MARS_CHECKPOINT_CHROMIUM=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - name: Existing verified Q21 base
+        run: |
+          env -u MARS_CHECKPOINT_CHROMIUM npm test
+          node --test .github/checkpoints/publication.test.mjs
+      - name: Build base at real UTC and verify Git tracked inventory
+        id: base
+        run: node .github/checkpoints/site.mjs . "$RUNNER_TEMP/base"
+      - name: Existing site smoke
+        run: node .github/checkpoints/smoke.mjs "$RUNNER_TEMP/base"
+      - name: Precompute and atomically stage LM09 static data
+        id: package
+        env:
+          MARS_LM09_BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.bootstrap }}
+        run: node docs/research/Q-199/pipeline.mjs stage . "$RUNNER_TEMP/base" "$RUNNER_TEMP/snapshot-work" "$RUNNER_TEMP/site"
+      - name: Stage static viewer smoke
+        run: node docs/research/Q-199/smoke.mjs "$RUNNER_TEMP/site"
+      - name: Upload single validated complete artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/site
+          name: github-pages
+          retention-days: 1
+          include-hidden-files: true
+  deploy:
+    needs: build
+    if: github.run_attempt == '1' && github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && vars.MARS_CHECKPOINT_PAGES == 'enabled' && (github.event_name != 'workflow_dispatch' || inputs.operation == 'publish')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Read-only last-minute release checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_GUARD: ${{ needs.build.outputs.guard }}
+          PREDECESSOR: ${{ needs.build.outputs.predecessor }}
+          BUILT_AT: ${{ needs.build.outputs.base_generated }}
+          WORLD: ${{ needs.build.outputs.world }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          export CURRENT_HEAD="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$CURRENT_HEAD" = "$GITHUB_SHA"
+          age=$(( $(date -u +%s) - $(date -u -d "$BUILT_AT" +%s) ))
+          (( age >= 0 && age < 21600 ))
+          curl --fail --silent --show-error --retry 2 --connect-timeout 8 --max-time 25 --max-filesize 131072 \
+            -H 'Cache-Control: no-cache' "https://reiinf.github.io/living-mars/data/checkpoints/index.json?run=$GITHUB_RUN_ID" \
+            -o "$RUNNER_TEMP/previous-index.json"
+          node -e '
+            const p=JSON.parse(require("node:fs").readFileSync(process.argv[1]));
+            const stamp=Date.parse(p.generatedUtc), built=Date.parse(process.env.BUILT_AT);
+            if(p.schema!=="living-mars-checkpoints-v1" || !/^[a-f0-9]{64}$/.test(p.worldSha256) ||
+               !Number.isSafeInteger(stamp) || new Date(stamp).toISOString()!==p.generatedUtc || stamp>Date.now() ||
+               !Number.isInteger(p.lastCompletedDay) || p.lastCompletedDay<0 || p.lastCompletedDay>36525 ||
+               (p.worldSha256===process.env.WORLD && stamp>built)) throw Error("Newer or unreadable public index; no deploy");
+          ' "$RUNNER_TEMP/previous-index.json"
+          node docs/research/Q-199/release-guard.mjs
+      - name: Publish only this run's verified Pages artifact
+        id: release
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
