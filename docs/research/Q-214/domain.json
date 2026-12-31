@@ -1,0 +1,121 @@
+{
+  "scope": "proof for this fixed sealed pure-water pocket only; no universal Mars constraint, no change to guard",
+  "initialDryKgM2": 0.0008140980826388258,
+  "initialTotalWaterKgM2": 1.9841270008621505,
+  "voidM3M2": 0.003968253968253968,
+  "minVoidM3M2": 0.0018045385910869555,
+  "guardTempK": 270.4262872478461,
+  "guardVapourMoleFraction": 0.02,
+  "TMK": 273.16,
+  "HI": 310.0,
+  "minimumLiquidVapourMoleFraction": 0.024735270291373658,
+  "logSaturationDensityDerivativeLowerPerK": 0.04256794721481284,
+  "minimumDryMassForThresholdAtTMKgM2": 0.0010117354188180813,
+  "coldRootControls": [
+    {
+      "T": 270.4162872478461,
+      "xvap": 0.01998425956407083,
+      "enthalpyJm2": 850882.2778712376,
+      "decode": [
+        270.41628724784607,
+        7.039571632026063e-06,
+        1.9841199612905185,
+        0.0,
+        0.0018045462678281028,
+        23874.140820053184,
+        486.8360857192893
+      ],
+      "rejected": null
+    },
+    {
+      "T": 270.4362872478461,
+      "xvap": 0.02001575137744944,
+      "enthalpyJm2": 850964.0645968353,
+      "decode": null,
+      "rejected": "outside declared dilute gas path xvap<=.02"
+    },
+    {
+      "T": 273.16,
+      "xvap": 0.024735397932689862,
+      "enthalpyJm2": 862152.5202166351,
+      "decode": null,
+      "rejected": "outside declared dilute gas path xvap<=.02"
+    }
+  ],
+  "mixtureControls": [
+    {
+      "f": 0.0,
+      "xvap": 0.024735397932689862,
+      "energyJm2": 862152.5202166351,
+      "void": 0.0018045481392170155,
+      "rejected": "outside declared dilute gas path xvap<=.02",
+      "pvPa": 611.6570688068421,
+      "pdPa": 24116.348943923884
+    },
+    {
+      "f": 0.5,
+      "xvap": 0.025934309609994398,
+      "energyJm2": 1192667.0381584507,
+      "void": 0.0018943423865193853,
+      "rejected": "outside declared dilute gas path xvap<=.02",
+      "pvPa": 611.6570688068421,
+      "pdPa": 22973.203218783987
+    },
+    {
+      "f": 1.0,
+      "xvap": 0.02713027669119509,
+      "energyJm2": 1523181.4109490786,
+      "void": 0.001984136594387052,
+      "rejected": "outside declared dilute gas path xvap<=.02",
+      "pvPa": 611.6570688068423,
+      "pdPa": 21933.526519584302
+    }
+  ],
+  "surfaceColdInversionControls": [
+    {
+      "liquidFraction": 0.0,
+      "stockKgM2": 2.2738374772135703e-05,
+      "energyJm2": 10926409.87875815,
+      "rootK": 273.16,
+      "rejected": null,
+      "upperResidualJm2": 0.0
+    },
+    {
+      "liquidFraction": 0.5,
+      "stockKgM2": 2.2738374772135703e-05,
+      "energyJm2": 10926413.666504446,
+      "rootK": null,
+      "rejected": "f(a) and f(b) must have different signs",
+      "upperResidualJm2": -3.787746297195554
+    },
+    {
+      "liquidFraction": 1.0,
+      "stockKgM2": 2.2738374772135703e-05,
+      "energyJm2": 10926417.454250742,
+      "rootK": null,
+      "rejected": "f(a) and f(b) must have different signs",
+      "upperResidualJm2": -7.575492592528462
+    }
+  ],
+  "alphaM2s": 3.007191769542725e-08,
+  "depthDiagnostics": [
+    {
+      "index": 0,
+      "depthM": 0.05952380952380952,
+      "t10Sols": 0.24527039034129425,
+      "t50Sols": 1.458642714340114
+    },
+    {
+      "index": 2,
+      "depthM": 0.1388888888888889,
+      "t10Sols": 1.33536101408038,
+      "t50Sols": 7.941499222518399
+    },
+    {
+      "index": 4,
+      "depthM": 0.21825396825396826,
+      "t10Sols": 3.2975241368107344,
+      "t50Sols": 19.61064093723931
+    }
+  ]
+}
