@@ -1,0 +1,90 @@
+"""Extended actual Q114 coupled trajectory, no new physics or canonical changes.
+Checkpoint the last accepted step, reject without advancing on unsupported state.
+"""
+from pathlib import Path
+import sys, hashlib, json, time, importlib.util, numpy as np
+P=Path(__file__).resolve().parent; D=P.parent
+sys.path.insert(0,str(D/'Q-114'))
+import experiment as _avoid # module under script name __main__, but Q114 path first
+q114=_avoid
+assert Path(q114.__file__).resolve()==D/'Q-114/experiment.py'
+from model import step, q101, q84, q108, OMEGA, ground, CS, CD
+sha=q114.sha; write_npz=q114.write_npz
+
+def atomic_json(path,r):
+ tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(r,indent=2,allow_nan=False)+'\n');tmp.replace(path)
+
+def workbook(q,s,z,m,omega,p0):return q114.snap(q,s,z,m,omega,p0)
+
+def diagnostics(now, s, q, m, I, record, residual):
+ A=m.area;X=now['species'];stock=np.sum(A[:,None,None].astype(np.longdouble)*X,axis=0,dtype=np.longdouble)
+ T=now['T'];u=q[:,:,1:4]/q[:,:,0,None];Ts,Td,_=ground.surface_decode(s,q114.p,CS,CD)
+ W=s[:,0]; cloud=X[:,:,2]+X[:,:,3]
+ wt=lambda x:float(A.astype(np.longdouble)@x.astype(np.longdouble))
+ return [record[1]+.5*record[0],record[0],*residual, float(np.min(T)),float(np.max(T)),float(np.min(Ts)),float(np.max(Ts)),float(np.max(np.linalg.norm(u,axis=2))),float(np.min(X)),wt(W),float(np.count_nonzero(W>0)),float(np.count_nonzero(cloud>1e-12)),*np.asarray(stock[:,1:].ravel(),float),wt(I['fallMass']),wt(I['ice_settled']),wt(I['evaporated']),wt(I['deposited']),wt(I['ASR']-I['OLR'])]
+
+COLUMNS=['seconds','dt','dryResidual','waterResidual','rotatingEnergyResidual','axialResidual','inertialResidual','TMinK','TMaxK','TsMinK','TsMaxK','windMax','minimumSpecies','groundWaterKg','wetGroundCells','cloudLayerCells','lowerVapourKg','lowerIceKg','lowerLiquidKg','upperVapourKg','upperIceKg','upperLiquidKg','fallKg','settledKg','evaporationKg','depositionKg','TOAJ']
+RATE_KEYS={'fallRate','fallV','fallKn','fallRe','settleRate','settleV','settleKn','settleRe','spectralPressure','mixConductance','mixRelax','mixGeometry','groundActive'}
+FACE_KEYS={'h_F','h_FE','h_Fspecies','h_FJP','h_FJA','h_St','h_Si'}
+
+def run(name,scenario,seconds,dt,*,seed=None,K=1000.,r=3e-6,k=3e-7,eps=.003,velocity=True,radiation=True,fall=True,settle=True,horizontal=True,omega=OMEGA,checkpoint=False):
+ q,s,z,m,p0,bank,support,ids=q114.init(scenario,eps,velocity,seed,omega,0.,0.);A=m.area
+ initial=workbook(q,s,z,m,omega,p0);before=initial;B0=np.sum(A[:,None].astype(np.longdouble)*initial['book'],axis=0,dtype=np.longdouble)
+ denom=np.array([max(1.,abs(B0[0])),max(1.,abs(B0[1])),max(1.,abs(B0[2])),max(1.,abs(B0[0])*m.radius*400.)],np.longdouble)
+ records=q101.q83.forcing(seconds,dt); I={};stages={};stats=[];digest=[];maxr=np.zeros(5);maxLocal=np.zeros(4);maxHorizontal=np.zeros(6);maxDonor=np.zeros(5);timeStep=0.;failure=None;prange=[np.inf,-np.inf]
+ selected={0,len(records)-1};sampled_at={0.,1200.,3600.,7200.}
+ def sample(stageidx,rec,n,led,d):return dict(index=stageidx,record=rec,qlocal=d['qlocal'],**{'pre_'+key:v for key,v in before.items()},**{'post_'+key:v for key,v in n.items()},**led)
+ def cumulative(now):return dict(**{'initial_'+key:v for key,v in initial.items()},**{'final_'+key:v for key,v in now.items()},**{'I_'+key:np.asarray(v,float) for key,v in I.items()},area=A,xyz=m.xyz,z=z,bank=bank,support=support,ids=ids,stats=np.array(stats))
+ def checkpoint_save(now,t):
+  # This is only a local interrupted-run checkpoint. Final artifacts below are deterministic.
+  if checkpoint:
+   data=cumulative(now);tmp=P/(name+'.working.npz');old=P/(name+'.checkpoint.npz');write_npz(tmp,data);tmp.replace(old)
+   atomic_json(P/(name+'.checkpoint.json'),{'acceptedSteps':len(stats),'seconds':t,'archiveSha256':sha(old),'maxGlobalResidual':maxr.tolist(),'stageDigests':digest})
+ for j,rec in enumerate(records):
+  before=workbook(q,s,z,m,omega,p0);h=rec[0];prevQ=q.copy();prevS=s.copy();start=time.perf_counter()
+  try:
+   q1,s1,led,d=step(q,s,z,m,rec,omega,K=K,r=r,k=k,radiation=radiation,fall=fall,settle=settle,horizontal=horizontal,p0=p0)
+  except (ValueError,RuntimeError,ArithmeticError) as e:
+   timeStep+=time.perf_counter()-start;assert np.array_equal(prevQ,q) and np.array_equal(prevS,s)
+   failure={'attemptedStep':j,'record':rec,'exceptionType':type(e).__name__,'message':str(e),'inputUnchanged':True};break
+  timeStep+=time.perf_counter()-start;q,s=q1,s1;now=workbook(q,s,z,m,omega,p0)
+  for key,val in led.items():
+   if key in RATE_KEYS or key.endswith(('_error','_product')):continue
+   v=np.asarray(val,np.longdouble)
+   if key in FACE_KEYS:v=v*h
+   I[key]=I.get(key,0)+v
+  B=np.sum(A[:,None].astype(np.longdouble)*now['book'],axis=0,dtype=np.longdouble);dB=B-B0;toa=A.astype(np.longdouble)@(I['ASR']-I['OLR']);terrain=I['h_St'].sum(dtype=np.longdouble);dB[2]-=toa;dB[3]-=terrain
+  err=np.asarray(abs(dB)/denom,float);inertial=float(abs(dB[2]+omega*dB[3])/max(1.,abs(B0[2]+omega*B0[3])));errs=np.r_[err,inertial];maxr=np.maximum(maxr,errs);assert max(maxr)<2e-11
+  maxLocal=np.maximum(maxLocal,d['localResidual']);maxHorizontal=np.maximum(maxHorizontal,d['horizontalResidual']);maxDonor=np.maximum(maxDonor,d['maxDonor']);prange=[min(prange[0],float(np.min(led['spectralPressure']))),max(prange[1],float(np.max(led['spectralPressure'])))]
+  stats.append(diagnostics(now,s,q,m,I,rec,errs));t=stats[-1][0]
+  # Complete q/s digest for each accepted stage; exact original prefix check later.
+  digest.append(hashlib.sha256(np.asarray(q,dtype='<f8').tobytes()+np.asarray(s,dtype='<f8').tobytes()).hexdigest())
+  if j in selected or t-h in sampled_at or t in (1200.,3600.,7200.):stages[j]=sample(j,rec,now,led,d)
+  last=sample(j,rec,now,led,d)
+  if t%600==0 or j==len(records)-1:
+   checkpoint_save(now,t); print(name,'t',t,'Erel',maxr[2], 'cloud',stats[-1][15], 'groundwater',stats[-1][13],flush=True)
+ if not stats:raise RuntimeError(('no accepted step',failure))
+ stages[int(last['index'])]=last
+ final=workbook(q,s,z,m,omega,p0);t=stats[-1][0]
+ # Limit sampled packs; first/1200/3600/7200/last accepted start+end. Remove duplicates.
+ take=sorted(stages);take=[take[0],*([idx for idx in take[1:-1] if stats[idx][0] in (1200.,3600.,7200.)]),take[-1]];take=list(dict.fromkeys(take))
+ weighted=lambda x:np.asarray(np.tensordot(A.astype(np.longdouble),x,axes=(0,0)),float).tolist()
+ B=np.sum(A[:,None].astype(np.longdouble)*final['book'],axis=0,dtype=np.longdouble)
+ out=dict(name=name,scenario=scenario,seconds=t,requestedSeconds=seconds,dt=dt,omega=omega,steps=len(stats),status='complete' if failure is None else 'rejected',failure=failure,config=dict(scenario=scenario,eps=eps,velocity=velocity,seed=seed,K=K,r=r,k=k,radiation=radiation,fall=fall,settle=settle,horizontal=horizontal),cells=m.n,bankKg=float(A@bank),initialSpeciesKg=weighted(initial['species']),finalSpeciesKg=weighted(final['species']),initialSurfaceWaterKg=float(A@initial['s'][:,0]),finalSurfaceWaterKg=float(A@final['s'][:,0]),maxGlobalResidual=dict(zip(('dry','water','rotatingEnergy','axial','inertial'),maxr.tolist())),maxLocalResidual=maxLocal.tolist(),maxHorizontalResidual=maxHorizontal.tolist(),maxDonor=maxDonor.tolist(),opacityMidpointMbar=prange,stepWallSeconds=timeStep,flows={key:weighted(v) for key,v in I.items() if v.shape[0]==m.n and not key.endswith(('_dq','_dE','_dJ')) and key!='h_phase_delta'},angularTerrain=float(I['h_St'].sum(dtype=np.longdouble)),globalInitialBook=np.asarray(B0,float).tolist(),globalFinalBook=np.asarray(B,float).tolist(),finalWindRms=np.sqrt(A@np.sum((q[:,:,1:4]/q[:,:,0,None])**2,axis=2)/sum(A)).tolist(),statColumns=COLUMNS,finalStats=dict(zip(COLUMNS,stats[-1])),acceptedDigests=digest,sampledSteps=take)
+ return out,cumulative(final),[stages[i] for i in take]
+
+def main():
+ # 1h paired seeded and unseeded, then 3h tested from the original same state.
+ cfg=[('seeded3600_dt100','cold_seed',3600.,100.),('seeded3600_dt50','cold_seed',3600.,50.),('unseeded3600_dt100','cold_unseeded',3600.,100.),('unseeded3600_dt50','cold_unseeded',3600.,50.),('seeded10800_dt100','cold_seed',10800.,100.),('unseeded10800_dt100','cold_unseeded',10800.,100.)]
+ results=[];packs={}
+ for name,scenario,seconds,dt in cfg:
+  result,fields,stages=run(name,scenario,seconds,dt,checkpoint=True)
+  a=[write_npz(P/(name+'-cumulative.npz'),fields)]
+  for j,st in enumerate(stages):a.append(write_npz(P/(name+f'-stage{j}.npz'),st))
+  results.append(result);packs[name]=a
+  atomic_json(P/'partial.json',{'cases':results,'archive':packs})
+  for suffix in ('.checkpoint.npz','.checkpoint.json'):(P/(name+suffix)).unlink(missing_ok=True)
+  print('FINISHED',name,result['status'],result['seconds'],result['failure'],'stats',result['finalStats'],flush=True)
+ src=[D/'Q-114/model.py',D/'Q-114/experiment.py',D/'Q-114/verify.py',D/'Q-114/results.json',D/'Q-108/model.py',D/'Q-107/model.py',D/'Q-101/model.py',D/'Q-83/model.py',D/'Q-118/accelerated.py',P/'experiment.py']
+ atomic_json(P/'results.json',dict(scope='Actual unmodified Q114 extended coupled common atmosphere; research only',cases=results,archive=packs,sourceSHA={str(v.relative_to(D)):sha(v) for v in src}));(P/'partial.json').unlink(missing_ok=True)
+if __name__=='__main__':main()
