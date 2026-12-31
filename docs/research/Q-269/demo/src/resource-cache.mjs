@@ -37,7 +37,7 @@ export async function verifiedRootAsset(input){
  const pin=await pinnedAsset(u.href);
  if(pin.bytes>cap)throw Error('Pinned root asset cap');
  const early=p==='mars-viking.jpg'?window.q264MapResponse:null;if(early)window.q264MapResponse=null;const r=await (early||fetch(u,{cache:'no-cache',credentials:'same-origin',redirect:'error'}));if(!r.ok||!r.body||r.url!==u.href)throw Error('Root asset HTTP '+r.status);
- const length=r.headers.get('content-length');if(length!==null&&(!/^\d+$/.test(length)||Number(length)!==pin.bytes))throw Error('Root asset length');
+ const length=r.headers.get('content-length'),ce=r.headers.get('content-encoding');if(length!==null&&(!ce||ce.toLowerCase().trim()==='identity')&&(!/^\d+$/.test(length)||Number(length)!==pin.bytes))throw Error('Root asset length');
  const rd=r.body.getReader(),out=new Uint8Array(pin.bytes);let n=0;
  try{for(;;){const x=await rd.read();if(x.done)break;if(!(x.value instanceof Uint8Array)||n+x.value.length>out.length)throw Error('Root asset cap');out.set(x.value,n);n+=x.value.length}}
  finally{try{await rd.cancel()}catch{}rd.releaseLock()}
@@ -54,9 +54,9 @@ export function createBlobPool(category,{fetcher=globalThis.fetch,limit=POOL_LIM
  async function transfer(u){
   const pin=await pinFor(u);if(pin&&pin.bytes>limit.file)throw Error('Pinned compressed asset cap');const max=pin?pin.bytes:limit.file;
   gets++;const r=await fetcher(u,{cache:'force-cache',credentials:'same-origin',redirect:'error'});if(!r.ok||!r.body)throw Error('Asset HTTP '+r.status);
-  const h=r.headers.get('content-length');if(h!==null&&(!/^\d+$/.test(h)||Number(h)>max||pin&&Number(h)!==pin.bytes))throw Error('Compressed asset cap');
+  const h=r.headers.get('content-length'),ce=r.headers.get('content-encoding'),identity=!ce||ce.toLowerCase().trim()==='identity';if(identity&&h!==null&&(!/^\d+$/.test(h)||Number(h)>max||pin&&Number(h)!==pin.bytes))throw Error('Compressed asset cap');
   const reader=r.body.getReader(),pieces=[];let n=0;
-  try{for(;;){const x=await reader.read();if(x.done)break;if(!(x.value instanceof Uint8Array)||n+x.value.length>max)throw Error('Compressed asset cap');pieces.push(x.value);n+=x.value.length;incomingBytes+=x.value.length;peakIncoming=Math.max(peakIncoming,incomingBytes);}if(!n||h!==null&&Number(h)!==n)throw Error('Asset length');fetched+=n;const blob=new Blob(pieces,{type:r.headers.get('content-type')||''});if(pin&&(n!==pin.bytes||await digest(await blob.arrayBuffer())!==pin.sha256))throw Error('Compressed asset digest');return blob;}
+  try{for(;;){const x=await reader.read();if(x.done)break;if(!(x.value instanceof Uint8Array)||n+x.value.length>max)throw Error('Compressed asset cap');pieces.push(x.value);n+=x.value.length;incomingBytes+=x.value.length;peakIncoming=Math.max(peakIncoming,incomingBytes);}if(!n||identity&&h!==null&&Number(h)!==n)throw Error('Asset length');fetched+=n;const blob=new Blob(pieces,{type:r.headers.get('content-type')||''});if(pin&&(n!==pin.bytes||await digest(await blob.arrayBuffer())!==pin.sha256))throw Error('Compressed asset digest');return blob;}
   finally{incomingBytes-=n;try{await reader.cancel()}catch{}reader.releaseLock()}
  }
  function settle(j,error,b){if(jobs.get(j.url)!==j)throw Error('Blob job identity');jobs.delete(j.url);if(!error)add(j.url,b);else rejected++;for(const w of j.waiters){w.signal?.removeEventListener('abort',w.abort);if(error)w.no(error);else w.ok(b)}j.waiters.clear();}
