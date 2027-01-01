@@ -1,0 +1,15 @@
+import {openAtmosphere,stepAtmosphere} from '../../../src/atmosphere.js';
+let checks=0;
+const assert=(x,m)=>{if(!x)throw Error(m);checks++};
+const g=3.71,O=15.9994,Fe=55.845,FeO=Fe+O,Fe2O3=2*Fe+3*O;
+const start=openAtmosphere(6.36,.008268,200),q0=start.air.o2,m0=q0*100/g,capIX=.02*100/g,target=m0*(1-.985**178);
+const soils=[['Panda Gusev',.164,.22],['Panda Meridiani',.181,.21],['Liberty Gusev',.163,.28],['Liberty Meridiani',.192,.27],['Gobi Gusev',.161,.35],['Gobi Meridiani',.192,.41],['Boroughs Gusev',.176,.41],['Doubloon Gusev',.125,.41],['Gertrude Weise Gusev',.04,.36],['Eileen Dean Gusev',.167,.47],['Paso Robles Gusev',.191,.78],['Nougat Meridiani',.240,.40],['Moess Berry Meridiani',.312,.68]];
+const ckg=(w,f3)=>w*(1-f3)*(O/2)/((1-f3)*FeO+f3*Fe2O3/2);
+function evolve(C,r,n=1000){let m=m0,used=0,b=null,rows={};for(let d=0;d<=n;d++){if([0,30,90,178,365,1000].includes(d))rows[d]={remain:m,removed:used};assert(m>=-1e-15&&used>=0&&used<=C+1e-15&&Math.abs(m+used-m0)<2e-15,'reservoir');assert(Math.abs(m-Math.max(m0*(1-r)**d,m0-C,0))<2e-14,'analytical');if(d===n)break;const delta=Math.min(m*r,Math.max(0,C-used),m);assert(delta>=0,'nonnegative step');if(b===null&&C>0&&C-used<=m*r&&C-used>0)b=d+1;m-=delta;used+=delta;const consumedFeII=used*2*Fe/O,consumedFeO=used*2*FeO/O,formedFe2O3=used*Fe2O3/O;assert(Math.abs(consumedFeO+used-formedFe2O3)<2e-13,'formula mass');assert(Math.abs(consumedFeII/Fe-2*formedFe2O3/Fe2O3)<2e-14,'Fe atoms')}return {rows,firstCapDay:b}}
+const table=soils.map(([name,w,f3])=>{const c=ckg(w,f3);return {name,w,f3,c,depth178mm:target/(1500*c)*1000,depthIXmm:capIX/(1500*c)*1000}});
+const scenarios=[];
+for(const [name,w,f3] of soils)for(const rho of [1000,1500,2000])for(const z of [.001,.01,.1])for(const a of [.01,.1,1])for(const r of [0,.0015,.0075,.015,.03]){const C=ckg(w,f3)*rho*z*a,res=evolve(C,r);scenarios.push({name,rho,z,a,r,C,remain178:res.rows[178].remain,remain1000:res.rows[1000].remain,capDay:res.firstCapDay})}
+const controls={zero:evolve(0,.015),IX:evolve(capIX,.015),half:evolve(m0/2,.015),noRate:evolve(capIX,0)};
+const analyticalChecks=checks;let maxerr=0;
+for(const cap of [0,.02,q0/2,ckg(.163,.28)*1500*.001*g/100,ckg(.163,.28)*1500*.01*g/100])for(const rate of [0,.0015,.0075,.015,.03]){let s=start;for(let d=1;d<=1000;d++){const out=stepAtmosphere(s,{tempC:-63,weather:1,volatiles:1,initialGasMbarEq:200,oxygenOxidationFraction:rate,oxygenBindingCapacityMbarEq:cap,escapeFraction:0});s=out.state;const want=Math.max(q0*(1-rate)**d,q0-cap,0),err=Math.abs(s.air.o2-want);maxerr=Math.max(err,maxerr);assert(err<1e-14,'engine');assert(Math.abs(s.air.o2+s.bound.o2-q0)<1e-14,'O2 closure');assert(s.bound.o2>=0&&s.bound.o2<=cap+1e-14,'cap');assert(s.deep.o2===0&&s.escaped.o2===0,'no O2 flux');assert(Math.abs(out.diagnostics.totals.total-206.36)<1e-11,'total')}}
+console.log(JSON.stringify({m0,capIX,target,analyticalChecks,engineChecks:checks-analyticalChecks,maxerr,table,scenarios,match178:scenarios.filter(x=>x.r===.015&&x.C>=target).length,controls},null,2));
