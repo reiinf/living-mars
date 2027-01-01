@@ -1,0 +1,10 @@
+/** Coalesce exact gzip fragments into hourly HTTP leaves, no duplicate graph bytes. */
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
+const [src,out]=process.argv.slice(2).map(p=>path.resolve(p)),sha=b=>createHash('sha256').update(b).digest('hex');
+fs.mkdirSync(out,{recursive:true});const f=JSON.parse(fs.readFileSync(src+'/fragment-proof.json')),base=f.pins[0];for(const p of base.parts)fs.copyFileSync(src+'/'+p.file,out+'/'+p.file);const groups=[];
+for(let at=1;at<f.pins.length;at+=4){const ps=f.pins.slice(at,at+4);let off=0;const buffers=[],fragments=[];for(const p of ps){const b=Buffer.concat(p.parts.map(v=>fs.readFileSync(src+'/'+v.file)));if(sha(b)!==p.sha256)throw Error('fragment');buffers.push(b);const {parts,...pin}=p;fragments.push({...pin,offset:off});off+=b.length}
+ const b=Buffer.concat(buffers),h=sha(b),file='future-'+h+'.bin';if(b.length>800000)throw Error('group bound');fs.writeFileSync(out+'/'+file,b);groups.push({index:groups.length,file,bytes:b.length,sha256:h,fragments,firstSlot:ps[0].slot,lastSlot:ps.at(-1).slot,endUtcMs:ps.at(-1).endUtcMs});}
+const result={schema:f.schema,slotMs:f.slotMs,start:f.start,end:f.end,identity:f.identity,sourceCommit:f.sourceCommit,fullRows:f.fullRows,fullNodes:f.fullNodes,fullRawSha256:f.fullRawSha256,base,groups,totalBytes:base.bytes+groups.reduce((n,g)=>n+g.bytes,0)};
+if(result.totalBytes!==f.totalBytes)throw Error('duplicate or missing graph bytes');
+const last=groups.at(-1).lastSlot;result.prefixes=[...new Set([0,3,Math.min(28,last),last])].map(slot=>{const gi=groups.findIndex(g=>g.lastSlot>=Math.min(last,slot+1)),x=groups.slice(0,gi+1);return{slot,group:gi,bytes:base.bytes+x.reduce((n,g)=>n+g.bytes,0),requests:base.parts.length+x.length,rows:base.frameCount+x.flatMap(g=>g.fragments).reduce((n,f)=>n+f.frameCount,0),through:x.at(-1).endUtcMs}});
+fs.writeFileSync(out+'/transport-proof.json',JSON.stringify(result,null,2));console.log(JSON.stringify({...result,base:{bytes:base.bytes,rows:base.frameCount},groups:groups.length},null,2));

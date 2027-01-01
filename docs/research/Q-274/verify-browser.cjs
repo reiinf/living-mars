@@ -1,0 +1,23 @@
+const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict'),zlib=require('zlib'),{chromium}=require('playwright');
+const [root,series,out,exe]=process.argv.slice(2),pkg=JSON.parse(zlib.gunzipSync(fs.readFileSync(series+'/bundle.gz'))),prefix='/living-mars/',mount='docs/research/Q-269/demo/',epoch=pkg.meta.coverage.startModelMs,start=Date.parse(pkg.meta.generatedUtc),end=pkg.meta.coverage.endUtcMs;
+const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css','.bin':'application/octet-stream','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+let req=[],checks=0;
+const eq=(a,b)=>{assert.deepEqual(a,b);checks++},ok=x=>{assert.ok(x);checks++};
+const server=http.createServer((r,s)=>{let n=decodeURIComponent(new URL(r.url,'http://127.0.0.1').pathname);if(n.endsWith('/favicon.ico'))return s.writeHead(204).end();if(!n.startsWith(prefix)||n.includes('..'))return s.writeHead(404).end();n=n.slice(prefix.length);if(n.endsWith('/'))n+='index.html';const f=path.join(root,n);if(!fs.existsSync(f)||!fs.statSync(f).isFile())return s.writeHead(404).end();req.push(n);const b=zlib.gzipSync(fs.readFileSync(f));s.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store','Content-Encoding':'gzip','Content-Length':b.length});s.end(b)});
+const floor=t=>pkg.frames.filter(f=>f[1]<=Math.min(end,t)).at(-1);
+async function state(p){return p.evaluate(()=>{const h=document.documentElement.dataset,$=id=>document.getElementById(id);return{ms:+h.staticFrame,utc:+h.staticUtc,mode:h.staticMode,ready:h.ready,future:h.q266Future,range:+$('archive-range').value,max:+$('archive-range').max,day:+$('archive-day').value,dayMax:+$('archive-day').max,next:$('archive-next').disabled,status:$('static-status').textContent}})}
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({executablePath:exe,headless:true,args:['--disable-dev-shm-usage','--no-sandbox','--enable-unsafe-swiftshader']});const cases=[];try{
+for(const [w,t] of [[390,start+59000],[320,end-59000],[1440,end+3600000]]){
+  req=[]; const p=await b.newPage({viewport:{width:w,height:820},deviceScaleFactor:1}),bad=[];p.on('pageerror',e=>bad.push(String(e)));p.on('response',r=>{if(r.status()>=400)bad.push(r.url()+' '+r.status())});
+  if(process.env.MARS_THROTTLE==='1'){const cdp=await p.context().newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:100,downloadThroughput:(w===1440?10000000:8000000)/8,uploadThroughput:1000000/8})}
+  await p.addInitScript(t=>{window.__utc=t;Date.now=()=>window.__utc},t);
+  const ts=Date.now();await p.goto('http://127.0.0.1:'+server.address().port+prefix+mount,{waitUntil:'domcontentloaded'});await p.locator('html[data-ready=true]').waitFor({timeout:95000});const coldMs=Date.now()-ts;
+  const current=floor(t),max=Math.floor((current[0]-epoch)/1000);let a=await state(p);eq(a.ms,current[0]);eq(a.utc,current[1]);eq(a.max,max);eq(a.range,max);ok(a.next);if(t>end)ok(a.status.includes('последняя доступная'));
+  const readyReq=req.length;const startHistory=Date.now();await p.locator('#archive-day').fill('100');await p.locator('#archive-day').press('Enter');await p.waitForFunction(ms=>+document.documentElement.dataset.staticFrame===ms,epoch+99*86400000);const historyMs=Date.now()-startHistory;a=await state(p);eq(a.ms,epoch+99*86400000);eq(a.max,max);
+  await p.locator('#archive-now').click();await p.waitForFunction(ms=>+document.documentElement.dataset.staticFrame===ms,current[0]);a=await state(p);eq(a.utc,current[1]);ok(a.next);
+  await p.locator('#archive-day').fill('99999');await p.locator('#archive-day').press('Enter');await p.waitForTimeout(100);a=await state(p);ok(a.utc<=t);ok(a.day<=a.dayMax);eq(a.max,max);
+  await p.locator('html[data-q266-future=ready]').waitFor({timeout:95000});const final=await state(p);ok(final.utc<=Math.min(t,end));eq(final.max,max);eq(bad,[]);eq(req.filter(n=>/\/src\/(world|hydrology|simulation|atmosphere|climate)\.js$/.test(n)),[]);
+  cases.push({w,t,network:process.env.MARS_THROTTLE==='1'?'page CDP 8/10Mbps+100ms (worker may differ)':'local unrestricted',coldMs,historyMs,readyRequests:readyReq,totalRequests:req.length,initial:current.slice(0,2),final,checks});await p.close();
+}
+fs.writeFileSync(out,JSON.stringify({status:'PASS',checks,cases},null,2));console.log(JSON.stringify({checks,cases},null,2));
+}finally{await b.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
