@@ -1,0 +1,333 @@
+{
+  "block": "Q337",
+  "base_commit": "a187d6e0e990534b6dfb838a77cb6ef4ed1e9f5f",
+  "protocol_sha256": "9924de9062b2c9b87ef81216267f2d4aaee4029dfaad43e6c8dd6d9067a779f1",
+  "q336_fixture_sha256": "41a6884b9823f485ed8d7b088b66f950c6e7c7d0e94a10dbaddcf374129138fa",
+  "external_optical_input_pins": {
+    "CO2-k.h5": "3af1ca7d40eb3a89842c9cf012fb2b80ba1dfab3616f1c9673ccee6408391a6d",
+    "CO2-CO2-CIA.h5": "0cde97a34609831c1c30a903aeef57094372f3c31b251acb85511cf5f46c7ad6"
+  },
+  "independent_stand_not_vendor_runtime": true,
+  "g_constant_m_s2": 3.72,
+  "co2_vmr": 0.953,
+  "molar_mass_kg_mol": 0.0432576833,
+  "original_rank_weight_sum": 0.999999986961484,
+  "rank_weights_normalized": [
+    0.16523105121518925,
+    0.3097689490176414,
+    0.3097689490176414,
+    0.16523105121518925,
+    0.008696370871504017,
+    0.016303628895665338,
+    0.016303628895665338,
+    0.008696370871504017
+  ],
+  "spectral_subbins": 607,
+  "control": {
+    "max_Planck_bin_total_minus_sigmaT4_W_m2": 2.1553400983975735e-06,
+    "transparent": {
+      "OLR_W_m2": 40.0,
+      "down_surface_W_m2": 0.0,
+      "up_surface_W_m2": 40.0,
+      "down_top_W_m2": 0.0,
+      "net_divergence_W_m2": 0.0,
+      "boundary_flux_identity_residual_W_m2": 0.0
+    },
+    "isothermal": {
+      "OLR_W_m2": 40.0,
+      "down_surface_W_m2": 34.83737815579424,
+      "up_surface_W_m2": 40.0,
+      "down_top_W_m2": 0.0,
+      "net_divergence_W_m2": 34.83737815579424,
+      "boundary_flux_identity_residual_W_m2": 0.0
+    },
+    "isothermal_expected_down_W_m2": 34.83737815579424,
+    "opaque": {
+      "OLR_W_m2": 9.0,
+      "down_surface_W_m2": 4.999999999999999,
+      "up_surface_W_m2": 40.0,
+      "down_top_W_m2": 0.0,
+      "net_divergence_W_m2": -26.0,
+      "boundary_flux_identity_residual_W_m2": 0.0
+    }
+  },
+  "profiles": [
+    {
+      "profile": "6hPa",
+      "reference": {
+        "OLR_W_m2": 208.04386582966495,
+        "down_surface_W_m2": 39.09998134125223
+      },
+      "coarse": {
+        "requested_log_layers": 128,
+        "actual_layers": 129,
+        "cold_layers": 74,
+        "cold_pressure_mass_fraction": 0.016150183371219148,
+        "line_P_clamped_layers": 11,
+        "line_P_clamped_mass_fraction": 8.106088557828112e-05,
+        "inserted_T200_boundary_Pa": 10.963924776086008,
+        "top_Pa": 0.04223811253905296,
+        "surface_Pa": 676.2999877929688,
+        "mass_mean_K": 237.28172861595388,
+        "column_mass_kg_m2": 181.78971765602944,
+        "spectral_subbins": 607,
+        "CIA_outside_spectral_subbins": 2,
+        "surface_black_flux_outside_CIA_wavelength_support_W_m2": 3.589363646256682e-191,
+        "surface_finite_bins_black_residual_W_m2": -2.155340069975864e-06,
+        "summed_clamp_cold_tau_by_subbin_max": 1.5016700807204598e-06,
+        "summed_clamp_warm_tau_by_subbin_max": 0.002911618772430536,
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28171745598854,
+            "down_surface_W_m2": 40.09643627946673,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.87915514860785,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.7621483736764105,
+            "abs_down_reference_error_W_m2": 0.996454938214498
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28170905248646,
+            "down_surface_W_m2": 40.09644146344097,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.879151929080024,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.7621567771784896,
+            "abs_down_reference_error_W_m2": 0.9964601221887364
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.2817006490039,
+            "down_surface_W_m2": 40.096446647400924,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.879148709557427,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.762165180661043,
+            "abs_down_reference_error_W_m2": 0.9964653061486928
+          }
+        },
+        "cold_range_OLR_W_m2": 1.6806984632466992e-05,
+        "cold_range_down_LW_W_m2": 1.0367934194732698e-05
+      },
+      "fine": {
+        "requested_log_layers": 256,
+        "actual_layers": 257,
+        "cold_layers": 147,
+        "cold_pressure_mass_fraction": 0.016150183371219144,
+        "line_P_clamped_layers": 23,
+        "line_P_clamped_mass_fraction": 8.659224511835499e-05,
+        "inserted_T200_boundary_Pa": 10.963924776086008,
+        "top_Pa": 0.04223811253905296,
+        "surface_Pa": 676.2999877929688,
+        "mass_mean_K": 237.28635740125733,
+        "column_mass_kg_m2": 181.78971765602952,
+        "spectral_subbins": 607,
+        "CIA_outside_spectral_subbins": 2,
+        "surface_black_flux_outside_CIA_wavelength_support_W_m2": 3.589363646256682e-191,
+        "surface_finite_bins_black_residual_W_m2": -2.155340069975864e-06,
+        "summed_clamp_cold_tau_by_subbin_max": 1.502352998325378e-06,
+        "summed_clamp_warm_tau_by_subbin_max": 0.002912813498990368,
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28077637371933,
+            "down_surface_W_m2": 40.19631655568401,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.97809434255595,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 0.7630894559456181,
+            "abs_down_reference_error_W_m2": 1.0963352144317753
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28076796702004,
+            "down_surface_W_m2": 40.19632174262876,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.97809112280146,
+            "boundary_flux_identity_residual_W_m2": 8.526512829121202e-14,
+            "abs_OLR_reference_error_W_m2": 0.7630978626449121,
+            "abs_down_reference_error_W_m2": 1.0963404013765299
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.28075956034027,
+            "down_surface_W_m2": 40.19632692955923,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.978087903052142,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "abs_OLR_reference_error_W_m2": 0.7631062693246804,
+            "abs_down_reference_error_W_m2": 1.0963455883069955
+          }
+        },
+        "cold_range_OLR_W_m2": 1.6813379062341482e-05,
+        "cold_range_down_LW_W_m2": 1.0373875220182072e-05
+      },
+      "coarse_fine": {
+        "no_cold": {
+          "resolution_OLR_W_m2": 0.0009410822692075271,
+          "resolution_down_W_m2": 0.09988027621727724,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": true
+        },
+        "clamp_200K": {
+          "resolution_OLR_W_m2": 0.0009410854664224644,
+          "resolution_down_W_m2": 0.09988027918779352,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": true
+        },
+        "double_clamp_stress": {
+          "resolution_OLR_W_m2": 0.0009410886636374016,
+          "resolution_down_W_m2": 0.09988028215830269,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": true
+        }
+      },
+      "all_fine_conditional_both_within5": true,
+      "all_refinement_both_within1": true,
+      "full_optical_domain_supported": false,
+      "full_Q336_gate_pass": false,
+      "dense_followon_permitted": false
+    },
+    {
+      "profile": "500hPa",
+      "reference": {
+        "OLR_W_m2": 132.96894451117606,
+        "down_surface_W_m2": 118.30711078344336
+      },
+      "coarse": {
+        "requested_log_layers": 128,
+        "actual_layers": 129,
+        "cold_layers": 119,
+        "cold_pressure_mass_fraction": 0.4264291595846417,
+        "line_P_clamped_layers": 0,
+        "line_P_clamped_mass_fraction": 0.0,
+        "inserted_T200_boundary_Pa": 21321.944659841327,
+        "top_Pa": 0.8485100269317627,
+        "surface_Pa": 50000.0,
+        "mass_mean_K": 205.03405760456394,
+        "column_mass_kg_m2": 13440.6321209605,
+        "spectral_subbins": 607,
+        "CIA_outside_spectral_subbins": 2,
+        "surface_black_flux_outside_CIA_wavelength_support_W_m2": 3.589363646256682e-191,
+        "surface_finite_bins_black_residual_W_m2": -2.155340069975864e-06,
+        "summed_clamp_cold_tau_by_subbin_max": 6.06222615892952,
+        "summed_clamp_warm_tau_by_subbin_max": 16.09122893727341,
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.09479135877248,
+            "down_surface_W_m2": 113.5671599070709,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 27.16295267899595,
+            "boundary_flux_identity_residual_W_m2": -1.4210854715202004e-14,
+            "abs_OLR_reference_error_W_m2": 2.1258468475964207,
+            "abs_down_reference_error_W_m2": 4.739950876372461
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.89995997605783,
+            "down_surface_W_m2": 114.09579491288606,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 24.496756302096443,
+            "boundary_flux_identity_residual_W_m2": -2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 1.0689845351182328,
+            "abs_down_reference_error_W_m2": 4.2113158705573
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.4353574800728,
+            "down_surface_W_m2": 114.53933242877065,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 23.475691321996067,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 2.5335870311032522,
+            "abs_down_reference_error_W_m2": 3.767778354672714
+          }
+        },
+        "cold_range_OLR_W_m2": 4.659433878699673,
+        "cold_range_down_LW_W_m2": 0.972172521699747
+      },
+      "fine": {
+        "requested_log_layers": 256,
+        "actual_layers": 257,
+        "cold_layers": 237,
+        "cold_pressure_mass_fraction": 0.42642915958464145,
+        "line_P_clamped_layers": 0,
+        "line_P_clamped_mass_fraction": 0.0,
+        "inserted_T200_boundary_Pa": 21321.944659841327,
+        "top_Pa": 0.8485100269317627,
+        "surface_Pa": 50000.0,
+        "mass_mean_K": 205.0586236768907,
+        "column_mass_kg_m2": 13440.632120960503,
+        "spectral_subbins": 607,
+        "CIA_outside_spectral_subbins": 2,
+        "surface_black_flux_outside_CIA_wavelength_support_W_m2": 3.589363646256682e-191,
+        "surface_finite_bins_black_residual_W_m2": -2.155340069975864e-06,
+        "summed_clamp_cold_tau_by_subbin_max": 6.064939304398576,
+        "summed_clamp_warm_tau_by_subbin_max": 16.09296754654728,
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.07540331396726,
+            "down_surface_W_m2": 115.16833205448452,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 28.744736781604388,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 2.1064588027911952,
+            "abs_down_reference_error_W_m2": 3.1387787289588402
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.89079693188978,
+            "down_surface_W_m2": 115.69719929684992,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.08899764189229,
+            "boundary_flux_identity_residual_W_m2": 1.4210854715202004e-14,
+            "abs_OLR_reference_error_W_m2": 1.0781475792862807,
+            "abs_down_reference_error_W_m2": 2.6099114865934467
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.4266971494532,
+            "down_surface_W_m2": 116.14099917693721,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.06869773954304,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "abs_OLR_reference_error_W_m2": 2.542247361722872,
+            "abs_down_reference_error_W_m2": 2.166111606506149
+          }
+        },
+        "cold_range_OLR_W_m2": 4.648706164514067,
+        "cold_range_down_LW_W_m2": 0.972667122452691
+      },
+      "coarse_fine": {
+        "no_cold": {
+          "resolution_OLR_W_m2": 0.01938804480522549,
+          "resolution_down_W_m2": 1.601172147413621,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": false
+        },
+        "clamp_200K": {
+          "resolution_OLR_W_m2": 0.009163044168047918,
+          "resolution_down_W_m2": 1.6014043839638532,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": false
+        },
+        "double_clamp_stress": {
+          "resolution_OLR_W_m2": 0.008660330619619572,
+          "resolution_down_W_m2": 1.601666748166565,
+          "numerical_reference_screen_both_within5_on_fine": true,
+          "resolution_screen_both_within1": false
+        }
+      },
+      "all_fine_conditional_both_within5": true,
+      "all_refinement_both_within1": false,
+      "full_optical_domain_supported": false,
+      "full_Q336_gate_pass": false,
+      "dense_followon_permitted": false
+    }
+  ],
+  "decision": "Conditional cold CIA stress diagnostic only; not a physical uncertainty bound or validated climate. Missing actual cold CIA support remains. No 144/193/223 mbar follow-on."
+}
