@@ -1,0 +1,26 @@
+# Q336 independent QA — pre-result source and mapping gate
+
+Protocol SHA-256 `90111b7110c36f82cf02f0c836de60e0c264a203c3954494aa345a49dc1f64cc`. Independent raw checks were performed before a Photochem/Clima result was available. All three raw Q89 NetCDF SHA-256 digests match Q89's benchmark record; pressure arrays in each flux file exactly equal the corresponding pressure profile. The source is independent **numerical** line-by-line output of Takahashi et al. (2023), [paper](https://doi.org/10.2151/jmsj.2023-003), [CC BY 4.0 data](https://doi.org/10.34474/data.jmsj.21118705), not observed Mars irradiance. Table 4 uses **g=3.72 m/s²**, not rounded 3.71. Clear dry xCO₂=.953 and inert N₂=.047 by volume, Ts250K. H₂O profiles in the input NetCDF are for the moist variant; never feed them into the dry experiment. Mean ideal mixture molar mass 43.2576833 g/mol. Source thermal emissivity is black; thermal and solar fields are separate.
+
+| Source case | Levels/layers | P surface / P top, Pa | U surface / D surface / U top, W m⁻² | Column mass (fixed 3.72 m/s²), kg m⁻² |
+|---|---:|---|---|---:|
+| 6hPa | 102 / 101 | 676.299987793 / .042238112539 | 221.4571916 / 39.09998134 / 208.04386583 | 181.7897177 |
+| 500hPa | 101 / 100 | 50000 / .848510026932 | 221.4571235 / 118.30711078 / 132.96894451 | 13440.632121 |
+
+Flux variables explicitly store W m⁻² (not directional radiance); D_top=0 in both. Source U_surface is near but not exactly full-band σ250⁴=221.49900074 W m⁻². Pressure interfaces descend bottom→top; surface T is a boundary and not an additional atmospheric layer. The source top is finite, not an arbitrary extra layer down to zero pressure. Pressure cgs conversion is Pa×10, surface gravity 372 cm/s², flux output mW m⁻²÷1000. Require actual package metadata and workspace checks against these quantities.
+
+**Fixture check PASS:** all 812 raw P/T/up/down LW array values are exactly unchanged; dry composition, physical boundary values, units, log-pressure grid and domain mass fractions are independently reproduced.
+
+## Structural regrid audit
+
+Independently integrate temperature linearly versus log(P) against dP/g. Source mass-weighted means are 237.2900376/205.0748667 K. Under the protocol's 128→256 uniform logarithmic pressure layers the means become 237.2817231→237.2863574 (modern) and 205.0338258→205.0585707 (dense). The 500hPa source first layer is only 5.3984375 Pa thick and drops 1.919998 K; Clima's log-P first layer covers 4111.70→2099.95 Pa, center 244.771→245.946 K. Even small bulk-mean error cannot validate downward LW; separately require stated refinement of both OLR and surface downwelling. A variable-g hydrostatic implementation is explicitly not identical to the constant source g; match surface g using known radius and report that approximation, not fit radius/temperature to flux.
+
+The source investigator verified the actual vendor CO₂ k-table lower P limit .1 Pa (log10 P(bar)=-6; SHA `3af1ca7d40eb3a89842c9cf012fb2b80ba1dfab3616f1c9673ccee6408391a6d`). Therefore modern source pressure below that limit is only 8.5414×10⁻⁵ of the original pressure-column mass. This does **not** prove small optical impact or authorize silent clamping; exact-profile support must be independently established before scoring. The dense profile is entirely above .1 Pa, but the verified CO₂–CO₂ CIA table (SHA `0cde97a34609831c1c30a903aeef57094372f3c31b251acb85511cf5f46c7ad6`) spans **200–700 K**. Exact log-P interpolation crosses 200 K at 10.963924776 Pa (modern) and 21321.94465984 Pa (dense), leaving **1.6150% and 42.6429%** of their pressure-column masses below this CIA table. As a secondary geometric check, for a constant CIA coefficient, fixed composition and ideal hydrostatic gas with constant g, density-squared path weighting is proportional to ∫P/T dP; the below-200 K fractions are 0.03309% and **21.9585%**. This is not actual wavelength-dependent CIA opacity or a quantitative flux-error bound. The dense missing CIA domain is material and by itself blocks full-profile support; package clamps/extrapolation would not establish validation. No temperature-floor substitution or sensitivity at 144/193/223 mbar that bypasses the frozen gate. Require actual HDF grid, spectroscopy/CIA/continuum provenance, surface LW treatment and both boundaries. Spectroscopy/correlation/table differences are possible systematic cross-model differences. Avoid inadvertent water, clouds or temperature relaxation.
+
+The predeclared dual absolute ≤5 W m⁻² screen on **both** OLR and downward LW for **both** profiles, plus ≤1 W m⁻² refinement of both boundaries, is an engineering cross-model criterion (Takahashi §5.1c discusses solver-dependent ~5 W m⁻²); not a measurement CI or dense Mars prediction. Matching either boundary alone is not enough; even a complete pass cannot resolve Q335's illustrative 1.157 W m⁻² source. No score: the verified CIA domain already fails the declared full-profile support requirement. The runtime execution status and exact vendor extrapolation policy must be reported separately. No lookup or synthetic replacement for missing runtime output. No IX or Actions change.
+
+Independent command (NumPy/SciPy for original NetCDF):
+```sh
+python -B independent-review.py --q89 ../Q-89 --fixture fixture.json
+```
+

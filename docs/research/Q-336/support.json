@@ -1,0 +1,54 @@
+{
+  "block": "Q336",
+  "base_commit": "e48aba833c8256078eceb17ee875bbea6a50295b",
+  "fixture_sha256": "41a6884b9823f485ed8d7b088b66f950c6e7c7d0e94a10dbaddcf374129138fa",
+  "protocol_sha256": "90111b7110c36f82cf02f0c836de60e0c264a203c3954494aa345a49dc1f64cc",
+  "expected_package_versions": {
+    "photochem": "0.9.3",
+    "photochem_clima_data": "0.3.4"
+  },
+  "optical_data_support": [
+    {
+      "profile": "6hPa",
+      "surface_Pa": 676.2999877929688,
+      "top_Pa": 0.04223811253905296,
+      "min_temperature_K": 168.0,
+      "max_temperature_K": 250.0,
+      "unsupported_axes": [
+        "CO2 k pressure table 0.1..1e8 Pa",
+        "CO2-CO2 CIA temperature table 200..700 K"
+      ],
+      "full_table_support": false,
+      "mass_fraction_below_CO2_k_pressure": 8.541401187379046e-05,
+      "mass_fraction_below_CO2_CIA_temperature": 0.016150183371219144,
+      "reference_OLR_W_m2": 208.04386582966495,
+      "reference_down_LW_W_m2": 39.09998134125223,
+      "score": null
+    },
+    {
+      "profile": "500hPa",
+      "surface_Pa": 50000.0,
+      "top_Pa": 0.8485100269317627,
+      "min_temperature_K": 167.0,
+      "max_temperature_K": 250.0,
+      "unsupported_axes": [
+        "CO2-CO2 CIA temperature table 200..700 K"
+      ],
+      "full_table_support": false,
+      "mass_fraction_below_CO2_k_pressure": 0.0,
+      "mass_fraction_below_CO2_CIA_temperature": 0.42642915958464156,
+      "reference_OLR_W_m2": 132.96894451117606,
+      "reference_down_LW_W_m2": 118.30711078344336,
+      "score": null
+    }
+  ],
+  "scoring_threshold_absolute_W_m2": 5,
+  "grid_refinement_threshold_absolute_W_m2": 1,
+  "supported_complete_gate_pass": false,
+  "dense_144_193_223_tests_authorized": false,
+  "note": "Optical support refusal is not an OLR prediction, validation, or error estimate. No profile altered.",
+  "runtime_diagnostic": {
+    "executed_full_comparison": false,
+    "reason": "default physical-source support audit only"
+  }
+}
