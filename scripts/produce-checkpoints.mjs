@@ -147,10 +147,10 @@ function saveShard(cache,cp,x){
 /** cache writable temp dir, asOf exact ISO UTC (tests may replay old times); no live publication.
  * beforeCommit optional test seam, not CLI controllable.
  */
-export async function build({root,cache,asOf,beforeCommit=()=>{},forceFull=false,browserExecutable=process.env.MARS_CHECKPOINT_CHROMIUM}){
+export async function build({root,cache,asOf,beforeCommit=()=>{},forceFull=false,requiredPrevious=null,browserExecutable=process.env.MARS_CHECKPOINT_CHROMIUM}){
  const start=performance.now(),x=await runtimeIdentity(root,browserExecutable);
- try{return await buildBound({root,cache,asOf,beforeCommit,forceFull,x,start})}finally{await x.runtime?.close()}}
-async function buildBound({root,cache,asOf,beforeCommit,forceFull,x,start}){
+ try{return await buildBound({root,cache,asOf,beforeCommit,forceFull,requiredPrevious,x,start})}finally{await x.runtime?.close()}}
+async function buildBound({root,cache,asOf,beforeCommit,forceFull,requiredPrevious,x,start}){
  const utc=Date.parse(asOf);must(Number.isSafeInteger(utc)&&new Date(utc).toISOString()===asOf,'expected exact ISO UTC');
  const target=dayAt(x,utc),expected=daysFor(target);
  cache=path.resolve(cache);
@@ -164,6 +164,9 @@ async function buildBound({root,cache,asOf,beforeCommit,forceFull,x,start}){
    try{base=await validatedPrevious(cache,x)}catch(e){resetReason=fs.existsSync(path.join(cache,'index.json'))?'rebuild: incompatible or damaged previous index/shard':'new cache';}
    // Never regress a validated same-identity cache, including same-day backwards real timestamp.
    must(!base||utc>=base.utc,'stale generation: refusing to replace newer index');
+   if(requiredPrevious!==null){
+     must(!forceFull&&base&&base.index.lastCompletedDay===requiredPrevious.day&&base.index.shards.at(-1).sha256===requiredPrevious.tipSha&&sha(read(path.join(cache,'index.json'),INDEX_MAX))===requiredPrevious.manifestSha,'required authenticated previous checkpoint is absent or changed; no cold fallback');
+   }
    if(forceFull)base=undefined;
    const shards=[],warm=base?.byDay??new Map();
    let computed=0,reused=0,steps=0,engine,last,startedFrom;

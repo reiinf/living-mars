@@ -8,13 +8,17 @@ test "$(sha256sum "$E/receipt.json" | cut -d' ' -f1)" = "$EXPECT"
 python - "$E" <<'PY'
 import sys,pathlib,json,hashlib
 p=pathlib.Path(sys.argv[1]);r=json.loads((p/'receipt.json').read_text())
-assert r['schema']=='q318-cold-producer-receipt-v1' and r['status']=='PASS'
+assert r['schema'] in ('q318-cold-producer-receipt-v1','q325-producer-receipt-v1') and r['status']=='PASS'
 d=(p/'presentation/manifest.json').read_bytes();assert hashlib.sha256(d).hexdigest()==r['presentation']['manifestSha256']
 assert r['presentation']['currentUtcMs']==r['plan']['now']
 assert hashlib.sha256((p/'raw/proof.json').read_bytes()).hexdigest()==r['raw']['proofSha256']
 PY
 mkdir "$A"; mkdir -p "$SITE/docs/research/Q-295/pool"
-node "$P/Q-204/produce.mjs" "$E/presentation" "$A/roll" "$A/roll-proof.json" > "$A/roll.log"
+if [[ "${Q325_MODE:-legacy}" == warm ]]; then
+  node "$P/Q-204/produce.mjs" "$E/presentation" "$A/roll" "$A/roll-proof.json" "$E/raw" > "$A/roll.log"
+else
+  node "$P/Q-204/produce.mjs" "$E/presentation" "$A/roll" "$A/roll-proof.json" > "$A/roll.log"
+fi
 node "$P/Q-274/rollover.mjs" "$R" "$E/presentation" "$A/roll" "$P/Q-269" "$A/lean" "$(git -C "$R" rev-parse HEAD)" > "$A/lean.log"
 node "$P/Q-269/provenance/series.mjs" "$A/lean" "$A/series" > "$A/series.log"
 node "$P/Q-281/pack-progressive.mjs" "$A/series" "$A/q281" > "$A/q281.log"

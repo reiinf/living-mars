@@ -7,9 +7,9 @@ name: Living Mars checkpoints
   workflow_dispatch:
     inputs:
       operation:
-        description: 'Verify only (default) or publish after the owner enables Pages Actions'
+        description: 'Verify, publish, seed incremental checkpoints, or verify a warm successor without Pages'
         type: choice
-        options: [verify, publish]
+        options: [verify, publish, seed, warm-verify]
         default: verify
         required: true
 permissions: {}
@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      actions: read
     outputs:
       built: ${{ steps.package.outputs.built }}
       generated: ${{ steps.package.outputs.generated }}
@@ -53,17 +54,45 @@ jobs:
           node --test .github/checkpoints/publication.test.mjs
           node --test docs/research/Q-317/test.mjs
           python -B docs/research/Q-319/test_retention.py
+      - name: Select explicit incremental operation, default legacy
+        id: checkpoint-mode
+        env:
+          REQUEST: ${{ inputs.operation }}
+          ENABLED: ${{ vars.MARS_INCREMENTAL_CHECKPOINTS }}
+        run: |
+          set -euo pipefail
+          mode=legacy; save=false
+          if [[ "$REQUEST" == seed ]]; then mode=seed; save=true
+          elif [[ "$REQUEST" == warm-verify ]]; then mode=warm; save=true
+          elif [[ "$ENABLED" == enabled ]]; then
+            mode=warm
+            if [[ "$GITHUB_EVENT_NAME" == schedule || "$REQUEST" == publish ]]; then save=true; fi
+          fi
+          printf 'mode=%s\nsave=%s\n' "$mode" "$save" >> "$GITHUB_OUTPUT"
       - name: Actual real-UTC precomputed root and previous runtime retention
         id: package
         env:
           Q318_SOURCE_COMMIT: ${{ github.sha }}
+          Q325_MODE: ${{ steps.checkpoint-mode.outputs.mode }}
+          Q325_SAVE: ${{ steps.checkpoint-mode.outputs.save }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$Q318_SOURCE_COMMIT"
+          test -f docs/research/Q-318/q325-warm-producer.mjs
           node docs/research/Q-318/extract-preview.mjs index.html "$RUNNER_TEMP/preview.webp"
           bash docs/research/Q-319/run-production.sh . "$RUNNER_TEMP/precomputed" "$RUNNER_TEMP/preview.webp" "$RUNNER_TEMP/mars-build-tools/node_modules/.bin/esbuild" "$RUNNER_TEMP/mars-build-tools/node_modules/playwright" "$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell"
           python -B docs/research/Q-319/retain-runtime.py . "$RUNNER_TEMP/precomputed"
           node docs/research/Q-319/release-outputs.mjs "$RUNNER_TEMP/precomputed"
+      - name: Retain verified checkpoint and presentation pair (three days)
+        if: steps.package.outputs.built == 'true' && github.run_attempt == '1' && steps.checkpoint-mode.outputs.save == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: living-mars-checkpoint-proof-v1-${{ github.run_id }}
+          path: ${{ runner.temp }}/precomputed/producer/raw
+          retention-days: 3
+          if-no-files-found: error
+          overwrite: false
       - name: Upload exactly one tested Pages site (one-day retention)
         if: steps.package.outputs.built == 'true' && github.run_attempt == '1' && vars.MARS_CHECKPOINT_PAGES == 'enabled' && (github.event_name != 'workflow_dispatch' || inputs.operation == 'publish')
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf

@@ -5,7 +5,13 @@ R=$(realpath "$1"); W=$(realpath -m "$2"); PREVIEW=$(realpath "$3"); ES=$(realpa
 PW=$(realpath "$5"); CHROME=$(realpath "$6")
 test ! -e "$W"; mkdir "$W"; export NODE_PATH="$(dirname "$PW")" MARS_CHECKPOINT_CHROMIUM="$CHROME" BROWSER_EXECUTABLE="$CHROME"
 P="$R/docs/research/Q-318"
-node "$P/cold-producer.mjs" "$R" "$W/producer" | tee "$W/cold.log"
+case "${Q325_MODE:-legacy}" in
+  legacy) node "$P/cold-producer.mjs" "$R" "$W/producer" ;;
+  seed|warm) node "$P/q325-warm-producer.mjs" "$R" "$W/producer" ;;
+  *) exit 1 ;;
+esac | tee "$W/cold.log"
+# The Actions read token is never passed to rendering or packaging processes.
+unset GH_TOKEN
 PR=$(sha256sum "$W/producer/receipt.json" | cut -d' ' -f1)
 bash "$P/build-runtime.sh" "$R" "$W/producer" "$PR" "$W/build" "$W/runtime-site" "$ES" "$PREVIEW" | tee "$W/runtime.log"
 S="$W/runtime-site/docs/research/Q-308/view"

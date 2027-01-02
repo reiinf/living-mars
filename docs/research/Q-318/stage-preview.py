@@ -10,7 +10,7 @@ HEAD=st.os.environ.get('Q318_SOURCE_COMMIT','c3888bd6f06ceee62a2d12841b4d6a76094
 p=argparse.ArgumentParser()
 p.add_argument('repo',type=Path);p.add_argument('producer',type=Path);p.add_argument('producer_sha');p.add_argument('build',type=Path);p.add_argument('chain_sha');p.add_argument('runtime_site',type=Path);p.add_argument('scratch',type=Path);p.add_argument('--direct-root',type=Path);p.add_argument('--direct-root-proof',type=Path);p.add_argument('--playwright',required=True);p.add_argument('--chrome',required=True);args=p.parse_args()
 r=args.repo.resolve();w=args.scratch.resolve();st.need(not w.is_relative_to(r) and not w.exists(),'fresh stage outside checkout');w.mkdir()
-rb=st.raw(args.producer/'receipt.json');st.need(st.sha(rb)==args.producer_sha,'producer receipt external pin');rr=st.json.loads(rb);st.need(rr['status']=='PASS' and rr['schema']=='q318-cold-producer-receipt-v1' and rr['sourceCommit']==HEAD,'cold producer contract')
+rb=st.raw(args.producer/'receipt.json');st.need(st.sha(rb)==args.producer_sha,'producer receipt external pin');rr=st.json.loads(rb);st.need(rr['status']=='PASS' and rr['schema'] in ('q318-cold-producer-receipt-v1','q325-producer-receipt-v1') and rr['sourceCommit']==HEAD,'cold producer contract')
 cb=st.raw(args.build/'chain.json');st.need(st.sha(cb)==args.chain_sha,'chain pin');chain=st.json.loads(cb);st.need(chain['producerReceiptSHA']==args.producer_sha and chain['presentationSHA']==rr['presentation']['manifestSha256'] and chain['rawProofSHA']==rr['raw']['proofSha256'],'producer chain')
 gens=w/'generations';gens.mkdir();active=w/'current.json';old,oi=st.export_old(r,w,args.producer/'raw-sparse',rr['raw']['indexSha256'])
 # Existing production inventory verifies baseline exactly, before replacement.

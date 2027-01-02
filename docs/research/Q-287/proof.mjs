@@ -24,14 +24,15 @@ const time=(x)=>{must(typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.
 const artifactName=n=>SCHEMA+'-'+n;
 const trustPaths=[WORKFLOW,'.github/checkpoints/policy.mjs','.github/checkpoints/site.mjs','.github/checkpoints/smoke.mjs','.github/checkpoints/runtime.json','.github/checkpoints/install-runtime.sh','.github/checkpoints/package.json','.github/checkpoints/package-lock.json','.github/checkpoints/publication.test.mjs','scripts/produce-checkpoints.mjs','src/checkpoint-cache.js','src/checkpoint-schema.js','docs/research/Q-287/proof.mjs','docs/research/Q-287/archive.py','docs/research/Q-287/daily.mjs','docs/research/Q-287/candidate-site.mjs','docs/research/Q-287/viewer-smoke.mjs'].sort();
 function git(root,...args){return execFileSync('git',['-C',root,...args],{maxBuffer:24*1024*1024,stdio:['ignore','pipe','pipe']})}
-export function localTrust(root,current){
+export function localTrust(root,current,extra=[]){
+ const paths=[...new Set([...trustPaths,...extra])].sort();
  must(COMMIT.test(current),'commit');
  must(git(root,'rev-parse','HEAD').toString().trim()===current,'wrong checkout HEAD');
  // Check every gate script and physics source against the committed tree; no mutable verifier.
- git(root,'diff','--exit-code','HEAD','--',...trustPaths,'src','data');
+ git(root,'diff','--exit-code','HEAD','--',...paths,'src','data');
  const digest=rev=>{
   must(COMMIT.test(rev),'commit');
-  try{return sha(str(trustPaths.map(p=>[p,sha(git(root,'show',rev+':'+p))])))}catch{return null}
+  try{return sha(str(paths.map(p=>[p,sha(git(root,'show',rev+':'+p))])))}catch{return null}
  };
  const currentDigest=digest(current);must(HEX.test(currentDigest??''),'trusted recipe not committed');
  return {currentDigest,compatible:async rev=>{
@@ -43,9 +44,10 @@ export function localTrust(root,current){
 // Production ancestry is checked from authenticated GitHub commit/tree data,
 // not a full Git history download. Current code is still hashed from local HEAD.
 // Prior code blobs must match current trusted paths exactly.
-export function remoteTrust(root,current,api){
- const local=localTrust(root,current);
- const currentBlobs=new Map(trustPaths.map(p=>[p,git(root,'rev-parse',current+':'+p).toString().trim()]));
+export function remoteTrust(root,current,api,extra=[]){
+ const paths=[...new Set([...trustPaths,...extra])].sort();
+ const local=localTrust(root,current,extra);
+ const currentBlobs=new Map(paths.map(p=>[p,git(root,'rev-parse',current+':'+p).toString().trim()]));
  return {currentDigest:local.currentDigest,compatible:async rev=>{
   if(!COMMIT.test(rev))return false;
   if(rev===current)return true;
@@ -64,7 +66,7 @@ export function remoteTrust(root,current,api){
    must(!found.has(entry.path),'duplicate authenticated trust path');
    found.set(entry.path,entry.type==='blob'&&['100644','100755'].includes(entry.mode)?entry.sha:null);
   }
-  return trustPaths.every(p=>found.get(p)===currentBlobs.get(p));
+  return paths.every(p=>found.get(p)===currentBlobs.get(p));
  }};
 }
 async function body(r,limit){
@@ -99,8 +101,8 @@ export function apiClient({token,fetcher=globalThis.fetch}){
    // The signed URL is used exactly once, **without** bearer or API headers.
    const rr=await fetcher(u.href,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(60000)});
    if(rr.status===404||rr.status===410)return null;
-   must(rr.ok,'artifact download failure '+rr.status);zip=await body(rr,MAX_ZIP);
-  }else{must(r.ok,'artifact API download failure '+r.status);zip=await body(r,MAX_ZIP)}
+   must(rr.ok,'artifact download failure '+rr.status);zip=await body(rr,Math.min(MAX_ZIP,a.size_in_bytes));
+  }else{must(r.ok,'artifact API download failure '+r.status);zip=await body(r,Math.min(MAX_ZIP,a.size_in_bytes))}
   must(zip.length===a.size_in_bytes,'artifact ZIP size mismatch');
   must('sha256:'+sha(zip)===a.digest,'artifact ZIP digest mismatch');
   return zip;
@@ -113,7 +115,7 @@ function baseRun(r,ctx){
   r.repository?.id===ctx.repoId&&r.repository?.full_name===REPO&&r.head_repository?.id===ctx.repoId&&r.head_repository?.full_name===REPO&&
   EVENT.has(r.event)&&COMMIT.test(r.head_sha??'')&&r.run_attempt===1;
 }
-export async function actionsContext(root,api,env=process.env,now=Date.now()){
+export async function actionsContext(root,api,env=process.env,now=Date.now(),extra=[]){
  must(env.GITHUB_REPOSITORY===REPO&&env.GITHUB_REF==='refs/heads/main'&&env.GITHUB_WORKFLOW_REF===REPO+'/'+WORKFLOW+'@refs/heads/main'&&env.GITHUB_RUN_ATTEMPT==='1','not canonical Actions invocation');
  const runId=Number(env.GITHUB_RUN_ID);must(id(runId)&&COMMIT.test(env.GITHUB_SHA??'')&&EVENT.has(env.GITHUB_EVENT_NAME),'invalid Actions context');
  const r=await api.json(repoRoute+'/actions/runs/'+runId),w=await api.json(repoRoute+'/actions/workflows/checkpoint-pages.yml');
@@ -121,11 +123,11 @@ export async function actionsContext(root,api,env=process.env,now=Date.now()){
  const ctx={runId,workflowId:w.id,repoId:r.repository?.id,headSha:env.GITHUB_SHA,event:env.GITHUB_EVENT_NAME,createdUtc:r.created_at,startedUtc:r.run_started_at};
  must(id(ctx.repoId)&&baseRun(r,ctx)&&r.id===runId&&r.head_sha===ctx.headSha&&r.event===ctx.event&&r.status==='in_progress','wrong current run identity');
  must(time(ctx.createdUtc)<=time(ctx.startedUtc)&&time(ctx.startedUtc)<=now,'current run time');
- const trust=remoteTrust(root,ctx.headSha,api);
+ const trust=remoteTrust(root,ctx.headSha,api,extra);
  // This research code must never be treated as activated when the active
  // committed workflow still invokes the old site.mjs.
  const active=git(root,'show',ctx.headSha+':'+WORKFLOW).toString('utf8');
- must(active.includes('docs/research/Q-287/candidate-site.mjs')&&active.includes('docs/research/Q-287/viewer-smoke.mjs')&&active.includes(SCHEMA),'candidate recipe not enabled');
+ must(extra.length?active.includes('Q325_MODE')&&active.includes(SCHEMA)&&active.includes('q325-warm-producer.mjs'):active.includes('docs/research/Q-287/candidate-site.mjs')&&active.includes('docs/research/Q-287/viewer-smoke.mjs')&&active.includes(SCHEMA),'candidate recipe not enabled');
  return {...ctx,trust};
 }
 function artifactShape(a,r,ctx){
@@ -183,7 +185,7 @@ function descriptor(s,day){
 function identityCompatible(m,x,source){
  return m&&m.schema==='living-mars-checkpoints-v1'&&m.worldSha256===x.binding.worldSha256&&m.clockSha256===x.binding.clockSha256&&m.engineSha256===x.binding.engineSha256&&eq(m.engineFiles,x.binding.engineFiles)&&m.mathSha256===source.mathSha256&&m.producerRuntime==='Chromium '+runtime.chrome&&m.shards?.[0]?.sha256===source.shards[0].sha256;
 }
-async function inspectProof({dir,r,a,ctx,root,now}){
+async function inspectProof({dir,r,a,ctx,root,now,combined=false}){
  const {x,source}=await reference(root,now);
  const proof=parse(await read(path.join(dir,'proof.json'),MAX_PROOF)),ib=await read(path.join(dir,'index.json'),MAX_INDEX),m=parse(ib);
  must(proof?.schema===SCHEMA&&proof.repository===REPO&&proof.repositoryId===ctx.repoId&&proof.workflowId===ctx.workflowId&&proof.workflowPath===WORKFLOW&&proof.branch===BRANCH&&proof.runId===r.id&&proof.runAttempt===1&&proof.headSha===r.head_sha&&proof.event===r.event&&proof.startedUtc===r.run_started_at&&proof.trustDigest===ctx.trust.currentDigest,'proof metadata not bound to selected run');
@@ -203,7 +205,8 @@ async function inspectProof({dir,r,a,ctx,root,now}){
  must(Array.isArray(history)&&history.length===m.lastCompletedDay+1,'incomplete daily path history');
  const actual=await fs.readdir(path.join(dir,'shards'));
  must(actual.length===history.length,'extra or missing artifact shard');
- must(eq((await fs.readdir(dir)).sort(),['index.json','proof.json','shards']),'extra proof files');
+ must(eq((await fs.readdir(dir)).sort(),combined?['index.json','presentation','proof.json','shards']:['index.json','proof.json','shards']),'extra proof files');
+ if(combined)must(HEX.test(proof.presentationManifestSha256??'')&&sha(await read(path.join(dir,'presentation/manifest.json'),768*1024))===proof.presentationManifestSha256,'presentation manifest pin mismatch');
  let bytes=ib.length;const byDay=new Map(),seen=new Set();
  for(const [day,s] of history.entries()){
   must(descriptor(s,day)&&!seen.has(s.href),'unsafe/history descriptor');seen.add(s.href);
@@ -215,17 +218,17 @@ async function inspectProof({dir,r,a,ctx,root,now}){
  must(actual.every(s=>seen.has('shards/'+s)),'extra shard paths');
  return {status:'warm',dir,proof,index:m,indexBytes:ib,history,day:m.lastCompletedDay,manifestSha:sha(ib),artifactId:a.id,artifactDigest:a.digest,runId:r.id};
 }
-export async function restoreTrusted({api,ctx,root,now,work}){
+export async function restoreTrusted({api,ctx,root,now,work,combined=false}){
  const pick=await findPrior({api,ctx,now});
  if(!pick)return {status:'cold',reason:'no retained compatible successful verified proof'};
  const zipPath=path.join(work,'prior.zip'),dir=path.join(work,'prior');
  await fs.writeFile(zipPath,pick.zip,{flag:'wx'});
- execFileSync('python3',[path.join(SELF,'archive.py'),zipPath,dir],{maxBuffer:1024*1024,stdio:['ignore','pipe','pipe']});
- return inspectProof({dir,r:pick.r,a:pick.a,ctx,root,now});
+ execFileSync('python3',[path.join(SELF,'archive.py'),zipPath,dir,...(combined?['--presentation']:[])],{maxBuffer:1024*1024,stdio:['ignore','pipe','pipe']});
+ return inspectProof({dir,r:pick.r,a:pick.a,ctx,root,now,combined});
 }
 async function copy(src,dst){await fs.copyFile(src,dst,1)}
 async function absent(p){try{await fs.lstat(p);throw Error('destination exists')}catch(e){if(e.code!=='ENOENT')throw e}}
-export async function buildCheckpointCandidate({root,out,ctx,api,asOf,exe,beforeFinalize=()=>{}}){
+export async function buildCheckpointCandidate({root,out,ctx,api,asOf,exe,beforeFinalize=()=>{},requireMode=null,combined=false,preparePresentation=null}){
  root=await fs.realpath(root);out=path.resolve(out);
  must(process.versions.node===runtime.node,'unexpected Node version');
  must(exe&&path.isAbsolute(exe)&&execFileSync(exe,['--version'],{encoding:'utf8'}).trim()==='Google Chrome for Testing '+runtime.chrome,'unexpected Chrome version');
@@ -234,7 +237,8 @@ export async function buildCheckpointCandidate({root,out,ctx,api,asOf,exe,before
  must(HEX.test(ctx.trust.currentDigest??'')&&ctx.runId&&id(ctx.workflowId)&&id(ctx.repoId)&&COMMIT.test(ctx.headSha)&&EVENT.has(ctx.event),'missing trusted context');
  const work=await fs.mkdtemp(path.join(parent,'.q287-'));
  try{
-  const prev=await restoreTrusted({api,ctx,root,now,work});
+  const prev=await restoreTrusted({api,ctx,root,now,work,combined});
+  must(requireMode===null||prev.status===requireMode,'requested checkpoint mode unavailable; no implicit cold fallback: '+(prev.reason??prev.status));
   const cache=path.join(work,'cache'),bundle=path.join(work,'bundle'),proofDir=path.join(bundle,'proof'),checkDir=path.join(bundle,'checkpoints');
   await fs.mkdir(bundle);await fs.mkdir(proofDir);await fs.mkdir(path.join(proofDir,'shards'));
   let prior=null,history=[];
@@ -245,9 +249,10 @@ export async function buildCheckpointCandidate({root,out,ctx,api,asOf,exe,before
    for(const s of prev.history)await copy(path.join(prev.dir,s.href),path.join(proofDir,s.href));
    history=prev.history.slice();prior=parse(await read(path.join(prev.dir,prev.history.at(-1).href),MAX_SHARD));
   }
-  const b=await build({root,cache,asOf,browserExecutable:exe});
+  const b=await build({root,cache,asOf,browserExecutable:exe,requiredPrevious:prev.status==='warm'?{day:prev.day,tipSha:prev.index.shards.at(-1).sha256,manifestSha:prev.manifestSha}:null});
   if(prev.status==='warm')must(b.resetReason===null&&b.index.lastCompletedDay>=prev.day,'warm producer rejected / regressed');
   const {x,source}=await reference(root,now);verifyIndex(b.index,x,source,now);
+  if(prev.status==='warm')must(b.steps===b.index.lastCompletedDay-prev.day,'raw suffix work mismatch');
   const sparse=new Map(b.index.shards.map(s=>[s.day,s]));
   const replay=await replayDaily({root,now,exe,out:proofDir,prior,first:prior===null?0:prior.day+1,last:b.index.lastCompletedDay,sparse});
   history.push(...replay.files);
@@ -267,6 +272,7 @@ export async function buildCheckpointCandidate({root,out,ctx,api,asOf,exe,before
    if(!sparse.has(s.day))await copy(path.join(proofDir,s.href),dest);
   }
   const proof={schema:SCHEMA,repository:REPO,repositoryId:ctx.repoId,workflowId:ctx.workflowId,workflowPath:WORKFLOW,branch:BRANCH,runId:ctx.runId,runAttempt:1,headSha:ctx.headSha,event:ctx.event,startedUtc:ctx.startedUtc,trustDigest:ctx.trust.currentDigest,generatedUtc:b.index.generatedUtc,lastCompletedDay:b.index.lastCompletedDay,manifestSha256:sha(ib),mode:prev.status==='warm'?'warm-suffix-daily':'cold-full-daily',parent:prev.status==='warm'?{runId:prev.runId,artifactId:prev.artifactId,artifactDigest:prev.artifactDigest,manifestSha256:prev.manifestSha,day:prev.day}:null,history};
+  if(combined){must(typeof preparePresentation==='function','presentation callback required');const m=await preparePresentation({bundle,proofDir,checkDir,prev,proof});must(HEX.test(m),'presentation manifest pin required');proof.presentationManifestSha256=m;}
   const pb=str(proof);must(pb.length<=MAX_PROOF&&bytes+pb.length<=MAX_TOTAL,'proof size budget');
   await fs.writeFile(path.join(proofDir,'index.json'),ib,{flag:'wx'});
   await fs.writeFile(path.join(proofDir,'proof.json'),pb,{flag:'wx'});

@@ -67,13 +67,14 @@ function chunkGroups(points,tier,cadence,x){const out=[];let group=[],bucket=nul
  if(group.length>1||out.length===0)out.push(group);return out
 }
 export async function build(options){const x=await binding(options.root,options.browserExecutable??process.env.MARS_CHECKPOINT_CHROMIUM);try{return await buildBound(options,x)}finally{await x.runtime?.close()}}
-async function buildBound({root,cache,asOf,historyUtcMs=DAY,reserveUtcMs=6*3600000,cadenceUtcMs=5*60000,endUtcOverride,beforeCommit=()=>{},repair=false,publishedCheckpointDir=path.join(root,'data/checkpoints')},x){
+async function buildBound({root,cache,asOf,historyUtcMs=DAY,reserveUtcMs=6*3600000,cadenceUtcMs=5*60000,endUtcOverride,beforeCommit=()=>{},repair=false,requirePrevious=false,minimumSeedDay=0,publishedCheckpointDir=path.join(root,'data/checkpoints')},x){
  const start=performance.now(),cpu=process.cpuUsage(),utc=Date.parse(asOf);must(int(utc)&&iso(utc)===asOf&&utc>=x.epoch,'asOf');must([60000,120000,300000].includes(cadenceUtcMs)&&int(historyUtcMs)&&historyUtcMs>=0&&historyUtcMs<=7*DAY&&int(reserveUtcMs)&&reserveUtcMs>=0&&reserveUtcMs<=DAY,'bounded policy');
  const sched=schedule(utc,reserveUtcMs),endUtc=endUtcOverride??Date.parse(sched.plannedEndUtc),startUtc=Math.max(x.epoch,utc-historyUtcMs);must(int(endUtc)&&endUtc>=utc&&endUtc-utc<=2*DAY,'future reserve limit');
  cache=path.resolve(cache);root=path.resolve(root);must(cache!==root&&!cache.startsWith(path.join(root,'data')+path.sep)&&!cache.startsWith(path.join(root,'src')+path.sep)&&cache!==path.join(root,'data')&&cache!==path.join(root,'src'),'separate cache');fs.mkdirSync(cache,{recursive:true});const lock=path.join(cache,'.lock');fs.mkdirSync(lock);
  try{
   fs.mkdirSync(path.join(cache,'chunks'),{recursive:true});fs.mkdirSync(path.join(cache,'checkpoints'),{recursive:true});
   let prior=null,priorError=null;if(fs.existsSync(path.join(cache,'manifest.json')))try{prior=loadPrevious(cache,x);if(x.runtime)await x.runtime.validate(prior.cps)}catch(e){priorError=String(e.message||e);prior=null;must(repair,'prior invalid, explicit repair required: '+priorError)}
+  if(requirePrevious)must(prior&&!repair,'required authenticated presentation missing');
   if(prior)must(utc>=prior.generated,'stale generation');
   const T=times(x,startUtc,endUtc,cadenceUtcMs);if(prior)must(T.archive.at(-1).modelMs>=prior.m.coverage.endModelMs,'coverage regression');
   const all=unique([...T.archive,...T.recent].map(p=>p.modelMs)),records=new Map(),missing=[];
@@ -83,7 +84,7 @@ async function buildBound({root,cache,asOf,historyUtcMs=DAY,reserveUtcMs=6*36000
   let publishedSeedStatus='not attempted',sourceCPs=[];
   try{sourceCPs=[...oldCheckpoints(publishedCheckpointDir,x).byDay.values()].map(v=>v.cp);if(x.runtime)await x.runtime.validate(sourceCPs);publishedSeedStatus='compatible'}catch(e){publishedSeedStatus='rejected: '+String(e.message||e)}
   const baseDay=missing.length?modelDay(x,missing[0]):modelDay(x,all.at(-1));
-  const seeds=[...sourceCPs,...(prior?.cps??[]),(x.runtime?await x.runtime.genesis():x.createWorld(x.spec).checkpoint(0))].sort((a,b)=>a.day-b.day),seed=seeds.filter(c=>c.day<=baseDay).at(-1);must(seed,'exact seed');
+  const seeds=[...sourceCPs,...(prior?.cps??[]),...(requirePrevious?[]:[x.runtime?await x.runtime.genesis():x.createWorld(x.spec).checkpoint(0)])].sort((a,b)=>a.day-b.day),seed=seeds.filter(c=>c.day<=baseDay).at(-1);must(seed&&seed.day>=minimumSeedDay,'exact compatible seed required; no historical replay');
   let world;if(x.runtime){await x.runtime.reset(seed);world=x.runtime}else world=x.createWorld(x.spec,{checkpoint:seed});
   // Check independent overlap at common endpoint if available before emitting new state.
   let overlapTest=null;if(prior){const p=all.filter(t=>records.has(t)&&modelDay(x,t)>=seed.day).at(-1);if(p!==undefined){const old=records.get(p);must(same(old.s,x.runtime?(await world.sampleBatch([p]))[0]:world.sample(p)),'warm overlap direct mismatch');overlapTest=p}}
