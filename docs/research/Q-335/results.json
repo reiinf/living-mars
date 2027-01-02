@@ -1,0 +1,1318 @@
+{
+  "block": "Q335",
+  "research_only": true,
+  "base_commit": "158546725e557c307ed31e3a7214d5a33978446e",
+  "input_pins": {
+    "protocol": "ac8bf81ac465449067295e8738f1bc436e65ed2bc18813d527c8f8ca7633b9b4",
+    "Q331/results.json": "e39839ea42048f935f2c74a04063d9f61e0969cd1b2a8fdb0f627474c63e749a",
+    "Q332/ledger.py": "5436aad1a64c15c56c6d5f2235f21d0aeb0459a5662b9b647f2ec9d8478a158b",
+    "radiation_source": "1cdee31573da4a88abcfaba6551d994a98268ab18bff277ee72fcbf9827b3319"
+  },
+  "assumptions": {
+    "area_m2": 1.0,
+    "day_s": 86400,
+    "ground_C_J_m2_K": 600000.0,
+    "sensible_conductance_W_m2_K": 1.5,
+    "inlet_K": 290.0,
+    "incident_SW_sphere_mean_W_m2": 147.24,
+    "conditional_albedo": 0.25,
+    "absorbed_SW_W_m2": 110.43,
+    "blackbody_sigma": 5.670374419e-08,
+    "finite_packet_and_bank_J": 100000.0,
+    "optical_branches": [
+      "transparent",
+      "black_isothermal"
+    ]
+  },
+  "trajectories": [
+    {
+      "opening_age": 0,
+      "opening_mass_kg_m2": 171.42857142857144,
+      "canonical_target_temperature_K": 210.8669009413495,
+      "after_ports_mass_kg_m2": 204.29896638370107,
+      "canonical_conditional_temperature_source_net_W_m2": 1.2714771036623325,
+      "case": {
+        "optics": "transparent",
+        "bank_connected": false,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 210.14999999999998,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 1291423.3924059325,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 165.27491912583838,
+            "n2": 2.865138289160127,
+            "ar": 3.060389991632182,
+            "o2": 0.16397018222144621,
+            "co": 0.06415383971931245
+          },
+          "total_J": -36408576.607594065
+        },
+        "after_ports": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "after_bank": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "last_valid": {
+          "air_K": 216.6395342816353,
+          "ground_K": 211.67639411144825,
+          "gas_H_J": 2541925.437249331,
+          "ground_H_J": -36884163.53313104,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34242238.09588171
+        },
+        "external_advected_J": 2354892.9654577575,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -0.0024595527333217126,
+            "stream_K": 210.14999999999998,
+            "signed_H_J": -22.72913081107702
+          },
+          {
+            "species": "co2",
+            "delta_kg": 30.243026147261332,
+            "stream_K": 290.0,
+            "signed_H_J": 2136577.1027133595
+          },
+          {
+            "species": "n2",
+            "delta_kg": 1.972371270458389,
+            "stream_K": 290.0,
+            "signed_H_J": 184476.7783835744
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.5917113811404842,
+            "stream_K": 290.0,
+            "signed_H_J": 27709.476047730786
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.06574570900271208,
+            "stream_K": 290.0,
+            "signed_H_J": 6152.337443903673
+          }
+        ],
+        "direct_packet_J": 0.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 0.0,
+          "OLR_ground": 9729706.453745492,
+          "out_LW": 9729706.453745492,
+          "internal_LW": 0.0,
+          "sensible": -1104390.9206143573,
+          "ground_up_LW": 9729706.453745492,
+          "air_down_LW": 0.0
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": 9.173527359962463e-08,
+        "gas_balance_residual_J": -1.6298145055770874e-09,
+        "ground_balance_residual_J": 9.383074939250946e-08,
+        "max_single_step_residual_J": 3.92901711165905e-09
+      }
+    },
+    {
+      "opening_age": 0,
+      "opening_mass_kg_m2": 171.42857142857144,
+      "canonical_target_temperature_K": 210.8669009413495,
+      "after_ports_mass_kg_m2": 204.29896638370107,
+      "canonical_conditional_temperature_source_net_W_m2": 1.2714771036623325,
+      "case": {
+        "optics": "transparent",
+        "bank_connected": true,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 210.14999999999998,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 1291423.3924059325,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 165.27491912583838,
+            "n2": 2.865138289160127,
+            "ar": 3.060389991632182,
+            "o2": 0.16397018222144621,
+            "co": 0.06415383971931245
+          },
+          "total_J": -36408576.607594065
+        },
+        "after_ports": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "after_bank": {
+          "air_K": 224.3899230392774,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3746316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "last_valid": {
+          "air_K": 216.9484617334847,
+          "ground_K": 211.74946509006287,
+          "gas_H_J": 2589683.787756978,
+          "ground_H_J": -36840320.945962265,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34250637.158205286
+        },
+        "external_advected_J": 2354892.9654577575,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -0.0024595527333217126,
+            "stream_K": 210.14999999999998,
+            "signed_H_J": -22.72913081107702
+          },
+          {
+            "species": "co2",
+            "delta_kg": 30.243026147261332,
+            "stream_K": 290.0,
+            "signed_H_J": 2136577.1027133595
+          },
+          {
+            "species": "n2",
+            "delta_kg": 1.972371270458389,
+            "stream_K": 290.0,
+            "signed_H_J": 184476.7783835744
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.5917113811404842,
+            "stream_K": 290.0,
+            "signed_H_J": 27709.476047730786
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.06574570900271208,
+            "stream_K": 290.0,
+            "signed_H_J": 6152.337443903673
+          }
+        ],
+        "direct_packet_J": 100000.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 0.0,
+          "OLR_ground": 9738105.516068995,
+          "out_LW": 9738105.516068995,
+          "internal_LW": 0.0,
+          "sensible": -1156632.570106714,
+          "ground_up_LW": 9738105.516068995,
+          "air_down_LW": 0.0
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": 1.7229467630386353e-08,
+        "gas_balance_residual_J": 2.3283064365386963e-09,
+        "ground_balance_residual_J": 1.5832483768463135e-08,
+        "max_single_step_residual_J": 3.812601789832115e-09
+      }
+    },
+    {
+      "opening_age": 0,
+      "opening_mass_kg_m2": 171.42857142857144,
+      "canonical_target_temperature_K": 210.8669009413495,
+      "after_ports_mass_kg_m2": 204.29896638370107,
+      "canonical_conditional_temperature_source_net_W_m2": 1.2714771036623325,
+      "case": {
+        "optics": "black_isothermal",
+        "bank_connected": false,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 40200,
+        "status": "unsupported_domain",
+        "blocked_step": {
+          "attempted_end_s": 40500,
+          "reason": "caloric domain",
+          "nodes": {
+            "air": {
+              "attempted_H_J": -906.6777364900754,
+              "permitted_H_J": [
+                0.0,
+                16176489.362097878
+              ]
+            }
+          },
+          "signed_last_trial_energy_J": {
+            "SW_absorbed": 33129.0,
+            "OLR_air": 27250.22274494968,
+            "OLR_ground": 0.0,
+            "out_LW": 27250.22274494968,
+            "internal_LW": 10022.256220707239,
+            "sensible": 7332.258704993704,
+            "ground_up_LW": 37272.47896565692,
+            "air_down_LW": 27250.22274494968
+          }
+        },
+        "initial": {
+          "air_K": 210.14999999999998,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 1291423.3924059325,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 165.27491912583838,
+            "n2": 2.865138289160127,
+            "ar": 3.060389991632182,
+            "o2": 0.16397018222144621,
+            "co": 0.06415383971931245
+          },
+          "total_J": -36408576.607594065
+        },
+        "after_ports": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "after_bank": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "last_valid": {
+          "air_K": 200.05954019243535,
+          "ground_K": 216.3534484257547,
+          "gas_H_J": 8989.03008275866,
+          "ground_H_J": -34077930.94454717,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -33968941.91446441
+        },
+        "external_advected_J": 2354892.9654577575,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -0.0024595527333217126,
+            "stream_K": 210.14999999999998,
+            "signed_H_J": -22.72913081107702
+          },
+          {
+            "species": "co2",
+            "delta_kg": 30.243026147261332,
+            "stream_K": 290.0,
+            "signed_H_J": 2136577.1027133595
+          },
+          {
+            "species": "n2",
+            "delta_kg": 1.972371270458389,
+            "stream_K": 290.0,
+            "signed_H_J": 184476.7783835744
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.5917113811404842,
+            "stream_K": 290.0,
+            "signed_H_J": 27709.476047730786
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.06574570900271208,
+            "stream_K": 290.0,
+            "signed_H_J": 6152.337443903673
+          }
+        ],
+        "direct_packet_J": 0.0,
+        "integrated_J": {
+          "SW_absorbed": 4439286.0,
+          "OLR_air": 4354544.272328085,
+          "OLR_ground": 0.0,
+          "out_LW": 4354544.272328085,
+          "internal_LW": 411195.295006865,
+          "sensible": 306021.6495402885,
+          "ground_up_LW": 4765739.567334948,
+          "air_down_LW": 4354544.272328085
+        },
+        "incident_SW_J": 5919048.0,
+        "reflected_SW_J": 1479762.0,
+        "initial_balance_residual_J": -1.3504177331924438e-08,
+        "gas_balance_residual_J": 6.675691111013293e-10,
+        "ground_balance_residual_J": -1.5425030142068863e-08,
+        "max_single_step_residual_J": 3.761670086532831e-09
+      }
+    },
+    {
+      "opening_age": 0,
+      "opening_mass_kg_m2": 171.42857142857144,
+      "canonical_target_temperature_K": 210.8669009413495,
+      "after_ports_mass_kg_m2": 204.29896638370107,
+      "canonical_conditional_temperature_source_net_W_m2": 1.2714771036623325,
+      "case": {
+        "optics": "black_isothermal",
+        "bank_connected": true,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 41100,
+        "status": "unsupported_domain",
+        "blocked_step": {
+          "attempted_end_s": 41400,
+          "reason": "caloric domain",
+          "nodes": {
+            "air": {
+              "attempted_H_J": -3635.869018763533,
+              "permitted_H_J": [
+                0.0,
+                16176489.362097878
+              ]
+            }
+          },
+          "signed_last_trial_energy_J": {
+            "SW_absorbed": 33129.0,
+            "OLR_air": 27239.646062776206,
+            "OLR_ground": 0.0,
+            "out_LW": 27239.646062776206,
+            "internal_LW": 10137.04648901138,
+            "sensible": 7408.978111531795,
+            "ground_up_LW": 37376.692551787586,
+            "air_down_LW": 27239.646062776206
+          }
+        },
+        "initial": {
+          "air_K": 210.14999999999998,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 1291423.3924059325,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 165.27491912583838,
+            "n2": 2.865138289160127,
+            "ar": 3.060389991632182,
+            "o2": 0.16397018222144621,
+            "co": 0.06415383971931245
+          },
+          "total_J": -36408576.607594065
+        },
+        "after_ports": {
+          "air_K": 223.74957519517125,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3646316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "after_bank": {
+          "air_K": 224.3899230392774,
+          "ground_K": 210.14999999999998,
+          "gas_H_J": 3746316.35786369,
+          "ground_H_J": -37800000.0,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -34053683.64213631
+        },
+        "last_valid": {
+          "air_K": 200.04012499132193,
+          "ground_K": 216.50452079472592,
+          "gas_H_J": 6057.752443469499,
+          "ground_H_J": -33987287.52316443,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 195.5179452730997,
+            "n2": 4.837509559618516,
+            "ar": 3.652101372772666,
+            "o2": 0.1615106294881245,
+            "co": 0.12989954872202453
+          },
+          "total_J": -33981229.77072096
+        },
+        "external_advected_J": 2354892.9654577575,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -0.0024595527333217126,
+            "stream_K": 210.14999999999998,
+            "signed_H_J": -22.72913081107702
+          },
+          {
+            "species": "co2",
+            "delta_kg": 30.243026147261332,
+            "stream_K": 290.0,
+            "signed_H_J": 2136577.1027133595
+          },
+          {
+            "species": "n2",
+            "delta_kg": 1.972371270458389,
+            "stream_K": 290.0,
+            "signed_H_J": 184476.7783835744
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.5917113811404842,
+            "stream_K": 290.0,
+            "signed_H_J": 27709.476047730786
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.06574570900271208,
+            "stream_K": 290.0,
+            "signed_H_J": 6152.337443903673
+          }
+        ],
+        "direct_packet_J": 100000.0,
+        "integrated_J": {
+          "SW_absorbed": 4538673.0,
+          "OLR_air": 4466219.128584636,
+          "OLR_ground": 0.0,
+          "out_LW": 4466219.128584636,
+          "internal_LW": 415825.43350560276,
+          "sensible": 310135.0896588083,
+          "ground_up_LW": 4882044.562090236,
+          "air_down_LW": 4466219.128584636
+        },
+        "incident_SW_J": 6051564.0,
+        "reflected_SW_J": 1512891.0,
+        "initial_balance_residual_J": -1.4435499906539917e-08,
+        "gas_balance_residual_J": 5.0258677219972014e-09,
+        "ground_balance_residual_J": -1.7695128917694092e-08,
+        "max_single_step_residual_J": 3.5943230614066124e-09
+      }
+    },
+    {
+      "opening_age": 233,
+      "opening_mass_kg_m2": 3887.3100363617086,
+      "canonical_target_temperature_K": 271.2465297700315,
+      "after_ports_mass_kg_m2": 3894.4989766659023,
+      "canonical_conditional_temperature_source_net_W_m2": 1.0083494400364874,
+      "case": {
+        "optics": "transparent",
+        "bank_connected": false,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 271.21932135031716,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 217578139.6623044,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3584.0322608804463,
+            "n2": 225.82757361744626,
+            "ar": 69.94912059080951,
+            "o2": 0.0048462586061073076,
+            "co": 7.496235014400598
+          },
+          "total_J": 216519732.47249472
+        },
+        "after_ports": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "after_bank": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "last_valid": {
+          "air_K": 270.81758567881894,
+          "ground_K": 251.85709686784608,
+          "gas_H_J": 216694764.8451167,
+          "ground_H_J": -12775741.879292332,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 204019022.96582437
+        },
+        "external_advected_J": 514995.2616204189,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -7.269387909160981e-05,
+            "stream_K": 271.21932135031716,
+            "signed_H_J": -4.722141188942137
+          },
+          {
+            "species": "co2",
+            "delta_kg": 6.613891958254044,
+            "stream_K": 290.0,
+            "signed_H_J": 467251.19533401116
+          },
+          {
+            "species": "n2",
+            "delta_kg": 0.4313407798709932,
+            "stream_K": 290.0,
+            "signed_H_J": 40343.49853289353
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.12940223396425665,
+            "stream_K": 290.0,
+            "signed_H_J": 6059.826153156441
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.014378025983130094,
+            "stream_K": 290.0,
+            "signed_H_J": 1345.463741546725
+          }
+        ],
+        "direct_packet_J": 0.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 0.0,
+          "OLR_ground": 22556856.768290594,
+          "out_LW": 22556856.768290594,
+          "internal_LW": 0.0,
+          "sensible": -1398370.0788079351,
+          "ground_up_LW": 22556856.768290594,
+          "air_down_LW": 0.0
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": -1.8050195649266243e-07,
+        "gas_balance_residual_J": -1.6391277313232422e-07,
+        "ground_balance_residual_J": 1.83936208486557e-08,
+        "max_single_step_residual_J": 1.5264959074556828e-08
+      }
+    },
+    {
+      "opening_age": 233,
+      "opening_mass_kg_m2": 3887.3100363617086,
+      "canonical_target_temperature_K": 271.2465297700315,
+      "after_ports_mass_kg_m2": 3894.4989766659023,
+      "canonical_conditional_temperature_source_net_W_m2": 1.0083494400364874,
+      "case": {
+        "optics": "transparent",
+        "bank_connected": true,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 271.21932135031716,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 217578139.6623044,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3584.0322608804463,
+            "n2": 225.82757361744626,
+            "ar": 69.94912059080951,
+            "o2": 0.0048462586061073076,
+            "co": 7.496235014400598
+          },
+          "total_J": 216519732.47249472
+        },
+        "after_ports": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "after_bank": {
+          "air_K": 271.28563883995446,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218193134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "last_valid": {
+          "air_K": 270.8476955443437,
+          "ground_K": 251.86170913382824,
+          "gas_H_J": 216791128.85270983,
+          "ground_H_J": -12772974.51970305,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 204018154.33300677
+        },
+        "external_advected_J": 514995.2616204189,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -7.269387909160981e-05,
+            "stream_K": 271.21932135031716,
+            "signed_H_J": -4.722141188942137
+          },
+          {
+            "species": "co2",
+            "delta_kg": 6.613891958254044,
+            "stream_K": 290.0,
+            "signed_H_J": 467251.19533401116
+          },
+          {
+            "species": "n2",
+            "delta_kg": 0.4313407798709932,
+            "stream_K": 290.0,
+            "signed_H_J": 40343.49853289353
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.12940223396425665,
+            "stream_K": 290.0,
+            "signed_H_J": 6059.826153156441
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.014378025983130094,
+            "stream_K": 290.0,
+            "signed_H_J": 1345.463741546725
+          }
+        ],
+        "direct_packet_J": 100000.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 0.0,
+          "OLR_ground": 22557725.401108492,
+          "out_LW": 22557725.401108492,
+          "internal_LW": 0.0,
+          "sensible": -1402006.0712151176,
+          "ground_up_LW": 22557725.401108492,
+          "air_down_LW": 0.0
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": 1.212465576827526e-07,
+        "gas_balance_residual_J": 1.4365650713443756e-07,
+        "ground_balance_residual_J": 1.6298145055770874e-08,
+        "max_single_step_residual_J": 1.5032128430902958e-08
+      }
+    },
+    {
+      "opening_age": 233,
+      "opening_mass_kg_m2": 3887.3100363617086,
+      "canonical_target_temperature_K": 271.2465297700315,
+      "after_ports_mass_kg_m2": 3894.4989766659023,
+      "canonical_conditional_temperature_source_net_W_m2": 1.0083494400364874,
+      "case": {
+        "optics": "black_isothermal",
+        "bank_connected": false,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 271.21932135031716,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 217578139.6623044,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3584.0322608804463,
+            "n2": 225.82757361744626,
+            "ar": 69.94912059080951,
+            "o2": 0.0048462586061073076,
+            "co": 7.496235014400598
+          },
+          "total_J": 216519732.47249472
+        },
+        "after_ports": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "after_bank": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "last_valid": {
+          "air_K": 264.7805161629119,
+          "ground_K": 279.54255462289717,
+          "gas_H_J": 197446307.0494549,
+          "ground_H_J": 3835532.7737383326,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 201381839.82319322
+        },
+        "external_advected_J": 514995.2616204189,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -7.269387909160981e-05,
+            "stream_K": 271.21932135031716,
+            "signed_H_J": -4.722141188942137
+          },
+          {
+            "species": "co2",
+            "delta_kg": 6.613891958254044,
+            "stream_K": 290.0,
+            "signed_H_J": 467251.19533401116
+          },
+          {
+            "species": "n2",
+            "delta_kg": 0.4313407798709932,
+            "stream_K": 290.0,
+            "signed_H_J": 40343.49853289353
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.12940223396425665,
+            "stream_K": 290.0,
+            "signed_H_J": 6059.826153156441
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.014378025983130094,
+            "stream_K": 290.0,
+            "signed_H_J": 1345.463741546725
+          }
+        ],
+        "direct_packet_J": 0.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 25194039.910921916,
+          "OLR_ground": 0.0,
+          "out_LW": 25194039.910921916,
+          "internal_LW": 3424971.151024194,
+          "sensible": 1122240.8854277842,
+          "ground_up_LW": 28619011.06194613,
+          "air_down_LW": 25194039.910921916
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": -1.6880221664905548e-09,
+        "gas_balance_residual_J": 3.213062882423401e-08,
+        "ground_balance_residual_J": 1.6298145055770874e-09,
+        "max_single_step_residual_J": 1.488660927861929e-08
+      }
+    },
+    {
+      "opening_age": 233,
+      "opening_mass_kg_m2": 3887.3100363617086,
+      "canonical_target_temperature_K": 271.2465297700315,
+      "after_ports_mass_kg_m2": 3894.4989766659023,
+      "canonical_conditional_temperature_source_net_W_m2": 1.0083494400364874,
+      "case": {
+        "optics": "black_isothermal",
+        "bank_connected": true,
+        "reference_K": 200.0,
+        "dt_s": 300,
+        "accepted_elapsed_s": 86400,
+        "status": "complete_day",
+        "blocked_step": null,
+        "initial": {
+          "air_K": 271.21932135031716,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 217578139.6623044,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3584.0322608804463,
+            "n2": 225.82757361744626,
+            "ar": 69.94912059080951,
+            "o2": 0.0048462586061073076,
+            "co": 7.496235014400598
+          },
+          "total_J": 216519732.47249472
+        },
+        "after_ports": {
+          "air_K": 271.25440980585495,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218093134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 100000.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "after_bank": {
+          "air_K": 271.28563883995446,
+          "ground_K": 271.21932135031716,
+          "gas_H_J": 218193134.9239248,
+          "ground_H_J": -1158407.189809691,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 217034727.73411512
+        },
+        "last_valid": {
+          "air_K": 264.8058293371059,
+          "ground_K": 279.55768450969816,
+          "gas_H_J": 197526713.13858554,
+          "ground_H_J": 3844610.7058189083,
+          "bank_J": 0.0,
+          "gas_masses_kg": {
+            "co2": 3590.6461528387003,
+            "n2": 226.25891439731726,
+            "ar": 70.07852282477377,
+            "o2": 0.004773564727015698,
+            "co": 7.510613040383728
+          },
+          "total_J": 201371323.84440446
+        },
+        "external_advected_J": 514995.2616204189,
+        "gas_ports": [
+          {
+            "species": "o2",
+            "delta_kg": -7.269387909160981e-05,
+            "stream_K": 271.21932135031716,
+            "signed_H_J": -4.722141188942137
+          },
+          {
+            "species": "co2",
+            "delta_kg": 6.613891958254044,
+            "stream_K": 290.0,
+            "signed_H_J": 467251.19533401116
+          },
+          {
+            "species": "n2",
+            "delta_kg": 0.4313407798709932,
+            "stream_K": 290.0,
+            "signed_H_J": 40343.49853289353
+          },
+          {
+            "species": "ar",
+            "delta_kg": 0.12940223396425665,
+            "stream_K": 290.0,
+            "signed_H_J": 6059.826153156441
+          },
+          {
+            "species": "co",
+            "delta_kg": 0.014378025983130094,
+            "stream_K": 290.0,
+            "signed_H_J": 1345.463741546725
+          }
+        ],
+        "direct_packet_J": 100000.0,
+        "integrated_J": {
+          "SW_absorbed": 9541152.0,
+          "OLR_air": 25204555.889710527,
+          "OLR_ground": 0.0,
+          "out_LW": 25204555.889710527,
+          "internal_LW": 3418315.9303583987,
+          "sensible": 1119818.1740129995,
+          "ground_up_LW": 28622871.820068922,
+          "air_down_LW": 25204555.889710527
+        },
+        "incident_SW_J": 12721536.0,
+        "reflected_SW_J": 3180384.0,
+        "initial_balance_residual_J": -1.5442492440342903e-07,
+        "gas_balance_residual_J": -1.3737007975578308e-07,
+        "ground_balance_residual_J": -2.561137080192566e-09,
+        "max_single_step_residual_J": 1.501757651567459e-08
+      }
+    }
+  ],
+  "time_step_checks": [
+    {
+      "opening_age": 0,
+      "optics": "transparent",
+      "connected": false,
+      "max_final_T_change_K": 0.006925797696368363
+    },
+    {
+      "opening_age": 0,
+      "optics": "transparent",
+      "connected": true,
+      "max_final_T_change_K": 0.007248953922072587
+    },
+    {
+      "opening_age": 0,
+      "optics": "black_isothermal",
+      "connected": false,
+      "time_of_unsupported_step_s": [
+        40200,
+        40500
+      ]
+    },
+    {
+      "opening_age": 0,
+      "optics": "black_isothermal",
+      "connected": true,
+      "time_of_unsupported_step_s": [
+        41400,
+        41400
+      ]
+    },
+    {
+      "opening_age": 233,
+      "optics": "transparent",
+      "connected": false,
+      "max_final_T_change_K": 0.017492708082215813
+    },
+    {
+      "opening_age": 233,
+      "optics": "transparent",
+      "connected": true,
+      "max_final_T_change_K": 0.017488414063819846
+    },
+    {
+      "opening_age": 233,
+      "optics": "black_isothermal",
+      "connected": false,
+      "max_final_T_change_K": 0.012186061033730766
+    },
+    {
+      "opening_age": 233,
+      "optics": "black_isothermal",
+      "connected": true,
+      "max_final_T_change_K": 0.012204536427589119
+    }
+  ],
+  "gauge_checks": [
+    {
+      "opening_age": 0,
+      "optics": "transparent",
+      "connected": false,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 2.842170943040401e-14,
+      "max_integrated_flux_difference_J": 1.3969838619232178e-09,
+      "advected_reference_change_J": -1274765.0688826237,
+      "expected_advected_reference_change_J": -1274765.0688826237
+    },
+    {
+      "opening_age": 0,
+      "optics": "transparent",
+      "connected": true,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 0.0,
+      "max_integrated_flux_difference_J": 1.862645149230957e-09,
+      "advected_reference_change_J": -1274765.0688826237,
+      "expected_advected_reference_change_J": -1274765.0688826237
+    },
+    {
+      "opening_age": 0,
+      "optics": "black_isothermal",
+      "connected": false,
+      "elapsed_s": 39600,
+      "max_physical_T_difference_K": 0.0,
+      "max_integrated_flux_difference_J": 1.7462298274040222e-10,
+      "advected_reference_change_J": -1274765.0688826237,
+      "expected_advected_reference_change_J": -1274765.0688826237
+    },
+    {
+      "opening_age": 0,
+      "optics": "black_isothermal",
+      "connected": true,
+      "elapsed_s": 40800,
+      "max_physical_T_difference_K": 2.842170943040401e-14,
+      "max_integrated_flux_difference_J": 2.3283064365386963e-10,
+      "advected_reference_change_J": -1274765.0688826237,
+      "expected_advected_reference_change_J": -1274765.0688826237
+    },
+    {
+      "opening_age": 233,
+      "optics": "transparent",
+      "connected": false,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 5.684341886080802e-14,
+      "max_integrated_flux_difference_J": 6.984919309616089e-10,
+      "advected_reference_change_J": -278801.45010251575,
+      "expected_advected_reference_change_J": -278801.45010251575
+    },
+    {
+      "opening_age": 233,
+      "optics": "transparent",
+      "connected": true,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 5.684341886080802e-14,
+      "max_integrated_flux_difference_J": 5.3551048040390015e-09,
+      "advected_reference_change_J": -278801.45010251575,
+      "expected_advected_reference_change_J": -278801.45010251575
+    },
+    {
+      "opening_age": 233,
+      "optics": "black_isothermal",
+      "connected": false,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 5.684341886080802e-14,
+      "max_integrated_flux_difference_J": 1.862645149230957e-08,
+      "advected_reference_change_J": -278801.45010251575,
+      "expected_advected_reference_change_J": -278801.45010251575
+    },
+    {
+      "opening_age": 233,
+      "optics": "black_isothermal",
+      "connected": true,
+      "elapsed_s": 86400,
+      "max_physical_T_difference_K": 5.684341886080802e-14,
+      "max_integrated_flux_difference_J": 7.450580596923828e-09,
+      "advected_reference_change_J": -278801.45010251575,
+      "expected_advected_reference_change_J": -278801.45010251575
+    }
+  ],
+  "paired_source_effect": [
+    {
+      "opening_age": 0,
+      "optics": "transparent",
+      "status": "both_full_days",
+      "direct_delta_air_K": 0.3089274518493994,
+      "direct_delta_ground_K": 0.07307097861462353,
+      "direct_delta_outgoing_mean_W_m2": 0.09721136948499069,
+      "extra_air_plus_ground_energy_J": 91600.93767642276,
+      "extra_outgoing_energy_J": 8399.062323503196,
+      "pair_energy_residual_J": -7.404014468193054e-08
+    },
+    {
+      "opening_age": 0,
+      "optics": "black_isothermal",
+      "status": "last_valid_states_only; no full-day comparison"
+    },
+    {
+      "opening_age": 233,
+      "optics": "transparent",
+      "status": "both_full_days",
+      "direct_delta_air_K": 0.030109865524764245,
+      "direct_delta_ground_K": 0.004612265982160579,
+      "direct_delta_outgoing_mean_W_m2": 0.010053620577522519,
+      "extra_air_plus_ground_energy_J": 99131.36718240753,
+      "extra_outgoing_energy_J": 868.6328178979456,
+      "pair_energy_residual_J": 3.0547380447387695e-07
+    },
+    {
+      "opening_age": 233,
+      "optics": "black_isothermal",
+      "status": "both_full_days",
+      "direct_delta_air_K": 0.02531317419396828,
+      "direct_delta_ground_K": 0.015129886800991699,
+      "direct_delta_outgoing_mean_W_m2": 0.12171271746077023,
+      "extra_air_plus_ground_energy_J": 89484.02121121576,
+      "extra_outgoing_energy_J": 10515.978788610548,
+      "pair_energy_residual_J": -1.7369166016578674e-07
+    }
+  ],
+  "conditional_necessary_radiative_balance_not_fitted": [
+    {
+      "opening_age": 0,
+      "reference_K": 200.0,
+      "bank_connected": false,
+      "target_air_K": 210.8669009413495,
+      "assumed_target_ground_K": 210.14999999999998,
+      "net_radiation_required_J": -1993015.473633717,
+      "net_radiation_required_W_m2": -23.067308722612466,
+      "OLR_required_given_assumed_ASR_W_m2": 133.49730872261247,
+      "change_required_net_W_m2_per_K_target_ground": 6.944444444444445,
+      "gas_target_after_ports_heat_J": -1993015.4736337168,
+      "advected_J": 2354892.9654577575,
+      "required_net_second_ref250_J": -1993015.4736337163
+    },
+    {
+      "opening_age": 0,
+      "reference_K": 200.0,
+      "bank_connected": true,
+      "target_air_K": 210.8669009413495,
+      "assumed_target_ground_K": 210.14999999999998,
+      "net_radiation_required_J": -2093015.473633717,
+      "net_radiation_required_W_m2": -24.224716130019875,
+      "OLR_required_given_assumed_ASR_W_m2": 134.6547161300199,
+      "change_required_net_W_m2_per_K_target_ground": 6.944444444444445,
+      "gas_target_after_ports_heat_J": -1993015.4736337168,
+      "advected_J": 2354892.9654577575,
+      "required_net_second_ref250_J": -2093015.4736337163
+    },
+    {
+      "opening_age": 233,
+      "reference_K": 200.0,
+      "bank_connected": false,
+      "target_air_K": 271.2465297700315,
+      "assumed_target_ground_K": 271.21932135031716,
+      "net_radiation_required_J": -25232.432372020383,
+      "net_radiation_required_W_m2": -0.2920420413428285,
+      "OLR_required_given_assumed_ASR_W_m2": 110.72204204134283,
+      "change_required_net_W_m2_per_K_target_ground": 6.944444444444445,
+      "gas_target_after_ports_heat_J": -25232.432372003794,
+      "advected_J": 514995.2616204189,
+      "required_net_second_ref250_J": -25232.4323719978
+    },
+    {
+      "opening_age": 233,
+      "reference_K": 200.0,
+      "bank_connected": true,
+      "target_air_K": 271.2465297700315,
+      "assumed_target_ground_K": 271.21932135031716,
+      "net_radiation_required_J": -125232.43237202038,
+      "net_radiation_required_W_m2": -1.4494494487502358,
+      "OLR_required_given_assumed_ASR_W_m2": 111.87944944875024,
+      "change_required_net_W_m2_per_K_target_ground": 6.944444444444445,
+      "gas_target_after_ports_heat_J": -25232.432372003794,
+      "advected_J": 514995.2616204189,
+      "required_net_second_ref250_J": -125232.4323719978
+    }
+  ],
+  "decision": "Conditional idealized radiation and open-column ledger only. No validated real dense OLR or SW profile; no canonical IX change."
+}
