@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "sourceCommit": "35583333c247d31c7b0909171360e4e0fe91cc23",
+  "rawSeed": {
+    "artifactId": 18445349155,
+    "runId": 53249785781,
+    "zipBytes": 441748,
+    "zipSha256": "a8f1ba17dec0bdf1f6e672484e23fbfb1b8681ed0bf25a4c67edd092f928989e",
+    "proofSha256": "4821c6f6a7297edd7846dc9b762565cab46d64a2536b10d488e66c548a556e9f",
+    "manifestSha256": "5c2ffb2356a7668b6f5c8a918ff845cdbce7eb4c5a8b85882930977ad4691299",
+    "generatedUtc": "2027-01-02T04:44:40.169Z",
+    "day": 224
+  },
+  "localRawExtension": {
+    "scope": "local only, not a verified Actions run",
+    "generatedUtc": "2027-01-03T04:37:00.000Z",
+    "day": 254,
+    "manifestSha256": "c9590fe550682ddc3a3744d9fbbb8a2d1676fa1c66739ed6d3da4a756e17f75f",
+    "proofSha256": "339f1d70bd140a80d22cf8d2b9b11ee316277d6b08ca039d403a6b5beb61b128",
+    "producerSteps": 30,
+    "independentSteps": 30
+  },
+  "forecastAnchorScope": "hidden presentation computation only; not elapsed durable proof",
+  "editions": [
+    {
+      "pointerSha256": "63ef6728e7a6a168e9f8d6898b2eb6e12797a916ebe93e67c8ea423497712af8",
+      "descriptorSha256": "9c02acee2946297b9c1e2eedd361230fe4ece6d886e61ed5f5e43f96a5d73a29",
+      "sourceCommit": "f9715392cbde0d9460eadbbe36231b15d924910f",
+      "generatedUtc": "2027-01-02T04:37:00.000Z",
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1820824556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1798972620000
+      },
+      "sourceManifests": {
+        "snapshots": "84d98741ad114a2e458bbac17fd6956beec580c3169ad49f592f054b3239f09e",
+        "rollups": "52eb919defe591f19da4bd2bd3e45b6a9ac464b60ec565113e5445fd6bdcd32c"
+      },
+      "files": 47,
+      "bytes": 1119683,
+      "poolFiles": 69,
+      "poolBytes": 3907340,
+      "cssSha256": "3df578deb9ad6a6e84baa09515d2a1df8a866a3aa98933bbd29dd48741eaecb1"
+    },
+    {
+      "pointerSha256": "ab9b8fd790437303fea593cc867e9537d0d8b2cf2a27340b0260d38fa5621f8d",
+      "descriptorSha256": "e6d22307510129c81eb06920054ef7d73419bb85e17f5400f13e98828fd1c26d",
+      "sourceCommit": "35583333c247d31c7b0909171360e4e0fe91cc23",
+      "generatedUtc": "2027-01-03T04:37:00.000Z",
+      "coverage": {
+        "startModelMs": 1798219104945,
+        "endModelMs": 1823416556595,
+        "startUtcMs": 1798219104945,
+        "endUtcMs": 1799059020000
+      },
+      "sourceManifests": {
+        "snapshots": "78f9e62ff7c6da757d3925eeaf36cf5c7dfe48d8c592dda3c71b9ed0de76cc67",
+        "rollups": "577097858e6e9ce84437a7554d8f5dba7ab89b6ce7cbe7d69263612c96da6066"
+      },
+      "files": 47,
+      "bytes": 1121310,
+      "poolFiles": 71,
+      "poolBytes": 3948877,
+      "cssSha256": "3df578deb9ad6a6e84baa09515d2a1df8a866a3aa98933bbd29dd48741eaecb1"
+    }
+  ],
+  "oldPointerPin": "63ef6728e7a6a168e9f8d6898b2eb6e12797a916ebe93e67c8ea423497712af8",
+  "newPointerPin": "ab9b8fd790437303fea593cc867e9537d0d8b2cf2a27340b0260d38fa5621f8d",
+  "negativeCases": [
+    "interruption before rename",
+    "wrong expected active pin",
+    "wrong snapshot source pin",
+    "corrupt new-only pool",
+    "missing new release file",
+    "stale rollback after successful B"
+  ],
+  "oldEditionPreserved": true,
+  "atomicScope": "local same-filesystem pointer rename only; deployment and remote Pages atomicity not established"
+}
