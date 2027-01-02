@@ -14,6 +14,7 @@ mv "$W/stable-slot.html" "$S/index.html"
 UTC=$(node -p "require('$W/producer/receipt.json').presentation.currentUtcMs")
 node "$P/capture-static.cjs" "$W/runtime-site" "$R" "$W/build" "$CHROME" "$UTC"
 node "$P/integrate-bootstrap.mjs" "$W/runtime-site" "$W/build" "$W/producer"
+node "$R/docs/research/Q-321/prepare-early-globe.mjs" "$R" "$W/runtime-site" "$W/build" "$ES" > "$W/early-globe-proof.json"
 python -B "$P/audit-graph.py" "$W/runtime-site" "$W/build" "$ES" "$W/graph-audit"
 node "$P/direct-root.mjs" "$W/runtime-site/docs/research/Q-308/view/index.html" "$W/direct-root.html" > "$W/direct-root-proof.json"
 node "$R/docs/research/Q-319/verify-status.cjs" "$W/direct-root.html" "$PW" "$CHROME" > "$W/status-filter-proof.json"

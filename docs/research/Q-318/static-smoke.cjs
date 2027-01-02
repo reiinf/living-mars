@@ -9,13 +9,21 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
 try{
  browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
  const results=[];
- for(const width of [320,390,1360]){
-  const context=await browser.newContext({viewport:{width,height:820},serviceWorkers:'block'}),page=await context.newPage(),errors=[],requests=[];let releasePointer;const held=new Promise(r=>releasePointer=r);page.on('pageerror',e=>errors.push(String(e)));page.on('response',x=>{if(x.status()>=400)errors.push(x.status()+' '+x.url())});
+ const earlyMode=fs.readFileSync(path.join(site,mode==='direct'?'index.html':'docs/research/Q-308/view/index.html'),'utf8').includes('id="q321-early-globe"');
+ for(const width of earlyMode?[320,390,1360,1423]:[320,390,1360]){
+  const context=await browser.newContext({viewport:{width,height:width===1423?916:820},serviceWorkers:'block'}),page=await context.newPage(),errors=[],requests=[],workerURLs=[];page.on('worker',w=>workerURLs.push(w.url()));let releasePointer;const held=new Promise(r=>releasePointer=r);page.on('pageerror',e=>errors.push(String(e)));page.on('response',x=>{if(x.status()>=400)errors.push(x.status()+' '+x.url())});
   await context.addInitScript(now=>Date.now=()=>now,t);
   await page.route('**/*',async route=>{const target=route.request().url();if(!target.startsWith(url+'/'))return route.abort();const p=target.slice(url.length);requests.push(p);if(p.endsWith('/active.json'))await held;return route.continue()});
   await page.goto(url+'/living-mars/',{waitUntil:'domcontentloaded'});
-  await page.locator('#q318-reference').waitFor({state:'visible',timeout:15000});assert.equal(new URL(page.url()).pathname,mode==='direct'?'/living-mars/':'/living-mars/docs/research/Q-308/view/');
-  await page.waitForFunction(()=>document.getElementById('q318-reference').naturalWidth>0);assert(await page.locator('#planet').evaluate(el=>el.hidden));assert(!requests.some(x=>x.includes('/pool/')||x.endsWith('/mars-viking.jpg')),'no data/map before held pointer');
+  let earlyGlobe=null;
+  if(earlyMode){
+   await page.waitForFunction(()=>document.documentElement.dataset.q321Globe==='early',null,{timeout:6500});
+   earlyGlobe=await page.evaluate(()=>{const c=document.getElementById('globe');window.__q321Canvas=c;const rgba=Array.from(c.getContext('2d').getImageData(c.width>>1,c.height>>1,1,1).data);return {state:q321EarlyState(),phase:q308Initial().phase,rgba,opacity:getComputedStyle(c).opacity,posterHidden:document.getElementById('q318-reference').hidden,metricHidden:getComputedStyle(document.getElementById('shell-current')).display==='none',timestamp:document.getElementById('q321-map-stamp').textContent}});
+   assert.equal(earlyGlobe.phase,'pointer');assert.equal(earlyGlobe.state.constructions,1);assert.equal(earlyGlobe.state.snapshotUtc,t);assert.equal(earlyGlobe.state.live,false);assert.equal(earlyGlobe.opacity,'1');assert(earlyGlobe.posterHidden&&earlyGlobe.metricHidden&&earlyGlobe.rgba[3]>0&&earlyGlobe.rgba.slice(0,3).some(Boolean));assert(earlyGlobe.timestamp.includes(new Date(t).toISOString().slice(0,16).replace('T',' ')));
+   await page.waitForFunction(n=>Number(document.getElementById('globe').dataset.renderSerial)>n+1,earlyGlobe.state.serial,{timeout:2500});earlyGlobe.beforeReleaseSerial=Number(await page.locator('#globe').getAttribute('data-render-serial'));
+   assert.equal(workerURLs.length,0);assert(!requests.some(x=>x.includes('/pool/')||x.includes('/history-worker.')),'no data before held pointer');assert.equal(requests.filter(x=>x.endsWith('/mars-viking.jpg')).length,1,'one pinned Viking texture before pointer');
+  }else{await page.locator('#q318-reference').waitFor({state:'visible',timeout:15000});await page.waitForFunction(()=>document.getElementById('q318-reference').naturalWidth>0);assert(!requests.some(x=>x.includes('/pool/')||x.endsWith('/mars-viking.jpg')),'no data/map before held pointer');}
+  assert.equal(new URL(page.url()).pathname,mode==='direct'?'/living-mars/':'/living-mars/docs/research/Q-308/view/');assert(await page.locator('#planet').evaluate(el=>el.hidden));
   await page.waitForFunction(()=>document.documentElement.dataset.q317Bootstrap==='verified',null,{timeout:15000});
   assert.equal(await page.locator('#q317-last-stamp').isVisible(),true);assert.equal(await page.evaluate(()=>+document.documentElement.dataset.q317SnapshotUtc),t);
   const earlyRect=await page.locator('#scope').boundingBox();
@@ -29,6 +37,7 @@ try{
   await page.waitForFunction(()=>document.documentElement.dataset.q318Preview==='handed-off'&&document.documentElement.dataset.q317Bootstrap==='handed-off',null,{timeout:15000});
   if(process.env.Q318_SCREENSHOT_DIR&&width===390)await page.screenshot({path:process.env.Q318_SCREENSHOT_DIR+'/ready-390.png'});
   const readyRect=await page.locator('#scope').boundingBox();const slotStable=await page.locator('#q318-stable-slot').count()>0;const slotDelta=slotStable?Math.max(...['x','y','width','height'].map(k=>Math.abs(earlyRect[k]-readyRect[k]))):null;if(slotStable)assert(slotDelta<=2,'scope moved at handoff: '+slotDelta);
+  if(earlyMode){const x=await page.evaluate(()=>({state:q321EarlyState(),same:document.getElementById('globe')===window.__q321Canvas,canvasCount:document.querySelectorAll('#globe').length}));assert(x.same&&x.canvasCount===1&&x.state.canvasSame&&x.state.live);assert.equal(x.state.constructions,1);assert(x.state.serial>=earlyGlobe.beforeReleaseSerial);assert.equal(requests.filter(y=>y.endsWith('/mars-viking.jpg')).length,1,'reuse exactly one map');earlyGlobe.handoff=x;}
   const current=await snapshot();assert.equal(current.initial.release,expected);assert.equal(current.utcMs,t);assert.equal(current.range,Math.floor((current.modelMs-epoch)/1000));assert.equal(current.rangeValue,current.range);assert(current.nextDisabled);
   await page.waitForFunction(()=>window.q266Resident.stats().historyReady,null,{timeout:60000});
   const future=rows.find(r=>r.utc>t);assert(future);assert(await page.evaluate(async r=>{try{await q266Resident.exactRow(r.ms,r.utc);return false}catch{return true}},future));
@@ -40,7 +49,7 @@ try{
   assert(!requests.some(x=>/(?:^|\/)src\/(?:world|checkpoint-cache|water-replay|geochemistry|hydrology-coupled|long-cycle-[^)\/]+)\.js(?:\?|$)/.test(x)),'visitor solver module network');assert.equal(errors.length,0,errors.join('\n'));
   if(mode==='direct'&&width===1360){await page.locator('#compare-shortcut').click();await page.waitForFunction(()=>location.hash==='#comparison');assert.equal(new URL(page.url()).pathname,'/living-mars/');assert.equal(await page.evaluate(()=>document.baseURI.endsWith('/living-mars/docs/research/Q-308/view/')),true);}
   const legacy=await page.request.get(url+'/living-mars/legacy-index.html');assert.equal(legacy.status(),200);assert((await legacy.body()).equals(fs.readFileSync(path.join(site,'legacy-index.html'))));
-  results.push({width,current,day100:old,returnCurrent:back.rowSHA,requests:requests.length,comparison,slotStable,slotDelta,earlyRect,readyRect,directRoot:mode==='direct',firstReferenceBeforePointer:true,verifiedInlineCurrentBeforePointer:true,exactHandoff:true,futureRejected:true,archiveNoExtraGroup:true,legacyExact:true,errors});await context.close()
+  results.push({width,current,day100:old,returnCurrent:back.rowSHA,requests:requests.length,comparison,slotStable,slotDelta,earlyActualGlobe:earlyGlobe,earlyRect,readyRect,directRoot:mode==='direct',firstReferenceBeforePointer:true,verifiedInlineCurrentBeforePointer:true,exactHandoff:true,futureRejected:true,archiveNoExtraGroup:true,legacyExact:true,errors});await context.close()
  }
  console.log(JSON.stringify({status:'PASS',current:results[0].current,cases:results}));
 }finally{await browser?.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
