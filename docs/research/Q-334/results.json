@@ -1,0 +1,367 @@
+{
+  "block": "Q334",
+  "research_only": true,
+  "base_commit": "ff95eeb9f612022ba4e3b09004e9d63df6623ef9",
+  "input_pins": {
+    "protocol": "c5bd016dc8e1b4d9ac18dd891a4592f5c4c5bf0305a60b308e69aa3973b04c94",
+    "Q331/results.json": "e39839ea42048f935f2c74a04063d9f61e0969cd1b2a8fdb0f627474c63e749a",
+    "Q332/ledger.py": "5436aad1a64c15c56c6d5f2235f21d0aeb0459a5662b9b647f2ec9d8478a158b",
+    "source_note": "a5ad65999df2348d871fa977c422bd661fdf6df8366c14cd41fa447fb1b120be"
+  },
+  "q331_conditional_reference": {
+    "conditional_Q331_proxy_W_m2": {
+      "0": 1.267357281417159,
+      "233": 25.704290392554093
+    },
+    "conditional_Q331_complete_days_J_m2": 328403141.34250855,
+    "completed_days": 233,
+    "note": "Uniform hydrostatic dry-column Cp equivalence, not measured flux or geologic energy demand"
+  },
+  "material_screen": {
+    "min_example": {
+      "rho_kg_m3": 2500,
+      "cp_J_kg_K": 800,
+      "k_W_m_K": 1.7
+    },
+    "center_illustration": {
+      "rho_kg_m3": 3000,
+      "cp_J_kg_K": 826,
+      "k_W_m_K": 2.63
+    },
+    "max_example": {
+      "rho_kg_m3": 3100,
+      "cp_J_kg_K": 1100,
+      "k_W_m_K": 2.8
+    },
+    "volume_heat_capacity_min_J_m3_K": 2000000,
+    "volume_heat_capacity_max_J_m3_K": 3410000,
+    "note": "Declared conditional constant-property rectangle; not statistical nor exhaustive basalt bounds"
+  },
+  "hypotheses": {
+    "localized": {
+      "geometry": {
+        "f": 0.001,
+        "H_m": 1000,
+        "L_m": 10,
+        "cold_K": 250.0,
+        "hot_K": 300.0
+      },
+      "fH_m": 1.0,
+      "f_over_L_per_m": 0.0001,
+      "conditional_stock_J_m2": {
+        "low": 100000000.0,
+        "illustrated": 123900000.0,
+        "high": 170500000.0
+      },
+      "conditional_steady_area_mean_W_m2": {
+        "low": 0.008499999999999999,
+        "illustrated": 0.01315,
+        "high": 0.013999999999999999
+      },
+      "area_mean_ideal_steady_high_over_Q331_flux_scale": {
+        "0": 0.011046608722952376,
+        "233": 0.0005446561560810665
+      },
+      "local_steady_flux_W_m2_for_Q331_proxy_if_all_received": {
+        "0": 1267.357281417159,
+        "233": 25704.290392554092
+      },
+      "center_column_diffusion_time_s": 94220532.31939164,
+      "center_case": [
+        {
+          "t_s": 3600,
+          "Fo": 3.820823244552058e-05,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 0.01315,
+          "log10_path_J_m2": -2837.391342130228,
+          "path_ceiling_J_m2": null,
+          "log10_combined_J_m2": -2837.391342130228,
+          "combined_ceiling_J_m2": null,
+          "path_method": "positive heat-kernel upper bound",
+          "stock_limiting_this_upper_screen": false
+        },
+        {
+          "t_s": 86400,
+          "Fo": 0.0009169975786924939,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 0.01315,
+          "log10_path_J_m2": -113.47346691772844,
+          "path_ceiling_J_m2": 3.3614997421047654e-114,
+          "log10_combined_J_m2": -113.47346691772844,
+          "combined_ceiling_J_m2": 3.3614997421047654e-114,
+          "path_method": "positive heat-kernel upper bound",
+          "stock_limiting_this_upper_screen": false
+        },
+        {
+          "t_s": 2592000,
+          "Fo": 0.027509927360774816,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 0.01315,
+          "log10_path_J_m2": 0.3988265429278293,
+          "path_ceiling_J_m2": 2.505108513687625,
+          "log10_combined_J_m2": 0.3988265429278293,
+          "combined_ceiling_J_m2": 2.505108513687625,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": false
+        },
+        {
+          "t_s": 20131200,
+          "Fo": 0.2136604358353511,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 0.01315,
+          "log10_path_J_m2": 4.947872676014166,
+          "path_ceiling_J_m2": 88689.59588070329,
+          "log10_combined_J_m2": 4.947872676014166,
+          "combined_ceiling_J_m2": 88689.59588070329,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": false
+        }
+      ],
+      "rectangle_loose_upper": [
+        {
+          "t_s": 3600,
+          "Fo_at_fast_path_corner": 5.039999999999999e-05,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 0.013999999999999999,
+          "log10_path_upper_J_m2": -2150.0338011810218,
+          "path_upper_J_m2": null,
+          "log10_joint_upper_J_m2": -2150.0338011810218,
+          "joint_upper_J_m2": null,
+          "path_method": "positive heat-kernel upper bound",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 86400,
+          "Fo_at_fast_path_corner": 0.0012096,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 0.013999999999999999,
+          "log10_path_upper_J_m2": -84.8651316186166,
+          "path_upper_J_m2": 1.3641696445019528e-85,
+          "log10_joint_upper_J_m2": -84.8651316186166,
+          "joint_upper_J_m2": 1.3641696445019528e-85,
+          "path_method": "positive heat-kernel upper bound",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 2592000,
+          "Fo_at_fast_path_corner": 0.036288,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 0.013999999999999999,
+          "log10_path_upper_J_m2": 1.4244801290196476,
+          "path_upper_J_m2": 26.575419519420095,
+          "log10_joint_upper_J_m2": 1.4244801290196476,
+          "joint_upper_J_m2": 26.575419519420095,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 20131200,
+          "Fo_at_fast_path_corner": 0.2818368,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 0.013999999999999999,
+          "log10_path_upper_J_m2": 5.106261279150652,
+          "path_upper_J_m2": 127720.69677533123,
+          "log10_joint_upper_J_m2": 5.106261279150652,
+          "joint_upper_J_m2": 127720.69677533123,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        }
+      ],
+      "loose_cumulative_upper_fraction_of_Q331_233d_scale": 0.00038891435768004647
+    },
+    "distributed": {
+      "geometry": {
+        "f": 0.1,
+        "H_m": 10,
+        "L_m": 0.1,
+        "cold_K": 250.0,
+        "hot_K": 300.0
+      },
+      "fH_m": 1.0,
+      "f_over_L_per_m": 1.0,
+      "conditional_stock_J_m2": {
+        "low": 100000000.0,
+        "illustrated": 123900000.0,
+        "high": 170500000.0
+      },
+      "conditional_steady_area_mean_W_m2": {
+        "low": 85.0,
+        "illustrated": 131.5,
+        "high": 139.99999999999997
+      },
+      "area_mean_ideal_steady_high_over_Q331_flux_scale": {
+        "0": 110.46608722952375,
+        "233": 5.446561560810664
+      },
+      "local_steady_flux_W_m2_for_Q331_proxy_if_all_received": {
+        "0": 12.673572814171589,
+        "233": 257.0429039255409
+      },
+      "center_column_diffusion_time_s": 9422.053231939166,
+      "center_case": [
+        {
+          "t_s": 3600,
+          "Fo": 0.38208232445520574,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 131.5,
+          "log10_path_J_m2": 5.435656408096995,
+          "path_ceiling_J_m2": 272681.9606975862,
+          "log10_combined_J_m2": 5.435656408096995,
+          "combined_ceiling_J_m2": 272681.9606975862,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": false
+        },
+        {
+          "t_s": 86400,
+          "Fo": 9.169975786924937,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 131.5,
+          "log10_path_J_m2": 7.047473467874318,
+          "path_ceiling_J_m2": 11155099.999999998,
+          "log10_combined_J_m2": 7.047473467874318,
+          "combined_ceiling_J_m2": 11155099.999999998,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": false
+        },
+        {
+          "t_s": 2592000,
+          "Fo": 275.0992736077481,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 131.5,
+          "log10_path_J_m2": 8.532297556495282,
+          "path_ceiling_J_m2": 340641500.0000005,
+          "log10_combined_J_m2": 8.093071306376062,
+          "combined_ceiling_J_m2": 123900000.0,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": true
+        },
+        {
+          "t_s": 20131200,
+          "Fo": 2136.6043583535106,
+          "available_J_m2": 123900000.0,
+          "steady_average_ceiling_W_m2": 131.5,
+          "log10_path_J_m2": 9.42276153769676,
+          "path_ceiling_J_m2": 2647046300.000005,
+          "log10_combined_J_m2": 8.093071306376062,
+          "combined_ceiling_J_m2": 123900000.0,
+          "path_method": "fixed-face analytical cumulative",
+          "stock_limiting_this_upper_screen": true
+        }
+      ],
+      "rectangle_loose_upper": [
+        {
+          "t_s": 3600,
+          "Fo_at_fast_path_corner": 0.5039999999999998,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 139.99999999999997,
+          "log10_path_upper_J_m2": 5.529859174353381,
+          "path_upper_J_m2": 338734.29931708716,
+          "log10_joint_upper_J_m2": 5.529859174353381,
+          "joint_upper_J_m2": 338734.29931708716,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 86400,
+          "Fo_at_fast_path_corner": 12.095999999999998,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 139.99999999999997,
+          "log10_path_upper_J_m2": 7.0766161739516,
+          "path_upper_J_m2": 11929333.333333345,
+          "log10_joint_upper_J_m2": 7.0766161739516,
+          "joint_upper_J_m2": 11929333.333333345,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 2592000,
+          "Fo_at_fast_path_corner": 362.87999999999994,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 139.99999999999997,
+          "log10_path_upper_J_m2": 8.55956352052849,
+          "path_upper_J_m2": 362713333.3333338,
+          "log10_joint_upper_J_m2": 8.231724383328517,
+          "joint_upper_J_m2": 170500000.0,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        },
+        {
+          "t_s": 20131200,
+          "Fo_at_fast_path_corner": 2818.3679999999995,
+          "max_possible_stock_J_m2": 170500000.0,
+          "max_steady_average_W_m2": 139.99999999999997,
+          "log10_path_upper_J_m2": 9.449972016038176,
+          "path_upper_J_m2": 2818201333.3333354,
+          "log10_joint_upper_J_m2": 8.231724383328517,
+          "joint_upper_J_m2": 170500000.0,
+          "path_method": "fixed-face analytical cumulative",
+          "independent_maxima_not_one_material": true
+        }
+      ],
+      "loose_cumulative_upper_fraction_of_Q331_233d_scale": 0.5191789557889057
+    }
+  },
+  "necessary_inequalities": {
+    "f_times_H_m_needed_from_stock_only": {
+      "low_C": 3.2840314134250854,
+      "illustrated_C": 2.650549970480295,
+      "high_C": 1.926118131041106
+    },
+    "f_over_L_per_m_needed_for_ideal_steady_flux": {
+      "0": {
+        "low_k": 0.014910085663731282,
+        "illustrated_k": 0.009637697957544935,
+        "high_k": 0.009052552010122564
+      },
+      "233": {
+        "low_k": 0.30240341638298934,
+        "illustrated_k": 0.19546988891676115,
+        "high_k": 0.18360207423252922
+      }
+    }
+  },
+  "gas_port_illustration": {
+    "conditional_net_species_change_kg_m2": {
+      "co2": 6.613891958254044,
+      "n2": 0.4313407798709932,
+      "ar": 0.12940223396425665,
+      "o2": -7.269387909160981e-05,
+      "co": 0.014378025983130094
+    },
+    "assumed_single_positive_stream_T_K": 290.0,
+    "assumed_negative_stream_T_K": 271.21932135031716,
+    "different_reference_records": [
+      {
+        "reference_K": 200.0,
+        "advected_J_m2_by_species": {
+          "co2": 467251.19533401116,
+          "n2": 40343.49853289353,
+          "ar": 6059.826153156441,
+          "o2": -4.722141188942137,
+          "co": 1345.463741546725
+        },
+        "net_advected_J_m2": 514995.2616204189
+      },
+      {
+        "reference_K": 250.0,
+        "advected_J_m2_by_species": {
+          "co2": 214970.82747147177,
+          "n2": 17932.975780809276,
+          "ar": 2693.256068069529,
+          "o2": -1.4095045543055842,
+          "co": 598.1617021069129
+        },
+        "net_advected_J_m2": 236193.81151790317
+      }
+    ],
+    "gauge_shift_J_m2": -278801.45010251575,
+    "gauge_shift_expected_J_m2": -278801.45010251575,
+    "same_T0_reference_sensible_input_above_existing_air_J_m2": 112353.82399112188,
+    "note": "Net species updates treated as illustrative minimal separate streams; real gross streams and temperatures unknown; do not add sensible part again."
+  },
+  "external_heat": {
+    "J_m2_per_W_m2_per_86400_s": 86400,
+    "radiation_value_not_assigned": true
+  },
+  "decision": "No real heat rate, reservoir geometry or geologic calibration follows. Two specified cold-passive hypotheses cannot provide the complete conditional Q331 energy proxy from their finite stores alone."
+}
