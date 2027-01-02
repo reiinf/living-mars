@@ -16,62 +16,69 @@ permissions: {}
 concurrency:
   group: living-mars-checkpoint-pages
   cancel-in-progress: false
-
 jobs:
   build:
     if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.MARS_CHECKPOINT_PAGES == 'enabled')
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     outputs:
-      built: ${{ steps.plan.outputs.needed }}
+      built: ${{ steps.package.outputs.built }}
       generated: ${{ steps.package.outputs.generated }}
       world: ${{ steps.package.outputs.world }}
+      prior: ${{ steps.package.outputs.prior }}
+      release: ${{ steps.package.outputs.release }}
+      end: ${{ steps.package.outputs.end }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
           package-manager-cache: false
-      - name: Skip unchanged archive on scheduled checks
-        id: plan
+      - name: Install exact local browser and locked driver, esbuild
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            node .github/checkpoints/policy.mjs .
-          else
-            echo 'needed=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Install exact local browser and locked driver
-        if: steps.plan.outputs.needed == 'true'
-        run: |
           bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
-          echo "NODE_PATH=$RUNNER_TEMP/mars-tools/node_modules" >> "$GITHUB_ENV"
-          echo "MARS_CHECKPOINT_CHROMIUM=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/mars-build-tools"
+          cp docs/research/Q-318/runtime-lock/package*.json "$RUNNER_TEMP/mars-build-tools/"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --prefix "$RUNNER_TEMP/mars-build-tools" --ignore-scripts --no-audit --no-fund
+          test "$("$RUNNER_TEMP/mars-build-tools/node_modules/.bin/esbuild" --version)" = 0.25.12
       - name: Verify the canonical model and packaging safeguards
-        if: steps.plan.outputs.needed == 'true'
         run: |
+          set -euo pipefail
           env -u MARS_CHECKPOINT_CHROMIUM npm test
           node --test .github/checkpoints/publication.test.mjs
-      - name: Build a fresh static artifact at real UTC
-        if: steps.plan.outputs.needed == 'true'
+          node --test docs/research/Q-317/test.mjs
+          python -B docs/research/Q-319/test_retention.py
+      - name: Actual real-UTC precomputed root and previous runtime retention
         id: package
-        run: node .github/checkpoints/site.mjs . "$RUNNER_TEMP/site"
-      - name: Compare staged website and complete snapshot against a fresh browser replay
-        if: steps.plan.outputs.needed == 'true'
-        run: node .github/checkpoints/smoke.mjs "$RUNNER_TEMP/site"
-      - name: Upload only this tested site (one-day retention)
-        if: steps.plan.outputs.needed == 'true'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        env:
+          Q318_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$Q318_SOURCE_COMMIT"
+          node docs/research/Q-318/extract-preview.mjs index.html "$RUNNER_TEMP/preview.webp"
+          bash docs/research/Q-319/run-production.sh . "$RUNNER_TEMP/precomputed" "$RUNNER_TEMP/preview.webp" "$RUNNER_TEMP/mars-build-tools/node_modules/.bin/esbuild" "$RUNNER_TEMP/mars-build-tools/node_modules/playwright" "$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell"
+          python -B docs/research/Q-319/retain-runtime.py . "$RUNNER_TEMP/precomputed"
+          node docs/research/Q-319/release-outputs.mjs "$RUNNER_TEMP/precomputed"
+      - name: Upload exactly one tested Pages site (one-day retention)
+        if: steps.package.outputs.built == 'true' && github.run_attempt == '1' && vars.MARS_CHECKPOINT_PAGES == 'enabled' && (github.event_name != 'workflow_dispatch' || inputs.operation == 'publish')
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
-          path: ${{ runner.temp }}/site
+          path: ${{ steps.package.outputs.site }}
           name: github-pages
           retention-days: 1
-          include-hidden-files: true # allowlisted .nojekyll only, from isolated stage
-
+          include-hidden-files: true
+      - name: Upload bounded verification receipts only (one-day retention)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: precomputed-verification-receipts
+          path: ${{ runner.temp }}/q319-receipts
+          retention-days: 1
+          if-no-files-found: error
   deploy:
     needs: build
     if: needs.build.outputs.built == 'true' && github.run_attempt == '1' && github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/main' && vars.MARS_CHECKPOINT_PAGES == 'enabled' && (github.event_name != 'workflow_dispatch' || inputs.operation == 'publish')
@@ -85,11 +92,13 @@ jobs:
       name: github-pages
       url: ${{ steps.release.outputs.page_url }}
     steps:
-      - name: Check Pages source, newest code and archive age, without changing settings
+      - name: Check Pages source, newest code, previous release and archive age
         env:
           GH_TOKEN: ${{ github.token }}
           BUILT_AT: ${{ needs.build.outputs.generated }}
           WORLD: ${{ needs.build.outputs.world }}
+          PRIOR: ${{ needs.build.outputs.prior }}
+          END: ${{ needs.build.outputs.end }}
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow || { echo 'Pages source must already be GitHub Actions'; exit 1; }
@@ -97,6 +106,7 @@ jobs:
           test "$current" = "$GITHUB_SHA" || { echo 'Newer code is available; start a fresh run'; exit 1; }
           age=$(( $(date -u +%s) - $(date -u -d "$BUILT_AT" +%s) ))
           (( age >= 0 && age < 21600 )) || { echo 'Staged snapshot is stale; start a fresh run'; exit 1; }
+          (( END > $(date -u +%s)*1000 + 300000 )) || { echo 'Playback coverage expired or about to expire'; exit 1; }
           curl --fail --silent --show-error --retry 2 --connect-timeout 8 --max-time 25 --max-filesize 131072 \
             -H 'Cache-Control: no-cache' "https://reiinf.github.io/living-mars/data/checkpoints/index.json?run=$GITHUB_RUN_ID" \
             -o "$RUNNER_TEMP/previous-index.json"
@@ -108,6 +118,16 @@ jobs:
                !Number.isInteger(p.lastCompletedDay) || p.lastCompletedDay<0 || p.lastCompletedDay>36525 ||
                (p.worldSha256===process.env.WORLD && stamp>built)) throw Error("Newer or unreadable public index; no deploy");
           ' "$RUNNER_TEMP/previous-index.json"
+          status=$(curl --silent --show-error --retry 2 --connect-timeout 8 --max-time 25 --max-filesize 1048576 \
+            -H 'Accept-Encoding: identity' -H 'Cache-Control: no-cache' \
+            -o "$RUNNER_TEMP/previous-active.json" -w '%{http_code}' \
+            "https://reiinf.github.io/living-mars/docs/research/Q-295/active.json?run=$GITHUB_RUN_ID")
+          if [[ "$PRIOR" == absent ]]; then
+            test "$status" = 404 || { echo 'Initial release already exists or could not verify absence'; exit 1; }
+          else
+            test "$status" = 200
+            test "$(sha256sum "$RUNNER_TEMP/previous-active.json" | cut -d' ' -f1)" = "$PRIOR" || { echo 'Visible runtime changed; do not deploy'; exit 1; }
+          fi
       - name: Publish this run’s verified artifact
         id: release
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
