@@ -16,6 +16,7 @@ node "$P/capture-static.cjs" "$W/runtime-site" "$R" "$W/build" "$CHROME" "$UTC"
 node "$P/integrate-bootstrap.mjs" "$W/runtime-site" "$W/build" "$W/producer"
 node "$R/docs/research/Q-321/prepare-early-globe.mjs" "$R" "$W/runtime-site" "$W/build" "$ES" > "$W/early-globe-proof.json"
 node "$R/docs/research/Q-322/prepare-shell.mjs" "$R" "$W/runtime-site" "$W/build" "$ES" > "$W/normal-shell-proof.json"
+node "$R/docs/research/Q-323/prepare-first-frame.mjs" "$R" "$W/runtime-site" "$W/build" "$ES" "$PW" "$CHROME" > "$W/first-frame-proof.json"
 python -B "$P/audit-graph.py" "$W/runtime-site" "$W/build" "$ES" "$W/graph-audit"
 node "$P/direct-root.mjs" "$W/runtime-site/docs/research/Q-308/view/index.html" "$W/direct-root.html" > "$W/direct-root-proof.json"
 node "$R/docs/research/Q-319/verify-status.cjs" "$W/direct-root.html" "$PW" "$CHROME" > "$W/status-filter-proof.json"
@@ -24,3 +25,4 @@ python -B "$P/stage-preview.py" "$R" "$W/producer" "$PR" "$W/build" "$CHAIN" "$W
 
 SITE=$(node -p "require('$W/stage/stage-receipt.json').previewSite")
 node "$R/docs/research/Q-322/verify-lag.cjs" "$SITE" "$W/build/release/rows.json.gz" "$PW" "$CHROME" > "$W/lag-proof.json"
+node "$R/docs/research/Q-323/verify-first-frame.cjs" "$SITE" "$PW" "$CHROME" > "$W/first-frame-browser.json"
