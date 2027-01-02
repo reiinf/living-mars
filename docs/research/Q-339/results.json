@@ -1,0 +1,724 @@
+{
+  "block": "Q339",
+  "base_commit": "ea4d958b82fccb8d9a47b0f55f7b3054e9386f0b",
+  "sha256_inputs": {
+    "protocol": "ffb0278d7990d9c9f47ed624d321c0ef9e481831496c920d1a52ef1ead27e107",
+    "SUPPLEMENT.md": "7b361fedc1ab5bc13d8dbf49cd6cc623991d19decfdbf0d75e92711a803a0537",
+    "H2O-H2O-CIA.h5": "40bbc31bf1b85734fe691fc3a343f55a560e6195268efc5c99e5ae5a21383e76",
+    "H2O-N2-CIA.h5": "9e30d6dba802c1467b3ca6ad6c3823f73136de6d2493341cf84a9953c27db755",
+    "fixture.json": "41a6884b9823f485ed8d7b088b66f950c6e7c7d0e94a10dbaddcf374129138fa",
+    "hdf.py": "05e576574bbe3d924d019bc807af30c3951f53f38f80c065cbf45e4030d3428b",
+    "transfer.py": "5613c344b430767b1147a4bab508d38ee463013092d309baf850cb0c3dce4b96",
+    "Q338/run.py": "98333b95e40e17256f064ba65ce9908b93f806f9c1552367b8b4f5b34d93495c",
+    "Q338/results.json": "27c6ae523c5acb4c52203e06ae1c190e1ea58758b6b2bfbbeca4f7b81c3c3a72",
+    "H2O-k.h5": "58d3a255175ddff572ed8f1c68c856769197cc10ff374072a7f29198e9015075",
+    "profile.nc": "d2adfadb24ae527a4719904a5b658d3f75b97be083c567ce6afe08fff51a271f",
+    "modern-dry-moist.nc": "901ef9b142ae9f563504536aa938cac299c5ac4879dcf3024cbc63d76ea9532a",
+    "500hPa-dry-moist.nc": "640eb16d44d2fcc2c88254e1cd07bcc6dcab12150543f9f3aa7cfc928a93f56d",
+    "CO2-k.h5": "3af1ca7d40eb3a89842c9cf012fb2b80ba1dfab3616f1c9673ccee6408391a6d",
+    "CO2-CO2-CIA.h5": "0cde97a34609831c1c30a903aeef57094372f3c31b251acb85511cf5f46c7ad6"
+  },
+  "Q89_data_DOI": "10.34474/data.jmsj.21118705",
+  "comparison_to_independent_LBL_not_measurement": true,
+  "species_masses_kg_mol": {
+    "CO2": 0.0440095,
+    "N2": 0.0280134,
+    "H2O": 0.01801528
+  },
+  "xCO2": 0.953,
+  "g_m_s2": 3.72,
+  "wavelength_cells": 607,
+  "dry_ranks": 8,
+  "wet_random_pairs": 64,
+  "wet_comonotonic_ranks": 8,
+  "ground_250K_ideal_black_flux_in_our_band_W_m2": 221.49899858684742,
+  "ground_250K_ideal_black_flux_in_reference_LW_band_W_m2": 221.242906967672,
+  "controls": {
+    "single_gas_reduction_max_error_W_m2": 1.7763568394002505e-15,
+    "random_overlap_factorization_abs_error": 1.3877787807814457e-17,
+    "inherited_ray_and_Planck_controls": {
+      "max_Planck_bin_total_minus_sigmaT4_W_m2": 2.1553400983975735e-06,
+      "transparent": {
+        "OLR_W_m2": 40.0,
+        "down_surface_W_m2": 0.0,
+        "up_surface_W_m2": 40.0,
+        "down_top_W_m2": 0.0,
+        "net_divergence_W_m2": 0.0,
+        "boundary_flux_identity_residual_W_m2": 0.0
+      },
+      "isothermal": {
+        "OLR_W_m2": 40.0,
+        "down_surface_W_m2": 34.83737815579424,
+        "up_surface_W_m2": 40.0,
+        "down_top_W_m2": 0.0,
+        "net_divergence_W_m2": 34.83737815579424,
+        "boundary_flux_identity_residual_W_m2": 0.0
+      },
+      "isothermal_expected_down_W_m2": 34.83737815579424,
+      "opaque": {
+        "OLR_W_m2": 9.0,
+        "down_surface_W_m2": 4.999999999999999,
+        "up_surface_W_m2": 40.0,
+        "down_top_W_m2": 0.0,
+        "net_divergence_W_m2": -26.0,
+        "boundary_flux_identity_residual_W_m2": 0.0
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile": "6hPa",
+      "surface_Pa": 676.2999877929688,
+      "top_Pa": 0.04223811253905296,
+      "native_interfaces": 102,
+      "resulting_layers": 204,
+      "source_H2O_VMR_min_max": [
+        1.0000000116860974e-07,
+        0.0015242999652400613
+      ],
+      "line_pressure_clamped_layers": 1,
+      "line_pressure_clamped_mass_fraction": 0.00013505283802229433,
+      "reference": {
+        "dry": {
+          "OLR_W_m2": 208.04386582966495,
+          "down_surface_W_m2": 39.09998134125223,
+          "up_surface_W_m2": 221.45719155444618,
+          "down_top_W_m2": 0.0
+        },
+        "moist": {
+          "OLR_W_m2": 207.9304551582554,
+          "down_surface_W_m2": 45.45022784686104,
+          "up_surface_W_m2": 221.45721336791,
+          "down_top_W_m2": 0.0
+        }
+      },
+      "reference_moist_minus_dry_W_m2": {
+        "OLR_W_m2": -0.11341067140955374,
+        "down_surface_W_m2": 6.350246505608808
+      },
+      "column_diagnostics": {
+        "dry": {
+          "whole_gas_pressure_column_kg_m2": 181.78971765602947,
+          "species_columns_kg_m2": {
+            "CO2": 176.2566021181589,
+            "N2": 5.533115537870582,
+            "H2O": 0.0
+          },
+          "max_mass_identity_residual_kg_m2": 0.0,
+          "min_max_mixture_kg_per_mol": [
+            0.0432576833,
+            0.0432576833
+          ],
+          "max_H2O_centered_VMR": 0.0,
+          "cold_pressure_mass_fraction": 0.016150183371219144,
+          "cold_H2O_column_fraction": null
+        },
+        "moist": {
+          "whole_gas_pressure_column_kg_m2": 181.78971765602947,
+          "species_columns_kg_m2": {
+            "CO2": 176.2629367282154,
+            "N2": 5.515008487994233,
+            "H2O": 0.011772439819833199
+          },
+          "max_mass_identity_residual_kg_m2": 0.0,
+          "min_max_mixture_kg_per_mol": [
+            0.04324258026527753,
+            0.04325768230018799
+          ],
+          "max_H2O_centered_VMR": 0.001510587462689729,
+          "cold_pressure_mass_fraction": 0.016150183371219144,
+          "cold_H2O_column_fraction": 1.0386233180477751e-05
+        }
+      },
+      "cases": {
+        "dry": {
+          "no_cold": {
+            "no_water_lines": {
+              "OLR_W_m2": 207.28155485351263,
+              "down_surface_W_m2": 40.332185737051425,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 26.11474200371667,
+              "boundary_flux_identity_residual_W_m2": 6.595765600359016e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.762310976152321,
+                "down_surface_W_m2": 1.2322043957991937
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": 0.0,
+                "down_surface_W_m2": 1.4210854715202004e-14
+              }
+            }
+          },
+          "clamp_200K": {
+            "no_water_lines": {
+              "OLR_W_m2": 207.2815464533672,
+              "down_surface_W_m2": 40.332190920213385,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 26.114738786733202,
+              "boundary_flux_identity_residual_W_m2": 6.416915609985807e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7623193762977394,
+                "down_surface_W_m2": 1.2322095789611538
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": 2.842170943040401e-14,
+                "down_surface_W_m2": 1.4210854715202004e-14
+              }
+            }
+          },
+          "double_clamp_stress": {
+            "no_water_lines": {
+              "OLR_W_m2": 207.2815380532413,
+              "down_surface_W_m2": 40.33219610336108,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 26.114735569754984,
+              "boundary_flux_identity_residual_W_m2": 4.66423774603264e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7623277764236605,
+                "down_surface_W_m2": 1.2322147621088462
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": -2.842170943040401e-14,
+                "down_surface_W_m2": -7.105427357601002e-15
+              }
+            }
+          }
+        },
+        "moist": {
+          "no_cold": {
+            "random": {
+              "OLR_W_m2": 207.15310026854092,
+              "down_surface_W_m2": 44.59781508340435,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 30.251916765097803,
+              "boundary_flux_identity_residual_W_m2": -1.243623259927773e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7773548897144735,
+                "down_surface_W_m2": -0.8524127634566909
+              },
+              "both_absolute_reference_within5": true
+            }
+          },
+          "clamp_200K": {
+            "random": {
+              "OLR_W_m2": 207.15309189500627,
+              "down_surface_W_m2": 44.59781954925738,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 30.251912857416173,
+              "boundary_flux_identity_residual_W_m2": -2.1524448889920222e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7773632632491285,
+                "down_surface_W_m2": -0.8524082976036595
+              },
+              "both_absolute_reference_within5": true
+            },
+            "comonotonic": {
+              "OLR_W_m2": 207.169188946748,
+              "down_surface_W_m2": 44.28822934359421,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 29.958419703494815,
+              "boundary_flux_identity_residual_W_m2": 3.0211076695874084e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7612662115074045,
+                "down_surface_W_m2": -1.1619985032668296
+              },
+              "both_absolute_reference_within5": true
+            },
+            "no_water_lines": {
+              "OLR_W_m2": 207.28153564135826,
+              "down_surface_W_m2": 40.33268638185916,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 26.115223436369998,
+              "boundary_flux_identity_residual_W_m2": 3.241764495731658e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.6489195168971378,
+                "down_surface_W_m2": -5.117541465001878
+              },
+              "both_absolute_reference_within5": false
+            },
+            "random_partial_continuum": {
+              "OLR_W_m2": 207.15306928165418,
+              "down_surface_W_m2": 44.599920300439486,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 30.253990995246276,
+              "boundary_flux_identity_residual_W_m2": 3.865050640650125e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7773858766012154,
+                "down_surface_W_m2": -0.8503075464215542
+              },
+              "both_absolute_reference_within5": true
+            }
+          },
+          "double_clamp_stress": {
+            "random": {
+              "OLR_W_m2": 207.153083521491,
+              "down_surface_W_m2": 44.59782401509914,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 30.251908949742695,
+              "boundary_flux_identity_residual_W_m2": 1.9957993591113166e-15,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -0.7773716367643999,
+                "down_surface_W_m2": -0.8524038317618974
+              },
+              "both_absolute_reference_within5": true
+            }
+          }
+        }
+      },
+      "paired": {
+        "no_cold": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.12845458497170625,
+              "down_surface_W_m2": 4.265629346352924
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": -0.015043913562152511,
+              "down_surface_W_m2": -2.0846171592558846
+            },
+            "both_paired_errors_within5": true,
+            "both_wet_errors_within5": true,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": true
+          }
+        },
+        "clamp_200K": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.12845455836094288,
+              "down_surface_W_m2": 4.265628629043995
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": -0.01504388695138914,
+              "down_surface_W_m2": -2.0846178765648133
+            },
+            "both_paired_errors_within5": true,
+            "both_wet_errors_within5": true,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": true
+          },
+          "comonotonic": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.11235750661921884,
+              "down_surface_W_m2": 3.956038423380825
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 0.001053164790334904,
+              "down_surface_W_m2": -2.3942080822279834
+            },
+            "both_paired_errors_within5": true,
+            "both_wet_errors_within5": true,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": true
+          },
+          "no_water_lines": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -1.0812008952143515e-05,
+              "down_surface_W_m2": 0.0004954616457766292
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 0.1133998594006016,
+              "down_surface_W_m2": -6.349751043963032
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          },
+          "random_partial_continuum": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.12847717171302975,
+              "down_surface_W_m2": 4.2677293802261005
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": -0.015066500303476005,
+              "down_surface_W_m2": -2.082517125382708
+            },
+            "both_paired_errors_within5": true,
+            "both_wet_errors_within5": true,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": true
+          }
+        },
+        "double_clamp_stress": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.1284545317502932,
+              "down_surface_W_m2": 4.265627911738065
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": -0.015043860340739457,
+              "down_surface_W_m2": -2.0846185938707436
+            },
+            "both_paired_errors_within5": true,
+            "both_wet_errors_within5": true,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": true
+          }
+        }
+      },
+      "random_minus_comonotonic_W_m2": {
+        "OLR_W_m2": -0.016097051741724044,
+        "down_surface_W_m2": 0.3095902056631701
+      },
+      "water_lines_on_minus_off_at_identical_moist_stock_W_m2": {
+        "OLR_W_m2": -0.12844374635199074,
+        "down_surface_W_m2": 4.2651331673982185
+      },
+      "partial_continuum": {
+        "missing_spectral_cells": 23,
+        "black_flux_outside_table_wavelengths_W_m2": 0.0021186422422279014,
+        "max_column_H2O_self_tau": 1.4605575715406215e-05,
+        "max_column_actual_H2O_N2_tau": 3.9649230111742465e-05,
+        "partial_minus_lines_only_W_m2": {
+          "OLR_W_m2": -2.2613352086864325e-05,
+          "down_surface_W_m2": 0.002100751182105398
+        },
+        "includes_H2O_CO2": false
+      },
+      "conditional_absorption_only": true,
+      "humidity_domain_physically_validated": false,
+      "live_change_permitted": false
+    },
+    {
+      "profile": "500hPa",
+      "surface_Pa": 50000.0,
+      "top_Pa": 0.8485100269317627,
+      "native_interfaces": 101,
+      "resulting_layers": 202,
+      "source_H2O_VMR_min_max": [
+        1.0000000116860974e-07,
+        0.0015242999652400613
+      ],
+      "line_pressure_clamped_layers": 0,
+      "line_pressure_clamped_mass_fraction": 0.0,
+      "reference": {
+        "dry": {
+          "OLR_W_m2": 132.96894451117606,
+          "down_surface_W_m2": 118.30711078344336,
+          "up_surface_W_m2": 221.45712347876588,
+          "down_top_W_m2": 0.0
+        },
+        "moist": {
+          "OLR_W_m2": 114.2835323757067,
+          "down_surface_W_m2": 181.6175966483532,
+          "up_surface_W_m2": 221.45708198835672,
+          "down_top_W_m2": 0.0
+        }
+      },
+      "reference_moist_minus_dry_W_m2": {
+        "OLR_W_m2": -18.685412135469363,
+        "down_surface_W_m2": 63.31048586490985
+      },
+      "column_diagnostics": {
+        "dry": {
+          "whole_gas_pressure_column_kg_m2": 13440.632120960501,
+          "species_columns_kg_m2": {
+            "CO2": 13031.540939202881,
+            "N2": 409.0911817576189,
+            "H2O": 0.0
+          },
+          "max_mass_identity_residual_kg_m2": 0.0,
+          "min_max_mixture_kg_per_mol": [
+            0.0432576833,
+            0.0432576833
+          ],
+          "max_H2O_centered_VMR": 0.0,
+          "cold_pressure_mass_fraction": 0.42642915958464156,
+          "cold_H2O_column_fraction": null
+        },
+        "moist": {
+          "whole_gas_pressure_column_kg_m2": 13440.632120960501,
+          "species_columns_kg_m2": {
+            "CO2": 13032.293925997794,
+            "N2": 406.93882047095906,
+            "H2O": 1.3993744917463211
+          },
+          "max_mass_identity_residual_kg_m2": 1.8189894035458565e-12,
+          "min_max_mixture_kg_per_mol": [
+            0.04324258026527753,
+            0.04325768230018799
+          ],
+          "max_H2O_centered_VMR": 0.0015105874626897275,
+          "cold_pressure_mass_fraction": 0.42642915958464156,
+          "cold_H2O_column_fraction": 0.0028111365243068506
+        }
+      },
+      "cases": {
+        "dry": {
+          "no_cold": {
+            "no_water_lines": {
+              "OLR_W_m2": 135.07820245183427,
+              "down_surface_W_m2": 118.08021438122415,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 31.659418246211043,
+              "boundary_flux_identity_residual_W_m2": 8.239849774716035e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 2.1092579406582104,
+                "down_surface_W_m2": -0.2268964022192108
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": 2.842170943040401e-14,
+                "down_surface_W_m2": 0.0
+              }
+            }
+          },
+          "clamp_200K": {
+            "no_water_lines": {
+              "OLR_W_m2": 131.89551389363953,
+              "down_surface_W_m2": 118.60907174197342,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 29.00558704876561,
+              "boundary_flux_identity_residual_W_m2": 8.582631133569052e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -1.0734306175365305,
+                "down_surface_W_m2": 0.30196095853006
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": 0.0,
+                "down_surface_W_m2": -1.4210854715202004e-14
+              }
+            }
+          },
+          "double_clamp_stress": {
+            "no_water_lines": {
+              "OLR_W_m2": 130.431343615068,
+              "down_surface_W_m2": 119.05287526661228,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 27.985220294832924,
+              "boundary_flux_identity_residual_W_m2": 7.606935914505897e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": -2.5376008961080743,
+                "down_surface_W_m2": 0.7457644831689123
+              },
+              "both_absolute_reference_within5": true,
+              "minus_Q338_dry_W_m2": {
+                "OLR_W_m2": -2.842170943040401e-14,
+                "down_surface_W_m2": 0.0
+              }
+            }
+          }
+        },
+        "moist": {
+          "no_cold": {
+            "random": {
+              "OLR_W_m2": 119.27456015401442,
+              "down_surface_W_m2": 171.32691959285023,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 69.10248116001728,
+              "boundary_flux_identity_residual_W_m2": 4.728639355078279e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 4.991027778307725,
+                "down_surface_W_m2": -10.290677055502982
+              },
+              "both_absolute_reference_within5": false
+            }
+          },
+          "clamp_200K": {
+            "random": {
+              "OLR_W_m2": 116.93367941315269,
+              "down_surface_W_m2": 171.34307670674607,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 66.77775753305133,
+              "boundary_flux_identity_residual_W_m2": 1.733162224848428e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 2.65014703744599,
+                "down_surface_W_m2": -10.274519941607139
+              },
+              "both_absolute_reference_within5": false
+            },
+            "comonotonic": {
+              "OLR_W_m2": 117.32789820925198,
+              "down_surface_W_m2": 169.87830307303955,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 65.7072026954441,
+              "boundary_flux_identity_residual_W_m2": 6.58275517428919e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 3.0443658335452852,
+                "down_surface_W_m2": -11.739293575313667
+              },
+              "both_absolute_reference_within5": false
+            },
+            "no_water_lines": {
+              "OLR_W_m2": 131.89507141443488,
+              "down_surface_W_m2": 118.61219650205102,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 29.00826932963851,
+              "boundary_flux_identity_residual_W_m2": 5.684818935036695e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 17.611539038728182,
+                "down_surface_W_m2": -63.00540014630219
+              },
+              "both_absolute_reference_within5": false
+            },
+            "random_partial_continuum": {
+              "OLR_W_m2": 116.81916141019485,
+              "down_surface_W_m2": 171.99942052995945,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 67.31958335330687,
+              "boundary_flux_identity_residual_W_m2": 1.9990085975418737e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 2.535629034488153,
+                "down_surface_W_m2": -9.618176118393762
+              },
+              "both_absolute_reference_within5": false
+            }
+          },
+          "double_clamp_stress": {
+            "random": {
+              "OLR_W_m2": 115.9631623668379,
+              "down_surface_W_m2": 171.35765962579538,
+              "up_surface_W_m2": 221.49899858684745,
+              "down_top_W_m2": 0.0,
+              "net_divergence_W_m2": 65.82182340578585,
+              "boundary_flux_identity_residual_W_m2": 1.0969090219470345e-14,
+              "signed_reference_error_W_m2": {
+                "OLR_W_m2": 1.6796299911312076,
+                "down_surface_W_m2": -10.259937022557835
+              },
+              "both_absolute_reference_within5": false
+            }
+          }
+        }
+      },
+      "paired": {
+        "no_cold": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -15.803642297819849,
+              "down_surface_W_m2": 53.24670521162608
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 2.8817698376495144,
+              "down_surface_W_m2": -10.063780653283771
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          }
+        },
+        "clamp_200K": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -14.961834480486843,
+              "down_surface_W_m2": 52.73400496477265
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 3.7235776549825204,
+              "down_surface_W_m2": -10.576480900137199
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          },
+          "comonotonic": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -14.567615684387548,
+              "down_surface_W_m2": 51.26923133106612
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 4.117796451081816,
+              "down_surface_W_m2": -12.041254533843727
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          },
+          "no_water_lines": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -0.0004424792046506809,
+              "down_surface_W_m2": 0.0031247600775969886
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 18.684969656264713,
+              "down_surface_W_m2": -63.30736110483225
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          },
+          "random_partial_continuum": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -15.07635248344468,
+              "down_surface_W_m2": 53.39034878798603
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 3.6090596520246834,
+              "down_surface_W_m2": -9.920137076923822
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          }
+        },
+        "double_clamp_stress": {
+          "random": {
+            "moist_minus_dry_W_m2": {
+              "OLR_W_m2": -14.468181248230081,
+              "down_surface_W_m2": 52.3047843591831
+            },
+            "shift_minus_source_shift_W_m2": {
+              "OLR_W_m2": 4.217230887239282,
+              "down_surface_W_m2": -11.005701505726748
+            },
+            "both_paired_errors_within5": false,
+            "both_wet_errors_within5": false,
+            "both_dry_errors_within5": true,
+            "all_numerical_screen_pass": false
+          }
+        }
+      },
+      "random_minus_comonotonic_W_m2": {
+        "OLR_W_m2": -0.39421879609929533,
+        "down_surface_W_m2": 1.4647736337065282
+      },
+      "water_lines_on_minus_off_at_identical_moist_stock_W_m2": {
+        "OLR_W_m2": -14.961392001282192,
+        "down_surface_W_m2": 52.730880204695055
+      },
+      "partial_continuum": {
+        "missing_spectral_cells": 23,
+        "black_flux_outside_table_wavelengths_W_m2": 0.0021186422422279014,
+        "max_column_H2O_self_tau": 0.1391147840204459,
+        "max_column_actual_H2O_N2_tau": 0.3542639863280745,
+        "partial_minus_lines_only_W_m2": {
+          "OLR_W_m2": -0.11451800295783698,
+          "down_surface_W_m2": 0.6563438232133763
+        },
+        "includes_H2O_CO2": false
+      },
+      "conditional_absorption_only": true,
+      "humidity_domain_physically_validated": false,
+      "live_change_permitted": false
+    }
+  ],
+  "physical_domain_pass": false,
+  "decision": "Conditional two-gas fixed-state LW diagnostic. Air-broadened water lines without matched continuum are not a CO2-broadened source model. No validation of cold CO2 CIA, weather, or 144/193/223 mbar. Do not change IX."
+}

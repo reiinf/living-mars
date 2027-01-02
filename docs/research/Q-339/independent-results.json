@@ -1,0 +1,425 @@
+{
+  "block": "Q339",
+  "method": "netCDF-direct, coherent-column product-of-path-averages + independent Planck integral, line-only and separate H2O-self/N2-only continuum",
+  "units": "W m^-2 unless stated",
+  "controls": {
+    "explicit_product_rays": 0.05997964879350625,
+    "factorized": 0.05997964879350624,
+    "incorrect_per_layer_shuffle": 0.03500535324338191
+  },
+  "cases": {
+    "6hPa": {
+      "reference": {
+        "dry": {
+          "OLR": 208.04386582966495,
+          "ground_down": 39.09998134125223,
+          "ground_up": 221.45719155444618
+        },
+        "moist": {
+          "OLR": 207.9304551582554,
+          "ground_down": 45.45022784686104,
+          "ground_up": 221.45721336791
+        }
+      },
+      "reference_moist_minus_dry": {
+        "OLR": -0.11341067140955374,
+        "ground_down": 6.350246505608808,
+        "ground_up": 2.1813463803255217e-05
+      },
+      "layers": 204,
+      "actual_surface_Pa": 676.2999877929688,
+      "cold_pressure_mass_fraction": 0.016150183371219144,
+      "line_lowP_clamped_layers": 1,
+      "line_lowP_clamped_mass_fraction": 0.00013505283802229433,
+      "states": {
+        "dry_random_no_cold": {
+          "absolute": {
+            "OLR": 207.28155484677114,
+            "ground_down": 40.33218573573963,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7623109828938084,
+            "ground_down": 1.2322043944873968,
+            "ground_up": 0.04180702519730062
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "dry_random_clamp": {
+          "absolute": {
+            "OLR": 207.28154644662573,
+            "ground_down": 40.332190918901595,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7623193830392268,
+            "ground_down": 1.232209577649364,
+            "ground_up": 0.04180702519730062
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "dry_random_double": {
+          "absolute": {
+            "OLR": 207.28153804649986,
+            "ground_down": 40.332196102049295,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.762327783165091,
+            "ground_down": 1.2322147607970635,
+            "ground_up": 0.04180702519730062
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "moist_random_no_cold": {
+          "absolute": {
+            "OLR": 207.15310026180362,
+            "ground_down": 44.59781508195384,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7773548964517829,
+            "ground_down": -0.8524127649072,
+            "ground_up": 0.04178521173349736
+          },
+          "both_absolute_within_5_W_m2": true,
+          "moist_minus_dry": {
+            "OLR": -0.12845458496752826,
+            "ground_down": 4.265629346214212,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": -0.01504391355797452,
+            "ground_down": -2.084617159394597,
+            "ground_up": -2.1813463803255217e-05
+          },
+          "both_paired_errors_within_5_W_m2": true
+        },
+        "moist_random_clamp": {
+          "absolute": {
+            "OLR": 207.15309188826893,
+            "ground_down": 44.597819547806864,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7773632699864663,
+            "ground_down": -0.8524082990541757,
+            "ground_up": 0.04178521173349736
+          },
+          "both_absolute_within_5_W_m2": true,
+          "moist_minus_dry": {
+            "OLR": -0.1284545583567933,
+            "ground_down": 4.265628628905269,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": -0.015043886947239571,
+            "ground_down": -2.0846178767035397,
+            "ground_up": -2.1813463803255217e-05
+          },
+          "both_paired_errors_within_5_W_m2": true
+        },
+        "moist_random_double": {
+          "absolute": {
+            "OLR": 207.15308351475372,
+            "ground_down": 44.597824013648626,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7773716435016809,
+            "ground_down": -0.8524038332124135,
+            "ground_up": 0.04178521173349736
+          },
+          "both_absolute_within_5_W_m2": true,
+          "moist_minus_dry": {
+            "OLR": -0.12845453174614363,
+            "ground_down": 4.265627911599331,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": -0.015043860336589887,
+            "ground_down": -2.084618594009477,
+            "ground_up": -2.1813463803255217e-05
+          },
+          "both_paired_errors_within_5_W_m2": true
+        },
+        "moist_comonotonic_clamp": {
+          "absolute": {
+            "OLR": 207.16918894001017,
+            "ground_down": 44.28822934215376,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7612662182452254,
+            "ground_down": -1.1619985047072774,
+            "ground_up": 0.04178521173349736
+          },
+          "both_absolute_within_5_W_m2": true,
+          "moist_minus_dry": {
+            "OLR": -0.11235750661555244,
+            "ground_down": 3.956038423252167,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 0.0010531647940013045,
+            "ground_down": -2.3942080823566414,
+            "ground_up": -2.1813463803255217e-05
+          },
+          "both_paired_errors_within_5_W_m2": true
+        },
+        "moist_self_N2_clamp": {
+          "absolute": {
+            "OLR": 207.1530692749169,
+            "ground_down": 44.59992029898889,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -0.7773858833384963,
+            "ground_down": -0.8503075478721485,
+            "ground_up": 0.04178521173349736
+          },
+          "both_absolute_within_5_W_m2": true,
+          "moist_minus_dry": {
+            "OLR": -0.12847717170882333,
+            "ground_down": 4.267729380087296,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": -0.015066500299269592,
+            "ground_down": -2.0825171255215125,
+            "ground_up": -2.1813463803255217e-05
+          },
+          "both_paired_errors_within_5_W_m2": true
+        }
+      },
+      "reference_moist_minus_dry_column_LW_cooling": 6.236814020735451,
+      "h2o_column_kg_m2": 0.011772439819833176,
+      "self_N2_continuum": {
+        "omits_CO2": true,
+        "black_ground_flux_spectral_centers_outside": 0.0021186422421589934,
+        "minus_line_only": {
+          "OLR": -2.2613352030020906e-05,
+          "ground_down": 0.0021007511820272384,
+          "ground_up": 0.0
+        },
+        "max_column_tau_by_component": {
+          "H2O-H2O-CIA.h5": 1.460557571540639e-05,
+          "H2O-N2-CIA.h5": 3.96492301117425e-05
+        },
+        "included_spectral_cells": 584
+      },
+      "moist_composition_H2O_lines_off_clamp": {
+        "OLR": 207.28153563461674,
+        "ground_down": 40.33268638054737,
+        "ground_up": 221.49899857964348
+      }
+    },
+    "500hPa": {
+      "reference": {
+        "dry": {
+          "OLR": 132.96894451117606,
+          "ground_down": 118.30711078344336,
+          "ground_up": 221.45712347876588
+        },
+        "moist": {
+          "OLR": 114.2835323757067,
+          "ground_down": 181.6175966483532,
+          "ground_up": 221.45708198835672
+        }
+      },
+      "reference_moist_minus_dry": {
+        "OLR": -18.685412135469363,
+        "ground_down": 63.31048586490985,
+        "ground_up": -4.149040915990554e-05
+      },
+      "layers": 202,
+      "actual_surface_Pa": 50000.0,
+      "cold_pressure_mass_fraction": 0.42642915958464156,
+      "line_lowP_clamped_layers": 0,
+      "line_lowP_clamped_mass_fraction": 0.0,
+      "states": {
+        "dry_random_no_cold": {
+          "absolute": {
+            "OLR": 135.0782024474409,
+            "ground_down": 118.08021437738363,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 2.1092579362648394,
+            "ground_down": -0.22689640605973693,
+            "ground_up": 0.041875100877604154
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "dry_random_clamp": {
+          "absolute": {
+            "OLR": 131.89551388934973,
+            "ground_down": 118.60907173811572,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -1.0734306218263328,
+            "ground_down": 0.30196095467235295,
+            "ground_up": 0.041875100877604154
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "dry_random_double": {
+          "absolute": {
+            "OLR": 130.4313436108258,
+            "ground_down": 119.05287526274012,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": -2.53760090035027,
+            "ground_down": 0.7457644792967528,
+            "ground_up": 0.041875100877604154
+          },
+          "both_absolute_within_5_W_m2": true
+        },
+        "moist_random_no_cold": {
+          "absolute": {
+            "OLR": 119.2745601501351,
+            "ground_down": 171.32691958727787,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 4.991027774428403,
+            "ground_down": -10.290677061075343,
+            "ground_up": 0.04191659128676406
+          },
+          "both_absolute_within_5_W_m2": false,
+          "moist_minus_dry": {
+            "OLR": -15.8036422973058,
+            "ground_down": 53.246705209894245,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 2.8817698381635637,
+            "ground_down": -10.063780655015606,
+            "ground_up": 4.149040915990554e-05
+          },
+          "both_paired_errors_within_5_W_m2": false
+        },
+        "moist_random_clamp": {
+          "absolute": {
+            "OLR": 116.93367940934945,
+            "ground_down": 171.34307670117315,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 2.650147033642753,
+            "ground_down": -10.274519947180067,
+            "ground_up": 0.04191659128676406
+          },
+          "both_absolute_within_5_W_m2": false,
+          "moist_minus_dry": {
+            "OLR": -14.961834480000277,
+            "ground_down": 52.73400496305743,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 3.723577655469086,
+            "ground_down": -10.57648090185242,
+            "ground_up": 4.149040915990554e-05
+          },
+          "both_paired_errors_within_5_W_m2": false
+        },
+        "moist_random_double": {
+          "absolute": {
+            "OLR": 115.96316236306625,
+            "ground_down": 171.357659620222,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 1.6796299873595473,
+            "ground_down": -10.259937028131219,
+            "ground_up": 0.04191659128676406
+          },
+          "both_absolute_within_5_W_m2": false,
+          "moist_minus_dry": {
+            "OLR": -14.468181247759546,
+            "ground_down": 52.30478435748188,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 4.2172308877098175,
+            "ground_down": -11.005701507427972,
+            "ground_up": 4.149040915990554e-05
+          },
+          "both_paired_errors_within_5_W_m2": false
+        },
+        "moist_comonotonic_clamp": {
+          "absolute": {
+            "OLR": 117.32789820543593,
+            "ground_down": 169.87830306751425,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 3.04436582972923,
+            "ground_down": -11.739293580838961,
+            "ground_up": 0.04191659128676406
+          },
+          "both_absolute_within_5_W_m2": false,
+          "moist_minus_dry": {
+            "OLR": -14.5676156839138,
+            "ground_down": 51.269231329398536,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 4.117796451555563,
+            "ground_down": -12.041254535511314,
+            "ground_up": 4.149040915990554e-05
+          },
+          "both_paired_errors_within_5_W_m2": false
+        },
+        "moist_self_N2_clamp": {
+          "absolute": {
+            "OLR": 116.81916140639535,
+            "ground_down": 171.9994205243652,
+            "ground_up": 221.49899857964348
+          },
+          "minus_reference": {
+            "OLR": 2.5356290306886535,
+            "ground_down": -9.618176123988007,
+            "ground_up": 0.04191659128676406
+          },
+          "both_absolute_within_5_W_m2": false,
+          "moist_minus_dry": {
+            "OLR": -15.076352482954377,
+            "ground_down": 53.39034878624949,
+            "ground_up": 0.0
+          },
+          "paired_effect_error": {
+            "OLR": 3.6090596525149863,
+            "ground_down": -9.92013707866036,
+            "ground_up": 4.149040915990554e-05
+          },
+          "both_paired_errors_within_5_W_m2": false
+        }
+      },
+      "reference_moist_minus_dry_column_LW_cooling": 44.62511521984965,
+      "h2o_column_kg_m2": 1.399374491746322,
+      "self_N2_continuum": {
+        "omits_CO2": true,
+        "black_ground_flux_spectral_centers_outside": 0.0021186422421589934,
+        "minus_line_only": {
+          "OLR": -0.11451800295409953,
+          "ground_down": 0.65634382319206,
+          "ground_up": 0.0
+        },
+        "max_column_tau_by_component": {
+          "H2O-H2O-CIA.h5": 0.13911478402044722,
+          "H2O-N2-CIA.h5": 0.3542639863280765
+        },
+        "included_spectral_cells": 584
+      },
+      "moist_composition_H2O_lines_off_clamp": {
+        "OLR": 131.89507141014505,
+        "ground_down": 118.61219649819324,
+        "ground_up": 221.49899857964348
+      }
+    }
+  },
+  "supported_physical_validation": false
+}
