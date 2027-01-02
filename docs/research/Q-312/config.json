@@ -1,0 +1,22 @@
+{
+  "scope": "all accepted paths start from exact Q303 archive; forcing/time bracket held fixed; no pressure or desired sign is used in adaptive decision",
+  "source": "Q-303",
+  "sourceSol": 12,
+  "windowSeconds": 2400,
+  "windows": [
+    {"name": "before", "startLocalStep": 30},
+    {"name": "trigger", "startLocalStep": 35},
+    {"name": "after", "startLocalStep": 37}
+  ],
+  "fixedHEvent": [1200, 600, 300, 150, 75, 37.5],
+  "fixedHControls": [1200, 150, 37.5],
+  "adaptiveRelativeTolerances": [0.02, 0.005, 0.001],
+  "errorMetric": "max over all 18x10 raw stocks of abs(coarse-fine)/(floor+max(abs(coarse),abs(fine)))",
+  "stockFloors": [0.01, 0.01, 0.001, 100000, 0.01, 0.01, 0.001, 100000, 100000, 1],
+  "floorUnits": ["kg/m2","kg/m2","kg/m2","J/m2","kg/m2","kg/m2","kg/m2","J/m2","J/m2","kg/m2"],
+  "maxParentH": 1200,
+  "minParentH": 75,
+  "minAcceptedH": 37.5,
+  "maxDistinctTrialsPerAdaptiveCase": 256,
+  "decision": "accept two half steps only when coarse and both halves succeeded and error<=tolerance; otherwise split parent interval into halves, fail closed at min parent h or trial budget. No pressure sign input."
+}

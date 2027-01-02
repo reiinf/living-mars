@@ -1,0 +1,301 @@
+{
+  "status": "PASS",
+  "scope": "actual hosted seed+append raw, separately produced local verified presentation editions; no paired production release or remote writes",
+  "sourceCommit": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+  "rawPins": [
+    {
+      "runId": 53249785781,
+      "artifactId": 18445349155,
+      "zipBytes": 441748,
+      "zipSha256": "a8f1ba17dec0bdf1f6e672484e23fbfb1b8681ed0bf25a4c67edd092f928989e",
+      "proofSha256": "4821c6f6a7297edd7846dc9b762565cab46d64a2536b10d488e66c548a556e9f",
+      "manifestSha256": "5c2ffb2356a7668b6f5c8a918ff845cdbce7eb4c5a8b85882930977ad4691299",
+      "day": 224
+    },
+    {
+      "runId": 53253565718,
+      "artifactId": 18447857213,
+      "zipBytes": 443932,
+      "zipSha256": "d16a89b67330763bd974c9aae4e19926e36afb9d6ff34f4662c85ce8747b7814",
+      "proofSha256": "08074f7540d77987817a461b64eadaf2801aba5a1bfecc4f7d08be73288820a9",
+      "manifestSha256": "137ce9d9cd1fa833e770a5ae46d2227f5fca4018a0bc5701744d5a23c6bcbcf6",
+      "day": 225
+    }
+  ],
+  "commonHistoryRows": 225,
+  "newRawBytes": 4287,
+  "rawRestoredBytes": 1763685,
+  "commonRawBlocks": 3,
+  "commonRawStoredBytes": 99269,
+  "presentation": [
+    {
+      "descriptor": "049331af8d49b4f819f96ac0234ae26f659334c06591df73ce5b2fa27c48f639",
+      "generatedUtc": "2027-01-02T04:37:00.000Z",
+      "pointerSha256": "8dbe5b95cbaf40f9b915f1bd0dfa9322c556286cff71fdac62a070f677d75de5",
+      "files": 48,
+      "fileBytes": 1126640,
+      "poolFiles": 69,
+      "poolBytes": 3907340
+    },
+    {
+      "descriptor": "133031316dcc80d6986b9c68bbbfbecb875e02ccb2deb2fad3c29110f4f98831",
+      "generatedUtc": "2027-01-03T04:37:00.000Z",
+      "pointerSha256": "84a50dae6df56a36255b170f3c8a38666788fd49bf9b138f2127e538d0a0ff1d",
+      "files": 48,
+      "fileBytes": 1128267,
+      "poolFiles": 71,
+      "poolBytes": 3948875
+    }
+  ],
+  "sharedPresentationPoolFiles": 40,
+  "sharedPresentationPoolBytes": 2197934,
+  "assetsFiles": 87,
+  "assetsBytes": 28434561,
+  "wrapperFiles": 49,
+  "bundles": [
+    {
+      "zipSha256": "61b0324eb8f974e94a1d6aa20d10363b6d5c2b001bf9c30f04f463126092f3af",
+      "manifestSha256": "a226df133fbc2ff59162e468788a7b14162cecfa2f6aa17fec4015e0298104fc",
+      "bytes": 32515631,
+      "objects": 222,
+      "objectBytes": 32401801,
+      "manifestBytes": 64866
+    },
+    {
+      "zipSha256": "47bee598969d15990cc95389d94bb8da0f338679b2f73b098a1dbf58a4f4b275",
+      "manifestSha256": "0fdbf2446ec760438fc1974a9929978e771e3fd2b3e6e731714f1b16bd448d55",
+      "bytes": 32552160,
+      "objects": 225,
+      "objectBytes": 32434659,
+      "manifestBytes": 67877
+    },
+    {
+      "zipSha256": "51134e256bf657452747845652c01bdef0db2957df4e5a33b6f6afe12475156f",
+      "manifestSha256": "a84030f3b457469cd249eb541fb02710f611912cc458ffaae1af6c0a4a09957d",
+      "bytes": 34385888,
+      "objects": 261,
+      "objectBytes": 34229943,
+      "manifestBytes": 98401
+    },
+    {
+      "zipSha256": "c1a1f93ef570d8560afb812bf50419c55590156ae79d4b5c09f313b152f54e23",
+      "manifestSha256": "30cb9c79c21407870cffbf737a39570b5d59722b683b26b4ab481727417b9527",
+      "bytes": 34386382,
+      "objects": 262,
+      "objectBytes": 34230003,
+      "manifestBytes": 98615
+    }
+  ],
+  "thinGitPinnedBundle": {
+    "zipSha256": "2239633b0060132cb7ad0789aea21d4555bdd7a1ea383973184450cb6356c758",
+    "manifestSha256": "82fee9c314eafaca856d12a8892a548903f535b3947d46117666336ff2cc49e1",
+    "bytes": 6510833,
+    "objects": 174,
+    "objectBytes": 6383342,
+    "manifestBytes": 89087
+  },
+  "thinGitSourceCommit": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+  "thinSavedBytes": 27875055,
+  "storeCommitPeak": 99453679,
+  "retainedTwoBytes": 66938048,
+  "plans": {
+    "expired source and more days": "APPEND_VERIFIED_SUFFIX",
+    "same day docs-only": "SKIP_DOCS_ONLY_REUSE_VERIFIED_GENERATION",
+    "same day UI-only": "RENDERER_ONLY_REUSE_VERIFIED_RAW_AND_PRESENTATION_ROWS",
+    "same day projection changed": "REBUILD_PRESENTATION_FROM_VERIFIED_RAW_AND_FRESH_REQUIRED_ANCHORS",
+    "stale target": "STOP_STALE_TARGET",
+    "corrupt source": "STOP_CORRUPT_OR_UNVERIFIED",
+    "unknown source": "STOP_CORRUPT_OR_UNVERIFIED",
+    "identity changed": "STOP_IDENTITY_CHANGE_REQUIRES_DECISION",
+    "explicit new identity": "COLD_NEW_IDENTITY_SEPARATE_TRACK",
+    "all raw copies missing": "COLD_STAGE_NO_COMPATIBLE_PROOF_KEEP_OLD_PRESENTATION"
+  },
+  "quotaCases": [
+    {
+      "allowed": false,
+      "reason": "UNKNOWN_ACCOUNT_SHARED_USAGE_OR_NO_HARD_STOP"
+    },
+    {
+      "allowed": true,
+      "projectCeiling": 400000000,
+      "estimatedNew": 36122181,
+      "peak": 156122181,
+      "reason": "reserve included; recheck actual before each upload"
+    },
+    {
+      "allowed": false,
+      "projectCeiling": 400000000,
+      "estimatedNew": 36122181,
+      "peak": 426122181,
+      "reason": "reserve included; recheck actual before each upload"
+    }
+  ],
+  "synthetic": {
+    "rawCompressedPerDayCeiling": 538,
+    "uncompressedRawMetadataPerDayCeiling": 205,
+    "presentationRecordPerDayCeiling": 2171,
+    "presentationSurfacePerDayCeiling": 69,
+    "presentationRecentWindowOneEdition": 3624040,
+    "sharedCompressedAssetsWrappers": 28186468,
+    "oneUncompressedRendererCeiling": 1128267,
+    "rows": [
+      {
+        "modelDays": 1000,
+        "conditionalGrowthMultiplier": 1,
+        "rawHistoryBytes": 572432,
+        "metadataBytes": 410000,
+        "presentationHistoryBytes": 2383360,
+        "twoDetailedWindowsBytes": 7248080,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 42105450,
+        "actualSyntheticZipBytes": 41057564,
+        "threeGenerationTransientPeak": 126316350,
+        "accepted": true
+      },
+      {
+        "modelDays": 1000,
+        "conditionalGrowthMultiplier": 2,
+        "rawHistoryBytes": 1144864,
+        "metadataBytes": 820000,
+        "presentationHistoryBytes": 4766720,
+        "twoDetailedWindowsBytes": 14496160,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 52719322,
+        "actualSyntheticZipBytes": 51671436,
+        "threeGenerationTransientPeak": 158157966,
+        "accepted": true
+      },
+      {
+        "modelDays": 1000,
+        "conditionalGrowthMultiplier": 4,
+        "rawHistoryBytes": 2289728,
+        "metadataBytes": 1640000,
+        "presentationHistoryBytes": 9533440,
+        "twoDetailedWindowsBytes": 28992320,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 73947066,
+        "actualSyntheticZipBytes": 72899180,
+        "threeGenerationTransientPeak": 221841198,
+        "accepted": true
+      },
+      {
+        "modelDays": 10000,
+        "conditionalGrowthMultiplier": 1,
+        "rawHistoryBytes": 5414432,
+        "metadataBytes": 4100000,
+        "presentationHistoryBytes": 22543360,
+        "twoDetailedWindowsBytes": 7248080,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 70797450,
+        "actualSyntheticZipBytes": 69749564,
+        "threeGenerationTransientPeak": 212392350,
+        "accepted": true
+      },
+      {
+        "modelDays": 10000,
+        "conditionalGrowthMultiplier": 2,
+        "rawHistoryBytes": 10828864,
+        "metadataBytes": 8200000,
+        "presentationHistoryBytes": 45086720,
+        "twoDetailedWindowsBytes": 14496160,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 110103322,
+        "actualSyntheticZipBytes": 109055436,
+        "threeGenerationTransientPeak": 330309966,
+        "accepted": true
+      },
+      {
+        "modelDays": 10000,
+        "conditionalGrowthMultiplier": 4,
+        "rawHistoryBytes": 21657728,
+        "metadataBytes": 16400000,
+        "presentationHistoryBytes": 90173440,
+        "twoDetailedWindowsBytes": 28992320,
+        "fixedSharedAndTwoRenderers": 30443002,
+        "conservativeBundleEnvelope": 188715066,
+        "actualSyntheticZipBytes": null,
+        "threeGenerationTransientPeak": 566145198,
+        "accepted": false
+      }
+    ]
+  },
+  "rejects": [
+    {
+      "name": "thin missing trusted Git source",
+      "error": "thin archive requires trusted exact Git source"
+    },
+    {
+      "name": "thin stale commit",
+      "error": "wrong Git asset source or inventory"
+    },
+    {
+      "name": "thin altered Git asset bytes",
+      "error": "wrong Git asset content"
+    },
+    {
+      "name": "thin missing Git asset",
+      "error": "wrong Git asset source or inventory"
+    },
+    {
+      "name": "altered container vs trusted pin",
+      "error": "trusted container digest"
+    },
+    {
+      "name": "missing object even with repinned container",
+      "error": "unreachable/missing objects"
+    },
+    {
+      "name": "unexpected object repinned",
+      "error": "object inventory"
+    },
+    {
+      "name": "refuse overwrite restored destination",
+      "error": "destination exists"
+    },
+    {
+      "name": "rewritten historical raw row",
+      "error": "historical rewrite"
+    },
+    {
+      "name": "wrong raw parent order",
+      "error": "raw parent mismatch"
+    },
+    {
+      "name": "wrong presentation descriptor",
+      "error": "descriptor authority"
+    },
+    {
+      "name": "interrupt before catalog commit",
+      "error": "interruption before catalog commit; old intact"
+    },
+    {
+      "name": "no silent overwrite of interrupted candidate",
+      "error": "unreconciled candidate or unknown file"
+    },
+    {
+      "name": "cannot prune reachable previous",
+      "error": "reachable or stale prune"
+    },
+    {
+      "name": "stale writer",
+      "error": "stale catalog"
+    },
+    {
+      "name": "gross physical cap before new write",
+      "error": "store cap before staging"
+    },
+    {
+      "name": "postrename directory fsync ambiguity",
+      "error": "POSTRENAME_AMBIGUOUS: reconcile observed ['47bee598969d15990cc95389d94bb8da0f338679b2f73b098a1dbf58a4f4b275', '61b0324eb8f974e94a1d6aa20d10363b6d5c2b001bf9c30f0"
+    },
+    {
+      "name": "untrusted reconciliation choice",
+      "error": "untrusted observed catalog"
+    },
+    {
+      "name": "current durable bundle missing",
+      "error": "[Errno 2] No such file or directory: '<test-work>/store/51134e256bf657452747845652c01bdef0db2957df4e5a33b6f6afe12475156f.zip'"
+    }
+  ],
+  "checks": 2711
+}

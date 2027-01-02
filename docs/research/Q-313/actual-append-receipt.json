@@ -1,0 +1,129 @@
+{
+  "source": "authenticated GitHub API and actual hosted logs; independent raw ZIP comparison in verify-hosted-append.py",
+  "run": {
+    "id": 53253565718,
+    "path": ".github/workflows/checkpoint-proof-shadow.yml",
+    "workflow_id": 477445647,
+    "head_branch": "mars-shadow/q294-jan02",
+    "head_sha": "42e278e0a2e215330c186be1631a703aa435c30b",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "event": "push",
+    "created_at": "2027-01-02T05:21:36Z",
+    "updated_at": "2027-01-02T05:23:25Z"
+  },
+  "artifact": [
+    {
+      "id": 18447857213,
+      "name": "living-mars-checkpoint-shadow-v1-jan02-53253565718",
+      "size_in_bytes": 443932,
+      "digest": "sha256:d16a89b67330763bd974c9aae4e19926e36afb9d6ff34f4662c85ce8747b7814",
+      "created_at": "2027-01-02T05:22:35Z",
+      "expires_at": "2027-01-05T05:22:34Z",
+      "expired": false
+    }
+  ],
+  "buildReceipt": {
+    "status": "verified-shadow-only",
+    "operation": "append",
+    "series": "jan02",
+    "sequence": 2,
+    "compatEpoch": 1,
+    "artifactName": "living-mars-checkpoint-shadow-v1-jan02-53253565718",
+    "result": {
+      "runId": 53253565718,
+      "mode": "warm-suffix-daily",
+      "generatedUtc": "2027-01-02T05:22:26.713Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 225,
+      "manifestSha": "137ce9d9cd1fa833e770a5ae46d2227f5fca4018a0bc5701744d5a23c6bcbcf6",
+      "proofSha": "08074f7540d77987817a461b64eadaf2801aba5a1bfecc4f7d08be73288820a9",
+      "archivePaths": 226,
+      "historyBytes": 840289,
+      "proofBytes": 43907,
+      "producerSteps": 1,
+      "independentSteps": 1,
+      "newPaths": 1,
+      "prior": {
+        "runId": 53249785781,
+        "artifactId": 18445349155,
+        "artifactDigest": "sha256:a8f1ba17dec0bdf1f6e672484e23fbfb1b8681ed0bf25a4c67edd092f928989e",
+        "manifestSha256": "5c2ffb2356a7668b6f5c8a918ff845cdbce7eb4c5a8b85882930977ad4691299",
+        "day": 224
+      },
+      "coldReason": null,
+      "incompatible": null
+    },
+    "uploadBudget": {
+      "rawProofBytes": 884196,
+      "files": 228,
+      "conservativeZipBytes": 1139448,
+      "maxZipBytes": 4194304,
+      "retentionDays": 3
+    },
+    "local": {
+      "inventory": {
+        "files": 381,
+        "bytes": 30065554,
+        "inventorySha": "93d564935d46e6892a5568730113ec4dea01c35e4a8a351d6329767996a48d97"
+      },
+      "smoke": {
+        "renderer": "true",
+        "mode": "static",
+        "tip": 225,
+        "comparedSamples": 3,
+        "fullGenesisReplay": false,
+        "hits": 1
+      }
+    },
+    "boundaryBefore": {
+      "mainHead": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+      "shadowHead": "42e278e0a2e215330c186be1631a703aa435c30b",
+      "baseSha": "35583333c247d31c7b0909171360e4e0fe91cc23",
+      "mainBranchUntouchedByShadowPathScope": true,
+      "liveWorkflowId": 471245545,
+      "liveRunsOnShadowSha": 0,
+      "pagesBuildType": "workflow",
+      "pagesBranch": "main"
+    },
+    "boundaryAfter": {
+      "mainHead": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+      "shadowHead": "42e278e0a2e215330c186be1631a703aa435c30b",
+      "baseSha": "35583333c247d31c7b0909171360e4e0fe91cc23",
+      "mainBranchUntouchedByShadowPathScope": true,
+      "liveWorkflowId": 471245545,
+      "liveRunsOnShadowSha": 0,
+      "pagesBuildType": "workflow",
+      "pagesBranch": "main"
+    }
+  },
+  "roundtripReceipt": {
+    "status": "PASS",
+    "scope": "current shadow round-trip ONLY, not prior eligibility",
+    "runId": 53253565718,
+    "artifactId": 18447857213,
+    "artifactDigest": "sha256:d16a89b67330763bd974c9aae4e19926e36afb9d6ff34f4662c85ce8747b7814",
+    "proofSha": "08074f7540d77987817a461b64eadaf2801aba5a1bfecc4f7d08be73288820a9",
+    "manifestSha": "137ce9d9cd1fa833e770a5ae46d2227f5fca4018a0bc5701744d5a23c6bcbcf6",
+    "historyPaths": 226,
+    "zipBytes": 443932,
+    "attempts": 1,
+    "mode": "warm-suffix-daily",
+    "series": "jan02",
+    "compatEpoch": 1,
+    "mainBefore": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+    "mainAfter": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+    "mainRefUnchanged": true,
+    "boundary": {
+      "mainHead": "d2040ae6da47ac5e7ebac74bd1bee737a50ab243",
+      "shadowHead": "42e278e0a2e215330c186be1631a703aa435c30b",
+      "baseSha": "35583333c247d31c7b0909171360e4e0fe91cc23",
+      "mainBranchUntouchedByShadowPathScope": true,
+      "liveWorkflowId": 471245545,
+      "liveRunsOnShadowSha": 0,
+      "pagesBuildType": "workflow",
+      "pagesBranch": "main"
+    }
+  }
+}
