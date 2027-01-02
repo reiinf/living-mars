@@ -1,0 +1,112 @@
+# INACTIVE: copy only to an explicitly authorized isolated shadow branch,
+# never to main or a publishing-source branch; see README.
+name: Living Mars checkpoint proof shadow
+'on':
+  push:
+    branches:
+      - 'mars-shadow/q294-*'
+    paths:
+      - 'docs/research/Q-294/shadow-request.json'
+permissions: {}
+concurrency:
+  group: living-mars-q294-shadow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'reiinf/living-mars' && github.event_name == 'push' && github.run_attempt == '1' && startsWith(github.ref, 'refs/heads/mars-shadow/q294-')
+    runs-on: ubuntu-24.04 # standard hosted public-repository runner only
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      pages: read # only read publishing-source metadata; no deploy
+    outputs:
+      run_build: ${{ steps.plan.outputs.run_build }}
+      operation: ${{ steps.plan.outputs.operation }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      proof_sha: ${{ steps.build.outputs.proof_sha }}
+      manifest_sha: ${{ steps.build.outputs.manifest_sha }}
+      history_count: ${{ steps.build.outputs.history_count }}
+      main_before: ${{ steps.build.outputs.main_before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify the exact Q287 shadow derivation
+        run: python3 -B docs/research/Q-294/derive-shadow.py --check
+      - name: Check public repo, branch-only diff, request, Pages source and run limits
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node docs/research/Q-294/shadow-run.mjs plan .
+      - name: Install exact local browser and locked driver
+        if: steps.plan.outputs.run_build == 'true'
+        run: |
+          bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
+          echo "NODE_PATH=$RUNNER_TEMP/mars-tools/node_modules" >> "$GITHUB_ENV"
+          echo "MARS_CHECKPOINT_CHROMIUM=$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - name: Check canonical publication safeguards locally
+        if: steps.plan.outputs.run_build == 'true'
+        run: node --test .github/checkpoints/publication.test.mjs
+      - name: Build and verify shadow-only proof at runner UTC
+        if: steps.plan.outputs.run_build == 'true'
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node docs/research/Q-294/shadow-run.mjs build . "$RUNNER_TEMP/shadow-bundle"
+      - name: Upload the sealed isolated proof only
+        if: steps.plan.outputs.run_build == 'true'
+        id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/shadow-bundle/proof
+          retention-days: 3
+          if-no-files-found: error
+          overwrite: false
+          include-hidden-files: false
+          archive: true
+      - name: Optional bounded interruption probe (manual cancel or fail closed)
+        if: steps.plan.outputs.operation == 'cancel-probe'
+        run: |
+          echo 'Verified shadow proof uploaded. Cancel this SHADOW run now if testing cancellation. Otherwise it intentionally fails after 60s.'
+          sleep 60
+          exit 1
+
+  roundtrip:
+    needs: build
+    if: needs.build.outputs.run_build == 'true' && needs.build.outputs.operation != 'cancel-probe'
+    runs-on: ubuntu-24.04 # standard hosted public-repository runner only
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify the exact Q287 shadow derivation
+        run: python3 -B docs/research/Q-294/derive-shadow.py --check
+      - name: Authenticate download and reattest exact uploaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          EXPECTED_ARTIFACT_DIGEST: ${{ needs.build.outputs.artifact_digest }}
+          EXPECTED_PROOF_SHA: ${{ needs.build.outputs.proof_sha }}
+          EXPECTED_MANIFEST_SHA: ${{ needs.build.outputs.manifest_sha }}
+          EXPECTED_HISTORY_COUNT: ${{ needs.build.outputs.history_count }}
+          EXPECTED_MAIN_BEFORE: ${{ needs.build.outputs.main_before }}
+        run: node docs/research/Q-294/shadow-verify.mjs .
