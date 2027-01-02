@@ -1,0 +1,673 @@
+{
+  "sourceCommit": "0e909b19bc73cefc08643bd7a13baac7bd5144ca",
+  "inputPins": {
+    "src/airclimate.js": "42dc94fd3539918bf2dbc9ad82d92203a5162c6eadc1d88b0571c03aa4aa4157",
+    "src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "src/climate.js": "56edd534558d180c637b8a9c2541f7cf83182769f33c65ce155c1ed138cc8f5c",
+    "src/co2-response.js": "40c319b78af54cab5c31e61fb074ec1dada9bf3e01fa19a0cd21d7eb1be06d6c",
+    "src/geochemistry.js": "c051e0c1e9304b972ded2a82cce299df9a899411c6fc579c05c9ace7d1b2a5cb",
+    "src/geology.js": "06927afce3ad3ffa80418aaa82da00ad41091154d1ace109b1f02616dfc5f23c",
+    "src/hydroclimate.js": "da00306e01143e42027cdff607f5ea85dd3c267efb9e09ec9683ac3d88ca447b",
+    "src/hydrology-coupled.js": "ae1f6228619f512f0e2447138a07f02622ba5b020ec3a95185c6d29b227e7a2b",
+    "src/hydrology.js": "d9e14f92c287728721fb2a7d48f3c75a255bf14d8fab94b119b6fc620be0aa48",
+    "src/nacl-liquidus.js": "ee5f8c39560350dd754ef633a7d6f70ee61f76004e3d0ccd462cf129d77ce1c2",
+    "src/observation-clock.js": "2e01d092b9c0eac4c39b527514f1a39a05225fa84728f8e4bfa1c261b9495fef",
+    "src/solar.js": "ff6577fc81206d579cee8ef4584998bfc71e4fd5e5b11d3e3aabe4ed95e2a140",
+    "src/species-escape.js": "36b37e890fe2c14b2d4b8691c409cbba96994b4d5a80227cd8a7440e29dd9a58",
+    "src/world.js": "b74c7febe56c3533bea6b57f827154665b92a761ded62e09b111600d6e1c7869",
+    "data/world.json": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "docs/research/Q-281/graph-codec.mjs": "790c34a1b7c39a7a5f46437f9a0bdfd7283c0b8df6a92ccf22a7703f71267da6",
+    "docs/research/Q-13/energy/opacity.json": "b0f6532a80606f118468a0fd04efe8e754f3c9015f0757e5978f059fac64b9f1",
+    "docs/research/Q-13/energy/non-gray.mjs": "36ad6efd3e296d83e0eaee3a75b122091986ee19472c808d3e73f74a2930e43c"
+  },
+  "actualIX": {
+    "modelAge": 233.78300520833332,
+    "displayDay": 234,
+    "temperatureC": -1.9093743153359677,
+    "temperatureK": 271.240625684664,
+    "pressureMbar": 144.42803742171094,
+    "CO2PartialMbar": 128.5194802354161,
+    "CO2MoleFraction": 0.8898513233975205,
+    "CO2WeightMbarEq": 133.1597270883243,
+    "meanMolarMassGmol": 42.47589109032111,
+    "dailyOpeningAge": 233,
+    "followingWholeStep": {
+      "weather": 1.0336766192250624,
+      "k": 0.01240411943070075,
+      "greenhouseInputCO2Mbar": 128.57081407219292,
+      "clippedCO2Mbar": 100,
+      "fitTargetK": 6.861651730285928,
+      "fallbackTargetK": 0.4857038392272796,
+      "fullTargetK": 7.347355569513208,
+      "fitDailyK": 0.08511274755434109,
+      "fallbackDailyK": 0.006024728429725052,
+      "greenhouseDailyK": 0.09113747598406614,
+      "geologicalHeatDailyK": 0.6935820993114572,
+      "relaxationCoolingDailyK": -0.7575111555811774,
+      "netDeltaTemperatureK": 0.027208419714345844,
+      "nextPressureMbar": 144.48591203430496,
+      "nextTemperatureC": -1.9034702299684736
+    }
+  },
+  "history": {
+    "firstAbove100DailyEndpointInput": {
+      "openingAge": 137,
+      "openingCO2Mbar": 99.97255370976183,
+      "followingEndpointCO2Mbar": 100.33862934963506
+    },
+    "firstAbove100StoredIntegerDay": {
+      "age": 138,
+      "partialMbar": 100.33862934963506
+    },
+    "historySamplesCount": 234,
+    "lowFallbackDailyCount": 0,
+    "highFallbackDailyCount": 97,
+    "fixedHistoryHighFallbackCountIncludesCurrentDayNextEndpoint": true
+  },
+  "historicalAnchorRows": [
+    {
+      "modelAge": 0,
+      "displayDay": 1,
+      "temperatureC": -63,
+      "temperatureK": 210.14999999999998,
+      "pressureMbar": 6.36,
+      "CO2PartialMbar": 6.059402467699221,
+      "CO2MoleFraction": 0.9527362370596258,
+      "CO2WeightMbarEq": 6.131699499568604,
+      "meanMolarMassGmol": 43.49059716983367,
+      "dailyOpeningAge": 0,
+      "followingWholeStep": {
+        "weather": 0.9091323778535576,
+        "k": 0.010909588534242691,
+        "greenhouseInputCO2Mbar": 7.139496358369051,
+        "clippedCO2Mbar": 7.139496358369051,
+        "fitTargetK": 0.21292208678298152,
+        "fallbackTargetK": 0,
+        "fullTargetK": 0.21292208678298152,
+        "fitDailyK": 0.0023228923566546425,
+        "fallbackDailyK": 0,
+        "greenhouseDailyK": 0.0023228923566546425,
+        "geologicalHeatDailyK": 0.7145780489928962,
+        "relaxationCoolingDailyK": 0,
+        "netDeltaTemperatureK": 0.7169009413495502,
+        "nextPressureMbar": 7.5794916528353085,
+        "nextTemperatureC": -62.28309905865045
+      }
+    },
+    {
+      "modelAge": 32,
+      "displayDay": 33,
+      "temperatureC": -42.04411042376917,
+      "temperatureK": 231.10588957623082,
+      "pressureMbar": 42.63073944193055,
+      "CO2PartialMbar": 38.22468654580511,
+      "CO2MoleFraction": 0.8966461066872381,
+      "CO2WeightMbarEq": 39.50292588497072,
+      "meanMolarMassGmol": 42.58543651769446,
+      "dailyOpeningAge": 32,
+      "followingWholeStep": {
+        "weather": 1.0402049677156104,
+        "k": 0.012482459612587326,
+        "greenhouseInputCO2Mbar": 39.15548716742609,
+        "clippedCO2Mbar": 39.15548716742609,
+        "fitTargetK": 3.635202103415992,
+        "fallbackTargetK": 0,
+        "fullTargetK": 3.635202103415992,
+        "fitDailyK": 0.04537626343948261,
+        "fallbackDailyK": 0,
+        "greenhouseDailyK": 0.04537626343948261,
+        "geologicalHeatDailyK": 0.8009927923393432,
+        "relaxationCoolingDailyK": -0.26158104528114107,
+        "netDeltaTemperatureK": 0.5847880104976824,
+        "nextPressureMbar": 43.68011570284358,
+        "nextTemperatureC": -41.45932241327149
+      }
+    },
+    {
+      "modelAge": 100,
+      "displayDay": 101,
+      "temperatureC": -16.482809463416373,
+      "temperatureK": 256.6671905365836,
+      "pressureMbar": 93.63029967279562,
+      "CO2PartialMbar": 83.46203433878829,
+      "CO2MoleFraction": 0.8913998420432085,
+      "CO2WeightMbarEq": 86.42473716239812,
+      "meanMolarMassGmol": 42.500822343617315,
+      "dailyOpeningAge": 100,
+      "followingWholeStep": {
+        "weather": 0.9680168767995037,
+        "k": 0.011616202521594045,
+        "greenhouseInputCO2Mbar": 83.9733145694368,
+        "clippedCO2Mbar": 83.9733145694368,
+        "fitTargetK": 6.164025885549478,
+        "fallbackTargetK": 0,
+        "fullTargetK": 6.164025885549478,
+        "fitDailyK": 0.07160257303489082,
+        "fallbackDailyK": 0,
+        "greenhouseDailyK": 0.07160257303489082,
+        "geologicalHeatDailyK": 0.7128720256662678,
+        "relaxationCoolingDailyK": -0.5403531060085334,
+        "netDeltaTemperatureK": 0.2441214926926243,
+        "nextPressureMbar": 94.20670915136698,
+        "nextTemperatureC": -16.23868797072375
+      }
+    },
+    {
+      "modelAge": 150,
+      "displayDay": 151,
+      "temperatureC": -7.508042736415924,
+      "temperatureK": 265.64195726358406,
+      "pressureMbar": 117.86738896580083,
+      "CO2PartialMbar": 104.9604202369379,
+      "CO2MoleFraction": 0.890495845864475,
+      "CO2WeightMbarEq": 108.72351406772574,
+      "meanMolarMassGmol": 42.486261173825795,
+      "dailyOpeningAge": 150,
+      "followingWholeStep": {
+        "weather": 0.8966614177366153,
+        "k": 0.010759937012839385,
+        "greenhouseInputCO2Mbar": 105.2975570534459,
+        "clippedCO2Mbar": 100,
+        "fitTargetK": 6.861651730285928,
+        "fallbackTargetK": 0.0900584699085803,
+        "fullTargetK": 6.951710200194508,
+        "fitDailyK": 0.07383094042191696,
+        "fallbackDailyK": 0.0009690234636890151,
+        "greenhouseDailyK": 0.07479996388560597,
+        "geologicalHeatDailyK": 0.6381656792516834,
+        "relaxationCoolingDailyK": -0.5970899648753396,
+        "netDeltaTemperatureK": 0.11587567826194967,
+        "nextPressureMbar": 118.24747576575801,
+        "nextTemperatureC": -7.392167058153975
+      }
+    },
+    {
+      "modelAge": 178,
+      "displayDay": 179,
+      "temperatureC": -4.701330738712964,
+      "temperatureK": 268.448669261287,
+      "pressureMbar": 128.18050989604032,
+      "CO2PartialMbar": 114.10811140828736,
+      "CO2MoleFraction": 0.8902142104196163,
+      "CO2WeightMbarEq": 118.21178541627712,
+      "meanMolarMassGmol": 42.48172812329034,
+      "dailyOpeningAge": 178,
+      "followingWholeStep": {
+        "weather": 0.8448715698759374,
+        "k": 0.010138458838511248,
+        "greenhouseInputCO2Mbar": 114.37510690787923,
+        "clippedCO2Mbar": 100,
+        "fitTargetK": 6.861651730285928,
+        "fallbackTargetK": 0.2443768174339469,
+        "fullTargetK": 7.106028547719875,
+        "fitDailyK": 0.06956657363170336,
+        "fallbackDailyK": 0.0024776043046404487,
+        "greenhouseDailyK": 0.07204417793634381,
+        "geologicalHeatDailyK": 0.5898012230648031,
+        "relaxationCoolingDailyK": -0.5910586586455395,
+        "netDeltaTemperatureK": 0.07078674235560722,
+        "nextPressureMbar": 128.48152111477992,
+        "nextTemperatureC": -4.630543996357357
+      }
+    },
+    {
+      "modelAge": 224,
+      "displayDay": 225,
+      "temperatureC": -2.181435176081968,
+      "temperatureK": 270.96856482391803,
+      "pressureMbar": 142.0097323816151,
+      "CO2PartialMbar": 126.37447872262048,
+      "CO2MoleFraction": 0.8899001258802541,
+      "CO2WeightMbarEq": 130.93486040672784,
+      "meanMolarMassGmol": 42.47667583763957,
+      "dailyOpeningAge": 224,
+      "followingWholeStep": {
+        "weather": 0.9420778845742634,
+        "k": 0.011304934614891161,
+        "greenhouseInputCO2Mbar": 126.6009615548639,
+        "clippedCO2Mbar": 100,
+        "fitTargetK": 6.861651730285928,
+        "fallbackTargetK": 0.4522163464326863,
+        "fullTargetK": 7.313868076718614,
+        "fitDailyK": 0.07757052416103721,
+        "fallbackDailyK": 0.005112276228206489,
+        "greenhouseDailyK": 0.08268280038924371,
+        "geologicalHeatDailyK": 0.6361630869477396,
+        "relaxationCoolingDailyK": -0.6875498987059129,
+        "netDeltaTemperatureK": 0.031295988631070415,
+        "nextPressureMbar": 142.2650722095038,
+        "nextTemperatureC": -2.1501391874508977
+      }
+    },
+    {
+      "modelAge": 233,
+      "displayDay": 234,
+      "temperatureC": -1.9306786496828194,
+      "temperatureK": 271.21932135031716,
+      "pressureMbar": 144.21920234901938,
+      "CO2PartialMbar": 128.33424693561872,
+      "CO2MoleFraction": 0.8898554758681989,
+      "CO2WeightMbarEq": 132.96759687866455,
+      "meanMolarMassGmol": 42.47595785059537,
+      "dailyOpeningAge": 233,
+      "followingWholeStep": {
+        "weather": 1.0336766192250624,
+        "k": 0.01240411943070075,
+        "greenhouseInputCO2Mbar": 128.57081407219292,
+        "clippedCO2Mbar": 100,
+        "fitTargetK": 6.861651730285928,
+        "fallbackTargetK": 0.4857038392272796,
+        "fullTargetK": 7.347355569513208,
+        "fitDailyK": 0.08511274755434109,
+        "fallbackDailyK": 0.006024728429725052,
+        "greenhouseDailyK": 0.09113747598406614,
+        "geologicalHeatDailyK": 0.6935820993114572,
+        "relaxationCoolingDailyK": -0.7575111555811774,
+        "netDeltaTemperatureK": 0.027208419714345844,
+        "nextPressureMbar": 144.48591203430496,
+        "nextTemperatureC": -1.9034702299684736
+      }
+    }
+  ],
+  "temperatureTermAttribution": {
+    "fallbackPercentOfFullGreenhouse": 6.610593901874542,
+    "fallbackPercentOfTotalPositiveTemperatureTerms": 0.7677555931309799,
+    "greenhousePercentOfTotalPositiveTemperatureTerms": 11.614018415399412,
+    "lowBoundEqK": 212.66021239327446,
+    "referenceEqK": 212.67571091733657,
+    "upperBoundEqK": 219.5373626476225,
+    "slopeFallbackKPerMbar": 0.017,
+    "fixedAbsorbedWm2": 109.91250000000001
+  },
+  "waterSites": [
+    {
+      "id": "valles",
+      "localPressureMbar": 193.43664197867926,
+      "localAirTemperatureC": 18.582275188410314,
+      "groundTempC": 17.103710901719126,
+      "liquidusC": -0.8550215791479236,
+      "groundMinusLiquidusK": 17.95873248086705,
+      "iceKgM2": 0,
+      "liquidKgM2": 7.933833752789666,
+      "vaporKgM2": 0.0661662472103373,
+      "poreRetainedKgM2": 1,
+      "exposedLiquidKgM2": 6.933833752789666,
+      "waterActivity": 0.9917147495929224
+    },
+    {
+      "id": "hellas",
+      "localPressureMbar": 223.3259514765617,
+      "localAirTemperatureC": 20.965985491662895,
+      "groundTempC": 18.891495139421746,
+      "liquidusC": -0.5660970697090156,
+      "groundMinusLiquidusK": 19.457592209130762,
+      "iceKgM2": 0,
+      "liquidKgM2": 23.914850959925275,
+      "vaporKgM2": 0.08514904007472808,
+      "poreRetainedKgM2": 2.2,
+      "exposedLiquidKgM2": 21.714850959925275,
+      "waterActivity": 0.9945125580185442
+    },
+    {
+      "id": "olympus",
+      "localPressureMbar": 37.119098438090106,
+      "localAirTemperatureC": -10.96028883804588,
+      "groundTempC": -11.184778156319128,
+      "liquidusC": -11.184778156319128,
+      "groundMinusLiquidusK": 0,
+      "iceKgM2": 1.8343440800587039,
+      "liquidKgM2": 0.13991987606334996,
+      "vaporKgM2": 0.025736043877944644,
+      "poreRetainedKgM2": 0.13991987606334996,
+      "exposedLiquidKgM2": 0,
+      "waterActivity": 0.8930393256334288
+    }
+  ],
+  "analyticTargetSensitivity": [
+    {
+      "constantAbsoluteTargetBiasK": 5,
+      "wholeModelEarthDays": 1,
+      "absoluteResponseLowerK": 0.05039999999999989,
+      "absoluteResponseUpperK": 0.06479999999999986
+    },
+    {
+      "constantAbsoluteTargetBiasK": 5,
+      "wholeModelEarthDays": 30,
+      "absoluteResponseLowerK": 1.3104537004172618,
+      "absoluteResponseUpperK": 1.6192536226795569
+    },
+    {
+      "constantAbsoluteTargetBiasK": 5,
+      "wholeModelEarthDays": 100,
+      "absoluteResponseLowerK": 3.1845684782501458,
+      "absoluteResponseUpperK": 3.6434203612961626
+    },
+    {
+      "constantAbsoluteTargetBiasK": 10,
+      "wholeModelEarthDays": 1,
+      "absoluteResponseLowerK": 0.10079999999999978,
+      "absoluteResponseUpperK": 0.12959999999999972
+    },
+    {
+      "constantAbsoluteTargetBiasK": 10,
+      "wholeModelEarthDays": 30,
+      "absoluteResponseLowerK": 2.6209074008345237,
+      "absoluteResponseUpperK": 3.2385072453591137
+    },
+    {
+      "constantAbsoluteTargetBiasK": 10,
+      "wholeModelEarthDays": 100,
+      "absoluteResponseLowerK": 6.3691369565002915,
+      "absoluteResponseUpperK": 7.286840722592325
+    }
+  ],
+  "opacityDomain": {
+    "pressureGridMbar": [
+      0.2,
+      0.6,
+      1.5,
+      3.2,
+      6.36,
+      20,
+      60,
+      120,
+      200
+    ],
+    "temperatureGridK": [
+      120,
+      160,
+      200,
+      240,
+      280,
+      320
+    ],
+    "nativeCompositionCO2moleFraction": 0.95,
+    "conditionalWidthMultiplier": 0.9847724869360812,
+    "localDiagnosticOnly": "Same homogeneous CO2 mole fraction used for the hydrostatic mass-coordinate illustration; not an actual vertical profile/OLR calculation",
+    "rows": [
+      {
+        "id": "global-reference",
+        "actualTotalPressureMbar": 144.42803742171094,
+        "conditionalLocalCO2PartialMbar": 128.5194802354161,
+        "oneSlabMidlayerEffectivePressureMbar": 71.11437879753784,
+        "nearBottomEffectivePressureMbar": 142.22875759507568,
+        "conditionalContinuousColumnMassFractionAboveTable": 0,
+        "conditionalContinuousColumnMassFractionBelowTable": 0.0014061853831937327
+      },
+      {
+        "id": "valles",
+        "actualTotalPressureMbar": 193.43664197867926,
+        "conditionalLocalCO2PartialMbar": 172.1298518583001,
+        "oneSlabMidlayerEffectivePressureMbar": 95.24554149295417,
+        "nearBottomEffectivePressureMbar": 190.49108298590835,
+        "conditionalContinuousColumnMassFractionAboveTable": 0,
+        "conditionalContinuousColumnMassFractionBelowTable": 0.0010499179114583283
+      },
+      {
+        "id": "hellas",
+        "actualTotalPressureMbar": 223.3259514765617,
+        "conditionalLocalCO2PartialMbar": 198.72689347042888,
+        "oneSlabMidlayerEffectivePressureMbar": 109.96262631647014,
+        "nearBottomEffectivePressureMbar": 219.92525263294027,
+        "conditionalContinuousColumnMassFractionAboveTable": 0.09060011251275413,
+        "conditionalContinuousColumnMassFractionBelowTable": 0.0009093998874872459
+      },
+      {
+        "id": "olympus",
+        "actualTotalPressureMbar": 37.119098438090106,
+        "conditionalLocalCO2PartialMbar": 33.030478868457315,
+        "oneSlabMidlayerEffectivePressureMbar": 18.2769334408516,
+        "nearBottomEffectivePressureMbar": 36.5538668817032,
+        "conditionalContinuousColumnMassFractionAboveTable": 0,
+        "conditionalContinuousColumnMassFractionBelowTable": 0.005471377368836147
+      }
+    ]
+  },
+  "publicationProof": {
+    "scope": "Immutable release published byte proof only, not a local browser rendering or a future frame",
+    "edition": "ed-8ebc9c7e2c64621e67c4155853fbe0b8a6547edde98a06019b9573888fd0dd6f",
+    "generatedUtc": "2027-01-02T12:20:00.000Z",
+    "sourceCommit": "d0d69fdc98b8754d75d18a59c2b79b0d09dca9a2",
+    "modelMs": 1818417956595,
+    "UTCms": 1798892400000,
+    "projectedRowIndex": 1629,
+    "checkedFiles": {
+      "release.json": {
+        "url": "https://reiinf.github.io/living-mars/docs/research/Q-295/ed-8ebc9c7e2c64621e67c4155853fbe0b8a6547edde98a06019b9573888fd0dd6f/release.json",
+        "sha256": "8ebc9c7e2c64621e67c4155853fbe0b8a6547edde98a06019b9573888fd0dd6f",
+        "bytes": 6316
+      },
+      "transport-pin.mjs": {
+        "url": "https://reiinf.github.io/living-mars/docs/research/Q-295/ed-8ebc9c7e2c64621e67c4155853fbe0b8a6547edde98a06019b9573888fd0dd6f/src/transport-pin.mjs",
+        "sha256": "19cb5681e3c4775d860701fe1efb8e4645e4330f85930a9b6c29ceca6ae1bc26",
+        "bytes": 24930
+      },
+      "boot.bin": {
+        "url": "https://reiinf.github.io/living-mars/docs/research/Q-295/pool/boot-885e2e7573a26c17667b27bb3d5ce405705d5dea9349e1cf37d9273b9b06f370.bin",
+        "sha256": "885e2e7573a26c17667b27bb3d5ce405705d5dea9349e1cf37d9273b9b06f370",
+        "bytes": 9045
+      },
+      "group.bin": {
+        "url": "https://reiinf.github.io/living-mars/docs/research/Q-295/pool/group-30a6d57964adbef11b29cfc5b4e37891173b2cb11d44928ded5a8bceb618c598.bin",
+        "sha256": "30a6d57964adbef11b29cfc5b4e37891173b2cb11d44928ded5a8bceb618c598",
+        "bytes": 66848
+      }
+    },
+    "comparedNumericFields": 35,
+    "maxAbsDifference": 1.0658141036401503e-14,
+    "fields": [
+      {
+        "label": "modelAge",
+        "published": 233.78300520833332,
+        "local": 233.78300520833332,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "temperatureC",
+        "published": -1.9093743153359677,
+        "local": -1.9093743153359677,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "pressureMbar",
+        "published": 144.42803742171094,
+        "local": 144.42803742171094,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "CO2PartialMbar",
+        "published": 128.5194802354161,
+        "local": 128.5194802354161,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "CO2MoleFraction",
+        "published": 0.8898513233975205,
+        "local": 0.8898513233975205,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "greenhouseInputCO2Mbar",
+        "published": 128.57081407219292,
+        "local": 128.57081407219292,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "greenhouseDailyK",
+        "published": 0.09113747598406614,
+        "local": 0.09113747598406614,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "fallbackDailyK",
+        "published": 0.006024728429725052,
+        "local": 0.006024728429725052,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "geologicalHeatDailyK",
+        "published": 0.6935820993114572,
+        "local": 0.6935820993114572,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "relaxationCoolingDailyK",
+        "published": -0.7575111555811774,
+        "local": -0.7575111555811774,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "netDeltaTemperatureK",
+        "published": 0.027208419714345844,
+        "local": 0.027208419714345844,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/ice",
+        "published": 0,
+        "local": 0,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/liquid",
+        "published": 7.933833752789666,
+        "local": 7.933833752789666,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/vapor",
+        "published": 0.0661662472103373,
+        "local": 0.0661662472103373,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/groundTempC",
+        "published": 17.103710901719126,
+        "local": 17.103710901719126,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/localPressureMbar",
+        "published": 193.43664197867926,
+        "local": 193.43664197867926,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/meltPointC",
+        "published": -0.8550215791479236,
+        "local": -0.8550215791479236,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/poreRetainedKgM2",
+        "published": 1,
+        "local": 1,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/valles/exposedLiquidKgM2",
+        "published": 6.933833752789666,
+        "local": 6.933833752789666,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/hellas/ice",
+        "published": 0,
+        "local": 0,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/hellas/liquid",
+        "published": 23.914850959925268,
+        "local": 23.914850959925275,
+        "absoluteDifference": 7.105427357601002e-15
+      },
+      {
+        "label": "water/hellas/vapor",
+        "published": 0.08514904007472812,
+        "local": 0.08514904007472808,
+        "absoluteDifference": 4.163336342344337e-17
+      },
+      {
+        "label": "water/hellas/groundTempC",
+        "published": 18.891495139421757,
+        "local": 18.891495139421746,
+        "absoluteDifference": 1.0658141036401503e-14
+      },
+      {
+        "label": "water/hellas/localPressureMbar",
+        "published": 223.3259514765617,
+        "local": 223.3259514765617,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/hellas/meltPointC",
+        "published": -0.5660970697090159,
+        "local": -0.5660970697090156,
+        "absoluteDifference": 2.220446049250313e-16
+      },
+      {
+        "label": "water/hellas/poreRetainedKgM2",
+        "published": 2.2,
+        "local": 2.2,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/hellas/exposedLiquidKgM2",
+        "published": 21.71485095992527,
+        "local": 21.714850959925275,
+        "absoluteDifference": 7.105427357601002e-15
+      },
+      {
+        "label": "water/olympus/ice",
+        "published": 1.8343440800587039,
+        "local": 1.8343440800587039,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/liquid",
+        "published": 0.13991987606334996,
+        "local": 0.13991987606334996,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/vapor",
+        "published": 0.025736043877944644,
+        "local": 0.025736043877944644,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/groundTempC",
+        "published": -11.184778156319128,
+        "local": -11.184778156319128,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/localPressureMbar",
+        "published": 37.119098438090106,
+        "local": 37.119098438090106,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/meltPointC",
+        "published": -11.184778156319128,
+        "local": -11.184778156319128,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/poreRetainedKgM2",
+        "published": 0.13991987606334996,
+        "local": 0.13991987606334996,
+        "absoluteDifference": 0
+      },
+      {
+        "label": "water/olympus/exposedLiquidKgM2",
+        "published": 0,
+        "local": 0,
+        "absoluteDifference": 0
+      }
+    ]
+  },
+  "independentLW": "NOT EVALUATED: no verified near-current matched numeric OLR/profile, no canonical flux inference, no alternate trajectory"
+}

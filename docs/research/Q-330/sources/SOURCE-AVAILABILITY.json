@@ -1,0 +1,90 @@
+{
+  "block": "Q330",
+  "status": "NO_GO_FOR_FIXED_PROFILE_DENSE_CO2_OLR; CONTEXT_ONLY_EQUILIBRIUM_T_GRID",
+  "target_p_mbar": [
+    100,
+    250
+  ],
+  "sources": [
+    {
+      "name": "Wordsworth et al. 2021, A coupled model of episodic warming, oxidation and geochemical transitions on early Mars",
+      "doi": "10.1038/s41561-021-00701-8",
+      "author_pdf": "https://people.seas.harvard.edu/~rwordsworth/papers/wordsworth2021coupled.pdf",
+      "repo": "https://github.com/wordsworthgroup/mars_redox_2021",
+      "commit": "579ca57a556a7a025c1faf0f73179be31433586b",
+      "license": "GPL-3.0 repository",
+      "file": "evol_model/PCM_data.mat",
+      "bytes": 2410,
+      "sha256": "1b40a5d758b7ee893eb35015ea2f015d4a4fc54fb63251d7bee54cbea51f48d2",
+      "axes": {
+        "ps_Pa": [
+          300,
+          1000,
+          3000,
+          10000,
+          30000,
+          100000,
+          300000,
+          1000000
+        ],
+        "fH2_mol_per_mol": [
+          0,
+          0.01,
+          0.03,
+          0.1,
+          0.3
+        ],
+        "Fsol_shape": [
+          7
+        ],
+        "Fsol_W_m2_approx": [
+          411.69803747,
+          441.10504014,
+          470.51204282,
+          499.91904549,
+          529.32604817,
+          558.73305085,
+          588.14005352
+        ]
+      },
+      "target": "Ts.data, shape [7,8,5] (Fsol,ps,fH2); equilibrium surface T; no OLR or vertical profiles. Use no measured target values before freeze.",
+      "reference_method": "The published grid inherits unspecified remaining parameters from Wordsworth et al. 2017 (10.1002/2016GL071766). Example config is not exact archived input set.",
+      "example_only": {
+        "file": "PCM_LBL/example_run/input.nml",
+        "surface_albedo": 0.2,
+        "gravity_m_s2": 3.72,
+        "RH": 0.8,
+        "solar_zenith_cosine": 0.666,
+        "initial_Tstrat_K": 170,
+        "top_pressure_Pa": 1,
+        "CO2_condensation": true,
+        "moist_adiabat": true,
+        "CO2_wing_cutoff_cm_inverse": 500,
+        "H2O_wing_cutoff_cm_inverse": 25
+      },
+      "limitations": "The dataset has no target OLR and only 100 mbar in target interval; next grid-pressure sample is 300 mbar. H2=0 does not imply H2O=0; exact per-run configurations and profiles not contained in MAT. No claim of matched dry reference or independently measured output at 150–250 mbar."
+    },
+    {
+      "name": "Ramirez, Craddock & Usui 2020, Climate Simulations of Early Mars With Estimated Precipitation, Runoff, and Erosion Rates",
+      "doi": "10.1029/2019JE006160",
+      "dataset": "https://zenodo.org/records/3550244",
+      "dataset_doi": "10.5281/zenodo.3550244",
+      "version": "v1",
+      "license": "CC BY 4.0",
+      "archive": "sims_earlyMars.rar",
+      "archive_size_MB_display": 147.2,
+      "archive_md5_catalog": "29f61ffb28fa69ef6bad5cde52be636d",
+      "source_scope": "RC OLR(pCO2,fH2,T) and albedo, stratosphere. Reported interpolation bounds 1e-5–35 bar, 150–390 K, H2 0–0.2, with more dimensions for other outputs.",
+      "verified_numeric_flux_table": false,
+      "access": "Official archive listing is one 147.2 MB RAR only; no individual files. API HTTP 403. Not downloaded."
+    }
+  ],
+  "other_exclusion": {
+    "study": "Ozak et al. 2016, DOI 10.1002/2015JE004871",
+    "issue": "Incorrect air rather than CO2 broadener in original calculation.",
+    "comment": "10.1002/2017JE005373",
+    "reply": "10.1002/2017JE005389"
+  },
+  "target_values_released": false,
+  "files_published": false
+}
