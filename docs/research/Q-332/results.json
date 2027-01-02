@@ -1,0 +1,379 @@
+{
+  "block": "Q332",
+  "research_only": true,
+  "base_commit": "03dce17f5c03e4c90b9846669295fba97d8eb0a5",
+  "input_sha256": {
+    "protocol": "16099306e02b897e005dac9ff2f820ee43f18c2539b2a6c3a58dde21d736a488",
+    "Q331/results.json": "e39839ea42048f935f2c74a04063d9f61e0969cd1b2a8fdb0f627474c63e749a",
+    "Q331/sources/SOURCES.json": "50ee9603a703c4c67452e6b11151f8d1155812531909ff53dbb193d74f9a3202"
+  },
+  "units": "SI; constructed 1 m2 calorimeters; retained gas masses/composition are IX model outputs, not field observations",
+  "identical_finite_packet_in_two_different_gas_columns": [
+    {
+      "IX_opening_age_mass_and_composition_only": 0,
+      "gas_kg_m2": 171.42857142857144,
+      "gas_kg_m2_by_species": {
+        "co2": 165.27491912583838,
+        "n2": 2.865138289160127,
+        "ar": 3.060389991632182,
+        "o2": 0.16397018222144621,
+        "co": 0.06415383971931245
+      },
+      "opening_K": 250.0,
+      "delivered_J_m2": 100000.0,
+      "closing_K": 250.73800061351093,
+      "delta_K": 0.738000613510934,
+      "source_left_J_m2": 0.0,
+      "H_from_recovered_temperature_minus_stored_J": 3.725290298461914e-09
+    },
+    {
+      "IX_opening_age_mass_and_composition_only": 233,
+      "gas_kg_m2": 3887.3100363617086,
+      "gas_kg_m2_by_species": {
+        "co2": 3584.0322608804463,
+        "n2": 225.82757361744626,
+        "ar": 69.94912059080951,
+        "o2": 0.0048462586061073076,
+        "co": 7.496235014400598
+      },
+      "opening_K": 250.0,
+      "delivered_J_m2": 100000.0,
+      "closing_K": 250.0321329826782,
+      "delta_K": 0.03213298267820619,
+      "source_left_J_m2": 0.0,
+      "H_from_recovered_temperature_minus_stored_J": -1.4901161193847656e-08
+    }
+  ],
+  "delta_T_genesis_mass_over_age233_mass": 22.967074700210574,
+  "open_single_column": {
+    "gas_ref_K": 200.0,
+    "area_m2": 1.0,
+    "opening": {
+      "source_J": 100000.0,
+      "source_K": 284.5,
+      "air_H_J": 217578139.6623044,
+      "air_K": 271.21932135031716,
+      "air_kg": 3887.3100363617086,
+      "surface_H_J": 250500.0,
+      "surface_K": 273.15,
+      "water_kg": 1.5,
+      "ice_kg": 0.75,
+      "liquid_kg": 0.75
+    },
+    "events": [
+      {
+        "event": "inlet CO2",
+        "ledger": "advected external",
+        "signed_amount_J": 565175.4800752538,
+        "event_total_residual_J": -1.3620592653751373e-08,
+        "delta_CO2_kg": 8.0,
+        "inlet_K": 290.0,
+        "after": {
+          "source_J": 100000.0,
+          "source_K": 284.5,
+          "air_H_J": 218143315.14237964,
+          "air_K": 271.25799144678973,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 250500.0,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.75,
+          "liquid_kg": 0.75
+        }
+      },
+      {
+        "event": "source to protected soil/water",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 100000.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 218143315.14237964,
+          "air_K": 271.25799144678973,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 350500.0,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.45059880239520966,
+          "liquid_kg": 1.0494011976047903
+        }
+      },
+      {
+        "event": "protected soil/water to air",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 13591.905641195764,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 218156907.04802084,
+          "air_K": 271.2622353276117,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 336908.0943588042,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.49129313066226277,
+          "liquid_kg": 1.0087068693377372
+        }
+      },
+      {
+        "event": "imposed cooling calorimetry, not OLR",
+        "ledger": "imposed boundary",
+        "signed_amount_J": -432000.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 218156907.04802084,
+          "air_K": 271.2622353276117,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      },
+      {
+        "event": "outlet CO2",
+        "ledger": "advected external",
+        "signed_amount_J": -55201.15395364901,
+        "event_total_residual_J": 6.696063792333007e-08,
+        "delta_CO2_kg": -1.0,
+        "outlet_K": 271.2622353276117,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 218101705.89406726,
+          "air_K": 271.2622353276117,
+          "air_kg": 3894.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      },
+      {
+        "event": "second heat request",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 0.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 218101705.89406726,
+          "air_K": 271.2622353276117,
+          "air_kg": 3894.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      }
+    ],
+    "closing": {
+      "source_J": 0.0,
+      "source_K": 282.0,
+      "air_H_J": 218101705.89406726,
+      "air_K": 271.2622353276117,
+      "air_kg": 3894.3100363617086,
+      "surface_H_J": -95091.90564119577,
+      "surface_K": 271.93321297963917,
+      "water_kg": 1.5,
+      "ice_kg": 1.5,
+      "liquid_kg": 0.0
+    },
+    "initial_total_J": 217928639.6623044,
+    "final_total_J": 218006613.98842606,
+    "external_heat_J": -432000.0,
+    "net_advected_J": 509974.32612160477,
+    "net_external_mass_by_species_kg": {
+      "co2": 7.0,
+      "n2": 0.0,
+      "ar": 0.0,
+      "o2": 0.0,
+      "co": 0.0
+    },
+    "total_energy_residual_J": 5.3318217396736145e-08,
+    "tagged_gas_mass_residual_kg": {
+      "co2": 0.0,
+      "n2": 0.0,
+      "ar": 0.0,
+      "o2": 0.0,
+      "co": 0.0
+    },
+    "net_condensed_water_change_kg": 0.0
+  },
+  "same_open_experiment_shifted_gas_reference": {
+    "gas_ref_K": 250.0,
+    "area_m2": 1.0,
+    "opening": {
+      "source_J": 100000.0,
+      "source_K": 284.5,
+      "air_H_J": 66926132.076850384,
+      "air_K": 271.21932135031716,
+      "air_kg": 3887.3100363617086,
+      "surface_H_J": 250500.0,
+      "surface_K": 273.15,
+      "water_kg": 1.5,
+      "ice_kg": 0.75,
+      "liquid_kg": 0.75
+    },
+    "events": [
+      {
+        "event": "inlet CO2",
+        "ledger": "advected external",
+        "signed_amount_J": 260023.39176791807,
+        "event_total_residual_J": 9.89530235528946e-10,
+        "delta_CO2_kg": 8.0,
+        "inlet_K": 290.0,
+        "after": {
+          "source_J": 100000.0,
+          "source_K": 284.5,
+          "air_H_J": 67186155.4686183,
+          "air_K": 271.25799144678973,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 250500.0,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.75,
+          "liquid_kg": 0.75
+        }
+      },
+      {
+        "event": "source to protected soil/water",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 100000.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 67186155.4686183,
+          "air_K": 271.25799144678973,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 350500.0,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.45059880239520966,
+          "liquid_kg": 1.0494011976047903
+        }
+      },
+      {
+        "event": "protected soil/water to air",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 13591.905641195764,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 67199747.3742595,
+          "air_K": 271.2622353276117,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": 336908.0943588042,
+          "surface_K": 273.15,
+          "water_kg": 1.5,
+          "ice_kg": 0.49129313066226277,
+          "liquid_kg": 1.0087068693377372
+        }
+      },
+      {
+        "event": "imposed cooling calorimetry, not OLR",
+        "ledger": "imposed boundary",
+        "signed_amount_J": -432000.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 67199747.3742595,
+          "air_K": 271.2622353276117,
+          "air_kg": 3895.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      },
+      {
+        "event": "outlet CO2",
+        "ledger": "advected external",
+        "signed_amount_J": -17057.14291523205,
+        "event_total_residual_J": 4.2782630771398544e-08,
+        "delta_CO2_kg": -1.0,
+        "outlet_K": 271.2622353276117,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 67182690.23134431,
+          "air_K": 271.2622353276117,
+          "air_kg": 3894.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      },
+      {
+        "event": "second heat request",
+        "ledger": "internal debit and credit",
+        "signed_amount_J": 0.0,
+        "event_total_residual_J": 0.0,
+        "after": {
+          "source_J": 0.0,
+          "source_K": 282.0,
+          "air_H_J": 67182690.23134431,
+          "air_K": 271.2622353276117,
+          "air_kg": 3894.3100363617086,
+          "surface_H_J": -95091.90564119577,
+          "surface_K": 271.93321297963917,
+          "water_kg": 1.5,
+          "ice_kg": 1.5,
+          "liquid_kg": 0.0
+        }
+      }
+    ],
+    "closing": {
+      "source_J": 0.0,
+      "source_K": 282.0,
+      "air_H_J": 67182690.23134431,
+      "air_K": 271.2622353276117,
+      "air_kg": 3894.3100363617086,
+      "surface_H_J": -95091.90564119577,
+      "surface_K": 271.93321297963917,
+      "water_kg": 1.5,
+      "ice_kg": 1.5,
+      "liquid_kg": 0.0
+    },
+    "initial_total_J": 67276632.07685038,
+    "final_total_J": 67087598.325703114,
+    "external_heat_J": -432000.0,
+    "net_advected_J": 242966.24885268603,
+    "net_external_mass_by_species_kg": {
+      "co2": 7.0,
+      "n2": 0.0,
+      "ar": 0.0,
+      "o2": 0.0,
+      "co": 0.0
+    },
+    "total_energy_residual_J": 4.377216100692749e-08,
+    "tagged_gas_mass_residual_kg": {
+      "co2": 0.0,
+      "n2": 0.0,
+      "ar": 0.0,
+      "o2": 0.0,
+      "co": 0.0
+    },
+    "net_condensed_water_change_kg": 0.0
+  },
+  "cross_gauge_audit": {
+    "max_temperature_difference_K": 0.0,
+    "max_liquid_difference_kg": 0.0,
+    "max_internal_heat_difference_J": 0.0,
+    "delta_total_shift_minus_external_enthalpy_shift_J": -9.546056389808655e-09
+  },
+  "decision": "GO only for this one-column energy/mass transfer bookkeeping. NO-GO for physics IX or a Mars water/radiation forecast."
+}
