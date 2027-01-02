@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
@@ -27,15 +27,15 @@ jobs:
       - name: Exact approved parent and only allowed pilot paths
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = a68e6d35d59a64aa46edfaf68e343fc1e823a73a
-          test "$(git show -s --format=%T HEAD)" != "$(git show -s --format=%T HEAD^)" # distinct pilot tree
-          test "$(git show -s --format=%T HEAD^)" = bf7b6f31edd32903d017517be3b9c5044e3caa6f
-          git diff --exit-code HEAD^ HEAD -- index.html style.css src assets data scripts .github/checkpoints .github/workflows/checkpoint-pages.yml
-          git diff --name-only -z HEAD^ HEAD | python -c '
-            import sys
-            names=[x.decode() for x in sys.stdin.buffer.read().split(b"\0") if x]
-            assert names and all(x==".github/workflows/checkpoint-precomputed-preview.yml" or x.startswith(("docs/research/Q-317/","docs/research/Q-318/")) for x in names),names
-          '
+          BASE=a68e6d35d59a64aa46edfaf68e343fc1e823a73a
+          PREVIOUS=15f52e533a9c36a45b57a343b098bf22cb011442
+          test "$(git rev-parse HEAD^)" = "$PREVIOUS"
+          test "$(git rev-parse HEAD^^)" = "$BASE"
+          test "$(git show -s --format=%T "$BASE")" = bf7b6f31edd32903d017517be3b9c5044e3caa6f
+          test "$(git show -s --format=%T HEAD)" != "$(git show -s --format=%T "$BASE")"
+          git diff --exit-code "$BASE" HEAD -- index.html style.css src assets data scripts .github/checkpoints .github/workflows/checkpoint-pages.yml
+          git diff --name-only -z "$BASE" HEAD | python -c 'import sys; names=[x.decode() for x in sys.stdin.buffer.read().split(b"\0") if x]; assert names and all(x==".github/workflows/checkpoint-precomputed-preview.yml" or x.startswith(("docs/research/Q-317/","docs/research/Q-318/")) for x in names),names; print("Allowed pilot paths:",len(names))'
+          git diff --name-only -z "$PREVIOUS" HEAD | python -c 'import sys; names={x.decode() for x in sys.stdin.buffer.read().split(b"\0") if x}; assert names=={".github/workflows/checkpoint-precomputed-preview.yml","docs/research/Q-318/checkpoint-precomputed-preview.example.yml","docs/research/Q-318/SHA256SUMS"},names; print("Only guard and manifest changed")'
       - name: Install exact local browser and locked driver, esbuild
         run: |
           set -euo pipefail
