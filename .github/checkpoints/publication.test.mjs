@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';import os from 'node:os';import fs from 'node:fs';
-import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';
 import {refreshPlan,verifyIndex,reference,publicBase,runtime} from './policy.mjs';
 import {tracked,checkInventory} from './site.mjs';
 import {DAY} from '../../src/world.js';
@@ -77,21 +77,66 @@ test('tracked or staged links are rejected (never dereferenced in the upload)',(
   assert.throws(()=>tracked(repo),/unsupported file/);
  }finally{fs.rmSync(outer,{recursive:true,force:true})}
 });
-test('the exact deploy preflight shell blocks stale SHA, branch source, future/silent regressions, missing prior data and artifact age',()=>{
+test('the exact deploy preflight shell blocks stale SHA, branch source, future/silent regressions, missing prior data, artifact age/coverage and runtime replacement',()=>{
  const workflow=fs.readFileSync(path.join(root,'.github/workflows/checkpoint-pages.yml'),'utf8');
  // Exercise the same shell used in the privileged job, with only GET responses substituted.
- const after=workflow.split('      - name: Check Pages source, newest code and archive age, without changing settings\n')[1];
- const run=after.split('        run: |\n')[1].split('      - name: Publish')[0].split('\n').map(l=>l.slice(10)).join('\n');
+ const marker='      - name: Check Pages source, newest code, previous release and archive age\n';
+ const steps=workflow.split(marker);assert.equal(steps.length,2,'unique deploy preflight step');
+ const after=steps[1],parts=after.split('        run: |\n');assert.equal(parts.length,2,'unique deploy preflight shell');
+ assert(parts[0].includes('PRIOR: ${{ needs.build.outputs.prior }}'));assert(parts[0].includes('END: ${{ needs.build.outputs.end }}'));
+ const run=parts[1].split('      - name: Publish')[0].split('\n').map(l=>l.slice(10)).join('\n');
  assert(run.startsWith('set -euo pipefail'));
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mars-predeploy-fixture-'));
  try{
   fs.writeFileSync(path.join(tmp,'gh'),'#!/bin/sh\ncase "$2" in */pages) echo "$PAGE_SOURCE";; */main) echo "$REMOTE_SHA";; *) exit 1;; esac\n',{mode:0o700});
-  fs.writeFileSync(path.join(tmp,'curl'),'#!/bin/sh\n[ "$HTTP_STATUS" = "200" ] || exit 22\ncp "$RUNNER_TEMP/public.json" "$RUNNER_TEMP/previous-index.json"\n',{mode:0o700});
+  // Separate endpoints and response bodies; mirror curl --fail only for the
+  // sparse index, while active.json deliberately returns the HTTP status.
+  fs.writeFileSync(path.join(tmp,'curl'),`#!/bin/sh
+set -eu
+out= url= fail=0 write=0
+while [ "$#" -gt 0 ]; do
+ case "$1" in
+   -o) out=$2; shift;;
+   -w) [ "$2" = '%{http_code}' ] || exit 90; write=1; shift;;
+   --fail) fail=1;;
+   https://reiinf.github.io/living-mars/*) url=$1;;
+ esac
+ shift
+done
+case "$url" in
+ */data/checkpoints/index.json\?run=1)
+  [ "$fail" = 1 ] && [ "$write" = 0 ] && [ "$out" = "$RUNNER_TEMP/previous-index.json" ] || exit 90
+  [ "$INDEX_NETWORK" = OK ] || exit 28
+  [ "$INDEX_STATUS" = 200 ] || exit 22
+  cp "$RUNNER_TEMP/public.json" "$out";;
+ */docs/research/Q-295/active.json\?run=1)
+  [ "$fail" = 0 ] && [ "$write" = 1 ] && [ "$out" = "$RUNNER_TEMP/previous-active.json" ] || exit 90
+  [ "$ACTIVE_NETWORK" = OK ] || exit 28
+  cp "$RUNNER_TEMP/active.json" "$out"
+  printf '%s' "$ACTIVE_STATUS";;
+ *) exit 90;;
+esac
+`,{mode:0o700});
   const now=Date.now(),date=n=>new Date(now+n).toISOString(),state={schema:'living-mars-checkpoints-v1',worldSha256:source.worldSha256,generatedUtc:date(-120000),lastCompletedDay:2};
-  const go=(params={},prior=state)=>{fs.writeFileSync(path.join(tmp,'public.json'),JSON.stringify(prior));return execFileSync('bash',['-c',run],{encoding:'utf8',stdio:'pipe',env:{...process.env,PATH:tmp+':'+process.env.PATH,RUNNER_TEMP:tmp,GITHUB_RUN_ID:'1',GITHUB_REPOSITORY:'reiinf/living-mars',GITHUB_SHA:'a'.repeat(40),REMOTE_SHA:'a'.repeat(40),PAGE_SOURCE:'workflow',HTTP_STATUS:'200',BUILT_AT:date(-60000),WORLD:source.worldSha256,...params}})};
+  const active=JSON.stringify({schema:'living-mars-active-release-v1',release:'ed-'+'a'.repeat(64),descriptorSha256:'a'.repeat(64),generatedUtc:date(-120000)}),digest=createHash('sha256').update(active).digest('hex');
+  const go=(params={},prior=state,visible=active)=>{
+   fs.writeFileSync(path.join(tmp,'public.json'),typeof prior==='string'?prior:JSON.stringify(prior));fs.writeFileSync(path.join(tmp,'active.json'),visible);
+   return execFileSync('bash',['-c',run],{encoding:'utf8',stdio:'pipe',env:{...process.env,PATH:tmp+':'+process.env.PATH,RUNNER_TEMP:tmp,GITHUB_RUN_ID:'1',GITHUB_REPOSITORY:'reiinf/living-mars',GITHUB_SHA:'a'.repeat(40),REMOTE_SHA:'a'.repeat(40),PAGE_SOURCE:'workflow',INDEX_STATUS:'200',INDEX_NETWORK:'OK',ACTIVE_STATUS:'404',ACTIVE_NETWORK:'OK',BUILT_AT:date(-60000),WORLD:source.worldSha256,PRIOR:'absent',END:String(now+3600000),...params}})};
+  // First cold cutover requires an actual 404; next release requires exact
+  // same prior bytes, not just HTTP200 or a semantically similar pointer.
   assert.doesNotThrow(()=>go());
-  for(const args of [[{PAGE_SOURCE:'legacy'}],[{REMOTE_SHA:'b'.repeat(40)}],[{HTTP_STATUS:'404'}],[{BUILT_AT:date(-7*60*60*1000)}],
-   [{}, {...state,generatedUtc:date(-30000)}],[{}, {...state,generatedUtc:date(60000)}],[{},{}]])
-   assert.throws(()=>go(...args));
+  assert.doesNotThrow(()=>go({PRIOR:digest,ACTIVE_STATUS:'200'}));
+  for(const [label,params,prior,visible] of [
+   ['legacy Pages source',{PAGE_SOURCE:'legacy'}],['newer main',{REMOTE_SHA:'b'.repeat(40)}],
+   ['missing sparse index',{INDEX_STATUS:'404'}],['sparse outage',{INDEX_STATUS:'503'}],['sparse network fault',{INDEX_NETWORK:'timeout'}],
+   ['stale build',{BUILT_AT:date(-7*60*60*1000)}],['future build',{BUILT_AT:date(60000)}],
+   ['already expired coverage',{END:String(now-60000)}],['near expiry',{END:String(now+120000)}],
+   ['newer public sparse',{}, {...state,generatedUtc:date(-30000)}],['future public sparse',{}, {...state,generatedUtc:date(60000)}],
+   ['empty sparse',{},{}],['malformed sparse',{},'not JSON'],['foreign schema',{}, {...state,schema:'other'}],
+   ['bad world digest',{}, {...state,worldSha256:'invalid'}],['negative day',{}, {...state,lastCompletedDay:-1}],['outside model ceiling',{}, {...state,lastCompletedDay:36526}],
+   ['initial active already exists',{ACTIVE_STATUS:'200'}],['initial active redirect',{ACTIVE_STATUS:'302'}],['initial active server error',{ACTIVE_STATUS:'503'}],['initial active network fault',{ACTIVE_NETWORK:'timeout'}],
+   ['retained active missing',{PRIOR:digest,ACTIVE_STATUS:'404'}],['retained active redirect',{PRIOR:digest,ACTIVE_STATUS:'302'}],['retained active server error',{PRIOR:digest,ACTIVE_STATUS:'503'}],['retained active network fault',{PRIOR:digest,ACTIVE_STATUS:'200',ACTIVE_NETWORK:'timeout'}],
+   ['retained active digest differs',{PRIOR:digest,ACTIVE_STATUS:'200'},state,active+'\n'],['retained active pointer replaced',{PRIOR:digest,ACTIVE_STATUS:'200'},state,active.replace('ed-','new-')],['invalid prior digest',{PRIOR:'not-a-sha',ACTIVE_STATUS:'200'}]
+  ])assert.throws(()=>go(params,prior,visible),undefined,label);
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
