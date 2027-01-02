@@ -1,0 +1,134 @@
+{
+  "study": "Living Mars Q329 observation source availability",
+  "status": "NO_GO_MISSING_VERIFIED_NUMERIC_MATCHED_MASK_TIME_SERIES",
+  "target": {
+    "quantity": "seasonal surface CO2 column or area-integrated mass",
+    "masks_deg_s": [
+      [
+        50,
+        60
+      ],
+      [
+        60,
+        90
+      ]
+    ],
+    "same_my": true,
+    "pre_peak_phases_min": 2,
+    "post_peak_phases_min": 1
+  },
+  "sources": [
+    {
+      "doi": "10.1029/2006JE002832",
+      "qualifies_observation_design": true,
+      "original_numeric_series_verified": false,
+      "figures": [
+        {
+          "number": 3,
+          "scope": "MY26 and MY27 separately; column in each 10 degree annulus"
+        },
+        {
+          "number": 4,
+          "scope": "column vs GCM, error bars"
+        },
+        {
+          "number": 5,
+          "scope": "50–90 S mass averaged over two years, not the requested split"
+        }
+      ],
+      "years": [
+        {
+          "my": 26,
+          "name": "FOY",
+          "ls_deg": [
+            8,
+            271
+          ],
+          "n_windows": 21,
+          "window_days": 20
+        },
+        {
+          "my": 27,
+          "name": "SOY",
+          "ls_deg": [
+            11,
+            280
+          ],
+          "n_windows": 21,
+          "window_days": 20
+        }
+      ],
+      "lat_annuli_deg_s": [
+        [
+          50,
+          60
+        ],
+        [
+          60,
+          70
+        ],
+        [
+          70,
+          80
+        ],
+        [
+          80,
+          90
+        ]
+      ],
+      "nominal_footprint_diameter_km": 600,
+      "reported_relative_column_uncertainty_percent": [
+        10,
+        12
+      ],
+      "missing": "Machine-readable retrieval output with per-window columns, uncertainties and year."
+    },
+    {
+      "doi": "10.1029/2006JE002678",
+      "qualifies_observation_design": false,
+      "original_numeric_series_verified": false,
+      "ls_window_deg": 15,
+      "column_belt_deg": 7.5,
+      "mass_belt_deg": 5,
+      "half_signal_radius_deg": 4,
+      "missing": "Bandwise numeric data; southern Fig 3 most equatorward centre 60 degrees S."
+    },
+    {
+      "doi": "10.1029/2008JE003275",
+      "qualifies_observation_design": false,
+      "original_numeric_series_verified": false,
+      "years": [
+        26,
+        27
+      ],
+      "nominal_footprint_fwhm_km": 600,
+      "restricted_poleward_of_deg": 60,
+      "supplement": "4 AVI visualizations (186.8 MB each), 3 ASCII coefficient/error tables",
+      "missing": "50–60 S is excluded by non-unique retrieval."
+    },
+    {
+      "doi": "10.17189/yd24-4j36",
+      "archive_lid": "urn:nasa:pds:odyssey_grs_ahd",
+      "quantity": "binned detector rates and fluxes; not mass",
+      "ls_window_deg": 15,
+      "grid_deg": [
+        5,
+        5
+      ]
+    },
+    {
+      "doi": "10.17189/4m1y-8590",
+      "archive_lid": "urn:nasa:pds:odyssey_grs_dhd",
+      "quantity": "time series of detector counts and backgrounds; not mass"
+    },
+    {
+      "doi": "10.1016/j.icarus.2005.08.009",
+      "quantity": "Published subsurface tables, seasonal mass shown graphically",
+      "missing": "Same-MY retrieved column table"
+    }
+  ],
+  "downloaded_observation_rows": 0,
+  "plot_digitization_performed": false,
+  "external_calibration_performed": false,
+  "held_out_measurement_values_disclosed_before_freeze": false
+}

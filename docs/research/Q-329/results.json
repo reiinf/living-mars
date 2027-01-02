@@ -1,0 +1,1983 @@
+{
+  "controls": {
+    "protocolSha256": "b7ac42cd4fe960548fa418f8c1b03472dd49db91b2b15041ff29256b09d90800",
+    "sourceCommit": "d0d69fdc98b8754d75d18a59c2b79b0d09dca9a2",
+    "inputSHA256": {
+      "docs/research/Q-75/model.py": "d9c8844a5a6a751b35be29e1d9f913cffa760d8144dabff771744f533b55db9f",
+      "docs/research/Q-70/model.py": "2f264af593515f032ede4b523634b086e473645cadb985f175f9efa3df52e3de",
+      "docs/research/Q-70/forcing.mjs": "b981cf6242d81345a44a570977bac9ddd4844197ffca0461f689ac687749485c",
+      "docs/research/Q-11/energy/thermal.mjs": "e765172ae02f35f82f4b57f9840f8e9aa23561ddbcb8c0939cc9484b1ad613ef",
+      "docs/research/Q-75/results.json": "68deae79449e7fedd3355469515590b09a4f217d7fdb7e9a300a506c93c93b4a",
+      "docs/research/Q-70/observations.json": "1024a1715c26ff51e529d170b674a7008f3fc212f978ed3ab40cacbefc8ff067",
+      "docs/research/Q-75/nominal-series-manifest.json": "2c6cffd50c00ec0809b67087d864fd00bb053b6f5bd8a8abcd7e61b5acc6f6cc",
+      "docs/research/Q-75/nominal-series-part01.npz": "2075f37693366798f017b2e4e638d4ec3d7b8860c4a6e5663435c3a0d8514310",
+      "docs/research/Q-75/nominal-series-part02.npz": "b9c436e0f20883f0678269e79cc7cb4032d0c006a70897d87a769dae804b21ca",
+      "docs/research/Q-75/nominal-series-part03.npz": "2de24e257f2f8707e980b0b24d327160c56a1846e347eb10ee5635b164fa7d38",
+      "docs/research/Q-75/nominal-series-part04.npz": "0dae7dab7d18ec716fc3300afa9894387eccd71ec251090c31e46f8411e7369b",
+      "docs/research/Q-75/nominal-series-part05.npz": "ff365269ae876c799e960e191654fa6646cff26da21ddf67bb0346c636abca99",
+      "docs/research/Q-75/nominal-series-part06.npz": "8f4b011011eb7ddd81d0a72842d60a0e3dcde9128c27685d5d9dec3f85daf0aa"
+    },
+    "archiveModel": "Q75A last year 1374 accepted macrosteps, no retries in source run",
+    "forcingEarthYearDays": 686.98,
+    "macrostepSeconds": 43198.742358078605,
+    "surfaceAreaM2": 144371390882487.03,
+    "slabCapacityJm2PerK": 1086660.7742515227,
+    "archiveMassMaxResidualKgM2": 2.6062707547680475e-11,
+    "archiveInertGlobalRangeKgM2": 0.0,
+    "inertAllColumnsBitwiseStationary": true,
+    "archiveTotalPressureMaxResidualPa": 0.0,
+    "capE15MaxResidual": 2.6645352591003757e-15,
+    "maxAdjacentChronologicalGlobalEnergyResidualJm2": 3.64816514775157e-08,
+    "excludedNonchronologicalSortedPairLs": [
+      [
+        251.0,
+        251.3173813121357
+      ]
+    ],
+    "sourceLastYearResiduals": {
+      "massClosureKgM2": 2.6062707547680475e-11,
+      "inertClosureKgM2": 3.552713678800501e-15,
+      "energyClosureJm2": 5.344190867617726e-08,
+      "energyCumulativeRelative": 1.648634269552545e-14,
+      "phaseEnergyClosureJm2": 3.933906555175781e-06,
+      "phaseMassClosureKgM2": 1.1368683772161603e-13
+    },
+    "unsupported": "regional radiation/sensible flux, horizontal enthalpy transport, actual gross phase and gas transports NOT stored in archive. No new integrations.",
+    "wholeSelectedSeasonEnergyResidualJm2": 1.434236764907837e-07
+  },
+  "phaseAnchors": [
+    {
+      "requestedLs": 0,
+      "actualLs": 0.11332937220061012,
+      "index": 0
+    },
+    {
+      "requestedLs": 30,
+      "actualLs": 29.943195069238698,
+      "index": 125
+    },
+    {
+      "requestedLs": 60,
+      "actualLs": 60.07640549774453,
+      "index": 260
+    },
+    {
+      "requestedLs": 90,
+      "actualLs": 90.05502427235717,
+      "index": 397
+    },
+    {
+      "requestedLs": 120,
+      "actualLs": 119.93065085504543,
+      "index": 529
+    },
+    {
+      "requestedLs": 135,
+      "actualLs": 134.9766113215021,
+      "index": 592
+    },
+    {
+      "requestedLs": 145,
+      "actualLs": 144.89488826575587,
+      "index": 632
+    },
+    {
+      "requestedLs": 160,
+      "actualLs": 160.12789598833888,
+      "index": 691
+    },
+    {
+      "requestedLs": 166,
+      "actualLs": 166.00762524635002,
+      "index": 713
+    },
+    {
+      "requestedLs": 185,
+      "actualLs": 184.90363877442564,
+      "index": 781
+    },
+    {
+      "requestedLs": 210,
+      "actualLs": 210.0162803389519,
+      "index": 866
+    }
+  ],
+  "regions": [
+    {
+      "latitudes": [
+        -60,
+        -50
+      ],
+      "area_m2": 7217195176519.886,
+      "stocks": [
+        {
+          "targetLs": 0,
+          "actualLs": 0.11332937220061012,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 1081344481542598.9,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1081344481542598.9,
+          "airSensible_J": 3.935824269621243e+19,
+          "substrateSensible_J": 3.611311390732866e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 4.00489381769499e+20
+        },
+        {
+          "targetLs": 30,
+          "actualLs": 29.943195069238698,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 1140791808749079.8,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1140791808749079.8,
+          "airSensible_J": 2.787817492445189e+19,
+          "substrateSensible_J": 1.6224952524510413e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 1.90127700169556e+20
+        },
+        {
+          "targetLs": 60,
+          "actualLs": 60.07640549774453,
+          "surfaceCO2_kg": 38028932268878.36,
+          "surfaceCO2_mean_kg_m2": 5.269212116169459,
+          "gasCO2_kg": 1146425005484893.0,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1184453937753771.5,
+          "airSensible_J": 1.952048256990842e+19,
+          "substrateSensible_J": 9.829201011239713e+17,
+          "iceStoredEnthalpy_J": -2.3003438434187436e+19,
+          "totalEnthalpy_J": -2.500035763155038e+18
+        },
+        {
+          "targetLs": 90,
+          "actualLs": 90.05502427235717,
+          "surfaceCO2_kg": 518382662712696.1,
+          "surfaceCO2_mean_kg_m2": 71.82605569531778,
+          "gasCO2_kg": 1054864142492435.9,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1573246805205132.0,
+          "airSensible_J": 1.5205720089773828e+19,
+          "substrateSensible_J": -2.4565278199971148e+19,
+          "iceStoredEnthalpy_J": -3.1390315767606785e+20,
+          "totalEnthalpy_J": -3.2326271578626517e+20
+        },
+        {
+          "targetLs": 120,
+          "actualLs": 119.93065085504543,
+          "surfaceCO2_kg": 1001891404973002.8,
+          "surfaceCO2_mean_kg_m2": 138.8200513452253,
+          "gasCO2_kg": 979043778787892.1,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1980935183760895.0,
+          "airSensible_J": 1.6306547916886325e+19,
+          "substrateSensible_J": -2.8548543644745003e+19,
+          "iceStoredEnthalpy_J": -6.074206591832751e+20,
+          "totalEnthalpy_J": -6.196626549111336e+20
+        },
+        {
+          "targetLs": 135,
+          "actualLs": 134.9766113215021,
+          "surfaceCO2_kg": 1026847919627624.0,
+          "surfaceCO2_mean_kg_m2": 142.2779756557405,
+          "gasCO2_kg": 962176639688785.1,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1989024559316409.0,
+          "airSensible_J": 1.8934186655748428e+19,
+          "substrateSensible_J": -2.947198295955058e+19,
+          "iceStoredEnthalpy_J": -6.227588888291308e+20,
+          "totalEnthalpy_J": -6.33296685132933e+20
+        },
+        {
+          "targetLs": 145,
+          "actualLs": 144.89488826575587,
+          "surfaceCO2_kg": 911394142677126.5,
+          "surfaceCO2_mean_kg_m2": 126.280933296943,
+          "gasCO2_kg": 964157669177997.2,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1875551811855123.8,
+          "airSensible_J": 2.1326840662745776e+19,
+          "substrateSensible_J": -2.936178056710757e+19,
+          "iceStoredEnthalpy_J": -5.5275974618364294e+20,
+          "totalEnthalpy_J": -5.6079468608800476e+20
+        },
+        {
+          "targetLs": 160,
+          "actualLs": 160.12789598833888,
+          "surfaceCO2_kg": 568037001748536.4,
+          "surfaceCO2_mean_kg_m2": 78.70606071407957,
+          "gasCO2_kg": 982765966661473.4,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1550802968410010.0,
+          "airSensible_J": 2.646548169436312e+19,
+          "substrateSensible_J": 4.558468388267452e+19,
+          "iceStoredEnthalpy_J": -3.444765439419466e+20,
+          "totalEnthalpy_J": -2.724263783649089e+20
+        },
+        {
+          "targetLs": 166,
+          "actualLs": 166.00762524635002,
+          "surfaceCO2_kg": 464361136763028.6,
+          "surfaceCO2_mean_kg_m2": 64.34094207037123,
+          "gasCO2_kg": 994673055955216.9,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1459034192718245.5,
+          "airSensible_J": 2.902313361825159e+19,
+          "substrateSensible_J": 1.0826544351611242e+20,
+          "iceStoredEnthalpy_J": -2.8154427061109195e+20,
+          "totalEnthalpy_J": -1.4425569347672793e+20
+        },
+        {
+          "targetLs": 185,
+          "actualLs": 184.90363877442564,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 1064257975521335.8,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1064257975521335.8,
+          "airSensible_J": 3.795147585694324e+19,
+          "substrateSensible_J": 2.5194566421909776e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 2.89897140076041e+20
+        },
+        {
+          "targetLs": 210,
+          "actualLs": 210.0162803389519,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 1171212597201609.5,
+          "inert_kg": 38413523896207.664,
+          "columnCO2_kg": 1171212597201609.5,
+          "airSensible_J": 5.413521149793157e+19,
+          "substrateSensible_J": 5.449496674131186e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 5.990848789110502e+20
+        }
+      ],
+      "intervals": [
+        {
+          "firstLs": 0.11332937220061012,
+          "lastLs": 29.943195069238698,
+          "daysEarth": 62.49818049490539,
+          "macrosteps": 125,
+          "netIce_kg": 0.0,
+          "deltaGasCO2_kg": 59447327206480.875,
+          "netHorizontalCO2Import_kg": 59447327206480.875,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 0.0,
+          "netHorizontalCO2Import_mean_kg_m2": 8.236901698305772,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": -1.1480067771760536e+19,
+          "deltaSubstrateSensible_J": -1.9888161382818244e+20,
+          "deltaIceStoredEnthalpy_J": 0.0,
+          "deltaTotalEnthalpy_J": -2.10361681599943e+20
+        },
+        {
+          "firstLs": 29.943195069238698,
+          "lastLs": 60.07640549774453,
+          "daysEarth": 67.49803493449782,
+          "macrosteps": 135,
+          "netIce_kg": 38028932268878.36,
+          "deltaGasCO2_kg": 5633196735813.275,
+          "netHorizontalCO2Import_kg": 43662129004691.63,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 5.269212116169459,
+          "netHorizontalCO2Import_mean_kg_m2": 6.049736488593261,
+          "endpointResolvedDepositionLowerBound_kg": 38028932268878.36,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": -8.357692354543471e+18,
+          "deltaSubstrateSensible_J": -1.6126660514398015e+20,
+          "deltaIceStoredEnthalpy_J": -2.3003438434187436e+19,
+          "deltaTotalEnthalpy_J": -1.92627735932711e+20
+        },
+        {
+          "firstLs": 60.07640549774453,
+          "lastLs": 90.05502427235717,
+          "daysEarth": 68.4980058224163,
+          "macrosteps": 137,
+          "netIce_kg": 480353730443817.75,
+          "deltaGasCO2_kg": -91560862992457.22,
+          "netHorizontalCO2Import_kg": 388792867451360.5,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 66.55684357914832,
+          "netHorizontalCO2Import_mean_kg_m2": 53.87035516459948,
+          "endpointResolvedDepositionLowerBound_kg": 480353730443817.75,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": -4.31476248013459e+18,
+          "deltaSubstrateSensible_J": -2.554819830109512e+19,
+          "deltaIceStoredEnthalpy_J": -2.908997192418804e+20,
+          "deltaTotalEnthalpy_J": -3.207626800231102e+20
+        },
+        {
+          "firstLs": 90.05502427235717,
+          "lastLs": 119.93065085504543,
+          "daysEarth": 65.9980786026201,
+          "macrosteps": 132,
+          "netIce_kg": 483508742260306.75,
+          "deltaGasCO2_kg": -75820363704543.73,
+          "netHorizontalCO2Import_kg": 407688378555762.94,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 66.99399564990752,
+          "netHorizontalCO2Import_mean_kg_m2": 56.488479053763,
+          "endpointResolvedDepositionLowerBound_kg": 483508742260306.75,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0625,
+          "deltaAirSensible_J": 1.1008278271124952e+18,
+          "deltaSubstrateSensible_J": -3.9832654447738583e+18,
+          "deltaIceStoredEnthalpy_J": -2.9351750150720723e+20,
+          "deltaTotalEnthalpy_J": -2.963999391248686e+20
+        },
+        {
+          "firstLs": 119.93065085504543,
+          "lastLs": 134.9766113215021,
+          "daysEarth": 31.499082969432315,
+          "macrosteps": 63,
+          "netIce_kg": 24956514654621.176,
+          "deltaGasCO2_kg": -16867139099107.006,
+          "netHorizontalCO2Import_kg": 8089375555514.172,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 3.457924310515203,
+          "netHorizontalCO2Import_mean_kg_m2": 1.1208475533309394,
+          "endpointResolvedDepositionLowerBound_kg": 60814146483652.51,
+          "endpointResolvedSublimationLowerBound_kg": 35857631829031.336,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.00390625,
+          "gasStockPlusIceTransportResidual_kg": 0.00390625,
+          "deltaAirSensible_J": 2.6276387388621046e+18,
+          "deltaSubstrateSensible_J": -9.234393148055754e+17,
+          "deltaIceStoredEnthalpy_J": -1.5338229645855703e+19,
+          "deltaTotalEnthalpy_J": -1.3634030221799174e+19
+        },
+        {
+          "firstLs": 134.9766113215021,
+          "lastLs": 144.89488826575587,
+          "daysEarth": 19.999417758369724,
+          "macrosteps": 40,
+          "netIce_kg": -115453776950497.47,
+          "deltaGasCO2_kg": 1981029489212.2375,
+          "netHorizontalCO2Import_kg": -113472747461285.23,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -15.99704235879748,
+          "netHorizontalCO2Import_mean_kg_m2": -15.722554910313722,
+          "endpointResolvedDepositionLowerBound_kg": 240487215605.47385,
+          "endpointResolvedSublimationLowerBound_kg": 115694264166102.94,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 2.392654006997343e+18,
+          "deltaSubstrateSensible_J": 1.1020239244300957e+17,
+          "deltaIceStoredEnthalpy_J": 6.999914264548785e+19,
+          "deltaTotalEnthalpy_J": 7.250199904492822e+19
+        },
+        {
+          "firstLs": 144.89488826575587,
+          "lastLs": 160.12789598833888,
+          "daysEarth": 29.499141193595342,
+          "macrosteps": 59,
+          "netIce_kg": -343357140928590.2,
+          "deltaGasCO2_kg": 18608297483476.105,
+          "netHorizontalCO2Import_kg": -324748843445114.06,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -47.57487258286344,
+          "netHorizontalCO2Import_mean_kg_m2": -44.9965444334439,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 343357140928590.2,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 5.138641031617346e+18,
+          "deltaSubstrateSensible_J": 7.494646444978209e+19,
+          "deltaIceStoredEnthalpy_J": 2.0828320224169637e+20,
+          "deltaTotalEnthalpy_J": 2.883683077230958e+20
+        },
+        {
+          "firstLs": 160.12789598833888,
+          "lastLs": 166.00762524635002,
+          "daysEarth": 10.999679767103348,
+          "macrosteps": 22,
+          "netIce_kg": -103675864985507.77,
+          "deltaGasCO2_kg": 11907089293743.354,
+          "netHorizontalCO2Import_kg": -91768775691764.4,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -14.365118643708348,
+          "netHorizontalCO2Import_mean_kg_m2": -12.715296378615479,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 103675864985507.77,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 2.557651923888472e+18,
+          "deltaSubstrateSensible_J": 6.26807596334379e+19,
+          "deltaIceStoredEnthalpy_J": 6.29322733308546e+19,
+          "deltaTotalEnthalpy_J": 1.28170684888181e+20
+        },
+        {
+          "firstLs": 166.00762524635002,
+          "lastLs": 184.90363877442564,
+          "daysEarth": 33.99901018922853,
+          "macrosteps": 68,
+          "netIce_kg": -464361136763028.6,
+          "deltaGasCO2_kg": 69584919566118.984,
+          "netHorizontalCO2Import_kg": -394776217196909.56,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -64.34094207037123,
+          "netHorizontalCO2Import_mean_kg_m2": -54.69939603147461,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 464361136763028.6,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0625,
+          "deltaAirSensible_J": 8.928342238691649e+18,
+          "deltaSubstrateSensible_J": 1.4368022070298536e+20,
+          "deltaIceStoredEnthalpy_J": 2.8154427061109195e+20,
+          "deltaTotalEnthalpy_J": 4.341528335527689e+20
+        },
+        {
+          "firstLs": 184.90363877442564,
+          "lastLs": 210.0162803389519,
+          "daysEarth": 42.49876273653567,
+          "macrosteps": 85,
+          "netIce_kg": 0.0,
+          "deltaGasCO2_kg": 106954621680273.7,
+          "netHorizontalCO2Import_kg": 106954621680273.7,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 0.0,
+          "netHorizontalCO2Import_mean_kg_m2": 14.819416555095433,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 1.6183735640988332e+19,
+          "deltaSubstrateSensible_J": 2.9300400319402086e+20,
+          "deltaIceStoredEnthalpy_J": 0.0,
+          "deltaTotalEnthalpy_J": 3.0918773883500914e+20
+        }
+      ],
+      "seasonPeak": {
+        "Ls": 129.40782608831262,
+        "CO2Mass_kg": 1042751405446446.1,
+        "CO2AreaMean_kg_m2": 144.48153055897518
+      },
+      "beginningToPeak": {
+        "firstLs": 0.11332937220061012,
+        "lastLs": 129.40782608831262,
+        "daysEarth": 284.49171761280934,
+        "macrosteps": 569,
+        "netIce_kg": 1042751405446446.0,
+        "deltaGasCO2_kg": -115358883212775.23,
+        "netHorizontalCO2Import_kg": 927392522233670.9,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": 144.48153055897515,
+        "netHorizontalCO2Import_mean_kg_m2": 128.49763648498936,
+        "endpointResolvedDepositionLowerBound_kg": 1052426785148122.5,
+        "endpointResolvedSublimationLowerBound_kg": 9675379701676.363,
+        "lowerBoundDifferenceVsNetResidual_kg": 0.125,
+        "gasStockPlusIceTransportResidual_kg": 0.125,
+        "deltaAirSensible_J": -2.15361060886294e+19,
+        "deltaSubstrateSensible_J": -3.903934943233413e+20,
+        "deltaIceStoredEnthalpy_J": -6.323481470096203e+20,
+        "deltaTotalEnthalpy_J": -1.0442777474215908e+21
+      },
+      "peakTo210": {
+        "firstLs": 129.40782608831262,
+        "lastLs": 210.0162803389519,
+        "daysEarth": 148.4956768558952,
+        "macrosteps": 297,
+        "netIce_kg": -1042751405446446.0,
+        "deltaGasCO2_kg": 205226998871785.8,
+        "netHorizontalCO2Import_kg": -837524406574660.2,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": -144.48153055897515,
+        "netHorizontalCO2Import_mean_kg_m2": -116.04569172514917,
+        "endpointResolvedDepositionLowerBound_kg": 10519253524138.31,
+        "endpointResolvedSublimationLowerBound_kg": 1053270658970584.4,
+        "lowerBoundDifferenceVsNetResidual_kg": 0.125,
+        "gasStockPlusIceTransportResidual_kg": 0.0,
+        "deltaAirSensible_J": 3.631307489034854e+19,
+        "deltaSubstrateSensible_J": 5.742120226631734e+20,
+        "deltaIceStoredEnthalpy_J": 6.323481470096203e+20,
+        "deltaTotalEnthalpy_J": 1.242873244563142e+21
+      }
+    },
+    {
+      "latitudes": [
+        -90,
+        -60
+      ],
+      "area_m2": 9671049399280.092,
+      "stocks": [
+        {
+          "targetLs": 0,
+          "actualLs": 0.11332937220061012,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 1344648518464095.0,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 1344648518464095.0,
+          "airSensible_J": 4.361183586065543e+19,
+          "substrateSensible_J": 2.9740178512510786e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 3.410136209857633e+20
+        },
+        {
+          "targetLs": 30,
+          "actualLs": 29.943195069238698,
+          "surfaceCO2_kg": 183068930001872.3,
+          "surfaceCO2_mean_kg_m2": 18.929582762290497,
+          "gasCO2_kg": 1412073559144940.5,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 1595142489146813.0,
+          "airSensible_J": 2.8333448816708067e+19,
+          "substrateSensible_J": 1.2531254152784007e+19,
+          "iceStoredEnthalpy_J": -1.1092832042816107e+20,
+          "totalEnthalpy_J": -7.006361745866901e+19
+        },
+        {
+          "targetLs": 60,
+          "actualLs": 60.07640549774453,
+          "surfaceCO2_kg": 1220563739688815.0,
+          "surfaceCO2_mean_kg_m2": 126.20799349651479,
+          "gasCO2_kg": 1413795767396398.8,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 2634359507085214.0,
+          "airSensible_J": 1.8743998465398714e+19,
+          "substrateSensible_J": -3.2861526881660256e+19,
+          "iceStoredEnthalpy_J": -7.390750756118082e+20,
+          "totalEnthalpy_J": -7.531926040280699e+20
+        },
+        {
+          "targetLs": 90,
+          "actualLs": 90.05502427235717,
+          "surfaceCO2_kg": 2696297360370617.0,
+          "surfaceCO2_mean_kg_m2": 278.80090867608726,
+          "gasCO2_kg": 1298848496637672.5,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 3995145857008290.0,
+          "airSensible_J": 1.3983166273703774e+19,
+          "substrateSensible_J": -3.892375039964447e+19,
+          "iceStoredEnthalpy_J": -1.634757946149691e+21,
+          "totalEnthalpy_J": -1.6596985302756316e+21
+        },
+        {
+          "targetLs": 120,
+          "actualLs": 119.93065085504543,
+          "surfaceCO2_kg": 4101606078823222.5,
+          "surfaceCO2_mean_kg_m2": 424.11179071513624,
+          "gasCO2_kg": 1205405852631248.0,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 5307011931454470.0,
+          "airSensible_J": 1.500986865010558e+19,
+          "substrateSensible_J": -4.42224791055707e+19,
+          "iceStoredEnthalpy_J": -2.489797716921499e+21,
+          "totalEnthalpy_J": -2.5190103273769644e+21
+        },
+        {
+          "targetLs": 135,
+          "actualLs": 134.9766113215021,
+          "surfaceCO2_kg": 4674683435572521.0,
+          "surfaceCO2_mean_kg_m2": 483.3687889052146,
+          "gasCO2_kg": 1186113841993232.0,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 5860797277565754.0,
+          "airSensible_J": 1.7783134474983946e+19,
+          "substrateSensible_J": -4.536267205798973e+19,
+          "iceStoredEnthalpy_J": -2.83842732731442e+21,
+          "totalEnthalpy_J": -2.866006864897426e+21
+        },
+        {
+          "targetLs": 145,
+          "actualLs": 144.89488826575587,
+          "surfaceCO2_kg": 4955321371736903.0,
+          "surfaceCO2_mean_kg_m2": 512.3871430235663,
+          "gasCO2_kg": 1190677989112721.0,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 6145999360849624.0,
+          "airSensible_J": 2.0358534078193857e+19,
+          "substrateSensible_J": -4.50910422320726e+19,
+          "iceStoredEnthalpy_J": -3.0086500158788946e+21,
+          "totalEnthalpy_J": -3.0333825240327735e+21
+        },
+        {
+          "targetLs": 160,
+          "actualLs": 160.12789598833888,
+          "surfaceCO2_kg": 5149621107935911.0,
+          "surfaceCO2_mean_kg_m2": 532.4780068147771,
+          "gasCO2_kg": 1220436127195396.2,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 6370057235131307.0,
+          "airSensible_J": 2.6032849959808532e+19,
+          "substrateSensible_J": -4.3342860505457656e+19,
+          "iceStoredEnthalpy_J": -3.125389672273232e+21,
+          "totalEnthalpy_J": -3.142699682818881e+21
+        },
+        {
+          "targetLs": 166,
+          "actualLs": 166.00762524635002,
+          "surfaceCO2_kg": 5119254351482608.0,
+          "surfaceCO2_mean_kg_m2": 529.3380418327388,
+          "gasCO2_kg": 1238421877339245.0,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 6357676228821854.0,
+          "airSensible_J": 2.8936180927313252e+19,
+          "substrateSensible_J": -4.2305181214186365e+19,
+          "iceStoredEnthalpy_J": -3.1062369574980524e+21,
+          "totalEnthalpy_J": -3.119605957784925e+21
+        },
+        {
+          "targetLs": 185,
+          "actualLs": 184.90363877442564,
+          "surfaceCO2_kg": 4502824028169775.5,
+          "surfaceCO2_mean_kg_m2": 465.5982864181175,
+          "gasCO2_kg": 1340801683077329.5,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 5843625711247104.0,
+          "airSensible_J": 3.94843139176862e+19,
+          "substrateSensible_J": -3.6645830626369683e+19,
+          "iceStoredEnthalpy_J": -2.7287039884075367e+21,
+          "totalEnthalpy_J": -2.72586550511622e+21
+        },
+        {
+          "targetLs": 210,
+          "actualLs": 210.0162803389519,
+          "surfaceCO2_kg": 2353216063736155.0,
+          "surfaceCO2_mean_kg_m2": 243.32582397018126,
+          "gasCO2_kg": 1493643384071432.5,
+          "inert_kg": 47789294033851.67,
+          "columnCO2_kg": 3846859447807586.5,
+          "airSensible_J": 6.021546360100993e+19,
+          "substrateSensible_J": 1.2799182634268985e+20,
+          "iceStoredEnthalpy_J": -1.423630815142261e+21,
+          "totalEnthalpy_J": -1.235423525198561e+21
+        }
+      ],
+      "intervals": [
+        {
+          "firstLs": 0.11332937220061012,
+          "lastLs": 29.943195069238698,
+          "daysEarth": 62.49818049490539,
+          "macrosteps": 125,
+          "netIce_kg": 183068930001872.3,
+          "deltaGasCO2_kg": 67425040680845.47,
+          "netHorizontalCO2Import_kg": 250493970682717.75,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 18.9295827622905,
+          "netHorizontalCO2Import_mean_kg_m2": 25.901426033597183,
+          "endpointResolvedDepositionLowerBound_kg": 183068930001872.3,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.03125,
+          "deltaAirSensible_J": -1.5278387043947358e+19,
+          "deltaSubstrateSensible_J": -2.848705309723238e+20,
+          "deltaIceStoredEnthalpy_J": -1.1092832042816107e+20,
+          "deltaTotalEnthalpy_J": -4.110772384444323e+20
+        },
+        {
+          "firstLs": 29.943195069238698,
+          "lastLs": 60.07640549774453,
+          "daysEarth": 67.49803493449782,
+          "macrosteps": 135,
+          "netIce_kg": 1037494809686942.6,
+          "deltaGasCO2_kg": 1722208251458.28,
+          "netHorizontalCO2Import_kg": 1039217017938401.0,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 107.27841073422428,
+          "netHorizontalCO2Import_mean_kg_m2": 107.45648947008375,
+          "endpointResolvedDepositionLowerBound_kg": 1037494809686942.6,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.125,
+          "deltaAirSensible_J": -9.589450351309353e+18,
+          "deltaSubstrateSensible_J": -4.539278103444426e+19,
+          "deltaIceStoredEnthalpy_J": -6.281467551836473e+20,
+          "deltaTotalEnthalpy_J": -6.831289865694008e+20
+        },
+        {
+          "firstLs": 60.07640549774453,
+          "lastLs": 90.05502427235717,
+          "daysEarth": 68.4980058224163,
+          "macrosteps": 137,
+          "netIce_kg": 1475733620681802.5,
+          "deltaGasCO2_kg": -114947270758726.17,
+          "netHorizontalCO2Import_kg": 1360786349923076.2,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 152.5929151795725,
+          "netHorizontalCO2Import_mean_kg_m2": 140.70720701978553,
+          "endpointResolvedDepositionLowerBound_kg": 1475733620681802.5,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": -4.760832191694943e+18,
+          "deltaSubstrateSensible_J": -6.062223517984216e+18,
+          "deltaIceStoredEnthalpy_J": -8.956828705378826e+20,
+          "deltaTotalEnthalpy_J": -9.065059262475618e+20
+        },
+        {
+          "firstLs": 90.05502427235717,
+          "lastLs": 119.93065085504543,
+          "daysEarth": 65.9980786026201,
+          "macrosteps": 132,
+          "netIce_kg": 1405308718452604.8,
+          "deltaGasCO2_kg": -93442644006424.69,
+          "netHorizontalCO2Import_kg": 1311866074446180.2,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 145.31088203904895,
+          "netHorizontalCO2Import_mean_kg_m2": 135.64878228662909,
+          "endpointResolvedDepositionLowerBound_kg": 1405308718452604.8,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.25,
+          "deltaAirSensible_J": 1.0267023764018061e+18,
+          "deltaSubstrateSensible_J": -5.298728705926229e+18,
+          "deltaIceStoredEnthalpy_J": -8.550397707718082e+20,
+          "deltaTotalEnthalpy_J": -8.593117971013327e+20
+        },
+        {
+          "firstLs": 119.93065085504543,
+          "lastLs": 134.9766113215021,
+          "daysEarth": 31.499082969432315,
+          "macrosteps": 63,
+          "netIce_kg": 573077356749299.2,
+          "deltaGasCO2_kg": -19292010638015.82,
+          "netHorizontalCO2Import_kg": 553785346111283.44,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 59.256998190078406,
+          "netHorizontalCO2Import_mean_kg_m2": 57.262177375756856,
+          "endpointResolvedDepositionLowerBound_kg": 573077356749299.2,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 2.773265824878366e+18,
+          "deltaSubstrateSensible_J": -1.1401929524190348e+18,
+          "deltaIceStoredEnthalpy_J": -3.4862961039292105e+20,
+          "deltaTotalEnthalpy_J": -3.469965375204615e+20
+        },
+        {
+          "firstLs": 134.9766113215021,
+          "lastLs": 144.89488826575587,
+          "daysEarth": 19.999417758369724,
+          "macrosteps": 40,
+          "netIce_kg": 280637936164381.78,
+          "deltaGasCO2_kg": 4564147119488.939,
+          "netHorizontalCO2Import_kg": 285202083283870.75,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 29.01835411835166,
+          "netHorizontalCO2Import_mean_kg_m2": 29.490293297964236,
+          "endpointResolvedDepositionLowerBound_kg": 280637936164381.78,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.03125,
+          "deltaAirSensible_J": 2.5753996032099113e+18,
+          "deltaSubstrateSensible_J": 2.7162982591713536e+17,
+          "deltaIceStoredEnthalpy_J": -1.7022268856447428e+20,
+          "deltaTotalEnthalpy_J": -1.6737565913534726e+20
+        },
+        {
+          "firstLs": 144.89488826575587,
+          "lastLs": 160.12789598833888,
+          "daysEarth": 29.499141193595342,
+          "macrosteps": 59,
+          "netIce_kg": 194299736199007.78,
+          "deltaGasCO2_kg": 29758138082674.953,
+          "netHorizontalCO2Import_kg": 224057874281682.6,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 20.090863791210843,
+          "netHorizontalCO2Import_mean_kg_m2": 23.1678967846407,
+          "endpointResolvedDepositionLowerBound_kg": 245594442758090.97,
+          "endpointResolvedSublimationLowerBound_kg": 51294706559083.17,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.03125,
+          "gasStockPlusIceTransportResidual_kg": 0.15625,
+          "deltaAirSensible_J": 5.674315881614676e+18,
+          "deltaSubstrateSensible_J": 1.7481817266149386e+18,
+          "deltaIceStoredEnthalpy_J": -1.1673965639433742e+20,
+          "deltaTotalEnthalpy_J": -1.0931715878610785e+20
+        },
+        {
+          "firstLs": 160.12789598833888,
+          "lastLs": 166.00762524635002,
+          "daysEarth": 10.999679767103348,
+          "macrosteps": 22,
+          "netIce_kg": -30366756453302.66,
+          "deltaGasCO2_kg": 17985750143848.95,
+          "netHorizontalCO2Import_kg": -12381006309453.48,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -3.1399649820383657,
+          "netHorizontalCO2Import_mean_kg_m2": -1.280213325182179,
+          "endpointResolvedDepositionLowerBound_kg": 45675237845326.53,
+          "endpointResolvedSublimationLowerBound_kg": 76041994298629.19,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.00390625,
+          "gasStockPlusIceTransportResidual_kg": 0.23046875,
+          "deltaAirSensible_J": 2.9033309675047194e+18,
+          "deltaSubstrateSensible_J": 1.0376792912712965e+18,
+          "deltaIceStoredEnthalpy_J": 1.9152714775179534e+19,
+          "deltaTotalEnthalpy_J": 2.3093725033955623e+19
+        },
+        {
+          "firstLs": 166.00762524635002,
+          "lastLs": 184.90363877442564,
+          "daysEarth": 33.99901018922853,
+          "macrosteps": 68,
+          "netIce_kg": -616430323312832.8,
+          "deltaGasCO2_kg": 102379805738084.42,
+          "netHorizontalCO2Import_kg": -514050517574748.6,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -63.73975541462124,
+          "netHorizontalCO2Import_mean_kg_m2": -53.15354067088255,
+          "endpointResolvedDepositionLowerBound_kg": 42131703373572.77,
+          "endpointResolvedSublimationLowerBound_kg": 658562026686405.6,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.125,
+          "gasStockPlusIceTransportResidual_kg": 0.25,
+          "deltaAirSensible_J": 1.0548132990372952e+19,
+          "deltaSubstrateSensible_J": 5.659350587816678e+18,
+          "deltaIceStoredEnthalpy_J": 3.775329690905158e+20,
+          "deltaTotalEnthalpy_J": 3.937404526687053e+20
+        },
+        {
+          "firstLs": 184.90363877442564,
+          "lastLs": 210.0162803389519,
+          "daysEarth": 42.49876273653567,
+          "macrosteps": 85,
+          "netIce_kg": -2149607964433621.0,
+          "deltaGasCO2_kg": 152841700994103.0,
+          "netHorizontalCO2Import_kg": -1996766263439518.0,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -222.27246244793628,
+          "netHorizontalCO2Import_mean_kg_m2": -206.46841733516078,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 2149607964433620.8,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.25,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 2.0731149683323724e+19,
+          "deltaSubstrateSensible_J": 1.6463765696905957e+20,
+          "deltaIceStoredEnthalpy_J": 1.3050731732652754e+21,
+          "deltaTotalEnthalpy_J": 1.490441979917659e+21
+        }
+      ],
+      "seasonPeak": {
+        "Ls": 160.392731142681,
+        "CO2Mass_kg": 5149657194185038.0,
+        "CO2AreaMean_kg_m2": 532.4817381832809
+      },
+      "beginningToPeak": {
+        "firstLs": 0.11332937220061012,
+        "lastLs": 160.392731142681,
+        "daysEarth": 345.98992721979624,
+        "macrosteps": 692,
+        "netIce_kg": 5149657194185038.0,
+        "deltaGasCO2_kg": -123659641932520.6,
+        "netHorizontalCO2Import_kg": 5025997552252518.0,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": 532.4817381832809,
+        "netHorizontalCO2Import_mean_kg_m2": 519.6951586894645,
+        "endpointResolvedDepositionLowerBound_kg": 5203495184663073.0,
+        "endpointResolvedSublimationLowerBound_kg": 53837990478035.3,
+        "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+        "gasStockPlusIceTransportResidual_kg": 1.0,
+        "deltaAirSensible_J": -1.7449488239996754e+19,
+        "deltaSubstrateSensible_J": -3.407125476414279e+20,
+        "deltaIceStoredEnthalpy_J": -3.125389483179064e+21,
+        "deltaTotalEnthalpy_J": -3.483551519060489e+21
+      },
+      "peakTo210": {
+        "firstLs": 160.392731142681,
+        "lastLs": 210.0162803389519,
+        "daysEarth": 86.99746724890831,
+        "macrosteps": 174,
+        "netIce_kg": -2796441130448883.5,
+        "deltaGasCO2_kg": 272654507539857.9,
+        "netHorizontalCO2Import_kg": -2523786622909025.0,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": -289.15591421309966,
+        "netHorizontalCO2Import_mean_kg_m2": -260.9630577522326,
+        "endpointResolvedDepositionLowerBound_kg": 85227571050820.39,
+        "endpointResolvedSublimationLowerBound_kg": 2881668701499704.0,
+        "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+        "gasStockPlusIceTransportResidual_kg": 0.5,
+        "deltaAirSensible_J": 3.405311598035125e+19,
+        "deltaSubstrateSensible_J": 1.7130258885900993e+20,
+        "deltaIceStoredEnthalpy_J": 1.7017586680368037e+21,
+        "deltaTotalEnthalpy_J": 1.9071143728761647e+21
+      }
+    },
+    {
+      "latitudes": [
+        -90,
+        -50
+      ],
+      "area_m2": 16888244575799.977,
+      "stocks": [
+        {
+          "targetLs": 0,
+          "actualLs": 0.11332937220061012,
+          "surfaceCO2_kg": 0.0,
+          "surfaceCO2_mean_kg_m2": 0.0,
+          "gasCO2_kg": 2425993000006693.5,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 2425993000006693.5,
+          "airSensible_J": 8.297007855686785e+19,
+          "substrateSensible_J": 6.585329241983944e+20,
+          "iceStoredEnthalpy_J": 0.0,
+          "totalEnthalpy_J": 7.415030027552622e+20
+        },
+        {
+          "targetLs": 30,
+          "actualLs": 29.943195069238698,
+          "surfaceCO2_kg": 183068930001872.3,
+          "surfaceCO2_mean_kg_m2": 10.840021245559237,
+          "gasCO2_kg": 2552865367894020.5,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 2735934297895892.5,
+          "airSensible_J": 5.621162374115996e+19,
+          "substrateSensible_J": 1.7478077939788808e+20,
+          "iceStoredEnthalpy_J": -1.1092832042816107e+20,
+          "totalEnthalpy_J": 1.2006408271088697e+20
+        },
+        {
+          "targetLs": 60,
+          "actualLs": 60.07640549774453,
+          "surfaceCO2_kg": 1258592671957693.5,
+          "surfaceCO2_mean_kg_m2": 74.5247776528056,
+          "gasCO2_kg": 2560220772881292.0,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 3818813444838985.0,
+          "airSensible_J": 3.826448103530714e+19,
+          "substrateSensible_J": -3.1878606780536283e+19,
+          "iceStoredEnthalpy_J": -7.620785140459957e+20,
+          "totalEnthalpy_J": -7.556926397912248e+20
+        },
+        {
+          "targetLs": 90,
+          "actualLs": 90.05502427235717,
+          "surfaceCO2_kg": 3214680023083313.0,
+          "surfaceCO2_mean_kg_m2": 190.3501579844356,
+          "gasCO2_kg": 2353712639130108.0,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 5568392662213422.0,
+          "airSensible_J": 2.9188886363477602e+19,
+          "substrateSensible_J": -6.348902859961563e+19,
+          "iceStoredEnthalpy_J": -1.9486611038257587e+21,
+          "totalEnthalpy_J": -1.9829612460618967e+21
+        },
+        {
+          "targetLs": 120,
+          "actualLs": 119.93065085504543,
+          "surfaceCO2_kg": 5103497483796225.0,
+          "surfaceCO2_mean_kg_m2": 302.1923007385436,
+          "gasCO2_kg": 2184449631419140.2,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 7287947115215365.0,
+          "airSensible_J": 3.1316416566991905e+19,
+          "substrateSensible_J": -7.27710227503157e+19,
+          "iceStoredEnthalpy_J": -3.097218376104774e+21,
+          "totalEnthalpy_J": -3.138672982288098e+21
+        },
+        {
+          "targetLs": 135,
+          "actualLs": 134.9766113215021,
+          "surfaceCO2_kg": 5701531355200145.0,
+          "surfaceCO2_mean_kg_m2": 337.60355196242,
+          "gasCO2_kg": 2148290481682017.2,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 7849821836882163.0,
+          "airSensible_J": 3.671732113073237e+19,
+          "substrateSensible_J": -7.48346550175403e+19,
+          "iceStoredEnthalpy_J": -3.461186216143551e+21,
+          "totalEnthalpy_J": -3.499303550030359e+21
+        },
+        {
+          "targetLs": 145,
+          "actualLs": 144.89488826575587,
+          "surfaceCO2_kg": 5866715514414030.0,
+          "surfaceCO2_mean_kg_m2": 347.38456611534065,
+          "gasCO2_kg": 2154835658290718.2,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 8021551172704748.0,
+          "airSensible_J": 4.168537474093963e+19,
+          "substrateSensible_J": -7.445282279918017e+19,
+          "iceStoredEnthalpy_J": -3.561409762062537e+21,
+          "totalEnthalpy_J": -3.594177210120778e+21
+        },
+        {
+          "targetLs": 160,
+          "actualLs": 160.12789598833888,
+          "surfaceCO2_kg": 5717658109684447.0,
+          "surfaceCO2_mean_kg_m2": 338.5584620131313,
+          "gasCO2_kg": 2203202093856869.8,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 7920860203541316.0,
+          "airSensible_J": 5.249833165417166e+19,
+          "substrateSensible_J": 2.2418233772168643e+18,
+          "iceStoredEnthalpy_J": -3.4698662162151784e+21,
+          "totalEnthalpy_J": -3.41512606118379e+21
+        },
+        {
+          "targetLs": 166,
+          "actualLs": 166.00762524635002,
+          "surfaceCO2_kg": 5583615488245637.0,
+          "surfaceCO2_mean_kg_m2": 330.6214250501016,
+          "gasCO2_kg": 2233094933294462.0,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 7816710421540099.0,
+          "airSensible_J": 5.795931454556484e+19,
+          "substrateSensible_J": 6.596026230192605e+19,
+          "iceStoredEnthalpy_J": -3.3877812281091445e+21,
+          "totalEnthalpy_J": -3.263861651261653e+21
+        },
+        {
+          "targetLs": 185,
+          "actualLs": 184.90363877442564,
+          "surfaceCO2_kg": 4502824028169775.5,
+          "surfaceCO2_mean_kg_m2": 266.6247523808425,
+          "gasCO2_kg": 2405059658598665.0,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 6907883686768440.0,
+          "airSensible_J": 7.743578977462944e+19,
+          "substrateSensible_J": 2.152998335927281e+20,
+          "iceStoredEnthalpy_J": -2.7287039884075367e+21,
+          "totalEnthalpy_J": -2.435968365040179e+21
+        },
+        {
+          "targetLs": 210,
+          "actualLs": 210.0162803389519,
+          "surfaceCO2_kg": 2353216063736155.0,
+          "surfaceCO2_mean_kg_m2": 139.34047752412334,
+          "gasCO2_kg": 2664855981273042.0,
+          "inert_kg": 86202817930059.34,
+          "columnCO2_kg": 5018072045009196.0,
+          "airSensible_J": 1.143506750989415e+20,
+          "substrateSensible_J": 6.729414937558084e+20,
+          "iceStoredEnthalpy_J": -1.423630815142261e+21,
+          "totalEnthalpy_J": -6.363386462875108e+20
+        }
+      ],
+      "intervals": [
+        {
+          "firstLs": 0.11332937220061012,
+          "lastLs": 29.943195069238698,
+          "daysEarth": 62.49818049490539,
+          "macrosteps": 125,
+          "netIce_kg": 183068930001872.3,
+          "deltaGasCO2_kg": 126872367887326.34,
+          "netHorizontalCO2Import_kg": 309941297889198.6,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 10.840021245559239,
+          "netHorizontalCO2Import_mean_kg_m2": 18.3524875245666,
+          "endpointResolvedDepositionLowerBound_kg": 183068930001872.3,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.03125,
+          "deltaAirSensible_J": -2.6758454815707894e+19,
+          "deltaSubstrateSensible_J": -4.8375214480050625e+20,
+          "deltaIceStoredEnthalpy_J": -1.1092832042816107e+20,
+          "deltaTotalEnthalpy_J": -6.214389200443753e+20
+        },
+        {
+          "firstLs": 29.943195069238698,
+          "lastLs": 60.07640549774453,
+          "daysEarth": 67.49803493449782,
+          "macrosteps": 135,
+          "netIce_kg": 1075523741955821.0,
+          "deltaGasCO2_kg": 7355404987271.556,
+          "netHorizontalCO2Import_kg": 1082879146943092.6,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 63.684756407246354,
+          "netHorizontalCO2Import_mean_kg_m2": 64.12029042348222,
+          "endpointResolvedDepositionLowerBound_kg": 1075523741955821.0,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.125,
+          "deltaAirSensible_J": -1.7947142705852826e+19,
+          "deltaSubstrateSensible_J": -2.0665938617842437e+20,
+          "deltaIceStoredEnthalpy_J": -6.511501936178347e+20,
+          "deltaTotalEnthalpy_J": -8.757567225021119e+20
+        },
+        {
+          "firstLs": 60.07640549774453,
+          "lastLs": 90.05502427235717,
+          "daysEarth": 68.4980058224163,
+          "macrosteps": 137,
+          "netIce_kg": 1956087351125620.0,
+          "deltaGasCO2_kg": -206508133751183.4,
+          "netHorizontalCO2Import_kg": 1749579217374436.8,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 115.82538033163002,
+          "netHorizontalCO2Import_mean_kg_m2": 103.59745854708297,
+          "endpointResolvedDepositionLowerBound_kg": 1956087351125620.0,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.25,
+          "deltaAirSensible_J": -9.075594671829534e+18,
+          "deltaSubstrateSensible_J": -3.1610421819079336e+19,
+          "deltaIceStoredEnthalpy_J": -1.186582589779763e+21,
+          "deltaTotalEnthalpy_J": -1.227268606270672e+21
+        },
+        {
+          "firstLs": 90.05502427235717,
+          "lastLs": 119.93065085504543,
+          "daysEarth": 65.9980786026201,
+          "macrosteps": 132,
+          "netIce_kg": 1888817460712911.2,
+          "deltaGasCO2_kg": -169263007710968.4,
+          "netHorizontalCO2Import_kg": 1719554453001943.2,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 111.84214275410801,
+          "netHorizontalCO2Import_mean_kg_m2": 101.81960862089717,
+          "endpointResolvedDepositionLowerBound_kg": 1888817460712911.2,
+          "endpointResolvedSublimationLowerBound_kg": 0.0,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.5,
+          "deltaAirSensible_J": 2.1275302035143014e+18,
+          "deltaSubstrateSensible_J": -9.281994150700087e+18,
+          "deltaIceStoredEnthalpy_J": -1.1485572722790154e+21,
+          "deltaTotalEnthalpy_J": -1.1557117362262012e+21
+        },
+        {
+          "firstLs": 119.93065085504543,
+          "lastLs": 134.9766113215021,
+          "daysEarth": 31.499082969432315,
+          "macrosteps": 63,
+          "netIce_kg": 598033871403920.5,
+          "deltaGasCO2_kg": -36159149737122.83,
+          "netHorizontalCO2Import_kg": 561874721666797.5,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 35.41125122387638,
+          "netHorizontalCO2Import_mean_kg_m2": 33.2701672542057,
+          "endpointResolvedDepositionLowerBound_kg": 633891503232951.8,
+          "endpointResolvedSublimationLowerBound_kg": 35857631829031.336,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.125,
+          "gasStockPlusIceTransportResidual_kg": 0.125,
+          "deltaAirSensible_J": 5.400904563740471e+18,
+          "deltaSubstrateSensible_J": -2.0636322672246103e+18,
+          "deltaIceStoredEnthalpy_J": -3.639678400387768e+20,
+          "deltaTotalEnthalpy_J": -3.606305677422608e+20
+        },
+        {
+          "firstLs": 134.9766113215021,
+          "lastLs": 144.89488826575587,
+          "daysEarth": 19.999417758369724,
+          "macrosteps": 40,
+          "netIce_kg": 165184159213884.3,
+          "deltaGasCO2_kg": 6545176608701.177,
+          "netHorizontalCO2Import_kg": 171729335822585.53,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": 9.78101415292061,
+          "netHorizontalCO2Import_mean_kg_m2": 10.168572290139926,
+          "endpointResolvedDepositionLowerBound_kg": 280878423379987.28,
+          "endpointResolvedSublimationLowerBound_kg": 115694264166102.94,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.03125,
+          "gasStockPlusIceTransportResidual_kg": 0.03125,
+          "deltaAirSensible_J": 4.968053610207254e+18,
+          "deltaSubstrateSensible_J": 3.818322183601449e+17,
+          "deltaIceStoredEnthalpy_J": -1.0022354591898645e+20,
+          "deltaTotalEnthalpy_J": -9.487366009041905e+19
+        },
+        {
+          "firstLs": 144.89488826575587,
+          "lastLs": 160.12789598833888,
+          "daysEarth": 29.499141193595342,
+          "macrosteps": 59,
+          "netIce_kg": -149057404729582.4,
+          "deltaGasCO2_kg": 48366435566151.055,
+          "netHorizontalCO2Import_kg": -100690969163431.47,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -8.826104102209316,
+          "netHorizontalCO2Import_mean_kg_m2": -5.962192737764863,
+          "endpointResolvedDepositionLowerBound_kg": 245594442758090.97,
+          "endpointResolvedSublimationLowerBound_kg": 394651847487673.4,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.0,
+          "gasStockPlusIceTransportResidual_kg": 0.125,
+          "deltaAirSensible_J": 1.0812956913232022e+19,
+          "deltaSubstrateSensible_J": 7.669464617639703e+19,
+          "deltaIceStoredEnthalpy_J": 9.154354584735898e+19,
+          "deltaTotalEnthalpy_J": 1.79051148936988e+20
+        },
+        {
+          "firstLs": 160.12789598833888,
+          "lastLs": 166.00762524635002,
+          "daysEarth": 10.999679767103348,
+          "macrosteps": 22,
+          "netIce_kg": -134042621438810.42,
+          "deltaGasCO2_kg": 29892839437592.31,
+          "netHorizontalCO2Import_kg": -104149782001217.9,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -7.93703696302971,
+          "netHorizontalCO2Import_mean_kg_m2": -6.166998679688676,
+          "endpointResolvedDepositionLowerBound_kg": 45675237845326.53,
+          "endpointResolvedSublimationLowerBound_kg": 179717859284136.94,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.015625,
+          "gasStockPlusIceTransportResidual_kg": 0.203125,
+          "deltaAirSensible_J": 5.460982891393191e+18,
+          "deltaSubstrateSensible_J": 6.371843892470919e+19,
+          "deltaIceStoredEnthalpy_J": 8.208498810603414e+19,
+          "deltaTotalEnthalpy_J": 1.512644099221366e+20
+        },
+        {
+          "firstLs": 166.00762524635002,
+          "lastLs": 184.90363877442564,
+          "daysEarth": 33.99901018922853,
+          "macrosteps": 68,
+          "netIce_kg": -1080791460075861.2,
+          "deltaGasCO2_kg": 171964725304203.4,
+          "netHorizontalCO2Import_kg": -908826734771658.2,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -63.99667266925908,
+          "netHorizontalCO2Import_mean_kg_m2": -53.8141623122845,
+          "endpointResolvedDepositionLowerBound_kg": 42131703373572.77,
+          "endpointResolvedSublimationLowerBound_kg": 1122923163449434.1,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.125,
+          "gasStockPlusIceTransportResidual_kg": 0.375,
+          "deltaAirSensible_J": 1.9476475229064598e+19,
+          "deltaSubstrateSensible_J": 1.4933957129080203e+20,
+          "deltaIceStoredEnthalpy_J": 6.590772397016077e+20,
+          "deltaTotalEnthalpy_J": 8.278932862214743e+20
+        },
+        {
+          "firstLs": 184.90363877442564,
+          "lastLs": 210.0162803389519,
+          "daysEarth": 42.49876273653567,
+          "macrosteps": 85,
+          "netIce_kg": -2149607964433621.0,
+          "deltaGasCO2_kg": 259796322674376.7,
+          "netHorizontalCO2Import_kg": -1889811641759244.2,
+          "netHorizontalInertImport_kg": 0.0,
+          "netIce_mean_kg_m2": -127.28427485671918,
+          "netHorizontalCO2Import_mean_kg_m2": -111.9010109829444,
+          "endpointResolvedDepositionLowerBound_kg": 0.0,
+          "endpointResolvedSublimationLowerBound_kg": 2149607964433620.8,
+          "lowerBoundDifferenceVsNetResidual_kg": 0.25,
+          "gasStockPlusIceTransportResidual_kg": 0.0,
+          "deltaAirSensible_J": 3.691488532431205e+19,
+          "deltaSubstrateSensible_J": 4.576416601630804e+20,
+          "deltaIceStoredEnthalpy_J": 1.3050731732652754e+21,
+          "deltaTotalEnthalpy_J": 1.799629718752668e+21
+        }
+      ],
+      "seasonPeak": {
+        "Ls": 146.9166339472822,
+        "CO2Mass_kg": 5872462139863473.0,
+        "CO2AreaMean_kg_m2": 347.72483981422334
+      },
+      "beginningToPeak": {
+        "firstLs": 0.11332937220061012,
+        "lastLs": 146.9166339472822,
+        "daysEarth": 319.9906841339156,
+        "macrosteps": 640,
+        "netIce_kg": 5872462139863472.0,
+        "deltaGasCO2_kg": -266150152099722.7,
+        "netHorizontalCO2Import_kg": 5606311987763750.0,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": 347.7248398142233,
+        "netHorizontalCO2Import_mean_kg_m2": 331.9653480029132,
+        "endpointResolvedDepositionLowerBound_kg": 6062710536084518.0,
+        "endpointResolvedSublimationLowerBound_kg": 190248396221044.34,
+        "lowerBoundDifferenceVsNetResidual_kg": 2.0,
+        "gasStockPlusIceTransportResidual_kg": 1.0,
+        "deltaAirSensible_J": -4.012600603417762e+19,
+        "deltaSubstrateSensible_J": -7.326969465165192e+20,
+        "deltaIceStoredEnthalpy_J": -3.56479523085818e+21,
+        "deltaTotalEnthalpy_J": -4.337618183408877e+21
+      },
+      "peakTo210": {
+        "firstLs": 146.9166339472822,
+        "lastLs": 210.0162803389519,
+        "daysEarth": 112.99671033478894,
+        "macrosteps": 226,
+        "netIce_kg": -3519246076127318.5,
+        "deltaGasCO2_kg": 505013133366070.56,
+        "netHorizontalCO2Import_kg": -3014232942761248.0,
+        "netHorizontalInertImport_kg": 0.0,
+        "netIce_mean_kg_m2": -208.3843622901,
+        "netHorizontalCO2Import_mean_kg_m2": -178.48112805522106,
+        "endpointResolvedDepositionLowerBound_kg": 288958258301636.7,
+        "endpointResolvedSublimationLowerBound_kg": 3808204334428955.5,
+        "lowerBoundDifferenceVsNetResidual_kg": 0.5,
+        "gasStockPlusIceTransportResidual_kg": 0.0,
+        "deltaAirSensible_J": 7.150660257625126e+19,
+        "deltaSubstrateSensible_J": 7.471055160739332e+20,
+        "deltaIceStoredEnthalpy_J": 2.1411644157159187e+21,
+        "deltaTotalEnthalpy_J": 2.9597765343661035e+21
+      }
+    }
+  ],
+  "individualSouthernRings": [
+    {
+      "latitudes": [
+        -90,
+        -85
+      ],
+      "seasonPeak": {
+        "Ls": 184.61780686821874,
+        "CO2Mass_kg": 211576078582186.22,
+        "CO2AreaMean_kg_m2": 770.2404100065387
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        93.16128838808415,
+        235.71489063775016,
+        389.64932701861414,
+        536.7541985139447,
+        604.2138429995812,
+        645.6774588070438,
+        704.2951651891232,
+        724.9233409694311,
+        770.229604315422,
+        610.7871317798226
+      ],
+      "netIce_kg_by_interval": [
+        25590321952398.832,
+        39157815871401.77,
+        42283998586812.32,
+        40407996577398.81,
+        18530379421015.05,
+        11389572817020.61,
+        16101601903355.201,
+        5666319870005.931,
+        12445103385156.334,
+        -43796992030376.15
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        27047313317393.92,
+        39168448581551.93,
+        39548482048362.43,
+        38187504060422.62,
+        18074473462500.55,
+        11503884950885.998,
+        16856407130562.344,
+        6117549822900.866,
+        15107442358395.814,
+        -39645850662178.99
+      ]
+    },
+    {
+      "latitudes": [
+        -85,
+        -80
+      ],
+      "seasonPeak": {
+        "Ls": 180.64093020121481,
+        "CO2Mass_kg": 618747016535269.2,
+        "CO2AreaMean_kg_m2": 752.7569033595412
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        76.96902383854183,
+        224.11785331474795,
+        382.80457852471494,
+        534.3750146262422,
+        603.8934882381488,
+        646.6371993767802,
+        707.0493654573546,
+        727.2485271941586,
+        749.707689028521,
+        584.2689932693414
+      ],
+      "netIce_kg_by_interval": [
+        63266578696499.625,
+        120952592820755.81,
+        130436449468895.62,
+        124587040934748.52,
+        57142416030302.445,
+        35134242707889.62,
+        49657262999466.305,
+        16603196869243.822,
+        18460859431344.46,
+        -135986397419441.31
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        68204061739321.51,
+        120991491943291.0,
+        121296116536039.38,
+        117168171897446.81,
+        55620097421956.875,
+        35516606182395.02,
+        52168319977049.73,
+        18114954877973.49,
+        27297394332424.387,
+        -122410870754173.77
+      ]
+    },
+    {
+      "latitudes": [
+        -80,
+        -75
+      ],
+      "seasonPeak": {
+        "Ls": 173.37885843520792,
+        "CO2Mass_kg": 948516647673557.6,
+        "CO2AreaMean_kg_m2": 695.9010711446668
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        47.2239944100011,
+        195.1383212599775,
+        355.05843836848305,
+        507.7401764677359,
+        577.6878792798369,
+        620.6482777785089,
+        676.4411986274885,
+        689.5060867476972,
+        678.4358088383807,
+        489.1214831877213
+      ],
+      "netIce_kg_by_interval": [
+        64366541057122.984,
+        201607968810647.97,
+        217971921103407.97,
+        208105974236630.25,
+        95339069495422.45,
+        58555238461774.86,
+        76046030739028.5,
+        17807507986195.2,
+        -15088844272200.646,
+        -258036374663683.16
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        73159602071838.0,
+        201693142106294.62,
+        202092427409551.06,
+        195219142229121.0,
+        92695560715481.97,
+        59216566678579.914,
+        80394827489530.73,
+        20428103146658.06,
+        -41533467912.8009,
+        -235242488069218.12
+      ]
+    },
+    {
+      "latitudes": [
+        -75,
+        -70
+      ],
+      "seasonPeak": {
+        "Ls": 165.46845142034113,
+        "CO2Mass_kg": 1169732067381191.2,
+        "CO2AreaMean_kg_m2": 617.7089440475927
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        15.760724676967385,
+        155.88420790965023,
+        315.58662050999595,
+        467.974421079436,
+        537.4667705157404,
+        577.3320590000747,
+        614.7526548158396,
+        617.6673761768465,
+        571.0526617818493,
+        345.62399785377613
+      ],
+      "netIce_kg_by_interval": [
+        29845488295850.848,
+        265346541133766.1,
+        302422419258953.25,
+        288571015073451.6,
+        131595034128308.78,
+        75491389213129.14,
+        70861967157849.95,
+        5519497615025.596,
+        -88272521816427.88,
+        -426885735821963.7
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        42852756648554.266,
+        265527653187299.4,
+        279729579524152.78,
+        270149159749584.88,
+        127809885863716.8,
+        76445005477370.62,
+        76973212887939.53,
+        9186129529105.365,
+        -67459667664380.47,
+        -395727853429049.4
+      ]
+    },
+    {
+      "latitudes": [
+        -70,
+        -65
+      ],
+      "seasonPeak": {
+        "Ls": 156.44407563374932,
+        "CO2Mass_kg": 1244094876207394.8,
+        "CO2AreaMean_kg_m2": 516.2417671504911
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        0.0,
+        106.08926347966488,
+        263.5266290524795,
+        413.60566630869664,
+        475.3070456761371,
+        503.0472220672851,
+        514.9424134725818,
+        506.8460043042502,
+        424.1706352022028,
+        159.34868246640536
+      ],
+      "netIce_kg_by_interval": [
+        0.0,
+        255665305510222.3,
+        379409478845270.25,
+        361676588678980.94,
+        148694613281036.78,
+        66851257510235.73,
+        28666310284270.08,
+        -19511596703223.883,
+        -199239987217904.6,
+        -638196394538916.8
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        17444860513661.43,
+        256057178087899.62,
+        350187317632399.3,
+        337924234816661.1,
+        143815405804011.88,
+        68038601061921.08,
+        36203687717652.06,
+        -14965175572898.305,
+        -173594929304185.84,
+        -600069268227112.0
+      ]
+    },
+    {
+      "latitudes": [
+        -65,
+        -60
+      ],
+      "seasonPeak": {
+        "Ls": 146.9166339472822,
+        "CO2Mass_kg": 1096056069334294.1,
+        "CO2AreaMean_kg_m2": 376.9350034379669
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        0.0,
+        53.22372752160647,
+        191.887910193683,
+        323.24445001613475,
+        365.1233096924434,
+        376.54641310427826,
+        360.3715574650952,
+        340.9577559468899,
+        222.40299700315066,
+        0.0
+      ],
+      "netIce_kg_by_interval": [
+        0.0,
+        154764585540148.72,
+        403209353418463.06,
+        381960102951394.6,
+        121775844393213.7,
+        33216235454331.816,
+        -47033436884962.26,
+        -56451682090549.33,
+        -344734932822800.44,
+        -646706069959239.9
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        21785376391948.633,
+        155779104032064.34,
+        367932426772571.2,
+        353217861692943.75,
+        115769922843615.38,
+        34481418932718.113,
+        -38538580921051.766,
+        -51262568113192.95,
+        -315359223829089.75,
+        -603669932297785.6
+      ]
+    },
+    {
+      "latitudes": [
+        -60,
+        -55
+      ],
+      "seasonPeak": {
+        "Ls": 135.95472820410464,
+        "CO2Mass_kg": 741830543275626.4,
+        "CO2AreaMean_kg_m2": 219.24388258179667
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        0.0,
+        11.239238983411923,
+        110.03915461190368,
+        201.8638176086007,
+        219.17280792554456,
+        212.8028402350142,
+        167.88016999618162,
+        137.2393459218843,
+        0.0,
+        0.0
+      ],
+      "netIce_kg_by_interval": [
+        0.0,
+        38028932268878.36,
+        334298016542950.25,
+        310696649022930.5,
+        58566458225261.914,
+        -21553333834759.613,
+        -151999720476725.0,
+        -103675864985507.77,
+        -464361136763028.6,
+        0.0
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        26523691687512.188,
+        40073519400016.04,
+        292734545786672.75,
+        276548309068120.66,
+        51175225721793.78,
+        -20399212124195.215,
+        -142862316684876.75,
+        -97991443270601.45,
+        -432184009752905.94,
+        49310507181090.96
+      ]
+    },
+    {
+      "latitudes": [
+        -55,
+        -50
+      ],
+      "seasonPeak": {
+        "Ls": 122.98362301759676,
+        "CO2Mass_kg": 321115495396634.4,
+        "CO2AreaMean_kg_m2": 83.76323329722206
+      },
+      "surfaceCO2_mean_kg_m2_by_target_Ls": [
+        0.0,
+        0.0,
+        0.0,
+        38.09874955663355,
+        83.17692202085574,
+        74.40974141209477,
+        49.91573587149975,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "netIce_kg_by_interval": [
+        0.0,
+        0.0,
+        146055713900867.53,
+        172812093237376.22,
+        -33609943570640.74,
+        -93900443115737.86,
+        -191357420451865.16,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "netHorizontalCO2Import_kg_by_interval": [
+        32923635518968.688,
+        3588609604675.5986,
+        96058321664687.75,
+        131140069487642.31,
+        -43085850166279.61,
+        -93073535337090.03,
+        -181886526760237.34,
+        6222667578837.045,
+        37407792555996.33,
+        57644114499182.734
+      ]
+    }
+  ],
+  "crossBoundaryNetMass": [
+    {
+      "targetPhase": [
+        0,
+        30
+      ],
+      "netCO2Across60SIntoPolar_kg": 250493970682718.0,
+      "netCO2Across50SIntoBoth_kg": 309941297889199.0,
+      "netCO2IntoRemainder_kg": -309941297889088.4,
+      "crossInterfaceResidual_kg": 0.375,
+      "globalHorizontalResidual_kg": 110.25
+    },
+    {
+      "targetPhase": [
+        30,
+        60
+      ],
+      "netCO2Across60SIntoPolar_kg": 1039217017938401.0,
+      "netCO2Across50SIntoBoth_kg": 1082879146943092.5,
+      "netCO2IntoRemainder_kg": -1082879146942971.0,
+      "crossInterfaceResidual_kg": 0.1328125,
+      "globalHorizontalResidual_kg": 121.625
+    },
+    {
+      "targetPhase": [
+        60,
+        90
+      ],
+      "netCO2Across60SIntoPolar_kg": 1360786349923076.0,
+      "netCO2Across50SIntoBoth_kg": 1749579217374437.0,
+      "netCO2IntoRemainder_kg": -1749579217374313.2,
+      "crossInterfaceResidual_kg": 0.5,
+      "globalHorizontalResidual_kg": 123.5
+    },
+    {
+      "targetPhase": [
+        90,
+        120
+      ],
+      "netCO2Across60SIntoPolar_kg": 1311866074446180.0,
+      "netCO2Across50SIntoBoth_kg": 1719554453001943.0,
+      "netCO2IntoRemainder_kg": -1719554453001840.2,
+      "crossInterfaceResidual_kg": 0.25,
+      "globalHorizontalResidual_kg": 103.0
+    },
+    {
+      "targetPhase": [
+        120,
+        135
+      ],
+      "netCO2Across60SIntoPolar_kg": 553785346111284.0,
+      "netCO2Across50SIntoBoth_kg": 561874721666798.0,
+      "netCO2IntoRemainder_kg": -561874721666738.2,
+      "crossInterfaceResidual_kg": 0.5625,
+      "globalHorizontalResidual_kg": 59.4375
+    },
+    {
+      "targetPhase": [
+        135,
+        145
+      ],
+      "netCO2Across60SIntoPolar_kg": 285202083283870.0,
+      "netCO2Across50SIntoBoth_kg": 171729335822585.0,
+      "netCO2IntoRemainder_kg": -171729335822548.0,
+      "crossInterfaceResidual_kg": 0.75,
+      "globalHorizontalResidual_kg": 37.5
+    },
+    {
+      "targetPhase": [
+        145,
+        160
+      ],
+      "netCO2Across60SIntoPolar_kg": 224057874281683.0,
+      "netCO2Across50SIntoBoth_kg": -100690969163432.0,
+      "netCO2IntoRemainder_kg": 100690969163487.22,
+      "crossInterfaceResidual_kg": 0.9375,
+      "globalHorizontalResidual_kg": 55.75
+    },
+    {
+      "targetPhase": [
+        160,
+        166
+      ],
+      "netCO2Across60SIntoPolar_kg": -12381006309453.0,
+      "netCO2Across50SIntoBoth_kg": -104149782001217.0,
+      "netCO2IntoRemainder_kg": 104149782001240.22,
+      "crossInterfaceResidual_kg": 0.90625,
+      "globalHorizontalResidual_kg": 22.328125
+    },
+    {
+      "targetPhase": [
+        166,
+        185
+      ],
+      "netCO2Across60SIntoPolar_kg": -514050517574750.0,
+      "netCO2Across50SIntoBoth_kg": -908826734771659.0,
+      "netCO2IntoRemainder_kg": 908826734771724.2,
+      "crossInterfaceResidual_kg": 1.375,
+      "globalHorizontalResidual_kg": 66.0
+    },
+    {
+      "targetPhase": [
+        185,
+        210
+      ],
+      "netCO2Across60SIntoPolar_kg": -1996766263439517.5,
+      "netCO2Across50SIntoBoth_kg": -1889811641759244.0,
+      "netCO2IntoRemainder_kg": 1889811641759328.2,
+      "crossInterfaceResidual_kg": 0.5,
+      "globalHorizontalResidual_kg": 84.0
+    }
+  ],
+  "globalRadiativeEnergy": [
+    {
+      "targetPhase": [
+        0,
+        30
+      ],
+      "integratedASR_J_per_global_m2": 553155665.1098366,
+      "integratedOLR_J_per_global_m2": 551438711.8638324,
+      "deltaStoredEnergy_J_per_global_m2": 1716953.2460042983,
+      "residual_J_per_global_m2": 1.1920928955078125e-07
+    },
+    {
+      "targetPhase": [
+        30,
+        60
+      ],
+      "integratedASR_J_per_global_m2": 562792711.0779879,
+      "integratedOLR_J_per_global_m2": 564478316.1701833,
+      "deltaStoredEnergy_J_per_global_m2": -1685605.092195414,
+      "residual_J_per_global_m2": 0.0
+    },
+    {
+      "targetPhase": [
+        60,
+        90
+      ],
+      "integratedASR_J_per_global_m2": 562779747.2935058,
+      "integratedOLR_J_per_global_m2": 572287127.8510355,
+      "deltaStoredEnergy_J_per_global_m2": -9507380.557529777,
+      "residual_J_per_global_m2": -1.1920928955078125e-07
+    },
+    {
+      "targetPhase": [
+        90,
+        120
+      ],
+      "integratedASR_J_per_global_m2": 560496265.6144998,
+      "integratedOLR_J_per_global_m2": 565781704.1602447,
+      "deltaStoredEnergy_J_per_global_m2": -5285438.545745,
+      "residual_J_per_global_m2": -1.1920928955078125e-07
+    },
+    {
+      "targetPhase": [
+        120,
+        135
+      ],
+      "integratedASR_J_per_global_m2": 281416209.02125156,
+      "integratedOLR_J_per_global_m2": 281458226.24596447,
+      "deltaStoredEnergy_J_per_global_m2": -42017.22471290827,
+      "residual_J_per_global_m2": 0.0
+    },
+    {
+      "targetPhase": [
+        135,
+        145
+      ],
+      "integratedASR_J_per_global_m2": 184911901.77015725,
+      "integratedOLR_J_per_global_m2": 183842263.54737428,
+      "deltaStoredEnergy_J_per_global_m2": 1069638.222783029,
+      "residual_J_per_global_m2": 5.960464477539063e-08
+    },
+    {
+      "targetPhase": [
+        145,
+        160
+      ],
+      "integratedASR_J_per_global_m2": 283013760.09188557,
+      "integratedOLR_J_per_global_m2": 279320402.6221902,
+      "deltaStoredEnergy_J_per_global_m2": 3693357.469695367,
+      "residual_J_per_global_m2": 0.0
+    },
+    {
+      "targetPhase": [
+        160,
+        166
+      ],
+      "integratedASR_J_per_global_m2": 109050222.95807791,
+      "integratedOLR_J_per_global_m2": 107205126.79577355,
+      "deltaStoredEnergy_J_per_global_m2": 1845096.1623043492,
+      "residual_J_per_global_m2": -1.4901161193847656e-08
+    },
+    {
+      "targetPhase": [
+        166,
+        185
+      ],
+      "integratedASR_J_per_global_m2": 348575134.2465709,
+      "integratedOLR_J_per_global_m2": 341211716.99776036,
+      "deltaStoredEnergy_J_per_global_m2": 7363417.2488105595,
+      "residual_J_per_global_m2": 5.960464477539063e-08
+    },
+    {
+      "targetPhase": [
+        185,
+        210
+      ],
+      "integratedASR_J_per_global_m2": 460539568.4589989,
+      "integratedOLR_J_per_global_m2": 448434712.03158516,
+      "deltaStoredEnergy_J_per_global_m2": 12104856.427413851,
+      "residual_J_per_global_m2": 5.960464477539063e-08
+    }
+  ],
+  "repeatOldHENDControls": [
+    {
+      "region": [
+        -60,
+        -50
+      ],
+      "Ls": 135,
+      "windowLs": [
+        130.1289809468352,
+        139.89707084916927
+      ],
+      "n": 41,
+      "quantity": "kg/m²",
+      "sourceYear": "SOY",
+      "observed": 171,
+      "uncertaintyOperational": 20.52,
+      "model20DayMean": 141.62876475561131,
+      "differenceVsLowerEdge": -8.851235244388675,
+      "doNotDifferenceAcrossYearsOrMasks": true
+    },
+    {
+      "region": [
+        -60,
+        -50
+      ],
+      "Ls": 145,
+      "windowLs": [
+        139.89707084916927,
+        149.9742892093924
+      ],
+      "n": 41,
+      "quantity": "kg/m²",
+      "sourceYear": "FOY",
+      "observed": 164,
+      "uncertaintyOperational": 19.68,
+      "model20DayMean": 125.43827593837558,
+      "differenceVsLowerEdge": -18.88172406162441,
+      "doNotDifferenceAcrossYearsOrMasks": true
+    },
+    {
+      "region": [
+        -90,
+        -50
+      ],
+      "Ls": 160,
+      "windowLs": [
+        154.87879096926588,
+        165.46845142034113
+      ],
+      "n": 41,
+      "quantity": "1e15 kg",
+      "sourceYear": "two-year HEND",
+      "observed": 6.6,
+      "uncertaintyOperational": 0.6,
+      "model20DayMean": 5.706545488531704,
+      "differenceVsLowerEdge": -0.2934545114682958,
+      "doNotDifferenceAcrossYearsOrMasks": true
+    },
+    {
+      "region": [
+        -90,
+        -60
+      ],
+      "Ls": 166,
+      "windowLs": [
+        160.6577953763848,
+        171.45120324511208
+      ],
+      "n": 41,
+      "quantity": "1e15 kg",
+      "sourceYear": "reported HEND",
+      "observed": 6.1,
+      "uncertaintyOperational": 0.6,
+      "model20DayMean": 5.1086652810977595,
+      "differenceVsLowerEdge": -0.3913347189022405,
+      "doNotDifferenceAcrossYearsOrMasks": true
+    }
+  ],
+  "observationalDecision": "NOT EVALUATED: no verified same-year/matched-region multi-phase numerical mass series; do not infer observed temporal trend or identify physical cause"
+}
