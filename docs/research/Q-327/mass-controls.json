@@ -1,0 +1,87 @@
+{
+  "HEND_mass_matched_latitudes": [
+    {
+      "south_latitudes_deg": [
+        50,
+        90
+      ],
+      "Ls_deg": 160.0,
+      "observed_1e15kg": 6.6,
+      "reported_error_1e15kg": 0.6,
+      "model_at_phase_1e15kg": 5.719537335651541,
+      "model_20d_1e15kg": 5.706545488531704,
+      "model_annual_peak_1e15kg": 5.872462139863473,
+      "model_annual_peak_Ls": 146.9166339472822,
+      "outside_reported_envelope_at_both_operators": true
+    },
+    {
+      "south_latitudes_deg": [
+        60,
+        90
+      ],
+      "Ls_deg": 166.0,
+      "observed_1e15kg": 6.1,
+      "reported_error_1e15kg": 0.6,
+      "model_at_phase_1e15kg": 5.119335675047641,
+      "model_20d_1e15kg": 5.1086652810977595,
+      "model_annual_peak_1e15kg": 5.149657194185038,
+      "model_annual_peak_Ls": 160.392731142681,
+      "outside_reported_envelope_at_both_operators": true
+    }
+  ],
+  "commit": "c807b0526cbd867cb17c5dafe9d27a88cbe73c31",
+  "belt_center_lat_deg": 2.5,
+  "belt_mean_MOLA_m": -167.94712434756426,
+  "sensor_MOLA_m": -2612.226,
+  "scale_height_range_m": [
+    10316.188462135213,
+    11234.797817788502
+  ],
+  "CO2_balance_residual_kg_m2": 2.6062707547680475e-11,
+  "cumulative_relative_energy_residual": 1.648634269552545e-14,
+  "GRS_model_hemisphere_1e15kg_at_337p5_N_and_142p5_S": [
+    3.58023991693915,
+    5.846928002601146
+  ],
+  "GRS_published": {
+    "doi": "10.1029/2006JE002678",
+    "section": "32\u201333; Fig. 4a",
+    "north": {
+      "Ls": 337.5,
+      "massE15": 3.48,
+      "reportedErrorE15": 0.17
+    },
+    "south": [
+      {
+        "Ls": 142.5,
+        "massE15": 6.1,
+        "reportedErrorE15": 0.25
+      },
+      {
+        "Ls": 142.5,
+        "massE15": 5.8,
+        "reportedErrorE15": 0.3
+      }
+    ],
+    "notes": "GRS estimates H gamma ray attenuation via surface and regolith model; data June 2002\u2013April 2005, different years; southern latitude range 40\u201390 S from HEND comparison, near-pole thick deposits retrieval limited; not same seasonal support as neutron mass poleward of 60."
+  },
+  "HEND_50_60S_replay": [
+    {
+      "Ls_deg": 135,
+      "n_model_times": 41,
+      "model_kg_m2": 141.62876475561131,
+      "observed_kg_m2": 171,
+      "relative_difference": -0.17176160961630815,
+      "inside_12pct_screen": false
+    },
+    {
+      "Ls_deg": 145,
+      "n_model_times": 41,
+      "model_kg_m2": 125.43827593837558,
+      "observed_kg_m2": 164,
+      "relative_difference": -0.23513246379039277,
+      "inside_12pct_screen": false
+    }
+  ],
+  "mass_scope": "GRS model hemisphere and retrieval masks are not identical; closeness not a pass. HEND latitude match, approximate 20-Earth-day window; 12% is the generous project comparison, not a local confidence interval."
+}

@@ -1,0 +1,104 @@
+{
+  "study": "Living Mars Q327: independent source-side evidence, not canonical simulation data or a prediction",
+  "sources": {
+    "fmi": {
+      "name": "Leino et al. (2023), Martian Equatorial Atmospheric Tides from Surface Observations, derived data, FMI METIS v3",
+      "article": "https://doi.org/10.1029/2023JE007957",
+      "dataset": "https://doi.org/10.23728/fmi-b2share.0a1064b916584621bc1fe6ea86c92e02",
+      "record": "https://fmi.b2share.csc.fi/records/7pv44-1aw64",
+      "api": "https://fmi.b2share.csc.fi/api/records/7pv44-1aw64",
+      "file": "fig1_left_panel_data.csv",
+      "url": "https://fmi.b2share.csc.fi/records/7pv44-1aw64/files/fig1_left_panel_data.csv?download=1",
+      "pid": "https://hdl.handle.net/11304/6d7b5a93-c0fc-478e-b47e-e2c53edf4106",
+      "version": "v3",
+      "published": "2023-10-04",
+      "bytes": 58728,
+      "md5": "12ee54362356b4c71bfebd86f1f5e2ec",
+      "sha256": "94fbb6fe975c10a974842c58ca159eb886745b3f8baf736d7fda43fb9209ad94",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Joonas Leino, Ari-Matti Harri, Don Banfield, Manuel de la Torre Juárez, Mark Paton, Jose-Antonio Rodriguez-Manfredi, Mark Lemmon, Hannu Savijärvi",
+      "use": "Original file unchanged. Only direct InSight observations in columns 4–5; published daily means [Pa] against areocentric Ls [deg] for named MY35.",
+      "excluded": "Other curves: observed MSL, elevation-transferred MSL and Mars Climate Database simulations. No rowwise sol, LTST, valid-hour counts, quality or uncertainty, nor demonstrable application of Lange thermal recalibration."
+    },
+    "nasa_pds": {
+      "name": "Banfield (2019), Mars InSight Lander APSS Pressure Sensor Data",
+      "bundle": "https://doi.org/10.17189/1518939",
+      "collection_lidvid": "urn:nasa:pds:insight_ps:data_calibrated::15.0",
+      "mapping_index": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/INSIGHT/logs/insight_ps_data_calibrated_del_1-14.csv",
+      "index_bytes": 331524,
+      "index_sha256": "42d830c44e2608e45fd0412198b1acec97a3352e52efaae174b8223ebb2dac0d",
+      "sample_label": "https://atmos.nmsu.edu/PDS/data/PDS4/InSight/ps_bundle/data_calibrated/sol_0211_0300/ps_calib_0250_01.xml",
+      "processing": "https://atmos.nmsu.edu/PDS/data/PDS4/InSight/ps_bundle/document/pressure_processing.pdf",
+      "use": "Source fields, clocks, original calibration, catalog coverage. Do not treat its Mars Year column as astronomical MY at Ls=0. Continuous and event products may overlap. No full cadence measurements distributed here."
+    },
+    "lange": {
+      "name": "Lange et al. (2022), InSight Pressure Data Recalibration, and Its Application to the Study of Long-Term Pressure Changes on Mars",
+      "article": "https://doi.org/10.1029/2022JE007190",
+      "open_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9286347/",
+      "dataset": "https://doi.org/10.7910/DVN/RUWICY",
+      "metadata": "https://api.datacite.org/dois/10.7910/dvn/ruwicy",
+      "version": "2.0",
+      "file": "Data_Fig4_Pcor.txt",
+      "described_rows": 71205,
+      "columns": [
+        "Ls [deg]",
+        "thermally corrected diurnally averaged InSight surface pressure [Pa]",
+        "reported 3-sigma pressure uncertainty [Pa]"
+      ],
+      "sha256": null,
+      "access_status": "Original bytes not obtained from Harvard Dataverse in this run (access/rate limit). No verified segment/hashing, scoring or redistribution of this product; do not reconstruct from plots or substitute PDS/Leino.",
+      "instrument_correction": "E(Tsensor) is added to the originally calibrated pressure (Eqs 4 and 12). Use pressure sensor temperature in kelvin, not surface/air temperature. Prefer original author products to rounded-coefficient reconstruction. Published typical post-correction instrumental 1-sigma ~1.7–2.3 Pa; does not bound any other product or station/global transfer."
+    },
+    "geodesy": {
+      "name": "Golombek et al. (2020), Location and Setting of the Mars InSight Lander, Instruments, and Landing Site",
+      "doi": "https://doi.org/10.1029/2020EA001248",
+      "lat_planetocentric_deg_n": 4.50238417,
+      "lon_deg_e": 135.6234469,
+      "elevation_wrt_local_mola_geoid_m": -2613.426,
+      "stereo_internal_precision_m": 0.2,
+      "mola_tie_order_m": 10,
+      "pressure_sensor_deck_height_m_approx": 1.2,
+      "deck_source": "https://doi.org/10.1029/2022JE007190"
+    },
+    "grs": {
+      "name": "Kelly et al. (2006), Seasonal polar carbon dioxide frost on Mars: CO2 mass and columnar thickness distribution",
+      "article": "https://doi.org/10.1029/2006JE002678",
+      "section": "4.2 (paras 32–34)",
+      "quantity": "Surface seasonal CO2 mass from gamma ray attenuation (not GCM). Latitude belts and 15-degree seasonal bins; data June 2002–April 2005, not MY35.",
+      "north_peak": {
+        "kg": 3480000000000000,
+        "reported_plus_minus_kg": 170000000000000,
+        "ls_deg": 337.5
+      },
+      "south_peak_1": {
+        "kg": 6100000000000000,
+        "reported_plus_minus_kg": 250000000000000,
+        "ls_deg": 142.5
+      },
+      "south_peak_2": {
+        "kg": 5800000000000000,
+        "reported_plus_minus_kg": 300000000000000,
+        "ls_deg": 142.5
+      },
+      "limitations": "Subsurface hydrogen/regolith model, poor sensitivity at >~75 g/cm²; southern GRS coverage shown for 40–90°S in Litvak Fig. 5. Maxima occur in different seasons: never sum separate maximum masses as an annual pressure swing."
+    },
+    "hend": {
+      "name": "Litvak et al. (2007), Long-term observations of southern winters on Mars: Estimations of column thickness, mass, and volume density of the seasonal CO2 deposit from HEND/Odyssey data",
+      "article": "https://doi.org/10.1029/2006JE002832",
+      "section": "5.2, paras 36–40; Conclusions para 48",
+      "quantity": "Two-Mars-year seasonal cap, neutron retrieval. Same orbiter as GRS but separate instruments and assumptions; not simultaneous with MY35.",
+      "south_50_to_90_deg": {
+        "kg": 6600000000000000,
+        "reported_plus_minus_kg": 600000000000000,
+        "ls_deg": 160
+      },
+      "south_60_to_90_deg": {
+        "kg": 6100000000000000,
+        "reported_plus_minus_kg": 600000000000000,
+        "ls_deg_about": 166
+      },
+      "limitations": "Exclude the 49° latitude cut for an HEND comparison: it is used for the paper's GCM comparison, not for HEND's main estimate. Match mask and seasonal phase before using either constraint; these older values were not blinded to the Q326 model."
+    }
+  }
+}

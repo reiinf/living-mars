@@ -1,0 +1,117 @@
+{
+  "fmi_sha256": "94fbb6fe975c10a974842c58ca159eb886745b3f8baf736d7fda43fb9209ad94",
+  "fmi_bytes": 58728,
+  "fmi": {
+    "raw_rows": 646,
+    "insight_rows_paired_missing": 91,
+    "insight_valid_pairs": 555,
+    "first_Ls_deg": 0.2051514384135722,
+    "last_Ls_deg": 359.8974786804562,
+    "max_internal_gap_deg": 14.903484847737673,
+    "max_internal_gap_endpoints_deg": [
+      258.84519222477553,
+      273.7486770725132
+    ],
+    "occupied_one_degree_cells": 310,
+    "counts_occupied_cells_per_10deg_bin_from_zero": [
+      8,
+      10,
+      9,
+      10,
+      10,
+      10,
+      10,
+      3,
+      10,
+      10,
+      10,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      9,
+      10,
+      10,
+      10,
+      10,
+      3,
+      9,
+      9,
+      0,
+      7,
+      10,
+      9,
+      9,
+      9,
+      5,
+      5,
+      9,
+      9
+    ],
+    "n_bins_with_at_least_8_cells": 30,
+    "undersampled_bins_start_deg": [
+      70,
+      230,
+      260,
+      270,
+      320,
+      330
+    ],
+    "note": "The article identifies MY35. A sample is an author's sol average, not independently verified coverage of 24 local hours."
+  },
+  "pds_index_sha256": "42d830c44e2608e45fd0412198b1acec97a3352e52efaae174b8223ebb2dac0d",
+  "pds_index_bytes": 331524,
+  "pds_index": {
+    "catalog_rows": 1521,
+    "nominal_continuous_products_not_guaranteed_gapfree": 932,
+    "event_products_do_not_double_count_overlaps": 589,
+    "within_product_Ls_zero_crossings": [
+      {
+        "sol": 114,
+        "catalog_year": 35,
+        "start_Ls_deg": 359.934,
+        "stop_Ls_deg": 0.447,
+        "utc_start": "2019-03-23T08:23:48.299Z",
+        "utc_stop": "2019-03-24T09:03:23.183Z"
+      },
+      {
+        "sol": 782,
+        "catalog_year": 36,
+        "start_Ls_deg": 359.624,
+        "stop_Ls_deg": 0.137,
+        "utc_start": "2021-02-06T17:08:11.162Z",
+        "utc_stop": "2021-02-07T17:47:46.355Z"
+      }
+    ],
+    "nominal_catalog_Mars_Year_switches": [
+      {
+        "sol": 35,
+        "catalog_year": 35,
+        "start_Ls_deg": 316.48,
+        "stop_Ls_deg": 317.068,
+        "utc_start": "2019-01-01T04:16:23.914Z",
+        "utc_stop": "2019-01-02T04:55:58.852Z"
+      },
+      {
+        "sol": 746,
+        "catalog_year": 36,
+        "start_Ls_deg": 340.552,
+        "stop_Ls_deg": 341.099,
+        "utc_start": "2020-12-31T17:23:02.427Z",
+        "utc_stop": "2021-01-01T18:02:37.602Z"
+      },
+      {
+        "sol": 1137,
+        "catalog_year": 37,
+        "start_Ls_deg": 170.27,
+        "stop_Ls_deg": 170.327,
+        "utc_start": "2022-02-07T01:14:21.769Z",
+        "utc_stop": "2022-02-07T03:44:19.672Z"
+      }
+    ],
+    "note": "Do not assign astronomical Mars years from the catalog Mars Year column. A zero crossing can occur within a nominal single-sol file. Endpoints are not actual valid-hour counts."
+  }
+}
