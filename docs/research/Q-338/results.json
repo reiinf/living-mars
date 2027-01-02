@@ -1,0 +1,674 @@
+{
+  "block": "Q338",
+  "base_commit": "08de2f5996ee23ab994709dd98d64fba316746b7",
+  "input_pins": {
+    "protocol": "e6b542d96dca7218b4be7de15eb7c63e98a911d182140bbb3eabe0323948d85a",
+    "Q336/fixture.json": "41a6884b9823f485ed8d7b088b66f950c6e7c7d0e94a10dbaddcf374129138fa",
+    "Q337/hdf.py": "05e576574bbe3d924d019bc807af30c3951f53f38f80c065cbf45e4030d3428b",
+    "Q337/transfer.py": "5613c344b430767b1147a4bab508d38ee463013092d309baf850cb0c3dce4b96",
+    "Q337/results.json": "cc481cf25501cf4a3176def6700cf6a4d97554f40338c2221beaf7905e0485ba"
+  },
+  "external_optical_pins": {
+    "CO2-k.h5": "3af1ca7d40eb3a89842c9cf012fb2b80ba1dfab3616f1c9673ccee6408391a6d",
+    "CO2-CO2-CIA.h5": "0cde97a34609831c1c30a903aeef57094372f3c31b251acb85511cf5f46c7ad6"
+  },
+  "source_interfaces_preserved": true,
+  "spectral_subbins": 607,
+  "actual_mu_nodes": 4,
+  "actual_planck_nodes": 8,
+  "cases": [
+    {
+      "profile": "6hPa",
+      "reference": {
+        "OLR_W_m2": 208.04386582966495,
+        "down_surface_W_m2": 39.09998134125223
+      },
+      "native": {
+        "grid": {
+          "layer_count": 102,
+          "surface_Pa": 676.2999877929688,
+          "top_Pa": 0.04223811253905296,
+          "first_layer_delta_Pa": 5.2000732421875,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 249.7449951171875,
+          "first_layer_delta_K": 0.2550048828125,
+          "first_layer_center_K": 249.87249755859378,
+          "edges_in_bottom_10pct_pressure_column": 7,
+          "source_native_interfaces_preserved": 102,
+          "source_native_interface_total": 102,
+          "pressure_mass_kg_m2": 181.78971765602947,
+          "center_mass_weighted_K": 237.28785409873126,
+          "cold_pressure_mass_fraction": 0.016150183371219144,
+          "crossing_Pa": 10.963924776086008
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28336666449815,
+            "down_surface_W_m2": 40.31779168538399,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.102159763034763,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "signed_OLR_reference_error_W_m2": -0.7604991651668058,
+            "signed_down_reference_error_W_m2": 1.217810344131756,
+            "conditional_both_numeric_within5": true
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28335828468175,
+            "down_surface_W_m2": 40.31779685508166,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.10215655291597,
+            "boundary_flux_identity_residual_W_m2": -2.842170943040401e-14,
+            "signed_OLR_reference_error_W_m2": -0.7605075449831986,
+            "signed_down_reference_error_W_m2": 1.2178155138294287,
+            "conditional_both_numeric_within5": true
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.28334990488477,
+            "down_surface_W_m2": 40.31780202476511,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.102153342802495,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "signed_OLR_reference_error_W_m2": -0.7605159247801794,
+            "signed_down_reference_error_W_m2": 1.2178206835128762,
+            "conditional_both_numeric_within5": true
+          }
+        },
+        "line_P_clamped_layers": 0
+      },
+      "native_split": {
+        "grid": {
+          "layer_count": 204,
+          "surface_Pa": 676.2999877929688,
+          "top_Pa": 0.04223811253905296,
+          "first_layer_delta_Pa": 2.605053851384355,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 249.87249755859378,
+          "first_layer_delta_K": 0.12750244140622158,
+          "first_layer_center_K": 249.93624877929688,
+          "edges_in_bottom_10pct_pressure_column": 13,
+          "source_native_interfaces_preserved": 102,
+          "source_native_interface_total": 102,
+          "pressure_mass_kg_m2": 181.78971765602947,
+          "center_mass_weighted_K": 237.28949148241406,
+          "cold_pressure_mass_fraction": 0.016150183371219144,
+          "crossing_Pa": 10.963924776086008
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28155485351263,
+            "down_surface_W_m2": 40.33218573705141,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.1147420037166,
+            "boundary_flux_identity_residual_W_m2": -2.842170943040401e-14,
+            "signed_OLR_reference_error_W_m2": -0.762310976152321,
+            "signed_down_reference_error_W_m2": 1.2322043957991795,
+            "conditional_both_numeric_within5": true
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28154645336718,
+            "down_surface_W_m2": 40.33219092021337,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.11473878673314,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "signed_OLR_reference_error_W_m2": -0.7623193762977678,
+            "signed_down_reference_error_W_m2": 1.2322095789611396,
+            "conditional_both_numeric_within5": true
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.28153805324132,
+            "down_surface_W_m2": 40.332196103361085,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.114735569754913,
+            "boundary_flux_identity_residual_W_m2": -8.526512829121202e-14,
+            "signed_OLR_reference_error_W_m2": -0.762327776423632,
+            "signed_down_reference_error_W_m2": 1.2322147621088533,
+            "conditional_both_numeric_within5": true
+          }
+        },
+        "line_P_clamped_layers": 1
+      },
+      "frozen_log128": {
+        "grid": {
+          "layer_count": 129,
+          "surface_Pa": 676.2999877929688,
+          "top_Pa": 0.04223811253905296,
+          "first_layer_delta_Pa": 49.264339460459496,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 248.72420834656432,
+          "first_layer_delta_K": 1.2757916534356752,
+          "first_layer_center_K": 249.22562517101525,
+          "edges_in_bottom_10pct_pressure_column": 2,
+          "source_native_interfaces_preserved": 2,
+          "source_native_interface_total": 102,
+          "pressure_mass_kg_m2": 181.78971765602944,
+          "center_mass_weighted_K": 237.28172861595388,
+          "cold_pressure_mass_fraction": 0.016150183371219148,
+          "crossing_Pa": 10.963924776086008
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28171745598854,
+            "down_surface_W_m2": 40.09643627946673,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.87915514860785,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.7621483736764105,
+            "abs_down_reference_error_W_m2": 0.996454938214498
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28170905248646,
+            "down_surface_W_m2": 40.09644146344097,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.879151929080024,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.7621567771784896,
+            "abs_down_reference_error_W_m2": 0.9964601221887364
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.2817006490039,
+            "down_surface_W_m2": 40.096446647400924,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.879148709557427,
+            "boundary_flux_identity_residual_W_m2": 0.0,
+            "abs_OLR_reference_error_W_m2": 0.762165180661043,
+            "abs_down_reference_error_W_m2": 0.9964653061486928
+          }
+        }
+      },
+      "frozen_log256": {
+        "grid": {
+          "layer_count": 257,
+          "surface_Pa": 676.2999877929688,
+          "top_Pa": 0.04223811253905296,
+          "first_layer_delta_Pa": 25.09786762363774,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 249.22562517101525,
+          "first_layer_delta_K": 0.7743748289847474,
+          "first_layer_center_K": 249.47364453904987,
+          "edges_in_bottom_10pct_pressure_column": 3,
+          "source_native_interfaces_preserved": 2,
+          "source_native_interface_total": 102,
+          "pressure_mass_kg_m2": 181.78971765602952,
+          "center_mass_weighted_K": 237.28635740125733,
+          "cold_pressure_mass_fraction": 0.016150183371219144,
+          "crossing_Pa": 10.963924776086008
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 207.28077637371933,
+            "down_surface_W_m2": 40.19631655568401,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.97809434255595,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 0.7630894559456181,
+            "abs_down_reference_error_W_m2": 1.0963352144317753
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 207.28076796702004,
+            "down_surface_W_m2": 40.19632174262876,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.97809112280146,
+            "boundary_flux_identity_residual_W_m2": 8.526512829121202e-14,
+            "abs_OLR_reference_error_W_m2": 0.7630978626449121,
+            "abs_down_reference_error_W_m2": 1.0963404013765299
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 207.28075956034027,
+            "down_surface_W_m2": 40.19632692955923,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.978087903052142,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "abs_OLR_reference_error_W_m2": 0.7631062693246804,
+            "abs_down_reference_error_W_m2": 1.0963455883069955
+          }
+        }
+      },
+      "comparisons": {
+        "no_cold": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.0018118109855151943,
+            "delta_down_surface_W_m2": 0.014394051667423469
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.00016260247591048937,
+            "delta_down_surface_W_m2": 0.23574945758468147
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.0007784797932970378,
+            "delta_down_surface_W_m2": 0.13586918136740422
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.002590290778812232,
+            "delta_down_surface_W_m2": 0.12147512969998076
+          },
+          "both_boundaries_refine_within1": true
+        },
+        "clamp_200K": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.00181183131456919,
+            "delta_down_surface_W_m2": 0.014394065131710931
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.00016259911927818393,
+            "delta_down_surface_W_m2": 0.23574945677240322
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.0007784863471442804,
+            "delta_down_surface_W_m2": 0.1358691775846097
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.0025903176617134704,
+            "delta_down_surface_W_m2": 0.12147511245289877
+          },
+          "both_boundaries_refine_within1": true
+        },
+        "double_clamp_stress": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.0018118516434526555,
+            "delta_down_surface_W_m2": 0.014394078595977078
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.00016259576258903508,
+            "delta_down_surface_W_m2": 0.2357494559601605
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.0007784929010483665,
+            "delta_down_surface_W_m2": 0.1358691738018578
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.002590344544501022,
+            "delta_down_surface_W_m2": 0.12147509520588073
+          },
+          "both_boundaries_refine_within1": true
+        }
+      },
+      "all_native_split_both_within1": true,
+      "all_native_split_both_reference_within5": true,
+      "full_supported_optics": false,
+      "full_Q336_gate_pass": false,
+      "dense_followon_permitted": false
+    },
+    {
+      "profile": "500hPa",
+      "reference": {
+        "OLR_W_m2": 132.96894451117606,
+        "down_surface_W_m2": 118.30711078344336
+      },
+      "native": {
+        "grid": {
+          "layer_count": 101,
+          "surface_Pa": 50000.0,
+          "top_Pa": 0.8485100269317627,
+          "first_layer_delta_Pa": 5.3984375,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 248.0800018310547,
+          "first_layer_delta_K": 1.9199981689453125,
+          "first_layer_center_K": 249.04000091552734,
+          "edges_in_bottom_10pct_pressure_column": 5,
+          "source_native_interfaces_preserved": 101,
+          "source_native_interface_total": 101,
+          "pressure_mass_kg_m2": 13440.632120960501,
+          "center_mass_weighted_K": 205.06611420089033,
+          "cold_pressure_mass_fraction": 0.42642915958464156,
+          "crossing_Pa": 21321.944659841327
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.08587848641085,
+            "down_surface_W_m2": 117.60507815598379,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 31.19195805554726,
+            "boundary_flux_identity_residual_W_m2": 4.263256414560601e-14,
+            "signed_OLR_reference_error_W_m2": 2.1169339752347867,
+            "signed_down_reference_error_W_m2": -0.7020326274595732,
+            "conditional_both_numeric_within5": true
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.9000774253452,
+            "down_surface_W_m2": 118.13374213948504,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 28.53482097798286,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "signed_OLR_reference_error_W_m2": -1.068867085830874,
+            "signed_down_reference_error_W_m2": -0.17336864395832663,
+            "conditional_both_numeric_within5": true
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.43590963665488,
+            "down_surface_W_m2": 118.57736466358922,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 27.514275713396728,
+            "boundary_flux_identity_residual_W_m2": 4.263256414560601e-14,
+            "signed_OLR_reference_error_W_m2": -2.533034874521178,
+            "signed_down_reference_error_W_m2": 0.2702538801458587,
+            "conditional_both_numeric_within5": true
+          }
+        },
+        "line_P_clamped_layers": 0
+      },
+      "native_split": {
+        "grid": {
+          "layer_count": 202,
+          "surface_Pa": 50000.0,
+          "top_Pa": 0.8485100269317627,
+          "first_layer_delta_Pa": 2.6992916117524146,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 249.04000091552734,
+          "first_layer_delta_K": 0.9599990844726562,
+          "first_layer_center_K": 249.52000045776367,
+          "edges_in_bottom_10pct_pressure_column": 9,
+          "source_native_interfaces_preserved": 101,
+          "source_native_interface_total": 101,
+          "pressure_mass_kg_m2": 13440.632120960501,
+          "center_mass_weighted_K": 205.072678508922,
+          "cold_pressure_mass_fraction": 0.42642915958464156,
+          "crossing_Pa": 21321.944659841327
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.07820245183424,
+            "down_surface_W_m2": 118.08021438122415,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 31.65941824621102,
+            "boundary_flux_identity_residual_W_m2": 4.263256414560601e-14,
+            "signed_OLR_reference_error_W_m2": 2.109257940658182,
+            "signed_down_reference_error_W_m2": -0.2268964022192108,
+            "conditional_both_numeric_within5": true
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.89551389363953,
+            "down_surface_W_m2": 118.60907174197344,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 29.005587048765577,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "signed_OLR_reference_error_W_m2": -1.0734306175365305,
+            "signed_down_reference_error_W_m2": 0.3019609585300742,
+            "conditional_both_numeric_within5": true
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.43134361506802,
+            "down_surface_W_m2": 119.05287526661228,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 27.985220294832857,
+            "boundary_flux_identity_residual_W_m2": -1.4210854715202004e-14,
+            "signed_OLR_reference_error_W_m2": -2.537600896108046,
+            "signed_down_reference_error_W_m2": 0.7457644831689123,
+            "conditional_both_numeric_within5": true
+          }
+        },
+        "line_P_clamped_layers": 0
+      },
+      "frozen_log128": {
+        "grid": {
+          "layer_count": 129,
+          "surface_Pa": 50000.0,
+          "top_Pa": 0.8485100269317627,
+          "first_layer_delta_Pa": 4111.703707331835,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 242.40760231814852,
+          "first_layer_delta_K": 7.59239768185148,
+          "first_layer_center_K": 244.77100486478494,
+          "edges_in_bottom_10pct_pressure_column": 2,
+          "source_native_interfaces_preserved": 2,
+          "source_native_interface_total": 101,
+          "pressure_mass_kg_m2": 13440.6321209605,
+          "center_mass_weighted_K": 205.03405760456394,
+          "cold_pressure_mass_fraction": 0.4264291595846417,
+          "crossing_Pa": 21321.944659841327
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.09479135877248,
+            "down_surface_W_m2": 113.5671599070709,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 27.16295267899595,
+            "boundary_flux_identity_residual_W_m2": -1.4210854715202004e-14,
+            "abs_OLR_reference_error_W_m2": 2.1258468475964207,
+            "abs_down_reference_error_W_m2": 4.739950876372461
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.89995997605783,
+            "down_surface_W_m2": 114.09579491288606,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 24.496756302096443,
+            "boundary_flux_identity_residual_W_m2": -2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 1.0689845351182328,
+            "abs_down_reference_error_W_m2": 4.2113158705573
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.4353574800728,
+            "down_surface_W_m2": 114.53933242877065,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 23.475691321996067,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 2.5335870311032522,
+            "abs_down_reference_error_W_m2": 3.767778354672714
+          }
+        }
+      },
+      "frozen_log256": {
+        "grid": {
+          "layer_count": 257,
+          "surface_Pa": 50000.0,
+          "top_Pa": 0.8485100269317627,
+          "first_layer_delta_Pa": 2099.949742892619,
+          "first_layer_bottom_K": 250.0,
+          "first_layer_top_K": 244.77100486478506,
+          "first_layer_delta_K": 5.228995135214944,
+          "first_layer_center_K": 245.94557167195094,
+          "edges_in_bottom_10pct_pressure_column": 3,
+          "source_native_interfaces_preserved": 2,
+          "source_native_interface_total": 101,
+          "pressure_mass_kg_m2": 13440.632120960503,
+          "center_mass_weighted_K": 205.0586236768907,
+          "cold_pressure_mass_fraction": 0.42642915958464145,
+          "crossing_Pa": 21321.944659841327
+        },
+        "modes": {
+          "no_cold": {
+            "OLR_W_m2": 135.07540331396726,
+            "down_surface_W_m2": 115.16833205448452,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 28.744736781604388,
+            "boundary_flux_identity_residual_W_m2": 2.842170943040401e-14,
+            "abs_OLR_reference_error_W_m2": 2.1064588027911952,
+            "abs_down_reference_error_W_m2": 3.1387787289588402
+          },
+          "clamp_200K": {
+            "OLR_W_m2": 131.89079693188978,
+            "down_surface_W_m2": 115.69719929684992,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 26.08899764189229,
+            "boundary_flux_identity_residual_W_m2": 1.4210854715202004e-14,
+            "abs_OLR_reference_error_W_m2": 1.0781475792862807,
+            "abs_down_reference_error_W_m2": 2.6099114865934467
+          },
+          "double_clamp_stress": {
+            "OLR_W_m2": 130.4266971494532,
+            "down_surface_W_m2": 116.14099917693721,
+            "up_surface_W_m2": 221.49899858684742,
+            "down_top_W_m2": 0.0,
+            "net_divergence_W_m2": 25.06869773954304,
+            "boundary_flux_identity_residual_W_m2": 5.684341886080802e-14,
+            "abs_OLR_reference_error_W_m2": 2.542247361722872,
+            "abs_down_reference_error_W_m2": 2.166111606506149
+          }
+        }
+      },
+      "comparisons": {
+        "no_cold": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.007676034576604707,
+            "delta_down_surface_W_m2": 0.47513622524036236
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.01658890693823878,
+            "delta_down_surface_W_m2": 4.51305447415325
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.0027991378669867117,
+            "delta_down_surface_W_m2": 2.9118823267396294
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.010475172443591418,
+            "delta_down_surface_W_m2": 2.436746101499267
+          },
+          "both_boundaries_refine_within1": true
+        },
+        "clamp_200K": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.004563531705656487,
+            "delta_down_surface_W_m2": 0.47532960248840084
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.004446082418297692,
+            "delta_down_surface_W_m2": 4.513276829087374
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.004716961749750226,
+            "delta_down_surface_W_m2": 2.911872445123521
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.009280493455406713,
+            "delta_down_surface_W_m2": 2.43654284263512
+          },
+          "both_boundaries_refine_within1": true
+        },
+        "double_clamp_stress": {
+          "native_to_split": {
+            "delta_OLR_W_m2": -0.004566021586867919,
+            "delta_down_surface_W_m2": 0.4755106030230536
+          },
+          "split_minus_log128": {
+            "delta_OLR_W_m2": -0.004013865004793615,
+            "delta_down_surface_W_m2": 4.5135428378416265
+          },
+          "split_minus_log256": {
+            "delta_OLR_W_m2": 0.0046464656148259564,
+            "delta_down_surface_W_m2": 2.9118760896750615
+          },
+          "native_minus_log256": {
+            "delta_OLR_W_m2": 0.009212487201693875,
+            "delta_down_surface_W_m2": 2.436365486652008
+          },
+          "both_boundaries_refine_within1": true
+        }
+      },
+      "all_native_split_both_within1": true,
+      "all_native_split_both_reference_within5": true,
+      "full_supported_optics": false,
+      "full_Q336_gate_pass": false,
+      "dense_followon_permitted": false,
+      "near_ground_attribution_clamp_only": {
+        "frozen_to_full_native_split_down_shift_W_m2": 2.911872445123521,
+        "hybrids": {
+          "only_first_log256_interval": {
+            "threshold_Pa": 47900.05025710738,
+            "added_native_edges": 2,
+            "grid": {
+              "layer_count": 259,
+              "surface_Pa": 50000.0,
+              "top_Pa": 0.8485100269317627,
+              "first_layer_delta_Pa": 5.3984375,
+              "first_layer_bottom_K": 250.0,
+              "first_layer_top_K": 248.0800018310547,
+              "first_layer_delta_K": 1.9199981689453125,
+              "first_layer_center_K": 249.04000091552734,
+              "edges_in_bottom_10pct_pressure_column": 5,
+              "source_native_interfaces_preserved": 4,
+              "source_native_interface_total": 101,
+              "pressure_mass_kg_m2": 13440.632120960501,
+              "center_mass_weighted_K": 205.06795414876382,
+              "cold_pressure_mass_fraction": 0.4264291595846415,
+              "crossing_Pa": 21321.944659841327
+            },
+            "modes": {
+              "clamp_200K": {
+                "OLR_W_m2": 131.89752338597697,
+                "down_surface_W_m2": 118.15058638223053,
+                "up_surface_W_m2": 221.49899858684742,
+                "down_top_W_m2": 0.0,
+                "net_divergence_W_m2": 28.549111181360075,
+                "boundary_flux_identity_residual_W_m2": 0.0,
+                "signed_OLR_reference_error_W_m2": -1.0714211251990946,
+                "signed_down_reference_error_W_m2": -0.15652440121283462,
+                "conditional_both_numeric_within5": true
+              }
+            },
+            "line_P_clamped_layers": 0,
+            "minus_frozen_log256": {
+              "delta_OLR_W_m2": 0.0067264540871860845,
+              "delta_down_surface_W_m2": 2.453387085380612
+            },
+            "delta_down_as_fraction_of_full_native_split_shift": 0.8425462075061946
+          },
+          "bottom_10pct_pressure_column": {
+            "threshold_Pa": 45000.08485100269,
+            "added_native_edges": 4,
+            "grid": {
+              "layer_count": 261,
+              "surface_Pa": 50000.0,
+              "top_Pa": 0.8485100269317627,
+              "first_layer_delta_Pa": 5.3984375,
+              "first_layer_bottom_K": 250.0,
+              "first_layer_top_K": 248.0800018310547,
+              "first_layer_delta_K": 1.9199981689453125,
+              "first_layer_center_K": 249.04000091552734,
+              "edges_in_bottom_10pct_pressure_column": 7,
+              "source_native_interfaces_preserved": 6,
+              "source_native_interface_total": 101,
+              "pressure_mass_kg_m2": 13440.632120960503,
+              "center_mass_weighted_K": 205.06828728819835,
+              "cold_pressure_mass_fraction": 0.42642915958464145,
+              "crossing_Pa": 21321.944659841327
+            },
+            "modes": {
+              "clamp_200K": {
+                "OLR_W_m2": 131.8973328937178,
+                "down_surface_W_m2": 118.1765352266424,
+                "up_surface_W_m2": 221.49899858684742,
+                "down_top_W_m2": 0.0,
+                "net_divergence_W_m2": 28.574869533512754,
+                "boundary_flux_identity_residual_W_m2": -1.4210854715202004e-14,
+                "signed_OLR_reference_error_W_m2": -1.0716116174582737,
+                "signed_down_reference_error_W_m2": -0.130575556800963,
+                "conditional_both_numeric_within5": true
+              }
+            },
+            "line_P_clamped_layers": 0,
+            "minus_frozen_log256": {
+              "delta_OLR_W_m2": 0.006535961828006975,
+              "delta_down_surface_W_m2": 2.4793359297924837
+            },
+            "delta_down_as_fraction_of_full_native_split_shift": 0.8514576021159852
+          }
+        },
+        "note": "Conditional nonlinear attribution; ratios are not additive independent causal fractions."
+      }
+    }
+  ],
+  "decision": "Numerical vertical-grid control only, not full optical-domain support or dense climate validation. No 144/193/223mbar follow-on."
+}
