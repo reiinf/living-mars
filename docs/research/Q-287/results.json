@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "sourceHead": "d5d05c66df65b281d1bd95bb02623e2982d34dd3",
+  "checks": 5219,
+  "fixtureManifestSha": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+  "runtime": {
+    "node": "24.24.0",
+    "playwright": "1.62.1",
+    "chrome": "151.0.7922.34",
+    "archive": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+    "sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14"
+  },
+  "scope": "Mock Actions API and actual pinned Chromium daily checkpoint bytes. No live proof artifact or active workflow.",
+  "runs": [
+    {
+      "runId": 1001,
+      "mode": "cold-full-daily",
+      "generatedUtc": "2027-01-01T16:14:46.940Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 208,
+      "manifestSha": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+      "proofSha": "732c152e648f0f03585a4dd3dc1cda5866de7860c046b979bdcf56e8e9b23c8b",
+      "archivePaths": 209,
+      "historyBytes": 767409,
+      "proofBytes": 40316,
+      "producerSteps": 208,
+      "independentSteps": 208,
+      "newPaths": 209,
+      "prior": null,
+      "coldReason": "no retained compatible successful verified proof"
+    },
+    {
+      "runId": 1002,
+      "mode": "warm-suffix-daily",
+      "generatedUtc": "2027-01-03T08:30:24.945Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 259,
+      "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+      "proofSha": "28d533871d45b18410141931756fef8611353aa89373cbc97e15b028bad9093d",
+      "archivePaths": 260,
+      "historyBytes": 986194,
+      "proofBytes": 50275,
+      "producerSteps": 51,
+      "independentSteps": 51,
+      "newPaths": 51,
+      "prior": {
+        "runId": 1001,
+        "artifactId": 1001001,
+        "artifactDigest": "sha256:56f126c84de1fb123ef635c4405bedff5cab7551370011f6f8f3b5239b14d95f",
+        "manifestSha256": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+        "day": 208
+      },
+      "coldReason": null
+    },
+    {
+      "runId": 1003,
+      "mode": "warm-suffix-daily",
+      "generatedUtc": "2027-01-04T08:30:24.945Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 289,
+      "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929",
+      "proofSha": "33db799a70c112e1282d6ecb8ee7359e3e0e959a74c85521d1574545ea3b318d",
+      "archivePaths": 290,
+      "historyBytes": 1114817,
+      "proofBytes": 56005,
+      "producerSteps": 30,
+      "independentSteps": 30,
+      "newPaths": 30,
+      "prior": {
+        "runId": 1002,
+        "artifactId": 1001002,
+        "artifactDigest": "sha256:8b27b2731e49cb4f7e3eaed7e4ef0b1fc6552245555890615ef4087c97a31999",
+        "manifestSha256": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+        "day": 259
+      },
+      "coldReason": null
+    },
+    {
+      "runId": 1003,
+      "mode": "cold-full-daily",
+      "generatedUtc": "2027-01-04T08:30:24.945Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 289,
+      "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929",
+      "proofSha": "381b32d30c24f5cea3b5eb193723bb4502df6dede7ecb487550cdec9352686a6",
+      "archivePaths": 290,
+      "historyBytes": 1114817,
+      "proofBytes": 55787,
+      "producerSteps": 289,
+      "independentSteps": 289,
+      "newPaths": 290,
+      "prior": null,
+      "coldReason": "previous proof incompatible canonical identity"
+    }
+  ],
+  "zipProofBytes": [
+    394253,
+    496066
+  ],
+  "zipDigests": [
+    "sha256:56f126c84de1fb123ef635c4405bedff5cab7551370011f6f8f3b5239b14d95f",
+    "sha256:8b27b2731e49cb4f7e3eaed7e4ef0b1fc6552245555890615ef4087c97a31999"
+  ],
+  "negativeCases": [
+    {
+      "name": "missing proof artifact",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "expired proof",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "incompatible committed recipe / ancestor",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "failed",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "cancelled",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "incomplete",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "rerun",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "fork",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "branch",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "pr",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "workflow",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "path",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "future",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "artifact ZIP digest pin mismatch",
+      "status": "reject",
+      "error": "artifact ZIP digest mismatch"
+    },
+    {
+      "name": "oversize artifact rejected",
+      "status": "reject",
+      "error": "artifact size"
+    },
+    {
+      "name": "artifact ZIP size mismatch",
+      "status": "reject",
+      "error": "artifact ZIP size mismatch"
+    },
+    {
+      "name": "missing authenticated artifact digest",
+      "status": "reject",
+      "error": "artifact missing verified digest"
+    },
+    {
+      "name": "artifact wrong repository",
+      "status": "reject",
+      "error": "artifact run ownership"
+    },
+    {
+      "name": "unexpected download redirect",
+      "status": "reject",
+      "error": "unsafe artifact download redirect"
+    },
+    {
+      "name": "temporary download failure",
+      "status": "reject",
+      "error": "artifact download failure 503"
+    },
+    {
+      "name": "transient API failure",
+      "status": "reject",
+      "error": "Actions API failure 500"
+    },
+    {
+      "name": "expired during download",
+      "status": "cold",
+      "reason": "no retained compatible successful verified proof"
+    },
+    {
+      "name": "artifact metadata changed",
+      "status": "reject",
+      "error": "artifact metadata changed"
+    },
+    {
+      "name": "run changed after listing",
+      "status": "reject",
+      "error": "run changed between listing and detail"
+    },
+    {
+      "name": "ZIP path",
+      "status": "reject",
+      "error": "Command failed: python3 /workspace/scratch/b81431351d8e/mars-cycle2/docs/research/Q-287/archive.py /tmp/q287-verify-EhCwtE/neg-7zUVPV/prior.zip /tmp/q287-verify-EhCwtE/neg-7zUVPV/prior\nTraceback (most"
+    },
+    {
+      "name": "ZIP duplicate",
+      "status": "reject",
+      "error": "Command failed: python3 /workspace/scratch/b81431351d8e/mars-cycle2/docs/research/Q-287/archive.py /tmp/q287-verify-EhCwtE/neg-a7fg45/prior.zip /tmp/q287-verify-EhCwtE/neg-a7fg45/prior\nTraceback (most"
+    },
+    {
+      "name": "ZIP symlink",
+      "status": "reject",
+      "error": "Command failed: python3 /workspace/scratch/b81431351d8e/mars-cycle2/docs/research/Q-287/archive.py /tmp/q287-verify-EhCwtE/neg-hqN397/prior.zip /tmp/q287-verify-EhCwtE/neg-hqN397/prior\nTraceback (most"
+    },
+    {
+      "name": "internal manifest pin mismatch",
+      "status": "reject",
+      "error": "proof manifest pin or fields mismatch"
+    },
+    {
+      "name": "proof bound to different run",
+      "status": "reject",
+      "error": "proof metadata not bound to selected run"
+    },
+    {
+      "name": "future manifest",
+      "status": "reject",
+      "error": "future/stale proof timestamp"
+    },
+    {
+      "name": "manifest predates owning run",
+      "status": "reject",
+      "error": "future/stale proof timestamp"
+    },
+    {
+      "name": "incompatible physical identity",
+      "status": "cold",
+      "reason": "previous proof incompatible canonical identity"
+    },
+    {
+      "name": "archived daily shard digest mismatch",
+      "status": "reject",
+      "error": "prior shard pin mismatch"
+    },
+    {
+      "name": "missing history route",
+      "status": "reject",
+      "error": "extra or missing artifact shard"
+    }
+  ],
+  "interrupted": "no partial output; prior untouched",
+  "stale": "rejected",
+  "gitTrust": "local Git and authenticated compare/tree fixture docs-only ancestor accepted; nonancestor, changed verifier/dirty source and truncated tree rejected"
+}

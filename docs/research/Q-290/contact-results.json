@@ -1,0 +1,238 @@
+{
+  "scope": "inherited finite-volume algebra: local implied face, not measured nor actually solved phase",
+  "checks": 2372,
+  "soilHalfResistance": 0.6545575059450677,
+  "sourceHalfResistance": 0.38627083103410215,
+  "soilEffusivity": 174.79986550706093,
+  "sourceEffusivity": 384.1874542459709,
+  "soilCv": 1008000.0,
+  "sourceCv": 3600000,
+  "sourceThickness": 0.12669683257918551,
+  "deepColumnThickness": 0.1984126984126984,
+  "semiInfiniteConditional": [
+    {
+      "index": 0,
+      "coldK": 206.74157560795635,
+      "hotK": 1188.3904526275069,
+      "conditionalInitialSemiInfiniteContactK": 881.4208924700661
+    },
+    {
+      "index": 2,
+      "coldK": 192.76713096978392,
+      "hotK": 1188.3904526275069,
+      "conditionalInitialSemiInfiniteContactK": 877.0509703681344
+    },
+    {
+      "index": 4,
+      "coldK": 188.39045262750687,
+      "hotK": 1188.3904526275069,
+      "conditionalInitialSemiInfiniteContactK": 875.6823475773066
+    }
+  ],
+  "earlyScale": [
+    {
+      "seconds": 300.0,
+      "soilLength2sqrtAlphaT": 0.0060071874645721435,
+      "sourceLength2sqrtAlphaT": 0.0036968455021364724
+    },
+    {
+      "seconds": 600.0,
+      "soilLength2sqrtAlphaT": 0.008495445984115571,
+      "sourceLength2sqrtAlphaT": 0.005228129047119374
+    },
+    {
+      "seconds": 1200.0,
+      "soilLength2sqrtAlphaT": 0.012014374929144287,
+      "sourceLength2sqrtAlphaT": 0.007393691004272945
+    },
+    {
+      "seconds": 7200.0,
+      "soilLength2sqrtAlphaT": 0.0294290881548903,
+      "sourceLength2sqrtAlphaT": 0.018110770276274835
+    }
+  ],
+  "rows": [
+    {
+      "case": "contact-shallow-closed",
+      "sourceSHA": "e95d8fd612a053e931bf3fe886cad393c63607562425f2b9b1d92517b4550ef5",
+      "states": 7,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 840.0863568752927,
+      "minFaceK": 824.0822242307396,
+      "maxFaceK": 840.0863568752927,
+      "maxReceiverCellK": 334.99042065688803,
+      "localFluxMinWm2": 771.6601393014868,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 3.410605131648481e-13
+    },
+    {
+      "case": "contact-shallow-mixed",
+      "sourceSHA": "e02867e3fdc2dd11f29337f1aa515c9d3a5295867fe3eb9c7f8ea6b4e6afc80e",
+      "states": 7,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 840.0863474755757,
+      "minFaceK": 824.0822242307396,
+      "maxFaceK": 840.0863474755757,
+      "maxReceiverCellK": 334.99039553525705,
+      "localFluxMinWm2": 771.6601633206353,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 4.547473508864641e-13
+    },
+    {
+      "case": "full-deep",
+      "sourceSHA": "1eebaeae7f56f60aa0eaf5e8eab93c59f89ce4f4434583f60c9c677a7e749743",
+      "states": 75,
+      "initialFaceK": 817.2717798258145,
+      "lastFaceK": 623.406473050071,
+      "minFaceK": 623.406473050071,
+      "maxFaceK": 817.2717798258145,
+      "maxReceiverCellK": 279.10300924108793,
+      "localFluxMinWm2": 526.0094960058069,
+      "localFluxMaxWm2": 960.7732269303244,
+      "maxFaceFluxResidual": 7.958078640513122e-13
+    },
+    {
+      "case": "full-shallow",
+      "sourceSHA": "025b32ef3412b43c552aedab5e2c504eb222191d28e6f8ac149d3d1390f87fee",
+      "states": 75,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 614.4648975499971,
+      "minFaceK": 614.4648975499971,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 258.42480897423457,
+      "localFluxMinWm2": 543.9401203744541,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "half-deep-closed",
+      "sourceSHA": "076a2643b2eba846e1271bcbad19d4e1654fbc4325070bc47a847f404a77b81b",
+      "states": 67,
+      "initialFaceK": 817.2717798258145,
+      "lastFaceK": 673.8630874594425,
+      "minFaceK": 673.8630874594425,
+      "maxFaceK": 817.2717798258145,
+      "maxReceiverCellK": 347.2955516474253,
+      "localFluxMinWm2": 498.9134382326121,
+      "localFluxMaxWm2": 960.7732269303244,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "half-deep-mixed",
+      "sourceSHA": "33eaec25083c70d132798033f4a1d063e10fc3428ca497174d3f145fdf2ed049",
+      "states": 67,
+      "initialFaceK": 817.2717798258145,
+      "lastFaceK": 673.8630874442435,
+      "minFaceK": 673.8630874442435,
+      "maxFaceK": 817.2717798258145,
+      "maxReceiverCellK": 347.2955516097771,
+      "localFluxMinWm2": 498.9134382669088,
+      "localFluxMaxWm2": 960.7732269303244,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "half-shallow-closed",
+      "sourceSHA": "964f0395b61eed80988478f5b8712c23cf9014f43b8e47780214c552965d7015",
+      "states": 75,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 642.684202340209,
+      "minFaceK": 642.684202340209,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 306.67167541413784,
+      "localFluxMinWm2": 513.3430200925241,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "half-shallow-mixed",
+      "sourceSHA": "b903cdd9821e3880f4215d26e595d41c9422b2a60a0d198090b506de28c7102a",
+      "states": 75,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 642.6518420000498,
+      "minFaceK": 642.6518420000498,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 306.60051587907964,
+      "localFluxMinWm2": 513.4022955489146,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 5.684341886080801e-13
+    },
+    {
+      "case": "quarter-deep-closed",
+      "sourceSHA": "3f9b17524d6fd057d13e4c76fa15eabaf9123c26786de02416229a905cc36e31",
+      "states": 22,
+      "initialFaceK": 817.2717798258145,
+      "lastFaceK": 781.2664161786208,
+      "minFaceK": 781.2664161786208,
+      "maxFaceK": 817.2717798258145,
+      "maxReceiverCellK": 346.8658063978675,
+      "localFluxMinWm2": 663.6553791458765,
+      "localFluxMaxWm2": 960.7732269303244,
+      "maxFaceFluxResidual": 5.684341886080801e-13
+    },
+    {
+      "case": "quarter-deep-mixed",
+      "sourceSHA": "0f2e6e27271f0f466588df4dbb7c8f2183703033b14533430be30ffcd7b01b55",
+      "states": 22,
+      "initialFaceK": 817.2717798258145,
+      "lastFaceK": 781.2664161786205,
+      "minFaceK": 781.2664161786205,
+      "maxFaceK": 817.2717798258145,
+      "maxReceiverCellK": 346.86580639786644,
+      "localFluxMinWm2": 663.6553791458776,
+      "localFluxMaxWm2": 960.7732269303244,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "quarter-shallow-closed",
+      "sourceSHA": "366e68f82a80acbf70da40fed1483a4a609292d63a13d75a0f2a0985eb676200",
+      "states": 25,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 770.6671226239721,
+      "minFaceK": 770.6671226239721,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 342.7017256356939,
+      "localFluxMinWm2": 653.8239850605186,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "quarter-shallow-crossing",
+      "sourceSHA": "c1c71af3057d7c52183035327b6825619cce4d083a4ba61d0491a9489cad34cc",
+      "states": 25,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 770.665447806336,
+      "minFaceK": 770.665447806336,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 342.69749114043594,
+      "localFluxMinWm2": 653.8278956071072,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 6.821210263296962e-13
+    },
+    {
+      "case": "quarter-shallow-mixed",
+      "sourceSHA": "34928de462af09073c36c2e557aff4842176871294388d8b96ad4a22142d6dc8",
+      "states": 25,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 770.665447805094,
+      "minFaceK": 770.665447805094,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 342.69749113734855,
+      "localFluxMinWm2": 653.8278956099263,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 7.958078640513122e-13
+    },
+    {
+      "case": "quarter-shallow-sol",
+      "sourceSHA": "789fb711c2de7816f4977f7fd888d85878788c5d738da264b1bb1b1733b987c7",
+      "states": 26,
+      "initialFaceK": 824.0822242307396,
+      "lastFaceK": 768.5617979180171,
+      "minFaceK": 768.5617979180171,
+      "maxFaceK": 824.0822242307396,
+      "maxReceiverCellK": 345.1728236487057,
+      "localFluxMinWm2": 646.8323568576468,
+      "localFluxMaxWm2": 943.1419592866027,
+      "maxFaceFluxResidual": 5.684341886080801e-13
+    }
+  ]
+}

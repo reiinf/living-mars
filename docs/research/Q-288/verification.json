@@ -1,0 +1,401 @@
+{
+  "checks": 38307,
+  "rows": 31,
+  "maxMassResidual": 5.551115123125783e-17,
+  "maxRawResidual": 1.4941821450846456e-13,
+  "maxDoseRelativeError": 7.991156198315014e-12,
+  "quadratureTrials": 1260,
+  "continuous": [
+    {
+      "name": "full-eligible",
+      "reference": {
+        "bound": 0.00015143942654534327,
+        "outer": 0.00014658248942577644,
+        "massError": 2.7755575615628914e-16,
+        "steps": 1093
+      },
+      "implicitBound": 0.00015143359302300188,
+      "absoluteDelta": 5.833522341396058e-09,
+      "relativeDelta": 3.8520499413337464e-05
+    },
+    {
+      "name": "passivating",
+      "reference": {
+        "bound": 4.8107820136608886e-05,
+        "outer": 4.336814304878259e-05,
+        "massError": 2.220446049250313e-16,
+        "steps": 1195
+      },
+      "implicitBound": 4.810628069800004e-05,
+      "absoluteDelta": 1.5394386088490018e-09,
+      "relativeDelta": 3.1999758136568033e-05
+    },
+    {
+      "name": "thin-film",
+      "reference": {
+        "bound": 0.0012721034279487686,
+        "outer": 0.0012672652495030127,
+        "massError": 3.885780586188048e-16,
+        "steps": 1401
+      },
+      "implicitBound": 0.0012721032058452815,
+      "absoluteDelta": 2.2210348707765726e-10,
+      "relativeDelta": 1.745954630715782e-07
+    },
+    {
+      "name": "buried-only",
+      "reference": {
+        "bound": 4.871251495375228e-06,
+        "outer": 0.0,
+        "massError": 2.7755575615628914e-16,
+        "steps": 831
+      },
+      "implicitBound": 4.87109643852087e-06,
+      "absoluteDelta": 1.5505685435812297e-10,
+      "relativeDelta": 3.183100985554413e-05
+    }
+  ],
+  "mesh": {
+    "buried-only": {
+      "coarse": 4.870481326475274e-06,
+      "medium": 4.8708888786384095e-06,
+      "fine": 4.871093729125532e-06,
+      "relativeMedFine": 4.205431028721476e-05
+    },
+    "full-eligible": {
+      "coarse": 0.00015141421424901718,
+      "medium": 0.00015142713055237185,
+      "fine": 0.00015143359035222796,
+      "relativeMedFine": 4.265764181567802e-05
+    },
+    "thin-film": {
+      "coarse": 0.0012721025234287517,
+      "medium": 0.0012721029758887552,
+      "fine": 0.0012721032031905873,
+      "relativeMedFine": 1.786819115911466e-07
+    },
+    "passivating": {
+      "coarse": 4.810133664622018e-05,
+      "medium": 4.8104630416952126e-05,
+      "fine": 4.810627835364531e-05,
+      "relativeMedFine": 3.425616675377254e-05
+    }
+  },
+  "fluxBounds": [
+    {
+      "name": "buried-only",
+      "sub": 1,
+      "dt": 0.5,
+      "filmNodes": 0,
+      "inner": 4.870481326475274e-06,
+      "innerUpper": 4.895171970084764e-06,
+      "outer": 0.0,
+      "outerUpper": 0.0
+    },
+    {
+      "name": "buried-only",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 0,
+      "inner": 4.8708888786384095e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.0,
+      "outerUpper": 0.0
+    },
+    {
+      "name": "buried-only",
+      "sub": 5,
+      "dt": 0.125,
+      "filmNodes": 0,
+      "inner": 4.871093729125532e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 0.0,
+      "outerUpper": 0.0
+    },
+    {
+      "name": "full-eligible",
+      "sub": 1,
+      "dt": 0.5,
+      "filmNodes": 1,
+      "inner": 4.856128412625848e-06,
+      "innerUpper": 4.895171970084764e-06,
+      "outer": 0.00014655808583639135,
+      "outerUpper": 0.00014685515910254292
+    },
+    {
+      "name": "full-eligible",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.856540289508578e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.00014657059026286327,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "full-eligible",
+      "sub": 5,
+      "dt": 0.125,
+      "filmNodes": 4,
+      "inner": 4.856747288874283e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 0.0001465768430633537,
+      "outerUpper": 0.00014687369771495314
+    },
+    {
+      "name": "thin-film",
+      "sub": 1,
+      "dt": 0.5,
+      "filmNodes": 1,
+      "inner": 4.837273925739036e-06,
+      "innerUpper": 4.895171970084764e-06,
+      "outer": 0.0012672652495030127,
+      "outerUpper": 0.0014685515910254296
+    },
+    {
+      "name": "thin-film",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.837726385742603e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.0012672652495030127,
+      "outerUpper": 0.0014686751776005569
+    },
+    {
+      "name": "thin-film",
+      "sub": 5,
+      "dt": 0.125,
+      "filmNodes": 4,
+      "inner": 4.837953687574859e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 0.0012672652495030127,
+      "outerUpper": 0.0014687369771495316
+    },
+    {
+      "name": "passivating",
+      "sub": 1,
+      "dt": 0.5,
+      "filmNodes": 1,
+      "inner": 4.738878226085958e-06,
+      "innerUpper": 4.895171970084764e-06,
+      "outer": 4.3362458420134226e-05,
+      "outerUpper": 0.00014685515910254292
+    },
+    {
+      "name": "passivating",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.7392763334441545e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 4.336535408350797e-05,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "passivating",
+      "sub": 5,
+      "dt": 0.125,
+      "filmNodes": 4,
+      "inner": 4.739476319530727e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 4.336680203411458e-05,
+      "outerUpper": 0.00014687369771495314
+    },
+    {
+      "name": "full-eligible",
+      "sub": 3,
+      "dt": 0.125,
+      "filmNodes": 2,
+      "inner": 4.85674748687315e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 0.00014657684305639438,
+      "outerUpper": 0.00014687369771495314
+    },
+    {
+      "name": "full-eligible",
+      "sub": 5,
+      "dt": 0.125,
+      "filmNodes": 8,
+      "inner": 4.85674728887522e-06,
+      "innerUpper": 4.895789923831771e-06,
+      "outer": 0.00014657684303147163,
+      "outerUpper": 0.00014687369771495314
+    },
+    {
+      "name": "barely-exposed",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.870785325966407e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 1.466356433768616e-06,
+      "outerUpper": 1.4686751776005566e-06
+    },
+    {
+      "name": "half-exposed",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.86491889527633e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 7.330171998001859e-05,
+      "outerUpper": 7.343375888002784e-05
+    },
+    {
+      "name": "thick-film",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.85849977536235e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 1.4683659920319552e-05,
+      "outerUpper": 1.4686751776005568e-05
+    },
+    {
+      "name": "fine-grains",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 1.942385288322631e-05,
+      "innerUpper": 1.9582335701340756e-05,
+      "outer": 0.0001465264793527751,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "small-grains",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 9.712700377886952e-06,
+      "innerUpper": 9.791167850670378e-06,
+      "outer": 0.0001465579659489718,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "coarse-grains",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 1.942656395999088e-06,
+      "innerUpper": 1.9582335701340757e-06,
+      "outer": 0.00014657747238447965,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "large-grains",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 9.713256134000784e-07,
+      "innerUpper": 9.791167850670379e-07,
+      "outer": 0.00014657966778639121,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "radial-zero",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.893191577213841e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.00014657057383512455,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "radial-thick",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.813628602084527e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.00014657060949661738,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "strong-product-barrier",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 8.434572358545483e-07,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 8.62564531271201e-08,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "pre-shell",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 3.833482913489321e-06,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 7.436854766686037e-06,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "small-K",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 8.09752386934277e-07,
+      "innerUpper": 8.159306542225316e-07,
+      "outer": 2.446987043776085e-05,
+      "outerUpper": 2.4477919626675944e-05
+    },
+    {
+      "name": "small-D",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.858647862570865e-07,
+      "innerUpper": 4.895583925335189e-07,
+      "outer": 1.468385915697085e-05,
+      "outerUpper": 1.4686751776005568e-05
+    },
+    {
+      "name": "one-tenth-area",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 4.858565031764823e-07,
+      "innerUpper": 4.895583925335189e-07,
+      "outer": 1.4663169294889141e-05,
+      "outerUpper": 1.4686751776005571e-05
+    },
+    {
+      "name": "noReaction",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 0.0,
+      "innerUpper": 4.895583925335189e-06,
+      "outer": 0.0,
+      "outerUpper": 0.00014686751776005568
+    },
+    {
+      "name": "ice-closed",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 2,
+      "inner": 0.0,
+      "innerUpper": 0.0,
+      "outer": 0.0,
+      "outerUpper": 0.0
+    },
+    {
+      "name": "inert-cap",
+      "sub": 3,
+      "dt": 0.25,
+      "filmNodes": 0,
+      "inner": 2.447210503670493e-07,
+      "innerUpper": 2.4477919626675947e-07,
+      "outer": 0.0,
+      "outerUpper": 0.0
+    }
+  ],
+  "separateMesh": {
+    "timeChange": 6.459990895674433e-09,
+    "spaceChange": 1.910395669782461e-13,
+    "filmOnlyChange": 3.188110040720782e-14
+  }
+}
