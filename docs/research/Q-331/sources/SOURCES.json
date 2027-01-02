@@ -1,0 +1,138 @@
+{
+  "block": "Q331 thermal dimensional scale",
+  "status": "CONDITIONAL_REFERENCE_ONLY; ABSOLUTE_UNDERGROUND_RESERVOIR_J_NOT_IDENTIFIABLE",
+  "gas_thermochemistry": {
+    "source": "NIST-JANAF Fourth Edition, standard-state ideal gas tables (one collection)",
+    "standard_pressure_Pa": 100000,
+    "temperature_range_K": [
+      200,
+      300
+    ],
+    "cp_molar_units": "J/(mol K)",
+    "delta_h_reference_temperature_K": 298.15,
+    "entries": {
+      "CO2": {
+        "url": "https://janaf.nist.gov/tables/C-095.html",
+        "molar_mass_g_mol": 44.0095,
+        "cp_200": 32.359,
+        "cp_29815": 37.129,
+        "cp_300": 37.221,
+        "delta_h_J_mol_vs_29815": {
+          "200": -3414.0,
+          "298.15": 0,
+          "300": 69.0
+        }
+      },
+      "N2": {
+        "url": "https://janaf.nist.gov/tables/N-023.html",
+        "molar_mass_g_mol": 28.0134,
+        "cp_200": 29.107,
+        "cp_250": 29.111,
+        "cp_29815": 29.124,
+        "cp_300": 29.125,
+        "delta_h_J_mol_vs_29815": {
+          "200": -2857.0,
+          "250": -1402.0,
+          "298.15": 0,
+          "300": 54.0
+        }
+      },
+      "Ar": {
+        "url": "https://janaf.nist.gov/tables/Ar-001.html",
+        "molar_mass_g_mol": 39.948,
+        "cp_200": 20.786,
+        "cp_250": 20.786,
+        "cp_29815": 20.786,
+        "cp_300": 20.786,
+        "delta_h_J_mol_vs_29815": {
+          "200": -2040.0,
+          "250": -1000.9999999999999,
+          "298.15": 0,
+          "300": 38.0
+        }
+      },
+      "O2": {
+        "url": "https://janaf.nist.gov/tables/O-029.html",
+        "molar_mass_g_mol": 31.9988,
+        "cp_200": 29.126,
+        "cp_250": 29.201,
+        "cp_29815": 29.376,
+        "cp_300": 29.385,
+        "delta_h_J_mol_vs_29815": {
+          "200": -2868.0,
+          "250": -1410.0,
+          "298.15": 0,
+          "300": 54.0
+        }
+      },
+      "CO": {
+        "url": "https://janaf.nist.gov/tables/C-093.html",
+        "molar_mass_g_mol": 28.0101,
+        "cp_200": 29.108,
+        "cp_29815": 29.142,
+        "cp_300": 29.142,
+        "delta_h_J_mol_vs_29815": {
+          "200": -2858.0,
+          "298.15": 0,
+          "300": 54.0
+        }
+      }
+    },
+    "usage": "Conditional sensible-heat scales. Ideal gas, no change of gas mass/phase/chemical composition unless independently accounted. CO2 and CO tables have no 250 K rows; not fabricated. Endpoint min/max over smooth ideal-gas cp for these five species, not a rigorous bound if temperatures/chemistry differ. The unknown `other` category cannot be assigned a cp if its mass is nonzero."
+  },
+  "soil": {
+    "source": "Grott et al. 2021, Thermal Conductivity of the Martian Soil at the InSight Landing Site From HP3 Active Heating Experiments",
+    "doi": "10.1029/2021JE006861",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2021JE006861",
+    "sections": [
+      "4.1 distribution",
+      "4.2 uncertainty",
+      "5.2 limitations",
+      "5.3 thermal profile"
+    ],
+    "regolith_depth_test_m": [
+      0.03,
+      0.37
+    ],
+    "k_W_m_K": {
+      "central": 0.039,
+      "one_sigma": 0.002
+    },
+    "cp_soil_assumed_J_kg_K": 630,
+    "density_kg_m3": {
+      "median": 1211,
+      "interquartile_range": [
+        1098,
+        1360
+      ],
+      "conditional_on_inertia_constraint": true
+    },
+    "thermal_inertia_constraint_J_m2_K_s_half": [
+      160,
+      230
+    ],
+    "warning": "Modern thin-air near-surface site; not dense-atmosphere global regolith, rock/volcanic reservoir, or universal limits. k from active heating with compaction and temperature rise; rho distribution conditional on assumed cp/inertia. Cannot transfer seasonal skin depth beyond measured penetration without subsurface model."
+  },
+  "radiation": {
+    "source": "Creecy et al. 2022, Mars’ emitted energy and seasonal energy imbalance",
+    "doi": "10.1073/pnas.2121084119",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9173766/",
+    "instrument": "MGS/TES with Curiosity/InSight diurnal surface-temperature corrections",
+    "global_annual_mean_TOA_incident_W_m2": 147.24,
+    "emitted_W_m2": 111.7,
+    "emitted_reported_uncertainty_W_m2": 2.4,
+    "bond_albedo_inferred_under_annual_balance": 0.241,
+    "bond_albedo_reported_uncertainty": 0.016,
+    "warning": "A measured modern radiative energy scale only. Absorbed ≈ emitted annually by construction of albedo estimate; cannot infer true zero residual or apply measured modern OLR to 145 mbar."
+  },
+  "scenario_assumptions": {
+    "p_Pa": 14500,
+    "g_m_s2": 3.72,
+    "planet_radius_m": 3389500,
+    "sol_duration_s": 88775,
+    "sols_per_Mars_year": 668.6,
+    "sigma_W_m2_K4": 5.670374419e-08,
+    "R_J_mol_K": 8.314462618,
+    "description": "Illustrative approximately-current P, not a verified exact IX state; spherical planet and constant g. Replace with actual verified code values and area/mass weighting."
+  }
+}

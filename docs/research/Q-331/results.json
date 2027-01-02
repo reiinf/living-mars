@@ -1,0 +1,1170 @@
+{
+  "protocolSha256": "b40674f2c589533bfaee3d57faff4a079e3cf3b2b9ad63e0683e7c44f60c94d7",
+  "sourceCommit": "0e909b19bc73cefc08643bd7a13baac7bd5144ca",
+  "inputPins": {
+    "src/airclimate.js": "42dc94fd3539918bf2dbc9ad82d92203a5162c6eadc1d88b0571c03aa4aa4157",
+    "src/atmosphere.js": "5ebd91c6c79080a54dfbd085d9fa399a0e8dbad00fad67f860fb2f785e99d315",
+    "src/climate.js": "56edd534558d180c637b8a9c2541f7cf83182769f33c65ce155c1ed138cc8f5c",
+    "src/co2-response.js": "40c319b78af54cab5c31e61fb074ec1dada9bf3e01fa19a0cd21d7eb1be06d6c",
+    "src/geochemistry.js": "c051e0c1e9304b972ded2a82cce299df9a899411c6fc579c05c9ace7d1b2a5cb",
+    "src/geology.js": "06927afce3ad3ffa80418aaa82da00ad41091154d1ace109b1f02616dfc5f23c",
+    "src/hydroclimate.js": "da00306e01143e42027cdff607f5ea85dd3c267efb9e09ec9683ac3d88ca447b",
+    "src/hydrology-coupled.js": "ae1f6228619f512f0e2447138a07f02622ba5b020ec3a95185c6d29b227e7a2b",
+    "src/hydrology.js": "d9e14f92c287728721fb2a7d48f3c75a255bf14d8fab94b119b6fc620be0aa48",
+    "src/nacl-liquidus.js": "ee5f8c39560350dd754ef633a7d6f70ee61f76004e3d0ccd462cf129d77ce1c2",
+    "src/observation-clock.js": "2e01d092b9c0eac4c39b527514f1a39a05225fa84728f8e4bfa1c261b9495fef",
+    "src/solar.js": "ff6577fc81206d579cee8ef4584998bfc71e4fd5e5b11d3e3aabe4ed95e2a140",
+    "src/species-escape.js": "36b37e890fe2c14b2d4b8691c409cbba96994b4d5a80227cd8a7440e29dd9a58",
+    "src/world.js": "b74c7febe56c3533bea6b57f827154665b92a761ded62e09b111600d6e1c7869",
+    "data/world.json": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "thermalSourcesJson": "50ee9603a703c4c67452e6b11151f8d1155812531909ff53dbb193d74f9a3202"
+  },
+  "publicAnchorFromQ330": {
+    "edition": "ed-8ebc9c7e2c64621e67c4155853fbe0b8a6547edde98a06019b9573888fd0dd6f",
+    "sourceCommit": "d0d69fdc98b8754d75d18a59c2b79b0d09dca9a2",
+    "generatedUtc": "2027-01-02T12:20:00.000Z",
+    "modelAge": 233.78300520833332,
+    "matchedFields": 4,
+    "scope": "Retained Q330 proved these released bytes; this computation replays canonical model, not fetching/revalidating release again."
+  },
+  "sourceCp": [
+    {
+      "species": "co2",
+      "cpMassKnots": [
+        [
+          200,
+          735.2730660425589
+        ],
+        [
+          298.15,
+          843.6587554959723
+        ],
+        [
+          300,
+          845.7492132380506
+        ]
+      ],
+      "R_specific_J_kg_K": 188.9242690363044,
+      "enthalpyCheck": [
+        {
+          "T": 200,
+          "tabulated_J_mol": -3414,
+          "integralLinearCp_J_mol": -3410.123599999999,
+          "difference_J_mol": 3.876400000001013
+        },
+        {
+          "T": 298.15,
+          "tabulated_J_mol": 0,
+          "integralLinearCp_J_mol": 0,
+          "difference_J_mol": 0
+        },
+        {
+          "T": 300,
+          "tabulated_J_mol": 69,
+          "integralLinearCp_J_mol": 68.77375000000083,
+          "difference_J_mol": -0.22624999999916895
+        }
+      ]
+    },
+    {
+      "species": "n2",
+      "cpMassKnots": [
+        [
+          200,
+          1039.038460165492
+        ],
+        [
+          250,
+          1039.1812489737054
+        ],
+        [
+          298.15,
+          1039.6453126003983
+        ],
+        [
+          300,
+          1039.6810098024516
+        ]
+      ],
+      "R_specific_J_kg_K": 296.80305204485137,
+      "enthalpyCheck": [
+        {
+          "T": 200,
+          "tabulated_J_mol": -2857,
+          "integralLinearCp_J_mol": -2857.457624999999,
+          "difference_J_mol": -0.4576249999990978
+        },
+        {
+          "T": 250,
+          "tabulated_J_mol": -1402,
+          "integralLinearCp_J_mol": -1402.0076249999993,
+          "difference_J_mol": -0.00762499999927968
+        },
+        {
+          "T": 298.15,
+          "tabulated_J_mol": 0,
+          "integralLinearCp_J_mol": 0,
+          "difference_J_mol": 0
+        },
+        {
+          "T": 300,
+          "tabulated_J_mol": 54,
+          "integralLinearCp_J_mol": 53.88032500000065,
+          "difference_J_mol": -0.11967499999934716
+        }
+      ]
+    },
+    {
+      "species": "ar",
+      "cpMassKnots": [
+        [
+          200,
+          520.3264243516571
+        ],
+        [
+          250,
+          520.3264243516571
+        ],
+        [
+          298.15,
+          520.3264243516571
+        ],
+        [
+          300,
+          520.3264243516571
+        ]
+      ],
+      "R_specific_J_kg_K": 208.13213723223288,
+      "enthalpyCheck": [
+        {
+          "T": 200,
+          "tabulated_J_mol": -2040,
+          "integralLinearCp_J_mol": -2040.1458999999995,
+          "difference_J_mol": -0.14589999999952852
+        },
+        {
+          "T": 250,
+          "tabulated_J_mol": -1000.9999999999999,
+          "integralLinearCp_J_mol": -1000.8458999999997,
+          "difference_J_mol": 0.15410000000019863
+        },
+        {
+          "T": 298.15,
+          "tabulated_J_mol": 0,
+          "integralLinearCp_J_mol": 0,
+          "difference_J_mol": 0
+        },
+        {
+          "T": 300,
+          "tabulated_J_mol": 38,
+          "integralLinearCp_J_mol": 38.45410000000048,
+          "difference_J_mol": 0.45410000000048
+        }
+      ]
+    },
+    {
+      "species": "o2",
+      "cpMassKnots": [
+        [
+          200,
+          910.2216333112492
+        ],
+        [
+          250,
+          912.5654712051702
+        ],
+        [
+          298.15,
+          918.034426290986
+        ],
+        [
+          300,
+          918.3156868382565
+        ]
+      ],
+      "R_specific_J_kg_K": 259.83670069356475,
+      "enthalpyCheck": [
+        {
+          "T": 200,
+          "tabulated_J_mol": -2868,
+          "integralLinearCp_J_mol": -2868.4162749999996,
+          "difference_J_mol": -0.4162749999995867
+        },
+        {
+          "T": 250,
+          "tabulated_J_mol": -1410,
+          "integralLinearCp_J_mol": -1410.2412749999994,
+          "difference_J_mol": -0.24127499999940483
+        },
+        {
+          "T": 298.15,
+          "tabulated_J_mol": 0,
+          "integralLinearCp_J_mol": 0,
+          "difference_J_mol": 0
+        },
+        {
+          "T": 300,
+          "tabulated_J_mol": 54,
+          "integralLinearCp_J_mol": 54.353925000000665,
+          "difference_J_mol": 0.3539250000006646
+        }
+      ]
+    },
+    {
+      "species": "co",
+      "cpMassKnots": [
+        [
+          200,
+          1039.1965755209726
+        ],
+        [
+          298.15,
+          1040.410423382994
+        ],
+        [
+          300,
+          1040.410423382994
+        ]
+      ],
+      "R_specific_J_kg_K": 296.83801979119096,
+      "enthalpyCheck": [
+        {
+          "T": 200,
+          "tabulated_J_mol": -2858,
+          "integralLinearCp_J_mol": -2858.618749999999,
+          "difference_J_mol": -0.6187499999991815
+        },
+        {
+          "T": 298.15,
+          "tabulated_J_mol": 0,
+          "integralLinearCp_J_mol": 0,
+          "difference_J_mol": 0
+        },
+        {
+          "T": 300,
+          "tabulated_J_mol": 54,
+          "integralLinearCp_J_mol": 53.91270000000066,
+          "difference_J_mol": -0.08729999999933824
+        }
+      ]
+    }
+  ],
+  "selectedMoment": {
+    "utc": "2027-01-02T12:20:00.000Z",
+    "modelAge": 233.78300520833332,
+    "sourceTemperatureK": 271.240625684664,
+    "sourcePressureMbar": 144.42803742171094,
+    "remainingHeatDegreeEq": 436.7096458392209,
+    "derivedDryMass_kg_m2": 3892.9390140622895
+  },
+  "historicalWholeStepProjections": [
+    {
+      "openingAge": 0,
+      "closingAge": 1,
+      "sourceOpeningTempK": 210.14999999999998,
+      "sourceClosingTempK": 210.8669009413495,
+      "openingPressureMbar": 6.36,
+      "closingPressureMbar": 7.5794916528353085,
+      "openingHeatDegreeEq": 600,
+      "closingHeatDegreeEq": 599.2854219510072,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.7145780489928962,
+        "greenhouse": 0.0023228923566546425,
+        "cooling": 0,
+        "net": 0.7169009413495502
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 165.27491912583838,
+        "n2": 2.865138289160127,
+        "ar": 3.060389991632182,
+        "o2": 0.16397018222144621,
+        "co": 0.06415383971931245
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 195.5179452730997,
+        "n2": 4.837509559618516,
+        "ar": 3.652101372772666,
+        "o2": 0.1615106294881245,
+        "co": 0.12989954872202453
+      },
+      "totalOpeningMass_kg_m2": 171.42857142857144,
+      "totalClosingMass_kg_m2": 204.29896638370107,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 30.243026147261332,
+        "n2": 1.972371270458389,
+        "ar": 0.5917113811404842,
+        "o2": -0.0024595527333217126,
+        "co": 0.06574570900271208
+      },
+      "netMassChange_kg_m2": 32.8703949551296,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 153236.82174224063,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 114022.30406843769,
+      "preStepCp_area_J_m2_K": 128160.15868745545,
+      "preStepCpPowerScale_W_m2_per_K_daily": 1.4833351699936974,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 1.7735743257203778,
+      "preStepCpRatioVsGenesis": 1,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        150967.72405498315,
+        172572.3666503153
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 109499.66911444253,
+          "cp_W_m2": 1.267357281417159,
+          "cv_J_m2": 81477.83558289897,
+          "cv_W_m2": 0.9430305044317011,
+          "cpScaleEndpointRange_W_m2": [
+            1.248590529121618,
+            1.4272734383225585
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 355.9526419831007,
+          "cp_W_m2": 0.004119822245174777,
+          "cv_J_m2": 264.8615386087254,
+          "cv_W_m2": 0.0030655270672306184,
+          "cpScaleEndpointRange_W_m2": [
+            0.004058816809130412,
+            0.004639664715993286
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": 0,
+          "cp_W_m2": 0,
+          "cv_J_m2": 0,
+          "cv_W_m2": 0,
+          "cpScaleEndpointRange_W_m2": [
+            0,
+            0
+          ]
+        },
+        "net": {
+          "cp_J_m2": 109855.62175642552,
+          "cp_W_m2": 1.2714771036623325,
+          "cv_J_m2": 81742.69712150762,
+          "cv_W_m2": 0.9460960314989307,
+          "cpScaleEndpointRange_W_m2": [
+            1.252649345930747,
+            1.4319131030385504
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 1291423.3924059323,
+          "closingStorage_J_m2": 1653300.8842299723,
+          "deltaConditionalStorage_J_m2": 361877.49182403996,
+          "fixedPostGasThermalTerm_J_m2": 109855.62175642335,
+          "massChangeAtOpeningTTerm_J_m2": 252021.87006761722,
+          "massTerm_DailyEquivalentW_m2": 2.9169197924492734,
+          "decompositionResidual_J_m2": 6.111804395914078e-10
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": -5252111.190354623,
+          "closingStorage_J_m2": -6164998.7674132055,
+          "deltaConditionalStorage_J_m2": -912887.5770585826,
+          "fixedPostGasThermalTerm_J_m2": 109855.62175642335,
+          "massChangeAtOpeningTTerm_J_m2": -1022743.1988150062,
+          "massTerm_DailyEquivalentW_m2": -11.83730554184035,
+          "decompositionResidual_J_m2": 2.3283064365386963e-10
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -1274765.0688826232,
+      "canonicalAirWeightFluxResidual_mbarEq": 4.440892098500626e-16,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 32.87285450789732,
+        "bound": 0.002459552733321693,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 32,
+      "closingAge": 33,
+      "sourceOpeningTempK": 231.10588957623082,
+      "sourceClosingTempK": 231.6906775867285,
+      "openingPressureMbar": 42.63073944193055,
+      "closingPressureMbar": 43.68011570284358,
+      "openingHeatDegreeEq": 575.871422876178,
+      "closingHeatDegreeEq": 575.0704300838387,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.8009927923393432,
+        "greenhouse": 0.04537626343948261,
+        "cooling": -0.26158104528114107,
+        "net": 0.5847880104976824
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 1064.7688917781866,
+        "n2": 61.527788679045024,
+        "ar": 20.65918510869261,
+        "o2": 0.10109373802180775,
+        "co": 2.019575518979979
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 1090.7925553364882,
+        "n2": 63.22498412848431,
+        "ar": 21.168343743527366,
+        "o2": 0.09957733195148064,
+        "co": 2.076148700615388
+      },
+      "totalOpeningMass_kg_m2": 1149.0765348229259,
+      "totalClosingMass_kg_m2": 1177.3616092410668,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 26.023663558301678,
+        "n2": 1.6971954494392847,
+        "ar": 0.5091586348347548,
+        "o2": -0.001516406070327117,
+        "co": 0.0565731816354087
+      },
+      "netMassChange_kg_m2": 28.2850744181408,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 918813.5244455755,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 688923.0036640777,
+      "preStepCp_area_J_m2_K": 896346.8930233005,
+      "preStepCpPowerScale_W_m2_per_K_daily": 10.374385335917829,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 10.634415792194162,
+      "preStepCpRatioVsGenesis": 6.9939589822857835,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        880986.1894027032,
+        1001536.6996093186
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 735963.0105848149,
+          "cp_W_m2": 8.51809040028721,
+          "cv_J_m2": 551822.3604116972,
+          "cv_W_m2": 6.386832875135384,
+          "cpScaleEndpointRange_W_m2": [
+            8.167402637292462,
+            9.28499626910183
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 41692.32453700193,
+          "cp_W_m2": 0.4825500525115964,
+          "cv_J_m2": 31260.751703780836,
+          "cv_W_m2": 0.3618142558307967,
+          "cpScaleEndpointRange_W_m2": [
+            0.4626835812139234,
+            0.5259952908076666
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -240344.2021429229,
+          "cp_W_m2": -2.7817615988764226,
+          "cv_J_m2": -180209.19941667284,
+          "cv_W_m2": -2.085754622878158,
+          "cpScaleEndpointRange_W_m2": [
+            -3.032210842259604,
+            -2.6672371331274123
+          ]
+        },
+        "net": {
+          "cp_J_m2": 537311.1329788917,
+          "cp_W_m2": 6.218878853922358,
+          "cv_J_m2": 402873.9126988035,
+          "cv_W_m2": 4.662892508088004,
+          "cpScaleEndpointRange_W_m2": [
+            5.962849085378949,
+            6.778780717649865
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 27312725.312826995,
+          "closingStorage_J_m2": 28524017.96907229,
+          "deltaConditionalStorage_J_m2": 1211292.656245295,
+          "fixedPostGasThermalTerm_J_m2": 537311.1329788852,
+          "massChangeAtOpeningTTerm_J_m2": 673981.5232664089,
+          "massTerm_DailyEquivalentW_m2": 7.800712074842696,
+          "decompositionResidual_J_m2": 8.149072527885437e-10
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": -17145588.44973748,
+          "closingStorage_J_m2": -17031239.069212142,
+          "deltaConditionalStorage_J_m2": 114349.3805253394,
+          "fixedPostGasThermalTerm_J_m2": 537311.1329788852,
+          "massChangeAtOpeningTTerm_J_m2": -422961.75245354476,
+          "massTerm_DailyEquivalentW_m2": -4.8953906533975085,
+          "decompositionResidual_J_m2": 1.0477378964424133e-9
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -1096943.2757199537,
+      "canonicalAirWeightFluxResidual_mbarEq": 7.771561172376096e-16,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 28.286590824245582,
+        "bound": 0.0015164060703271164,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 100,
+      "closingAge": 101,
+      "sourceOpeningTempK": 256.6671905365836,
+      "sourceClosingTempK": 256.91131202927625,
+      "openingPressureMbar": 93.63029967279562,
+      "closingPressureMbar": 94.20670915136698,
+      "openingHeatDegreeEq": 526.7001540513169,
+      "closingHeatDegreeEq": 525.9872820256506,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.7128720256662678,
+        "greenhouse": 0.07160257303489082,
+        "cooling": -0.5403531060085334,
+        "net": 0.2441214926926243
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 2329.5077402263646,
+        "n2": 144.01075705506807,
+        "ar": 45.40407562170133,
+        "o2": 0.03617328324934017,
+        "co": 4.769007797326153
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 2343.8019515547808,
+        "n2": 144.94298822864525,
+        "ar": 45.68374497377745,
+        "o2": 0.035630684000600064,
+        "co": 4.800082169766158
+      },
+      "totalOpeningMass_kg_m2": 2523.7277539837096,
+      "totalClosingMass_kg_m2": 2539.2643976109703,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 14.294211328416168,
+        "n2": 0.9322311735771791,
+        "ar": 0.27966935207611954,
+        "o2": -0.0005425992487401027,
+        "co": 0.031074372440005327
+      },
+      "netMassChange_kg_m2": 15.53664362726073,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 2049744.106876719,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 1552981.1546109584,
+      "preStepCp_area_J_m2_K": 2036877.2180307684,
+      "preStepCpPowerScale_W_m2_per_K_daily": 23.574967801282043,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 23.72389012588795,
+      "preStepCpRatioVsGenesis": 15.893217041015896,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        1902726.906862719,
+        2161760.364290375
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 1461205.2335667016,
+          "cp_W_m2": 16.912097610725713,
+          "cv_J_m2": 1107076.8215090535,
+          "cv_W_m2": 12.813389137836268,
+          "cpScaleEndpointRange_W_m2": [
+            15.699083152603457,
+            17.83632511454547
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 146766.95211547732,
+          "cp_W_m2": 1.698691575410617,
+          "cv_J_m2": 111197.44654484022,
+          "cv_W_m2": 1.2870074831578728,
+          "cpScaleEndpointRange_W_m2": [
+            1.5768534990056682,
+            1.791523198704094
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -1107585.5946735223,
+          "cp_W_m2": -12.81927771612873,
+          "cv_J_m2": -839158.1904667497,
+          "cv_W_m2": -9.712479056328121,
+          "cpScaleEndpointRange_W_m2": [
+            -13.51983712141716,
+            -11.899819375107402
+          ]
+        },
+        "net": {
+          "cp_J_m2": 500386.5910086547,
+          "cp_W_m2": 5.791511470007578,
+          "cv_J_m2": 379116.0775871423,
+          "cv_W_m2": 4.387917564665999,
+          "cpScaleEndpointRange_W_m2": [
+            5.3761172765017,
+            6.108011191832379
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 111292726.64438514,
+          "closingStorage_J_m2": 112478980.12880701,
+          "deltaConditionalStorage_J_m2": 1186253.4844218642,
+          "fixedPostGasThermalTerm_J_m2": 500386.5910087493,
+          "massChangeAtOpeningTTerm_J_m2": 685866.8934131037,
+          "massTerm_DailyEquivalentW_m2": 7.9382742293183295,
+          "decompositionResidual_J_m2": 1.1175870895385742e-8
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": 13523041.872189544,
+          "closingStorage_J_m2": 14106755.930876417,
+          "deltaConditionalStorage_J_m2": 583714.058686873,
+          "fixedPostGasThermalTerm_J_m2": 500386.5910087493,
+          "massChangeAtOpeningTTerm_J_m2": 83327.46767812214,
+          "massTerm_DailyEquivalentW_m2": 0.9644382833115988,
+          "decompositionResidual_J_m2": 1.4842953532934189e-9
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -602539.4257349817,
+      "canonicalAirWeightFluxResidual_mbarEq": 2.55351295663786e-15,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 15.537186226543914,
+        "bound": 0.0005425992487401026,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 150,
+      "closingAge": 151,
+      "sourceOpeningTempK": 265.64195726358406,
+      "sourceClosingTempK": 265.757832941846,
+      "openingPressureMbar": 117.86738896580083,
+      "closingPressureMbar": 118.24747576575801,
+      "openingHeatDegreeEq": 491.94446697074466,
+      "closingHeatDegreeEq": 491.30630129149296,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.6381656792516834,
+        "greenhouse": 0.07479996388560597,
+        "cooling": -0.5970899648753396,
+        "net": 0.11587567826194967
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 2930.552939830882,
+        "n2": 183.20935702851693,
+        "ar": 57.16365561388438,
+        "o2": 0.01699023766423439,
+        "co": 6.075627795812733
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 2939.9785073409503,
+        "n2": 183.8240679530714,
+        "ar": 57.34806889125369,
+        "o2": 0.016735384099270875,
+        "co": 6.09611815995198
+      },
+      "totalOpeningMass_kg_m2": 3177.01857050676,
+      "totalClosingMass_kg_m2": 3187.2634977293264,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 9.42556751006805,
+        "n2": 0.6147109245544584,
+        "ar": 0.18441327736930901,
+        "o2": -0.00025485356496351627,
+        "co": 0.02049036413924732
+      },
+      "netMassChange_kg_m2": 10.244927222566101,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 2602236.198610691,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 1978493.4794666043,
+      "preStepCp_area_J_m2_K": 2593678.4690140802,
+      "preStepCpPowerScale_W_m2_per_K_daily": 30.019426724700004,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 30.118474520957072,
+      "preStepCpRatioVsGenesis": 20.23779071106873,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        2388877.301353223,
+        2713800.450987022
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 1660657.8312597102,
+          "cp_W_m2": 19.22057675069109,
+          "cv_J_m2": 1262606.6352188322,
+          "cv_W_m2": 14.613502722440188,
+          "cpScaleEndpointRange_W_m2": [
+            17.64467020447926,
+            20.04461004812104
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 194647.17367789627,
+          "cp_W_m2": 2.2528608064571327,
+          "cv_J_m2": 147991.2408120089,
+          "cv_W_m2": 1.7128615834723253,
+          "cpScaleEndpointRange_W_m2": [
+            2.068147405883854,
+            2.3494464783167874
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -1553769.1204257947,
+          "cp_W_m2": -17.98343889381707,
+          "cv_J_m2": -1181338.6021608033,
+          "cv_W_m2": -13.67290048797226,
+          "cpScaleEndpointRange_W_m2": [
+            -18.754433055075484,
+            -16.508966018014952
+          ]
+        },
+        "net": {
+          "cp_J_m2": 301535.88451181137,
+          "cp_W_m2": 3.48999866333115,
+          "cv_J_m2": 229259.27387003755,
+          "cv_W_m2": 2.653463817940249,
+          "cpScaleEndpointRange_W_m2": [
+            3.2038515923481556,
+            3.6396234713623388
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 163279605.10849288,
+          "closingStorage_J_m2": 164108100.3214337,
+          "deltaConditionalStorage_J_m2": 828495.2129408121,
+          "fixedPostGasThermalTerm_J_m2": 301535.8845117952,
+          "massChangeAtOpeningTTerm_J_m2": 526959.3284290333,
+          "massTerm_DailyEquivalentW_m2": 6.099066301261959,
+          "decompositionResidual_J_m2": 1.6298145055770874e-8
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": 40174084.23629557,
+          "closingStorage_J_m2": 40605261.755077526,
+          "deltaConditionalStorage_J_m2": 431177.51878195256,
+          "fixedPostGasThermalTerm_J_m2": 301535.8845117952,
+          "massChangeAtOpeningTTerm_J_m2": 129641.63427016603,
+          "massTerm_DailyEquivalentW_m2": 1.5004818781269216,
+          "decompositionResidual_J_m2": 8.658389560878277e-9
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -397317.69415886706,
+      "canonicalAirWeightFluxResidual_mbarEq": 1.4432899320127035e-15,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 10.24518207616516,
+        "bound": 0.00025485356496351584,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 178,
+      "closingAge": 179,
+      "sourceOpeningTempK": 268.448669261287,
+      "sourceClosingTempK": 268.51945600364263,
+      "openingPressureMbar": 128.18050989604032,
+      "closingPressureMbar": 128.48152111477992,
+      "openingHeatDegreeEq": 473.2995629405816,
+      "closingHeatDegreeEq": 472.7097617175168,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.5898012230648031,
+        "greenhouse": 0.07204417793634381,
+        "cooling": -0.5910586586455395,
+        "net": 0.07078674235560722
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 3186.301493700192,
+        "n2": 199.88861054130788,
+        "ar": 62.16743166780474,
+        "o2": 0.011127917772853435,
+        "co": 6.6316029125538725
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 3193.7660764094317,
+        "n2": 200.37543115276483,
+        "ar": 62.3134778512448,
+        "o2": 0.010960999006260633,
+        "co": 6.647830266256536
+      },
+      "totalOpeningMass_kg_m2": 3455.000266739631,
+      "totalClosingMass_kg_m2": 3463.1137766787047,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 7.464582709239494,
+        "n2": 0.4868206114569489,
+        "ar": 0.14604618344005615,
+        "o2": -0.00016691876659280167,
+        "co": 0.016227353702663372
+      },
+      "netMassChange_kg_m2": 8.113509939072568,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 2837431.4377640085,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 2159633.8626189525,
+      "preStepCp_area_J_m2_K": 2830655.1109881694,
+      "preStepCpPowerScale_W_m2_per_K_daily": 32.76221193273344,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 32.84064164078713,
+      "preStepCpRatioVsGenesis": 22.086857101131532,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        2595829.6831692527,
+        2948801.56366864
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 1673520.5323557348,
+          "cp_W_m2": 19.369450605969153,
+          "cv_J_m2": 1273754.6935448232,
+          "cv_W_m2": 14.742531175287306,
+          "cpScaleEndpointRange_W_m2": [
+            17.72017965279104,
+            20.12970797253666
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 204420.41538444607,
+          "cp_W_m2": 2.36597702991257,
+          "cv_J_m2": 155589.0462758733,
+          "cv_W_m2": 1.8007991467114963,
+          "cpScaleEndpointRange_W_m2": [
+            2.164518698920007,
+            2.458842413795282
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -1677088.4196034796,
+          "cp_W_m2": -19.410745597262494,
+          "cv_J_m2": -1276470.2940050436,
+          "cv_W_m2": -14.773961736169486,
+          "cpScaleEndpointRange_W_m2": [
+            -20.172623805947403,
+            -17.75795845609137
+          ]
+        },
+        "net": {
+          "cp_J_m2": 200852.52813670103,
+          "cp_W_m2": 2.324682038619225,
+          "cv_J_m2": 152873.44581565264,
+          "cv_W_m2": 1.769368585829313,
+          "cpScaleEndpointRange_W_m2": [
+            2.1267398956196693,
+            2.415926580384534
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 185508881.1391868,
+          "closingStorage_J_m2": 186145697.60854164,
+          "deltaConditionalStorage_J_m2": 636816.4693548381,
+          "fixedPostGasThermalTerm_J_m2": 200852.52813670356,
+          "massChangeAtOpeningTTerm_J_m2": 435963.9412181426,
+          "massTerm_DailyEquivalentW_m2": 5.045878949284058,
+          "decompositionResidual_J_m2": 7.974449545145035e-9
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": 51622696.10270717,
+          "closingStorage_J_m2": 51944855.04269836,
+          "deltaConditionalStorage_J_m2": 322158.93999119103,
+          "fixedPostGasThermalTerm_J_m2": 200852.52813670356,
+          "massChangeAtOpeningTTerm_J_m2": 121306.4118544879,
+          "massTerm_DailyEquivalentW_m2": 1.4040093964639804,
+          "decompositionResidual_J_m2": 4.3655745685100555e-10
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -314657.52936365455,
+      "canonicalAirWeightFluxResidual_mbarEq": 1.27675647831893e-15,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 8.113676857873537,
+        "bound": 0.00016691876659280153,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 224,
+      "closingAge": 225,
+      "sourceOpeningTempK": 270.96856482391803,
+      "sourceClosingTempK": 270.99986081254906,
+      "openingPressureMbar": 142.0097323816151,
+      "closingPressureMbar": 142.2650722095038,
+      "openingHeatDegreeEq": 442.8630760890901,
+      "closingHeatDegreeEq": 442.22691300214234,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.6361630869477396,
+        "greenhouse": 0.08268280038924371,
+        "cooling": -0.6875498987059129,
+        "net": 0.031295988631070415
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 3529.2415203969767,
+        "n2": 222.25426445561746,
+        "ar": 68.87712784223415,
+        "o2": 0.005552396998380143,
+        "co": 7.377124709119412
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 3535.5734741537112,
+        "n2": 222.66721796147633,
+        "ar": 69.00101389399475,
+        "o2": 0.005469111043404439,
+        "co": 7.390889825968804
+      },
+      "totalOpeningMass_kg_m2": 3827.755589800946,
+      "totalClosingMass_kg_m2": 3834.6380649461944,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 6.331953756734492,
+        "n2": 0.4129535058588658,
+        "ar": 0.12388605176060707,
+        "o2": -0.00008328595497570333,
+        "co": 0.013765116849391745
+      },
+      "netMassChange_kg_m2": 6.882475145248382,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 3151786.304018016,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 2401185.713238924,
+      "preStepCp_area_J_m2_K": 3146065.30827154,
+      "preStepCpPowerScale_W_m2_per_K_daily": 36.41279291980949,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 36.47900814835667,
+      "preStepCpRatioVsGenesis": 24.547919887832368,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        2874560.3681762544,
+        3265308.9941504914
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 2005050.104563708,
+          "cp_W_m2": 23.206598432450324,
+          "cv_J_m2": 1527545.7156688836,
+          "cv_W_m2": 17.679927264686153,
+          "cpScaleEndpointRange_W_m2": [
+            21.165384229590707,
+            24.042465851354113
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 260598.5178446738,
+          "cp_W_m2": 3.016186549128169,
+          "cv_J_m2": 198536.75902523773,
+          "cv_W_m2": 2.297879155384696,
+          "cpScaleEndpointRange_W_m2": [
+            2.7508877445456963,
+            3.1248251362563333
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -2167010.3540702704,
+          "cp_W_m2": -25.081138357294797,
+          "cv_J_m2": -1650934.9939115073,
+          "cv_W_m2": -19.108043911012818,
+          "cpScaleEndpointRange_W_m2": [
+            -25.98452393717218,
+            -22.875042707912215
+          ]
+        },
+        "net": {
+          "cp_J_m2": 98638.26833811127,
+          "cp_W_m2": 1.1416466242836953,
+          "cv_J_m2": 75147.48078261406,
+          "cv_W_m2": 0.8697625090580331,
+          "cpScaleEndpointRange_W_m2": [
+            1.0412292662241858,
+            1.182767050438261
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 213453569.0606331,
+          "closingStorage_J_m2": 213936264.53564656,
+          "deltaConditionalStorage_J_m2": 482695.4750134647,
+          "fixedPostGasThermalTerm_J_m2": 98638.2683379825,
+          "massChangeAtOpeningTTerm_J_m2": 384057.20667550404,
+          "massTerm_DailyEquivalentW_m2": 4.44510655874426,
+          "decompositionResidual_J_m2": 2.1827872842550278e-8
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": 65111201.04475352,
+          "closingStorage_J_m2": 65326980.492990896,
+          "deltaConditionalStorage_J_m2": 215779.44823737442,
+          "fixedPostGasThermalTerm_J_m2": 98638.2683379825,
+          "massChangeAtOpeningTTerm_J_m2": 117141.17989938594,
+          "massTerm_DailyEquivalentW_m2": 1.3558006932799298,
+          "decompositionResidual_J_m2": 5.980837158858776e-9
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -266916.02677611803,
+      "canonicalAirWeightFluxResidual_mbarEq": 8.493206138382448e-15,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 6.882558431237532,
+        "bound": 0.00008328595497570213,
+        "escaped": 3.4398929802641486e-11
+      }
+    },
+    {
+      "openingAge": 233,
+      "closingAge": 234,
+      "sourceOpeningTempK": 271.21932135031716,
+      "sourceClosingTempK": 271.2465297700315,
+      "openingPressureMbar": 144.21920234901938,
+      "closingPressureMbar": 144.48591203430496,
+      "openingHeatDegreeEq": 437.25272423538854,
+      "closingHeatDegreeEq": 436.55914213607707,
+      "wholeStepTemperatureTerms_K": {
+        "heatSupply": 0.6935820993114572,
+        "greenhouse": 0.09113747598406614,
+        "cooling": -0.7575111555811774,
+        "net": 0.027208419714345844
+      },
+      "openingSpeciesMass_kg_m2": {
+        "co2": 3584.0322608804463,
+        "n2": 225.82757361744626,
+        "ar": 69.94912059080951,
+        "o2": 0.0048462586061073076,
+        "co": 7.496235014400598
+      },
+      "closingSpeciesMass_kg_m2": {
+        "co2": 3590.6461528387003,
+        "n2": 226.25891439731726,
+        "ar": 70.07852282477377,
+        "o2": 0.004773564727015698,
+        "co": 7.510613040383728
+      },
+      "totalOpeningMass_kg_m2": 3887.3100363617086,
+      "totalClosingMass_kg_m2": 3894.4989766659023,
+      "perSpeciesAirMassChange_kg_m2": {
+        "co2": 6.613891958254044,
+        "n2": 0.4313407798709932,
+        "ar": 0.12940223396425665,
+        "o2": -0.00007269387909160981,
+        "co": 0.014378025983130094
+      },
+      "netMassChange_kg_m2": 7.188940304193332,
+      "fixedPostGasMassSecantCp_area_J_m2_K": 3202001.164853286,
+      "fixedPostGasMassSecantCv_area_J_m2_K": 2439670.360135505,
+      "preStepCp_area_J_m2_K": 3196033.467081008,
+      "preStepCpPowerScale_W_m2_per_K_daily": 36.99112809121537,
+      "fixedPostGasCpPowerScale_W_m2_per_K_daily": 37.0601986672834,
+      "preStepCpRatioVsGenesis": 24.937808284672805,
+      "fixedPostMassTableEndpointCpRange_J_m2_K": [
+        2919470.175444507,
+        3316305.466314817
+      ],
+      "fixedMassProjection": {
+        "heatSupply": {
+          "cp_J_m2": 2220850.6899166736,
+          "cp_W_m2": 25.704290392554093,
+          "cv_J_m2": 1692111.6900107223,
+          "cv_W_m2": 19.584626041790766,
+          "cpScaleEndpointRange_W_m2": [
+            23.436252930115618,
+            26.62187624172097
+          ]
+        },
+        "greenhouse": {
+          "cp_J_m2": 291822.3042627682,
+          "cp_W_m2": 3.3775729660042613,
+          "cv_J_m2": 222345.3988558876,
+          "cv_W_m2": 2.573442116387588,
+          "cpScaleEndpointRange_W_m2": [
+            3.0795502662126286,
+            3.498144789260346
+          ]
+        },
+        "cooling": {
+          "cp_J_m2": -2425551.6025602887,
+          "cp_W_m2": -28.07351391852186,
+          "cv_J_m2": -1848077.5137433936,
+          "cv_W_m2": -21.389786038696684,
+          "cpScaleEndpointRange_W_m2": [
+            -29.07567576444806,
+            -25.59642623015916
+          ]
+        },
+        "net": {
+          "cp_J_m2": 87121.3916191525,
+          "cp_W_m2": 1.0083494400364874,
+          "cv_J_m2": 66379.5751232161,
+          "cv_W_m2": 0.7682821194816678,
+          "cpScaleEndpointRange_W_m2": [
+            0.9193769661690862,
+            1.0443452665332518
+          ]
+        }
+      },
+      "conditionalGauge": [
+        {
+          "reference_K": 200,
+          "openingStorage_J_m2": 217578139.66230437,
+          "closingStorage_J_m2": 218067902.49155274,
+          "deltaConditionalStorage_J_m2": 489762.82924836874,
+          "fixedPostGasThermalTerm_J_m2": 87121.39161909278,
+          "massChangeAtOpeningTTerm_J_m2": 402641.437629297,
+          "massTerm_DailyEquivalentW_m2": 4.66020182441316,
+          "decompositionResidual_J_m2": 2.10711732506752e-8
+        },
+        {
+          "reference_K": 250,
+          "openingStorage_J_m2": 66926132.07685036,
+          "closingStorage_J_m2": 67137093.45599623,
+          "deltaConditionalStorage_J_m2": 210961.37914586812,
+          "fixedPostGasThermalTerm_J_m2": 87121.39161909278,
+          "massChangeAtOpeningTTerm_J_m2": 123839.98752678126,
+          "massTerm_DailyEquivalentW_m2": 1.4333331889673757,
+          "decompositionResidual_J_m2": 5.922629497945309e-9
+        }
+      ],
+      "changeOfMassTermForReferenceShift_J_m2": -278801.4501025157,
+      "canonicalAirWeightFluxResidual_mbarEq": 3.802513859341161e-15,
+      "canonicalGasMovement_kg_m2": {
+        "degassed": 7.189012998107244,
+        "bound": 0.0000726938790916096,
+        "escaped": 3.4398929802641486e-11
+      }
+    }
+  ],
+  "reservoirProjection": {
+    "dimensionInCode": "K-equivalent bookkeeping, NOT temperature of material, not joules",
+    "initialHeatDegreeEq": 600,
+    "completedAge": 233,
+    "spentCompleteHeatDegreeEq": 162.74727576461095,
+    "remainingAtAge233": 437.25272423538854,
+    "selectedMomentRemainingHeatDegreeEq": 436.7096458392209,
+    "conditionalSumOfVaryingEndMassAtmosphereOnly_J_m2": 328403141.34250855,
+    "conditionalSameUsedKTimesGenesisAtmosphereCp_J_m2": 20857716.68794361,
+    "conditionalSameUsedKTimesAge233AtmosphereCp_J_m2": 520145740.01995844,
+    "conditionalRatioFinalCapacityToInitial": 24.937808284672805,
+    "ratioVaryingProxyToGenesisConstant": 15.744922910585677,
+    "ratioFinalConstantProxyToVarying": 1.5838634730886196,
+    "notPhysicalReservoirBounds": true
+  },
+  "dimensionedLocalWaterClosure": [
+    {
+      "site": "valles",
+      "scope": "one scenario 1 m² column full day 233→234; no area mapping or atmospheric debit",
+      "scenarioHeatCapacity_MJ_m2_K": 0.6,
+      "scenarioConductance_W_m2_K": 1.5,
+      "reportedWholeStepBoundary_MJ_m2": 0.21151596841266596,
+      "reportedWholeStepSensible_MJ_m2": 0.20765882750070758,
+      "reportedWholeStepLatent_MJ_m2": 0.003857140911959575,
+      "equivalentBoundaryMeanW_m2": 2.4481014862577077,
+      "closureResidualMJ_m2": -1.1960918366860085e-15
+    },
+    {
+      "site": "hellas",
+      "scope": "one scenario 1 m² column full day 233→234; no area mapping or atmospheric debit",
+      "scenarioHeatCapacity_MJ_m2_K": 0.95,
+      "scenarioConductance_W_m2_K": 1.25,
+      "reportedWholeStepBoundary_MJ_m2": 0.2417834221017081,
+      "reportedWholeStepSensible_MJ_m2": 0.24007421780514926,
+      "reportedWholeStepLatent_MJ_m2": 0.0017092042965604214,
+      "equivalentBoundaryMeanW_m2": 2.798419237288288,
+      "closureResidualMJ_m2": -1.5686237031520278e-15
+    },
+    {
+      "site": "olympus",
+      "scope": "one scenario 1 m² column full day 233→234; no area mapping or atmospheric debit",
+      "scenarioHeatCapacity_MJ_m2_K": 0.4,
+      "scenarioConductance_W_m2_K": 1.75,
+      "reportedWholeStepBoundary_MJ_m2": 0.03576054022339292,
+      "reportedWholeStepSensible_MJ_m2": 0.0342710659461801,
+      "reportedWholeStepLatent_MJ_m2": 0.001489474277213591,
+      "equivalentBoundaryMeanW_m2": 0.4138951414744551,
+      "closureResidualMJ_m2": -7.713014255061879e-16
+    }
+  ],
+  "controls": {
+    "completedDays": 233,
+    "airStepWeightResidualMax_mbarEq": 2.7033930649622562e-14,
+    "allReservoirSpeciesMassResidualMax_mbarEq": 5.684341886080802e-14,
+    "fixedMassTemperatureTermSumMaxResidual_J_m2": 1.5122350305318832e-7,
+    "referenceDependentStockIdentityMaxResidual_J_m2": 8.9290551841259e-8,
+    "gaugeShiftIdentityMaxResidual_J_m2": 4.656612873077393e-10,
+    "heatDegreeEqDeductionResidualMax": 5.6621374255882984e-14
+  },
+  "decision": "Cannot identify a physical underground source or radiative loss from K accounting. Evaluate a finite donor-energy/contact and conservative shared atmosphere/ground/phase ledger with actual physical source geometry/data; no heat coefficient adjustment or new physical scenario."
+}
