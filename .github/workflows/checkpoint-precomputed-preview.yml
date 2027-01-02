@@ -1,0 +1,101 @@
+# Inactive proposal. If separately authorized, copy exactly to
+# .github/workflows/checkpoint-precomputed-preview.yml on ONE shadow branch.
+name: Living Mars precomputed preview (verify only)
+'on':
+  push:
+    branches: [mars-shadow/q318-static-preview]
+permissions:
+  contents: read
+concurrency:
+  group: living-mars-checkpoint-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'reiinf/living-mars' && github.ref == 'refs/heads/mars-shadow/q318-static-preview' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Exact approved parent and only allowed pilot paths
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a68e6d35d59a64aa46edfaf68e343fc1e823a73a
+          test "$(git show -s --format=%T HEAD)" != "$(git show -s --format=%T HEAD^)" # distinct pilot tree
+          test "$(git show -s --format=%T HEAD^)" = bf7b6f31edd32903d017517be3b9c5044e3caa6f
+          git diff --exit-code HEAD^ HEAD -- index.html style.css src assets data scripts .github/checkpoints .github/workflows/checkpoint-pages.yml
+          git diff --name-only -z HEAD^ HEAD | python -c '
+            import sys
+            names=[x.decode() for x in sys.stdin.buffer.read().split(b"\0") if x]
+            assert names and all(x==".github/workflows/checkpoint-precomputed-preview.yml" or x.startswith(("docs/research/Q-317/","docs/research/Q-318/")) for x in names),names
+          '
+      - name: Install exact local browser and locked driver, esbuild
+        run: |
+          set -euo pipefail
+          bash .github/checkpoints/install-runtime.sh "$RUNNER_TEMP/mars-tools"
+          mkdir "$RUNNER_TEMP/mars-build-tools"
+          cp docs/research/Q-318/runtime-lock/package*.json "$RUNNER_TEMP/mars-build-tools/"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --prefix "$RUNNER_TEMP/mars-build-tools" --ignore-scripts --no-audit --no-fund
+          test "$("$RUNNER_TEMP/mars-build-tools/node_modules/.bin/esbuild" --version)" = 0.25.12
+      - name: Verify the canonical model baseline, no changes
+        run: |
+          set -euo pipefail
+          env -u MARS_CHECKPOINT_CHROMIUM npm test
+          node --test .github/checkpoints/publication.test.mjs
+      - name: Actual real-UTC cold producer, compact static reader, exact full staging
+        env:
+          Q318_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$Q318_SOURCE_COMMIT"
+          node docs/research/Q-318/extract-preview.mjs index.html "$RUNNER_TEMP/preview.webp"
+          bash docs/research/Q-318/run-preview.sh . "$RUNNER_TEMP/precomputed" "$RUNNER_TEMP/preview.webp" "$RUNNER_TEMP/mars-build-tools/node_modules/.bin/esbuild" "$RUNNER_TEMP/mars-build-tools/node_modules/playwright" "$RUNNER_TEMP/mars-tools/chrome-headless-shell-linux64/chrome-headless-shell"
+      - name: Check exact shadow source and verified result, report only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/mars-shadow/q318-static-preview" --jq .object.sha)" = "$GITHUB_SHA"
+          node -e '
+            const fs=require("fs");
+            const w=process.argv[1];
+            const s=JSON.parse(fs.readFileSync(w+"/stage/stage-receipt.json"));
+            const r=JSON.parse(fs.readFileSync(w+"/producer/receipt.json"));
+            const g=JSON.parse(fs.readFileSync(w+"/graph-audit/receipt.json"));
+            if(s.status!=="PASS-local-preview" || s.head!==process.env.GITHUB_SHA || r.status!=="PASS" || g.status!=="PASS" || s.candidate.review || s.candidate.stop) throw Error("not approved candidate");
+            const age=Date.now()-r.plan.now;if(age<0||age>=21600000)throw Error("stale");
+            const summary={scope:"shadow verify-only; receipt artifact only, no deploy",source:s.head,candidate:s.candidate,raw:r.raw,presentation:r.presentation,release:s.receipt.active,stagePointer:s.candidatePointer,browser:s.browser.cases.map(c=>({width:c.width,current:c.current.rowSHA,archive:c.day100.rowSHA,futureRejected:c.futureRejected,comparison:c.comparison,errors:c.errors})),graph:g};
+            const out=JSON.stringify(summary,null,2);console.log(out);fs.mkdirSync(process.env.RUNNER_TEMP+"/q318-receipts",{recursive:true});fs.writeFileSync(process.env.RUNNER_TEMP+"/q318-receipts/summary.json",out);fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Verified local precomputed candidate\n\n"+String.fromCharCode(96).repeat(3)+"json\n"+out+"\n"+String.fromCharCode(96).repeat(3)+"\n");
+          ' "$RUNNER_TEMP/precomputed"
+      - name: Collect only bounded verification receipts
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/precomputed"
+          D="$RUNNER_TEMP/q318-receipts"
+          cp "$W/producer/receipt.json" "$D/cold-receipt.json"
+          cp "$W/build/chain.json" "$D/chain-receipt.json"
+          cp "$W/build/bootstrap-receipt.json" "$D/bootstrap-receipt.json"
+          cp "$W/graph-audit/receipt.json" "$D/graph-receipt.json"
+          cp "$W/direct-root-proof.json" "$D/direct-root-proof.json"
+          python - "$W/stage/stage-receipt.json" "$D/stage-receipt.json" <<'PYCODE'
+          import json,sys,pathlib
+          p=json.load(open(sys.argv[1]));p['previewSite']='generations/'+p['candidatePointer']['generation']+'/site'
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(p,indent=2))
+          PYCODE
+          test "$(du -sb "$D" | cut -f1)" -lt 262144
+      - name: Upload small verified receipts only (1 day)
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: q318-static-preview-receipts
+          path: ${{ runner.temp }}/q318-receipts
+          retention-days: 1
+          if-no-files-found: error
+# Deliberately no full site upload, pages:write, id-token:write, deployment,
+# schedule, secrets, branch writes, durable catalog write, or cleanup.
