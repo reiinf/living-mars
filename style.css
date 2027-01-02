@@ -525,3 +525,96 @@ body.mars-fullscreen{overflow:hidden;overscroll-behavior:none}
 .water-causal-flow{margin:12px 0 10px;padding:8px 0;font-size:11px}
 .causal-grid>.oxygen-card{grid-column:1/-1}
 @media(min-width:950px){.causal-grid{grid-template-rows:auto auto}}
+
+/* Q292 — numeric value + unit are one baseline-aligned, non-wrapping line.
+   Keep the existing serif typography and exact values; use each card's
+   available width rather than the viewport alone for headline sizing. */
+#environment .metrics {
+  --metric-display: clamp(28px, 3.2vw, 53px);
+}
+@media (min-width: 851px) {
+  #environment .metrics {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr)
+      minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 670px) {
+  #environment .metrics { --metric-display: 36px; }
+}
+#environment .metrics > article {
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+#environment .metrics > article > strong {
+  display: flex;
+  align-items: baseline;
+  gap: .12em;
+  white-space: nowrap;
+  min-inline-size: 0;
+  font-size: clamp(21px, 2.8vw, 48px);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.2;
+  min-block-size: 1.2em;
+}
+@supports (font-size: 1cqi) {
+  #environment .metrics > article > strong {
+    font-size: min(var(--metric-display), 21cqi);
+  }
+  /* Pressure has three decimals and the longest unit. */
+  #environment .metrics > article:nth-child(2) > strong {
+    font-size: min(var(--metric-display), 17cqi);
+  }
+}
+#environment .metrics > article > strong > span,
+#environment .metrics > article > strong > small {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#environment .metrics > article > strong > small {
+  font-size: clamp(11px, .42em, 20px);
+}
+#environment .metrics > article > .under {
+  min-block-size: 2.8em;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+#environment .metrics > article > .under > i { margin-block-start: .4em; }
+#environment .metrics > article > .under > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+/* Reserve the normal three-integer/three-decimal pressure digit slot so
+   proportional fallback fonts cannot nudge the unit by 1–2 px on each seek.
+   Longer values are allowed to grow, not clipped. */
+#environment .metrics > article:nth-child(2) > strong > span {
+  min-inline-size: min(6ch, calc(100% - max(26px, 1.1em)));
+}
+/* The fixed desktop dock previously used the varying date's max-content
+   width. Reserve room for the full five-digit model-day label and date
+   (including the existing letter spacing). Smaller breakpoints retain
+   their existing multi-row responsive layout. */
+@media (min-width: 851px) {
+  .archive-dock .dock-status {
+    inline-size: calc(32ch + 12px);
+  }
+  .archive-dock .dock-status time {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+/* Reserve just the normal visible precision for the other primary metrics.
+   A genuinely larger value may grow naturally without clipping. */
+#environment .metrics > article > strong > #temperature,
+#environment .metrics > article > strong > #oxygen {
+  min-inline-size: min(5.25ch, calc(100% - max(23px, .92em)));
+}
+#environment .metrics > article > strong > #water,
+#environment .metrics > article > strong > #life {
+  min-inline-size: min(4.25ch, calc(100% - max(20px, .8em)));
+}
+
+/* Q293 — don't move unchanged prose/links horizontally when a changing
+   inline date label changes width. Keep its own natural wrapping; no
+   global scroll or content-height overrides. */
+#environment #metrics-note,
+#causality #causal-step-label { display: block; }
