@@ -1,0 +1,882 @@
+{
+  "block": "Q333",
+  "researchOnly": true,
+  "baseCommit": "3c4d1b832b6e08a5c5122da43cb3d4721cfc9140",
+  "protocol_sha256": "95b23381418d281bdc3c091ea27a6101179704bb4660246ed405923a99eb5e24",
+  "parameters": {
+    "thickness_m": 0.1,
+    "area_m2": 1.0,
+    "conductivity_w_m_k": 1.0,
+    "volume_capacity_j_m3_k": 1000000.0,
+    "cold_k": 250.0,
+    "hot_k": 290.0,
+    "alpha_m2_s": 1e-06,
+    "diffusion_scale_s": 10000.000000000002,
+    "path_and_each_cap_capacity_J_K": 100000.0,
+    "T_reference_initial_source_excess_J": 4000000.0,
+    "status": "chosen synthetic physically dimensional benchmark; no material identification from Mars"
+  },
+  "pair_transfer": [
+    {
+      "t_s": 0.0,
+      "exact_J": 0.0,
+      "one_BE_J": 0.0,
+      "exact_source_K": 260.0,
+      "exact_receiver_K": 250.0,
+      "one_BE_receiver_K": 250.0
+    },
+    {
+      "t_s": 10.0,
+      "exact_J": 951.6258196404043,
+      "one_BE_J": 909.090909090909,
+      "exact_source_K": 259.5241870901798,
+      "exact_receiver_K": 250.4758129098202,
+      "one_BE_receiver_K": 250.45454545454547
+    },
+    {
+      "t_s": 100.0,
+      "exact_J": 6321.205588285577,
+      "one_BE_J": 5000.0,
+      "exact_source_K": 256.8393972058572,
+      "exact_receiver_K": 253.1606027941428,
+      "one_BE_receiver_K": 252.5
+    },
+    {
+      "t_s": 1000.0,
+      "exact_J": 9999.546000702374,
+      "one_BE_J": 9090.90909090909,
+      "exact_source_K": 255.00022699964882,
+      "exact_receiver_K": 254.99977300035118,
+      "one_BE_receiver_K": 254.54545454545453
+    }
+  ],
+  "ten_BE_steps_100s_J": 6144.56710570469,
+  "fixed_boundary_benchmark": {
+    "rows": [
+      {
+        "Fo": 0.01,
+        "t_s": 100.00000000000001,
+        "penetration_scale_m": 0.01,
+        "analytic_right_J": 2.3703261575747092e-07,
+        "analytic_left_J": 451351.66683820507,
+        "analytic_stored_J": 451351.666837968,
+        "analytic_right_flux_W": 6.268350283278323e-08,
+        "no_storage_steady_resistance_right_J": 40000.0,
+        "coarse_right_J": 0.007339103250179132,
+        "fine_right_J": 3.8960669854539634e-05,
+        "fine_left_J": 449497.7904283134,
+        "fine_path_stored_J": 449497.79038934864
+      },
+      {
+        "Fo": 0.03,
+        "t_s": 300.00000000000006,
+        "penetration_scale_m": 0.017320508075688773,
+        "analytic_right_J": 19.367691050375946,
+        "analytic_left_J": 781764.0190446718,
+        "analytic_stored_J": 781744.6513536217,
+        "analytic_right_flux_W": 0.6263740264712769,
+        "no_storage_steady_resistance_right_J": 120000.0,
+        "coarse_right_J": 54.0733307497806,
+        "fine_right_J": 26.564066447427034,
+        "fine_left_J": 780694.7022360286,
+        "fine_path_stored_J": 780668.1381695577
+      },
+      {
+        "Fo": 0.1,
+        "t_s": 1000.0000000000002,
+        "penetration_scale_m": 0.0316227766016838,
+        "analytic_right_J": 31541.17158116404,
+        "analytic_left_J": 1427304.9840346177,
+        "analytic_stored_J": 1395763.8124534534,
+        "analytic_right_flux_W": 117.15986073689635,
+        "no_storage_steady_resistance_right_J": 400000.0,
+        "coarse_right_J": 32762.971089613537,
+        "fine_right_J": 31848.64246314219,
+        "fine_left_J": 1426720.3606091382,
+        "fine_path_stored_J": 1394871.7181458334
+      },
+      {
+        "Fo": 0.25,
+        "t_s": 2500.0000000000005,
+        "penetration_scale_m": 0.05,
+        "analytic_right_J": 402063.1735611038,
+        "analytic_left_J": 2264582.530487771,
+        "analytic_stored_J": 1862519.3569266673,
+        "analytic_right_flux_W": 332.1974003905699,
+        "no_storage_steady_resistance_right_J": 1000000.0,
+        "coarse_right_J": 404790.9296467462,
+        "fine_right_J": 402749.7939589079,
+        "fine_left_J": 2263787.9518039143,
+        "fine_path_stored_J": 1861038.1578447619
+      },
+      {
+        "Fo": 0.5,
+        "t_s": 5000.000000000001,
+        "penetration_scale_m": 0.07071067811865477,
+        "analytic_right_J": 1339162.8538650465,
+        "analytic_left_J": 3327503.811717367,
+        "analytic_stored_J": 1988340.9578523207,
+        "analytic_right_flux_W": 394.2464954555693,
+        "no_storage_steady_resistance_right_J": 2000000.0,
+        "coarse_right_J": 1339581.2043391403,
+        "fine_right_J": 1339265.0768473565,
+        "fine_left_J": 3327297.421524139,
+        "fine_path_stored_J": 1988032.3446763644
+      },
+      {
+        "Fo": 1.0,
+        "t_s": 10000.000000000002,
+        "penetration_scale_m": 0.1,
+        "analytic_right_J": 3333375.2585689165,
+        "analytic_left_J": 5333291.40809775,
+        "analytic_stored_J": 1999916.149528833,
+        "analytic_right_flux_W": 399.958621451037,
+        "no_storage_steady_resistance_right_J": 4000000.0,
+        "coarse_right_J": 3333177.368757239,
+        "fine_right_J": 3333325.6319209808,
+        "fine_left_J": 5333236.868079365,
+        "fine_path_stored_J": 1999911.2361576091
+      },
+      {
+        "Fo": 2.0,
+        "t_s": 20000.000000000004,
+        "penetration_scale_m": 0.14142135623730953,
+        "analytic_right_J": 7333333.33550184,
+        "analytic_left_J": 9333333.331164828,
+        "analytic_stored_J": 1999999.9956629863,
+        "analytic_right_flux_W": 399.9999978597696,
+        "no_storage_steady_resistance_right_J": 8000000.0,
+        "coarse_right_J": 7333125.005249853,
+        "fine_right_J": 7333281.252745142,
+        "fine_left_J": 9333281.24725522,
+        "fine_path_stored_J": 1999999.9945093042
+      }
+    ],
+    "fine_steps": 1401,
+    "max_energy_residual_J": 7.816124707460403e-07,
+    "max_error_at_declared_times_fraction_reference_E": 0.00037029977047636775
+  },
+  "finite_receiver_experiment": {
+    "equilibrium_K": 263.3333333333333,
+    "wrong_no_path_equilibrium_K": 270.0,
+    "cases": {
+      "1.0": {
+        "h_W_m2_K": 1.0,
+        "Bi": 0.05,
+        "Fo_at_86400_s": 8.639999999999999,
+        "rows": [
+          {
+            "Fo": 0.0,
+            "t_s": 0.0,
+            "distributed_source_K": 290.0,
+            "distributed_receiver_K": 250.0,
+            "distributed_path_mean_K": 250.0,
+            "distributed_path_face_range_K": 0.024984384759527245,
+            "coarse_receiver_K": 250.0,
+            "three_lump_receiver_K": 250.0,
+            "three_lump_path_K": 250.0,
+            "two_lump_receiver_K": 250.0,
+            "source_left_J": 4000000.0,
+            "stored_path_J": 0.0,
+            "recipient_received_J": 0.0
+          },
+          {
+            "Fo": 0.01,
+            "t_s": 100.00000000000001,
+            "distributed_source_K": 289.9603227790979,
+            "distributed_receiver_K": 250.0,
+            "distributed_path_mean_K": 250.03967722090215,
+            "distributed_path_face_range_K": 0.4461030479030715,
+            "coarse_receiver_K": 250.00000000000134,
+            "three_lump_receiver_K": 250.0000181175717,
+            "three_lump_path_K": 250.0380408681198,
+            "two_lump_receiver_K": 250.0190385516316,
+            "source_left_J": 3996032.2779097892,
+            "stored_path_J": 3967.7220902147014,
+            "recipient_received_J": 3.037197466163511e-10
+          },
+          {
+            "Fo": 0.03,
+            "t_s": 300.00000000000006,
+            "distributed_source_K": 289.88172948403223,
+            "distributed_receiver_K": 250.00000000801487,
+            "distributed_path_mean_K": 250.11827050795299,
+            "distributed_path_face_range_K": 0.7677864902377239,
+            "coarse_receiver_K": 250.00000002250826,
+            "three_lump_receiver_K": 250.00016264478435,
+            "three_lump_path_K": 250.11379731479065,
+            "two_lump_receiver_K": 250.05706130217968,
+            "source_left_J": 3988172.9484032243,
+            "stored_path_J": 11827.050795299756,
+            "recipient_received_J": 0.0008014870865942217
+          },
+          {
+            "Fo": 0.1,
+            "t_s": 1000.0000000000002,
+            "distributed_source_K": 289.61125422140515,
+            "distributed_receiver_K": 250.00005997795637,
+            "distributed_path_mean_K": 250.3886858006388,
+            "distributed_path_face_range_K": 1.347881558700263,
+            "coarse_receiver_K": 250.0000648306753,
+            "three_lump_receiver_K": 250.00179120050012,
+            "three_lump_path_K": 250.37556166622693,
+            "two_lump_receiver_K": 250.1895720336136,
+            "source_left_J": 3961125.422140513,
+            "stored_path_J": 38868.58006387826,
+            "recipient_received_J": 5.9977956377827155
+          },
+          {
+            "Fo": 0.25,
+            "t_s": 2500.0000000000005,
+            "distributed_source_K": 289.0481940759174,
+            "distributed_receiver_K": 250.00278569434,
+            "distributed_path_mean_K": 250.94902022974324,
+            "distributed_path_face_range_K": 1.7538452339955,
+            "coarse_receiver_K": 250.0028859773163,
+            "three_lump_receiver_K": 250.0109847983153,
+            "three_lump_path_K": 250.9191629372797,
+            "two_lump_receiver_K": 250.47056626695513,
+            "source_left_J": 3904819.4075917453,
+            "stored_path_J": 94902.02297432376,
+            "recipient_received_J": 278.56943399947806
+          },
+          {
+            "Fo": 0.5,
+            "t_s": 5000.000000000001,
+            "distributed_source_K": 288.14828817780324,
+            "distributed_receiver_K": 250.02220896282924,
+            "distributed_path_mean_K": 251.82950285936883,
+            "distributed_path_face_range_K": 1.820034484611576,
+            "coarse_receiver_K": 250.02247370649664,
+            "three_lump_receiver_K": 250.04258023499835,
+            "three_lump_path_K": 251.77496133666423,
+            "two_lump_receiver_K": 250.93006090333046,
+            "source_left_J": 3814828.8177803224,
+            "stored_path_J": 182950.28593688193,
+            "recipient_received_J": 2220.896282922734
+          },
+          {
+            "Fo": 0.75,
+            "t_s": 7500.000000000002,
+            "distributed_source_K": 287.29097947187375,
+            "distributed_receiver_K": 250.06163441383742,
+            "distributed_path_mean_K": 252.64738611429058,
+            "distributed_path_face_range_K": 1.785613992563618,
+            "coarse_receiver_K": 250.06202162067297,
+            "three_lump_receiver_K": 250.0928627192888,
+            "three_lump_path_K": 252.57176337326146,
+            "two_lump_receiver_K": 251.37874440591955,
+            "source_left_J": 3729097.947187375,
+            "stored_path_J": 264738.6114290585,
+            "recipient_received_J": 6163.441383742541
+          },
+          {
+            "Fo": 1.0,
+            "t_s": 10000.000000000002,
+            "distributed_source_K": 286.47332786006973,
+            "distributed_receiver_K": 250.1195514908554,
+            "distributed_path_mean_K": 253.40712064907697,
+            "distributed_path_face_range_K": 1.744273939055427,
+            "coarse_receiver_K": 250.120032096619,
+            "three_lump_receiver_K": 250.16005309630097,
+            "three_lump_path_K": 253.31363609232952,
+            "two_lump_receiver_K": 251.81687114246574,
+            "source_left_J": 3647332.786006975,
+            "stored_path_J": 340712.0649076967,
+            "recipient_received_J": 11955.149085540745
+          },
+          {
+            "Fo": 1.5,
+            "t_s": 15000.000000000004,
+            "distributed_source_K": 284.94802473631506,
+            "distributed_receiver_K": 250.2839363264725,
+            "distributed_path_mean_K": 254.76803893721456,
+            "distributed_path_face_range_K": 1.6632556259498354,
+            "coarse_receiver_K": 250.28482840137826,
+            "three_lump_receiver_K": 250.33870238853675,
+            "three_lump_path_K": 254.64747923291927,
+            "two_lump_receiver_K": 252.66244200499636,
+            "source_left_J": 3494802.473631508,
+            "stored_path_J": 476803.89372145484,
+            "recipient_received_J": 28393.63264725151
+          },
+          {
+            "Fo": 2.0,
+            "t_s": 20000.000000000004,
+            "distributed_source_K": 283.55542939265393,
+            "distributed_receiver_K": 250.50240013460672,
+            "distributed_path_mean_K": 255.94217047274145,
+            "distributed_path_face_range_K": 1.5859539744020301,
+            "coarse_receiver_K": 250.50367588621708,
+            "three_lump_receiver_K": 250.5668120609003,
+            "three_lump_path_K": 255.80375837322987,
+            "two_lump_receiver_K": 253.46869124751524,
+            "source_left_J": 3355542.9392653937,
+            "stored_path_J": 594217.0472741466,
+            "recipient_received_J": 50240.01346067189
+          },
+          {
+            "Fo": 3.0,
+            "t_s": 30000.000000000007,
+            "distributed_source_K": 281.1115568363734,
+            "distributed_receiver_K": 251.05924335873695,
+            "distributed_path_mean_K": 257.82919980489174,
+            "distributed_path_face_range_K": 1.4419733120254064,
+            "coarse_receiver_K": 251.06097309233843,
+            "three_lump_receiver_K": 251.1329397763406,
+            "three_lump_path_K": 257.6750287243073,
+            "two_lump_receiver_K": 254.9704541384943,
+            "source_left_J": 3111155.683637336,
+            "stored_path_J": 782919.9804891769,
+            "recipient_received_J": 105924.33587369513
+          },
+          {
+            "Fo": 5.0,
+            "t_s": 50000.00000000001,
+            "distributed_source_K": 277.28215357847415,
+            "distributed_receiver_K": 252.43790306392094,
+            "distributed_path_mean_K": 260.27994335760684,
+            "distributed_path_face_range_K": 1.1920794792029223,
+            "coarse_receiver_K": 252.43884780788125,
+            "three_lump_receiver_K": 252.50810375730282,
+            "three_lump_path_K": 260.1379861807763,
+            "two_lump_receiver_K": 257.577096847691,
+            "source_left_J": 2728215.3578474163,
+            "stored_path_J": 1027994.3357606815,
+            "recipient_received_J": 243790.30639209395
+          },
+          {
+            "Fo": 7.5,
+            "t_s": 75000.00000000001,
+            "distributed_source_K": 273.8575299128447,
+            "distributed_receiver_K": 254.27186083862762,
+            "distributed_path_mean_K": 261.87060924852955,
+            "distributed_path_face_range_K": 0.939761663414119,
+            "coarse_receiver_K": 254.26926224722027,
+            "three_lump_receiver_K": 254.32462791615595,
+            "three_lump_path_K": 261.76907778541,
+            "two_lump_receiver_K": 260.2091668088609,
+            "source_left_J": 2385752.99128447,
+            "stored_path_J": 1187060.9248529535,
+            "recipient_received_J": 427186.0838627607
+          },
+          {
+            "Fo": 10.0,
+            "t_s": 100000.00000000001,
+            "distributed_source_K": 271.4045361441525,
+            "distributed_receiver_K": 255.96331934114633,
+            "distributed_path_mean_K": 262.63214451470304,
+            "distributed_path_face_range_K": 0.7409021123017556,
+            "coarse_receiver_K": 255.9560472210056,
+            "three_lump_receiver_K": 255.99979132520164,
+            "three_lump_path_K": 262.5675650764318,
+            "two_lump_receiver_K": 262.28357386341753,
+            "source_left_J": 2140453.614415246,
+            "stored_path_J": 1263214.4514703043,
+            "recipient_received_J": 596331.9341146321
+          },
+          {
+            "Fo": 15.0,
+            "t_s": 150000.00000000003,
+            "distributed_source_K": 268.2139295910056,
+            "distributed_receiver_K": 258.61419284668114,
+            "distributed_path_mean_K": 263.1718775623149,
+            "distributed_path_face_range_K": 0.46061559280913045,
+            "coarse_receiver_K": 258.5991140403492,
+            "three_lump_receiver_K": 258.63207118271816,
+            "three_lump_path_K": 263.14981617689267,
+            "two_lump_receiver_K": 265.20697927116447,
+            "source_left_J": 1821392.9591005605,
+            "stored_path_J": 1317187.7562314896,
+            "recipient_received_J": 861419.2846681151
+          },
+          {
+            "Fo": 20.0,
+            "t_s": 200000.00000000003,
+            "distributed_source_K": 266.33686765090255,
+            "distributed_receiver_K": 260.3670753655984,
+            "distributed_path_mean_K": 263.29605698350014,
+            "distributed_path_face_range_K": 0.2864432104419947,
+            "coarse_receiver_K": 260.3483817525296,
+            "three_lump_receiver_K": 260.3781617556396,
+            "three_lump_path_K": 263.2893532565875,
+            "two_lump_receiver_K": 267.02283838393333,
+            "source_left_J": 1633686.7650902562,
+            "stored_path_J": 1329605.6983500114,
+            "recipient_received_J": 1036707.5365598417
+          },
+          {
+            "Fo": 30.0,
+            "t_s": 300000.00000000006,
+            "distributed_source_K": 264.4896330052491,
+            "distributed_receiver_K": 262.1790365200448,
+            "distributed_path_mean_K": 263.331330474706,
+            "distributed_path_face_range_K": 0.11086728710596638,
+            "coarse_receiver_K": 262.1618952902337,
+            "three_lump_receiver_K": 262.18594389348254,
+            "three_lump_path_K": 263.33080744233024,
+            "two_lump_receiver_K": 268.85134761464764,
+            "source_left_J": 1448963.3005249097,
+            "stored_path_J": 1333133.0474706013,
+            "recipient_received_J": 1217903.6520044792
+          },
+          {
+            "Fo": 50.0,
+            "t_s": 500000.0000000001,
+            "distributed_source_K": 263.5069886197717,
+            "distributed_receiver_K": 263.1596840141503,
+            "distributed_path_mean_K": 263.3333273660769,
+            "distributed_path_face_range_K": 0.01666440664628155,
+            "coarse_receiver_K": 263.1524525195113,
+            "three_lump_receiver_K": 263.1623513095726,
+            "three_lump_path_K": 263.33332500166733,
+            "two_lump_receiver_K": 269.82901381040625,
+            "source_left_J": 1350698.8619771681,
+            "stored_path_J": 1333332.7366076885,
+            "recipient_received_J": 1315968.4014150293
+          }
+        ],
+        "thresholds": {
+          "distributed_receiver_K": [
+            {
+              "interpolated_Fo": 3.397618025051097,
+              "bracketing_Fo": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "interpolated_Fo": 11.326633134421208,
+              "bracketing_Fo": [
+                10.0,
+                15.0
+              ]
+            }
+          ],
+          "coarse_receiver_K": [
+            {
+              "interpolated_Fo": 3.395333825234781,
+              "bracketing_Fo": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "interpolated_Fo": 11.344308513996557,
+              "bracketing_Fo": [
+                10.0,
+                15.0
+              ]
+            }
+          ],
+          "three_lump_receiver_K": [
+            {
+              "interpolated_Fo": 3.2914467798269693,
+              "bracketing_Fo": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "interpolated_Fo": 11.266725761625933,
+              "bracketing_Fo": [
+                10.0,
+                15.0
+              ]
+            }
+          ],
+          "two_lump_receiver_K": [
+            {
+              "interpolated_Fo": 0.7246976029182239,
+              "bracketing_Fo": [
+                0.5,
+                0.75
+              ]
+            },
+            {
+              "interpolated_Fo": 4.301453798932897,
+              "bracketing_Fo": [
+                3.0,
+                5.0
+              ]
+            }
+          ]
+        },
+        "max_coarse_fine_receiver_difference_K": 0.01869361306881956,
+        "max_three_lump_receiver_error_K": 0.07369641760365653,
+        "max_two_lump_receiver_error_K": 6.672311094602833,
+        "max_three_lump_onset_relative_discrepancy": 0.031248729092355987,
+        "storage_aware_reduction_pass": true,
+        "max_observed_path_face_range_K": 1.820034484611576,
+        "max_path_center_range_K": 1.799810152517881,
+        "numerical_balance_J": 2.230517566204071e-07,
+        "numerical_step_min_max_overshoot_K": 0.0,
+        "numerical_step_entropy_drop_J_K": 0.0,
+        "numerical_step_endpoint_flux_residual_J": 1.0174971976084635e-09,
+        "steps": [
+          677,
+          2696
+        ]
+      },
+      "100.0": {
+        "h_W_m2_K": 100.0,
+        "Bi": 5.0,
+        "Fo_at_86400_s": 8.639999999999999,
+        "rows": [
+          {
+            "Fo": 0.0,
+            "t_s": 0.0,
+            "distributed_source_K": 290.0,
+            "distributed_receiver_K": 250.0,
+            "distributed_path_mean_K": 250.0,
+            "distributed_path_face_range_K": 2.352941176470587,
+            "coarse_receiver_K": 250.0,
+            "three_lump_receiver_K": 250.0,
+            "three_lump_path_K": 250.0,
+            "two_lump_receiver_K": 250.0,
+            "source_left_J": 4000000.0,
+            "stored_path_J": 0.0,
+            "recipient_received_J": 0.0
+          },
+          {
+            "Fo": 0.01,
+            "t_s": 100.00000000000001,
+            "distributed_source_K": 287.858677956198,
+            "distributed_receiver_K": 250.00000000001853,
+            "distributed_path_mean_K": 252.14132204378336,
+            "distributed_path_face_range_K": 21.826639485891548,
+            "coarse_receiver_K": 250.00000000643618,
+            "three_lump_receiver_K": 250.00543375357242,
+            "three_lump_path_K": 250.6502743399905,
+            "two_lump_receiver_K": 250.33057092356765,
+            "source_left_J": 3785867.7956197974,
+            "stored_path_J": 214132.20437833582,
+            "recipient_received_J": 1.853005186097302e-06
+          },
+          {
+            "Fo": 0.03,
+            "t_s": 300.00000000000006,
+            "distributed_source_K": 285.4173318480974,
+            "distributed_receiver_K": 250.0000331497839,
+            "distributed_path_mean_K": 254.5826350021183,
+            "distributed_path_face_range_K": 25.654882536684546,
+            "coarse_receiver_K": 250.00008144063875,
+            "three_lump_receiver_K": 250.0467980194861,
+            "three_lump_path_K": 251.85722698099923,
+            "two_lump_receiver_K": 250.97541150998572,
+            "source_left_J": 3541733.184809736,
+            "stored_path_J": 458263.5002118316,
+            "recipient_received_J": 3.3149783886695845
+          },
+          {
+            "Fo": 0.1,
+            "t_s": 1000.0000000000002,
+            "distributed_source_K": 280.8544753470801,
+            "distributed_receiver_K": 250.09773792996398,
+            "distributed_path_mean_K": 259.0477867229539,
+            "distributed_path_face_range_K": 25.688004228264564,
+            "coarse_receiver_K": 250.101838713353,
+            "three_lump_receiver_K": 250.4472365669386,
+            "three_lump_path_K": 255.24625787049823,
+            "two_lump_receiver_K": 253.0703655021877,
+            "source_left_J": 3085447.5347080077,
+            "stored_path_J": 904778.6722953888,
+            "recipient_received_J": 9773.792996399397
+          },
+          {
+            "Fo": 0.25,
+            "t_s": 2500.0000000000005,
+            "distributed_source_K": 276.06331856542533,
+            "distributed_receiver_K": 251.58166000397557,
+            "distributed_path_mean_K": 262.35502143059665,
+            "distributed_path_face_range_K": 20.837434360731955,
+            "coarse_receiver_K": 251.5880793896328,
+            "three_lump_receiver_K": 252.0585527083924,
+            "three_lump_path_K": 259.51326937519747,
+            "two_lump_receiver_K": 256.81518739599113,
+            "source_left_J": 2606331.856542532,
+            "stored_path_J": 1235502.1430596656,
+            "recipient_received_J": 158166.00039755696
+          },
+          {
+            "Fo": 0.5,
+            "t_s": 5000.000000000001,
+            "distributed_source_K": 271.8189851475948,
+            "distributed_receiver_K": 254.9311570243154,
+            "distributed_path_mean_K": 263.2498578280863,
+            "distributed_path_face_range_K": 14.377596730246989,
+            "coarse_receiver_K": 254.91984936839714,
+            "three_lump_receiver_K": 255.1886024873511,
+            "three_lump_path_K": 262.23886668501467,
+            "two_lump_receiver_K": 261.30803582985845,
+            "source_left_J": 2181898.5147594768,
+            "stored_path_J": 1324985.7828086298,
+            "recipient_received_J": 493115.7024315418
+          },
+          {
+            "Fo": 0.75,
+            "t_s": 7500.000000000002,
+            "distributed_source_K": 269.16206033689156,
+            "distributed_receiver_K": 257.5117289669735,
+            "distributed_path_mean_K": 263.32621069613026,
+            "distributed_path_face_range_K": 9.918610960207957,
+            "coarse_receiver_K": 257.49618711120394,
+            "three_lump_receiver_K": 257.7600223685029,
+            "three_lump_path_K": 263.01976338858657,
+            "two_lump_receiver_K": 264.2699040627962,
+            "source_left_J": 1916206.0336891538,
+            "stored_path_J": 1332621.0696130241,
+            "recipient_received_J": 751172.8966973522
+          },
+          {
+            "Fo": 1.0,
+            "t_s": 10000.000000000002,
+            "distributed_source_K": 267.35221873395807,
+            "distributed_receiver_K": 259.3150556793793,
+            "distributed_path_mean_K": 263.3327255866567,
+            "distributed_path_face_range_K": 6.842508684239284,
+            "coarse_receiver_K": 259.2999791953739,
+            "three_lump_receiver_K": 259.60074092324265,
+            "three_lump_path_K": 263.2434940400122,
+            "two_lump_receiver_K": 266.2224879432488,
+            "source_left_J": 1735221.8733958078,
+            "stored_path_J": 1333272.5586656719,
+            "recipient_received_J": 931505.567937933
+          },
+          {
+            "Fo": 1.5,
+            "t_s": 15000.000000000004,
+            "distributed_source_K": 265.247799892148,
+            "distributed_receiver_K": 261.4188714003561,
+            "distributed_path_mean_K": 263.3333287074901,
+            "distributed_path_face_range_K": 3.259791580499769,
+            "coarse_receiver_K": 261.40208760338254,
+            "three_lump_receiver_K": 261.6953205899897,
+            "three_lump_path_K": 263.3259588750647,
+            "two_lump_receiver_K": 268.35830002752203,
+            "source_left_J": 1524779.9892148012,
+            "stored_path_J": 1333332.8707490114,
+            "recipient_received_J": 1141887.140035611
+          },
+          {
+            "Fo": 2.0,
+            "t_s": 20000.000000000004,
+            "distributed_source_K": 264.2460130698871,
+            "distributed_receiver_K": 262.4206536330252,
+            "distributed_path_mean_K": 263.3333332970817,
+            "distributed_path_face_range_K": 1.5540356359288747,
+            "coarse_receiver_K": 262.40618890164166,
+            "three_lump_receiver_K": 262.6201561325867,
+            "three_lump_path_K": 263.3327280009365,
+            "two_lump_receiver_K": 269.286520133055,
+            "source_left_J": 1424601.3069887091,
+            "stored_path_J": 1333333.3297081687,
+            "recipient_received_J": 1242065.3633025237
+          },
+          {
+            "Fo": 3.0,
+            "t_s": 30000.000000000007,
+            "distributed_source_K": 263.5411820223807,
+            "distributed_receiver_K": 263.12548464428437,
+            "distributed_path_mean_K": 263.33333333332894,
+            "distributed_path_face_range_K": 0.35390757912018067,
+            "coarse_receiver_K": 263.1179797725858,
+            "three_lump_receiver_K": 263.1985764327004,
+            "three_lump_path_K": 263.3333292546357,
+            "two_lump_receiver_K": 269.86524106001826,
+            "source_left_J": 1354118.2022380738,
+            "stored_path_J": 1333333.3333328909,
+            "recipient_received_J": 1312548.4644284341
+          },
+          {
+            "Fo": 5.0,
+            "t_s": 50000.00000000001,
+            "distributed_source_K": 263.34420097462174,
+            "distributed_receiver_K": 263.3224656920408,
+            "distributed_path_mean_K": 263.33333333333127,
+            "distributed_path_face_range_K": 0.01850452190713625,
+            "coarse_receiver_K": 263.32135222308654,
+            "three_lump_receiver_K": 263.32852594389755,
+            "three_lump_path_K": 263.3333333331482,
+            "two_lump_receiver_K": 269.99519261047163,
+            "source_left_J": 1334420.0974621752,
+            "stored_path_J": 1333333.3333331249,
+            "recipient_received_J": 1332246.5692040776
+          },
+          {
+            "Fo": 7.5,
+            "t_s": 75000.00000000001,
+            "distributed_source_K": 263.3336091835926,
+            "distributed_receiver_K": 263.33305748306964,
+            "distributed_path_mean_K": 263.3333333333311,
+            "distributed_path_face_range_K": 0.00046969503966565185,
+            "coarse_receiver_K": 263.33299104689775,
+            "three_lump_receiver_K": 263.3332588002699,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 269.9999254669366,
+            "source_left_J": 1333360.918359262,
+            "stored_path_J": 1333333.3333331107,
+            "recipient_received_J": 1333305.7483069615
+          },
+          {
+            "Fo": 10.0,
+            "t_s": 100000.00000000001,
+            "distributed_source_K": 263.33334045233084,
+            "distributed_receiver_K": 263.33332621433163,
+            "distributed_path_mean_K": 263.3333333333312,
+            "distributed_path_face_range_K": 1.2121644473950255e-05,
+            "coarse_receiver_K": 263.333322950141,
+            "three_lump_receiver_K": 263.33333217778363,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 269.9999988444503,
+            "source_left_J": 1333334.0452330834,
+            "stored_path_J": 1333333.3333331225,
+            "recipient_received_J": 1333332.6214331617
+          },
+          {
+            "Fo": 15.0,
+            "t_s": 150000.00000000003,
+            "distributed_source_K": 263.33333333831035,
+            "distributed_receiver_K": 263.3333333283518,
+            "distributed_path_mean_K": 263.3333333333311,
+            "distributed_path_face_range_K": 8.478322044425113e-09,
+            "coarse_receiver_K": 263.3333333220436,
+            "three_lump_receiver_K": 263.3333333330556,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 269.99999999972226,
+            "source_left_J": 1333333.3338310358,
+            "stored_path_J": 1333333.3333331097,
+            "recipient_received_J": 1333333.3328351798
+          },
+          {
+            "Fo": 20.0,
+            "t_s": 200000.00000000003,
+            "distributed_source_K": 263.33333333333474,
+            "distributed_receiver_K": 263.33333333332723,
+            "distributed_path_mean_K": 263.333333333331,
+            "distributed_path_face_range_K": 6.375344696607499e-12,
+            "coarse_receiver_K": 263.3333333333171,
+            "three_lump_receiver_K": 263.33333333333326,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 269.99999999999994,
+            "source_left_J": 1333333.333333476,
+            "stored_path_J": 1333333.3333331007,
+            "recipient_received_J": 1333333.3333327258
+          },
+          {
+            "Fo": 30.0,
+            "t_s": 300000.00000000006,
+            "distributed_source_K": 263.33333333333087,
+            "distributed_receiver_K": 263.33333333333087,
+            "distributed_path_mean_K": 263.33333333333087,
+            "distributed_path_face_range_K": -2.1316282072803006e-14,
+            "coarse_receiver_K": 263.333333333332,
+            "three_lump_receiver_K": 263.3333333333333,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 270.0,
+            "source_left_J": 1333333.3333330855,
+            "stored_path_J": 1333333.333333086,
+            "recipient_received_J": 1333333.3333330853
+          },
+          {
+            "Fo": 50.0,
+            "t_s": 500000.0000000001,
+            "distributed_source_K": 263.333333333331,
+            "distributed_receiver_K": 263.333333333331,
+            "distributed_path_mean_K": 263.333333333331,
+            "distributed_path_face_range_K": 2.3092638912203256e-14,
+            "coarse_receiver_K": 263.3333333333316,
+            "three_lump_receiver_K": 263.3333333333333,
+            "three_lump_path_K": 263.3333333333333,
+            "two_lump_receiver_K": 270.0,
+            "source_left_J": 1333333.333333098,
+            "stored_path_J": 1333333.3333330972,
+            "recipient_received_J": 1333333.3333330967
+          }
+        ],
+        "thresholds": {
+          "distributed_receiver_K": [
+            {
+              "interpolated_Fo": 0.2248982771745982,
+              "bracketing_Fo": [
+                0.1,
+                0.25
+              ]
+            },
+            {
+              "interpolated_Fo": 0.668132266888442,
+              "bracketing_Fo": [
+                0.5,
+                0.75
+              ]
+            }
+          ],
+          "coarse_receiver_K": [
+            {
+              "interpolated_Fo": 0.2242895554839961,
+              "bracketing_Fo": [
+                0.1,
+                0.25
+              ]
+            },
+            {
+              "interpolated_Fo": 0.6695058521681315,
+              "bracketing_Fo": [
+                0.5,
+                0.75
+              ]
+            }
+          ],
+          "three_lump_receiver_K": [
+            {
+              "interpolated_Fo": 0.1824881669957637,
+              "bracketing_Fo": [
+                0.1,
+                0.25
+              ]
+            },
+            {
+              "interpolated_Fo": 0.6437011697457127,
+              "bracketing_Fo": [
+                0.5,
+                0.75
+              ]
+            }
+          ],
+          "two_lump_receiver_K": [
+            {
+              "interpolated_Fo": 0.04195946437372547,
+              "bracketing_Fo": [
+                0.03,
+                0.1
+              ]
+            },
+            {
+              "interpolated_Fo": 0.24405095621889775,
+              "bracketing_Fo": [
+                0.1,
+                0.25
+              ]
+            }
+          ]
+        },
+        "max_coarse_fine_receiver_difference_K": 0.01678379697358423,
+        "max_three_lump_receiver_error_K": 0.4768927044168265,
+        "max_two_lump_receiver_error_K": 6.93942862716591,
+        "max_three_lump_onset_relative_discrepancy": 0.18857463343709702,
+        "storage_aware_reduction_pass": false,
+        "max_observed_path_face_range_K": 25.688004228264564,
+        "max_path_center_range_K": 26.00571095133832,
+        "numerical_balance_J": 7.622875273227692e-07,
+        "numerical_step_min_max_overshoot_K": 1.4210854715202004e-13,
+        "numerical_step_entropy_drop_J_K": 7.639755494892597e-11,
+        "numerical_step_endpoint_flux_residual_J": 9.017639968078583e-10,
+        "steps": [
+          677,
+          2696
+        ]
+      }
+    }
+  },
+  "decision": "Conditional mathematical/physical benchmark of known geometry only, not experimental validation. No real IX geological rate identified."
+}
