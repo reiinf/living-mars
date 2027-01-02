@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "aggregate": "Morris et al. (2008), doi:10.1029/2008JE003201 Table 11, f-factor-corrected MB Fe-phase assignments and APXS FeO+Fe2O3 equivalents",
+    "individualMB": "Morris et al. (2008), doi:10.1029/2008JE003201 Table 5, selected soil targets",
+    "individualAPXS": "Ming et al. (2008), doi:10.1029/2008JE003195 Tables 1 and 2, FeO equivalents and standard error",
+    "grainContext": ["Sullivan et al. (2008), doi:10.1029/2008JE003101, El Dorado surface lag 200-300 micrometers and finer <=100 micrometers", "Herkenhoff et al. (2019), doi:10.1029/2018JE005774, Gallant_Knight MI ~1 mm crust 200-300 micrometers surface, less sorted finer below", "Cabrol et al. (2008), doi:10.1029/2007JE002953 Table 1, El Dorado dune mean/median diameter 0.27 mm", "Karunatillake et al. (2010), doi:10.1029/2010JE003637 Fig. 1, both ElDoradoScuff_Shadow and Cliffhanger_Hang2 classified sand; Gusev fines <150 micrometers"],
+    "dissolution": "Niles et al. 2017, doi:10.1038/s41467-017-01227-7, Fo90 acid ice experiments, measured formula-unit recession equivalent rates; Fe(II) still observed despite terrestrial air"
+  },
+  "phaseOrder": ["Ol", "Px", "Ilm", "Mt", "npOx", "Fe3Sulfate", "Hm"],
+  "aggregate": [
+    {"name":"Panda GC","phase":[40,35,0,9,14,0,2],"unc":[4,2,0,2,3,0,2],"f3":0.22,"f3unc":0.03,"w":16.4,"wunc":1.0},
+    {"name":"Panda MP","phase":[37,40,0,6,14,0,3],"unc":[4,4,0,2,2,0,2],"f3":0.21,"f3unc":0.03,"w":18.1,"wunc":1.5},
+    {"name":"Liberty GC","phase":[36,34,0,9,18,0,3],"unc":[3,3,0,2,2,0,2],"f3":0.28,"f3unc":0.03,"w":16.3,"wunc":0.4},
+    {"name":"Liberty MP","phase":[33,37,0,7,17,0,5],"unc":[2,2,0,2,2,0,2],"f3":0.27,"f3unc":0.03,"w":19.2,"wunc":1.6},
+    {"name":"Gobi GC","phase":[30,33,0,10,25,0,2],"unc":[4,5,0,5,4,0,2],"f3":0.35,"f3unc":0.05,"w":16.1,"wunc":0.7},
+    {"name":"Gobi MP","phase":[26,32,0,5,30,0,7],"unc":[4,3,0,2,7,0,2],"f3":0.41,"f3unc":0.08,"w":19.2,"wunc":1.2},
+    {"name":"Boroughs GC","phase":[28,29,0,8,33,0,1],"unc":[2,2,0,2,4,0,2],"f3":0.41,"f3unc":0.04,"w":17.6,"wunc":0.5},
+    {"name":"Doubloon GC","phase":[20,33,4,6,26,0,11],"unc":[10,11,6,2,6,0,2],"f3":0.41,"f3unc":0.05,"w":12.5,"wunc":2.0},
+    {"name":"Gertrude Weise GC","phase":[25,29,8,7,30,0,0],"unc":[3,6,11,9,6,0,0],"f3":0.36,"f3unc":0.03,"w":4.0,"wunc":3.6},
+    {"name":"Eileen Dean GC","phase":[18,20,2,43,12,0,5],"unc":[3,3,3,3,3,0,3],"f3":0.47,"f3unc":0.03,"w":16.7,"wunc":0.3},
+    {"name":"Paso Robles GC","phase":[10,11,0,3,0,65,11],"unc":[8,8,0,3,0,18,7],"f3":0.78,"f3unc":0.15,"w":19.1,"wunc":3.0},
+    {"name":"Nougat MP","phase":[30,28,0,6,15,0,21],"unc":[7,4,0,2,7,0,8],"f3":0.40,"f3unc":0.06,"w":24.0,"wunc":5.1},
+    {"name":"Moess Berry MP","phase":[15,17,0,3,10,0,56],"unc":[3,3,0,3,3,0,6],"f3":0.68,"f3unc":0.06,"w":31.2,"wunc":2.3}
+  ],
+  "individual": [
+    {"name":"El Dorado Shadow","mb":"A708SU0 ElDoradoScuff_Shadow","apxs":"A709_SU_El Dorado_Shadow","phase":[47,32,0,12,8,0,0],"mt3":5,"mt25":7,"f3":0.17,"f3unc":0.03,"w":16.0,"wunc":0.1},
+    {"name":"Cliffhanger Hang2","mb":"A609SU0 Cliffhanger_Hang2","apxs":"A611_SU_Cliffhanger_Hang Two","phase":[13,41,0,7,30,0,9],"mt3":3,"mt25":4,"f3":0.45,"f3unc":0.03,"w":10.8,"wunc":0.1},
+    {"name":"Cliffhanger Lands End","mb":"A611SD0 Cliffhanger_LandsEnd","apxs":"A607_SD_Cliffhanger_Lands End","phase":[25,40,1,9,24,0,3],"mt3":5,"mt25":4,"f3":0.33,"f3unc":0.03,"w":14.4,"wunc":0.1},
+    {"name":"Enderbyland Mawson","mb":"A817SU0 Enderbyland_Mawson","apxs":"A814_SU_Enderbyland_Mawson","phase":[39,34,0,7,14,0,7],"mt3":1,"mt25":6,"f3":0.24,"f3unc":0.03,"w":16.0,"wunc":0.1},
+    {"name":"Arad Samra","mb":"A723SD0 Arad_Samra","apxs":"A723_SD_Arad_Samra","phase":[7,3,0,0,0,86,4],"mt3":0,"mt25":0,"f3":0.90,"f3unc":0.03,"w":19.1,"wunc":0.1},
+    {"name":"Bear Island","mb":"A1018SD0 BearIsland_BearIsland","apxs":"A1017_SD_Bear Island_Bear Island","phase":[36,37,0,8,16,0,3],"mt3":4,"mt25":4,"f3":0.26,"f3unc":0.03,"w":16.1,"wunc":0.1}
+  ],
+  "eldoradoGeometry": {"observedDiameter_m":[0.0002,0.0003],"regionalMedianDiameter_m":0.00027,"nearbyCrustApprox_m":0.001,"bulkDensityConditional_kg_m3":1500,"phiConditional":0.5,"tauConditional":3},
+  "labFo90": {"Fo":0.90,"diameter_um":[5,53],"acidInitial_M":0.5,"acidInitial_mL":0.5,"powderMass_g":0.05,"T_C":[-40,-60],"formulaRate_mol_cm2_s":[6.7e-13,2.2e-13],"rateUnc":[1.2e-13,0.7e-13],"maxExperimentDays":9,"estimatedLiquidPh":[-0.66,-0.73]}
+}

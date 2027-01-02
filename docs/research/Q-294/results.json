@@ -1,0 +1,441 @@
+{
+  "status": "PASS",
+  "sourceHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+  "runtime": {
+    "node": "24.24.0",
+    "playwright": "1.62.1",
+    "chrome": "151.0.7922.34",
+    "archive": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+    "sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14"
+  },
+  "checks": 6222,
+  "trace": [
+    "cancel proof cannot be roundtrip attested",
+    "wrong upload digest",
+    "wrong proof seal",
+    "wrong manifest pin",
+    "wrong history count",
+    "overlong artifact retention",
+    "wrong artifact id",
+    "wrong artifact ownership",
+    "proof cannot attest from expired artifact",
+    "roundtrip requires in-progress owning run",
+    "no bearer to arbitrary artifact redirect",
+    "download digest/size corrupt",
+    "artifact detail changed",
+    "missing still after bounded attempts",
+    "exact propagation cap",
+    "pre-upload storage cap",
+    "preflight existing branch",
+    "preflight Pages source is shadow branch",
+    "preflight private repo",
+    "branch stale after newer push",
+    "branch diff adds non-shadow path",
+    "intermediate reverted unauthorized path",
+    "intermediate merge rejected",
+    "branch commit quota exceeded",
+    "main ancestry lost",
+    "active workflow ran on shadow SHA",
+    "Pages branch changed to shadow",
+    "wrong live workflow ref",
+    "mutable committed request",
+    "net diff allowed but intermediate commit changed forbidden file",
+    "no site retained for upload"
+  ],
+  "scope": "Mock authenticated API and actual pinned Chromium bytes, actual local isolated branch Git policy and real local committed UI; no external branch, upload, run or Pages",
+  "runs": [
+    {
+      "operation": "seed",
+      "epoch": 1,
+      "sequence": 1,
+      "result": {
+        "runId": 1001,
+        "mode": "cold-full-daily",
+        "generatedUtc": "2027-01-01T16:14:46.940Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 208,
+        "manifestSha": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+        "proofSha": "ca5d06a1968928e6f2f9fdd0262dfde52ed1492e2167beed8ce5457eeeb4e314",
+        "archivePaths": 209,
+        "historyBytes": 767409,
+        "proofBytes": 40429,
+        "producerSteps": 208,
+        "independentSteps": 208,
+        "newPaths": 209,
+        "prior": null,
+        "coldReason": "no retained compatible successful verified proof",
+        "incompatible": null
+      },
+      "zipBytes": 394304,
+      "zipDigest": "sha256:75227ef5fa03d95720435b23547b28cf7de10c7e17cdf28b282287c3dca773fe",
+      "uploadBudget": {
+        "rawProofBytes": 807838,
+        "files": 211,
+        "conservativeZipBytes": 1044155,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    },
+    {
+      "operation": "append",
+      "epoch": 1,
+      "sequence": 3,
+      "result": {
+        "runId": 1003,
+        "mode": "warm-suffix-daily",
+        "generatedUtc": "2027-01-03T08:30:24.945Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 259,
+        "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+        "proofSha": "b5ac281c84644bb03bbb7be08f58fd32e16c02900df0732f073944adf42441c3",
+        "archivePaths": 260,
+        "historyBytes": 986194,
+        "proofBytes": 50388,
+        "producerSteps": 51,
+        "independentSteps": 51,
+        "newPaths": 51,
+        "prior": {
+          "runId": 1001,
+          "artifactId": 1001001,
+          "artifactDigest": "sha256:75227ef5fa03d95720435b23547b28cf7de10c7e17cdf28b282287c3dca773fe",
+          "manifestSha256": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+          "day": 208
+        },
+        "coldReason": null,
+        "incompatible": null
+      },
+      "zipBytes": 496115,
+      "zipDigest": "sha256:a69c95b36fa6a7bdd7afe64d521f076fd626f570f19ec0b206cf29ea131cc980",
+      "uploadBudget": {
+        "rawProofBytes": 1036582,
+        "files": 262,
+        "conservativeZipBytes": 1329698,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    },
+    {
+      "operation": "cancel-probe",
+      "epoch": 1,
+      "sequence": 4,
+      "result": {
+        "runId": 1004,
+        "mode": "warm-suffix-daily",
+        "generatedUtc": "2027-01-03T08:35:24.945Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 259,
+        "manifestSha": "f376c9d1d5973870ef8f67f6b977b5611957d0f07af1dd9c8e4a4530667de9eb",
+        "proofSha": "e41874b84f177d577c527f73772028b48c6fe9b0f49fa91628ca80ba9ac2bd32",
+        "archivePaths": 260,
+        "historyBytes": 986194,
+        "proofBytes": 50388,
+        "producerSteps": 0,
+        "independentSteps": 0,
+        "newPaths": 0,
+        "prior": {
+          "runId": 1003,
+          "artifactId": 1001003,
+          "artifactDigest": "sha256:a69c95b36fa6a7bdd7afe64d521f076fd626f570f19ec0b206cf29ea131cc980",
+          "manifestSha256": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+          "day": 259
+        },
+        "coldReason": null,
+        "incompatible": null
+      },
+      "zipBytes": 496119,
+      "zipDigest": "sha256:4d19dc0b929502d3b7c57c98a606174b069cd631a808c31d412645cd031c0b38",
+      "uploadBudget": {
+        "rawProofBytes": 1036582,
+        "files": 262,
+        "conservativeZipBytes": 1329698,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    },
+    {
+      "operation": "append",
+      "epoch": 1,
+      "sequence": 5,
+      "result": {
+        "runId": 1005,
+        "mode": "warm-suffix-daily",
+        "generatedUtc": "2027-01-04T08:30:24.945Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 289,
+        "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929",
+        "proofSha": "bf28f212d6bddfeda1561d396a001b9194e369fe1904b2db7bc95f1083cc3f94",
+        "archivePaths": 290,
+        "historyBytes": 1114817,
+        "proofBytes": 56118,
+        "producerSteps": 30,
+        "independentSteps": 30,
+        "newPaths": 30,
+        "prior": {
+          "runId": 1003,
+          "artifactId": 1001003,
+          "artifactDigest": "sha256:a69c95b36fa6a7bdd7afe64d521f076fd626f570f19ec0b206cf29ea131cc980",
+          "manifestSha256": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+          "day": 259
+        },
+        "coldReason": null,
+        "incompatible": null
+      },
+      "zipBytes": 555984,
+      "zipDigest": "sha256:4bf10694a3ed9c59b0e120bfce5270c1d2c5e1ba429d857d4b8d8e325b69f8a4",
+      "uploadBudget": {
+        "rawProofBytes": 1170935,
+        "files": 292,
+        "conservativeZipBytes": 1497458,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    },
+    {
+      "operation": "incompatible",
+      "epoch": 2,
+      "sequence": 6,
+      "result": {
+        "runId": 1006,
+        "mode": "cold-full-daily",
+        "generatedUtc": "2027-01-05T08:30:24.945Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 319,
+        "manifestSha": "8590c4b2c8d2ecdeb59cad1ec1bbec82fc1a49ec0eade76f2a967ce3cb57f684",
+        "proofSha": "b2e8f7ddba5385ad5ad39d5b1dd4e6a963c15e62919e327a37dba18ffc0ad9c1",
+        "archivePaths": 320,
+        "historyBytes": 1243455,
+        "proofBytes": 61630,
+        "producerSteps": 319,
+        "independentSteps": 319,
+        "newPaths": 320,
+        "prior": null,
+        "coldReason": "shadow compatibility epoch mismatch (canonical bytes verified)",
+        "incompatible": {
+          "runId": 1005,
+          "artifactId": 1001005,
+          "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929",
+          "compatEpoch": 1
+        }
+      },
+      "zipBytes": 615817,
+      "zipDigest": "sha256:306a185656115f07e0c2a3923c144b2bb699fae2aca74825699080d38a3d8418",
+      "uploadBudget": {
+        "rawProofBytes": 1305085,
+        "files": 322,
+        "conservativeZipBytes": 1665011,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    },
+    {
+      "operation": "append",
+      "epoch": 2,
+      "sequence": 7,
+      "result": {
+        "runId": 1007,
+        "mode": "warm-suffix-daily",
+        "generatedUtc": "2027-01-06T08:30:24.945Z",
+        "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+        "lastCompletedDay": 349,
+        "manifestSha": "f8258e8ab5fb5074d691fbd5e3077e8f58d98f8d614dc426d082049064c22c50",
+        "proofSha": "6a403e8fc3797893425bd98f0c73b51ca222b6c73a1bf4bd1df54f6021855fa9",
+        "archivePaths": 350,
+        "historyBytes": 1372071,
+        "proofBytes": 67578,
+        "producerSteps": 30,
+        "independentSteps": 30,
+        "newPaths": 30,
+        "prior": {
+          "runId": 1006,
+          "artifactId": 1001006,
+          "artifactDigest": "sha256:306a185656115f07e0c2a3923c144b2bb699fae2aca74825699080d38a3d8418",
+          "manifestSha256": "8590c4b2c8d2ecdeb59cad1ec1bbec82fc1a49ec0eade76f2a967ce3cb57f684",
+          "day": 319
+        },
+        "coldReason": null,
+        "incompatible": null
+      },
+      "zipBytes": 675769,
+      "zipDigest": "sha256:3958db1bb6662b673c82236f3d27ddfe4e557d10f324ca5ceb6b45b19739f75b",
+      "uploadBudget": {
+        "rawProofBytes": 1439649,
+        "files": 352,
+        "conservativeZipBytes": 1832986,
+        "maxZipBytes": 4194304,
+        "retentionDays": 3
+      }
+    }
+  ],
+  "roundtrip": {
+    "seed": {
+      "result": {
+        "status": "PASS",
+        "scope": "current shadow round-trip ONLY, not prior eligibility",
+        "runId": 1001,
+        "artifactId": 1001001,
+        "artifactDigest": "sha256:75227ef5fa03d95720435b23547b28cf7de10c7e17cdf28b282287c3dca773fe",
+        "proofSha": "ca5d06a1968928e6f2f9fdd0262dfde52ed1492e2167beed8ce5457eeeb4e314",
+        "manifestSha": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+        "historyPaths": 209,
+        "zipBytes": 394304,
+        "attempts": 3,
+        "mode": "cold-full-daily",
+        "series": "fixture",
+        "compatEpoch": 1,
+        "mainBefore": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainAfter": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainRefUnchanged": true,
+        "boundary": {
+          "mainHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "shadowHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "liveRunsOnShadowSha": 0,
+          "pagesBuildType": "legacy",
+          "pagesBranch": "main"
+        }
+      },
+      "delays": [
+        1000,
+        2000
+      ],
+      "listAttempts": 3
+    },
+    "afterSkip": {
+      "result": {
+        "status": "PASS",
+        "scope": "current shadow round-trip ONLY, not prior eligibility",
+        "runId": 1003,
+        "artifactId": 1001003,
+        "artifactDigest": "sha256:a69c95b36fa6a7bdd7afe64d521f076fd626f570f19ec0b206cf29ea131cc980",
+        "proofSha": "b5ac281c84644bb03bbb7be08f58fd32e16c02900df0732f073944adf42441c3",
+        "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28",
+        "historyPaths": 260,
+        "zipBytes": 496115,
+        "attempts": 1,
+        "mode": "warm-suffix-daily",
+        "series": "fixture",
+        "compatEpoch": 1,
+        "mainBefore": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainAfter": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainRefUnchanged": true,
+        "boundary": {
+          "mainHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "shadowHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "liveRunsOnShadowSha": 0,
+          "pagesBuildType": "legacy",
+          "pagesBranch": "main"
+        }
+      },
+      "delays": [],
+      "listAttempts": 1
+    },
+    "afterCancel": {
+      "result": {
+        "status": "PASS",
+        "scope": "current shadow round-trip ONLY, not prior eligibility",
+        "runId": 1005,
+        "artifactId": 1001005,
+        "artifactDigest": "sha256:4bf10694a3ed9c59b0e120bfce5270c1d2c5e1ba429d857d4b8d8e325b69f8a4",
+        "proofSha": "bf28f212d6bddfeda1561d396a001b9194e369fe1904b2db7bc95f1083cc3f94",
+        "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929",
+        "historyPaths": 290,
+        "zipBytes": 555984,
+        "attempts": 1,
+        "mode": "warm-suffix-daily",
+        "series": "fixture",
+        "compatEpoch": 1,
+        "mainBefore": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainAfter": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+        "mainRefUnchanged": true,
+        "boundary": {
+          "mainHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "shadowHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+          "liveRunsOnShadowSha": 0,
+          "pagesBuildType": "legacy",
+          "pagesBranch": "main"
+        }
+      },
+      "delays": [],
+      "listAttempts": 1
+    },
+    "propagationDelaysMs": [
+      1000,
+      2000
+    ]
+  },
+  "preflight": {
+    "status": "PASS_READ_ONLY",
+    "mainHead": "417d7c8bceaf2ed64a662a4d65091d879e27f5ff",
+    "branch": "mars-shadow/q294-fixture",
+    "public": true,
+    "defaultBranch": "main",
+    "pagesBuildType": "legacy",
+    "pagesBranch": "main",
+    "liveWorkflowId": 471245545,
+    "liveWorkflowSha256": "4842119ce5dbf0f8bb050f26c4fb505c9533347385518a5decbf360d7a16f500",
+    "billingStatus": "account-wide free artifact storage and no-paid-budget not verifiable from repository token; owner must verify before push",
+    "maxShadowZipBytes": 4194304,
+    "maxShadowCommits": 8,
+    "retentionDays": 3,
+    "scope": "read-only preflight; branch creation and all runs require separate owner approval"
+  },
+  "localRuntime": {
+    "status": "verified-shadow-only",
+    "operation": "seed",
+    "series": "local-ui",
+    "sequence": 1,
+    "compatEpoch": 1,
+    "artifactName": "living-mars-checkpoint-shadow-v1-local-ui-7777",
+    "result": {
+      "runId": 7777,
+      "mode": "cold-full-daily",
+      "generatedUtc": "2027-01-02T04:31:31.968Z",
+      "world": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+      "lastCompletedDay": 224,
+      "manifestSha": "4b28bc65b76c6a84d03a3c965c184807b81aa422fcf6231bbb493e21672f27e4",
+      "proofSha": "b6ab50d57a6e65bd5a7d3f5a1a2160acc2dd4848836bd0f51f6a2eb802ad55d4",
+      "archivePaths": 225,
+      "historyBytes": 836002,
+      "proofBytes": 43487,
+      "producerSteps": 224,
+      "independentSteps": 224,
+      "newPaths": 225,
+      "prior": null,
+      "coldReason": "no retained compatible successful verified proof",
+      "incompatible": null
+    },
+    "uploadBudget": {
+      "rawProofBytes": 879489,
+      "files": 227,
+      "conservativeZipBytes": 1133623,
+      "maxZipBytes": 4194304,
+      "retentionDays": 3
+    },
+    "local": {
+      "inventory": {
+        "files": 380,
+        "bytes": 30061267,
+        "inventorySha": "3a3463c1e56644f683400b3626277e2745102801bd55f99040791dbef617992b"
+      },
+      "smoke": {
+        "renderer": "true",
+        "mode": "static",
+        "tip": 224,
+        "comparedSamples": 3,
+        "fullGenesisReplay": false,
+        "hits": 1
+      }
+    },
+    "boundaryBefore": {
+      "mainHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+      "shadowHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+      "liveRunsOnShadowSha": 0
+    },
+    "boundaryAfter": {
+      "mainHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+      "shadowHead": "3b27c3789f3ac2dff7d3596a6856e7c00f30c2fb",
+      "liveRunsOnShadowSha": 0,
+      "pagesBuildType": "legacy",
+      "pagesBranch": "main"
+    }
+  }
+}
