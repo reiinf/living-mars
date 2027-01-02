@@ -1,5 +1,5 @@
 import {DAY,STAGES,SITES} from './world.js';
-import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js';
+import {makeGlobe,MIN_ZOOM,MAX_ZOOM} from './globe.js?v=46398693728d';
 import {createTimeline} from './timeline.js';
 import {createCheckpointWorld} from './checkpoint-cache.js';
 import {createObservationClock} from './observation-clock.js';
@@ -739,11 +739,8 @@ function showState(v=timeline.view(modelNow(),performance.now())){
  document.documentElement.dataset.checkpointHits=String(cache.hits);
  return sample;
 }
-function renderState(v){
- // Only publication/availability dates use real UTC; all planetary sampling uses v.ms.
- v={...v,utcMs:observationClock.asOfUtc(v.ms)};
- const anchor=dockAnchor();
- timelineView(v);const rate=observationClock.rateAtModel(v.ms);put('world-clock-rate','Мир ×'+rate+' · 1 реальный день = '+rate+' сут. модели');const s=world.sample(v.ms),stage=STAGES[s.stage],archive=v.mode!=='live';lastRefresh=performance.now();
+function paintCurrentNumbers(s,v){
+ const stage=STAGES[s.stage],archive=v.mode!=='live';
  $('stage-title').textContent=stage.name;$('stage-description').textContent=s.stage===0&&s.geology?(s.geology.gas===0&&s.geology.heat===0?'Глубинные запасы исчерпаны. Заметный живой покров утрачен или не сформировался.':'Заметного живого покрова пока нет. Изменения зависят от остатка глубинных запасов.'):stage.subtitle;$('chapter-index').textContent=stage.code;
  if(s.hydrology&&s.stage===1){put('stage-title','Локальная оттепель');put('stage-description','В одной из колонок появилась влажная поверхность. Что происходит за пределами этого квадратного метра, модель не устанавливает.');}
  put('water-label','Влажная площадь');
@@ -754,7 +751,15 @@ function renderState(v){
  $('water-delta').textContent=signed(s.daily.waterPp)+' п.п./сут';$('life-delta').textContent=signed(s.daily.lifePp)+' п.п./сут';$('oxygen-delta').textContent=signed(s.daily.oxygenPct,6)+' п.п./сут';
  $('mini-temp').textContent=fmt(s.temp,2)+' °C';$('mini-pressure').textContent=fmt(s.pressure,3)+' мбар';$('mini-water').textContent='Вода '+fmt(100*s.wet,2)+'%';$('mini-life').textContent='Жизнь '+fmt(100*s.living,2)+'%';$('mini-oxygen').textContent='O₂ '+fmt(s.oxygenPct,4)+'%';
  $('day-label').textContent='ДЕНЬ '+two(1+s.day);$('mode-label').textContent=archive?'АРХИВ':'СЕЙЧАС';
- $('clock').textContent=clock(s.age);globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
+ $('clock').textContent=clock(s.age);
+}
+function renderState(v){
+ // Only publication/availability dates use real UTC; all planetary sampling uses v.ms.
+ v={...v,utcMs:observationClock.asOfUtc(v.ms)};
+ const anchor=dockAnchor();
+ timelineView(v);const rate=observationClock.rateAtModel(v.ms);put('world-clock-rate','Мир ×'+rate+' · 1 реальный день = '+rate+' сут. модели');const s=world.sample(v.ms);lastRefresh=performance.now();
+ paintCurrentNumbers(s,v);
+ globe?.update(s.sites,{drawRegionalPatches:!s.hydrology});
  causeView(s,causeRegion,document,waterBasis[SITES[causeRegion].id]);renderEnergy(s,v);renderObservation(s,v);renderAtmosphere(s,v);renderHydrology(s,v);globe?.setClimate(s.temp,s.pressure);globe?.setInstant(v.ms);renderImpactPlans();
  (journalUI??=createJournalRenderer({host:$('entries'),menu:$('fullscreen-journal'),timestamp,now:modelNow,toUtc:observationClock.firstUtc})).update(world,v,s,selectedJournalKey);
  cycleUI?.sync(s,v);intervalUI?.sync(v.ms,s,v.mode);comparison?.sync(v.ms);retainDockAnchor(anchor);return s;
@@ -783,10 +788,44 @@ function installTimeline(){
  installArchiveDock();
  $('cause-region').onchange=e=>{causeRegion=Number(e.target.value);showState();};
 }
+const startupDelay=ms=>new Promise(r=>setTimeout(r,ms));
+function deadline(p,ms){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Карта не ответила вовремя')),ms);p.then(v=>{clearTimeout(timer);resolve(v)},e=>{clearTimeout(timer);reject(e)})})}
+function onScreen(canvas){const r=canvas.getBoundingClientRect();return !document.hidden&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
+async function firstRaster(ms){const c=$('globe'),end=performance.now()+3000;while(onScreen(c)&&performance.now()<end){if(+c.dataset.renderSerial>0&&+c.dataset.solarInstant===ms)return true;await startupDelay(16)}return false}
+function afterPaint(){return new Promise(resolve=>{let done=false;const f=()=>{if(!done){done=true;clearTimeout(timer);resolve()}};const timer=setTimeout(f,120);requestAnimationFrame(()=>requestAnimationFrame(f))})}
+async function exactCurrent(){for(;;){const v=timeline.view(modelNow(),performance.now()),ranges=[[v.ms,v.ms]],p=world.prepare(ranges);if(p){await p;continue}world.pin(ranges);return {v:{...v,utcMs:observationClock.asOfUtc(v.ms)},s:world.sample(v.ms)}}}
+function showStartupCurrent({s,v},hasMap){
+ paintCurrentNumbers(s,v);lastView={s,v};renderObservation(s,v);
+ const rate=observationClock.rateAtModel(v.ms);put('world-clock-rate','Мир ×'+rate+' · 1 реальный день = '+rate+' сут. модели');
+ const text='ДЕНЬ '+two(v.day+1)+' · '+timestamp(v.ms);for(const prefix of ['archive','dock']){const el=$(prefix+'-time'),range=$(prefix+'-range'),day=$(prefix+'-day');el.textContent=text;el.dateTime=new Date(observationClock.firstUtc(v.ms)).toISOString();el.dataset.modelMs=String(v.ms);range.max=String(Math.floor(v.total/1000));range.value=range.max;range.disabled=true;day.max=String(v.day+1);day.value=day.max;day.disabled=true;$(prefix+'-age').textContent='ДЕНЬ '+two(v.day+1)}
+ $('mode-label').textContent='СНИМОК';$('world-moment').textContent='ДЕНЬ '+two(v.day+1)+' · ПРОВЕРЕНО';
+ document.documentElement.dataset.startup='current';document.documentElement.dataset.currentReady='true';document.documentElement.dataset.currentModel=String(v.ms);document.documentElement.dataset.currentUtc=String(v.utcMs);$('q315-start-status').hidden=hasMap;$('q315-start-status').textContent=hasMap?'':'Карта недоступна. Проверенный снимок доступен.';
+ $('globe-help').textContent=hasMap?'Проверенный снимок на '+timestamp(v.ms)+'. Загружается история…':'Карта недоступна. Загружается история…';
+ document.querySelector('.paper').removeAttribute('aria-hidden');
+}
 async function main(){
- const r=await fetch('./data/world.json',{cache:'no-cache'});if(!r.ok)throw Error('Не удалось получить историю мира');
- const worldBytes=new Uint8Array(await r.arrayBuffer()),spec=JSON.parse(new TextDecoder().decode(worldBytes));$('history-revision').hidden=!['resolved-genesis-v1','nacl-genesis-v1','co2-dry-reference-genesis-v1','coupled-water-genesis-v1'].includes(spec.historyRevision);if(spec.historyRevision==='coupled-water-genesis-v1')$('history-revision').textContent='Архив по модели IX: теплообмен с грунтом учитывает фазовые переходы воды во время самого нагрева и остывания. Вся история пересчитана от исходного снимка; эпоха, часы, атмосфера и исходные запасы сохранены. Это численное уточнение, а не новый приток воды.';else if(spec.historyRevision==='co2-dry-reference-genesis-v1')$('history-revision').textContent='Архив по модели VIII: уточнён отклик на CO₂ в диапазоне 6–100 мбар. Вне диапазона сохранён прежний наклон. Глобальное связывание O₂ больше не зависит от трёх точек наблюдения. Эпоха и исходные запасы сохранены.';else if(spec.historyRevision==='nacl-genesis-v1')$('history-revision').textContent='Архив с начала пересчитан по модели VII: уточнена температура плавления модельного раствора NaCl. Исходная эпоха и запасы сохранены.';const c=await fetch('./data/observation-clock.json',{cache:'no-cache'});if(!c.ok)throw Error('Не удалось получить общие часы планеты');const clockBytes=new Uint8Array(await c.arrayBuffer()),clockPolicy=JSON.parse(new TextDecoder().decode(clockBytes));
+ const [r,c]=await Promise.all([fetch('./data/world.json',{cache:'no-cache'}),fetch('./data/observation-clock.json',{cache:'no-cache'})]);if(!r.ok)throw Error('Не удалось получить историю мира');
+ const worldBytes=new Uint8Array(await r.arrayBuffer()),spec=JSON.parse(new TextDecoder().decode(worldBytes));$('history-revision').hidden=!['resolved-genesis-v1','nacl-genesis-v1','co2-dry-reference-genesis-v1','coupled-water-genesis-v1'].includes(spec.historyRevision);if(spec.historyRevision==='coupled-water-genesis-v1')$('history-revision').textContent='Архив по модели IX: теплообмен с грунтом учитывает фазовые переходы воды во время самого нагрева и остывания. Вся история пересчитана от исходного снимка; эпоха, часы, атмосфера и исходные запасы сохранены. Это численное уточнение, а не новый приток воды.';else if(spec.historyRevision==='co2-dry-reference-genesis-v1')$('history-revision').textContent='Архив по модели VIII: уточнён отклик на CO₂ в диапазоне 6–100 мбар. Вне диапазона сохранён прежний наклон. Глобальное связывание O₂ больше не зависит от трёх точек наблюдения. Эпоха и исходные запасы сохранены.';else if(spec.historyRevision==='nacl-genesis-v1')$('history-revision').textContent='Архив с начала пересчитан по модели VII: уточнена температура плавления модельного раствора NaCl. Исходная эпоха и запасы сохранены.';if(!c.ok)throw Error('Не удалось получить общие часы планеты');const clockBytes=new Uint8Array(await c.arrayBuffer()),clockPolicy=JSON.parse(new TextDecoder().decode(clockBytes));
  world=await createCheckpointWorld({spec,worldBytes,clockPolicy,clockBytes});observationClock=createObservationClock(world.epoch,clockPolicy);waterBasis=waterBases(spec);waterReplay=createWaterReplay(world,spec);timeline=createTimeline(world.epoch);$('epoch').textContent=timestamp(world.epoch);$('epoch').dateTime=new Date(world.epoch).toISOString();
+ let hasMap=false,first=await exactCurrent();
+ try{
+   if(window.q315Map)await deadline(window.q315Map.ready,8000);
+   first=await exactCurrent();lastView=first;
+   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:first.s.sites,initialClimate:{temp:first.s.temp,pressure:first.s.pressure},initialImage:window.q315Map?.image,drawRegionalPatches:!first.s.hydrology,epoch:world.epoch,instant:first.v.ms,
+    onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
+    onZoom:updateZoomDisplay,
+    onDetail:(state,meta={})=>{detailState=state;detailMeta=meta||{};detailLabel();},onViewScale:meta=>{if(Number.isFinite(meta?.maxZoom))currentZoomCap=meta.maxZoom;centralScale=meta?.kmPerCssPixel;updateZoomDisplay(meta?.zoom??currentZoom);},onPoints:placeModelPoints,onImpact:placeImpact,onSun:updateSun,onProbe:renderProbe,
+    onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();renderTerrain();}});
+   first=await exactCurrent();lastView=first;globe.update(first.s.sites,{drawRegionalPatches:!first.s.hydrology});globe.setClimate(first.s.temp,first.s.pressure);globe.setInstant(first.v.ms);
+   let painted=await firstRaster(first.v.ms);
+   if(first.v.ms>modelNow()){first=await exactCurrent();lastView=first;globe.update(first.s.sites,{drawRegionalPatches:!first.s.hydrology});globe.setClimate(first.s.temp,first.s.pressure);globe.setInstant(first.v.ms);painted=await firstRaster(first.v.ms)}
+   if(first.v.ms>Math.max(world.epoch,modelNow()))throw Error('Часы изменились');
+   hasMap=painted||!onScreen($('globe'));document.documentElement.dataset.firstRaster=painted?'true':'offscreen';
+   if(!hasMap)throw Error('Карта не отрисована');
+ }catch(e){if(window.q315Map?.image&&!globe)window.q315Map.image.src='';first=await exactCurrent();hasMap=false;document.documentElement.dataset.firstRaster='error';}
+ showStartupCurrent(first,hasMap);await afterPaint();document.documentElement.dataset.archivePhase='loading';
+ const guard=setInterval(()=>{if(lastView?.v.ms>Math.max(world.epoch,modelNow())){document.documentElement.dataset.startup='waiting';document.documentElement.dataset.currentReady='false';$('q315-start-status').hidden=false;$('q315-start-status').textContent='Часы изменились. Проверяем доступный снимок…';document.querySelector('.paper').setAttribute('aria-hidden','true')}},100);
+ try{
  // Prime the actual first view (including the rolling 24-hour and surface
  // windows) before exposing timeline handlers. Normally one or two shards.
  const warm=world.prepare(viewRanges(timeline.view(modelNow(),performance.now())));if(warm)await warm;
@@ -798,12 +837,12 @@ async function main(){
   if(v.playing||wasPlaying||perf-lastRefresh>=1000)showState(v);wasPlaying=v.playing;
  },100);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)timeline.pause(modelNow(),performance.now());else showState();});
- try{
-   globe=await makeGlobe({canvas:$('globe'),marker:$('marker'),coord:$('coord'),name:$('marker-name'),initialSites:s.sites,initialClimate:{temp:s.temp,pressure:s.pressure},drawRegionalPatches:!s.hydrology,epoch:world.epoch,instant:lastView.v.ms,
-    onRotation:on=>{$('rotate').setAttribute('aria-pressed',String(on));$('rotate-icon').textContent=on?'Ⅱ':'▷';$('rotate-text').textContent=on?'Пауза':'Вращать';$('rotate').title=on?'Остановить вращение':'Продолжить вращение';},
-    onZoom:updateZoomDisplay,
-    onDetail:(state,meta={})=>{detailState=state;detailMeta=meta||{};detailLabel();},onViewScale:meta=>{if(Number.isFinite(meta?.maxZoom))currentZoomCap=meta.maxZoom;centralScale=meta?.kmPerCssPixel;updateZoomDisplay(meta?.zoom??currentZoom);},onPoints:placeModelPoints,onImpact:placeImpact,onSun:updateSun,onProbe:renderProbe,
-    onHeight:state=>{heightMapState=state;$('height-status').textContent=state==='ready'?'MOLA · СЕТКА 0,5°':state==='error'?'MOLA · ДАННЫЕ НЕДОСТУПНЫ':'MOLA · ЗАГРУЗКА';detailLabel();renderTerrain();}});
+   clearInterval(guard);document.querySelector('.paper').inert=false;document.querySelector('.paper').removeAttribute('aria-hidden');delete document.documentElement.dataset.startup;document.documentElement.dataset.archivePhase='ready';document.documentElement.dataset.currentReady='true';$('q315-start-status').hidden=true;if(hasMap)$('globe-help').textContent=defaultHelp;
+ }catch(e){clearInterval(guard);document.documentElement.dataset.archivePhase='error';document.documentElement.dataset.ready='limited';for(const box of ['timeline','archive-dock'])for(const el of $(box).querySelectorAll('input,button,select'))el.disabled=true;
+   if(first.v.ms<=Math.max(world.epoch,modelNow())){if(globe&&hasMap){globe.update(first.s.sites,{drawRegionalPatches:!first.s.hydrology});globe.setClimate(first.s.temp,first.s.pressure);globe.setInstant(first.v.ms);await firstRaster(first.v.ms)}showStartupCurrent(first,hasMap);document.documentElement.dataset.startup='limited';$('globe-help').textContent='Предыдущая история недоступна. Показан последний проверенный текущий снимок. Обновите страницу.';}
+   else{document.documentElement.dataset.startup='waiting';document.documentElement.dataset.currentReady='false';$('q315-start-status').hidden=false;$('q315-start-status').textContent='Проверенный снимок недоступен. Обновите страницу.';}return;
+ }
+ try{if(!globe||!hasMap)throw Error('map unavailable');
    const clear=()=>{activeSite=-1;clearPole();setImpactSelection(null);$('globe-help').textContent=defaultHelp;};
    $('globe').addEventListener('atlas-drag',clear);
    installObservation();installImpact();requestTransect();$('probe-clear').onclick=()=>globe.clearProbe();
@@ -812,5 +851,5 @@ async function main(){
  }catch(e){fallback('Глобус не удалось отрисовать. Телеметрия и журнал доступны.');document.documentElement.dataset.ready='limited';}
 }
 function fallback(msg){const p=$('globe-help');p.classList.add('error');p.replaceChildren(document.createTextNode(msg+' '));const a=document.createElement('a');a.href='./assets/mars-viking.jpg';a.textContent='Открыть карту Viking';p.append(a);}
-main().catch(()=>{fallback('Не удалось загрузить модель. Обновите страницу.');$('mode-label').textContent='НЕТ ДАННЫХ';});
+main().catch(()=>{fallback('Не удалось загрузить модель. Обновите страницу.');$('mode-label').textContent='НЕТ ДАННЫХ';$('q315-start-status').hidden=false;$('q315-start-status').textContent='Текущий снимок недоступен. Обновите страницу.';document.documentElement.dataset.archivePhase='error';});
 

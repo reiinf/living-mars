@@ -45,8 +45,8 @@ export function project(lat,lon,b,a){
  const la=lat*R,dl=lon*R-a,c=Math.cos(la),s=Math.sin(la);
  return [c*Math.sin(dl),s*Math.cos(b)-c*Math.cos(dl)*Math.sin(b),s*Math.sin(b)+c*Math.cos(dl)*Math.cos(b)];
 }
-export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{},onImpact=()=>{},onViewScale=()=>{}}){
- const img=new Image();img.src='./assets/mars-viking.jpg';await img.decode();
+export async function makeGlobe({canvas,marker,coord,name,initialSites,initialClimate,initialImage=null,drawRegionalPatches=true,epoch,instant,onRotation,onZoom,onDetail=()=>{},onPoints=()=>{},onSun=()=>{},onHeight=()=>{},onProbe=()=>{},onImpact=()=>{},onViewScale=()=>{}}){
+ const img=initialImage??new Image();if(!initialImage)img.src='./assets/mars-viking.jpg';await img.decode();
  const ctx=canvas.getContext('2d',{alpha:true}),off=document.createElement('canvas'),mw=img.naturalWidth,mh=img.naturalHeight;
  if(!ctx)throw Error('Canvas 2D недоступен');
  off.width=mw;off.height=mh;const tc=off.getContext('2d',{willReadFrequently:true});tc.drawImage(img,0,0);
