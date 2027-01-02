@@ -1,0 +1,142 @@
+{
+  "sourceCommit": "f9715392cbde0d9460eadbbe36231b15d924910f",
+  "sourcePins": {
+    "data/world.json": "cf86de6a13cdcece55e1c66f4eef57917d68bf703043f828b2daca076f10828a",
+    "data/observation-clock.json": "07aea0821d8b6139958e6fa62deff66f263791e605c64c9cf761634e522f5c2f",
+    "src/world.js": "b74c7febe56c3533bea6b57f827154665b92a761ded62e09b111600d6e1c7869",
+    "src/hydroclimate.js": "da00306e01143e42027cdff607f5ea85dd3c267efb9e09ec9683ac3d88ca447b",
+    "src/hydrology-coupled.js": "ae1f6228619f512f0e2447138a07f02622ba5b020ec3a95185c6d29b227e7a2b",
+    "src/surface-observer.js": "e64a7830c237cf3fa7a6da82f7b447b8853cf42039f1b2ef35027f0934731988",
+    "src/observation-window.js": "8bf4299855ca6627f0298085cf4fad0202c45a6750fed0f2b3689bf696d4b107",
+    "src/observation-window-view.js": "18f795f3aeb37c71542dac5f6453cf823d7b7da0768c7e1797b184cced910f1e",
+    "docs/research/Q-269/demo/src/surface-observer.js": "66a36ddcb787e4b76cc10f8469e8720b4d2f0d3a7e6f80c6497a1ded562ac35e"
+  },
+  "scope": "canonical IX from genesis, Node runtime v24.24.0",
+  "dayCount": 300,
+  "samplesPerDay": 24,
+  "siteResults": [
+    {
+      "id": "valles",
+      "maxAbsLinearErrorKgM2": 0.1373635133594583,
+      "maxUnderKgM2": 0.000005893111214128055,
+      "maxOverKgM2": 0.0007332710158323152,
+      "nonEnvelopeDays": 9,
+      "firstTrace": {
+        "endpointDay": 82,
+        "linearMs": 1805247047236,
+        "linearAge": 81.34192466435185,
+        "linearMassKgM2": 0.0004067798613101026,
+        "bracketFirstMs": 1805245548880,
+        "bracketFirstAge": 81.32458258101852,
+        "beforeMassKgM2": 9.9983050150243e-7,
+        "bracketFirstMassKgM2": 0.000001000101684578425,
+        "errorModelSeconds": 1498.356,
+        "errorRealSeconds": 49.9452,
+        "firstRecordedMs": 1805303904945,
+        "firstRecordedMassKgM2": 0.015013125655074067
+      },
+      "worstLinear": {
+        "age": 45.625,
+        "actual": 0.38842506649452074,
+        "opening": 0,
+        "closing": 0.40169848501609995,
+        "linearDelta": 0.1373635133594583
+      },
+      "worstOver": {
+        "age": 99.04166666666667,
+        "actual": 7.971920314578783,
+        "opening": 7.916455024440646,
+        "closing": 7.971187043562951,
+        "linearDelta": 0.05318478934137438
+      },
+      "worstUnder": {
+        "age": 244.20833333333334,
+        "actual": 7.923156416234324,
+        "opening": 7.923162309345538,
+        "closing": 7.923213026339331,
+        "linearDelta": -0.000016459151587433496
+      }
+    },
+    {
+      "id": "hellas",
+      "maxAbsLinearErrorKgM2": 0.16914516000622326,
+      "maxUnderKgM2": 0.00000946240633936668,
+      "maxOverKgM2": 0.0002948816385277553,
+      "nonEnvelopeDays": 8,
+      "firstTrace": {
+        "endpointDay": 67,
+        "linearMs": 1803963893941,
+        "linearAge": 66.49061337962964,
+        "linearMassKgM2": 0,
+        "bracketFirstMs": 1803964244828,
+        "bracketFirstAge": 66.49467457175926,
+        "beforeMassKgM2": 9.991972080847233e-7,
+        "bracketFirstMassKgM2": 0.0000010009604616278978,
+        "errorModelSeconds": -350.887,
+        "errorRealSeconds": -11.696233333333334,
+        "firstRecordedMs": 1804007904945,
+        "firstRecordedMassKgM2": 0.07760022054142057
+      },
+      "worstLinear": {
+        "age": 41.75,
+        "actual": 0.7675077557374269,
+        "opening": 0,
+        "closing": 0.7978167943082716,
+        "linearDelta": 0.16914516000622326
+      },
+      "worstOver": {
+        "age": 102.08333333333333,
+        "actual": 23.967688839085383,
+        "opening": 23.805065300896366,
+        "closing": 23.967393957446856,
+        "linearDelta": 0.14909615014314426
+      },
+      "worstUnder": {
+        "age": 252.29166666666666,
+        "actual": 23.89438721664201,
+        "opening": 23.89439667904835,
+        "closing": 23.894432214453154,
+        "linearDelta": -0.000019826899407604515
+      }
+    },
+    {
+      "id": "olympus",
+      "maxAbsLinearErrorKgM2": 0.041071229597121145,
+      "maxUnderKgM2": 0,
+      "maxOverKgM2": 0,
+      "nonEnvelopeDays": 0,
+      "firstTrace": null,
+      "worstLinear": {
+        "age": 135.5,
+        "actual": 0.08291790174114524,
+        "opening": 0,
+        "closing": 0.0836933442880482,
+        "linearDelta": 0.041071229597121145
+      }
+    }
+  ],
+  "intervalChecks": [
+    {
+      "site": "valles",
+      "endModelAge": 100,
+      "startModelAge": 70,
+      "reportedMaxKgM2": 7.971187043562951,
+      "knownInteriorAge": 99.04166666666667,
+      "knownInteriorLiquidKgM2": 7.971920314578783
+    },
+    {
+      "site": "hellas",
+      "endModelAge": 103,
+      "startModelAge": 73,
+      "reportedMaxKgM2": 23.967393957446856,
+      "knownInteriorAge": 102.08333333333333,
+      "knownInteriorLiquidKgM2": 23.967688839085383
+    }
+  ],
+  "candidateWindows": {
+    "found": 148,
+    "none": 3458,
+    "total": 3606
+  },
+  "checks": 21152
+}

@@ -1,0 +1,943 @@
+{
+  "scope": "Same original finite cell, exact no-source time-matched stock comparison; no source-label tracer. Circle/halfspace and crossing are conditional scales, not geometry/calibrated mixing.",
+  "geometry": {
+    "actualCellAreaM2": 857899.1162991308,
+    "sourceContactAreaM2": 85789.91162991308,
+    "contactFraction": 0.1,
+    "sourceVolumeM3": 10869.310070758218,
+    "sourceExcessJ": 39129516254729.59,
+    "conditionalSourceEquivalentDiskRadiusM": 165.2506490354428,
+    "conditionalCellEquivalentDiskRadiusM": 522.5684357731061,
+    "thermalDiffusivityM2s": 3.007191769542725e-08,
+    "halfSpaceApprox": [
+      {
+        "seconds": 7200.0,
+        "diffusionLength2sqrtAlphaT": 0.0294290881548903,
+        "annularAreaFraction": 0.0003562068748803604
+      },
+      {
+        "seconds": 28800.0,
+        "diffusionLength2sqrtAlphaT": 0.0588581763097806,
+        "annularAreaFraction": 0.0007124771801330088
+      },
+      {
+        "seconds": 88775.0,
+        "diffusionLength2sqrtAlphaT": 0.1033370116349714,
+        "annularAreaFraction": 0.0012510610077780537
+      }
+    ],
+    "actualOpeningAirSpeedMS": [
+      10.697792890461265,
+      12.70409323668353
+    ],
+    "conditionalCellCrossingSeconds": 97.69649517874973
+  },
+  "rows": [
+    {
+      "name": "contact-shallow-closed",
+      "elapsed": 7200.0,
+      "steps": 6,
+      "f": 0.1,
+      "tau_s": "none",
+      "failure": {
+        "step": 6,
+        "elapsed": 7200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=355.98941487K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          185710.0,
+          352.7416225377316,
+          574.1009517464779,
+          25.19
+        ]
+      },
+      "sourceDelivered": 600220.5566761643,
+      "extraTOA": -28.759012863971293,
+      "residual": 6.102050065237563e-08,
+      "matchedNoSourceDifference": {
+        "dry": 558502.2515395507,
+        "surface": 36360.98954552971,
+        "pore": 793.9595074044773,
+        "airNoKE": 4534.5924320671475,
+        "airKE": 0.004638696419732469,
+        "geo": -9.19681042432785e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          558502.2515395507,
+          36360.98954552953,
+          793.9595074044424,
+          4534.592432170461,
+          0.004638696360325412,
+          2.299930201843381e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 212.1208367339195,
+        "poreK": 213.8428683121254,
+        "dryMaxK": 220.41098089430864,
+        "delivered": 650540.3776598542
+      },
+      "hotFinal": {
+        "surfaceK": 220.2431147957837,
+        "poreK": 215.96463291524466,
+        "dryMaxK": 334.99042065688803
+      },
+      "peakHotPoreK": 215.96463291524466,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "contact-shallow-mixed",
+      "elapsed": 7200.0,
+      "steps": 6,
+      "f": 0.1,
+      "tau_s": 0.0,
+      "failure": {
+        "step": 6,
+        "elapsed": 7200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=355.98939115K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          185710.0,
+          352.7416225377316,
+          574.1009517464779,
+          25.19
+        ]
+      },
+      "sourceDelivered": 600220.5580886602,
+      "extraTOA": -28.759979229653254,
+      "residual": -6.440488959924551e-07,
+      "matchedNoSourceDifference": {
+        "dry": 558502.2549907714,
+        "surface": 36361.15518042445,
+        "pore": 793.9615166749572,
+        "airNoKE": 4534.421786353341,
+        "airKE": 0.004635844768216657,
+        "geo": 5.704350769519806e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          558502.1429413796,
+          36357.96167620533,
+          793.9188448471367,
+          455.7022290344816,
+          0.0012905795563540323,
+          1.543958205729723e-09
+        ],
+        [
+          0.11204938888549805,
+          3.1935042181983593,
+          0.04267182784387842,
+          4078.719557278615,
+          0.003345265205632586,
+          1.602384145371616e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 212.1208367339195,
+        "poreK": 213.8428683121254,
+        "dryMaxK": 220.41098089430864,
+        "delivered": 650540.3776598542
+      },
+      "hotFinal": {
+        "surfaceK": 220.24235782845267,
+        "poreK": 215.96451194575027,
+        "dryMaxK": 334.99039553525705
+      },
+      "peakHotPoreK": 215.96451194575027,
+      "mixNetEnergyIntoCool": 4082.967207829107
+    },
+    {
+      "name": "full-deep",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 1.0,
+      "tau_s": "none",
+      "failure": null,
+      "sourceDelivered": 6087894.632936686,
+      "extraTOA": -76.57834976888262,
+      "residual": 5.36696461495012e-07,
+      "matchedNoSourceDifference": {
+        "dry": 6066973.243041843,
+        "surface": 10246.249698140658,
+        "pore": 587.5832545210142,
+        "airNoKE": 10010.91288526199,
+        "airKE": 0.06570660697627773,
+        "geo": 6.650225259363651e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          6066973.243041843,
+          10246.249698140658,
+          587.5832545210142,
+          10010.912885311933,
+          0.06570660702249143,
+          1.5264959074556828e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 208.99543528283,
+        "poreK": 208.92987841359584,
+        "dryMaxK": 279.10300924108793,
+        "delivered": 6087894.632936657
+      },
+      "hotFinal": {
+        "surfaceK": 208.99543528283,
+        "poreK": 208.92987841359584,
+        "dryMaxK": 279.10300924108793
+      },
+      "peakHotPoreK": 215.25409591828807,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "full-none",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 1.0,
+      "tau_s": "none",
+      "failure": null,
+      "sourceDelivered": 0.0,
+      "extraTOA": 3.4924596548080444e-10,
+      "residual": 5.4911538427404594e-08,
+      "matchedNoSourceDifference": {
+        "dry": 0.0,
+        "surface": 0.0,
+        "pore": 0.0,
+        "airNoKE": -4.627509042620659e-08,
+        "airKE": -3.6266101233195513e-11,
+        "geo": -8.250935934484005e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 208.73833438118274,
+        "poreK": 208.74998871798974,
+        "dryMaxK": 204.42175679296372,
+        "delivered": 0.0
+      },
+      "hotFinal": {
+        "surfaceK": 208.73833438118274,
+        "poreK": 208.74998871798974,
+        "dryMaxK": 204.42175679296372
+      },
+      "peakHotPoreK": 215.25409591680605,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "full-shallow",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 1.0,
+      "tau_s": "none",
+      "failure": null,
+      "sourceDelivered": 6103664.005454414,
+      "extraTOA": -20160.726656369516,
+      "residual": 1.1829979484900832e-07,
+      "matchedNoSourceDifference": {
+        "dry": 3929043.530503817,
+        "surface": 533217.5140118441,
+        "pore": 42650.904285317054,
+        "airNoKE": 1578570.814028336,
+        "airKE": 20.515968709041886,
+        "geo": -9.765790309756994e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          3929043.530503817,
+          533217.5140118441,
+          42650.904285317054,
+          1578570.8140282643,
+          20.515968709082102,
+          -9.064387995749712e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 222.10129348325597,
+        "poreK": 221.48134994009044,
+        "dryMaxK": 258.42480897423457,
+        "delivered": 6103664.005454407
+      },
+      "hotFinal": {
+        "surfaceK": 222.10129348325597,
+        "poreK": 221.48134994009044,
+        "dryMaxK": 258.42480897423457
+      },
+      "peakHotPoreK": 221.48134994009044,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "half-deep-closed",
+      "elapsed": 79200.0,
+      "steps": 66,
+      "f": 0.5,
+      "tau_s": "none",
+      "failure": {
+        "step": 66,
+        "elapsed": 79200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=350.06856456K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          257710.0,
+          353.1671390312231,
+          573.3069537486242,
+          25.19
+        ]
+      },
+      "sourceDelivered": 5267785.030399546,
+      "extraTOA": -40.77984646288678,
+      "residual": -4.6820059651508927e-07,
+      "matchedNoSourceDifference": {
+        "dry": 5255059.452533066,
+        "surface": 6666.929712649435,
+        "pore": 364.0819783406332,
+        "airNoKE": 5653.751168090152,
+        "airKE": 0.035161395229579284,
+        "geo": 9.15315467864275e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          5255059.452533066,
+          6666.929712648969,
+          364.0819783406914,
+          5653.7511679412855,
+          0.03516139519042838,
+          1.3726094039157033e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 208.89941596171275,
+        "poreK": 208.87347953792957,
+        "dryMaxK": 274.63917509131693,
+        "delivered": 5575729.047943617
+      },
+      "hotFinal": {
+        "surfaceK": 209.061538192112,
+        "poreK": 208.98177010595393,
+        "dryMaxK": 347.2955516474253
+      },
+      "peakHotPoreK": 215.25409591976182,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "half-deep-mixed",
+      "elapsed": 79200.0,
+      "steps": 66,
+      "f": 0.5,
+      "tau_s": 0.0,
+      "failure": {
+        "step": 66,
+        "elapsed": 79200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=350.06856452K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          257710.0,
+          353.1671390312231,
+          573.3069537486242,
+          25.19
+        ]
+      },
+      "sourceDelivered": 5267785.030423529,
+      "extraTOA": -40.780422154581174,
+      "residual": -1.030428393278271e-06,
+      "matchedNoSourceDifference": {
+        "dry": 5255059.451991431,
+        "surface": 6666.922864789143,
+        "pore": 364.0816695812391,
+        "airNoKE": 5653.758315163897,
+        "airKE": 0.03516143021238349,
+        "geo": 9.15315467864275e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          5255058.028217353,
+          6661.32517545158,
+          363.78621214051964,
+          2832.4919990773487,
+          0.019562510112706377,
+          -9.502400644123554e-09
+        ],
+        [
+          1.4237740822136402,
+          5.597689337097108,
+          0.2954574407194741,
+          2821.266316103778,
+          0.015598920149898277,
+          3.1785020837560296e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 208.89941596171275,
+        "poreK": 208.87347953792957,
+        "dryMaxK": 274.63917509131693,
+        "delivered": 5575729.047943617
+      },
+      "hotFinal": {
+        "surfaceK": 209.0612626280886,
+        "poreK": 208.98158911198843,
+        "dryMaxK": 347.2955516097771
+      },
+      "peakHotPoreK": 215.25409591976182,
+      "mixNetEnergyIntoCool": 2833.1184894370153
+    },
+    {
+      "name": "half-shallow-closed",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 0.5,
+      "tau_s": "none",
+      "failure": null,
+      "sourceDelivered": 5844063.707931176,
+      "extraTOA": -21927.152781673823,
+      "residual": -2.229717210866511e-07,
+      "matchedNoSourceDifference": {
+        "dry": 3740263.3105834275,
+        "surface": 485406.333919554,
+        "pore": 39769.51686297124,
+        "airNoKE": 1556677.1635279192,
+        "airKE": 20.23025586126471,
+        "geo": -8.250935934484005e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          3740263.3105834275,
+          485406.3339195545,
+          39769.5168629713,
+          1556677.1635279763,
+          20.230255861313154,
+          -3.768946044147015e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 222.10129348325597,
+        "poreK": 221.48134994009044,
+        "dryMaxK": 258.42480897423457,
+        "delivered": 6103664.005454407
+      },
+      "hotFinal": {
+        "surfaceK": 233.0411723289376,
+        "poreK": 232.005228445812,
+        "dryMaxK": 306.67167541413784
+      },
+      "peakHotPoreK": 232.005228445812,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "half-shallow-mixed",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 0.5,
+      "tau_s": 0.0,
+      "failure": null,
+      "sourceDelivered": 5844190.821407169,
+      "extraTOA": -21868.450547684333,
+      "residual": -6.904883775860071e-09,
+      "matchedNoSourceDifference": {
+        "dry": 3740679.951961674,
+        "surface": 486415.1922070617,
+        "pore": 39806.00484919106,
+        "airNoKE": 1555400.9899580015,
+        "airKE": 20.231883587046582,
+        "geo": -2.315209712833166e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          3738366.39732622,
+          480418.8022304666,
+          39420.78499574325,
+          777870.7759414022,
+          10.175670936247158,
+          -6.28642737865448e-09
+        ],
+        [
+          2313.5546354576945,
+          5996.389976594597,
+          385.2198534478666,
+          777530.2140166814,
+          10.056212650781703,
+          -2.9431248549371958e-09
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 222.10129348325597,
+        "poreK": 221.48134994009044,
+        "dryMaxK": 258.42480897423457,
+        "delivered": 6103664.005454407
+      },
+      "hotFinal": {
+        "surfaceK": 232.7917957444832,
+        "poreK": 231.81008399918213,
+        "dryMaxK": 306.60051587907964
+      },
+      "peakHotPoreK": 231.81008399918213,
+      "mixNetEnergyIntoCool": 791906.4919036352
+    },
+    {
+      "name": "quarter-deep-closed",
+      "elapsed": 25200.0,
+      "steps": 21,
+      "f": 0.25,
+      "tau_s": "none",
+      "failure": {
+        "step": 21,
+        "elapsed": 25200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=354.16326265K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          203710.0,
+          352.8480568881355,
+          573.9021809030645,
+          25.19
+        ]
+      },
+      "sourceDelivered": 1977213.4962889478,
+      "extraTOA": -0.07333692698739469,
+      "residual": -4.03257445213967e-08,
+      "matchedNoSourceDifference": {
+        "dry": 1977144.8940090984,
+        "surface": 54.88636273704469,
+        "pore": 1.5741319481749088,
+        "airNoKE": 12.068410472362302,
+        "airKE": 3.782425719123239e-05,
+        "geo": -1.9150320440530777e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1977144.8940090965,
+          54.88636273657903,
+          1.5741319482331164,
+          12.068410533000133,
+          3.782428543530614e-05,
+          8.512870408594608e-10
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 210.00289856584064,
+        "poreK": 210.9564400369047,
+        "dryMaxK": 232.16179400092676,
+        "delivered": 2135213.489861594
+      },
+      "hotFinal": {
+        "surfaceK": 210.00697381326606,
+        "poreK": 210.95785861946857,
+        "dryMaxK": 346.8658063978675
+      },
+      "peakHotPoreK": 215.2540959226832,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "quarter-deep-mixed",
+      "elapsed": 25200.0,
+      "steps": 21,
+      "f": 0.25,
+      "tau_s": 0.0,
+      "failure": {
+        "step": 21,
+        "elapsed": 25200.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=354.16326265K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          203710.0,
+          352.8480568881355,
+          573.9021809030645,
+          25.19
+        ]
+      },
+      "sourceDelivered": 1977213.4962889478,
+      "extraTOA": -0.07333694049157202,
+      "residual": -3.510964461383992e-07,
+      "matchedNoSourceDifference": {
+        "dry": 1977144.8940091059,
+        "surface": 54.886362846940756,
+        "pore": 1.5741319491062313,
+        "airNoKE": 12.068410591571592,
+        "airKE": 3.782443181421513e-05,
+        "geo": 4.045432433485985e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1977144.8929150477,
+          54.87064844928682,
+          1.5737658250145614,
+          3.042120764279389,
+          1.853119976402695e-05,
+          2.0920197130180895e-08
+        ],
+        [
+          0.0010940562933683395,
+          0.01571439765393734,
+          0.00036612406256608665,
+          9.026289790926967,
+          1.9293206221959736e-05,
+          1.4695615391246974e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 210.00289856584064,
+        "poreK": 210.9564400369047,
+        "dryMaxK": 232.16179400092676,
+        "delivered": 2135213.489861594
+      },
+      "hotFinal": {
+        "surfaceK": 210.00697225075174,
+        "poreK": 210.95785817495582,
+        "dryMaxK": 346.86580639786644
+      },
+      "peakHotPoreK": 215.2540959226832,
+      "mixNetEnergyIntoCool": 9.047062161322323
+    },
+    {
+      "name": "quarter-shallow-closed",
+      "elapsed": 28800.0,
+      "steps": 24,
+      "f": 0.25,
+      "tau_s": "none",
+      "failure": null,
+      "sourceDelivered": 2202351.7105261832,
+      "extraTOA": -1370.5824660505168,
+      "residual": 1.0508460945857223e-07,
+      "matchedNoSourceDifference": {
+        "dry": 1783555.4100886881,
+        "surface": 233241.92838500626,
+        "pore": 12759.922720111674,
+        "airNoKE": 171422.98676830356,
+        "airKE": 0.8800979049431135,
+        "geo": 1.3074895832687616e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1783555.4100886863,
+          233241.92838500533,
+          12759.922720111703,
+          171422.98676840423,
+          0.8800979049735247,
+          1.2681994121521711e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 216.27812462227058,
+        "poreK": 214.76938475105337,
+        "dryMaxK": 242.99432329238113,
+        "delivered": 2371435.4183682487
+      },
+      "hotFinal": {
+        "surfaceK": 233.15864679133625,
+        "poreK": 225.7010842684337,
+        "dryMaxK": 342.7017256356939
+      },
+      "peakHotPoreK": 225.7010842684337,
+      "mixNetEnergyIntoCool": 0.0
+    },
+    {
+      "name": "quarter-shallow-crossing",
+      "elapsed": 28800.0,
+      "steps": 24,
+      "f": 0.25,
+      "tau_s": 97.69649517874973,
+      "failure": null,
+      "sourceDelivered": 2202353.69046849,
+      "extraTOA": -1370.0123823746108,
+      "residual": 1.9635422177088913e-07,
+      "matchedNoSourceDifference": {
+        "dry": 1783561.0343625024,
+        "surface": 233286.60098181665,
+        "pore": 12760.996026104898,
+        "airNoKE": 171374.1668838841,
+        "airKE": 0.879831568223608,
+        "geo": 4.287721822038293e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1783505.8309412748,
+          232844.61139253434,
+          12745.033306524478,
+          42898.051001247586,
+          0.23020488339184908,
+          1.5199475456029177e-08
+        ],
+        [
+          55.20342122577131,
+          441.98958928277716,
+          15.962719580362318,
+          128476.11588269335,
+          0.6496266848034367,
+          2.4894688976928592e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 216.27812462227058,
+        "poreK": 214.76938475105337,
+        "dryMaxK": 242.99432329238113,
+        "delivered": 2371435.4183682487
+      },
+      "hotFinal": {
+        "surfaceK": 233.11891509208914,
+        "poreK": 225.68402472672722,
+        "dryMaxK": 342.69749114043594
+      },
+      "peakHotPoreK": 225.68402472672722,
+      "mixNetEnergyIntoCool": 129169.73104038267
+    },
+    {
+      "name": "quarter-shallow-mixed",
+      "elapsed": 28800.0,
+      "steps": 24,
+      "f": 0.25,
+      "tau_s": 0.0,
+      "failure": null,
+      "sourceDelivered": 2202353.69047036,
+      "extraTOA": -1370.0123820316512,
+      "residual": -6.438151558540994e-07,
+      "matchedNoSourceDifference": {
+        "dry": 1783561.0343672782,
+        "surface": 233286.60101131722,
+        "pore": 12760.996026905137,
+        "airNoKE": 171374.16685193602,
+        "airKE": 0.8798315676415314,
+        "geo": -3.162858774885535e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1783505.8309043795,
+          232844.61116173584,
+          12745.033296115318,
+          42871.8450397453,
+          0.2302052141512121,
+          1.5199475456029177e-08
+        ],
+        [
+          55.20346290059388,
+          441.98984958138317,
+          15.962730789760826,
+          128502.32181216242,
+          0.6496263535144777,
+          -3.5104676499031484e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 216.27812462227058,
+        "poreK": 214.76938475105337,
+        "dryMaxK": 242.99432329238113,
+        "delivered": 2371435.4183682487
+      },
+      "hotFinal": {
+        "surfaceK": 233.1189150690093,
+        "poreK": 225.68402471480061,
+        "dryMaxK": 342.69749113734855
+      },
+      "peakHotPoreK": 225.68402471480061,
+      "mixNetEnergyIntoCool": 129195.93739695354
+    },
+    {
+      "name": "quarter-shallow-sol",
+      "elapsed": 30000.0,
+      "steps": 25,
+      "f": 0.25,
+      "tau_s": 88775.0,
+      "failure": {
+        "step": 25,
+        "elapsed": 30000.0,
+        "error": "dry analogue outside [155.0,350.0] K; trial=352.30551625K",
+        "unchanged": true,
+        "record": [
+          1200.0,
+          208510.0,
+          352.87643315826176,
+          573.8492058245296,
+          25.19
+        ]
+      },
+      "sourceDelivered": 2279422.5660477057,
+      "extraTOA": -1526.8445514976047,
+      "residual": -8.565341431676643e-07,
+      "matchedNoSourceDifference": {
+        "dry": 1834174.9267499596,
+        "surface": 241894.10308966972,
+        "pore": 13559.27802838164,
+        "airNoKE": 188266.40702995082,
+        "airKE": 1.006599123779921,
+        "geo": -2.0903826225548983e-08
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          1834170.5240126587,
+          241853.95347845135,
+          13557.960936238058,
+          175367.50555277563,
+          0.9021718432937078,
+          1.6674675862304866e-08
+        ],
+        [
+          4.402737300843,
+          40.149611219298095,
+          1.3170921435230412,
+          12898.901477226435,
+          0.1044272804783688,
+          -2.097112883348018e-08
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 216.49907898215525,
+        "poreK": 214.94971474144114,
+        "dryMaxK": 243.75820955413067,
+        "delivered": 2458978.428715005
+      },
+      "hotFinal": {
+        "surfaceK": 233.96497437227535,
+        "poreK": 226.5264933608064,
+        "dryMaxK": 345.1728236487057
+      },
+      "peakHotPoreK": 226.5264933608064,
+      "mixNetEnergyIntoCool": 12960.258757275702
+    },
+    {
+      "name": "split-none",
+      "elapsed": 88775.0,
+      "steps": 74,
+      "f": 0.1,
+      "tau_s": 0.0,
+      "failure": null,
+      "sourceDelivered": 0.0,
+      "extraTOA": 2.3283064365386963e-10,
+      "residual": 5.479512310557766e-08,
+      "matchedNoSourceDifference": {
+        "dry": 0.0,
+        "surface": 0.0,
+        "pore": 0.0,
+        "airNoKE": -4.627509042620659e-08,
+        "airKE": -3.6266101233195513e-11,
+        "geo": -8.250935934484005e-09
+      },
+      "perTileMatchedNoSourceDifference": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "matchedHomogenized": {
+        "surfaceK": 208.73833438118274,
+        "poreK": 208.74998871798974,
+        "dryMaxK": 204.42175679296372,
+        "delivered": 0.0
+      },
+      "hotFinal": {
+        "surfaceK": 208.73833438118274,
+        "poreK": 208.74998871798974,
+        "dryMaxK": 204.42175679296372
+      },
+      "peakHotPoreK": 215.25409591680605,
+      "mixNetEnergyIntoCool": 0.0
+    }
+  ],
+  "depthMatchedControls": [
+    {
+      "name": "quarter-shallow-closed",
+      "seconds": 25200.0,
+      "sourceOut": 1965959.5685486346,
+      "poreReservoirExtra": 10339.844432163518,
+      "poreReservoirExtraPctOfSource": 0.5259439002500385,
+      "dryExtra": 1624155.6452551037,
+      "airExtra": 125301.29878278205,
+      "hotPoreT": 223.205924516513,
+      "hotSurfaceT": 230.52813496736837
+    },
+    {
+      "name": "quarter-deep-closed",
+      "seconds": 25200.0,
+      "sourceOut": 1977213.4962889478,
+      "poreReservoirExtra": 1.5741319481749088,
+      "poreReservoirExtraPctOfSource": 7.961365584087976e-05,
+      "dryExtra": 1977144.8940090984,
+      "airExtra": 12.068410472362302,
+      "hotPoreT": 210.95785861946857,
+      "hotSurfaceT": 210.00697381326606
+    },
+    {
+      "name": "quarter-shallow-mixed",
+      "seconds": 25200.0,
+      "sourceOut": 1965960.5636355355,
+      "poreReservoirExtra": 10340.420187456184,
+      "poreReservoirExtraPctOfSource": 0.5259729202468971,
+      "dryExtra": 1624158.4334167317,
+      "airExtra": 125274.01862950751,
+      "hotPoreT": 223.19556511119364,
+      "hotSurfaceT": 230.50178282228052
+    },
+    {
+      "name": "quarter-deep-mixed",
+      "seconds": 25200.0,
+      "sourceOut": 1977213.4962889478,
+      "poreReservoirExtra": 1.5741319491062313,
+      "poreReservoirExtraPctOfSource": 7.961365588798254e-05,
+      "dryExtra": 1977144.8940091059,
+      "airExtra": 12.068410591571592,
+      "hotPoreT": 210.95785817495582,
+      "hotSurfaceT": 210.00697225075174
+    }
+  ]
+}

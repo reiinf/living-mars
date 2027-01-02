@@ -1,0 +1,140 @@
+{
+  "checks": 67,
+  "base": 208,
+  "baseManifestSha": "78d6fa0cc354e7c56fb57e6954b943a0ac55d8733e1a1c4db49e2332b365523e",
+  "runtime": {
+    "node": "24.24.0",
+    "playwright": "1.62.1",
+    "chrome": "151.0.7922.34",
+    "archive": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+    "sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14"
+  },
+  "negativeCases": [
+    [
+      "missing",
+      "cold"
+    ],
+    [
+      "bad-json",
+      "cold"
+    ],
+    [
+      "world-change",
+      "cold"
+    ],
+    [
+      "clock-change",
+      "cold"
+    ],
+    [
+      "engine-change",
+      "cold"
+    ],
+    [
+      "math-change",
+      "cold"
+    ],
+    [
+      "genesis-change",
+      "cold"
+    ],
+    [
+      "browser-change",
+      "cold"
+    ],
+    [
+      "unsafe-path",
+      "cold"
+    ],
+    [
+      "missing-shard",
+      "cold"
+    ],
+    [
+      "corrupt-shard",
+      "cold"
+    ],
+    [
+      "future-manifest",
+      "reject"
+    ],
+    [
+      "transient-index",
+      "reject"
+    ],
+    [
+      "transient-shard",
+      "reject"
+    ],
+    [
+      "overlarge-index",
+      "reject"
+    ],
+    [
+      "overlarge-shard",
+      "reject"
+    ],
+    [
+      "no-pin",
+      "cold"
+    ],
+    [
+      "bad-pin",
+      "reject"
+    ],
+    [
+      "wrong-pin",
+      "reject"
+    ]
+  ],
+  "warmSmoke": [
+    {
+      "reused": 2,
+      "appended": 2,
+      "steps": 51,
+      "from": 208,
+      "to": 259
+    },
+    {
+      "reused": 3,
+      "appended": 1,
+      "steps": 30,
+      "from": 259,
+      "to": 289
+    }
+  ],
+  "sameIdentityRuns": [
+    {
+      "to": 259,
+      "warmSteps": 51,
+      "coldSteps": 259,
+      "computed": 2,
+      "reused": 2,
+      "warmMs": 3887.948,
+      "coldMs": 1236.427103,
+      "verifiedExactShards": [
+        0,
+        128,
+        256,
+        259
+      ],
+      "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28"
+    },
+    {
+      "to": 289,
+      "warmSteps": 30,
+      "coldSteps": 289,
+      "computed": 1,
+      "reused": 3,
+      "warmMs": 1303.2527960000007,
+      "coldMs": 2707.0037040000025,
+      "verifiedExactShards": [
+        0,
+        128,
+        256,
+        289
+      ],
+      "manifestSha": "fc685711353b1efdb46cc92c316b8ff6ed756ada853f787f5adbe1bab6f40929"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "status": "PASS after independent pin guard",
+  "checks": 88,
+  "negativeCases": [
+    {
+      "name": "stale-target",
+      "status": "reject",
+      "reason": "published index later than build UTC"
+    },
+    {
+      "name": "malformed-elapsed",
+      "status": "cold",
+      "reason": "previous index incompatible/invalid"
+    },
+    {
+      "name": "duplicate-manifest-descriptor",
+      "status": "cold",
+      "reason": "previous index incompatible/invalid"
+    },
+    {
+      "name": "redirect-response",
+      "status": "reject",
+      "reason": "temporary HTTP failure 302"
+    },
+    {
+      "name": "corrupted-utf8",
+      "status": "cold",
+      "reason": "previous index invalid UTF-8/JSON"
+    },
+    {
+      "name": "decoded-limit",
+      "status": "reject",
+      "reason": "response exceeds decoded size budget"
+    },
+    {
+      "name": "valid-no-independent-pin",
+      "status": "cold",
+      "reason": "no independently trusted prior manifest pin"
+    },
+    {
+      "name": "valid-malformed-pin",
+      "status": "reject",
+      "reason": "invalid trusted manifest pin"
+    },
+    {
+      "name": "valid-wrong-pin",
+      "status": "reject",
+      "reason": "prior manifest does not match trusted release pin"
+    },
+    {
+      "name": "forged-with-genuine-independent-pin",
+      "status": "reject",
+      "reason": "prior manifest does not match trusted release pin"
+    },
+    {
+      "name": "forged-no-independent-pin",
+      "status": "cold",
+      "reason": "no independently trusted prior manifest pin"
+    }
+  ],
+  "independentContinuationSmoke": {
+    "reused": 2,
+    "appended": 2,
+    "steps": 51,
+    "from": 208,
+    "to": 259
+  },
+  "smokeRejects": [
+    {
+      "age": 128,
+      "error": "Expected values to be strictly deep-equal:"
+    },
+    {
+      "age": 259,
+      "error": "page.evaluate: Error: warm smoke mismatch at day 259"
+    }
+  ],
+  "fallback": {
+    "status": "cold",
+    "steps": 259,
+    "reused": 0,
+    "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28"
+  },
+  "syntheticTrustBoundary": {
+    "unsignedSameIdentityManifestWithGenuinePin": "reject",
+    "withoutIndependentPin": "cold",
+    "forgedTipTemperatureDeltaC": 1,
+    "realSourceNotAltered": true,
+    "authenticPinnedStatus": "warm"
+  },
+  "sourceSha": "abff2f71a3e1872dfd204ebfc9842ac1167ba454687bee9cbf1b4a095a15172c"
+}

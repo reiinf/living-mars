@@ -1,0 +1,449 @@
+{
+  "scope": "Same accepted actual ground exchange and conditional local no-fall, no new weather carrier or IX",
+  "sources": {
+    "Q-192/coarse-first.npz": "21086aa6848a573fc973d2ed0b95fee41d6619a984c78fc0fb286c8fb3776a50",
+    "Q-192/refined-first.npz": "1542bea65835ad995018d7e7aed9d2ae438ee8be626288117f7e82609bd6b08a",
+    "Q-192/refined-last.npz": "9114451b8342a3089a2e243bfeceee406aa52dde6c04417cc84a761e9db5c187",
+    "Q-220/carrier-1.npz": "2fa197a35fa31aa68cfef6efac2bb656ef1fd4057672c185d335b8af1cacab8b",
+    "Q-220/carrier-2.npz": "c280252d3838a998fc169f4c1f28bfe9a2c26aa7db1c8d6c9e6ce049b31fb82e",
+    "Q-220/carrier-3.npz": "ab11ac8d8d147ba5cac47440828b0d004d00f6dc8537b63234b491357df075b9",
+    "Q-220/carrier-4.npz": "c59ef7d9e6e69724a617cbb826c727a3790ae06e0e10c06c5eb017842c90f6e0",
+    "Q-186/event-state-00.npz": "0e23753876a5b1888c3622190d2e4a6daf19f7edccf5c0c84291b0051bd0c22e",
+    "Q-53/mesh-320.npz": "d8046a1d15a73077cbbad36a2a80cb812218a79b1e30226c0392664f1e6f406a",
+    "Q-45/thermo/thermo.py": "0c8d8341e88f29495e0eb8192380fde03bf5c887a02000276d2164a7cf953c47",
+    "Q-59/results.json": "71f460e639afeee086fe9caa8a4da37504fdd7379bcadb74a36a3d574be7afa4",
+    "Q-45/warm-column/model.py": "11562d6aeadf71928704a0db9026f93a6982312739836007e322c52fa22443ac",
+    "Q-168/cohorts.py": "b0a1594414a9728a01d5c884010f0bc9b4780bef8a4216d7ab2044f7073c4bbe",
+    "Q-138/kinetics.py": "d8f3894fcbf142ca99c41067ec03231628579fc8e0f89863a8d6c06f7c3e3fee",
+    "Q-137/model.py": "09367929e46b2c95f9a78d7f3c93402b49ccfd4d034e75f0f53689a35b34ded6",
+    "Q-55/column.py": "85a76885408afade7b9787376b01e70cd27918f227be1d95c8377fec7cd486a6"
+  },
+  "cases": {
+    "coarse": {
+      "file": "coarse.npz",
+      "sha": "a95b45b04d828fcd1c221835bff8cd55edae82018aedbad83b3e887d16efe2b3",
+      "steps": 1,
+      "arrivedKg": 2803786677.1911654,
+      "netGroundKg": -1527447061.486237,
+      "evaporatedKg": 4331233738.677047,
+      "vaporDepositKg": 0.0,
+      "groups": {
+        "all": {
+          "arrivalKg": 2803786677.1911654,
+          "loKg": 543508072.8556553,
+          "hiKg": 2732339336.3078103,
+          "mixedKg": 2730278696.590045,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.009434955213043654,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 2.5248991057753822e-06
+        },
+        "step1": {
+          "arrivalKg": 2803786677.1911654,
+          "loKg": 543508072.8556553,
+          "hiKg": 2732339336.3078103,
+          "mixedKg": 2730278696.590045,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.009434955213043654,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 2.5248991057753822e-06
+        },
+        "bin0": {
+          "arrivalKg": 465669850.9697924,
+          "loKg": 0.0,
+          "hiKg": 454645494.6271748,
+          "mixedKg": 454295964.4095618,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.3163083329846155e-07
+        },
+        "bin1": {
+          "arrivalKg": 1815485721.1702814,
+          "loKg": 136922523.39228752,
+          "hiKg": 1770550952.826245,
+          "mixedKg": 1769211396.3765156,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.6513407273721198e-06
+        },
+        "bin2": {
+          "arrivalKg": 505301438.7824947,
+          "loKg": 0.0,
+          "hiKg": 490012638.5570917,
+          "mixedKg": 489659357.51072615,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.3112574191137095e-07
+        },
+        "bin3": {
+          "arrivalKg": 2904971.2063466497,
+          "loKg": 0.0,
+          "hiKg": 2871601.0442175553,
+          "mixedKg": 2868537.4995958335,
+          "loCells": 0,
+          "hiCells": 11,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.4449510466104377e-09
+        },
+        "bin4": {
+          "arrivalKg": 11525218.486938974,
+          "loKg": 0.0,
+          "hiKg": 11392597.792109732,
+          "mixedKg": 11380445.610352386,
+          "loCells": 0,
+          "hiCells": 11,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.3544886964940592e-08
+        },
+        "bin5": {
+          "arrivalKg": 2899476.5753109073,
+          "loKg": 0.0,
+          "hiKg": 2866051.4609716106,
+          "mixedKg": 2862995.183293197,
+          "loCells": 0,
+          "hiCells": 11,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.4267500938253954e-09
+        }
+      },
+      "allPhasesLiquidKg": 0.0,
+      "wetTempK": [
+        181.64275561074186,
+        245.29227399516586
+      ],
+      "meltGapOnWetJm2": [
+        1242275.1786482949,
+        4439711.995598527
+      ],
+      "stageLocalOffGuardCells": 0,
+      "incrementalLocalResponseAcceptedKg": 2733120310.3440943,
+      "extraSublimationLocalAcceptedKg": 70666366.84707077,
+      "controlNote": "Separate same-opening one-stage no-fall sensitivity, summed accepted stage increments not counterfactual trajectory",
+      "stockRoundoffMaxKgM2": 4.0093796338513954e-16,
+      "stageLocalResponseMinMaxKgM2": [
+        -1.0740377771184528e-18,
+        0.002316340158202107
+      ],
+      "stageActualXMaxErr": 1.199127602768968e-16,
+      "stageActualEMaxErr": 4.842877388000488e-08,
+      "preGroundComparisonMax": 4.163336342344337e-17
+    },
+    "refined": {
+      "file": "refined.npz",
+      "sha": "c998c5f2b6b6e5d27ac4f2aa28f37073d5821a06ff71795cc999fa29168e8af2",
+      "steps": 2,
+      "arrivedKg": 2822330236.331124,
+      "netGroundKg": -1476909472.4537594,
+      "evaporatedKg": 4299239708.7851515,
+      "vaporDepositKg": 0.0,
+      "groups": {
+        "all": {
+          "arrivalKg": 2822330236.331124,
+          "loKg": 542959336.2027591,
+          "hiKg": 2750071422.525547,
+          "mixedKg": 2748519051.848388,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.009434955213043654,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 2.541786686399802e-06
+        },
+        "early100": {
+          "arrivalKg": 1406224137.4639518,
+          "loKg": 58659610.215399764,
+          "hiKg": 1370428767.2199793,
+          "mixedKg": 1369394673.611365,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.2664915358597625e-06
+        },
+        "step1": {
+          "arrivalKg": 1406224137.4639518,
+          "loKg": 58659610.215399764,
+          "hiKg": 1370428767.2199793,
+          "mixedKg": 1369394673.611365,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.2664915358597625e-06
+        },
+        "step2": {
+          "arrivalKg": 1416106098.867172,
+          "loKg": 276959916.464016,
+          "hiKg": 1379642655.305568,
+          "mixedKg": 1379124378.2370229,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.2752951505400393e-06
+        },
+        "bin0": {
+          "arrivalKg": 468696632.8685488,
+          "loKg": 0.0,
+          "hiKg": 457539658.31332743,
+          "mixedKg": 457276393.6423449,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.344791600576138e-07
+        },
+        "bin1": {
+          "arrivalKg": 1827200118.047632,
+          "loKg": 134854588.68273866,
+          "hiKg": 1781755434.3125825,
+          "mixedKg": 1780746406.7865555,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.662463160966667e-06
+        },
+        "bin2": {
+          "arrivalKg": 508308843.1385576,
+          "loKg": 0.0,
+          "hiKg": 492868087.4079103,
+          "mixedKg": 492601988.2848955,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.339717600724478e-07
+        },
+        "bin3": {
+          "arrivalKg": 3038465.972169554,
+          "loKg": 0.0,
+          "hiKg": 3002234.2595480816,
+          "mixedKg": 2999890.4518872183,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.737774850341904e-09
+        },
+        "bin4": {
+          "arrivalKg": 12053546.358650329,
+          "loKg": 0.0,
+          "hiKg": 11909652.889288587,
+          "mixedKg": 11900355.632408857,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.4702256712005333e-08
+        },
+        "bin5": {
+          "arrivalKg": 3032629.9455654686,
+          "loKg": 0.0,
+          "hiKg": 2996355.3428901667,
+          "mixedKg": 2994017.0502958396,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.718721444777849e-09
+        }
+      },
+      "allPhasesLiquidKg": 0.0,
+      "wetTempK": [
+        181.64284494343744,
+        245.29359344348978
+      ],
+      "meltGapOnWetJm2": [
+        1242217.5937724486,
+        4439716.207162932
+      ],
+      "stageLocalOffGuardCells": 0,
+      "incrementalLocalResponseAcceptedKg": 2750465789.7653093,
+      "extraSublimationLocalAcceptedKg": 71864446.56581429,
+      "controlNote": "Separate same-opening one-stage no-fall sensitivity, summed accepted stage increments not counterfactual trajectory",
+      "stockRoundoffMaxKgM2": 3.8077180297690916e-16,
+      "stageLocalResponseMinMaxKgM2": [
+        -1.0960606337470646e-18,
+        0.0011696976949324154
+      ],
+      "stageActualXMaxErr": 8.131516293641283e-17,
+      "stageActualEMaxErr": 5.029141902923584e-08,
+      "preGroundComparisonMax": 4.163336342344337e-17
+    },
+    "carrier50": {
+      "file": "carrier50.npz",
+      "sha": "7525080b7b418990e3fa1a03b379bd48fdd2fd0d9e0db77a5c058bec9ac233f8",
+      "steps": 4,
+      "arrivedKg": 2831301707.263654,
+      "netGroundKg": -1452232574.7446303,
+      "evaporatedKg": 4283534282.0085983,
+      "vaporDepositKg": 0.0,
+      "groups": {
+        "all": {
+          "arrivalKg": 2831301707.263654,
+          "loKg": 542643146.372699,
+          "hiKg": 2758619068.056371,
+          "mixedKg": 2757322739.2873387,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.009434955213043654,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 2.549943118488591e-06
+        },
+        "early100": {
+          "arrivalKg": 1410809106.6117833,
+          "loKg": 57603358.27334893,
+          "hiKg": 1374808284.108232,
+          "mixedKg": 1373901420.2068193,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.270687302005757e-06
+        },
+        "step1": {
+          "arrivalKg": 704198159.0069934,
+          "loKg": 0.0,
+          "hiKg": 686282514.0686697,
+          "mixedKg": 685764538.975713,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 6.342595506215082e-07
+        },
+        "step2": {
+          "arrivalKg": 706610947.6047899,
+          "loKg": 0.0,
+          "hiKg": 688525770.0395622,
+          "mixedKg": 688136881.2311063,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 6.364277513842487e-07
+        },
+        "step3": {
+          "arrivalKg": 709031888.2875553,
+          "loKg": 29540793.332917225,
+          "hiKg": 690776472.2332727,
+          "mixedKg": 690516928.3826914,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 6.385699650204752e-07
+        },
+        "step4": {
+          "arrivalKg": 711460712.3643157,
+          "loKg": 139721296.64344558,
+          "hiKg": 693034311.7148662,
+          "mixedKg": 692904390.6978279,
+          "loCells": 2,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 6.406858514623584e-07
+        },
+        "bin0": {
+          "arrivalKg": 470180013.77673906,
+          "loKg": 0.0,
+          "hiKg": 458953945.1972839,
+          "mixedKg": 458734112.59884745,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.3587012146033246e-07
+        },
+        "bin1": {
+          "arrivalKg": 1832875265.9097743,
+          "loKg": 133820504.09388098,
+          "hiKg": 1787164531.0096056,
+          "mixedKg": 1786321966.7967498,
+          "loCells": 1,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.006482880515404848,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.667835551477563e-06
+        },
+        "bin2": {
+          "arrivalKg": 509748715.68012303,
+          "loKg": 0.0,
+          "hiKg": 494228896.7247514,
+          "mixedKg": 494006709.41721463,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 4.3533110269273943e-07
+        },
+        "bin3": {
+          "arrivalKg": 3101324.083240133,
+          "loKg": 0.0,
+          "hiKg": 3063472.1570990053,
+          "mixedKg": 3061502.9268786036,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.8746079096799114e-09
+        },
+        "bin4": {
+          "arrivalKg": 12301486.806046825,
+          "loKg": 0.0,
+          "hiKg": 12151209.615896355,
+          "mixedKg": 12143398.591155326,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 1.5240965873146512e-08
+        },
+        "bin5": {
+          "arrivalKg": 3094901.0077308696,
+          "loKg": 0.0,
+          "hiKg": 3057013.3517346713,
+          "mixedKg": 3055048.9564929144,
+          "loCells": 0,
+          "hiCells": 12,
+          "possibleAreaFractionAboveUniformEquivalent1um": 0.0,
+          "guaranteedAreaFractionAboveUniformEquivalent1um": 0.0,
+          "maxEquivalentIceThicknessM": 3.854075493940989e-09
+        }
+      },
+      "allPhasesLiquidKg": 0.0,
+      "wetTempK": [
+        181.64288900810857,
+        245.29425825763582
+      ],
+      "meltGapOnWetJm2": [
+        1242188.5677867979,
+        4439718.478099313
+      ],
+      "stageLocalOffGuardCells": 0,
+      "incrementalLocalResponseAcceptedKg": 2758817169.773806,
+      "extraSublimationLocalAcceptedKg": 72484537.48984806,
+      "controlNote": "Separate same-opening one-stage no-fall sensitivity, summed accepted stage increments not counterfactual trajectory",
+      "stockRoundoffMaxKgM2": 6.639654104301229e-16,
+      "stageLocalResponseMinMaxKgM2": [
+        -1.7830043539703022e-19,
+        0.0005875719364887335
+      ],
+      "stageActualXMaxErr": 5.2150124496552763e-17,
+      "stageActualEMaxErr": 4.842877388000488e-08,
+      "preGroundComparisonMax": 5.551115123125783e-17
+    }
+  }
+}

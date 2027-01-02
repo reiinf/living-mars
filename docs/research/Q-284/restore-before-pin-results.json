@@ -1,0 +1,49 @@
+{
+  "status": "PASS with trust boundary",
+  "checks": 60,
+  "negativeCases": [
+    {
+      "name": "stale-target",
+      "status": "reject",
+      "reason": "published index later than build UTC"
+    },
+    {
+      "name": "malformed-elapsed",
+      "status": "cold",
+      "reason": "previous index incompatible/invalid"
+    },
+    {
+      "name": "duplicate-manifest-descriptor",
+      "status": "cold",
+      "reason": "previous index incompatible/invalid"
+    },
+    {
+      "name": "redirect-response",
+      "status": "reject",
+      "reason": "temporary HTTP failure 302"
+    },
+    {
+      "name": "corrupted-utf8",
+      "status": "cold",
+      "reason": "previous index invalid UTF-8/JSON"
+    },
+    {
+      "name": "decoded-limit",
+      "status": "reject",
+      "reason": "response exceeds decoded size budget"
+    }
+  ],
+  "fallback": {
+    "status": "cold",
+    "steps": 259,
+    "reused": 0,
+    "manifestSha": "401607c2f3f9ad0834cc8efdf4749b0e47b21a8b184b13314e54bdb833ad9b28"
+  },
+  "syntheticTrustBoundary": {
+    "unsignedSameIdentityManifestAccepted": "warm",
+    "forgedTipTemperatureDeltaC": 1,
+    "independentTrustedManifestPinRejects": true,
+    "realSourceNotAltered": true
+  },
+  "sourceSha": "c0d017bd465d4808c898dde53ce3d042baa333030e6aef4da94c62e944779b76"
+}

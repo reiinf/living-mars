@@ -1,0 +1,16 @@
+/** Independent immutable snapshot verification, separate from Q196 builder.
+ * Compare two staged editions, original SHA/byte bounds, every overlapping
+ * row and every permanent daily row. No physics executed by this verifier. */
+import fs from 'node:fs'; import path from 'node:path'; import {createHash} from 'node:crypto'; import {gunzipSync} from 'node:zlib';
+const [earlier,later,warmFile]=process.argv.slice(2),sha=b=>createHash('sha256').update(b).digest('hex'),need=(x,m)=>{if(!x)throw Error(m)},DAY=86400000;
+function load(dir){const raw=fs.readFileSync(path.join(dir,'manifest.json')),m=JSON.parse(raw),rows=new Map(),files=new Map();let checks=0;
+ for(const t of m.tiers)for(const d of t.chunks){need(d.href==='chunks/'+d.sha256+'.json.gz','chunk path');const b=fs.readFileSync(path.join(dir,d.href));need(b.length===d.bytes&&sha(b)===d.sha256&&d.rawBytes<=768*1024,'chunk pin');const plain=gunzipSync(b,{maxOutputLength:768*1024});need(plain.length===d.rawBytes&&sha(plain)===d.rawSha256,'raw pin');const c=JSON.parse(plain);need(c.identitySha256===m.identitySha256&&c.tier===t.id&&c.records.length===d.count,'chunk bind');files.set(t.id+':'+d.href,d.bytes);for(const r of c.records){const h=sha(JSON.stringify(r)),prev=rows.get(r.modelMs);if(prev)need(prev.h===h&&prev.utc===r.utcMs,'same edition overlap');rows.set(r.modelMs,{h,utc:r.utcMs});checks++}}
+ for(const cp of m.checkpoints){const b=fs.readFileSync(path.join(dir,cp.href));need(b.length===cp.bytes&&sha(b)===cp.sha256&&JSON.parse(b).day===cp.day,'checkpoint pin')}
+ return {m,rows,files,checks,hash:sha(raw)}
+}
+const A=load(earlier),B=load(later),a=A.m,b=B.m,epoch=a.coverage.startModelMs,retainedStart=Date.parse(b.schedule.actualRangeStartUtc),stats=JSON.parse(fs.readFileSync(warmFile));
+need(a.identitySha256===b.identitySha256&&JSON.stringify(a.identity)===JSON.stringify(b.identity),'same exact identity');need(epoch===b.coverage.startModelMs&&b.coverage.endUtcMs>a.coverage.endUtcMs,'advance coverage');let common=0,commonDaily=0,agedOut=0;
+for(const [ms,x] of A.rows){const y=B.rows.get(ms);if(y){need(x.h===y.h&&x.utc===y.utc,'changed exact prior row '+ms);common++;if((ms-epoch)%DAY===0)commonDaily++}else{need((ms-epoch)%DAY!==0&&x.utc<retainedStart,'unexpected missing row');agedOut++}}
+let reusedFiles=0,reusedBytes=0,archiveReusedFiles=0;for(const [n,size] of A.files)if(B.files.has(n)){need(B.files.get(n)===size,'changed same chunk SHA');reusedFiles++;reusedBytes+=size;if(n.startsWith('archive:'))archiveReusedFiles++}
+need(stats.reused===common&&stats.sampled===B.rows.size-common&&stats.chunksReused===reusedFiles&&stats.seedDay===a.checkpoints.at(-1).day&&stats.tipDay===b.checkpoints.at(-1).day&&stats.seedDay>0,'actual incremental producer stats');
+console.log(JSON.stringify({status:'PASS',sourceIdentity:a.identitySha256,earlierManifest:A.hash,laterManifest:B.hash,checks:A.checks+B.checks,priorRows:A.rows.size,nextRows:B.rows.size,commonExactRows:common,commonExactDailyRows:commonDaily,agedOutMinuteRows:agedOut,newRows:B.rows.size-common,reusedFiles,reusedBytes,archiveReusedFiles,seedDay:stats.seedDay,tipDay:stats.tipDay,independentWarmOverlapModelMs:stats.overlapModelMs,producer:stats},null,2));
